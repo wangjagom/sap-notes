@@ -16,6 +16,8 @@ notes/
 ├─ shared/            공통 스타일(v4.css), 글꼴, 아이콘
 ├─ abap/base.html     ABAP 노트 본문(원본)
 ├─ abap/build.py      → public/abap/index.html
+├─ abap/dict-src.html ABAP 7.58 키워드 사전 원본(데이터·스크립트)
+├─ abap/build_dict.py → public/abap/keywords/index.html (디자인만 노트와 맞춤)
 ├─ ui5/src/*.txt      UI5 노트 카드 원본 (아래 문법)
 ├─ ui5/conv.py        카드 원본 → 본문 HTML
 └─ ui5/build.py       → public/sap-ui5/index.html
@@ -24,6 +26,7 @@ public/abap/img/      ABAP 노트 화면 사진
 
 ```bash
 python notes/abap/build.py
+python notes/abap/build_dict.py
 python notes/ui5/build.py
 python notes/home/build.py   # 노트를 고친 뒤 마지막에 (키워드 수 갱신)
 ```

@@ -334,3 +334,8 @@ body.core figure.shot.extra { display: none; }
 .updated .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .nav-updated { margin: -12px 0 16px; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); }
 @media (max-width: 1023px) { .nav-updated { margin: 0 0 12px; padding: 0 2px; } }
+/* 키워드 사전 링크 */
+.nav-dict { display: block; margin: -4px 0 16px; padding: 8px 12px; border-radius: 10px; background: var(--wash); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; color: var(--ink); text-decoration: none; }
+.nav-dict:hover { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.dict-link { margin: 12px 0 0; font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 1023px) { .nav-dict { margin: 0 0 12px; } }

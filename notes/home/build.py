@@ -13,7 +13,8 @@ NOTES = [
      'desc': 'SAP GUI 첫 화면부터 ABAP 문법, ABAP Dictionary, View와 Search Help까지. 실제 SAP 화면 사진과 함께 배운 순서대로 정리했어요.',
      'tags': ['SE38', 'SE11', 'SELECT', '인터널 테이블'], 'updated': '11월 26일 수업까지 반영'},
 ]
-TOOLS = [{'title': 'ERD 설계 도구', 'desc': '테이블 관계를 그려 보는 도구', 'url': 'https://wangjagom.github.io/erd-designer/'}]
+TOOLS = [{'title': 'ABAP 7.58 키워드 사전', 'desc': 'ABAP 키워드 350개를 한국어로 정리한 사전', 'url': 'abap/keywords/', 'local': True},
+         {'title': 'ERD 설계 도구', 'desc': '테이블 관계를 그려 보는 도구', 'url': 'https://wangjagom.github.io/erd-designer/'}]
 
 
 def counts(slug):
@@ -79,8 +80,8 @@ footer{margin-top:64px;font-size:13px;color:var(--muted)}
 
 def build():
     cards = '\n'.join(card(n) for n in NOTES)
-    tools = '\n'.join('<li><a class="tool" href="%s" target="_blank" rel="noopener"><b>%s ↗</b><span>%s</span></a></li>' % (
-        t['url'], html.escape(t['title']), html.escape(t['desc'])) for t in TOOLS)
+    tools = '\n'.join('<li><a class="tool" href="%s"%s><b>%s %s</b><span>%s</span></a></li>' % (
+        t['url'], '' if t.get('local') else ' target="_blank" rel="noopener"', html.escape(t['title']), '→' if t.get('local') else '↗', html.escape(t['desc'])) for t in TOOLS)
     page = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
