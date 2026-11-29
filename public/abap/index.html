@@ -456,7 +456,7 @@ body.core figure.shot.extra { display: none; }
       </div></details>
     </div></div>
     <div class="kw" id="kw-1-2"><div class="kw-name ko">클라이언트</div><div class="kw-body">
-      <p class="kw-desc">한 SAP 시스템 안에서 데이터를 나눠 쓰는 단위예요. 수업은 100번이에요.</p>
+      <p class="kw-desc">한 SAP 시스템 안에서 데이터를 나눠 쓰는 단위예요. 수업에서는 100번이에요.</p>
       <p class="easy">같은 SAP 시스템을 쓰더라도 로그인할 때 고른 클라이언트 번호에 따라 보이는 데이터가 달라져요. 그래서 로그인할 때 클라이언트 번호를 잘못 넣으면 내가 만든 데이터가 안 보일 수 있어요.</p>
       <p class="like">한 건물에 층마다 다른 회사가 있는 것처럼, 들어간 층의 데이터만 보여요.</p>
       <p class="kw-sub">나뉘는 건 데이터뿐이고, 프로그램 코드는 모든 클라이언트가 같이 써요.</p>
@@ -869,7 +869,7 @@ ENDCASE.</code></pre></figure>
       <p class="easy">SE11에서 테이블을 설계하고 저장만 하면 아직 설계도일 뿐이에요. 활성화를 해야 데이터베이스에 실제 테이블이 만들어지고, 프로그램에서 읽고 쓸 수 있어요.</p>
       <p class="warn">저장(Ctrl+S)만 하면 테이블이 아직 없어요.</p>
       <p class="kw-sub">남이 만든 객체는 조회 모드로 열어요. 수정 모드로 열면 기록이 남아요.</p>
-      <p class="warn">현업에서 이미 데이터가 들어 있는 테이블은 필드를 추가·삭제한 뒤 Activate하면 안의 데이터가 날아갈 수 있어요. 함부로 Activate하지 말고 최대한 신중하게 해요.</p>
+      <p class="warn">현업에서 이미 데이터가 들어 있는 테이블은 필드를 추가·삭제한 뒤 Activate하면 안의 데이터가 날아갈 수 있어요. 함부로 Activate하지 말고 신중하게 해요.</p>
     </div></div>
     <div class="kw" id="kw-6-3"><div class="kw-name">MANDT</div><div class="kw-body">
       <p class="kw-desc">거의 모든 테이블의 첫 필드예요. 클라이언트 번호를 담는 키 필드예요(CLNT 3).</p>
@@ -1320,7 +1320,7 @@ WRITE: 'Flight Date:'(t02), pa_dat.   " t02가 없으면 따옴표 안 문구 �
       <p class="kw-sub">DB 테이블과 달리 프로그램이 끝나면 사라져요. 메모리에 담기 때문에 담을 수 있는 양에 한계가 있어요. 처음 만들면 한 줄도 없는 빈 상태예요.</p>
     </div></div>
     <div class="kw" id="kw-11-2"><div class="kw-name ko">구조체 변수 (Work Area)</div><div class="kw-body">
-      <p class="kw-desc">인터널 테이블에 넣거나 꺼낼 때 한 줄을 잠시 담는 구조체 변수예요. 예: <code>gs_info</code> 이렇게 쓰는 구조체 변수를 Work Area라고도 불러요.</p>
+      <p class="kw-desc">인터널 테이블에 넣거나 꺼낼 때 한 줄을 잠시 담는 구조체 변수예요. 예: <code>gs_info</code>. 이런 구조체 변수를 Work Area라고도 불러요.</p>
       <p class="easy">인터널 테이블은 줄 단위로 넣고 꺼내요. 그때 줄 하나를 잠시 올려 두는 그릇이 구조체 변수예요. 넣을 때는 구조체 변수에 값을 채운 뒤 넣고, 꺼낼 때는 구조체 변수로 받아서 써요.</p>
       <p class="kw-sub">WRITE로 출력하려면 한 줄씩 구조체 변수에 받아서 처리해요.</p>
     </div></div>
@@ -1405,7 +1405,7 @@ LOOP AT gt_info INTO gs_info.
   CLEAR gs_info.
 ENDLOOP.
 CLEAR gs_info.</code></pre></figure>
-      <p class="warn">LOOP 앞, 안, 뒤에서 CLEAR를 잘 써 주는 게 좋아요. 이전 줄의 값이 다음 처리에 섞이지 않아요. CLEAR 쓰는 때는 <a href="#kw-4-2">4장 CLEAR</a>에 모아 뒀어요.</p>
+      <p class="warn">LOOP 앞, 안, 뒤에서 CLEAR를 잘 써 주는 게 좋아요. 이전 줄의 값이 다음 처리에 섞이지 않아요. CLEAR를 쓰는 때는 <a href="#kw-4-2">4장 CLEAR</a>에 모아 뒀어요.</p>
     </div></div>
     <div class="kw" id="kw-11-12"><div class="kw-name">sy-tabix</div><div class="kw-body">
       <p class="kw-desc">LOOP 안에서 지금 처리 중인 줄 번호예요. 1부터 시작해요.</p>
@@ -1496,7 +1496,7 @@ READ TABLE gt_info INDEX 1 INTO gs_info.     " 정렬한 뒤 첫 줄 = 가장 �
       <figure class="code syntax"><figcaption><span>문법 틀</span></figcaption><pre><code>MODIFY TABLE <span class="ph">인터널테이블</span> FROM <span class="ph">구조체</span>.</code></pre></figure>
       <figure class="code" data-lang="abap"><figcaption><span>ABAP</span><button type="button" class="copy" aria-label="코드 복사">복사</button></figcaption><pre><code class="abap">MODIFY TABLE ct_flight FROM ls_car.   " LOOP 밖에서 키가 같은 줄 바꾸기</code></pre></figure>
       <p class="warn">여기서 키는 DB 테이블의 PK/FK가 아니라 인터널 테이블의 키(Primary Key)예요. 인터널 테이블 타입을 프로그램이나 SE11 Table Type으로 만들 때 정해요.</p>
-      <p class="kw-sub">키를 정하지 않았으면 문자형 필드(숫자형이 아닌 필드)를 모두 비교해서, 전부 같은 줄을 바꿔요. 그래서 생각한 줄을 못 찾는 경우가 많아요.</p>
+      <p class="kw-sub">키를 정하지 않았으면 문자형 필드(숫자형이 아닌 필드)를 모두 비교해서, 전부 같은 줄만 바꿔요. 그래서 생각한 줄을 못 찾는 경우가 많아요.</p>
       <p class="kw-sub">같은 키가 여러 줄이면 첫 번째 줄만 바뀌어요. 맞는 줄이 없으면 아무것도 바뀌지 않고 sy-subrc가 4예요.</p>
     </div></div>
     <div class="kw" id="kw-11-20"><div class="kw-name">MODIFY … WHERE</div><div class="kw-body">
@@ -1570,7 +1570,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
         <thead><tr><th>설정</th><th>쓰임</th></tr></thead>
         <tbody>
           <tr><td data-label="설정">read only</td><td data-label="쓰임">읽기만 해요. 거의 안 써요.</td></tr>
-          <tr><td data-label="설정">read and change</td><td data-label="쓰임">읽고 고칠 수 있어요. 사용자에게 권한을 적당히 줄 때 이걸 쓰는 게 맞아요.</td></tr>
+          <tr><td data-label="설정">read and change</td><td data-label="쓰임">읽고 고칠 수 있어요. 사용자에게 권한을 알맞게 줄 때는 이걸 써요.</td></tr>
           <tr><td data-label="설정">read, change, delete and insert</td><td data-label="쓰임">읽기, 고치기, 지우기, 새로 넣기까지 다 돼요. 수업에서 자주 썼어요.</td></tr>
         </tbody>
       </table></div>
@@ -1706,7 +1706,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
       <tr><td data-label="키워드"><a href="#kw-6-7">Lowercase</a></td><td data-label="뜻">Domain에서 체크하면 영문 소문자를 그대로 저장해요.</td><td data-label="장">6</td></tr>
       <tr><td data-label="키워드"><a href="#kw-13-2">LPOS · SPOS</a></td><td data-label="뜻">결과 목록 순서(LPOS), 조건 입력 화면 순서(SPOS)예요.</td><td data-label="장">13</td></tr>
       <tr><td data-label="키워드"><a href="#kw-12-4">Maintenance View</a></td><td data-label="뜻">사용자가 레코드를 입력·수정하며 관리하게 만드는 View예요.</td><td data-label="장">12</td></tr>
-      <tr><td data-label="키워드"><a href="#kw-6-3">MANDT</a></td><td data-label="뜻">모든 테이블의 첫 필드예요. 클라이언트 번호를 담는 키 필드예요(CLNT 3).</td><td data-label="장">6</td></tr>
+      <tr><td data-label="키워드"><a href="#kw-6-3">MANDT</a></td><td data-label="뜻">거의 모든 테이블의 첫 필드예요. 클라이언트 번호를 담는 키 필드예요(CLNT 3).</td><td data-label="장">6</td></tr>
       <tr><td data-label="키워드"><a href="#kw-13-5">MATCHCODE OBJECT</a></td><td data-label="뜻">입력 칸에 Search Help를 직접 연결해요. 권장 방식은 아니에요.</td><td data-label="장">13</td></tr>
       <tr><td data-label="키워드"><a href="#kw-10-1">MESSAGE</a></td><td data-label="뜻">메시지를 보여 줘요. 타입이 표시 위치와 그 뒤 동작을 정해요.</td><td data-label="장">10</td></tr>
       <tr><td data-label="키워드"><a href="#kw-11-13">MODIFY</a></td><td data-label="뜻">구조체 변수에서 바꾼 값을 인터널 테이블의 그 줄에 다시 반영해요.</td><td data-label="장">11</td></tr>
@@ -1777,7 +1777,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
       <tr><td data-label="키워드"><a href="#kw-4-4">자동 형변환</a></td><td data-label="뜻">타입이 다른 값을 넣으면 받는 쪽 타입으로 바뀌어요. i에 <code>'1'</code>을 넣어도 돼요.</td><td data-label="장">4</td></tr>
       <tr><td data-label="키워드"><a href="#kw-2-9">저장 → 활성화</a></td><td data-label="뜻">저장한 뒤 활성화해야 실행할 수 있는 버전이 돼요.</td><td data-label="장">2</td></tr>
       <tr><td data-label="키워드"><a href="#kw-7-6">카디널리티</a></td><td data-label="뜻">한쪽 데이터 하나에 다른 쪽이 몇 개 연결되는지예요.</td><td data-label="장">7</td></tr>
-      <tr><td data-label="키워드"><a href="#kw-1-2">클라이언트</a></td><td data-label="뜻">한 SAP 시스템 안에서 데이터를 나눠 쓰는 단위예요. 수업은 100번이에요.</td><td data-label="장">1</td></tr>
+      <tr><td data-label="키워드"><a href="#kw-1-2">클라이언트</a></td><td data-label="뜻">한 SAP 시스템 안에서 데이터를 나눠 쓰는 단위예요. 수업에서는 100번이에요.</td><td data-label="장">1</td></tr>
       <tr><td data-label="키워드"><a href="#kw-6-1">테이블</a></td><td data-label="뜻">데이터를 행과 열로 저장하는 곳이에요. 엑셀 시트와 모양이 비슷해요.</td><td data-label="장">6</td></tr>
       <tr><td data-label="키워드"><a href="#kw-6-10">테이블 고칠 때</a></td><td data-label="뜻">이미 여러 프로그램이 쓰는 테이블은 기존 필드를 바꾸지 말고, 필요한 필드를 따로 추가해요.</td><td data-label="장">6</td></tr>
       <tr><td data-label="키워드"><a href="#kw-10-9">텍스트 테이블</a></td><td data-label="뜻">테이블 필드(국가 이름 등)를 언어별로 나눠 저장하는 테이블이에요(Text Table). 원래 테이블의 키에 언어 키 SPRAS를 추가해요.</td><td data-label="장">10</td></tr>
@@ -1826,14 +1826,14 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
   <div class="table-wrap"><table data-cols="2" class="wrap-first">
     <thead><tr><th>날짜</th><th>바꾼 점</th></tr></thead>
     <tbody>
-      <tr><td data-label="날짜">2026-11-27 (2차)</td><td data-label="바꾼 점">부록 F "이름 짓기 규칙"을 새로 넣었어요. 확인할 메모를 정리했어요: 5장 spfli-carrid를 쓰는 이유, 6장 필드 순서와 현업 테이블 Activate 주의, 11장 Table Type은 프로젝트에서 거의 안 만듦, 12장 View를 고른 이유와 Table Maintenance Generator.</td></tr>
+      <tr><td data-label="날짜">2026-11-27 (2차)</td><td data-label="바꾼 점">부록 E "이름 짓기 규칙"을 새로 넣었어요. 확인할 메모를 정리했어요: 5장 spfli-carrid를 쓰는 이유, 6장 필드 순서와 현업 테이블 Activate 주의, 11장 Table Type은 프로젝트에서 거의 안 만듦, 12장 View를 고른 이유와 Table Maintenance Generator.</td></tr>
       <tr><td data-label="날짜">2026-11-27</td><td data-label="바꾼 점">12장 View와 JOIN(Database·Projection·Maintenance View, Access, 관리 화면, INNER JOIN, LEFT OUTER JOIN), 13장 Search Help(LPOS·SPOS, IMP·EXP, MATCHCODE OBJECT)를 새로 넣었어요. 11장에 SORT, MODIFY TABLE, READ TABLE INDEX 1을, 6장 Structure에 Structure·Table Type 넣기를, 7장 외래 키에 "여러 개 쪽에 둔다"를, 10장 텍스트 테이블에 번역 필드 옮기기를 넣었어요.</td></tr>
       <tr><td data-label="날짜">2026-11-23 (2차)</td><td data-label="바꾼 점">11장에 Table Type, "한 번에 읽고 안에서 찾기"에 실시간 값은 LOOP 안 SELECT SINGLE을 넣었어요. 9장에 인터널 테이블 넘기기(Call by Reference), 프로그램 복사(인클루드 같이 복사)를 넣었어요.</td></tr>
       <tr><td data-label="날짜">2026-11-23</td><td data-label="바꾼 점">11장에 READ TABLE … WITH KEY(필드 값으로 한 줄 찾기)를 넣었어요. 다른 테이블에서 이름 찾아 붙이기, BINARY SEARCH, TRANSPORTING NO FIELDS는 "더 알아보기"에 넣었어요.</td></tr>
       <tr><td data-label="날짜">2026-11-20 (3차)</td><td data-label="바꾼 점">11장에 DELETE, READ TABLE, "한 번에 읽고 안에서 찾기"를 넣었어요. 6장에 "테이블 고칠 때"(기존 필드 대신 필드 추가, 다국어는 Text Table)를 넣었어요.</td></tr>
       <tr><td data-label="날짜">2026-11-20 (2차)</td><td data-label="바꾼 점">4장 CLEAR 카드에 "언제 쓰면 좋은지" 표를 넣고, 8장 SELECT SINGLE과 11장 LOOP·MODIFY에서 이어지게 했어요. 메뉴 이동을 스크롤 없이 바로 이동하게 바꿨어요.</td></tr>
       <tr><td data-label="날짜">2026-11-20</td><td data-label="바꾼 점">11장 인터널 테이블을 새로 넣었어요(선언, APPEND, INTO TABLE, sy-dbcnt, LOOP AT, sy-tabix, MODIFY, CLEAR 습관). 6장에 마스터·트랜잭션 데이터, 5장 START-OF-SELECTION에 SELECT 위치와 RETURN, 10장에 W 동작, INITIALIZATION 메시지, 텍스트 심볼이 로컬이라는 점을 더했어요. SAP 백엔드 총정리와 같은 디자인으로 바꿨어요.</td></tr>
-      <tr><td data-label="날짜">2026-11-19 (3차)</td><td data-label="바꾼 점">5장 이벤트 순서를 화면 흐름도(그림 1)로 바꿔 부록 E "그림 자료"에 두고, 5장에서는 "그림 1. 실행 순서 보기" 버튼으로 열게 했어요.</td></tr>
+      <tr><td data-label="날짜">2026-11-19 (3차)</td><td data-label="바꾼 점">5장 이벤트 순서를 화면 흐름도(그림 1)로 바꿔 부록 D "그림 자료"에 두고, 5장에서는 "그림 1. 실행 순서 보기" 버튼으로 열게 했어요.</td></tr>
       <tr><td data-label="날짜">2026-11-19 (2차)</td><td data-label="바꾼 점">수업 메모를 추가했어요: MOVE-CORRESPONDING(4장), TYPES와 타입 이름 <code>t_</code>·<code>tv_</code>(3장), 같은 종류 데이터는 구조체로 묶기(3장), 대소문자 구분이 필요하면 Domain 연결 Data Element(6장), FORM 안 글로벌 변수 금지 이유와 파라미터 이름 규칙(9장). 9장 gv_subrc 예제를 파라미터로 주고받게 고쳤어요.</td></tr>
       <tr><td data-label="날짜">2026-11-19</td><td data-label="바꾼 점">왼쪽 메뉴(휴대폰은 위 "메뉴" 버튼)에서 장마다 개념 목록을 펼쳐 바로 이동할 수 있게 했어요. 메뉴 맨 위에 전체 개념 검색을 넣었어요. 애니메이션을 모두 뺐어요. 5장 이벤트 순서는 번호 목록, 8장 SELECT 결과와 9장 값 전달 방식은 작은 표로 바꿨어요. 박스 안에 박스가 들어가던 그림, 표, 실행 화면, "더 알아보기"의 테두리를 없애고 선과 여백만으로 나눴어요. 단축키는 "실행(F8)"처럼 기능 이름 뒤 괄호에 붙여 썼어요.</td></tr>
       <tr><td data-label="날짜">2026-11-18 (2차)</td><td data-label="바꾼 점">설명 문단을 "키워드 + 한 줄 설명" 카드로 바꿨어요. 실수 상자는 카드 안 ⚠ 한 줄로, 확인 문제는 부록 D로, 긴 설명은 "더 알아보기"로 옮겼어요. 비유는 클라이언트, 이벤트, Domain, sy-subrc, 메시지 클래스에만 한 줄로 남겼어요. 부록 A는 카드로 바로 가는 찾아보기로 바꿨어요.</td></tr>
