@@ -22,13 +22,13 @@ FLOWS = [
         '[[LOAD-OF-PROGRAM]]: 프로그램을 메모리에 불러올 때 한 번 실행돼요.',
         '[[INITIALIZATION]]: 선택 화면을 처음 띄우기 전에 한 번 실행돼요. 오늘 날짜처럼 매번 바뀌는 기본값을 넣어요.',
         '<code>AT SELECTION-SCREEN OUTPUT</code>: 선택 화면을 띄우기 직전마다 실행돼요. [[LOOP AT SCREEN]]과 [[MODIFY SCREEN]]으로 칸을 숨기거나 잠가요.',
-        '선택 화면이 뜨고, 사용자가 값을 넣고 실행(F8)을 눌러요.',
+        '선택 화면이 뜨면 사용자가 값을 입력하고 실행(F8)을 눌러요.',
         '[[AT SELECTION-SCREEN]]: 입력값을 검사해요. E 메시지를 내면 선택 화면이 다시 떠서 바로 고칠 수 있어요.',
         '[[START-OF-SELECTION]]: 본 처리예요. 데이터를 읽고 [[WRITE]]로 출력해요.',
-        '리스트 화면: WRITE한 내용이 보여요. 뒤로(F3)를 누르면 선택 화면이 다시 떠요.',
+        '리스트 화면: WRITE로 출력한 내용이 보여요. 뒤로(F3)를 누르면 선택 화면이 다시 떠요.',
       ]),
       ('p', '리스트 화면에서는 [[TOP-OF-PAGE]](새 페이지 시작), [[AT LINE-SELECTION]](줄 더블클릭) 같은 리스트 이벤트가 이어서 실행될 수 있어요.'),
-      ('ver', '7.58 문서는 [[END-OF-SELECTION]]을 논리 DB(옛 기능) 쪽에 분류해요. 논리 DB가 없으면 START-OF-SELECTION 바로 뒤에 실행돼요. 그래서 위 그림에서는 뺐어요. 이벤트 키워드 없이 쓴 문장은 START-OF-SELECTION에 속해요.'),
+      ('ver', '7.58 문서는 [[END-OF-SELECTION]]을 논리 DB(옛 기능) 쪽에 분류해요. 논리 DB가 없으면 START-OF-SELECTION 바로 뒤에 실행돼요. 그래서 위 그림에는 따로 그리지 않았어요(아래 EXIT, STOP 그림에는 있어요). 이벤트 키워드 없이 쓴 문장은 START-OF-SELECTION에 속해요.'),
       ('h', '코드 예 (7.58 문법)'),
       ('code', """REPORT zr_event_demo.
 
@@ -56,7 +56,7 @@ START-OF-SELECTION.
     WRITE: / gs_spfli-carrid, gs_spfli-connid,
              gs_spfli-cityfrom, gs_spfli-cityto.
   ENDLOOP.""", 'ABAP · 7.58'),
-      ('p', '수업 노트의 그림 1(리포트 실행 순서)과 같은 흐름이에요.'),
+      ('p', '수업 정리 노트 <a href="../#appx-e">부록 D의 그림 1</a>(리포트가 실행되는 순서)과 같은 흐름이에요.'),
     ],
   },
   {
@@ -65,19 +65,20 @@ START-OF-SELECTION.
     'lead': '같은 문장이라도 반복문 안인지, 어느 이벤트 블록인지에 따라 다음에 실행되는 곳이 달라요.',
     'blocks': [
       ('h', 'EXIT'),
-      ('p', '[[EXIT]]는 반복문(<code>DO</code>, <code>WHILE</code>, <code>LOOP</code>, <code>SELECT</code>) 안에서는 가장 안쪽 반복만 끝내고 반복문 끝 다음 문장부터 계속해요. 반복문 밖에서는 현재 처리 블록을 끝내요.'),
+      ('p', '[[EXIT]]는 반복문(<code>DO</code>, <code>WHILE</code>, <code>LOOP</code>, <code>SELECT</code>) 안에서는 가장 안쪽 반복문만 끝내고, <code>ENDDO</code> 같은 반복문 끝 다음 문장부터 계속 실행해요. 반복문 밖에서는 현재 처리 블록을 끝내요.'),
       ('fig', 'fig3'),
-      ('p', '이벤트 블록에서 반복문 밖의 EXIT를 쓰면, 선택 화면 처리 전과 중(INITIALIZATION, AT SELECTION-SCREEN)에는 다음 이벤트로 가요. START-OF-SELECTION 이후에는 남은 리포팅 이벤트 없이 바로 리스트를 보여 줘요.'),
+      ('p', '이벤트 블록에서 반복문 밖의 EXIT를 쓰면 이렇게 돼요. 선택 화면을 처리하기 전과 처리하는 동안(INITIALIZATION, AT SELECTION-SCREEN)에는 정해진 순서의 다음 이벤트가 호출돼요. START-OF-SELECTION(과 GET) 이후에는 남은 리포팅 이벤트를 일으키지 않고 바로 리스트를 보여 줘요. 그래서 END-OF-SELECTION은 실행되지 않아요.'),
       ('fig', 'exit_ev'),
       ('h', 'STOP'),
-      ('p', '[[STOP]]은 실행 프로그램에서만, AT SELECTION-SCREEN(추가 옵션 없음), START-OF-SELECTION, GET에서만 쓸 수 있어요. 이벤트 블록을 끝내고 항상 END-OF-SELECTION을 실행한 뒤 리스트를 보여 줘요. AT SELECTION-SCREEN에서 쓰면 START-OF-SELECTION도 건너뛰어요.'),
+      ('p', '[[STOP]]은 실행 프로그램에서만 쓸 수 있고, AT SELECTION-SCREEN(추가 옵션 없음), START-OF-SELECTION, GET 블록 안에서만 허용돼요. 이벤트 블록을 끝내고 항상 END-OF-SELECTION을 실행한 뒤 리스트를 보여 줘요. AT SELECTION-SCREEN에서 STOP을 쓰면 START-OF-SELECTION도 건너뛰어요.'),
       ('fig', 'stop_ev'),
-      ('warn', 'STOP은 메서드에서 쓸 수 없어요. 허용되지 않은 곳에서 실행되면 런타임 오류(STOP_NO_REPORT, STOP_WITHIN_CALLED_DYNPRO)가 나요.'),
+      ('warn', 'STOP은 메서드에서 쓸 수 없어요. 허용되지 않은 곳에서 쓰면 런타임 오류(STOP_NO_REPORT, STOP_WITHIN_CALLED_DYNPRO)가 나요.'),
       ('h', 'RETURN'),
-      ('p', '[[RETURN]]은 어느 제어 구조 안에 있든 현재 처리 블록 전체를 끝내요. 메서드나 함수에서는 출력 파라미터(EXPORTING, CHANGING, RETURNING)를 정상적으로 넘기고 호출한 문장의 다음 문장으로 돌아가요. START-OF-SELECTION에서는 EXIT처럼 바로 리스트를 보여 줘요.'),
+      ('p', '[[RETURN]]은 어느 제어 구조 안에 있든 현재 처리 블록 전체를 끝내요. 메서드나 함수에서는 출력 파라미터(EXPORTING, CHANGING, RETURNING)를 정상적으로 전달하고, 호출한 문장 바로 다음으로 돌아가요. START-OF-SELECTION에서는 EXIT처럼 바로 리스트를 보여 줘요.'),
       ('fig', 'ret_meth'),
-      ('ver', '7.58부터 메서드에서 <code>RETURN 값.</code>으로 반환값을 넣고 바로 끝낼 수 있어요(abennews-758-assignments.htm). LOAD-OF-PROGRAM은 EXIT나 RETURN으로 빠져나갈 수 없어요.'),
-      ('p', 'START-OF-SELECTION에서 데이터가 없을 때 메시지를 띄우고 RETURN으로 빠져나오는 모양은 수업 코드에서 자주 써요.'),
+      ('ver', '7.58부터는 RETURNING 값이 있는 메서드에서 <code>RETURN 값.</code> 모양으로 반환값을 넣고 바로 끝낼 수 있어요(abennews-758-assignments.htm).'),
+      ('p', 'LOAD-OF-PROGRAM은 EXIT나 RETURN으로 빠져나갈 수 없어요.'),
+      ('p', 'START-OF-SELECTION에서 읽은 데이터가 없으면 메시지를 띄우고 RETURN으로 빠져나오는 코드를 수업에서 자주 써요.'),
       ('fig', 'fig2'),
       ('h', 'CHECK와 CONTINUE'),
       ('ul', [
@@ -86,19 +87,19 @@ START-OF-SELECTION.
       ]),
       ('h', '위치별 비교'),
       ('table', ['위치', 'EXIT', 'STOP', 'RETURN'], [
-        ['반복문 안', '가장 안쪽 반복만 끝내요', '허용된 이벤트 블록이면 블록을 끝내고 END-OF-SELECTION', '반복이 아니라 처리 블록 전체를 끝내요'],
-        ['METHOD · FUNCTION · FORM', '블록을 끝내고 호출한 곳으로 (RETURN을 권해요)', 'METHOD에서는 쓸 수 없어요', '블록을 끝내고 출력 파라미터를 넘긴 뒤 다음 문장으로'],
-        ['AT SELECTION-SCREEN', '다음 이벤트(START-OF-SELECTION)', 'START-OF-SELECTION을 건너뛰고 END-OF-SELECTION 후 리스트', 'EXIT와 같아요'],
-        ['START-OF-SELECTION', '바로 리스트 (END-OF-SELECTION 안 함)', 'END-OF-SELECTION 후 리스트', '바로 리스트'],
+        ['반복문 안', '가장 안쪽 반복문만 끝내요', '허용된 이벤트 블록 안이라면 블록을 끝내고 END-OF-SELECTION으로 가요', '반복이 아니라 처리 블록 전체를 끝내요'],
+        ['METHOD · FUNCTION · FORM', '블록을 끝내고 호출한 곳으로 돌아가요(RETURN을 권해요)', 'METHOD에서는 쓸 수 없어요', '블록을 끝내고 출력 파라미터를 전달한 뒤, 호출한 문장 바로 다음으로 가요'],
+        ['AT SELECTION-SCREEN', '다음 이벤트(START-OF-SELECTION)', 'START-OF-SELECTION을 건너뛰고 END-OF-SELECTION을 실행한 뒤 리스트', 'EXIT와 같아요'],
+        ['START-OF-SELECTION', '바로 리스트 (END-OF-SELECTION은 실행 안 됨)', 'END-OF-SELECTION을 실행한 뒤 리스트', '바로 리스트'],
         ['LOAD-OF-PROGRAM', '빠져나갈 수 없어요', '쓸 수 없어요', '빠져나갈 수 없어요'],
       ]),
-      ('warn', 'FORM이나 메서드 안의 EXIT, RETURN은 그 블록만 끝내요. 호출한 쪽 LOOP는 계속 돌아요. 바깥 LOOP까지 멈추려면 플래그를 돌려받아서 호출한 쪽에서 EXIT해요.'),
+      ('warn', 'FORM이나 메서드 안의 EXIT, RETURN은 그 블록만 끝내요. 호출한 쪽 LOOP는 계속 돌아요. 바깥 LOOP까지 멈추려면 FORM이나 메서드가 플래그를 돌려주고, 호출한 쪽에서 그 플래그를 확인해 EXIT를 써요.'),
     ],
   },
   {
     'id': 'flow-message',
     'title': '메시지와 화면 흐름',
-    'lead': '[[MESSAGE]]의 유형과 쓰는 이벤트가 메시지를 어디에 보여 줄지, 그다음 어디로 갈지를 정해요.',
+    'lead': '[[MESSAGE]]는 유형과 쓰는 위치(이벤트)에 따라 메시지가 보이는 곳과 그다음 흐름이 달라져요.',
     'blocks': [
       ('fig', 'fig5'),
       ('table', ['유형', '보여 주는 곳', '그다음'], [
@@ -106,10 +107,10 @@ START-OF-SELECTION.
         ['I (정보)', '팝업', '확인을 누르면 계속해요'],
         ['W (경고)', '상태 표시줄', '입력 화면에서는 다시 입력받고, Enter로 넘어갈 수 있어요'],
         ['E (오류)', '상태 표시줄', '처리를 멈춰요. 입력 화면(AT SELECTION-SCREEN)에서는 그 화면에 머물러서 고칠 수 있어요'],
-        ['A (중단)', '팝업', '프로그램을 끝내요'],
+        ['A (중단)', '팝업', '현재 트랜잭션을 끝내요'],
         ['X (종료)', '덤프 화면', '런타임 오류로 끝내요'],
       ]),
-      ('p', '본 처리(START-OF-SELECTION)에서 E를 쓰면 입력 화면으로 돌아가지 못해요. 오류처럼 보여 주고 입력 화면으로 돌아가려면 S 메시지에 <code>DISPLAY LIKE \'E\'</code>를 붙이고 [[LEAVE LIST-PROCESSING]]을 써요.'),
+      ('p', '본 처리(START-OF-SELECTION)에서 E를 쓰면 입력 화면으로 돌아가지 못해요. 오류처럼 보여 주면서 입력 화면으로 돌아가려면 S 메시지에 <code>DISPLAY LIKE \'E\'</code>를 붙이고 [[LEAVE LIST-PROCESSING]]을 써요.'),
       ('code', """START-OF-SELECTION.
   SELECT carrid, connid
     FROM spfli
@@ -125,12 +126,12 @@ START-OF-SELECTION.
   {
     'id': 'flow-call',
     'title': '모듈화와 값 전달: FORM과 METHOD',
-    'lead': '코드를 나눠 부르면 호출한 곳으로 돌아올 때 값이 어디로 가는지가 중요해요.',
+    'lead': '코드를 나눠서 부를 때는 값을 어떻게 넘기고 돌려받는지가 중요해요.',
     'blocks': [
       ('h', 'FORM (수업 코드, 옛 문법)'),
       ('p', '수업에서는 [[PERFORM]]으로 [[FORM]]을 불러요. 7.58 문서는 서브루틴(FORM)을 옛 문법으로 분류하고, 새 코드는 메서드로 만들라고 해요.'),
       ('fig', 'fig4'),
-      ('ver', '그림 속 코드는 수업 코드(옛 문법)예요. 파라미터는 이름이 아니라 순서로 짝지어지고, 순서는 TABLES → USING → CHANGING이에요.'),
+      ('ver', '그림 속 코드는 수업 코드(옛 문법)예요. 파라미터는 이름이 아니라 위치(순서)로 짝지어져요. PERFORM에는 TABLES → USING → CHANGING 순서로 써요.'),
       ('h', 'METHOD (7.58 권장)'),
       ('p', '[[METHODS]]로 파라미터를 정의하고 [[METHOD]]에 구현해요. 파라미터는 이름으로 짝지어 넘겨요.'),
       ('fig', 'meth'),
@@ -154,11 +155,11 @@ START-OF-SELECTION.
   gv_sum = lcl_calc=>add( iv_a = 10 iv_b = 20 ).
   WRITE gv_sum.""", 'ABAP · 7.58'),
       ('h', '파라미터 비교'),
-      ('table', ['FORM (옛 문법)', 'METHOD', '하는 일'], [
-        ['<code>USING</code>', '<code>IMPORTING</code>', '값을 받아요. 메서드의 IMPORTING은 메서드 안에서 바꿀 수 없어요'],
-        ['없음', '<code>EXPORTING</code>', '메서드가 값을 돌려줘요'],
-        ['<code>CHANGING</code>', '<code>CHANGING</code>', '받아서 바꾼 뒤 돌려줘요'],
-        ['없음', '<code>RETURNING</code>', '값 하나를 돌려줘요. 식 안에서 바로 써요'],
+      ('table', ['하는 일', 'FORM (옛 문법)', 'METHOD'], [
+        ['값을 받기만 해요', '<code>USING</code>', '<code>IMPORTING</code> (메서드 안에서 바꿀 수 없어요)'],
+        ['받아서 바꾼 뒤 돌려줘요', '<code>CHANGING</code>', '<code>CHANGING</code>'],
+        ['값을 밖으로 돌려줘요', '<code>CHANGING</code>으로 돌려줘요', '<code>EXPORTING</code>'],
+        ['값 하나를 돌려줘요 (식 안에서 바로 써요)', '없어요', '<code>RETURNING</code>'],
       ]),
       ('warn', 'FORM의 <code>USING p</code>(VALUE 없음)는 원본을 받아서, FORM 안에서 바꾸면 밖의 변수도 바로 바뀌어요.'),
     ],
@@ -168,13 +169,14 @@ START-OF-SELECTION.
     'title': '데이터 읽고 인터널 테이블로 처리하기',
     'lead': 'DB에서 필요한 줄을 한 번에 인터널 테이블로 읽고, 그 안에서 한 줄씩 꺼내 처리해요.',
     'blocks': [
-      ('ol', [
+      ('p', '읽고 → 정렬하고 → 한 줄씩 처리하는 순서가 기본이에요. 필요하면 한 줄만 찾거나 줄을 추가해요.'),
+      ('ul', [
         '[[SELECT]] … <code>INTO TABLE</code>: 조건에 맞는 줄을 한 번에 읽어요. sy-subrc가 0이면 1줄 이상, 4면 없음이에요. 읽은 줄 수는 sy-dbcnt예요.',
         '[[SORT itab]]: 보여 줄 순서로 정렬해요.',
         '[[LOOP AT itab]] … <code>INTO</code>: 한 줄씩 구조체 변수에 복사해 꺼내요.',
         '[[MODIFY itab]]: 구조체 변수에서 바꾼 값을 그 줄에 다시 반영해요.',
         '[[READ TABLE itab]]: 줄 하나만 찾아 꺼내요.',
-        '[[APPEND]]: 맨 끝에 줄을 더해요.',
+        '[[APPEND]]: 맨 끝에 줄을 추가해요.',
       ]),
       ('code', """DATA gt_info TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.
 
@@ -190,11 +192,11 @@ WRITE: / sy-dbcnt.         " 읽은 줄 수
 SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
       ('h', '꺼내고, 바꾸고, 반영하기'),
       ('fig', 'fig7'),
-      ('p', 'LOOP에서 꺼낸 구조체 변수는 복사본이에요. MODIFY를 해야 테이블의 그 줄이 바뀌어요. 그림의 gt_info는 CARRID, CONNID, CFLAG 필드가 있는 예시 구조예요.'),
+      ('p', '그림의 gt_info는 CARRID, CONNID, CFLAG 필드가 있는 예시 구조예요. CFLAG는 취소 표시(X)를 담는 필드로 가정했어요.'),
       ('h', '찾기와 더하기'),
       ('fig', 'fig8'),
       ('fig', 'fig6'),
-      ('ver', '그림 속 문장(LOOP AT … INTO, MODIFY … FROM, READ TABLE … WITH KEY, APPEND … TO)은 7.58에서도 그대로 써요. 7.40부터는 <code>INTO DATA(gs_info)</code> 인라인 선언, 테이블 식 <code>gt_info[ carrid = \'AA\' ]</code>도 쓸 수 있어요.'),
+      ('ver', '그림에 쓴 문장(LOOP AT … INTO, MODIFY … FROM, READ TABLE … WITH KEY, APPEND … TO)은 7.58에서도 그대로 써요. 7.40부터는 <code>INTO DATA(gs_info)</code> 인라인 선언, 테이블 식 <code>gt_info[ carrid = \'AA\' ]</code>도 쓸 수 있어요.'),
     ],
   },
   {
@@ -225,7 +227,7 @@ SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
         'IMP: 화면에 이미 입력된 값을 받아 검색 조건으로 써요.',
         'EXP: 목록에서 고른 줄의 값을 화면 입력 칸에 돌려줘요.',
       ]),
-      ('p', '입력 칸([[PARAMETERS]])에 붙이는 방법은 Data Element나 Structure 필드에 연결하는 방식이 기본이에요. <code>MATCHCODE OBJECT</code>로 직접 붙일 수도 있지만 수업에서는 권하지 않았어요.'),
+      ('p', '수업에서는 Structure 필드에 Search Help를 연결하는 방식을 많이 썼어요. Data Element에도 연결할 수 있어요. [[PARAMETERS]]에 <code>MATCHCODE OBJECT</code>로 직접 붙일 수도 있지만, 권하지 않는 방식이라고 했어요.'),
     ],
   },
 ]

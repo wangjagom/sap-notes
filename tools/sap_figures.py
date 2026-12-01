@@ -27,7 +27,13 @@ class Fig:
     def text(self, x, y, s, kind=CODE):
         self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" {kind}>{e(s)}</text>')
 
+    @staticmethod
+    def _tw(s):
+        """11px 설명 글자의 폭을 넉넉하게 어림해요."""
+        return sum(11 if ("가" <= c <= "힣" or c in "①②③→") else 3 if c == " " else 7.5 if c.isupper() else 6 for c in s)
+
     def label(self, x, y, s):
+        assert x + self._tw(s) <= self.width - 4, ("label overflow", s, x + self._tw(s), self.width)
         self.text(x, y + 4, s, LABEL)
 
     def conn(self, x, y1, y2):
@@ -189,11 +195,11 @@ def build():
     f.conn(b["cx"], b["sbot"], lw["top"])
     x, y = src(b, 4); ly = lw["top"] + 12
     f.arrow([(x, y), (30, y), (30, ly), (52, ly)])
-    f.label(296, b["L"][4]["y"], "RETURN: 아래 문장을 건너뜀")
-    f.label(296, b["L"][6]["y"], "데이터가 있을 때만 실행")
+    f.label(296, b["L"][4]["y"], "아래 문장을 건너뛰어요")
+    f.label(296, b["L"][6]["y"], "데이터가 있을 때만 실행돼요")
     f.label(296, ly, "출력 화면")
-    FIGS["fig2"] = (f.svg("START-OF-SELECTION에서 데이터가 없으면 MESSAGE 다음 RETURN으로 아래 WRITE를 건너뛰고 출력 화면으로 가요"),
-                    "그림 2. START-OF-SELECTION에서 RETURN하면 아래 문장을 건너뛰고 출력 화면이 떠요.")
+    FIGS["fig2"] = (f.svg("START-OF-SELECTION에서 읽은 데이터가 없으면 MESSAGE 다음 RETURN을 실행해서, 아래 WRITE를 건너뛰고 출력 화면으로 가요"),
+                    "그림 2. START-OF-SELECTION에서 RETURN을 실행하면 아래 문장을 건너뛰고 출력 화면이 떠요.")
 
     # ---- 그림 3: EXIT inside LOOP ----
     f = Fig("EXIT statement", 470)
@@ -201,10 +207,10 @@ def build():
                    "  ENDLOOP.", "  WRITE ...", "  ..."])
     x, y = src(b, 3); tx, ty = tip(b, 6)
     f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
-    f.label(296, b["L"][3]["y"], "EXIT: LOOP만 끝냄")
-    f.label(296, b["L"][6]["y"], "ENDLOOP 다음 문장부터 계속")
-    FIGS["fig3"] = (f.svg("LOOP 안의 EXIT는 반복만 끝내고 ENDLOOP 다음 문장부터 계속 실행해요"),
-                    "그림 3. LOOP 안의 EXIT는 반복만 끝내요. 구역은 계속 실행돼요.")
+    f.label(296, b["L"][3]["y"], "EXIT: LOOP만 끝내요")
+    f.label(296, b["L"][6]["y"], "ENDLOOP 다음 문장으로 가요")
+    FIGS["fig3"] = (f.svg("LOOP 안의 EXIT는 반복만 끝내고, ENDLOOP 다음 문장부터 계속 실행해요"),
+                    "그림 3. LOOP 안의 EXIT는 반복만 끝내요. ENDLOOP 다음 문장부터는 계속 실행돼요.")
 
     # ---- 그림 4: PERFORM / FORM ----
     f = Fig("PERFORM statement", 470)
@@ -221,10 +227,10 @@ def build():
     x, y = src(fb, 4); tx, ty = tip(c, 0)
     f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
     LX = 47 + W4 + SH + 14
-    f.label(LX, a["L"][1]["y"], "FORM으로 들어감")
-    f.label(LX, fb["L"][0]["y"], "gv_a, gv_b 값을 받음")
+    f.label(LX, a["L"][1]["y"], "FORM으로 들어가요")
+    f.label(LX, fb["L"][0]["y"], "gv_a, gv_b 값을 받아요")
     f.label(LX, fb["L"][4]["y"], "cv_result → gv_result")
-    f.label(LX, c["L"][0]["y"], "PERFORM 다음 줄로")
+    f.label(LX, c["L"][0]["y"], "다음 줄로 돌아가요")
     FIGS["fig4"] = (f.svg("PERFORM으로 FORM cal에 들어가 gv_a, gv_b 값을 받고, ENDFORM에서 cv_result 값이 gv_result에 반영된 뒤 PERFORM 다음 줄로 돌아와요"),
                     "그림 4. PERFORM은 FORM을 실행하고 다음 줄로 돌아와요. CHANGING 값은 ENDFORM에서 밖의 변수에 반영돼요.")
 
@@ -240,12 +246,12 @@ def build():
     f.conn(ats["cx"], sos["sbot"], lw["top"])
     x, y = src(ats, 2); f.arrow([(x, y), (30, y), (30, sel["top"] + 40), (52, sel["top"] + 40)])
     x, y = src(sos, 4); f.arrow([(x, y), (16, y), (16, sel["top"] + 12), (52, sel["top"] + 12)])
-    f.label(296, ats["L"][2]["y"], "E: 입력 화면에 머묾")
-    f.label(296, sos["L"][4]["y"], "입력 화면으로 돌아감")
+    f.label(296, ats["L"][2]["y"], "E: 입력 화면에 머물러요")
+    f.label(296, sos["L"][4]["y"], "입력 화면으로 돌아가요")
     f.label(296, sel["top"] + 12, "입력 화면")
     f.label(296, lw["top"] + 12, "출력 화면")
-    FIGS["fig5"] = (f.svg("AT SELECTION-SCREEN의 E 메시지는 입력 화면에 머물고, START-OF-SELECTION에서 S 메시지를 DISPLAY LIKE 'E'로 띄우고 LEAVE LIST-PROCESSING하면 출력 화면 없이 입력 화면으로 돌아가요"),
-                    "그림 5. 입력 검사의 E는 입력 화면에 머물러요. 본 처리에서는 S + DISPLAY LIKE 'E' 뒤 LEAVE LIST-PROCESSING으로 돌아가요.")
+    FIGS["fig5"] = (f.svg("AT SELECTION-SCREEN의 E 메시지는 입력 화면에 머물고, START-OF-SELECTION에서 S 메시지를 DISPLAY LIKE 'E'로 띄운 뒤 LEAVE LIST-PROCESSING을 실행하면 출력 화면 없이 입력 화면으로 돌아가요"),
+                    "그림 5. 입력 검사에서 E 메시지를 내면 입력 화면에 머물러요. 본 처리에서는 S 메시지(DISPLAY LIKE 'E')를 띄운 뒤 LEAVE LIST-PROCESSING을 실행해서 입력 화면으로 돌아가요.")
 
     # ---- 그림 6: APPEND ----
     f = Fig("APPEND statement", 420)
@@ -256,9 +262,9 @@ def build():
     f.arrow([(47, gs["ry"][0]), (30, gs["ry"][0]), (30, gt["ry"][2]), (47, gt["ry"][2])])
     f.label(200, gs["ry"][0], "구조체 변수 (한 줄)")
     f.label(200, gt["ry"][0], "인터널 테이블")
-    f.label(200, gt["ry"][2], "APPEND: 맨 끝 줄에 복사")
-    FIGS["fig6"] = (f.svg("구조체 변수 gs_info에 값을 채우고 APPEND하면 그 내용이 인터널 테이블 gt_info의 맨 끝 줄로 복사돼요"),
-                    "그림 6. APPEND는 구조체 변수의 내용을 인터널 테이블 맨 끝 줄로 복사해요.")
+    f.label(200, gt["ry"][2], "APPEND: 맨 끝 줄에 복사해요")
+    FIGS["fig6"] = (f.svg("구조체 변수 gs_info에 값을 채우고 APPEND를 실행하면 그 내용이 인터널 테이블 gt_info의 맨 끝 줄에 복사돼요"),
+                    "그림 6. APPEND는 구조체 변수의 내용을 인터널 테이블 맨 끝 줄에 복사해요.")
 
     # ---- 그림 7: LOOP AT INTO / MODIFY ----
     f = Fig("LOOP AT / MODIFY", 470)
@@ -271,11 +277,11 @@ def build():
     RX = 47 + gt["w"]
     f.arrow([(RX, g0), (300, g0), (300, r0), (RX, r0)])
     f.label(312, r0, "지금 LOOP가 처리하는 줄")
-    f.label(312, b["L"][0]["y"], "① 그 줄을 gs_info로 복사")
-    f.label(312, b["L"][1]["y"], "② gs_info만 바뀜")
-    f.label(312, b["L"][2]["y"], "③ 바꾼 값을 그 줄에 반영")
-    FIGS["fig7"] = (f.svg("LOOP AT INTO로 gt_info의 지금 줄을 gs_info에 복사하고, gs_info의 값을 바꾼 뒤 MODIFY로 그 줄에 다시 반영해요"),
-                    "그림 7. LOOP에서 꺼낸 gs_info는 복사본이에요. MODIFY를 해야 테이블의 그 줄이 바뀌어요.")
+    f.label(312, b["L"][0]["y"], "① 그 줄을 gs_info에 복사해요")
+    f.label(312, b["L"][1]["y"], "② gs_info만 바뀌어요")
+    f.label(312, b["L"][2]["y"], "③ 바꾼 값을 그 줄에 반영해요")
+    FIGS["fig7"] = (f.svg("LOOP AT … INTO로 gt_info의 지금 줄을 gs_info에 복사하고, gs_info의 값을 바꾼 뒤 MODIFY로 그 줄에 다시 반영해요"),
+                    "그림 7. LOOP에서 꺼낸 gs_info는 복사본이에요. MODIFY를 실행해야 테이블의 그 줄이 바뀌어요.")
 
     # ---- 그림 8: READ TABLE ... WITH KEY ----
     f = Fig("READ TABLE ... WITH KEY", 470)
@@ -285,7 +291,7 @@ def build():
     f.arrow([(47, gt["ry"][1]), (30, gt["ry"][1]), (30, gs["ry"][0]), (47, gs["ry"][0])])
     f.label(200, gt["ry"][1], "조건에 맞는 첫 줄 (2번째 줄)")
     f.label(200, gs["ry"][0], "sy-subrc = 0, sy-tabix = 2")
-    FIGS["fig8"] = (f.svg("READ TABLE WITH KEY는 gt_info에서 carrid AA, connid 0017인 첫 줄을 찾아 gs_info에 담고, sy-subrc는 0, sy-tabix는 2가 돼요"),
+    FIGS["fig8"] = (f.svg("READ TABLE … WITH KEY는 gt_info에서 carrid가 AA, connid가 0017인 첫 줄을 찾아 gs_info에 담아요. 이때 sy-subrc는 0, sy-tabix는 2예요"),
                     "그림 8. READ TABLE … WITH KEY는 조건에 맞는 첫 줄 하나를 구조체 변수에 담아요.")
 
     # ---- 그림 9: INNER JOIN vs LEFT OUTER JOIN ----
@@ -302,11 +308,11 @@ def build():
     r2 = f.grid(47, b2["sbot"] + 24, "", RC, [["AA", "American Airlines", "0017"], ["AA", "American Airlines", "0064"],
                                             ["LH", "Lufthansa", "0400"], ["SQ", "Singapore Airlines", ""]], hl=(3,))
     f.conn(b2["cx"], b2["sbot"], r2["top"])
-    f.label(300, b1["L"][1]["y"], "양쪽에 짝이 있는 줄만")
-    f.label(316, r1["ry"][2], "노선 없는 SQ는 빠짐")
-    f.label(300, b2["L"][1]["y"], "왼쪽(scarr) 줄은 다")
-    f.label(316, r2["ry"][3], "짝이 없으면 빈 값")
-    FIGS["fig9"] = (f.svg("scarr와 spfli를 INNER JOIN하면 노선이 없는 SQ는 빠지고, LEFT OUTER JOIN하면 SQ도 나오고 CONNID는 빈 값이에요"),
+    f.label(300, b1["L"][1]["y"], "양쪽에 짝이 있는 줄만 나와요")
+    f.label(316, r1["ry"][2], "노선 없는 SQ는 빠져요")
+    f.label(300, b2["L"][1]["y"], "왼쪽(scarr) 줄은 모두 나와요")
+    f.label(316, r2["ry"][3], "짝이 없으면 빈 값이에요")
+    FIGS["fig9"] = (f.svg("scarr와 spfli를 INNER JOIN으로 이으면 노선이 없는 SQ는 빠지고, LEFT OUTER JOIN으로 이으면 SQ도 나오며 CONNID는 빈 값이에요"),
                     "그림 9. 같은 데이터로 본 INNER JOIN과 LEFT OUTER JOIN 결과예요. 데이터는 설명용 예시예요.")
 
     # ---- 그림 10: Search Help IMP / EXP ----
@@ -326,13 +332,13 @@ def build():
     # EXP: chosen row -> screen CONNID (right side)
     RX = lg["x"] + lg["w"]
     f.arrow([(RX, lg["ry"][1]), (292, lg["ry"][1]), (292, scr["fy"][1]), (x0 + w + 1, scr["fy"][1])])
-    f.label(304, scr["fy"][1], "고른 값이 들어감")
-    f.label(304, cond_y, "IMP: 화면 값을 조건으로")
-    f.label(304, lg["ry"][1], "EXP: 고른 줄의 값을 화면으로")
+    f.label(304, scr["fy"][1], "고른 값이 들어가요")
+    f.label(304, cond_y, "IMP: 화면 값이 조건이 돼요")
+    f.label(304, lg["ry"][1], "EXP: 고른 줄의 값을 돌려줘요")
     f.label(304, scr["fy"][0], "입력 화면")
     f.label(304, top + 140, "값 목록(F4)")
     FIGS["fig10"] = (f.svg("화면에 입력된 CARRID 값이 IMP로 값 목록의 검색 조건이 되고, 목록에서 고른 줄의 CONNID가 EXP로 화면 입력 칸에 들어가요"),
-                     "그림 10. IMP는 화면 → 값 목록, EXP는 값 목록 → 화면으로 값이 가요.")
+                     "그림 10. IMP는 화면에 입력된 값이 값 목록으로, EXP는 목록에서 고른 값이 화면으로 가요.")
 
     return FIGS
 
@@ -360,14 +366,14 @@ def build_dict():
     x, y = src(ats, 2); f.arrow([(x, y), (30, y), (30, ty), (47, ty)])
     ly = lw["top"] + 60
     f.arrow([(271, ly), (300, ly), (300, ty), (286, ty)])
-    f.label(312, ld["L"][0]["y"], "불러올 때 한 번")
-    f.label(312, ini["L"][0]["y"], "선택 화면 전에 한 번")
-    f.label(312, ty, "선택 화면을 띄울 때마다")
+    f.label(312, ld["L"][0]["y"], "불러올 때 한 번 실행돼요")
+    f.label(312, ini["L"][0]["y"], "선택 화면 전에 한 번 실행돼요")
+    f.label(312, ty, "선택 화면 직전마다 실행돼요")
     f.label(312, sel["top"] + 64, "선택 화면, 실행(F8)")
-    f.label(312, ats["L"][2]["y"], "E: 선택 화면을 다시 띄움")
-    f.label(312, sos["L"][0]["y"], "검사를 통과하면 본 처리")
+    f.label(312, ats["L"][2]["y"], "E: 선택 화면이 다시 떠요")
+    f.label(312, sos["L"][0]["y"], "검사를 통과하면 실행돼요")
     f.label(312, ly, "뒤로(F3): 선택 화면으로")
-    F["ev"] = (f.svg("실행 프로그램은 LOAD-OF-PROGRAM, INITIALIZATION, AT SELECTION-SCREEN OUTPUT, 선택 화면, AT SELECTION-SCREEN, START-OF-SELECTION, 리스트 화면 순서로 돌아가요. E 메시지나 리스트에서 뒤로(F3)를 누르면 선택 화면을 다시 띄워요"),
+    F["ev"] = (f.svg("실행 프로그램은 LOAD-OF-PROGRAM, INITIALIZATION, AT SELECTION-SCREEN OUTPUT, 선택 화면, AT SELECTION-SCREEN, START-OF-SELECTION, 리스트 화면 순서로 돌아가요. E 메시지를 내거나 리스트에서 뒤로(F3)를 누르면 선택 화면이 다시 떠요"),
                "실행 프로그램(REPORT)의 이벤트 순서예요. 코드에 적은 순서와 상관없이 이 순서로 실행돼요.")
 
     # ---- EXIT: 이벤트 블록 ----
@@ -383,7 +389,7 @@ def build_dict():
     x, y = src(sos, 2); ly = lw["top"] + 12; f.arrow([(x, y), (16, y), (16, ly), (52, ly)])
     x, y = src(eos, 2); f.arrow([(x, y), (16, y)], head=False)
     F["exit_ev"] = (f.svg("INITIALIZATION의 EXIT는 선택 화면으로, AT SELECTION-SCREEN의 EXIT는 START-OF-SELECTION으로, START-OF-SELECTION과 END-OF-SELECTION의 EXIT는 리스트 화면으로 이어져요"),
-                    "이벤트 블록에서 반복문 밖의 EXIT 뒤에 실행되는 곳이에요. START-OF-SELECTION의 EXIT 뒤에는 END-OF-SELECTION이 실행되지 않아요.")
+                    "반복문 밖의 EXIT 뒤에 이어지는 곳이에요. START-OF-SELECTION의 EXIT 뒤에는 END-OF-SELECTION이 실행되지 않아요.")
 
     # ---- STOP ----
     f = Fig("STOP statement", 300)
@@ -408,11 +414,11 @@ def build_dict():
     f.conn(a["cx"], b["sbot"], c["top"])
     x, y = src(b, 3); tx, ty = tip(c, 0); f.arrow([(x, y), (16, y), (16, ty), (tx, ty)])
     x, y = src(b, 5); tx, ty = tip(b, 8); f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
-    f.label(296, b["L"][3]["y"], "RETURN: 메서드 전체를 끝냄")
-    f.label(296, b["L"][5]["y"], "EXIT: DO 반복문만 끝냄")
+    f.label(296, b["L"][3]["y"], "RETURN: 메서드 전체를 끝내요")
+    f.label(296, b["L"][5]["y"], "EXIT: DO 반복문만 끝내요")
     f.label(296, b["L"][8]["y"], "ENDDO 다음 문장")
-    f.label(296, c["L"][0]["y"], "호출한 문장의 다음 문장")
-    F["ret_meth"] = (f.svg("메서드 안 DO 반복문에서 EXIT는 ENDDO 다음 문장으로 가고, RETURN은 메서드를 끝내고 호출한 문장의 다음 문장으로 가요"),
+    f.label(296, c["L"][0]["y"], "호출한 문장 바로 다음")
+    F["ret_meth"] = (f.svg("메서드 안 DO 반복문에서 EXIT는 ENDDO 다음 문장으로 가고, RETURN은 메서드를 끝내고 호출한 문장 바로 다음으로 가요"),
                      "반복문 안이어도 RETURN은 처리 블록(메서드) 전체를 끝내요. EXIT는 반복문만 끝내요.")
 
     # ---- METHOD call (7.58 style) ----
@@ -424,10 +430,10 @@ def build_dict():
     f.conn(a["cx"], b["sbot"], c["top"])
     x, y = src(a, 1); ty = b["L"][0]["y"]; f.arrow([(x, y), (30, y), (30, ty), (47, ty)])
     x, y = src(b, 2); tx, ty = tip(c, 0); f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
-    f.label(296, a["L"][1]["y"], "메서드로 들어감")
-    f.label(296, b["L"][0]["y"], "iv_a, iv_b 값을 받음")
+    f.label(296, a["L"][1]["y"], "메서드로 들어가요")
+    f.label(296, b["L"][0]["y"], "iv_a, iv_b 값을 받아요")
     f.label(296, b["L"][2]["y"], "rv_sum → gv_sum")
-    f.label(296, c["L"][0]["y"], "호출한 문장의 다음 문장")
-    F["meth"] = (f.svg("lcl_calc=>add를 부르면 METHOD add로 들어가 iv_a, iv_b 값을 받고, ENDMETHOD에서 rv_sum 값이 gv_sum에 들어간 뒤 다음 문장으로 가요"),
+    f.label(296, c["L"][0]["y"], "호출한 문장 바로 다음")
+    F["meth"] = (f.svg("lcl_calc=>add를 호출하면 METHOD add로 들어가 iv_a, iv_b 값을 받아요. ENDMETHOD에서 rv_sum 값이 gv_sum에 들어간 뒤 호출한 문장 바로 다음으로 가요"),
                  "메서드 호출 흐름이에요. RETURNING 값은 메서드가 끝날 때 호출한 쪽 변수에 들어가요.")
     return F
