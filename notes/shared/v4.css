@@ -339,3 +339,6 @@ body.core figure.shot.extra { display: none; }
 .nav-dict:hover { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
 .dict-link { margin: 12px 0 0; font-size: 14.5px; color: var(--ink-2); }
 @media (max-width: 1023px) { .nav-dict { margin: 0 0 12px; } }
+
+/* SAP Library 모양 SVG 그림 */
+.shot.svgfig svg { display: block; max-width: 100%; height: auto; background: #fff; }
