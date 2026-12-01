@@ -9,6 +9,19 @@ src = open(B + 'dict-src.html', encoding='utf-8').read()
 
 # 데이터 + 데이터 준비(정렬, id, 검색용 비슷한 말)까지
 data = src[src.index('const CATS'): src.index('// ---------- 도우미')]
+
+# 흐름으로 보기 + 그림 (tools/sap_figures.py, notes/abap/dict_flows.py)
+import sys, json
+sys.path.insert(0, B + '../../tools'); sys.path.insert(0, B)
+from sap_figures import build_dict
+from dict_flows import FLOWS, KWFIG
+_figs = build_dict()
+_used = {b[1] for f in FLOWS for b in f['blocks'] if b[0] == 'fig'} | {x for v in KWFIG.values() for x in v}
+_js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+import re as _re
+data += '\nconst FIGS = ' + _js({k: [_figs[k][0], _re.sub(r'^그림 \d+\. ', '', _figs[k][1])] for k in sorted(_used)}) + ';\n'
+data += 'const FLOWS = ' + _js(FLOWS) + ';\n'
+data += 'const KWFIG = ' + _js(KWFIG) + ';\n'
 kwre = re.search(r'^const KW = .*$', src, re.M).group(0)
 
 css = '''
@@ -50,6 +63,16 @@ h1.kwh { font-family: var(--font-mono); font-size: 34px; letter-spacing: -0.02em
 .pager a.next { text-align: right; margin-left: auto; }
 .pager a:hover b { color: var(--accent-ink); }
 .cat-list td:first-child a { text-decoration: none; }
+/* ---- 흐름으로 보기 ---- */
+.tree .k-link.flow { font-family: inherit; font-size: 13.5px; }
+.note-box.ver { background: #eef6ff; color: #1e3a5f; }
+.flow-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.flow-list a { display: block; padding: 10px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: var(--ink); }
+.flow-list a:hover { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.flow-list b { display: block; font-weight: 600; }
+.flow-list span { display: block; font-size: 14px; color: var(--muted); }
+.shot.svgfig { margin: 14px 0 8px; }
+.links.flows a { font-family: inherit; }
 '''
 
 markup = '''<header class="topbar">
@@ -130,7 +153,8 @@ function search(q){
 let current = null;
 function renderTree(){
   const hide = $('hide-obs').checked;
-  $('tree').innerHTML = catOrder.map(c => {
+  $('tree').innerHTML = '<p class="grp-head">흐름으로 보기<span class="n">' + FLOWS.length + '</span></p><ul class="tree">' + FLOWS.map(f =>
+    '<li><a class="k-link flow' + (current === f.id ? ' on' : '') + '" href="#' + f.id + '"><span class="t">' + esc(f.title) + '</span></a></li>').join('') + '</ul>' + catOrder.map(c => {
     const list = entries.filter(e => e.c === c && (!hide || !e.o));
     if (!list.length) return '';
     return '<p class="grp-head">' + CATS[c] + '<span class="n">' + list.length + '</span></p><ul class="tree">' + list.map(e =>
@@ -139,13 +163,16 @@ function renderTree(){
   }).join('');
 }
 function renderResults(){
-  const raw = $('nav-q').value.trim(), r = search(raw);
-  if (!r){ $('results').hidden = true; $('tree').hidden = false; return; }
+  const raw = $('nav-q').value.trim(), r0 = search(raw);
+  if (!r0){ $('results').hidden = true; $('tree').hidden = false; return; }
+  const ql = raw.toLowerCase();
+  const fr = FLOWS.filter(f => (f.title + ' ' + f.lead).toLowerCase().includes(ql)).map(f => ({id: f.id, k: f.title, c: null, flow: true, d: f.lead.replace(/\[\[|\]\]/g, '')}));
+  const r = fr.concat(r0);
   $('tree').hidden = true; $('results').hidden = false; nav.scrollTop = 0;
   if (!r.length){ $('results').innerHTML = '<li class="empty">맞는 키워드가 없어요. 영어 키워드(예: READ)나 한국어 뜻(예: 읽기)으로 찾아봐요.</li>'; return; }
   $('results').innerHTML = r.map(e => {
     const d = e.d.length > 70 ? e.d.slice(0, 70) + '…' : e.d;
-    return '<li><a href="#' + e.id + '"><span class="r-name">' + hl(e.k, raw) + '</span><span class="r-ch">' + CATS[e.c] + (e.o ? ' · 옛 문법' : '') + '</span><span class="r-desc">' + esc(d) + '</span></a></li>';
+    return '<li><a href="#' + e.id + '"><span class="r-name">' + hl(e.k, raw) + '</span><span class="r-ch">' + (e.flow ? '흐름으로 보기' : CATS[e.c]) + (e.o ? ' · 옛 문법' : '') + '</span><span class="r-desc">' + esc(d) + '</span></a></li>';
   }).join('');
 }
 
@@ -161,6 +188,8 @@ function renderHome(){
   let h = '<header class="masthead"><p class="kicker">SAP CODE 부트캠프 수업 노트</p><h1>ABAP 7.58 키워드 사전</h1>' +
     '<p class="sub">키워드 ' + entries.length + '개를 한국어로 정리했어요. 왼쪽 목록이나 검색에서 고르면 그 키워드만 열려요.</p>' +
     '<p class="meta"><span>SAP S/4HANA 2023</span><span>ABAP 7.58</span><span>핵심 ' + core.length + '개</span><span>구·신 문법 비교 ' + verList.length + '개</span><span>쓰지 말 것 ' + entries.filter(e => e.o).length + '개</span></p></header>';
+  h += '<h3>흐름으로 보기</h3><p>키워드가 실제로 어떤 순서로 실행되고 값이 어디로 가는지 그림으로 정리했어요. 모두 ABAP 7.58 기준이에요.</p><ul class="flow-list">' +
+    FLOWS.map(f => '<li><a href="#' + f.id + '"><b>' + esc(f.title) + '</b><span>' + esc(f.lead.replace(/\[\[|\]\]/g, '')) + '</span></a></li>').join('') + '</ul>';
   h += '<h3>자주 쓰는 핵심 키워드</h3><p>수업에서 자주 쓰는 키워드예요. 옵션 표와 주의할 점이 가장 자세해요.</p><ul class="links">' + core.map(link).join('') + '</ul>';
   h += '<h3>구문법과 신문법 비교</h3><p>수업에서는 구문법(7.40 이전 형태)을 기본으로 써요. 키워드 페이지의 "코드 예"는 구문법으로 먼저 열리고, 위 전환 버튼으로 신문법(7.40 이후 형태)을 볼 수 있어요. 한 번 고른 쪽은 다른 페이지에도 그대로 적용돼요.</p><ul class="links">' + verList.map(link).join('') + '</ul>';
   h += '<h3>분류별로 보기</h3>' + tableWrap(['분류', '키워드 예', '개수'], catOrder.filter(c => counts[c]).map(c => {
@@ -196,6 +225,9 @@ function renderEntry(e){
       pane('old', vr.o, vr.od) + pane('new', vr.n, vr.nd);
   }
   if (e.s) h += '<h3>' + (vr ? '기본 형태 (원문 기준)' : '기본 형태') + '</h3>' + code(e.s);
+  if (KWFIG[e.k]) h += '<h3>그림</h3>' + KWFIG[e.k].map(figHtml).join('');
+  const fl = flowsFor(e.k);
+  if (fl.length) h += '<h3>흐름으로 보기</h3><ul class="links flows">' + fl.map(f => '<li><a href="#' + f.id + '">' + esc(f.title) + '</a></li>').join('') + '</ul>';
   if (e.a) h += '<h3>' + (e.o ? '대신 쓸 것' : '함께 알아 두기') + '</h3><p class="note-box info">' + esc(e.a) + '</p>';
   if (det){
     if (det.order) h += '<h3>순서</h3><p class="note-box order"><b>순서 중요</b>' + esc(det.order) + '</p>';
@@ -215,19 +247,47 @@ function renderEntry(e){
   $('page').innerHTML = h;
 }
 
+// ---------- 흐름으로 보기 ----------
+const byKey = Object.fromEntries(entries.map(e => [e.k, e]));
+const flowById = Object.fromEntries(FLOWS.map(f => [f.id, f]));
+const kwl = t => t.replace(/\[\[([^\]]+)\]\]/g, (m, k) => byKey[k] ? '<a href="#' + byKey[k].id + '"><code>' + esc(k) + '</code></a>' : '<code>' + esc(k) + '</code>');
+const figHtml = id => FIGS[id] ? '<figure class="shot svgfig">' + FIGS[id][0] + '<figcaption>' + esc(FIGS[id][1]) + '</figcaption></figure>' : '';
+const flowsFor = k => FLOWS.filter(f => JSON.stringify(f.blocks).includes('[[' + k + ']]') || f.lead.includes('[[' + k + ']]'));
+function renderFlow(f){
+  document.title = f.title + ' · ABAP 7.58 키워드 사전';
+  $('tb-cur').textContent = f.title;
+  let h = '<header class="masthead"><p class="kicker">흐름으로 보기 · ABAP 7.58 기준</p><h1>' + esc(f.title) + '</h1><p class="sub">' + kwl(f.lead) + '</p></header>';
+  f.blocks.forEach(b => {
+    const [t, a, c] = b;
+    if (t === 'p') h += '<p>' + kwl(a) + '</p>';
+    else if (t === 'h') h += '<h3>' + esc(a) + '</h3>';
+    else if (t === 'fig') h += figHtml(a);
+    else if (t === 'code') h += code(a, c);
+    else if (t === 'ol' || t === 'ul') h += '<' + t + '>' + a.map(x => '<li>' + kwl(x) + '</li>').join('') + '</' + t + '>';
+    else if (t === 'table') h += tableWrap(a, c.map(r => r.map(kwl)));
+    else if (t === 'ver') h += '<p class="note-box ver"><b>7.58 기준</b>' + kwl(a) + '</p>';
+    else if (t === 'warn') h += '<p class="note-box order"><b>주의</b>' + kwl(a) + '</p>';
+  });
+  h += '<p class="foot">개인 학습용 자료예요. SAP의 공식 문서가 아니에요. 정확한 동작은 원문(ABAP Keyword Documentation 7.58)과 ABAP 편집기의 F1로 확인해요.</p>';
+  const pos = FLOWS.indexOf(f), prev = FLOWS[pos - 1], next = FLOWS[pos + 1];
+  h += '<nav class="pager" aria-label="이전·다음 흐름">' + (prev ? '<a class="prev" href="#' + prev.id + '"><span>← 이전 흐름</span><b>' + esc(prev.title) + '</b></a>' : '') +
+    (next ? '<a class="next" href="#' + next.id + '"><span>다음 흐름 →</span><b>' + esc(next.title) + '</b></a>' : '') + '</nav>';
+  $('page').innerHTML = h;
+}
 // ---------- 이동 ----------
 const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ''; } };
 function route(id){
-  const e = byId[id === undefined ? hashId() : id];
-  current = e ? e.id : null;
-  if (e) renderEntry(e); else renderHome();
+  const key = id === undefined ? hashId() : id;
+  const e = byId[key], fl = flowById[key];
+  current = e ? e.id : fl ? fl.id : null;
+  if (e) renderEntry(e); else if (fl) renderFlow(fl); else renderHome();
   renderTree();
   window.scrollTo(0, 0);
   const cur = $('tree').querySelector('.k-link.on');
   if (cur && !$('tree').hidden) cur.scrollIntoView({block: 'center'});
 }
 function navigate(id){
-  const target = byId[id] ? id : '';
+  const target = byId[id] || flowById[id] ? id : '';
   try { if (hashId() !== target) history.pushState({id: target}, '', target ? '#' + target : location.pathname + location.search); } catch (_) {}
   route(target);
 }
