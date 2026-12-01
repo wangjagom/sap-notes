@@ -667,6 +667,7 @@ dialog.figdlg::backdrop { background: rgba(0,0,0,.35); }
         <li><a href="#kw-12-1">View</a></li>
         <li><a href="#kw-12-2">Database View</a></li>
         <li><a href="#kw-12-3">Projection View</a></li>
+        <li><a href="#kw-12-9">Help View</a></li>
         <li><a href="#kw-12-4">Maintenance View</a></li>
         <li><a href="#kw-12-5">Access</a></li>
         <li><a href="#kw-12-6">관리 화면 만들기</a></li>
@@ -1874,7 +1875,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
       <p class="kw-desc">테이블 정보 중 화면에 필요한 필드만 골라 보여 주는 창이에요. 데이터를 따로 저장하지 않아요.</p>
       <p class="easy">테이블에는 필드가 많지만, 화면이나 업무에 필요한 건 그중 일부일 때가 많아요. View는 필요한 필드만 보이게 정의해 둔 것이라서, 데이터는 원래 테이블에 그대로 있고 View는 보는 방법만 정해요.</p>
       <p class="like">테이블이 창고라면, View는 필요한 칸만 보이게 뚫어 놓은 창문이에요.</p>
-      <p class="kw-sub">SE11에서 만들어요. 종류는 Database View, Projection View, Maintenance View 등이 있어요.</p>
+      <p class="kw-sub">SE11에서 만들어요. 종류는 Database View, Projection View, Help View, Maintenance View 등이 있어요.</p>
       <p class="warn">이미 데이터가 들어 있는 테이블은 함부로 다시 Activate하지 않아요(<a href="#kw-6-2">6장 활성화</a>).</p>
     </div></div>
     <div class="kw" id="kw-12-2"><div class="kw-name">Database View</div><div class="kw-body">
@@ -1892,7 +1893,16 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
     </div></div>
     <div class="kw" id="kw-12-3"><div class="kw-name">Projection View</div><div class="kw-body">
       <p class="kw-desc">테이블 하나에서 일부 필드만 보여 주는 View예요. 잘 만들지 않아요.</p>
-      <p class="easy">테이블 하나에서 보여 줄 필드만 고른 가장 단순한 View예요.</p>
+      <p class="easy">테이블 하나에서 보여 줄 필드만 고른 가장 단순한 View예요. 테이블은 하나만 쓰고 JOIN은 없어요. 필드가 많은 테이블에서 필요한 필드만 보이게 하거나, 쓰면 안 되는 필드를 가릴 때 써요. 데이터는 원래 테이블에 있고 View는 보는 필드만 정해요.</p>
+      <p class="kw-sub">Database View처럼 FROM에 View 이름을 적어서 테이블처럼 읽을 수 있어요. 읽는 필드가 이미 정해져 있어서, 프로그램에서 필드 목록을 직접 쓰는 것과 결과가 같아요. 그래서 일부러 만들 일은 거의 없어요.</p>
+      <p class="warn">Projection View는 테이블 하나만 쓰고 조건도 못 걸어요. 줄을 골라서 보여 주려면 Database View를 써요.</p>
+    </div></div>
+    <div class="kw" id="kw-12-9"><div class="kw-name">Help View</div><div class="kw-body">
+      <p class="kw-desc">Search Help가 값 목록(F4)을 만들 때 읽는 데이터를 정하는 View예요. 잘 만들지 않아요.</p>
+      <p class="easy">Search Help는 어떤 테이블에서 값을 가져올지 정해야 해요(<a href="#kw-13-1">13장 Search Help</a>). 테이블 하나로 부족해서 여러 테이블의 필드를 한 목록에 보여 줘야 할 때, 그 테이블들을 묶은 Help View를 읽는 방법으로 정해요. 예를 들어 항공사 코드는 SCARR에, 항공사 이름은 텍스트 테이블에 있을 때예요.</p>
+      <p class="kw-sub">외래 키로 연결된 테이블끼리만 묶을 수 있고, 양쪽에 짝이 있는 줄만 나와요(INNER JOIN과 같아요). 데이터는 따로 저장하지 않아요.</p>
+      <p class="warn">Help View는 Search Help에서 쓰려고 만드는 View예요. 프로그램의 SELECT에서 읽는 용도가 아니에요. 프로그램에서 여러 테이블을 읽을 때는 JOIN을 써요.</p>
+      <p class="kw-sub">Database View도 Search Help의 읽는 방법으로 쓸 수 있어서, 수업에서는 Help View를 따로 다루지 않았어요.</p>
     </div></div>
     <div class="kw" id="kw-12-4"><div class="kw-name">Maintenance View</div><div class="kw-body">
       <p class="kw-desc">사용자가 레코드를 입력·수정·삭제하며 관리하게 만드는 View예요.</p>
@@ -2035,6 +2045,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
       <tr><td><a href="#kw-11-3">gt_</a></td><td>글로벌 인터널 테이블(Table) 이름 앞에 붙여요. 예: <code>gt_info</code></td><td>11</td></tr>
       <tr><td><a href="#kw-3-5">gv_ gs_ gc_ pa_</a></td><td>이름 앞 접두어로 종류를 알려요.</td><td>3</td></tr>
       <tr><td><a href="#kw-9-7">gv_subrc</a></td><td>FORM 안 SELECT의 결과를 밖에서 확인하려고 CHANGING으로 돌려받는 변수예요.</td><td>9</td></tr>
+      <tr><td><a href="#kw-12-9">Help View</a></td><td>Search Help가 읽는 데이터를 정하는 View예요. 프로그램에서는 못 읽어요.</td><td>12</td></tr>
       <tr><td><a href="#kw-4-5">IF</a></td><td>조건이 맞을 때만 실행해요. ELSEIF, ELSE로 "아니면"을 이어요.</td><td>4</td></tr>
       <tr><td><a href="#kw-13-3">IMP · EXP</a></td><td>EXP는 고른 값을 입력 칸에 돌려주고, IMP는 입력된 값을 검색 조건으로 써요.</td><td>13</td></tr>
       <tr><td><a href="#kw-5-6">INITIALIZATION</a></td><td>입력 화면이 뜨기 전에 실행돼요. 오늘 날짜처럼 매번 바뀌는 기본값을 넣어요.</td><td>5</td></tr>
@@ -2058,7 +2069,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
       <tr><td><a href="#kw-11-19">MODIFY TABLE</a></td><td>LOOP 밖에서 키 값이 같은 줄을 찾아 바꿔요.</td><td>11</td></tr>
       <tr><td><a href="#kw-11-20">MODIFY … WHERE</a></td><td>조건에 맞는 모든 줄을 한 번에 바꿔요.</td><td>11</td></tr>
       <tr><td><a href="#kw-4-3">MOVE-CORRESPONDING</a></td><td>구조가 다른 구조체끼리 이름이 같은 필드만 골라 옮겨요.</td><td>4</td></tr>
-      <tr><td><a href="#kw-12-3">Projection View</a></td><td>테이블 하나의 일부 필드만 보여 주는 View예요.</td><td>12</td></tr>
+      <tr><td><a href="#kw-12-3">Projection View</a></td><td>테이블 하나의 일부 필드만 보여 주는 View예요. 조건은 못 걸어요.</td><td>12</td></tr>
       <tr><td><a href="#kw-13-1">Search Help</a></td><td>값 목록(F4)에서 고를 수 있는 목록을 정해 둔 객체예요.</td><td>13</td></tr>
       <tr><td><a href="#kw-11-18">SORT</a></td><td>인터널 테이블의 줄을 필드 값 순서로 정렬해요. 기본은 오름차순이에요.</td><td>11</td></tr>
       <tr><td><a href="#kw-12-1">View</a></td><td>테이블 정보 중 필요한 필드만 보여 주는 창이에요. 데이터를 저장하지 않아요.</td><td>12</td></tr>
@@ -2172,6 +2183,7 @@ MODIFY gt_info FROM gs_info TRANSPORTING carrname
   <div class="table-wrap"><table class="wrap-first">
     <thead><tr><th>날짜</th><th>바꾼 점</th></tr></thead>
     <tbody>
+      <tr><td>2026-12-01</td><td>12장에 Help View 카드를 새로 넣고 Projection View 설명을 늘렸어요. 어색한 문장도 다듬었어요. 부록 A 찾아보기에 Help View를 넣었어요.</td></tr>
       <tr><td>2026-11-27 (2차)</td><td>부록 E "이름 짓기 규칙"을 새로 넣었어요. 확인할 메모를 정리했어요: 5장 spfli-carrid를 쓰는 이유, 6장 필드 순서와 현업 테이블 Activate 주의, 11장 Table Type은 프로젝트에서 거의 안 만듦, 12장 View를 고른 이유와 Table Maintenance Generator.</td></tr>
       <tr><td>2026-11-27</td><td>12장 View와 JOIN(Database·Projection·Maintenance View, Access, 관리 화면, INNER JOIN, LEFT OUTER JOIN), 13장 Search Help(LPOS·SPOS, IMP·EXP, MATCHCODE OBJECT)를 새로 넣었어요. 11장에 SORT, MODIFY TABLE, READ TABLE INDEX 1을, 6장 Structure에 Structure·Table Type 넣기를, 7장 외래 키에 "여러 개 쪽에 둔다"를, 10장 텍스트 테이블에 번역 필드 옮기기를 넣었어요.</td></tr>
       <tr><td>2026-11-23 (2차)</td><td>11장에 Table Type, "한 번에 읽고 안에서 찾기"에 실시간 값은 LOOP 안 SELECT SINGLE을 넣었어요. 9장에 인터널 테이블 넘기기(Call by Reference), 프로그램 복사(인클루드 같이 복사)를 넣었어요.</td></tr>
