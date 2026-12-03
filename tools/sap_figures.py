@@ -3,7 +3,7 @@
 ABAP 노트(그림 2~10)와 키워드 사전(흐름 그림)이 같이 써요.
 사용: from sap_figures import build; figs = build()  # {id: (svg, caption)}
 """
-import html, json, os
+import html, json, os, re
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 CODE = 'font-family="Courier New, Courier, monospace" font-size="12" font-weight="bold" fill="#000"'
@@ -12,6 +12,7 @@ TITLE = 'font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="
 LABEL = 'font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000"'
 SH, LH, PAD, CW, GAP = 5, 16, 16, 7.2, 20
 FILL = "#99CCFF"
+MODE = "narrow"   # "wide": 선 왼쪽 설명을 왼쪽에 쓰는 넓은 그림
 AH = 7
 RH = 18   # grid row height
 e = html.escape
@@ -20,6 +21,7 @@ e = html.escape
 class Fig:
     def __init__(self, title, width):
         self.p, self.title, self.width, self.maxy = [], title, width, 0
+        self.rx, self.lo, self.nal = 0, 47, 0   # 그린 내용의 오른쪽 끝, 왼쪽 끝, 선 설명 개수
 
     def _y(self, y):
         self.maxy = max(self.maxy, y)
@@ -34,7 +36,17 @@ class Fig:
 
     def label(self, x, y, s):
         assert x + self._tw(s) <= self.width - 4, ("label overflow", s, x + self._tw(s), self.width)
+        self.rx = max(self.rx, x + self._tw(s))
         self.text(x, y + 4, s, LABEL)
+
+    def alabel(self, lane, y, s, rx):
+        """화살표 선(lane)에 대한 설명. 넓은 그림은 선의 왼쪽에, 좁은 그림은 오른쪽(rx)에 써요."""
+        self.nal += 1
+        if MODE == "wide":
+            self.lo = min(self.lo, lane - 6 - self._tw(s))
+            self.p.append(f'<text x="{lane-6}" y="{y+4:.1f}" text-anchor="end" {LABEL}>{e(s)}</text>')
+        else:
+            self.label(rx, y, s)
 
     def conn(self, x, y1, y2):
         self.p.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#999999" stroke-width="2"/>')
@@ -52,6 +64,7 @@ class Fig:
             self.text(tx, base, ln.strip())
             info["L"].append({"x": tx, "y": base - 4})
         self._y(y + h + SH)
+        self.rx = max(self.rx, x + w + SH)
         return info
 
     def _win(self, x0, top, w, h):
@@ -67,6 +80,7 @@ class Fig:
             tx = x0 + w - 60 + t * 12
             p.append(f'<line x1="{tx+.5}" y1="{top+h-8}" x2="{tx+.5}" y2="{top+h}" stroke="#808080"/>')
         self._y(top + h + 1)
+        self.rx = max(self.rx, x0 + w + 1)
 
     def _sunken(self, x, y, ww, hh):
         self.p.append(f'<path d="M{x+.5} {y+hh}V{y+.5}H{x+ww}" fill="none" stroke="#808080"/>')
@@ -145,11 +159,14 @@ class Fig:
                     self.text(cx + 4, top + RH * (ri + 1) + 13, v, CELL)
             cx += cw
         self._y(top + H + 1)
+        self.rx = max(self.rx, x + W + 1)
         return {"x": x, "w": W, "top": top, "bot": top + H + 1, "ry": [top + RH * (i + 1) + RH / 2 for i in range(len(rows))]}
 
     def arrow(self, pts, head=True):
         """Orthogonal 1px black line; small filled triangle at the end, pointing along the last segment."""
         pts = [(round(x * 2) / 2, round(y) + .5) for x, y in pts]
+        self.lo = min(self.lo, min(x for x, _ in pts))
+        self.rx = max(self.rx, max(x for x, _ in pts))
         if head:
             (ax, ay), (bx, by) = pts[-2], pts[-1]
             dx = (bx > ax) - (bx < ax)
@@ -166,6 +183,14 @@ class Fig:
 
     def svg(self, aria):
         h = int(self.maxy + 18)
+        if MODE == "wide":
+            sh = 10 - self.lo                      # 왼쪽 설명이 들어갈 만큼 오른쪽으로 밀어요
+            w = int(self.rx + 10 + sh)
+            cls = 'class="fw" ' if self.nal else ""
+            return (f'<svg {cls}viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+                    f'aria-label="{e(aria)}" xmlns="http://www.w3.org/2000/svg">'
+                    f'<rect width="{w}" height="{h}" fill="#FFFFFF"/><g transform="translate({sh:.1f} 0)">'
+                    f'<text x="52" y="40" {TITLE}>{e(self.title)}</text>' + "".join(self.p) + "</g></svg>")
         return (f'<svg viewBox="0 0 {self.width} {h}" width="{self.width}" height="{h}" role="img" '
                 f'aria-label="{e(aria)}" xmlns="http://www.w3.org/2000/svg">'
                 f'<rect width="{self.width}" height="{h}" fill="#FFFFFF"/>'
@@ -182,7 +207,7 @@ def tip(b, i):  # arrow tip just left of a line's text
 
 
 
-def build():
+def _build():
     FIGS = {}
 
     # ---- 그림 2: RETURN in START-OF-SELECTION ----
@@ -195,7 +220,7 @@ def build():
     f.conn(b["cx"], b["sbot"], lw["top"])
     x, y = src(b, 4); ly = lw["top"] + 12
     f.arrow([(x, y), (30, y), (30, ly), (52, ly)])
-    f.label(296, b["L"][4]["y"], "아래 문장을 건너뛰어요")
+    f.alabel(30, b["L"][4]["y"], "아래 문장을 건너뛰어요", 296)
     f.label(296, b["L"][6]["y"], "데이터가 있을 때만 실행돼요")
     f.label(296, ly, "출력 화면")
     FIGS["fig2"] = (f.svg("START-OF-SELECTION에서 읽은 데이터가 없으면 MESSAGE 다음 RETURN을 실행해서, 아래 WRITE를 건너뛰고 출력 화면으로 가요"),
@@ -207,8 +232,8 @@ def build():
                    "  ENDLOOP.", "  WRITE ...", "  ..."])
     x, y = src(b, 3); tx, ty = tip(b, 6)
     f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
-    f.label(296, b["L"][3]["y"], "EXIT: LOOP만 끝내요")
-    f.label(296, b["L"][6]["y"], "ENDLOOP 다음 문장으로 가요")
+    f.alabel(30, b["L"][3]["y"], "EXIT: LOOP만 끝내요", 296)
+    f.alabel(30, b["L"][6]["y"], "ENDLOOP 다음 문장으로 가요", 296)
     FIGS["fig3"] = (f.svg("LOOP 안의 EXIT는 반복만 끝내고, ENDLOOP 다음 문장부터 계속 실행해요"),
                     "그림 3. LOOP 안의 EXIT는 반복만 끝내요. ENDLOOP 다음 문장부터는 계속 실행돼요.")
 
@@ -227,10 +252,10 @@ def build():
     x, y = src(fb, 4); tx, ty = tip(c, 0)
     f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
     LX = 47 + W4 + SH + 14
-    f.label(LX, a["L"][1]["y"], "FORM으로 들어가요")
-    f.label(LX, fb["L"][0]["y"], "gv_a, gv_b 값을 받아요")
-    f.label(LX, fb["L"][4]["y"], "cv_result → gv_result")
-    f.label(LX, c["L"][0]["y"], "다음 줄로 돌아가요")
+    f.alabel(30, a["L"][1]["y"], "FORM으로 들어가요", LX)
+    f.alabel(30, fb["L"][0]["y"], "gv_a, gv_b 값을 받아요", LX)
+    f.alabel(30, fb["L"][4]["y"], "cv_result → gv_result", LX)
+    f.alabel(30, c["L"][0]["y"], "다음 줄로 돌아가요", LX)
     FIGS["fig4"] = (f.svg("PERFORM으로 FORM cal에 들어가 gv_a, gv_b 값을 받고, ENDFORM에서 cv_result 값이 gv_result에 반영된 뒤 PERFORM 다음 줄로 돌아와요"),
                     "그림 4. PERFORM은 FORM을 실행하고 다음 줄로 돌아와요. CHANGING 값은 ENDFORM에서 밖의 변수에 반영돼요.")
 
@@ -262,7 +287,7 @@ def build():
     f.arrow([(47, gs["ry"][0]), (30, gs["ry"][0]), (30, gt["ry"][2]), (47, gt["ry"][2])])
     f.label(200, gs["ry"][0], "구조체 변수 (한 줄)")
     f.label(200, gt["ry"][0], "인터널 테이블")
-    f.label(200, gt["ry"][2], "APPEND: 맨 끝 줄에 복사해요")
+    f.alabel(30, gt["ry"][2], "APPEND: 맨 끝 줄에 복사해요", 200)
     FIGS["fig6"] = (f.svg("구조체 변수 gs_info에 값을 채우고 APPEND를 실행하면 그 내용이 인터널 테이블 gt_info의 맨 끝 줄에 복사돼요"),
                     "그림 6. APPEND는 구조체 변수의 내용을 인터널 테이블 맨 끝 줄에 복사해요.")
 
@@ -289,8 +314,8 @@ def build():
     gt = f.grid(47, b["sbot"] + 34, "gt_info", COLS2, [["LH", "0400"], ["AA", "0017"], ["AA", "0064"]], hl=(1,))
     gs = f.grid(47, gt["bot"] + 38, "gs_info", COLS2, [["AA", "0017"]])
     f.arrow([(47, gt["ry"][1]), (30, gt["ry"][1]), (30, gs["ry"][0]), (47, gs["ry"][0])])
-    f.label(200, gt["ry"][1], "조건에 맞는 첫 줄 (2번째 줄)")
-    f.label(200, gs["ry"][0], "sy-subrc = 0, sy-tabix = 2")
+    f.alabel(30, gt["ry"][1], "조건에 맞는 첫 줄 (2번째 줄)", 200)
+    f.alabel(30, gs["ry"][0], "sy-subrc = 0, sy-tabix = 2", 200)
     FIGS["fig8"] = (f.svg("READ TABLE … WITH KEY는 gt_info에서 carrid가 AA, connid가 0017인 첫 줄을 찾아 gs_info에 담아요. 이때 sy-subrc는 0, sy-tabix는 2예요"),
                     "그림 8. READ TABLE … WITH KEY는 조건에 맞는 첫 줄 하나를 구조체 변수에 담아요.")
 
@@ -333,7 +358,7 @@ def build():
     RX = lg["x"] + lg["w"]
     f.arrow([(RX, lg["ry"][1]), (292, lg["ry"][1]), (292, scr["fy"][1]), (x0 + w + 1, scr["fy"][1])])
     f.label(304, scr["fy"][1], "고른 값이 들어가요")
-    f.label(38, (scr["bot"] + top) // 2 + 4, "IMP: 화면 값이 조건이 돼요")  # IMP 선(왼쪽) 바로 옆
+    f.alabel(30, (scr["bot"] + top) // 2 + 4, "IMP: 화면 값이 조건이 돼요", 38)  # IMP 선(왼쪽) 바로 옆
     f.label(304, lg["ry"][1], "EXP: 고른 줄의 값을 돌려줘요")
     f.label(304, scr["fy"][0], "입력 화면")
     f.label(304, top + 140, "값 목록(F4)")
@@ -343,9 +368,9 @@ def build():
     return FIGS
 
 
-def build_dict():
+def _build_dict():
     """키워드 사전 흐름 페이지용 그림 (노트 그림 2~10도 같이 돌려줘요)."""
-    F = build()
+    F = _build()
 
     # ---- 실행 프로그램 이벤트 순서 ----
     f = Fig("Executable program events", 470)
@@ -370,7 +395,7 @@ def build_dict():
     f.label(312, ini["L"][0]["y"], "선택 화면 전에 한 번 실행돼요")
     f.label(312, ty, "선택 화면 직전마다 실행돼요")
     f.label(312, sel["top"] + 64, "선택 화면, 실행(F8)")
-    f.label(312, ats["L"][2]["y"], "E: 선택 화면이 다시 떠요")
+    f.alabel(30, ats["L"][2]["y"], "E: 선택 화면이 다시 떠요", 312)
     f.label(312, sos["L"][0]["y"], "검사를 통과하면 실행돼요")
     f.label(312, ly, "뒤로(F3): 선택 화면으로")
     F["ev"] = (f.svg("실행 프로그램은 LOAD-OF-PROGRAM, INITIALIZATION, AT SELECTION-SCREEN OUTPUT, 선택 화면, AT SELECTION-SCREEN, START-OF-SELECTION, 리스트 화면 순서로 돌아가요. E 메시지를 내거나 리스트에서 뒤로(F3)를 누르면 선택 화면이 다시 떠요"),
@@ -430,10 +455,34 @@ def build_dict():
     f.conn(a["cx"], b["sbot"], c["top"])
     x, y = src(a, 1); ty = b["L"][0]["y"]; f.arrow([(x, y), (30, y), (30, ty), (47, ty)])
     x, y = src(b, 2); tx, ty = tip(c, 0); f.arrow([(x, y), (30, y), (30, ty), (tx, ty)])
-    f.label(296, a["L"][1]["y"], "메서드로 들어가요")
-    f.label(296, b["L"][0]["y"], "iv_a, iv_b 값을 받아요")
-    f.label(296, b["L"][2]["y"], "rv_sum → gv_sum")
-    f.label(296, c["L"][0]["y"], "호출한 문장 바로 다음")
+    f.alabel(30, a["L"][1]["y"], "메서드로 들어가요", 296)
+    f.alabel(30, b["L"][0]["y"], "iv_a, iv_b 값을 받아요", 296)
+    f.alabel(30, b["L"][2]["y"], "rv_sum → gv_sum", 296)
+    f.alabel(30, c["L"][0]["y"], "호출한 문장 바로 다음", 296)
     F["meth"] = (f.svg("lcl_calc=>add를 호출하면 METHOD add로 들어가 iv_a, iv_b 값을 받아요. ENDMETHOD에서 rv_sum 값이 gv_sum에 들어간 뒤 호출한 문장 바로 다음으로 가요"),
                  "메서드 호출 흐름이에요. RETURNING 값은 메서드가 끝날 때 호출한 쪽 변수에 들어가요.")
     return F
+
+
+def _both(fn):
+    """좁은 그림과 넓은 그림을 모두 만들어요. 서로 다르면 두 SVG를 이어 붙이고(CSS가 화면 폭에 맞게 골라요), 같으면 하나만 써요."""
+    global MODE
+    MODE = "narrow"; n = fn()
+    MODE = "wide"; w = fn()
+    MODE = "narrow"
+    out = {}
+    for k, (svg, cap) in n.items():
+        ws = w[k][0]
+        if 'class="fw"' not in ws:      # 선 설명이 없는 그림: 폭만 줄인 그림 하나로 충분해요
+            out[k] = (ws, cap)
+        else:                            # 좁은 그림은 class="fn", 넓은 그림은 class="fw"
+            out[k] = (svg.replace("<svg ", '<svg class="fn" ', 1) + ws, cap)
+    return out
+
+
+def build():
+    return _both(_build)
+
+
+def build_dict():
+    return _both(_build_dict)

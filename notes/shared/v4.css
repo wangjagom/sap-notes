@@ -341,4 +341,7 @@ body.core figure.shot.extra { display: none; }
 @media (max-width: 1023px) { .nav-dict { margin: 0 0 12px; } }
 
 /* SAP Library 모양 SVG 그림 */
-.shot.svgfig svg { display: block; max-width: 100%; height: auto; background: #fff; }
+.shot.svgfig svg { display: block; max-width: 100%; height: auto; background: #fff; margin: 0 auto; }
+/* 선 설명이 왼쪽에 있는 넓은 그림(fw)은 넓은 화면에서, 오른쪽에 있는 좁은 그림(fn)은 좁은 화면에서 보여요 */
+.shot.svgfig svg.fn { display: none; }
+@media (max-width: 980px) { .shot.svgfig svg.fn { display: block; } .shot.svgfig svg.fw { display: none; } }
