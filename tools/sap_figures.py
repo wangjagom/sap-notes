@@ -333,7 +333,7 @@ def build():
     RX = lg["x"] + lg["w"]
     f.arrow([(RX, lg["ry"][1]), (292, lg["ry"][1]), (292, scr["fy"][1]), (x0 + w + 1, scr["fy"][1])])
     f.label(304, scr["fy"][1], "고른 값이 들어가요")
-    f.label(304, cond_y, "IMP: 화면 값이 조건이 돼요")
+    f.label(38, (scr["bot"] + top) // 2 + 4, "IMP: 화면 값이 조건이 돼요")  # IMP 선(왼쪽) 바로 옆
     f.label(304, lg["ry"][1], "EXP: 고른 줄의 값을 돌려줘요")
     f.label(304, scr["fy"][0], "입력 화면")
     f.label(304, top + 140, "값 목록(F4)")
