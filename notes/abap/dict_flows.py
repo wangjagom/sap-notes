@@ -241,3 +241,11 @@ KWFIG = {
   'APPEND': ['fig6'], 'MODIFY itab': ['fig7'], 'LOOP AT itab': ['fig7'], 'READ TABLE itab': ['fig8'],
   'SELECT, JOIN': ['fig9'],
 }
+
+# 원본 전체 묶음 1 (내부 데이터 처리)
+KWFIG.update({
+  '업캐스트·다운캐스트 (=, ?=)': ['cast'], 'CAST #( )': ['cast'],
+  '문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)': ['offlen'], 'substring( )': ['offlen'],
+  '메시 (Mesh)': ['mesh'], '메시 경로 처리 (LOOP, FOR, INSERT, MODIFY, DELETE mesh_path)': ['mesh'],
+  'RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)': ['rtts'],
+})

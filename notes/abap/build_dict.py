@@ -10,6 +10,12 @@ src = open(B + 'dict-src.html', encoding='utf-8').read()
 # 데이터 + 데이터 준비(정렬, id, 검색용 비슷한 말)까지
 data = src[src.index('const CATS'): src.index('// ---------- 도우미')]
 
+# 원본 전체를 다루려고 묶음별로 더한 항목 (notes/abap/dict_add/*.js: D.push, Object.assign(DETAIL, ...))
+import glob as _glob
+_add = ''.join(open(f, encoding='utf-8').read() + '\n' for f in sorted(_glob.glob(B + 'dict_add/*.js')))
+_cut = data.index('// ---------- 데이터 준비')
+data = data[:_cut] + _add + data[_cut:]
+
 # 흐름으로 보기 + 그림 (tools/sap_figures.py, notes/abap/dict_flows.py)
 import sys, json
 sys.path.insert(0, B + '../../tools'); sys.path.insert(0, B)
@@ -230,15 +236,16 @@ function renderEntry(e){
   if (fl.length) h += '<h3>흐름으로 보기</h3><ul class="links flows">' + fl.map(f => '<li><a href="#' + f.id + '">' + esc(f.title) + '</a></li>').join('') + '</ul>';
   if (e.a) h += '<h3>' + (e.o ? '대신 쓸 것' : '함께 알아 두기') + '</h3><p class="note-box info">' + esc(e.a) + '</p>';
   if (det){
+    if (det.p && det.p.length) h += '<h3>자세히</h3>' + det.p.map(t => '<p>' + kwl(esc(t)) + '</p>').join('');
     if (det.order) h += '<h3>순서</h3><p class="note-box order"><b>순서 중요</b>' + esc(det.order) + '</p>';
     const hd = det.h || ['옵션', '하는 일', '예'];
     det.g.forEach(g => {
-      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(hd, g[1].map(r => ['<code>' + esc(r[0]) + '</code>', esc(r[1]), r[2] ? '<code>' + esc(r[2]) + '</code>' : '']), 'opt-table');
+      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(g[2] || hd, g[1].map(r => ['<code>' + esc(r[0]) + '</code>', esc(r[1]), r[2] ? '<code>' + esc(r[2]) + '</code>' : '']), 'opt-table');
     });
-    if (det.n && det.n.length) h += '<h3>주의할 점</h3><ol>' + det.n.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    if (det.n && det.n.length) h += '<h3>주의할 점</h3><ol>' + det.n.map(t => '<li>' + kwl(esc(t)) + '</li>').join('') + '</ol>';
     if (det.chk && det.chk.length) h += '<h3>확인 필요</h3>' + det.chk.map(t => '<p class="note-box chk"><b>확인 필요</b>' + esc(t) + '</p>').join('');
   }
-  h += '<h3>원문</h3>' + (e.f ? '<p><a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + e.f + '" target="_blank" rel="noopener">' + e.f + ' ↗</a><br><span class="cap-note">SAP 온라인 도움말(7.58)이 새 탭에서 열려요. 브라우저 번역으로 한국어로 볼 수 있어요.</span></p>'
+  h += '<h3>원문</h3>' + (e.f ? '<p><a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + e.f + '" target="_blank" rel="noopener">' + e.f + ' ↗</a>' + (det && det.src ? det.src.map(x => ' · <a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + x + '" target="_blank" rel="noopener">' + x + ' ↗</a>').join('') : '') + '<br><span class="cap-note">SAP 온라인 도움말(7.58)이 새 탭에서 열려요. 브라우저 번역으로 한국어로 볼 수 있어요.</span></p>'
     : '<p class="cap-note">이 키워드는 원문 파일을 따로 찾지 못했어요.</p>');
   const same = navOrder.filter(x => x.c === e.c && x !== e && !x.o);
   if (same.length) h += '<h3>같은 분류의 키워드</h3><ul class="links">' + same.map(x => '<li><a href="#' + x.id + '">' + esc(x.k) + '</a></li>').join('') + '</ul>';

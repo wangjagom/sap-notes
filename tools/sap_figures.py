@@ -464,6 +464,91 @@ def _build_dict():
     return F
 
 
+def _build_b1():
+    """키워드 사전 원본 전체 묶음 1(내부 데이터 처리)용 그림."""
+    F = {}
+
+    # ---- 업캐스트·다운캐스트 ----
+    f = Fig("Upcast / Downcast", 470)
+    b1 = f.box(56, ["CLASS lcl_vehicle"])
+    b2 = f.box(b1["sbot"] + GAP, ["CLASS lcl_car", "  INHERITING FROM lcl_vehicle"])
+    f.conn(b1["cx"], b1["sbot"], b2["top"])
+    c = f.box(b2["sbot"] + GAP + 10, ["lo_car ?= lo_vehicle.", "lo_vehicle = lo_car."])
+    x, y = src(c, 0); ty = b2["L"][0]["y"]; f.arrow([(x, y), (30, y), (30, ty), (47, ty)])
+    x, y = src(c, 1); ty = b1["L"][0]["y"]; f.arrow([(x, y), (16, y), (16, ty), (47, ty)])
+    f.label(296, b1["L"][0]["y"], "상위 클래스")
+    f.label(296, b2["L"][0]["y"], "하위 클래스")
+    f.label(296, c["L"][0]["y"], "다운캐스트: 실행 중 검사")
+    f.label(296, c["L"][1]["y"], "업캐스트: 항상 돼요")
+    F["cast"] = (f.svg("하위 클래스 lcl_car 참조를 상위 클래스 lcl_vehicle 참조에 넣는 업캐스트는 =로 항상 되고, 반대 방향 다운캐스트는 ?=로 하며 실행 중에 검사해요"),
+                 "업캐스트는 하위 → 상위라서 항상 안전해요. 다운캐스트는 상위 → 하위라서 실제 객체가 맞는지 실행 중에 검사해요.")
+
+    # ---- 문자열 위치 off / len ----
+    f = Fig("substring( off len )", 470)
+    c = f.box(56, ["substring( val = `ABCDEFGH`", "           off = 2 len = 3 )"])
+    top = c["sbot"] + 44
+    cw, x0, chars = 28, 52, "ABCDEFGH"
+    for i, ch in enumerate(chars):
+        cx = x0 + i * cw
+        fill = FILL if 2 <= i < 5 else "#FFFFFF"
+        f.p.append(f'<rect x="{cx+.5}" y="{top+.5}" width="{cw}" height="{RH+4}" fill="{fill}" stroke="#000"/>')
+        f.text(cx + 10, top + 16, ch)
+        f.text(cx + 11, top + RH + 18, str(i), LABEL)
+    f._y(top + RH + 20); f.rx = max(f.rx, x0 + 8 * cw + 1)
+    by = top + RH + 32
+    f.p.append(f'<path d="M{x0+2*cw+.5} {by-6}V{by+.5}H{x0+5*cw+.5}V{by-6}" fill="none" stroke="#000"/>')
+    f._y(by + 4)
+    f.label(x0 + 2 * cw + 20, by + 14, "len = 3")
+    f._y(by + 22)
+    ox = x0 + 2 * cw
+    f.arrow([(ox, top - 22), (ox, top)])
+    f.label(ox + 6, top - 20, "off = 2")
+    f.label(296, top + 11, "결과: `CDE`")
+    f.label(296, top + RH + 14, "위치는 0부터 세요")
+    F["offlen"] = (f.svg("substring에 off = 2, len = 3을 주면 0부터 센 위치 2에서 시작해 3글자인 CDE를 돌려줘요"),
+                   "off는 0부터 센 시작 위치, len은 글자 수예요. 범위를 벗어나면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요.")
+
+    # ---- 메시 경로 ----
+    f = Fig("Mesh path", 470)
+    c = f.box(56, ["mesh-carriers\\_flights[ ls_lh ]"])
+    g1 = f.grid(47, c["sbot"] + 40, "carriers", [("CARRID", 70), ("CARRNAME", 120)],
+                [("AA", "American"), ("LH", "Lufthansa"), ("UA", "United")], hl=(1,))
+    g2 = f.grid(47, g1["bot"] + 40, "flights", [("CARRID", 70), ("CONNID", 70)],
+                [("AA", "0017"), ("LH", "0400"), ("LH", "0402"), ("UA", "0941")], hl=(1, 2))
+    f.arrow([(47, g1["ry"][1]), (30, g1["ry"][1]), (30, g2["ry"][1]), (47, g2["ry"][1])])
+    f.arrow([(30, g2["ry"][1]), (30, g2["ry"][2]), (47, g2["ry"][2])])
+    f.label(296, c["L"][0]["y"], "메시 경로")
+    f.label(296, g1["ry"][1], "시작 줄 (ls_lh)")
+    f.label(296, g2["ry"][1], "ON carrid = carrid")
+    f.label(296, g2["ry"][2], "결과: LH 줄 2개")
+    F["mesh"] = (f.svg("메시 경로는 carriers 노드의 LH 줄에서 시작해 관계 _flights의 ON 조건 carrid = carrid로 flights 노드의 LH 줄 2개를 찾아요"),
+                 "메시 경로는 시작 줄에서 관계(ASSOCIATION)의 ON 조건을 따라가 대상 노드의 줄을 찾아요.")
+
+    # ---- RTTS 클래스 계층 ----
+    f = Fig("RTTS type description classes", 470)
+    tree = [(0, "CL_ABAP_TYPEDESCR", "모든 타입"), (1, "CL_ABAP_DATADESCR", "데이터 타입"),
+            (2, "CL_ABAP_ELEMDESCR", "기본 타입"), (3, "CL_ABAP_ENUMDESCR", "열거형"),
+            (2, "CL_ABAP_REFDESCR", "참조"), (2, "CL_ABAP_COMPLEXDESCR", ""),
+            (3, "CL_ABAP_STRUCTDESCR", "구조체"), (3, "CL_ABAP_TABLEDESCR", "테이블"),
+            (1, "CL_ABAP_OBJECTDESCR", "객체 타입"), (2, "CL_ABAP_CLASSDESCR", "클래스"),
+            (2, "CL_ABAP_INTFDESCR", "인터페이스")]
+    y, last = 56, {}
+    for lvl, name, lab in tree:
+        bx = 47 + lvl * 26
+        b = f.box(y, [name], x=bx, w=160)
+        if lvl:
+            px, py = last[lvl - 1]
+            mid = b["L"][0]["y"]
+            f.p.append(f'<path d="M{px} {py}V{mid}H{bx}" fill="none" stroke="#999999" stroke-width="2"/>')
+        last[lvl] = (bx + 12, b["sbot"])
+        if lab:
+            f.label(300, b["L"][0]["y"], lab)
+        y = b["sbot"] + 10
+    F["rtts"] = (f.svg("RTTS 타입 설명 클래스 계층: CL_ABAP_TYPEDESCR 아래에 데이터 타입용 CL_ABAP_DATADESCR와 객체 타입용 CL_ABAP_OBJECTDESCR가 있고, 그 아래에 기본 타입, 열거형, 참조, 구조체, 테이블, 클래스, 인터페이스 설명 클래스가 있어요"),
+                 "타입 종류마다 설명 클래스가 하나씩 있어요. DESCRIBE_BY_...로 받은 객체를 알맞은 하위 클래스로 다운캐스트해서 자세한 정보를 봐요.")
+    return F
+
+
 def _both(fn):
     """좁은 그림과 넓은 그림을 모두 만들어요. 서로 다르면 두 SVG를 이어 붙이고(CSS가 화면 폭에 맞게 골라요), 같으면 하나만 써요."""
     global MODE
@@ -485,4 +570,6 @@ def build():
 
 
 def build_dict():
-    return _both(_build_dict)
+    out = _both(_build_dict)
+    out.update(_both(_build_b1))
+    return out

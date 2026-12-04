@@ -3821,7 +3821,7 @@ entries.forEach((e, i) => {
   const det = DETAIL[e.k];
   e.det = det || null;
   e.core = CORE.has(e.k);
-  e.x = (VER[e.k] ? (VER[e.k].o + ' ' + VER[e.k].n + ' ').toLowerCase() : '') + (det ? [det.order || ''].concat(det.g.flatMap(g => [g[0]].concat(g[1].flat())), det.n || []).join(' ').toLowerCase() : '');
+  e.x = (VER[e.k] ? (VER[e.k].o + ' ' + VER[e.k].n + ' ').toLowerCase() : '') + (det ? [det.order || ''].concat(det.g.flatMap(g => [g[0]].concat(g[1].flat())), det.n || [], det.p || []).join(' ').toLowerCase() : '');
 });
 const byId = Object.fromEntries(entries.map(e => [e.id, e]));
 const catOrder = Object.keys(CATS);
