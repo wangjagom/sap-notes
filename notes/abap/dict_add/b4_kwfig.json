@@ -1,0 +1,9 @@
+{
+  "SAP LUW": ["b4_sap_luw"],
+  "CALL FUNCTION ... IN UPDATE TASK": ["b4_sap_luw"],
+  "OPEN CURSOR": ["b4_cursor"],
+  "FETCH": ["b4_cursor"],
+  "테이블 버퍼링 (Table Buffering)": ["b4_buffer"],
+  "SELECT, GROUP BY": ["b4_groupby"],
+  "SELECT, HAVING": ["b4_groupby"]
+}

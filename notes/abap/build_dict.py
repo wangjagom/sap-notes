@@ -43,6 +43,10 @@ css = '''
 .tree .k-link .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag-core { flex: none; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--accent-ink); }
 .grp-head .n { margin-left: 6px; font-weight: 500; color: var(--muted); }
+details.cat > summary.grp-head { cursor: pointer; list-style: none; display: flex; align-items: center; }
+details.cat > summary.grp-head::-webkit-details-marker { display: none; }
+details.cat > summary.grp-head::before { content: '▸'; width: 14px; color: var(--muted); font-size: 11px; }
+details.cat[open] > summary.grp-head::before { content: '▾'; }
 h1.kwh { font-family: var(--font-mono); font-size: 34px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
 .badges li { margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #f3f4f6; color: var(--ink-2); }
@@ -157,15 +161,18 @@ function search(q){
 
 // ---------- 왼쪽 목록 ----------
 let current = null;
+const openCats = new Set();
+document.addEventListener('toggle', ev => { const d = ev.target; if (d.classList && d.classList.contains('cat')) { d.open ? openCats.add(d.dataset.c) : openCats.delete(d.dataset.c); } }, true);
 function renderTree(){
   const hide = $('hide-obs').checked;
   $('tree').innerHTML = '<p class="grp-head">흐름으로 보기<span class="n">' + FLOWS.length + '</span></p><ul class="tree">' + FLOWS.map(f =>
     '<li><a class="k-link flow' + (current === f.id ? ' on' : '') + '" href="#' + f.id + '"><span class="t">' + esc(f.title) + '</span></a></li>').join('') + '</ul>' + catOrder.map(c => {
     const list = entries.filter(e => e.c === c && (!hide || !e.o));
     if (!list.length) return '';
-    return '<p class="grp-head">' + CATS[c] + '<span class="n">' + list.length + '</span></p><ul class="tree">' + list.map(e =>
+    const open = openCats.has(c) || list.some(e => e.id === current);
+    return '<details class="cat" data-c="' + c + '"' + (open ? ' open' : '') + '><summary class="grp-head">' + CATS[c] + '<span class="n">' + list.length + '</span></summary><ul class="tree">' + list.map(e =>
       '<li><a class="k-link' + (e.o ? ' obs' : '') + (current === e.id ? ' on' : '') + '" href="#' + e.id + '"><span class="t">' + esc(e.k) + '</span>' +
-      (e.core ? '<span class="tag-core">핵심</span>' : '') + '</a></li>').join('') + '</ul>';
+      (e.core ? '<span class="tag-core">핵심</span>' : '') + '</a></li>').join('') + '</ul></details>';
   }).join('');
 }
 function renderResults(){

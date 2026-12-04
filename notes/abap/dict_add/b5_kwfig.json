@@ -1,0 +1,8 @@
+{
+ "화면 순서 (다음 화면과 화면 흐름)": ["b5_pbo_pai"],
+ "다이나프로 (Dynpro) 기본": ["b5_pbo_pai"],
+ "dynpro: PROCESS (PBO, PAI, POH, POV)": ["b5_pbo_pai"],
+ "셀렉션 스크린 처리 (이벤트 순서)": ["b5_selscreen_ev"],
+ "클래식 리스트 (개요, 리스트 버퍼)": ["b5_lsind"],
+ "리스트 시스템 필드 (sy-lsind, sy-lisel ...)": ["b5_lsind"]
+}

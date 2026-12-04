@@ -572,4 +572,13 @@ def build():
 def build_dict():
     out = _both(_build_dict)
     out.update(_both(_build_b1))
+    # 묶음별 그림 모듈 (tools/figs_b*.py: build() → {id: (svg, caption)})
+    import glob, importlib.util
+    for path in sorted(glob.glob(os.path.join(OUT, "figs_b*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        figs = _both(mod.build)
+        clash = set(figs) & set(out)
+        assert not clash, ("figure id clash", path, clash)
+        out.update(figs)
     return out

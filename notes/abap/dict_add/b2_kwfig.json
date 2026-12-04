@@ -1,0 +1,11 @@
+{
+ "TRY": ["b2_try"],
+ "CLEANUP": ["b2_try"],
+ "예외 처리 흐름 (전파, CX_SY_NO_HANDLER)": ["b2_try"],
+ "SUBMIT": ["b2_submit"],
+ "CALL TRANSACTION": ["b2_submit"],
+ "실행 프로그램 흐름 (SUBMIT 뒤)": ["b2_submit"],
+ "인터널 테이블 종류 고르기 (STANDARD·SORTED·HASHED)": ["b2_itab"],
+ "예외 범주 (CX_STATIC_CHECK, CX_DYNAMIC_CHECK, CX_NO_CHECK)": ["b2_cx"],
+ "ABAP 문장 예외 클래스 (CX_SY_...)": ["b2_cx"]
+}

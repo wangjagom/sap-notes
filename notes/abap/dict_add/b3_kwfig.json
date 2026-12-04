@@ -1,0 +1,7 @@
+{
+ "ABAP Objects: 가시성 (PUBLIC·PROTECTED·PRIVATE)": ["b3_visibility"],
+ "DDIC: Domain": ["b3_domain"],
+ "DDIC: Data Element": ["b3_domain"],
+ "DDIC: Foreign Key·Check Table": ["b3_fk"],
+ "DDIC: 테이블 버퍼링": ["b3_buffer"]
+}

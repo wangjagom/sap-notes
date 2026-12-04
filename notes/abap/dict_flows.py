@@ -249,3 +249,9 @@ KWFIG.update({
   '메시 (Mesh)': ['mesh'], '메시 경로 처리 (LOOP, FOR, INSERT, MODIFY, DELETE mesh_path)': ['mesh'],
   'RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)': ['rtts'],
 })
+
+# 묶음별 그림 연결 (notes/abap/dict_add/b*_kwfig.json: {"키워드": ["그림id", ...]})
+import glob as _g, json as _j, os as _o
+for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'dict_add', '*_kwfig.json'))):
+    for _k, _v in _j.load(open(_f, encoding='utf-8')).items():
+        KWFIG[_k] = list(dict.fromkeys(KWFIG.get(_k, []) + _v))
