@@ -1,0 +1,7 @@
+{
+  "RFC 개요 (sRFC, aRFC, pRFC, bgRFC)": ["b6_rfc_kinds"],
+  "CALL FUNCTION DESTINATION": ["b6_rfc_kinds"],
+  "CALL TRANSFORMATION": ["b6_call_trafo"],
+  "AMC (ABAP Messaging Channels)": ["b6_amc"],
+  "WAIT FOR MESSAGING CHANNELS": ["b6_amc"]
+}

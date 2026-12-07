@@ -1,0 +1,8 @@
+{
+ "CDS: Projection View 개요 (PROVIDER CONTRACT)": ["b7_layers"],
+ "CDS: DEFINE SERVICE": ["b7_layers"],
+ "CDS: ASSOCIATION (View Entity)": ["b7_assoc"],
+ "CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)": ["b7_assoc"],
+ "CDS: DEFINE ROLE": ["b7_dcl"],
+ "CDS: DCL PFCG 조건 (ASPECT pfcg_auth)": ["b7_dcl"]
+}

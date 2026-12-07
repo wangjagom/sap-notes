@@ -241,13 +241,13 @@ function renderEntry(e){
   if (KWFIG[e.k]) h += '<h3>그림</h3>' + KWFIG[e.k].map(figHtml).join('');
   const fl = flowsFor(e.k);
   if (fl.length) h += '<h3>흐름으로 보기</h3><ul class="links flows">' + fl.map(f => '<li><a href="#' + f.id + '">' + esc(f.title) + '</a></li>').join('') + '</ul>';
-  if (e.a) h += '<h3>' + (e.o ? '대신 쓸 것' : '함께 알아 두기') + '</h3><p class="note-box info">' + esc(e.a) + '</p>';
+  if (e.a) h += '<h3>' + (e.o ? '대신 쓸 것' : '함께 알아 두기') + '</h3><p class="note-box info">' + kwl(esc(e.a)) + '</p>';
   if (det){
     if (det.p && det.p.length) h += '<h3>자세히</h3>' + det.p.map(t => '<p>' + kwl(esc(t)) + '</p>').join('');
     if (det.order) h += '<h3>순서</h3><p class="note-box order"><b>순서 중요</b>' + esc(det.order) + '</p>';
     const hd = det.h || ['옵션', '하는 일', '예'];
     det.g.forEach(g => {
-      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(g[2] || hd, g[1].map(r => ['<code>' + esc(r[0]) + '</code>', esc(r[1]), r[2] ? '<code>' + esc(r[2]) + '</code>' : '']), 'opt-table');
+      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(g[2] || hd, g[1].map(r => ['<code>' + kwl(esc(r[0])) + '</code>', kwl(esc(r[1])), r[2] ? '<code>' + kwl(esc(r[2])) + '</code>' : '']), 'opt-table');
     });
     if (det.n && det.n.length) h += '<h3>주의할 점</h3><ol>' + det.n.map(t => '<li>' + kwl(esc(t)) + '</li>').join('') + '</ol>';
     if (det.chk && det.chk.length) h += '<h3>확인 필요</h3>' + det.chk.map(t => '<p class="note-box chk"><b>확인 필요</b>' + esc(t) + '</p>').join('');

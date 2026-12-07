@@ -1,0 +1,4 @@
+{
+  "헤더 라인 (Header Line)": ["b9_headerline"],
+  "LDB 사용 (실행 프로그램 연결, LDB_PROCESS)": ["b9_ldb_flow"]
+}

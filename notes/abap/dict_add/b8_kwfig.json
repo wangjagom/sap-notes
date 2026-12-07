@@ -1,0 +1,9 @@
+{
+ "RAP: ABAP RAP 개요 (RAP Business Object)": ["b8_layers"],
+ "RAP: Business Service (Service Definition, Service Binding)": ["b8_layers"],
+ "RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)": ["b8_save_seq"],
+ "RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)": ["b8_save_seq"],
+ "RAP: COMMIT ENTITIES": ["b8_save_seq"],
+ "RAP: %cid, %cid_ref (Content ID)": ["b8_cid"],
+ "RAP: MODIFY ENTITIES": ["b8_cid"]
+}
