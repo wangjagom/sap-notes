@@ -40,7 +40,7 @@ addG("CALL TRANSFORMATION", ["전체 문법 (묶음 6 보충)", [
   ["RESULT bn1 = f1 ... | (rtab)", "결과를 받을 ABAP 데이터예요. 동적 표 타입은 abap_trans_resbind_tab. XML·JSON의 이름 대소문자가 정확히 맞아야 해요.", "RESULT carriers = lt_scarr"]
 ], ["부분", "쓸 수 있는 것", "예"]]);
 addG("CALL TRANSFORMATION", ["OPTIONS 변환 옵션 (값은 c·string, 여러 값은 공백으로)", [
-  ["clear = 'all' | 'supplied' | 'none'", "역직렬화 전에 RESULT 대상을 초기화할지예요. all(권장): 모두. supplied: ST는 루트 노드가 있는 대상, XSLT는 XML에 루트 노드가 있는 대상. none(기본): 인터널 테이블 말고는 초기화 안 함.", "OPTIONS clear = 'all'"],
+  ["clear = 'all' | 'supplied' | 'none'", "역직렬화 전에 RESULT 대상을 초기화할지예요. all(권장): 모두. supplied: ST는 루트 노드가 있는 대상, XSLT는 XML에 루트 노드가 있는 대상. none(기본): 인터널 테이블 말고는 초기화 안 해요.", "OPTIONS clear = 'all'"],
   ["data_refs = 'no' | 'heap' | 'heap-or-error' | 'heap-or-create' | 'embedded'", "데이터 참조를 내보내는 방법이에요. no는 ST 기본. heap은 XSLT 기본(asx:heap / %heap, 스택 참조는 안 나옴). heap-or-error는 스택 참조면 CX_REFERENCE_NOT_SERIALIZABLE. heap-or-create는 스택 참조도 heap처럼. embedded는 참조 자리에 바로 넣지만 역직렬화할 수 없어요. no 외는 XSLT만.", ""],
   ["initial_components = 'include' | 'suppress_boxed' | 'suppress'", "초기값 구조 성분을 내보낼지예요. suppress_boxed(기본)는 boxed 성분만 생략해요.", "OPTIONS initial_components = 'suppress'"],
   ["technical_types = 'error' | 'ignore'", "이름 없는(기술 이름만 있는) 동적 타입의 데이터 참조를 직렬화할 때예요. error(기본)는 CX_REFERENCE_NOT_SERIALIZABLE, ignore는 무시. XSLT만.", ""],

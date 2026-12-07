@@ -78,7 +78,7 @@ Object.assign(DETAIL, {
   g: [
     ["문법", [
       ["association _Assoc { create; }", "읽기 + create by association. to-child에서만 허용(to-parent는 불가: 부모를 자식으로 만들 수 없어요)", ""],
-      ["association _Assoc { } / association _Assoc;", "읽기만. 부모→자식, 자식→부모 모두 가능", ""],
+      ["association _Assoc { } / association _Assoc;", "읽기만. 부모→자식, 자식→부모 모두 가능해요.", ""],
       ["internal association _Assoc", "association 전체(읽기·만들기)를 BO 구현 안에서만", ""],
       ["association _Assoc { internal create; }", "읽기는 외부 허용, 만들기는 내부만", ""],
       ["abbreviation _newName", "16자 이하 별칭. association 이름(30자까지)이 RAP에서 너무 길 때", ""],
@@ -112,14 +112,14 @@ Object.assign(DETAIL, {
       ["features : instance / global", "인스턴스 상태 / BO 밖 조건에 따라 켜고 끄기", ""],
       ["precheck", "원치 않는 변경이 버퍼에 가지 않게", ""],
       ["authorization : none | update | global | instance", "권한 검사 방식. static 액션은 authorization:none을 global 권한일 때만", ""],
-      ["lock : none", "액션 대상 인스턴스를 잠그지 않아요. static은 원래 잠금 없음. 액션 구현 안의 modify 호출에는 영향 없음", ""],
+      ["lock : none", "액션 대상 인스턴스를 잠그지 않아요. static은 원래 잠금 없음. 액션 구현 안의 modify 호출에는 영향 없어요.", ""],
       ["external 'ExternalName'", "OData 메타데이터용 별칭. ABAP은 몰라요. 더 길어도 돼요", ""],
       ["InputParameter / OutputParameter", "parameter ..., result ...", ""]
     ], ["요소", "의미", "비고"]],
     ["repeatable이 필요 없는 것", [
-      ["factory action", "늘 repeatable(%cid 있음). 명시 불가", ""],
-      ["static action, static function", "늘 repeatable. 명시 불가", ""],
-      ["draft action", "같은 draft에 여러 번 실행 지원 안 함", ""]
+      ["factory action", "늘 repeatable(%cid 있음). 명시 안 돼요.", ""],
+      ["static action, static function", "늘 repeatable. 명시 안 돼요.", ""],
+      ["draft action", "같은 draft에 여러 번 실행 지원 안 해요.", ""]
     ], ["대상", "규칙", "비고"]]
   ],
   n: ["액션 로직은 핸들러 FOR MODIFY에 구현해요([[RAP: 핸들러 메서드 FOR MODIFY, FOR READ]]).", "projection BDEF에서는 use action으로 재사용하거나 새 액션을 정의할 수 있어요. repeatable 함수도 같은 규칙이에요([[RAP BDL: function]])."]
@@ -138,10 +138,10 @@ Object.assign(DETAIL, {
       ["static default factory action Name [1]", "엔티티당 static factory 하나만 default로. OData 같은 소비 프레임워크가 기본 생성 액션으로 써요", ""],
       ["쓸 수 있는 옵션", "internal, features:global, precheck, authorization:none, authorization:global, external, InputParameter", ""],
       ["projection", "기반 default 재사용 가능. projection에서 새 default를 정의하면 그것이 우선", ""],
-      ["BDEF 확장", "default factory 정의 불가", ""]
+      ["BDEF 확장", "default factory 정의 안 돼요.", ""]
     ], ["항목", "규칙", "비고"]],
     ["save action", [
-      ["save ( finalize ) action", "세이버 메서드 finalize 중에만. determination on save 구현에서도 호출 가능", ""],
+      ["save ( finalize ) action", "세이버 메서드 finalize 중에만. determination on save 구현에서도 호출 가능해요.", ""],
       ["save ( adjustnumbers ) action", "adjust_numbers 중에만. determination on save에서 부르면 short dump", ""],
       ["save ( finalize, adjustnumbers ) action", "둘 다", ""],
       ["상호작용 단계에서 호출", "short dump", ""],
@@ -155,7 +155,7 @@ Object.assign(DETAIL, {
 },
 "RAP BDL: function": {
   g: [["문법", [
-    ["function Name result ...", "인스턴스 함수. 출력 파라미터 필수", ""],
+    ["function Name result ...", "인스턴스 함수. 출력 파라미터 필수예요.", ""],
     ["static function", "엔티티 전체에 대한 함수. 늘 repeatable(%cid)", ""],
     ["repeatable function", "같은 요청에서 같은 인스턴스에 여러 번. 인스턴스 함수만", ""],
     ["internal function", "BO 구현 안에서만", ""],
@@ -169,10 +169,10 @@ Object.assign(DETAIL, {
   g: [
     ["입력 파라미터", [
       ["parameter ParameterEntity", "CDS abstract entity 또는 기존 DDIC 타입(평면)", "parameter ZA_Discount"],
-      ["parameter $self", "액션이 속한 abstract entity와 같을 때. static 액션·함수만(인스턴스에 쓰면 경고 없이 런타임 오류). Strict Mode에서는 불가", ""],
+      ["parameter $self", "액션이 속한 abstract entity와 같을 때. static 액션·함수만(인스턴스에 쓰면 경고 없이 런타임 오류). Strict Mode에서는 안 돼요.", ""],
       ["deep parameter AbstractBDEF", "계층이 있는 abstract BDEF를 구조로", ""],
       ["deep table parameter AbstractBDEF", "계층이 있는 abstract BDEF를 테이블로", ""],
-      ["parameter AbstractBDEF (deep 없이)", "평면으로 해석. abstract entity 하나와 같아 이점 없음", ""]
+      ["parameter AbstractBDEF (deep 없이)", "평면으로 해석. abstract entity 하나와 같아 이점 없어요.", ""]
     ], ["문법", "의미", "예"]],
     ["출력 파라미터 result", [
       ["result [card] $self", "액션·함수가 속한 엔티티와 같은 타입", "result [1] $self"],
@@ -187,7 +187,7 @@ Object.assign(DETAIL, {
 },
 "RAP BDL: determine action": {
   g: [["규칙", [
-    ["포함할 수 있는 것", "determination on save, validation. determination on modify는 불가", ""],
+    ["포함할 수 있는 것", "determination on save, validation. determination on modify는 안 돼요.", ""],
     ["( always )", "트리거 조건과 상관없이 실행. 실행 뒤 같은 determine action의 다른 determination이 다시 트리거할 수 있어요", "determination ( always ) setStatus;"],
     ["Child~Name", "자식 엔티티의 determination·validation(트리거에 delete가 없어야)", "validation Booking~validateCurrency;"],
     ["실행 순서", "determination 먼저, validation 나중. 각각 안의 순서는 프레임워크가 정하고 적은 순서와 무관", ""],
@@ -200,11 +200,11 @@ Object.assign(DETAIL, {
 "RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)": {
   g: [
     ["draft action", [
-      ["Edit", "active 인스턴스를 draft table로 복사. feature·authorization control 가능", "draft action Edit;"],
+      ["Edit", "active 인스턴스를 draft table로 복사. feature·authorization control 가능해요.", "draft action Edit;"],
       ["Activate [optimized]", "draft 내용을 persistent table로 옮기고 draft를 지워요. optimized를 추천(determination·validation 실행 횟수를 줄여 빠름. 모델링 가이드라인을 지켜야 함)", "draft action Activate optimized;"],
       ["Discard", "draft table 항목을 지워요", "draft action Discard;"],
       ["Resume", "persistent table 쪽 잠금을 다시 걸어요. 배타 잠금이 만료된 draft를 바꿀 때 자동 실행. 새 draft면 create, 이미 저장된 것이면 Edit의 feature·권한 검사", "draft action Resume;"],
-      ["draft determine action Prepare", "draft용 determine action. on save determination·validation만, (always), 자식 포함, extensible 가능", ""],
+      ["draft determine action Prepare", "draft용 determine action. on save determination·validation만, (always), 자식 포함, extensible 가능해요.", ""],
       ["with additional implementation", "Edit, Activate, Discard, Resume에 추가 구현(핸들러 FOR MODIFY)", "draft action Edit with additional implementation;"]
     ], ["액션", "하는 일", "예"]],
     ["추가 옵션", [
@@ -244,12 +244,12 @@ Object.assign(DETAIL, {
       ["create", "인스턴스 생성 때", "on save { create; }"],
       ["update", "인스턴스 변경 때. create와 함께여야 동작", "on save { create; update; }"],
       ["delete", "인스턴스 삭제 때", ""],
-      ["field F1, F2", "create·update로 지정 필드가 바뀔 때. 같은 엔티티 필드만, notrigger 필드 불가", "on save { field BeginDate; }"]
+      ["field F1, F2", "create·update로 지정 필드가 바뀔 때. 같은 엔티티 필드만, notrigger 필드 안 돼요.", "on save { field BeginDate; }"]
     ], ["조건", "의미", "예"]],
     ["실패할 때", [
       ["MODIFY ENTITIES의 reported", "오류 메시지를 쓸 수 있어요", ""],
       ["COMMIT ENTITIES의 failed, reported", "항목이 돌아와요", ""],
-      ["트랜잭션 버퍼", "전체 내용이 거부돼요. 하나라도 불일치면 아무것도 커밋 안 됨", ""],
+      ["트랜잭션 버퍼", "전체 내용이 거부돼요. 하나라도 불일치면 아무것도 커밋 안 돼요.", ""],
       ["이후 변경", "잘못된 인스턴스를 update로 고치거나 ROLLBACK ENTITIES로 버퍼를 비울 때까지 더 진행 못 해요(저장 순서가 중단되고 버퍼는 남아요)", ""]
     ], ["대상", "반응", "비고"]]
   ],
@@ -263,7 +263,7 @@ Object.assign(DETAIL, {
     ], ["시점", "실행", "예"]],
     ["트리거 조건", [
       ["create / update / delete", "해당 동작 때. on save의 update는 create와 함께여야 동작", ""],
-      ["field F1, F2", "create·update로 필드가 바뀔 때. 같은 엔티티 필드만, notrigger 필드 불가", ""]
+      ["field F1, F2", "create·update로 필드가 바뀔 때. 같은 엔티티 필드만, notrigger 필드 안 돼요.", ""]
     ], ["조건", "의미", "비고"]]
   ],
   n: ["쓸 수 있는 곳: managed, unmanaged+draft(unmanaged는 draft 인스턴스에만, active 인스턴스는 불가), projection.", "같은 조건으로 여러 번 실행해도 결과가 같아야 해요(idempotence). 실행 순서는 정해져 있지 않고, 서로 독립적으로 동작해야 해요.", "같은 요청에서 만들고 지운 인스턴스는 on modify determination의 EML READ가 키를 못 찾아 실패할 수 있어요."]
@@ -284,7 +284,7 @@ Object.assign(DETAIL, {
     ], ["항목", "규칙", "비고"]],
     ["쓸 수 있는 곳", [
       ["managed, unmanaged", "루트 노드", ""],
-      ["BDEF 확장", "managed·unmanaged 확장에서 추가 가능", ""],
+      ["BDEF 확장", "managed·unmanaged 확장에서 추가 가능해요.", ""],
       ["interface BDEF", "use event로 재사용", ""],
       ["projection BDEF", "재사용 불가", ""]
     ], ["BDEF", "규칙", "비고"]]
@@ -330,7 +330,7 @@ Object.assign(DETAIL, {
     ["반드시 그룹 안", "action, determination, validation, feature control(필드·동작). unmanaged는 CRUD, association 동작, lock master의 잠금도", ""],
     ["그룹 안 금지", "type mapping(구현 불필요)", ""],
     ["안팎 모두 가능", "managed의 create, update, delete와 association 동작", ""],
-    ["구현 클래스", "그룹마다 따로. 그룹을 쓰면 엔티티에는 클래스 지정 불가, 헤더 클래스는 가능", "group g1 implementation in class ... unique"]
+    ["구현 클래스", "그룹마다 따로. 그룹을 쓰면 엔티티에는 클래스 지정 불가, 헤더 클래스는 가능해요.", "group g1 implementation in class ... unique"]
   ], ["항목", "규칙", "비고"]]],
   n: ["그룹을 쓰지 않으면 BO 구현을 한 사람만 한 번에 고칠 수 있어요(CCIMP 인클루드 동시 작업 불가)."]
 },
@@ -344,7 +344,7 @@ Object.assign(DETAIL, {
       ["규칙", "완전해야 해요(아니면 경고). BDEF당 하나, 비어 있어도 됨, 엔티티 정의 앞·사이·뒤 어디든", ""]
     ], ["문법", "의미", "비고"]],
     ["context for disable (define authorization context)", [
-      ["define authorization context Name { O1; ... }", "켜지면 목록의 권한 객체 AUTHORITY-CHECK가 늘 '허용'(검사 건너뜀). BDEF당 여러 개, 비어 있어도 됨", ""],
+      ["define authorization context Name { O1; ... }", "켜지면 목록의 권한 객체 AUTHORITY-CHECK가 늘 '허용'(검사 건너뜀). BDEF당 여러 개, 비어 있어도 돼요.", ""],
       ["for disable ( read | modify | read, modify )", "해당 핸들러 메서드(read, modify) 안에서 자동으로 켜져요. 핸들러마다 한 번만 지정", "define authorization context Rd for disable ( read ) { ... }"],
       ["빈 컨텍스트", "privileged mode에는 disable 컨텍스트가 최소 하나 필요. 권한 객체를 쓰지 않는 BO는 빈 것을 지정", ""]
     ], ["문법", "의미", "예"]],

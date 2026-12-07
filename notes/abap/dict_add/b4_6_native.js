@@ -104,7 +104,7 @@ Object.assign(DETAIL, {
   src: ["abapexec_literal.htm", "abapexec_host.htm", "abapexec_into.htm", "abapendexec.htm"],
   g: [["SAP 전용 요소", [
     ["리터럴", "ABAP 문법의 숫자·글자 리터럴. 리터럴 연산자 & 는 못 써요", "'LH'"],
-    [":dobj", "호스트 변수 (평평한 기본 필드, 평평한 구조). 필드 심볼 가능, 역참조 불가", ":lv_carr"],
+    [":dobj", "호스트 변수 (평평한 기본 필드, 평평한 구조). 필드 심볼 가능, 역참조 안 돼요.", ":lv_carr"],
     ["INTO [STRUCTURE] :h1 [, :h2]", "SELECT·FETCH 결과를 받기. 구조는 성분을 쉼표로 쓴 것처럼 다뤄요. 여러 줄이면 아무 한 줄", ""],
     ["OPEN dbcur FOR SELECT ...", "커서 열기 (dbcur는 평평한 글자형 호스트 변수)", ""],
     ["FETCH NEXT dbcur INTO ...", "한 줄 읽기. 없으면 sy-subrc = 4, sy-dbcnt는 지금까지 읽은 수", ""],
@@ -192,7 +192,7 @@ Object.assign(DETAIL, {
       ["IF_OS_CA_PERSISTENCY~GET_PERSISTENT_BY_OID / _BY_KEY / _BY_QUERY", "OID, 키, 쿼리로 불러오기", ""]
     ]],
     ["관리 상태 (OSCON_OSTATUS_...)", [
-      ["0 NOT_LOADED", "대표 객체만 있고 데이터는 아직 안 읽음", ""],
+      ["0 NOT_LOADED", "대표 객체만 있고 데이터는 아직 안 읽어요", ""],
       ["1 NEW / 2 LOADED", "새 영속 객체 / 다 읽은 객체", ""],
       ["3 CHANGED / 4 DELETED", "바뀐 객체 / 지운 객체", ""],
       ["10 TRANSIENT / 12 LOADING", "임시 객체 / 읽는 중", ""]
@@ -221,7 +221,7 @@ Object.assign(DETAIL, {
     ]],
     ["트랜잭션 모드", [
       ["호환 모드 (E_EXTERNAL_COMMIT = OSCON_TRUE)", "옛 SAP LUW 안에서 써요. COMMIT WORK를 직접 써야 반영돼요. 최상위 트랜잭션은 자동으로 생겨요", ""],
-      ["객체지향 모드 (OSCON_FALSE)", "최상위 트랜잭션의 END가 COMMIT WORK를 일으켜요. 트랜잭션 안에서 COMMIT WORK 금지", ""]
+      ["객체지향 모드 (OSCON_FALSE)", "최상위 트랜잭션의 END가 COMMIT WORK를 일으켜요. 트랜잭션 안에서 COMMIT WORK 금지예요.", ""]
     ]]
   ],
   n: ["하위 트랜잭션은 감싼 트랜잭션 안에서 끝내야 하고, 끝나도 COMMIT WORK가 일어나지 않아요.", "옛 프로그램에서 OS를 처음 쓰면 호환 모드의 최상위 트랜잭션이 자동으로 시작돼요.", "검사 에이전트가 OSCON_FALSE를 돌려주면 예외가 나요."]

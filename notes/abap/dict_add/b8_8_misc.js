@@ -49,9 +49,9 @@ Object.assign(DETAIL, {
       ["in_d = CORRESPONDING #( ntype CHANGING CONTROL )", "기존 타입의 값이 있는 필드에 %control 01, 초기값이면 00", ""]
     ], ["문법", "의미", "비고"]],
     ["ABAP SQL ... MAPPING FROM ENTITY", [
-      ["INSERT dbtab FROM @wa|TABLE @itab MAPPING FROM ENTITY", "TYPE STRUCTURE/TABLE FOR CREATE, UPDATE, DELETE, CHANGE 가능", ""],
+      ["INSERT dbtab FROM @wa|TABLE @itab MAPPING FROM ENTITY", "TYPE STRUCTURE/TABLE FOR CREATE, UPDATE, DELETE, CHANGE 가능해요.", ""],
       ["MODIFY ... MAPPING FROM ENTITY", "같음", ""],
-      ["UPDATE ... [INDICATORS SET STRUCTURE %control] MAPPING FROM ENTITY", "%control로 바꿀 열만 지정 가능", ""],
+      ["UPDATE ... [INDICATORS SET STRUCTURE %control] MAPPING FROM ENTITY", "%control로 바꿀 열만 지정 가능해요.", ""],
       ["DELETE ... MAPPING FROM ENTITY", "삭제", ""],
       ["형 변환 문제", "INT4 → NUMC 같은 경우 CORRESPONDING ... MAPPING FROM ENTITY가 자동 실행. 변환 오류는 CX_SY_CONVERSION_ERROR(잡을 수 있음)", ""]
     ], ["문법", "의미", "비고"]],

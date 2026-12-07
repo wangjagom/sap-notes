@@ -75,7 +75,7 @@ Object.assign(DETAIL, {
       ["VIRTUAL elem_name : typing", "가상 요소(읽기 전용, projected entity에 없음)", "virtual Days : abap.int4"]
     ], ["모양", "뜻", "예"]],
     ["Association 공개 추가", [
-      ["filter [[cardinality:] cds_cond]", "필터 조건과(바뀌는 경우에만) 새 카디널리티. 카디널리티만 단독으로는 안 돼요. 조인 종류는 쓸 수 없어요. $projection.으로 목록 요소를 쓸 수 있어요. 필터를 붙이면 AS 별칭 필수", "_Assoc[to exact one: field1 = $projection.field1] as _F"],
+      ["filter [[cardinality:] cds_cond]", "필터 조건과(바뀌는 경우에만) 새 카디널리티. 카디널리티만 단독으로는 안 돼요. 조인 종류는 쓸 수 없어요. $projection.으로 목록 요소를 쓸 수 있어요. 필터를 붙이면 AS 별칭 필수예요.", "_Assoc[to exact one: field1 = $projection.field1] as _F"],
       ["REDIRECTED TO proj_view", "대상을 그 대상의 Projection View로 바꿔요. to-child·to-parent도 이걸로 리다이렉트하면 일반 Association이 돼요", ""],
       ["REDIRECTED TO COMPOSITION CHILD proj_view", "to-child를 자식 Projection View로", ""],
       ["REDIRECTED TO PARENT proj_view", "to-parent를 부모 Projection View로", ""]
@@ -105,7 +105,7 @@ Object.assign(DETAIL, {
     ["목록과 WHERE", [
       ["[KEY] proj_element [AS alias]", "요소 공개(별칭 바꿔 여러 번 가능)", "price"],
       ["proj_assoc [AS alias]", "Association 공개·리다이렉트. 필터 추가는 안 돼요", "_Booking : redirected to composition child ZR_BookingTP"],
-      ["cast_expr AS alias", "Simple Type·Data Element 대상, PRESERVING TYPE 필수", ""],
+      ["cast_expr AS alias", "Simple Type·Data Element 대상, PRESERVING TYPE 필수예요.", ""],
       ["안 되는 것", "새 Association, 식, 가상 요소, LOCALIZED 텍스트, 파라미터", ""],
       ["WHERE", "비교, BETWEEN, LIKE, IS [NOT] INITIAL, NOT/AND/OR. 왼쪽은 projected entity 필드, 오른쪽은 필드·리터럴·세션 변수. LIKE면 문자 리터럴", "where carrid <> 'XX'"]
     ], ["모양", "규칙", "예"]]
@@ -125,8 +125,8 @@ Object.assign(DETAIL, {
   g: [
     ["분석 개념", [
       ["Dimension 필드", "그룹·필터에 쓰는 특성(고객, 날짜, 지역). CHAR, NUMC, DATS, TIMS, INT1~8, DATN, TIMN, UNIT, CUKY, LANG, CLNT, SSTRING, RAW(16), UTCLONG. 한 번만 공개할 수 있어요", "carrid"],
-      ["Measure 필드", "집계할 수 있는 수치. @Aggregation.default로 집계 방식. DEC, CURR, QUAN, DECFLOAT, FLTP, 날짜·시각, 정수, DF16_DEC 등. 별칭을 바꿔 여러 번 공개 가능", "Revenue"],
-      ["Formula", "쿼리에서 새로 만든 필드: 산술식, CURRENCY_CONVERSION, UNIT_CONVERSION, formula CASE. @Aggregation.default: #FORMULA 필수", "Revenue / SeatsOcc"],
+      ["Measure 필드", "집계할 수 있는 수치. @Aggregation.default로 집계 방식. DEC, CURR, QUAN, DECFLOAT, FLTP, 날짜·시각, 정수, DF16_DEC 등. 별칭을 바꿔 여러 번 공개 가능해요.", "Revenue"],
+      ["Formula", "쿼리에서 새로 만든 필드: 산술식, CURRENCY_CONVERSION, UNIT_CONVERSION, formula CASE. @Aggregation.default: #FORMULA 필수예요.", "Revenue / SeatsOcc"],
       ["Selection (restricted measure)", "CASE WHEN 차원조건 THEN 측정값 [ELSE NULL] END", "case when carrid = 'LH' then Revenue end"],
       ["텍스트·속성", "경로 식으로 가져와요", "_Carrier.carrname : localized"]
     ], ["종류", "뜻", "예"]],
@@ -135,16 +135,16 @@ Object.assign(DETAIL, {
       ["path_expr.element [: LOCALIZED]", "언어 의존(LOCALIZED)과 시간 의존([to one: date_from = $parameters.key_date], key_date는 DATS·DATN이고 @Semantics.businessDate)만", ""],
       ["arith_expr AS alias", "#FORMULA 필수, 경로 필드는 피연산자로 못 써요", ""],
       ["내장 함수", "CURR_TO_DECFLOAT_AMOUNT, GET_NUMERIC_VALUE, DATS_DAYS_BETWEEN, DATS_ADD_DAYS, CURRENCY_CONVERSION, UNIT_CONVERSION (#FORMULA 필수)", ""],
-      ["CURRENCY_CONVERSION 제약", "amount는 필드나 CURR_TO_DECFLOAT_AMOUNT(필드), source_currency는 필드, target_currency에 $projection 불가. client, round, decimal_shift, decimal_shift_back, error_handling 불가", ""],
-      ["UNIT_CONVERSION 제약", "quantity·source_unit은 필드, target_unit에 $projection 불가. client, error_handling 불가", ""],
+      ["CURRENCY_CONVERSION 제약", "amount는 필드나 CURR_TO_DECFLOAT_AMOUNT(필드), source_currency는 필드, target_currency에 $projection 불가. client, round, decimal_shift, decimal_shift_back, error_handling 안 돼요.", ""],
+      ["UNIT_CONVERSION 제약", "quantity·source_unit은 필드, target_unit에 $projection 불가. client, error_handling 안 돼요.", ""],
       ["분석 스칼라 함수, CASE, CAST, 타입 리터럴, 세션 변수, $projection", "별칭 필수", ""],
       ["VIRTUAL 계산된 단위 AS alias", "분석 런타임이 단위 값을 채워요", ""],
-      ["parameter AS alias", "숫자형(NUMC 제외)·단위·통화 키만. 숫자형 요소면 #FORMULA 필수", ""]
+      ["parameter AS alias", "숫자형(NUMC 제외)·단위·통화 키만. 숫자형 요소면 #FORMULA 필수예요.", ""]
     ], ["모양", "규칙", "예"]],
     ["WHERE 규칙", [
       ["연산자", "비교, BETWEEN, LIKE, INITIAL, AND/OR/NOT. 같은 필드는 OR, 다른 필드는 AND로 엮어요. 중첩 부정(NOT ... <>)은 안 돼요", ""],
       ["왼쪽", "dimension 필드", "carrid = 'LH'"],
-      ["오른쪽", "타입 없는 리터럴, 세션 변수($session.system_date, $session.user_date만), 파라미터. 경로 식·타입 리터럴 불가", ""]
+      ["오른쪽", "타입 없는 리터럴, 세션 변수($session.system_date, $session.user_date만), 파라미터. 경로 식·타입 리터럴 안 돼요.", ""]
     ], ["대상", "규칙", "예"]]
   ],
   n: [

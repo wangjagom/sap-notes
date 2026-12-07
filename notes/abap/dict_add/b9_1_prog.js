@@ -103,7 +103,7 @@ Object.assign(DETAIL, {
     ["TABLES p TYPE itab_type", "DDIC의 표준 테이블(평평한 줄 타입)만 가능해요. 완전한 타입도, generic 타입도 돼요. TYPE REF TO는 안 돼요. 타입을 안 쓰면 STANDARD TABLE이에요.", "CHANGING cp TYPE itab_type"],
     ["TABLES p STRUCTURE struc", "줄 타입에 구조 struc를 씌워요. 테이블 키는 generic이에요.", "CHANGING + 테이블 타입"],
     ["TABLES p ... OPTIONAL", "넘기지 않아도 되는 매개변수예요.", "CHANGING p ... OPTIONAL"],
-    ["전달 방식", "참조 전달(pass by reference)만 돼요. 값 전달은 안 돼요.", "CHANGING은 값 전달 선택 가능"],
+    ["전달 방식", "참조 전달(pass by reference)만 돼요. 값 전달은 안 돼요.", "CHANGING은 값 전달 선택 가능해요."],
     ["헤더 라인", "TABLES 매개변수는 늘 헤더 라인이 있어요. 헤더 라인 없는 테이블을 넘기면 빈 지역 헤더 라인을 만들고, 헤더 라인 있는 테이블을 넘기면 본체와 헤더 라인을 둘 다 넘겨요.", "DATA ls_row LIKE LINE OF ct_tab."]
   ], H9], ["접근 제한 (ITAB_STRUC_ACCESS_VIOLATION)", [
     ["READ TABLE ... INTO wa ... COMPARING|TRANSPORTING ... (name)", "wa 뒤 메모리 영역을 name으로 접근하면 런타임 오류가 나요.", "실제 줄 타입의 작업 영역을 써요"],

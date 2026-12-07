@@ -88,10 +88,10 @@ Object.assign(DETAIL, {
   ],
   g: [["상황별 결과", [
     ["맞는 CATCH 있음", "문맥 정리(CLEANUP) → CATCH 블록 → ENDTRY 다음으로 계속", ""],
-    ["CATCH BEFORE UNWIND", "CATCH 블록 먼저 → 그다음 문맥 정리. RESUME 가능", ""],
+    ["CATCH BEFORE UNWIND", "CATCH 블록 먼저 → 그다음 문맥 정리. RESUME 가능해요.", ""],
     ["프로시저에서 처리 안 함 + RAISING 선언", "호출자에게 전파", ""],
     ["선언 안 함 (STATIC/DYNAMIC_CHECK)", "인터페이스 위반 → CX_SY_NO_HANDLER (원래 예외는 PREVIOUS 속성)", ""],
-    ["이벤트 핸들러에서 처리 안 함", "핸들러에는 RAISING이 없어서 인터페이스 위반 → 이벤트 처리를 멈추고 RAISE EVENT 쪽으로 CX_SY_NO_HANDLER. 남은 핸들러는 실행되지 않아요.", ""],
+    ["이벤트 핸들러에서 처리하지 않아요", "핸들러에는 RAISING이 없어서 인터페이스 위반 → 이벤트 처리를 멈추고 RAISE EVENT 쪽으로 CX_SY_NO_HANDLER. 남은 핸들러는 실행되지 않아요.", ""],
     ["끝내 처리 안 함", "런타임 오류(short dump)", ""]
   ], ["상황", "결과", "비고"]]],
   n: ["이벤트를 일으키는 쪽은 보통 예외를 처리할 필요가 없어요. 핸들러의 프로그래밍 오류로 dump가 나는 것을 막고 싶을 때만 CX_SY_NO_HANDLER를 잡아요."]
@@ -134,7 +134,7 @@ Object.assign(DETAIL, {
 },
 "런타임 오류 (short dump, ST22)": {
   g: [["원인", [
-    ["처리하지 않은 예외", "잡을 수 있는 예외를 아무도 처리하지 않음", ""],
+    ["처리하지 않은 예외", "잡을 수 있는 예외를 아무도 처리하지 않아요.", ""],
     ["잡을 수 없는 예외", "바로 런타임 오류", "DATREF_NOT_ASSIGNED 등"],
     ["프로그램이 일으킴", "RAISE SHORTDUMP, THROW SHORTDUMP, 실패한 ASSERT, 종료 메시지(MESSAGE TYPE 'X')", ""]
   ], ["원인", "설명", "예"]],
@@ -156,7 +156,7 @@ Object.assign(DETAIL, {
     ["THROW SHORTDUMP cx( )", "RAISE SHORTDUMP처럼 런타임 오류를 일으켜요.", ""]
   ], ["모양", "동작", "예"]],
   ["# 타입 추론 (제네릭 파라미터에 넘길 때)", [
-    ["첫 THEN 뒤 피연산자 타입이 정적이고 맞음", "그 타입", ""],
+    ["첫 THEN 뒤 피연산자 타입이 정적이고 맞아요", "그 타입", ""],
     ["csequence, clike", "string", ""],
     ["xsequence", "xstring", ""],
     ["numeric, decfloat", "decfloat34", ""],

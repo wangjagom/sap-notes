@@ -28,7 +28,7 @@ Object.assign(DETAIL, {
       ["cl_abap_behvdescr=>create_data( )", "절대 타입 문자열로 동적 생성", "'\\BDEF=ZI_TRAVEL\\ENTITY=ZI_TRAVEL\\TYPE=CREATE'"]
     ], ["방법", "설명", "예"]],
     ["절대 타입 문자열 \\BDEF=...\\ENTITY=...\\TYPE=...", [
-      ["\\TYPE=CREATE / UPDATE / DELETE ...", "동작 타입. 대문자로, 엔티티는 alias 불가", ""],
+      ["\\TYPE=CREATE / UPDATE / DELETE ...", "동작 타입. 대문자로, 엔티티는 alias 안 돼요.", ""],
       ["\\TYPE=FAILED / MAPPED / REPORTED", "EARLY 응답(LATE는 _LATE: REPORTED_LATE 등)", ""],
       ["association, action", "문자열에 추가 부분이 필요해요", ""]
     ], ["문자열", "의미", "비고"]],
@@ -100,9 +100,9 @@ Object.assign(DETAIL, {
   src: ["abapderived_types_cid_ref.htm"],
   g: [["규칙", [
     ["%cid", "타입 ABP_BEHV_CID 문자열. 한 EML 요청 안에서 유일, 그 요청에서만 유효. strict(2)에서는 사용 강제", ""],
-    ["지정", "관심이 없어도 지정 추천. early·late numbering에서는 필수. AUTO FILL CID로 자동 생성 가능", ""],
+    ["지정", "관심이 없어도 지정 추천. early·late numbering에서는 필수. AUTO FILL CID로 자동 생성 가능해요.", ""],
     ["%cid_ref", "같은 MODIFY 요청 안의 %cid를 같은 값으로 참조. 다른 요청의 %cid는 못 가리켜요. CREATE BY, UPDATE, DELETE, EXECUTE에서", ""],
-    ["%cid_ref가 있으면", "%key는 무시되고 생략 가능", ""],
+    ["%cid_ref가 있으면", "%key는 무시되고 생략 가능해요.", ""],
     ["자동 생성 %cid", "%cid_ref로 참조할 수 없어요. 참조할 것은 직접 지정", ""],
     ["MAPPED", "%cid → 실제 키(또는 %pid). 다음 요청부터는 매핑된 키를 써요", ""]
   ], ["항목", "규칙", "비고"]]],

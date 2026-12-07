@@ -65,7 +65,7 @@ Object.assign(DETAIL, {
       ["SIBLINGS ORDER BY f [ASCENDING|DESCENDING], ...", "필수. 형제 노드 정렬(기본 ASCENDING)", "siblings order by name"],
       ["DEPTH depth", "루트에서 내려갈 단계 수. 0은 루트만, 음수는 노드 없음. ORPHANS IGNORE일 때만", "depth 3"],
       ["NODETYPE node_type", "노드 종류를 나타내는 요소 이름(메타데이터, IF_DD_CDS_READ_API_HIER_C2P~GET_NODETYPE_FIELD로 읽어요)", ""],
-      ["LOAD BULK | INCREMENTAL | load_option", "BULK(기본) 원본 전체 로드, INCREMENTAL 루트에서 닿는 행만. 파라미터(CHAR/SSTRING 길이 11 이상)도 가능", ""],
+      ["LOAD BULK | INCREMENTAL | load_option", "BULK(기본) 원본 전체 로드, INCREMENTAL 루트에서 닿는 행만. 파라미터(CHAR/SSTRING 길이 11 이상)도 가능해요.", ""],
       ["MULTIPLE PARENTS NOT ALLOWED | LEAVES ONLY | ALLOWED", "부모 여러 개 허용 범위. 기본 NOT ALLOWED", ""],
       ["ORPHANS IGNORE | ERROR | ROOT", "고아 노드: 기본 IGNORE(빼요), ERROR(예외), ROOT(루트로 넣고 HIERARCHY_IS_ORPHAN 표시)", ""],
       ["CYCLES ERROR | BREAKUP", "순환: 기본 ERROR(예외), BREAKUP(끊고 HIERARCHY_IS_CYCLE = 1). BREAKUP은 MULTIPLE PARENTS ALLOWED가 필요", ""],
@@ -183,7 +183,7 @@ Object.assign(DETAIL, {
       ["Projection·Custom·Abstract 필드를 경로로", "확장에서도 경로 식으로 가져올 수 없어요", ""]
     ], ["대상", "규칙", "예"]],
     ["확장 문장 종류", [
-      ["EXTEND VIEW ENTITY (7.55~)", "View Entity·Projection View 확장. Append View 없음, WITH 뒤 이름 없음, 머리 어노테이션 없음", ""],
+      ["EXTEND VIEW ENTITY (7.55~)", "View Entity·Projection View 확장. Append View 없음, WITH 뒤 이름 없음, 머리 어노테이션 없어요.", ""],
       ["EXTEND CUSTOM ENTITY (7.57~)", "Custom Entity 확장", ""],
       ["EXTEND ABSTRACT ENTITY (7.56~)", "Abstract Entity 확장", ""],
       ["EXTEND VIEW (7.40 SP08~)", "DDIC-based View 확장, DDIC Append View를 함께 만들어요(옛 방식)", ""]
@@ -306,10 +306,10 @@ Object.assign(DETAIL, {
   g: [
     ["규칙", [
       ["조건", "원래 Service Definition에 @AbapCatalog.extensibility.extensible: true", ""],
-      ["EXPOSE", "원래와 같은 규칙. 원래 데이터 모델 엔티티나 확장 엔티티 모두 가능", "expose ZC_ZZPlaneType as ZZPlaneType;"],
+      ["EXPOSE", "원래와 같은 규칙. 원래 데이터 모델 엔티티나 확장 엔티티 모두 가능해요.", "expose ZC_ZZPlaneType as ZZPlaneType;"],
       ["이름", "원래 서비스와 모든 확장에서 유일해야 해요. 겹치면 AS로 별칭. 확장의 네임스페이스를 따라야 해요(Z 확장이면 공개 이름도 Z로 시작, 별칭으로 맞출 수 있어요)", ""],
       ["중복 공개", "같은 엔티티를 별칭을 바꿔 다시 공개해도 경고가 나요", ""],
-      ["제한", "확장의 확장 불가, 서비스 어노테이션 불가, 원래 내용 수정·삭제 불가", ""]
+      ["제한", "확장의 확장 불가, 서비스 어노테이션 불가, 원래 내용 수정·삭제 안 돼요.", ""]
     ], ["대상", "규칙", "예"]]
   ],
   n: ["원래 서비스 정의는 [[CDS: DEFINE SERVICE]]를 봐요."]

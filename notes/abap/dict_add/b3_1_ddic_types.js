@@ -117,7 +117,7 @@ Object.assign(DETAIL, {
       ["Component Name", "30글자, 영문자·숫자·밑줄, 영문자나 네임스페이스로 시작. table_line은 못 써요", "CARRID"],
       ["Component Type (기본)", "Data Element 또는 Built-in 타입 직접. CURR·QUAN은 단위 참조 필드가 꼭 있어야 해요", "S_CARR_ID / CHAR 3"],
       ["Component Type (참조)", "참조 Data Element 또는 REF TO DDIC 타입·DATA·클래스·OBJECT", ""],
-      ["하위 구조체", "Structure, Database Table, View를 참조. Static Box 가능", ""],
+      ["하위 구조체", "Structure, Database Table, View를 참조. Static Box 가능해요.", ""],
       ["테이블 성분", "Table Type을 참조", ""],
       ["Enhancement Category", "확장 가능 여부(DDIC: Enhancement Category)", ""]
     ], ["속성", "하는 일", "예"]],
@@ -198,7 +198,7 @@ Object.assign(DETAIL, {
     ], ["애너테이션", "하는 일", "예"]],
     ["성분 (component)", [
       ["comp : data_element", "Data Element로 기본·참조 성분", "carrid : s_carr_id;"],
-      ["comp : abap.type(n,m)", "Built-in 타입 직접. abap. 접두사 필수", "price : abap.dec(15,2);"],
+      ["comp : abap.type(n,m)", "Built-in 타입 직접. abap. 접두사 필수예요.", "price : abap.dec(15,2);"],
       ["comp : REFERENCE TO any_type", "참조 성분", "ref : reference to cl_salv_table;"],
       ["comp : struct [BOXED]", "하위 구조체. BOXED면 Static Box", "addr : zs_address boxed;"],
       ["comp : table_type", "테이블 성분", "items : ztt_item;"],
@@ -249,7 +249,7 @@ Object.assign(DETAIL, {
     ["의미 속성", [
       ["Short Text", "만들 때 꼭 입력", ""],
       ["Documentation", "선택", ""],
-      ["Secondary Key 설명", "보조 키마다 짧은 설명 필수", ""]
+      ["Secondary Key 설명", "보조 키마다 짧은 설명 필수예요.", ""]
     ], ["속성", "하는 일", "예"]]
   ],
   n: [

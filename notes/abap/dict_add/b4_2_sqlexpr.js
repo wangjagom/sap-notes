@@ -111,7 +111,7 @@ Object.assign(DETAIL, {
     ["정수식", "INT1~INT8, 소수 없는 DEC·CURR·QUAN. / 금지. 결과 INT4, INT8 또는 31자리 DEC", "seatsmax - seatsocc"],
     ["소수식", "소수 있는 DEC·CURR·QUAN이 하나라도. / 금지. 결과 DEC 31자리, 소수 최대 14", "price * 2"],
     ["10진 부동소수식", "DECFLOAT16/34가 하나라도. / 가능. 결과 DECFLOAT16/34", "CAST( price AS D34N ) / 3"],
-    ["이진 부동소수식", "모두 FLTP. / 가능", "CAST( price AS FLTP ) / 3"]
+    ["이진 부동소수식", "모두 FLTP. / 가능해요.", "CAST( price AS FLTP ) / 3"]
   ], ["종류", "조건과 결과", "예"]]],
   n: ["* 와 / 가 + 와 - 보다 먼저예요. 같은 순위는 왼쪽부터 계산해요.", "범위를 넘거나 0으로 나누면 CX_SY_OPEN_SQL_DB 예외가 나요. 동적으로 쓴 소수식이 범위를 넘을 수 있으면 CX_SY_DYNAMIC_OSQL_SEMANTICS예요.", "정수 나눗셈은 [[SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)]]의 DIV, 소수 자리를 정한 나눗셈은 DIVISION을 써요."]
 },
@@ -359,7 +359,7 @@ Object.assign(DETAIL, {
     ["a [NOT] BETWEEN b AND c", "범위", "SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS"],
     ["a [NOT] LIKE p [ESCAPE e]", "패턴", "SQL 조건: LIKE ... ESCAPE"],
     ["a IS [NOT] NULL / INITIAL", "NULL, 초깃값", ""],
-    ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있음", ""],
+    ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있어요.", ""],
     ["a [NOT] IN ( 값, ... ) / ( SELECT ... )", "목록·서브쿼리", "SQL 조건: IN (값 목록, 서브쿼리, 튜플)"],
     ["( a, b ) IN ( ( 1, 2 ), ... )", "튜플", ""],
     ["a [NOT] IN @range_tab", "범위 테이블", "SQL 조건: IN @range_tab (셀렉션 테이블)"],
@@ -421,7 +421,7 @@ Object.assign(DETAIL, {
 },
 "SQL 조건: 동적 조건 (cond_syntax)": {
   g: [["규칙", [
-    ["(cond_syntax)", "글자형 변수나 글자형 줄의 표준 테이블. 대소문자 구분 없음", "WHERE (lv_where)"],
+    ["(cond_syntax)", "글자형 변수나 글자형 줄의 표준 테이블. 대소문자 구분 없어요.", "WHERE (lv_where)"],
     ["빈 값", "참", ""],
     ["조합", "다른 조건과 AND, OR, NOT으로 묶을 수 있어요", "WHERE carrid = 'LH' AND (lv_more)"],
     ["오류", "CX_SY_DYNAMIC_OSQL_ERROR (SYNTAX, SEMANTICS)", ""]

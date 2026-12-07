@@ -57,6 +57,7 @@ h1.kwh { font-family: var(--font-mono); font-size: 34px; letter-spacing: -0.02em
 .note-box.obs { background: #fef2f2; color: #7f1d1d; }
 .note-box.info { background: var(--accent-soft); color: var(--accent-ink); }
 .note-box.order { background: var(--warn-soft); color: #92400e; }
+.note-box.env { background: #f1f5f9; color: #334155; }
 .note-box.chk { background: #f5f3ff; color: #5b21b6; }
 .syn-toggle { margin: 4px 0 0; }
 .syn-toggle small { margin-left: 4px; font-size: 12px; color: var(--muted); font-weight: 400; }
@@ -109,6 +110,7 @@ markup = '''<header class="topbar">
 
 app = r'''
 const $ = id => document.getElementById(id);
+const GUI_RE = /\b(SE11|SE16|SE24|SE37|SE38|SE80|SE91|SE93|SM12|SM13|SM30|SM37|SM59|SU01|SU21|PFCG|STZBD|SAAB|SLG0|SLG1|ST22|SCDO|SPRO|ADT|Eclipse|SAP GUI)\b/;
 const esc = t => String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function hl(t, q){ const e = esc(t); return q ? e.replace(new RegExp('(' + reEsc(esc(q)) + ')', 'ig'), '<mark>$1</mark>') : e; }
@@ -250,6 +252,8 @@ function renderEntry(e){
       h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(g[2] || hd, g[1].map(r => ['<code>' + kwl(esc(r[0])) + '</code>', kwl(esc(r[1])), r[2] ? '<code>' + kwl(esc(r[2])) + '</code>' : '']), 'opt-table');
     });
     if (det.n && det.n.length) h += '<h3>주의할 점</h3><ol>' + det.n.map(t => '<li>' + kwl(esc(t)) + '</li>').join('') + '</ol>';
+    const guiTxt = [e.a, det.order].concat(det.p || [], det.n || [], det.chk || [], det.g.map(g => g[1].map(r => r.join(' ')).join(' '))).join(' ');
+    if (GUI_RE.test(guiTxt)) h += '<p class="note-box env"><b>화면 안내</b>트랜잭션·도구 이름과 화면 설명은 키워드 문서 밖 내용이에요. S/4HANA 2023의 SAP GUI·ADT 기준이라 시스템마다 다를 수 있어요.</p>';
     if (det.chk && det.chk.length) h += '<h3>확인 필요</h3>' + det.chk.map(t => '<p class="note-box chk"><b>확인 필요</b>' + esc(t) + '</p>').join('');
   }
   h += '<h3>원문</h3>' + (e.f ? '<p><a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + e.f + '" target="_blank" rel="noopener">' + e.f + ' ↗</a>' + (det && det.src ? det.src.map(x => ' · <a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + x + '" target="_blank" rel="noopener">' + x + ' ↗</a>').join('') : '') + '<br><span class="cap-note">SAP 온라인 도움말(7.58)이 새 탭에서 열려요. 브라우저 번역으로 한국어로 볼 수 있어요.</span></p>'

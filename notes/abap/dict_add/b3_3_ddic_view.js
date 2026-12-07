@@ -29,8 +29,8 @@ Object.assign(DETAIL, {
     ["View 종류 비교", [
       ["Database View", "DB에 SQL View 생성, Inner Join. ABAP SQL·AMDP·Native SQL·CDS로 읽어요", "DDIC: Database View"],
       ["Projection View", "테이블 하나의 필드 숨기기. DB 객체 없음. ABAP SQL만", "DDIC: Projection View"],
-      ["Maintenance View", "여러 테이블 동시 유지보수(SM30). ABAP SQL 불가", "DDIC: Maintenance View"],
-      ["Help View", "Search Help용 Outer Join. ABAP SQL 불가", "DDIC: Help View"],
+      ["Maintenance View", "여러 테이블 동시 유지보수(SM30). ABAP SQL 안 돼요.", "DDIC: Maintenance View"],
+      ["Help View", "Search Help용 Outer Join. ABAP SQL 안 돼요.", "DDIC: Help View"],
       ["External View (Obsolete)", "HANA XSC View 연결", "DDIC: External View (Obsolete)"]
     ], ["종류", "특징", "자세히"]],
     ["선택 조건 (Selection Conditions 탭)", [
@@ -74,7 +74,7 @@ Object.assign(DETAIL, {
     ], ["조건", "내용", "예"]],
     ["한계", [
       ["SAP_BASIS", "View 필드 750개, 길이 합 4096", ""],
-      ["그 밖", "View 필드 1500개, 길이 합 검사 안 함", ""],
+      ["그 밖", "View 필드 1500개, 길이 합 검사 안 해요.", ""],
       ["CHAR / LRAW / LCHR", "테이블과 같은 규칙(CHAR 1333, LRAW·LCHR는 끝에 하나, 앞에 INT2/INT4)", ""]
     ], ["항목", "내용", "예"]]
   ],
@@ -90,7 +90,7 @@ Object.assign(DETAIL, {
     ["특징", [
       ["기본 테이블", "하나. Transparent Table 또는 GTT", "SPFLI"],
       ["선택 조건", "못 줘요", ""],
-      ["접근", "ABAP SQL만. CDS, Native SQL, AMDP 불가", ""],
+      ["접근", "ABAP SQL만. CDS, Native SQL, AMDP 안 돼요.", ""],
       ["Access", "Read only / Read, change, delete, and insert", ""],
       ["INSERT 때 빠진 필드", "DB의 NOT NULL 여부와 상관없이 타입 초기값", ""],
       ["Client", "첫 열이 CLNT면 클라이언트 의존", ""]
@@ -113,12 +113,12 @@ Object.assign(DETAIL, {
     ["Maintenance Status (Access)", [
       ["Read only", "읽기만", ""],
       ["Read, change, delete, and insert", "모두 가능", ""],
-      ["Read and change", "읽기·고치기만. 지우기·넣기 불가", ""],
+      ["Read and change", "읽기·고치기만. 지우기·넣기 안 돼요.", ""],
       ["Read and change (time-dependent views)", "시간 독립 키 부분이 기존과 같은 줄만 넣을 수 있어요", ""]
     ], ["값", "효과", "예"]],
     ["필드별 Maintenance Attribute (P 칸)", [
       ["(공백) Standard", "제한 없음", ""],
-      ["R Read-only", "이 필드는 쓰기 불가", ""],
+      ["R Read-only", "이 필드는 쓰기 안 돼요.", ""],
       ["S Subset", "SM30에서 이 값으로 일부만 보여요", ""],
       ["H Hidden", "SM30에 안 보이고 고칠 수 없어요. 내용은 초기화돼요", ""]
     ], ["값", "효과", "예"]]
@@ -136,7 +136,7 @@ Object.assign(DETAIL, {
     ["특징", [
       ["Join", "Outer Join. Primary Table 줄은 항상 모두 보여요. 짝 없는 Secondary 필드는 초기값", ""],
       ["Join 조건", "Foreign Key에서만 가져와요. Secondary Table 규칙은 Maintenance View와 같아요", ""],
-      ["접근", "Search Help 선택 방법으로만. ABAP SQL 불가", ""],
+      ["접근", "Search Help 선택 방법으로만. ABAP SQL 안 돼요.", ""],
       ["DB 객체", "만들지 않아요", ""]
     ], ["항목", "내용", "예"]]
   ],
@@ -179,7 +179,7 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["확장 방법 비교", [
-      ["Customizing Include", "CI_/SI_ 예약 자리 채우기. 여러 테이블에 포함돼 있으면 모두 바뀌어요. 조정 없음", "CI_EKKODB"],
+      ["Customizing Include", "CI_/SI_ 예약 자리 채우기. 여러 테이블에 포함돼 있으면 모두 바뀌어요. 조정 없어요.", "CI_EKKODB"],
       ["Append Structure", "Structure·Transparent Table 끝에 필드, FK, Search Help 추가", "SE11 → Append Structure 버튼"],
       ["Append View", "Database View에 필드 추가(Database View만)", ""],
       ["Fixed Value Append", "Domain 값 범위에 값 추가", ""],
@@ -256,12 +256,12 @@ Object.assign(DETAIL, {
       ["DEFINE JOIN DEPENDENCY RULE drul ON dbtab1, dbtab2", "테이블 둘. ON 조건에서 패턴을 찾아 Join 조건을 붙여요. 관련 Filter Rule도 상대 테이블에 적용", ""]
     ], ["모양", "하는 일", "예"]],
     ["IF { cond_pattern }", [
-      ["Filter", "lhs =|<|>|<=|>= rhs 하나. AND, OR, NOT 불가", "{ t.fldate >= $1 }"],
-      ["Join", "lhs = rhs [AND lhs = rhs ...]. OR, NOT 불가", "{ a.id = b.id }"],
+      ["Filter", "lhs =|<|>|<=|>= rhs 하나. AND, OR, NOT 안 돼요.", "{ t.fldate >= $1 }"],
+      ["Join", "lhs = rhs [AND lhs = rhs ...]. OR, NOT 안 돼요.", "{ a.id = b.id }"],
       ["lhs / rhs", "lhs는 테이블 열. rhs는 열, 타입 없는 리터럴, 자리 표시자 $1, $2 ...", ""]
     ], ["대상", "모양", "예"]],
     ["THEN { derived_cond }", [
-      ["비교", "lhs 비교 rhs [OR ...], 괄호 가능, NOT 불가", ""],
+      ["비교", "lhs 비교 rhs [OR ...], 괄호 가능, NOT 안 돼요.", ""],
       ["rhs", "열, 리터럴, $n(패턴에도 있어야 해요), Built-in 함수, 단순 CASE (CDS 문법)", ""],
       ["여러 Rule", "모든 추가 조건을 AND로 붙여요", ""]
     ], ["항목", "내용", "예"]]
@@ -280,7 +280,7 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["문법 요소", [
-      ["DEFINE DYNAMIC CACHE name ON dbtab", "테이블 하나. Data Aging 테이블 불가. 한 테이블에 여러 캐시 가능", ""],
+      ["DEFINE DYNAMIC CACHE name ON dbtab", "테이블 하나. Data Aging 테이블 불가. 한 테이블에 여러 캐시 가능해요.", ""],
       ["{ projection_list }", "테이블 필드(Client 필드 금지) + 집계 함수 하나 이상: SUM, AVG, MIN, MAX, COUNT(arg), COUNT(*)", "{ carrid, SUM( seatsocc ) }"],
       ["WHERE filter_cond", "lhs = rhs를 AND·OR로. 프로젝션에 없는 필드도 돼요", "WHERE carrid = 'LH'"],
       ["SEGREGATE CACHE DATA BY filter_cond", "어떤 결과를 캐시할지. lhs = rhs를 AND로, rhs는 리터럴이나 $n. 필드는 프로젝션에 있어야 해요", ""],
@@ -301,7 +301,7 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["상태", [
-      ["Active", "바꾼 타입과 쓰는 객체가 모두 활성화됨", ""],
+      ["Active", "바꾼 타입과 쓰는 객체가 모두 활성화돼요.", ""],
       ["Partially Active (바꾼 타입)", "타입 자체는 문제없이 쓸 수 있지만 쓰는 객체에 제한이 있어요", ""],
       ["Partially Active (쓰는 객체)", "옛 런타임 객체를 써서 사용에 제한이 있어요", ""]
     ], ["상태", "뜻", "예"]],

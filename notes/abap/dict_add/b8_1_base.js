@@ -28,7 +28,7 @@ Object.assign(DETAIL, {
     ], ["부품", "설명", "예"]],
     ["엔티티 역할", [
       ["root entity", "BO를 대표. 부모 없음, BO마다 정확히 1개", "ZI_Travel"],
-      ["child entity", "부모의 composition으로 정의, to-parent association 필수", "ZI_Booking"],
+      ["child entity", "부모의 composition으로 정의, to-parent association 필수예요.", "ZI_Booking"],
       ["parent entity", "composition으로 자식을 가진 엔티티", ""],
       ["leaf entity", "자식이 없는 엔티티", ""]
     ], ["역할", "규칙", "예"]],
@@ -62,7 +62,7 @@ Object.assign(DETAIL, {
       ["unmanaged", "표준 동작·버퍼를 Behavior Pool에서 구현", ""],
       ["interface", "안정적인 소비를 위한 BO 인터페이스. 보통 Released API", "RAP BDL: interface (Interface BDEF)"],
       ["projection", "managed/unmanaged BO의 부분 집합을 서비스별로 노출", "RAP BDL: projection (Projection BDEF)"],
-      ["abstract", "deep 액션·함수 파라미터용 타입. 트랜잭션 동작 없음", "RAP BDL: abstract (Abstract BDEF)"]
+      ["abstract", "deep 액션·함수 파라미터용 타입. 트랜잭션 동작 없어요.", "RAP BDL: abstract (Abstract BDEF)"]
     ], ["종류", "설명", "자세히"]],
     ["BDEF 구조", [
       ["헤더", "구현 타입, Behavior Pool, strict, extensible, with draft, privileged mode, foreign entity", "managed implementation in class ... unique;"],
@@ -81,12 +81,12 @@ Object.assign(DETAIL, {
       ["키워드", "반드시 소문자. 대문자나 섞어 쓰면 오류", "managed; define behavior for"],
       ["이름", "대소문자 구분 없음, 1~30자, 글자·숫자·_ 사용, 글자나 _로 시작. BDEF 구성요소 이름은 BO 안에서 유일", "Travel, _Booking"],
       ["주석", "//부터 줄 끝까지", "// 메모"],
-      ["구분자", "문장은 ;로 닫을 수 있고 어떤 곳은 필수", "create;"]
+      ["구분자", "문장은 ;로 닫을 수 있고 어떤 곳은 필수예요.", "create;"]
     ], ["대상", "규칙", "예"]],
     ["Pragma", [
-      ["##code", "구문 검사 경고를 숨겨요. 대소문자 구분 없음, 공백 없음", "##UNMAPPED_FIELD"],
+      ["##code", "구문 검사 경고를 숨겨요. 대소문자 구분 없음, 공백 없어요.", "##UNMAPPED_FIELD"],
       ["적용 범위", "현재 문장(다음 ; 또는 { 또는 }에서 끝나는 문장)", ""],
-      ["쓸 수 있는 위치", "줄 처음(앞에 공백 가능), 줄 끝(뒤에 ; { } 만), 괄호 ( ) 앞뒤·안은 불가", ""],
+      ["쓸 수 있는 위치", "줄 처음(앞에 공백 가능), 줄 끝(뒤에 ; { } 만), 괄호 ( ) 앞뒤·안은 안 돼요.", ""],
       ["여러 개", "공백으로 띄워 나란히", "##DRAFT_ASSOC ##TYPE"],
       ["잘못된 위치", "아무 효과 없음", ""]
     ], ["항목", "규칙", "예"]],

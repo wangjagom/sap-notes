@@ -28,7 +28,7 @@ Object.assign(DETAIL, {
     ], ["어노테이션", "뜻", "값 예"]],
     ["View Entity와 문법 차이 (대표)", [
       ["뷰 이름", "DDIC View 이름 + CDS 엔티티 이름 두 개", "View Entity는 하나"],
-      ["SELECT *", "됨(조인·UNION이 없을 때)", "View Entity는 안 됨"],
+      ["SELECT *", "됨(조인·UNION이 없을 때)", "View Entity는 안 돼요."],
       ["파라미터", ":pname 또는 $parameters.pname", "View Entity는 $parameters.pname만"],
       ["리터럴", "#domain.'값' / :domain.'값' 처럼 Domain 접두사", "View Entity는 타입 리터럴"],
       ["클라이언트·버퍼", "어노테이션으로 지정", "View Entity는 자동·엔티티 버퍼"],
@@ -46,7 +46,7 @@ Object.assign(DETAIL, {
     ["View Entity와 다른 점", [
       ["선택 목록 *", "데이터 소스의 모든 필드를 요소로 하고 현재 뷰의 Association을 모두 공개해요. 데이터 소스 뷰가 공개한 Association은 공개하지 않아요. 조인·UNION이 있으면 못 써요", "{ * }"],
       ["요소 이름", "CDS 관리 DDIC View의 필드 이름이 되어 DDIC 이름 규칙도 지켜야 해요", ""],
-      ["Association ON 조건", "AS 별칭으로 소스 필드를 쓸 수 있고, 소스와 대상 필드의 = 비교가 하나 이상 있어야 해요. 오른쪽에 Domain 접두사 리터럴·파라미터·세션 변수(7.58부터 타입 리터럴도). 경로 식·식·함수 불가", ""],
+      ["Association ON 조건", "AS 별칭으로 소스 필드를 쓸 수 있고, 소스와 대상 필드의 = 비교가 하나 이상 있어야 해요. 오른쪽에 Domain 접두사 리터럴·파라미터·세션 변수(7.58부터 타입 리터럴도). 경로 식·식·함수 안 돼요.", ""],
       ["WHERE / HAVING 조건", "전용 cds_cond 규칙 페이지가 따로 있어요", ""],
       ["집합 연산", "UNION [ALL]만 있어요(INTERSECT·EXCEPT 없음)", ""]
     ], ["항목", "DDIC-based View", "예"]]
@@ -82,7 +82,7 @@ Object.assign(DETAIL, {
     ["DDIC-based View 테이블 버퍼링 조건", [
       ["어노테이션", "@AbapCatalog.buffering.status / type / numberOfKeyFields. 버퍼링은 DDIC View에 적용되고 DDIC DB 뷰와 같은 조건을 따라요", ""],
       ["데이터 소스", "뷰(DDIC·CDS)와 Table Function은 안 돼요", ""],
-      ["그 밖", "입력 파라미터 불가, 종속 뷰는 $session.client만 직접 사용(#SESSION_VARIABLE 가능), 독립 뷰는 세션 변수 불가, 키에 NULL 불가, 키는 선택 목록에 직접, Data Aging 테이블 불가", ""],
+      ["그 밖", "입력 파라미터 불가, 종속 뷰는 $session.client만 직접 사용(#SESSION_VARIABLE 가능), 독립 뷰는 세션 변수 불가, 키에 NULL 불가, 키는 선택 목록에 직접, Data Aging 테이블 안 돼요.", ""],
       ["클라이언트 열", "종속 뷰는 numberOfKeyFields에 클라이언트 열을 포함해서 세요", ""],
       ["조건 미충족", "ABAP SQL이 버퍼를 건너뛰어요(View Entity는 아예 켤 수 없음)", ""]
     ], ["대상", "규칙", "예"]],

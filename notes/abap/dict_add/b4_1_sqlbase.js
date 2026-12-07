@@ -31,9 +31,9 @@ Object.assign(DETAIL, {
   ],
   g: [["접근 방법 비교 (원문 표 요약)", [
     ["ABAP SQL", "DB 독립, ABAP 타입 변환, 클라이언트 처리, 버퍼, 테이블 로그, CDS 엔티티 모두 지원", "SELECT ... FROM scarr"],
-    ["AMDP", "의존 규칙·Data Aging 지원, ABAP 타입 매핑 지원. DB 연결은 제한적, 클라이언트 처리·버퍼 없음", "METHOD ... BY DATABASE PROCEDURE"],
-    ["ABAP-managed Native SQL", "ADBC, EXEC SQL. 타입 매핑 제한적, 필드 순서·DDL 보호 없음", "cl_sql_statement"],
-    ["Non-ABAP-managed Native SQL", "DB 도구로 직접 접근. ABAP 쪽 보장 없음", "쓰지 말 것"]
+    ["AMDP", "의존 규칙·Data Aging 지원, ABAP 타입 매핑 지원. DB 연결은 제한적, 클라이언트 처리·버퍼 없어요.", "METHOD ... BY DATABASE PROCEDURE"],
+    ["ABAP-managed Native SQL", "ADBC, EXEC SQL. 타입 매핑 제한적, 필드 순서·DDL 보호 없어요.", "cl_sql_statement"],
+    ["Non-ABAP-managed Native SQL", "DB 도구로 직접 접근. ABAP 쪽 보장 없어요.", "쓰지 말 것"]
   ], ["방법", "특징", "예"]]],
   n: ["Native SQL과 AMDP는 클라이언트 컬럼을 자동으로 처리하지 않아요. 클라이언트 조건을 직접 넣어야 해요.", "AMDP는 지금 SAP HANA DB에서만 돼요."]
 },
@@ -150,7 +150,7 @@ Object.assign(DETAIL, {
     ["버퍼를 건너뛰는 경우", [
       ["ABAP SQL Engine이 처리 못 하는 문장", "JOIN, 집계, GROUP BY, 서브쿼리, DISTINCT, FOR UPDATE 등", ""],
       ["단일 레코드: PK 일부만 조건", "PK 전체를 = 와 AND로", ""],
-      ["일반: 일반 영역을 완전히 정하지 않음", "일반 키를 = 와 AND로 모두", ""],
+      ["일반: 일반 영역을 완전히 정하지 않아요", "일반 키를 = 와 AND로 모두", ""],
       ["조건 오른쪽이 호스트 변수·식이 아님", "단일 줄·일반 영역을 정하는 조건은 @변수로", ""],
       ["BYPASSING BUFFER, Native SQL, AMDP", "버퍼를 쓰지 않아요", ""]
     ]]
@@ -203,7 +203,7 @@ Object.assign(DETAIL, {
     ["7.40 SP05", "쉼표 목록, @ 호스트 변수, SQL 식, USING CLIENT, RIGHT OUTER JOIN, CDS 엔티티 SELECT", "규칙: 쉼표·@ 필수, 경고 → 오류"],
     ["7.40 SP08", "dbtab~*, @DATA( ) 인라인 선언, CASE, GROUP BY의 SQL 식, INTO를 맨 끝에", ""],
     ["7.50", "UNION, 호스트 식 @( ), 왼쪽 SQL 식, FIELDS 절, CDS 테이블 함수", "규칙: INTO 맨 끝 등"],
-    ["7.51", "WITH, OFFSET, CROSS JOIN, LEFT·CONCAT_WITH_SPACE·INSTR·RPAD·LOWER·UPPER, DIVISION, DATS_ 함수, AVG AS, EXTENDED RESULT", "규칙: UP TO·PACKAGE SIZE는 b, s, i, int8만, 0 리터럴 금지"],
+    ["7.51", "WITH, OFFSET, CROSS JOIN, LEFT·CONCAT_WITH_SPACE·INSTR·RPAD·LOWER·UPPER, DIVISION, DATS_ 함수, AVG AS, EXTENDED RESULT", "규칙: UP TO·PACKAGE SIZE는 b, s, i, int8만, 0 리터럴 금지예요."],
     ["7.52", "FROM @itab, BINTOHEX·HEXTOBIN, 경로 식 파라미터·필터, WITH PRIVILEGED ACCESS", ""],
     ["7.53", "IS INITIAL, 계층 데이터, GROUPING SETS, MODIFY 서브쿼리, TSTMP_·시간대 함수", ""],
     ["7.54", "윈도 식, STRING_AGG, INDICATORS, NEW, USING CLIENTS, UUID, LEAD·LAG, 집계 식을 SQL 식 피연산자로", ""],

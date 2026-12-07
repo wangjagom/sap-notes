@@ -139,7 +139,7 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["피연산자 규칙", [
-      ["단순 CASE의 operand·WHEN·THEN", "리터럴, 필드, 파라미터, 세션 변수, 산술식, 집계식, 다른 CASE, CAST, 내장 함수, 스칼라 함수, 경로 식, $projection, 열거 요소. LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 불가", ""],
+      ["단순 CASE의 operand·WHEN·THEN", "리터럴, 필드, 파라미터, 세션 변수, 산술식, 집계식, 다른 CASE, CAST, 내장 함수, 스칼라 함수, 경로 식, $projection, 열거 요소. LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 안 돼요.", ""],
       ["복합 CASE 조건 연산자", "비교, BETWEEN, LIKE, IS NULL, IS INITIAL, NOT/AND/OR", ""],
       ["복합 CASE 왼쪽", "필드, 경로 식, 내장 함수, 스칼라 함수, CAST. 비교 연산자면 집계식·CASE·산술식·파라미터도, IS NULL이면 CASE·산술식·파라미터도", ""],
       ["복합 CASE 오른쪽", "필드, 리터럴, 파라미터, 세션 변수, CAST, $projection, 내장 함수, 스칼라 함수, 경로 식. 비교 연산자면 집계식·CASE·산술식도. LIKE면 문자 리터럴만", ""],
@@ -206,7 +206,7 @@ Object.assign(DETAIL, {
     ], ["함수", "뜻", "예"]],
     ["COALESCE(arg1, arg2)", [
       ["동작", "arg1이 NULL이 아니면 arg1, NULL이면 arg2. 둘 다 NULL이면 NULL", "coalesce( p.cityfrom, '-' )"],
-      ["인자", "리터럴, 필드, 경로 식, 파라미터, $projection, 스칼라 함수, 다른 SQL 함수, 산술식, CAST. 위치 파라미터 2개 필수", ""]
+      ["인자", "리터럴, 필드, 경로 식, 파라미터, $projection, 스칼라 함수, 다른 SQL 함수, 산술식, CAST. 위치 파라미터 2개 필수예요.", ""]
     ], ["항목", "규칙", "예"]]
   ],
   n: [

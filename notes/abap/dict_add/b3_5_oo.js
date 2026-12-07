@@ -114,7 +114,7 @@ Object.assign(DETAIL, {
       ["선택 메서드", "인터페이스에서 DEFAULT IGNORE(빈 메서드)·DEFAULT FAIL(예외)", ""],
       ["AMDP 메서드", "BY DATABASE PROCEDURE / FUNCTION. DB에서 실행", ""],
       ["커널 메서드", "BY KERNEL MODULE. SAP 내부용. 구현부는 비어 있어야 해요", ""],
-      ["C 소멸자", "destructor. SAP 내부용. SYSTEM-CALL C-DESTRUCTOR만 가능", ""]
+      ["C 소멸자", "destructor. SAP 내부용. SYSTEM-CALL C-DESTRUCTOR만 가능해요.", ""]
     ], ["종류", "내용", "예"]],
     ["파라미터 전달", [
       ["p", "참조 전달(기본)", "IMPORTING iv_id TYPE i"],
@@ -143,9 +143,9 @@ Object.assign(DETAIL, {
     ["인스턴스 생성자 vs 정적 생성자", [
       ["이름", "constructor / class_constructor", ""],
       ["선언", "METHODS / CLASS-METHODS (PUBLIC SECTION)", ""],
-      ["파라미터", "IMPORTING과 예외만 / 없음", ""],
+      ["파라미터", "IMPORTING과 예외만 / 없어요.", ""],
       ["호출 시점", "객체를 만들 때마다 / 내부 세션에서 클래스를 처음 쓸 때 한 번", ""],
-      ["직접 호출", "불가(super->constructor만) / 불가", ""]
+      ["직접 호출", "불가(super->constructor만) / 안 돼요.", ""]
     ], ["항목", "인스턴스 / 정적", "예"]],
     ["CREATE 옵션과 생성자 가시성", [
       ["CREATE PUBLIC", "누구나 객체를 만들 수 있어요", ""],
@@ -177,7 +177,7 @@ Object.assign(DETAIL, {
       ["상위 CREATE PUBLIC(또는 없음)", "하위는 아무 CREATE나 가능. 없으면 CREATE PUBLIC", ""],
       ["상위 CREATE PROTECTED", "하위는 아무 CREATE나 가능. 없으면 CREATE PROTECTED", ""],
       ["상위 CREATE PRIVATE, 하위가 친구 아님", "하위는 암시적으로 CREATE NONE. 객체를 못 만들어요. CREATE 옵션도 못 줘요", ""],
-      ["상위 CREATE PRIVATE, 하위가 친구", "없으면 CREATE PRIVATE. 모든 CREATE 옵션 가능", ""]
+      ["상위 CREATE PRIVATE, 하위가 친구", "없으면 CREATE PRIVATE. 모든 CREATE 옵션 가능해요.", ""]
     ], ["경우", "결과", "예"]],
     ["용어", [
       ["Superclass / Subclass", "상위 클래스 / 하위 클래스", ""],
@@ -203,7 +203,7 @@ Object.assign(DETAIL, {
       ["불가", "정적 메서드, PRIVATE 메서드, FINAL 메서드, 생성자", ""],
       ["인터페이스", "파라미터 모양을 바꿀 수 없어요", ""],
       ["원래 구현 호출", "super->meth( ... )", "super->describe( )"],
-      ["인터페이스 메서드", "구현된 뒤에는 하위 클래스에서 재정의 가능", "METHODS lif~m REDEFINITION."]
+      ["인터페이스 메서드", "구현된 뒤에는 하위 클래스에서 재정의 가능해요.", "METHODS lif~m REDEFINITION."]
     ], ["항목", "내용", "예"]]
   ],
   n: [
@@ -218,7 +218,7 @@ Object.assign(DETAIL, {
       ["CLASS ... ABSTRACT", "객체를 만들 수 없어요. 추상 메서드를 가질 수 있어요", ""],
       ["METHODS ... ABSTRACT", "선언만, 같은 클래스에서 구현 불가. 하위 클래스가 구현", ""],
       ["CLASS ... FINAL", "하위 클래스 불가. 상속 트리를 닫아요", ""],
-      ["METHODS ... FINAL", "하위 클래스에서 재정의 불가", ""],
+      ["METHODS ... FINAL", "하위 클래스에서 재정의 안 돼요.", ""],
       ["ABSTRACT + FINAL 클래스", "정적 구성 요소만 쓸 수 있어요. 정적 클래스용", "유틸리티 클래스"]
     ], ["모양", "효과", "예"]]
   ],
@@ -328,7 +328,7 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["대입 (업캐스트, 정적 검사)", [
-      ["cref1 = cref2", "같은 클래스이거나 cref1이 상위 클래스. cref1은 언제나 object 가능", ""],
+      ["cref1 = cref2", "같은 클래스이거나 cref1이 상위 클래스. cref1은 언제나 object 가능해요.", ""],
       ["iref1 = iref2", "같은 인터페이스이거나 iref2 인터페이스가 iref1을 포함", ""],
       ["iref1 = cref1", "cref1 클래스(또는 상위)가 iref1 인터페이스를 구현", ""],
       ["cref1 = iref1", "cref1이 TYPE REF TO object일 때만", ""]
@@ -340,7 +340,7 @@ Object.assign(DETAIL, {
       ["IS INSTANCE OF", "다운캐스트 가능 여부 검사", ""]
     ], ["모양", "결과", "예"]],
     ["객체 수명", [
-      ["살아 있는 동안", "객체·속성(일부)을 가리키는 heap 참조나 필드 심볼이 있거나, 메서드가 이벤트 핸들러로 등록됨", ""],
+      ["살아 있는 동안", "객체·속성(일부)을 가리키는 heap 참조나 필드 심볼이 있거나, 메서드가 이벤트 핸들러로 등록돼요.", ""],
       ["지워질 수 있음", "참조도 핸들러 등록도 없으면 Garbage Collector가 지워요", ""],
       ["약한 참조", "객체를 살려 두지 않는 참조", "CL_ABAP_WEAK_REFERENCE"]
     ], ["상태", "조건", "예"]]
@@ -425,9 +425,9 @@ Object.assign(DETAIL, {
     ], ["문장", "내용", "예"]],
     ["Class Pool·Interface Pool에서 안 되는 것", [
       ["메서드 말고 다른 처리 블록", "START-OF-SELECTION, AT SELECTION-SCREEN, GET, AT LINE-SELECTION, MODULE, FUNCTION, FORM 정의 불가(외부 함수 모듈·서브루틴 호출은 돼요)", ""],
-      ["프로그램 사이 공유 데이터", "TABLES, NODES, DATA ... COMMON PART 불가", ""],
+      ["프로그램 사이 공유 데이터", "TABLES, NODES, DATA ... COMMON PART 안 돼요.", ""],
       ["자기 화면", "Dynpro·셀렉션 스크린 정의 불가. 필요하면 Function Pool에 넣어요. 리스트 대신 ALV(CL_SALV_TABLE)", ""],
-      ["Extract", "FIELD-GROUPS 불가", ""]
+      ["Extract", "FIELD-GROUPS 안 돼요.", ""]
     ], ["금지", "내용", "대신"]]
   ],
   n: [

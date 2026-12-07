@@ -70,10 +70,10 @@ Object.assign(DETAIL, {
   g: [["파라미터 규칙", [
     ["타입", "제네릭 금지. 기본 타입이나 구조 줄(평평한)의 테이블 타입만", ""],
     ["열거형, DF16_SCL·DF34_SCL", "쓸 수 없어요", ""],
-    ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지", "IMPORTING VALUE(iv_x)"],
+    ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지예요.", "IMPORTING VALUE(iv_x)"],
     ["RETURNING", "없어야 해요 (있으면 함수 구현)", ""],
     ["예약 이름", "connection(DBCON_NAME 입력만), client(예약), endmethod(금지)", ""],
-    ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지", ""],
+    ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지예요.", ""],
     ["call_hints", "TT_HINT 타입(CL_AMDP_CALL_HINT) 참조 입력 파라미터로 DB 힌트(route_to, workload_class) 전달", ""]
   ]]],
   n: ["AMDP 프로시저 구현은 선언부에서는 일반 메서드와 같아요(정적·인스턴스, 아무 가시성). 구현의 BY DATABASE PROCEDURE로만 구별돼요.", "힌트 파라미터 이름이 틀리면 AMDP_CALL_HINT_ILL_PARAM 예외예요."]
@@ -83,10 +83,10 @@ Object.assign(DETAIL, {
   g: [
     ["종류", [
       ["AMDP 테이블 함수 (AMDP 메서드용)", "RETURNING이 평평한 구조 줄의 테이블. 입력 파라미터만, connection 금지, RAISING 금지. 다른 AMDP 메서드에서만 써요", ""],
-      ["AMDP 테이블 함수 (CDS 테이블 함수용)", "CLASS-METHODS meth FOR TABLE FUNCTION cds. PUBLIC에서만, 인터페이스 금지", ""],
+      ["AMDP 테이블 함수 (CDS 테이블 함수용)", "CLASS-METHODS meth FOR TABLE FUNCTION cds. PUBLIC에서만, 인터페이스 금지예요.", ""],
       ["AMDP 스칼라 함수 (AMDP 메서드용)", "RETURNING이 기본 타입. ABAP에서 함수형 메서드로 호출", ""],
       ["AMDP 스칼라 함수 (CDS 스칼라 함수용)", "CLASS-METHODS meth FOR SCALAR FUNCTION cds. 결과 변수 이름은 result", ""],
-      ["FOR DDL OBJECT [OPTIONS CDS CLIENT REQUIRED]", "View, L 라이브러리, 그래프 워크스페이스 같은 DDL 객체용 정적 메서드. 파라미터 없음, ABAP에서 호출 불가", ""]
+      ["FOR DDL OBJECT [OPTIONS CDS CLIENT REQUIRED]", "View, L 라이브러리, 그래프 워크스페이스 같은 DDL 객체용 정적 메서드. 파라미터 없음, ABAP에서 호출 안 돼요.", ""]
     ]]
   ],
   n: [

@@ -70,11 +70,11 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["CDS 표기와 쓸 수 있는 곳", [
-      ["abap.char(len), abap.numc(len), abap.sstring(len)", "요소, 파라미터, CAST 대상 모두 가능", "abap.char( 10 )"],
-      ["abap.int1/int2/int4/int8, abap.dec(len,dec), abap.d16n, abap.d34n, abap.fltp", "요소, 파라미터, CAST 대상 모두 가능", "abap.dec( 15, 2 )"],
-      ["abap.curr(len,dec), abap.cuky, abap.quan(len,dec), abap.unit", "요소, 파라미터, CAST 대상 모두 가능", "abap.curr( 15, 2 )"],
-      ["abap.dats, abap.tims, abap.datn, abap.timn, abap.utcl", "요소, 파라미터, CAST 대상 모두 가능", "abap.dats"],
-      ["abap.clnt, abap.lang", "요소, 파라미터, CAST 대상 모두 가능", ""],
+      ["abap.char(len), abap.numc(len), abap.sstring(len)", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.char( 10 )"],
+      ["abap.int1/int2/int4/int8, abap.dec(len,dec), abap.d16n, abap.d34n, abap.fltp", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.dec( 15, 2 )"],
+      ["abap.curr(len,dec), abap.cuky, abap.quan(len,dec), abap.unit", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.curr( 15, 2 )"],
+      ["abap.dats, abap.tims, abap.datn, abap.timn, abap.utcl", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.dats"],
+      ["abap.clnt, abap.lang", "요소, 파라미터, CAST 대상 모두 가능해요.", ""],
       ["abap.raw(len)", "요소, 파라미터는 되지만 CAST 대상은 안 돼요.", ""],
       ["abap.string, abap.rawstring, abap.geom_ewkb", "요소 타이핑만 돼요(파라미터·CAST 불가).", ""],
       ["abap.accp(6)", "Table Function 요소에만 써요. 오래된 타입이에요.", ""]

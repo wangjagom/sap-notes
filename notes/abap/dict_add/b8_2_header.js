@@ -26,7 +26,7 @@ Object.assign(DETAIL, {
       ["managed", "transactional buffer와 표준 동작을 managed RAP BO provider가 처리. 처음부터 새로 만드는 개발(greenfield)에 추천", "managed;"],
       ["unmanaged", "transactional buffer와 표준 동작을 Behavior Pool에서 직접 구현. 기존 로직을 재사용하는 개발(brownfield)에 추천", "unmanaged implementation in class ... unique;"],
       ["projection", "managed/unmanaged BO의 직접 projection. 동작·특성의 부분 집합을 서비스별로 노출", "projection;"],
-      ["abstract", "deep 액션·함수 파라미터 타입용. association, 타입 매핑 등 일부만. 트랜잭션 동작 없음", "abstract;"],
+      ["abstract", "deep 액션·함수 파라미터 타입용. association, 타입 매핑 등 일부만. 트랜잭션 동작 없어요.", "abstract;"],
       ["interface", "안정적인 소비용 BO 인터페이스. 보통 Released API", "interface;"]
     ], ["타입", "설명", "예"]],
     ["헤더에 쓸 수 있는 것", [
@@ -51,7 +51,7 @@ Object.assign(DETAIL, {
     ["지정 위치", [
       ["헤더", "자기 구현 클래스가 없는 모든 엔티티의 구현을 한 클래스에", "managed implementation in class zbp_i_travel unique;"],
       ["엔티티 동작 정의", "엔티티(노드)마다 따로. 헤더 클래스는 나머지 엔티티에 적용", "define behavior for ZI_Booking implementation in class zbp_i_booking unique"],
-      ["구현 그룹", "본문의 group마다 클래스. 이때 엔티티에는 클래스를 쓰면 안 되고 헤더 클래스는 가능", "group g1 implementation in class zbp_travel_g1 unique { ... }"]
+      ["구현 그룹", "본문의 group마다 클래스. 이때 엔티티에는 클래스를 쓰면 안 되고 헤더 클래스는 가능해요.", "group g1 implementation in class zbp_travel_g1 unique { ... }"]
     ], ["위치", "효과", "예"]]
   ],
   n: ["엔티티나 그룹의 동작은 지정한 Behavior Pool에서만 구현할 수 있어요. 다른 클래스에서 구현하면 오류예요.", "Strict Mode에서는 구현이 필요한 동작이 하나라도 있으면 Behavior Pool 지정이 필수이고(표준 CRUD만 있는 managed는 예외) unique도 빠지면 구문 오류예요.", "Behavior Pool 자체는 [[RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)]]에서 봐요."]
@@ -61,19 +61,19 @@ Object.assign(DETAIL, {
   g: [
     ["버전", [
       ["strict", "Strict Mode 버전 1", "strict;"],
-      ["strict(2)", "버전 1 검사 전부 + 추가 검사(주로 RAP BO 계약). 평소 경고였던 옛 문법이 오류가 되고, 계약 위반은 실패한 assertion 대신 런타임 오류가 돼요. C0 계약(extend)으로 릴리스하려면 필수", "strict(2);"]
+      ["strict(2)", "버전 1 검사 전부 + 추가 검사(주로 RAP BO 계약). 평소 경고였던 옛 문법이 오류가 되고, 계약 위반은 실패한 assertion 대신 런타임 오류가 돼요. C0 계약(extend)으로 릴리스하려면 필수예요.", "strict(2);"]
     ], ["문법", "의미", "예"]],
     ["Strict Mode가 강제하는 것 (예)", [
-      ["lock master / lock dependent", "unmanaged에서도 모든 엔티티에 필수", ""],
-      ["authorization master / dependent", "모든 엔티티에 필수", ""],
+      ["lock master / lock dependent", "unmanaged에서도 모든 엔티티에 필수예요.", ""],
+      ["authorization master / dependent", "모든 엔티티에 필수예요.", ""],
       ["to-parent association", "자식 엔티티는 association _parent;를 명시", ""],
       ["ON 조건에 쓰인 키 필드", "readonly로 지정", "field ( readonly ) TravelId;"],
       ["composition tree의 동작 정의", "빈틈 금지(루트와 손자만 정의하고 자식 생략 금지)", ""],
-      ["implementation in class", "구현 필요 요소가 있으면 필수, unique 필수", ""]
+      ["implementation in class", "구현 필요 요소가 있으면 필수, unique 필수예요.", ""]
     ], ["규칙", "내용", "예"]],
     ["쓸 수 있는 BDEF", [
       ["managed, unmanaged, projection, abstract", "가능. projection은 기반 BDEF도 같은 버전의 Strict Mode여야 해요", ""],
-      ["interface", "Strict Mode 없음", ""]
+      ["interface", "Strict Mode 없어요.", ""]
     ], ["종류", "규칙", "비고"]]
   ],
   n: ["가장 최신 버전을 쓰는 것을 추천해요. extensible을 쓰거나 BDEF를 Released API로 내보낼 때는 Strict Mode가 필수예요.", "Strict Mode 구현은 RAP 프레임워크가 해요. Behavior Pool 구현은 필요 없어요.", "추가 요구사항 전체 목록은 원문이 RAP 개발 가이드로 넘겨요."],
@@ -88,15 +88,15 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["함께 필요한 요소", [
-      ["draft table DraftTableName", "draft 인스턴스를 저장할 DB 테이블. draft BO에서 필수", "draft table ztravel_d"],
-      ["query DraftQueryView", "draft 데이터 읽기 제한(DCL). 선택. C0 계약으로 확장용 릴리스할 때만 필수", "draft table ztravel_d query ZI_TravelD_Q"],
-      ["total etag Field", "active와 draft 버전 사이의 변경 표시. draft BO에서 필수", "total etag LastChangedAt"],
-      ["draft action", "Edit, Activate, Discard, Resume, Prepare. 암묵적으로 있지만 명시 가능", "draft action Edit;"],
-      ["draft-enabled association", "active 인스턴스에서 따라가면 active, draft에서 따라가면 draft 데이터. 필수", "association _Booking { create; with draft; }"]
+      ["draft table DraftTableName", "draft 인스턴스를 저장할 DB 테이블. draft BO에서 필수예요.", "draft table ztravel_d"],
+      ["query DraftQueryView", "draft 데이터 읽기 제한(DCL). 선택. C0 계약으로 확장용 릴리스할 때만 필수예요.", "draft table ztravel_d query ZI_TravelD_Q"],
+      ["total etag Field", "active와 draft 버전 사이의 변경 표시. draft BO에서 필수예요.", "total etag LastChangedAt"],
+      ["draft action", "Edit, Activate, Discard, Resume, Prepare. 암묵적으로 있지만 명시 가능해요.", "draft action Edit;"],
+      ["draft-enabled association", "active 인스턴스에서 따라가면 active, draft에서 따라가면 draft 데이터. 필수예요.", "association _Booking { create; with draft; }"]
     ], ["요소", "역할", "예"]],
     ["unmanaged BO의 제한", [
-      ["late numbering", "Draft와 함께 지원 안 됨", ""],
-      ["binding 조건에 NOT이 있는 association", "draft-enabled로 만들 수 없음", ""],
+      ["late numbering", "Draft와 함께 지원 안 돼요.", ""],
+      ["binding 조건에 NOT이 있는 association", "draft-enabled로 만들 수 없어요.", ""],
       ["draft 인스턴스에 instance factory action", "실행 불가", ""],
       ["draft 인스턴스에 자식 직접 create", "BDL 구문 오류는 없지만 런타임에 short dump", ""]
     ], ["대상", "제한", "비고"]],
@@ -150,8 +150,8 @@ Object.assign(DETAIL, {
       ["implementation in class ... unique", "이 엔티티 전용 Behavior Pool", ""]
     ], ["옵션", "의미", "예"]],
     ["엔티티 특성", [
-      ["persistent table TableName", "managed만, 필수. 변경을 저장할 DDIC DB 테이블. unmanaged save면 쓰면 안 됨", "persistent table ztravel"],
-      ["draft table ... [query ...]", "with draft일 때 필수", "RAP BDL: with draft 참고"],
+      ["persistent table TableName", "managed만, 필수. 변경을 저장할 DDIC DB 테이블. unmanaged save면 쓰면 안 돼요.", "persistent table ztravel"],
+      ["draft table ... [query ...]", "with draft일 때 필수예요.", "RAP BDL: with draft 참고"],
       ["with additional|unmanaged save ...", "저장 옵션(managed만)", ""],
       ["etag master|dependent, total etag", "낙관적 동시성 제어", ""],
       ["lock master|dependent", "비관적 동시성 제어(잠금)", ""],
@@ -212,7 +212,7 @@ Object.assign(DETAIL, {
     ["잠금이 암묵적으로 걸리는 동작", [
       ["update, delete, create by association, action", "실행하는 동안 잠금", ""],
       ["create (managed)", "새 키 값을 전역 잠금 테이블에 써서 유일성 검사(프레임워크가 자동)", ""],
-      ["create (unmanaged)", "자동 유일성 검사 없음, 잠금 테이블에 쓰지 않음", ""]
+      ["create (unmanaged)", "자동 유일성 검사 없음, 잠금 테이블에 쓰지 않아요.", ""]
     ], ["동작", "잠금", "비고"]],
     ["BO 종류별", [
       ["managed", "모든 엔티티가 lock master나 lock dependent여야 해요. 프레임워크가 처리", ""],
@@ -241,7 +241,7 @@ Object.assign(DETAIL, {
       ["managed", "루트가 authorization master면 프레임워크가 모든 동작을 검사", ""],
       ["unmanaged", "global이면 프레임워크가 검사. instance는 non-draft에서 프레임워크가 instance 권한 메서드를 부르지 않아요. 각 modify 메서드에서 직접 검사(UI에서는 consumer hint에만 영향)", ""],
       ["draft", "draft 인스턴스의 표준 동작마다 검사. Resume과 Edit은 create 권한으로 검사. Activate, Discard, Prepare는 권한 메서드 호출 안 함 → 활성화를 막으려면 validation에 구현", ""],
-      ["projection", "기반 BO 권한 자동 상속. 새 액션·함수에는 새 권한 정의 가능", ""]
+      ["projection", "기반 BO 권한 자동 상속. 새 액션·함수에는 새 권한 정의 가능해요.", ""]
     ], ["BO", "규칙", "비고"]]
   ],
   p: [
@@ -259,7 +259,7 @@ Object.assign(DETAIL, {
       ["field ( numbering : managed )", "UUID 키를 프레임워크가 자동으로 채움(managed early numbering)", "RAP BDL: field (필드 특성) 참고"]
     ], ["방법", "동작", "쓸 수 있는 곳"]],
     ["규칙", [
-      ["엔티티별", "엔티티 특성으로 엔티티마다 따로 정해요. 엔티티마다 다른 방법 가능", ""],
+      ["엔티티별", "엔티티 특성으로 엔티티마다 따로 정해요. 엔티티마다 다른 방법 가능해요.", ""],
       ["late numbering 상속", "부모가 late numbering이면 바로 아래 자식도 late numbering", ""],
       ["late numbering + draft", "draft table에 raw(16) 키 필드 DRAFTUUID 필요", ""],
       ["projection, interface", "기반 BDEF에서 자동 재사용", ""]

@@ -33,10 +33,10 @@ Object.assign(DETAIL, {
     ], ["DDIC 타입", "뜻", "ABAP 타입"]],
     ["글자·바이트 타입", [
       ["CHAR (1~30000, 테이블 1333)", "고정 길이 글자, 초기값 공백", "c LENGTH m"],
-      ["LCHR (256~32000)", "긴 글자, 초기값 없음", "c LENGTH m"],
+      ["LCHR (256~32000)", "긴 글자, 초기값 없어요.", "c LENGTH m"],
       ["SSTRING (1~1333)", "짧은 가변 글자, 초기값 빈 문자열", "string"],
       ["STRING (256~)", "CLOB", "string"],
-      ["RAW (1~32000, 테이블 255)", "바이트, 초기값 없음", "x LENGTH m"],
+      ["RAW (1~32000, 테이블 255)", "바이트, 초기값 없어요.", "x LENGTH m"],
       ["LRAW (256~32000)", "긴 바이트", "x LENGTH m"],
       ["RAWSTRING (256~)", "BLOB", "xstring"]
     ], ["DDIC 타입", "뜻", "ABAP 타입"]],
@@ -114,7 +114,7 @@ Object.assign(DETAIL, {
   g: [
     ["타입 비교", [
       ["DATS", "CHAR 8로 저장. 쓰기·읽기 때 유효성 검사 없음. 화면 필드만 자동 검사", "d"],
-      ["TIMS", "CHAR 6으로 저장. 검사 없음", "t"],
+      ["TIMS", "CHAR 6으로 저장. 검사 없어요.", "t"],
       ["ACCP", "CHAR 6 YYYYMM. 화면에서 공간이 되면 YYYY.MM으로 보여요", "n LENGTH 6"],
       ["DATN", "DB 날짜 타입. 유효한 값만. HANA만", "d"],
       ["TIMN", "DB 시각 타입. HANA만", "t"],

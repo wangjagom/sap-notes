@@ -132,14 +132,14 @@ Object.assign(DETAIL, {
     ["단계별 허용 (X = 허용)", [
       ["DB 변경 (표준 연결)", "modify: 금지 / save: 허용", ""],
       ["CALL FUNCTION ... IN UPDATE TASK, IN BACKGROUND UNIT", "modify: 금지 / save: 허용", ""],
-      ["표준 연결 DB 커밋", "modify: 허용 / save: 금지", ""],
+      ["표준 연결 DB 커밋", "modify: 허용 / save: 금지예요.", ""],
       ["보조 연결 DB 커밋 (로그 등)", "둘 다 허용", ""],
-      ["sRFC, aRFC", "modify: 허용 / save: 금지", ""],
+      ["sRFC, aRFC", "modify: 허용 / save: 금지예요.", ""],
       ["PERFORM ON COMMIT/ROLLBACK", "가능하지만 save 단계에서만 쓰는 게 좋아요", ""],
       ["tRFC, qRFC (IN BACKGROUND TASK)", "둘 다 금지 (Obsolete)", ""]
     ], ["동작", "허용", "비고"]],
     ["API 분류 (TYPES tx_contract의 성분 타입)", [
-      ["IF_ABAP_TX_FUNCTIONAL", "순수 함수. SELECT만, 변경·잠금·권한 검사·커밋 금지", ""],
+      ["IF_ABAP_TX_FUNCTIONAL", "순수 함수. SELECT만, 변경·잠금·권한 검사·커밋 금지예요.", ""],
       ["IF_ABAP_TX_READ", "읽기 단계용", ""],
       ["IF_ABAP_TX_MODIFY", "modify 단계용", ""],
       ["IF_ABAP_TX_SAVE", "save 단계용", ""],

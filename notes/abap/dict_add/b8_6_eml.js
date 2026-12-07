@@ -36,11 +36,11 @@ Object.assign(DETAIL, {
   g: [
     ["응답 파라미터", [
       ["FAILED failed_resp", "처리되지 못한 동작(인스턴스, %fail-cause). MODIFY, READ, COMMIT, GET PERMISSIONS, SET LOCKS", ""],
-      ["MAPPED mapped_resp", "create된 인스턴스의 %cid ↔ 키(또는 %pid) 매핑. MODIFY만. UUID create·early internal numbering이면 필요, external numbering이면 지정 불가", ""],
+      ["MAPPED mapped_resp", "create된 인스턴스의 %cid ↔ 키(또는 %pid) 매핑. MODIFY만. UUID create·early internal numbering이면 필요, external numbering이면 지정 안 돼요.", ""],
       ["REPORTED reported_resp", "메시지(%msg: REF TO if_abap_behv_message). MODIFY, READ, COMMIT, GET PERMISSIONS, SET LOCKS", ""],
       ["타입(짧은·긴 형태)", "TYPE RESPONSE FOR FAILED|MAPPED|REPORTED [EARLY|LATE]. 엔티티마다 인터널 테이블 성분이 있는 deep 구조. EARLY가 기본, LATE는 late numbering이나 COMMIT ENTITIES RESPONSE OF에서", "DATA ls TYPE RESPONSE FOR FAILED zi_travel."],
       ["타입(동적 형태)", "ABP_BEHV_RESPONSE_TAB(줄: root_name, entity_name, entries REF TO DATA)", ""],
-      ["인라인 선언", "DATA( ), FINAL( ) 가능", "FAILED FINAL(ls_failed)"]
+      ["인라인 선언", "DATA( ), FINAL( ) 가능해요.", "FAILED FINAL(ls_failed)"]
     ], ["파라미터", "내용", "예"]],
     ["응답 테이블 성분", [
       ["FAILED", "%cid(LATE 제외), %key, %pky, %tky, %fail, %op, %create, %update, %delete, %action, %assoc (+ %pid, %is_draft)", ""],
@@ -51,7 +51,7 @@ Object.assign(DETAIL, {
     ["RESULT result_tab", [
       ["READ (함수 제외)", "TYPE TABLE FOR READ RESULT bdef[\\_assoc]. %data, %key, %pky, %tky", ""],
       ["READ ... EXECUTE 함수", "TYPE TABLE FOR FUNCTION RESULT bdef~function. %key, %param, %pky, %tky", ""],
-      ["MODIFY ... EXECUTE 액션", "TYPE TABLE FOR ACTION RESULT bdef~action. %cid_ref, %key, %param, %pky, %tky. 액션에서는 선택, 나머지는 필수", ""]
+      ["MODIFY ... EXECUTE 액션", "TYPE TABLE FOR ACTION RESULT bdef~action. %cid_ref, %key, %param, %pky, %tky. 액션에서는 선택, 나머지는 필수예요.", ""]
     ], ["맥락", "타입과 성분", "비고"]],
     ["PRIVILEGED", [
       ["MODIFY ENTITY PRIVILEGED bdef / READ ENTITY PRIVILEGED bdef", "짧은 형태", ""],
@@ -79,7 +79,7 @@ Object.assign(DETAIL, {
       ["EXECUTE action FROM tab [REQUEST req] [RESULT res]", "액션. REQUEST는 result selective 액션에서 결과 일부만(TYPE STRUCTURE FOR ACTION REQUEST, ABP_BEHV_FLAG 성분)", ""]
     ], ["동작", "설명", "비고"]],
     ["field_spec", [
-      ["FROM fields_tab", "모든 동작. DELETE·EXECUTE는 사실상 이것만. %control을 직접 채워야 해요. 초기값 설정 가능, 정적 readonly 검사 안 됨", ""],
+      ["FROM fields_tab", "모든 동작. DELETE·EXECUTE는 사실상 이것만. %control을 직접 채워야 해요. 초기값 설정 가능, 정적 readonly 검사 안 돼요.", ""],
       ["FIELDS ( f1 f2 ... ) WITH fields_tab", "CREATE, CREATE BY, UPDATE. 목록의 필드만 %control = 01, 나머지 00. 정적 readonly 검사 가능, 초기값 설정 가능. 목록에 키가 없으면 키도 초기값으로 처리", ""],
       ["SET FIELDS WITH fields_tab", "값이 있는 필드를 %control 01로. 큰 입력에서 아주 느려 경고(##SETFIELDS_OK, VALUE면 경고 없음). 초기값 설정 불가. 비추천", ""],
       ["AUTO FILL CID", "CREATE, CREATE BY(그리고 factory·static 액션). 비어 있는 %cid를 %abap_eml_cid__1 ...로 자동. %cid_ref로 참조할 것은 직접 지정. 쓰지 않을 때 이 접두사 값을 쓰면 런타임 오류 BEHAVIOR_RESERVED_PREFIX", "CREATE AUTO FILL CID FIELDS ( ... ) WITH ..."]
@@ -96,7 +96,7 @@ Object.assign(DETAIL, {
       ["READ ENTITIES [...] OPERATIONS op_tab [응답]", "동적 형태(짧은 동적 형태는 없음). op_tab은 ABP_BEHV_RETRIEVALS_TAB(op: 'R' 읽기, 'N' association 읽기 등, full 플래그 ...)", ""]
     ], ["문법", "설명", "비고"]],
     ["동작", [
-      ["field_spec RESULT res", "키로 직접 읽기(루트·자식). RESULT 필수", ""],
+      ["field_spec RESULT res", "키로 직접 읽기(루트·자식). RESULT 필수예요.", ""],
       ["BY \\_assoc field_spec RESULT res | LINK link | RESULT res LINK link", "read by association. 결과나 연결 키(LINK) 중 하나 이상. 자식→부모 읽기는 구현 클래스 안에서만", ""],
       ["EXECUTE function field_spec [REQUEST req] RESULT res", "함수 실행. 보통 FROM만", ""]
     ], ["동작", "설명", "비고"]],
@@ -134,7 +134,7 @@ Object.assign(DETAIL, {
     ["CONVERT KEY OF bdef", "키를 바꿀 엔티티. 대량 데이터(테이블)가 아니라 값 하나씩", ""],
     ["FROM pre_key", "임시 키. %pid와 호환", ""],
     ["FROM TEMPORARY pre_key", "상호작용 단계에서 %pid 대신 %pre에 임시 키를 둔 경우. %pre와 호환", ""],
-    ["TO final_key", "최종 키. PK 타입과 호환. 인라인 선언 가능", "TO DATA(ls_key)"]
+    ["TO final_key", "최종 키. PK 타입과 호환. 인라인 선언 가능해요.", "TO DATA(ls_key)"]
   ]]],
   n: ["COMMIT ENTITIES BEGIN ... END 사이에서만 쓸 수 있어요([[RAP: COMMIT ENTITIES]]). 임시 키와 최종 키의 관계는 [[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]에서 봐요.", "핸들러에서는 쓸 수 없고 세이버 메서드 중에는 save/save_modified에서만 키 변환이 허용돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."]
 },
@@ -158,7 +158,7 @@ Object.assign(DETAIL, {
       ["GET PERMISSIONS [only] OPERATIONS perm_tab [응답]", "동적 형태. perm_tab은 ABP_BEHV_PERMISSIONS_TAB", ""]
     ], ["문법", "설명", "비고"]],
     ["only_clause", [
-      ["ONLY GLOBAL | GLOBAL FEATURES | GLOBAL AUTHORIZATION", "global만. FROM keys 쓰면 안 됨", ""],
+      ["ONLY GLOBAL | GLOBAL FEATURES | GLOBAL AUTHORIZATION", "global만. FROM keys 쓰면 안 돼요.", ""],
       ["ONLY INSTANCE | INSTANCE FEATURES | INSTANCE AUTHORIZATION", "instance만. FROM keys 필요", ""],
       ["ONLY FEATURES | AUTHORIZATION", "feature control만 / 권한만. FROM keys 필요", ""],
       ["ONLY (dyn_spec)", "IF_ABAP_BEHV의 T_PERMISSIONS_ONLY 값", ""],

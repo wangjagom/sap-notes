@@ -69,7 +69,7 @@ Object.assign(DETAIL, {
     ], ["특성", "규칙", "비고"]],
     ["본문", [
       ["필드 특성", "기반 것 자동 상속. 기반이 특성을 안 정한 필드에만 readonly, mandatory:create, readonly:update, suppress 추가. 조합은 mandatory:create, readonly:update만. numbering:managed는 새로 못 정해요", ""],
-      ["field ( modify [, 특성] ) VirtualField", "virtual element, 경로 식 필드, LOCALIZED 필드(자동 readonly)를 augment로 트랜잭션 처리. mandatory, readonly, mandatory:create, features:instance 등 가능", ""],
+      ["field ( modify [, 특성] ) VirtualField", "virtual element, 경로 식 필드, LOCALIZED 필드(자동 readonly)를 augment로 트랜잭션 처리. mandatory, readonly, mandatory:create, features:instance 등 가능해요.", ""],
       ["use ...", "재사용할 동작은 모두 명시", "RAP BDL: use (재사용) 참고"],
       ["새 action / function", "기반과 같은 문법. 권한 옵션은 none, update(, global, instance). Behavior Pool 필요", ""],
       ["augment", "들어오는 요청 보강", ""],
@@ -179,14 +179,14 @@ Object.assign(DETAIL, {
     ], ["항목", "내용", "비고"]],
     ["본문의 extensible", [
       ["mapping for P corresponding extensible", "확장 필드로 매핑 확장(corresponding과 함께만)", ""],
-      ["determine action D extensible { }", "draft BO만. validation·determination 추가. internal이면 불가", ""],
-      ["draft determine action Prepare extensible { }", "draft BO만. internal이면 불가", ""]
+      ["determine action D extensible { }", "draft BO만. validation·determination 추가. internal이면 안 돼요.", ""],
+      ["draft determine action Prepare extensible { }", "draft BO만. internal이면 안 돼요.", ""]
     ], ["문법", "의미", "비고"]],
     ["BDEF 종류별", [
       ["managed", "헤더 추가 옵션까지 모두", ""],
       ["projection", "extensible만(옵션 없음). 확장 필드 특성, action(권한·feature control·precheck), function, 기반 action·function·association 재사용, type mapping", ""],
-      ["abstract", "extensible만. 새 노드·scalar entity, 확장 필드 특성, association, type mapping. CDS abstract entity가 extensible일 필요 없음", ""],
-      ["interface", "헤더에만 extensible, Strict Mode 없음", ""],
+      ["abstract", "extensible만. 새 노드·scalar entity, 확장 필드 특성, association, type mapping. CDS abstract entity가 extensible일 필요 없어요.", ""],
+      ["interface", "헤더에만 extensible, Strict Mode 없어요.", ""],
       ["unmanaged", "원문 extensible 페이지는 '지금은 managed만'이라고 해요. 확장 허용 페이지는 managed·unmanaged를 함께 다뤄요", ""]
     ], ["BDEF", "규칙", "비고"]]
   ],
@@ -201,8 +201,8 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["구성", [
-      ["extension [using interface I][;]", "헤더(필수). 구성에 따라 ;가 필수이거나 금지", ""],
-      ["implementation in class C unique", "확장 Behavior Pool(확장 ABP). 구현 필요 요소가 있을 때만. 헤더, 엔티티 확장, 확장 노드, 그룹에 지정 가능", ""],
+      ["extension [using interface I][;]", "헤더(필수). 구성에 따라 ;가 필수이거나 금지예요.", ""],
+      ["implementation in class C unique", "확장 Behavior Pool(확장 ABP). 구현 필요 요소가 있을 때만. 헤더, 엔티티 확장, 확장 노드, 그룹에 지정 가능해요.", ""],
       ["with privileged mode disabling Ctx;", "같은 확장 안의 disable 컨텍스트 하나", ""],
       ["foreign entity", "앞·뒤·사이 어디든. 같은 소프트웨어 컴포넌트의 엔티티만", ""],
       ["extend behavior for", "기존 엔티티 확장", "RAP BDL: extend behavior for (Entity Behavior Extension)"],
@@ -211,7 +211,7 @@ Object.assign(DETAIL, {
       ["group ... implementation in class", "확장도 그룹을 더할 수 있어요. 원래 그룹 하나를 확장할 수는 없어요", ""]
     ], ["요소", "의미", "비고"]],
     ["using interface", [
-      ["using interface InterfaceBdef;", "헤더에. interface에 있는 엔티티만 확장 가능", ""],
+      ["using interface InterfaceBdef;", "헤더에. interface에 있는 엔티티만 확장 가능해요.", ""],
       ["using CDSInterface", "확장 노드(interface에 없음)에 엔티티 수준으로 CDS transactional interface 지정", ""],
       ["필수인 경우", "C0 developer extensibility 등(어떤 경우는 구문 오류로 강제)", ""]
     ], ["문법", "의미", "비고"]],
@@ -221,7 +221,7 @@ Object.assign(DETAIL, {
       ["IN LOCAL MODE", "그 BO 자신에게만 권한. 원래 BO와 확장 BO는 서로 local mode를 쓸 수 없어요", ""]
     ], ["항목", "규칙", "비고"]],
     ["privileged mode와 확장", [
-      ["기반에 있고 확장에 없음", "PRIVILEGED EML 가능", ""],
+      ["기반에 있고 확장에 없음", "PRIVILEGED EML 가능해요.", ""],
       ["기반에 없고 확장에 있음", "가능하지만 경고(확장을 지우면 privileged 호출이 구문 오류)", ""]
     ], ["상황", "결과", "비고"]]
   ],
@@ -244,8 +244,8 @@ Object.assign(DETAIL, {
       ["type mapping", "새 매핑", ""]
     ], ["요소", "규칙", "비고"]],
     ["넓힐 수 있는 요소 (extensible로 열린 것)", [
-      ["extend determine action D { ... }", "draft BO만. 확장 determination·validation을 하나 이상. (always), Child~ 가능. 원래 권한 재사용. internal은 불가", ""],
-      ["extend draft determine action Prepare { ... }", "확장 determination·validation 하나 이상. internal Prepare는 불가", ""],
+      ["extend determine action D { ... }", "draft BO만. 확장 determination·validation을 하나 이상. (always), Child~ 가능. 원래 권한 재사용. internal은 안 돼요.", ""],
+      ["extend draft determine action Prepare { ... }", "확장 determination·validation 하나 이상. internal Prepare는 안 돼요.", ""],
       ["extend mapping for P [control C] { ... }", "확장 필드로 매핑 확장", ""]
     ], ["문법", "규칙", "비고"]]
   ],
@@ -263,7 +263,7 @@ Object.assign(DETAIL, {
       ["ancestor association", "master까지의 경로를 알려 줘요", ""]
     ], ["요소", "규칙", "비고"]],
     ["ancestor association 규칙", [
-      ["표시할 것", "현재 노드와 루트 사이 엔티티로 가는 association(직접 부모 제외). 여러 개 가능", ""],
+      ["표시할 것", "현재 노드와 루트 사이 엔티티로 가는 association(직접 부모 제외). 여러 개 가능해요.", ""],
       ["표시하면 안 되는 것", "같은 수준의 형제 엔티티, 직접 부모(CDS 정의로 알 수 있음)", ""]
     ], ["항목", "규칙", "비고"]]
   ],
@@ -276,8 +276,8 @@ Object.assign(DETAIL, {
       ["extension for projection [implementation in class C unique];", "헤더. 새 액션·함수가 있으면 ABP 필요(확장 ABP 규칙)", ""],
       ["with privileged mode disabling base context [and Ctx]", "기반 managed/unmanaged BO에 privileged mode가 있어야(projection 쪽은 상관없음)", ""],
       ["extend behavior for E [implementation ...] [authorization (...)]", "기존 projection 엔티티 확장. authorization은 새 액션용", ""],
-      ["필드 특성", "확장 필드에만 readonly, suppress, readonly:update. mandatory, modify, features:instance 불가", "field ( suppress ) zz_internal;"],
-      ["use", "action, function, association 재사용. 같은 소프트웨어 컴포넌트의 확장 동작만(원래 base BDEF, projection 층 동작은 불가). augment 불가", ""],
+      ["필드 특성", "확장 필드에만 readonly, suppress, readonly:update. mandatory, modify, features:instance 안 돼요.", "field ( suppress ) zz_internal;"],
+      ["use", "action, function, association 재사용. 같은 소프트웨어 컴포넌트의 확장 동작만(원래 base BDEF, projection 층 동작은 불가). augment 안 돼요.", ""],
       ["define behavior for E", "확장 노드의 projection(augment 불가)", ""],
       ["권한 컨텍스트", "disable 컨텍스트 추가, full 컨텍스트 확장", ""]
     ], ["요소", "규칙", "예"]],

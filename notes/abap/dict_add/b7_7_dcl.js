@@ -58,7 +58,7 @@ Object.assign(DETAIL, {
     ], ["모양", "뜻", "예"]],
     ["추가", [
       ["WITH OPTIONAL ELEMENTS ( elem DEFAULT TRUE|FALSE, ... )", "상속 대상 엔티티에 이 요소가 없어도 오류 대신 경고로 하고, 실행 때 그 요소를 쓴 조건을 기본값으로 처리해요. 직접 쓴 필드나 경로 식의 첫 Association에만 선언해요", "with optional elements ( agencynum default false )"],
-      ["COMBINATION MODE OR", "다른 규칙과 OR(제한이 약해짐). 생략해도 OR지만 일관성을 위해 쓰기를 권해요. SWITCHABLE Role에서는 필수", ""],
+      ["COMBINATION MODE OR", "다른 규칙과 OR(제한이 약해짐). 생략해도 OR지만 일관성을 위해 쓰기를 권해요. SWITCHABLE Role에서는 필수예요.", ""],
       ["COMBINATION MODE AND", "다른 규칙과 AND(제한이 강해짐). 전체 조건 = (OR 규칙들) AND (AND 규칙1) AND ...", ""],
       ["REDEFINITION", "이 규칙만 유효하고 다른 규칙(고객 전체 접근 규칙 포함)은 무시해요. 고객 시스템 전용, 엔티티당 하나(넘으면 활성화·가져오기 오류), SWITCHABLE Role에서는 안 돼요", "redefinition"]
     ], ["추가", "뜻", "예"]],
@@ -100,7 +100,7 @@ Object.assign(DETAIL, {
       ["숫자", "INT1, INT2, INT4, INT8, DEC, DF16_DEC, DF16_RAW, DECFLOAT16, DF34_DEC, DF34_RAW, DECFLOAT34", ""],
       ["문자", "CHAR, SSTRING, NUMC", ""],
       ["바이트", "RAW: IS [NOT] NULL, IS [NOT] INITIAL, Aspect·PFCG 매핑 왼쪽만(리터럴·권한 필드 비교 불가)", ""],
-      ["특수", "DATS, DATN, TIMS, TIMN, UTCLONG. DATN·TIMN은 LIKE 불가", ""]
+      ["특수", "DATS, DATN, TIMS, TIMN, UTCLONG. DATN·TIMN은 LIKE 안 돼요.", ""]
     ], ["분류", "타입", "예"]],
     ["왼쪽 호스트 식", [
       ["$parameters.pname", "엔티티 파라미터 실제 값", ""],
@@ -185,8 +185,8 @@ Object.assign(DETAIL, {
       ["CONTEXT_NODE_EXISTS( ... )", "SAP 전용", ""]
     ], ["함수", "뜻", "예"]],
     ["IF ( condition ) THEN { condition } ELSE { condition }", [
-      ["IF 조건", "왼쪽 호스트 식만 쓸 수 있어요(엔티티 요소 참조 불가). 괄호·논리 연산자 가능", ""],
-      ["THEN / ELSE", "아무 조건이나, 중첩 IF도 가능", ""],
+      ["IF 조건", "왼쪽 호스트 식만 쓸 수 있어요(엔티티 요소 참조 불가). 괄호·논리 연산자 가능해요.", ""],
+      ["THEN / ELSE", "아무 조건이나, 중첩 IF도 가능해요.", ""],
       ["평가", "IF가 참이면 THEN 조건으로, 아니면 ELSE 조건으로 바뀌어 DB로 가요", ""]
     ], ["부분", "규칙", "예"]]
   ],

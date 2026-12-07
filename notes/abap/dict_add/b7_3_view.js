@@ -155,7 +155,7 @@ Object.assign(DETAIL, {
     ], ["추가", "뜻", "예"]],
     ["ON 조건 규칙", [
       ["연산자", "모든 비교 연산자, BETWEEN, LIKE, IS [NOT] NULL, IS [NOT] INITIAL, NOT/AND/OR", ""],
-      ["왼쪽(lhs)", "두 데이터 소스의 필드. 비교 연산자면 타입 없는 리터럴도 가능", ""],
+      ["왼쪽(lhs)", "두 데이터 소스의 필드. 비교 연산자면 타입 없는 리터럴도 가능해요.", ""],
       ["오른쪽(rhs)", "두 데이터 소스의 필드, 타입 없는 리터럴, 파라미터, 세션 변수. LIKE면 문자 리터럴만", ""],
       ["금지", "경로 식, CDS 식, 타입 리터럴(지금은 미지원)", ""],
       ["공개할 때", "Association을 선택 목록에 공개하면 ON 조건의 소스 필드도 선택 목록에 있어야 해요. $projection이 경로 식·리터럴·식을 가리키면 그 Association은 공개할 수 없어요", ""]
@@ -275,7 +275,7 @@ Object.assign(DETAIL, {
       ["길이가 정확히 같아야(l), 소수 자리가 같아야(d)", "원본 호환 표에서 l·d로 표시된 조합", "dec(15,2) ∪ dec(15,2)"]
     ], ["경우", "규칙", "예"]],
     ["금액·수량과 Association (UNION)", [
-      ["참조 어노테이션", "ignorePropagatedAnnotations 때문에 사라지니 첫 SELECT에서 다시 써요. CURR·QUAN·계산된 수량은 필수", "@Semantics.amount.currencyCode: 'Currency'"],
+      ["참조 어노테이션", "ignorePropagatedAnnotations 때문에 사라지니 첫 SELECT에서 다시 써요. CURR·QUAN·계산된 수량은 필수예요.", "@Semantics.amount.currencyCode: 'Currency'"],
       ["합칠 수 있는 짝", "계산된 수량은 계산된 수량끼리만. 금액·수량끼리는 타입이 맞으면 가능. CURR은 소수 자리가 같아야 하고 다른 타입과는 호환되지 않아요(CURR_TO_DECFLOAT_AMOUNT로 변환)", ""],
       ["Association 공개", "모든 SELECT에서 같은 카디널리티, 같은 위치, 같은 의미의 ON 조건으로 공개해야 해요. 별칭 이름은 달라도 돼요", ""]
     ], ["대상", "규칙", "예"]]

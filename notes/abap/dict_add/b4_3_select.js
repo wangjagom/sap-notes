@@ -98,7 +98,7 @@ Object.assign(DETAIL, {
   g: [
     ["FROM에 쓸 수 있는 것", [
       ["dbtab | view [WITH PRIVILEGED ACCESS]", "DB 테이블, DDIC DB View, Projection View, External View", "FROM scarr"],
-      ["cds_entity[( 파라미터 )][경로 식]", "CDS 엔티티. 파라미터, 경로 식 가능", "FROM demo_cds_view( p = 1 )"],
+      ["cds_entity[( 파라미터 )][경로 식]", "CDS 엔티티. 파라미터, 경로 식 가능해요.", "FROM demo_cds_view( p = 1 )"],
       ["+cte[경로 식]", "WITH에서 정의한 공통 테이블 식", "FROM +carr"],
       ["계층 데이터", "CDS 계층, HIERARCHY( ), 계층 탐색기", "SQL 계층 (CDS 계층, HIERARCHY 생성기)"],
       ["@itab", "인터널 테이블 (AS 필수)", "FROM @lt AS t"],
@@ -203,10 +203,10 @@ Object.assign(DETAIL, {
 },
 "WITH, HIERARCHY (CTE 계층)": {
   g: [["규칙", [
-    ["WITH HIERARCHY 이름", "서브쿼리가 읽는 SQL 계층의 이름이나 별칭. HIERARCHY( ) 생성기는 별칭 필수", ""],
+    ["WITH HIERARCHY 이름", "서브쿼리가 읽는 SQL 계층의 이름이나 별칭. HIERARCHY( ) 생성기는 별칭 필수예요.", ""],
     ["WITH HIERARCHY (hierarchy_syntax)", "동적. 비어 있으면 계층으로 내보내지 않아요", ""],
     ["서브쿼리", "데이터 소스는 SQL 계층 하나만", ""],
-    ["결과 컬럼", "계층 컬럼이 붙어요. SELECT 목록에 계층 컬럼과 같은 이름 금지", ""]
+    ["결과 컬럼", "계층 컬럼이 붙어요. SELECT 목록에 계층 컬럼과 같은 이름 금지예요.", ""]
   ]]]
 },
 "WITH, ASSOCIATIONS (CTE 연관)": {

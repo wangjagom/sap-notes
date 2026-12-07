@@ -47,8 +47,8 @@ Object.assign(DETAIL, {
   src: ["abenabap_provide_rap_bos.htm", "abenabap_behavior_pools.htm"],
   g: [["규칙", [
     ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR BEHAVIOR OF bdef", "글로벌 클래스를 bdef의 ABP로. 이름은 보통 BP_(고객은 ZBP_)로 시작", ""],
-    ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 불가", ""],
-    ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능", ""],
+    ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 안 돼요.", ""],
+    ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능해요.", ""],
     ["CCIMP 인클루드", "핸들러 클래스(하나 이상, 상호작용 단계)와 세이버 클래스(하나, 저장 순서)", ""],
     ["ABP 개수", "BDEF 하나에 여러 ABP 가능(구현 그룹 등)", ""],
     ["단위 테스트", "CL_ABAP_BEHV_TEST", ""]
@@ -62,7 +62,7 @@ Object.assign(DETAIL, {
       ["INHERITING FROM cl_abap_behavior_handler", "CCIMP 인클루드의 로컬 클래스", ""],
       ["여러 개", "엔티티별, 읽기·쓰기별로 나눌 수 있어요", "lhc_travel, lhc_booking"],
       ["ABSTRACT, FINAL", "암묵적(RAP 런타임만 인스턴스화·호출)", ""],
-      ["필수 메서드", "클래스마다 MODIFY, READ, LOCK 종류 중 최소 하나. 나머지는 보조 메서드 가능", ""]
+      ["필수 메서드", "클래스마다 MODIFY, READ, LOCK 종류 중 최소 하나. 나머지는 보조 메서드 가능해요.", ""]
     ], ["항목", "규칙", "비고"]],
     ["METHODS meth FOR ...", [
       ["FOR MODIFY", "create, update, delete, association create, action, augment", "RAP: 핸들러 메서드 FOR MODIFY, FOR READ"],
@@ -98,7 +98,7 @@ Object.assign(DETAIL, {
       ["FOR READ bdef RESULT res", "읽기. 입력 TYPE TABLE FOR READ IMPORT, 결과 TYPE TABLE FOR READ RESULT(필수)", "IMPORTING keys FOR READ Travel RESULT result"],
       ["FOR READ bdef\\_assoc FULL full RESULT res LINK link", "read by association. FULL은 결과 전체가 필요한지 표시, LINK는 원본-대상 키 짝", ""],
       ["FOR FUNCTION bdef~function [REQUEST req] RESULT res", "함수 실행", ""],
-      ["CHANGING", "failed, reported (mapped 없음). failed·reported는 참조 전달 불가", ""]
+      ["CHANGING", "failed, reported (mapped 없음). failed·reported는 참조 전달 안 돼요.", ""]
     ], ["변형", "설명", "예"]]
   ],
   n: ["unmanaged BO는 표준 동작과 association 동작도 FOR MODIFY에 구현해요. managed BO는 액션과 augment만 구현해요.", "변경 메서드에서 결과를 버퍼에 쓰고, 새 인스턴스의 %cid와 키를 mapped에 돌려줘요."],
@@ -177,12 +177,12 @@ Object.assign(DETAIL, {
   g: [
     ["핸들러 메서드", [
       ["EML READ, GET PERMISSIONS, ABAP SQL SELECT, 암묵적 DB 커밋", "모든 핸들러에서 허용", ""],
-      ["EML MODIFY", "CUD, determination on modify·on save, action에서 허용. augment에서는 AUGMENTING만. 나머지 금지", ""],
+      ["EML MODIFY", "CUD, determination on modify·on save, action에서 허용. augment에서는 AUGMENTING만. 나머지 금지예요.", ""],
       ["EML SET LOCKS", "잠금, CUD, determination on modify·on save, action에서 허용", ""],
       ["enqueue 잠금", "augment 말고 모두 허용", ""],
       ["권한 검사", "determination on save, validation 말고 모두 허용", ""],
-      ["이벤트 일으키기, 키 변환(CONVERT KEY)", "모든 핸들러에서 금지", ""],
-      ["업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋", "모든 핸들러에서 금지", ""],
+      ["이벤트 일으키기, 키 변환(CONVERT KEY)", "모든 핸들러에서 금지예요.", ""],
+      ["업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋", "모든 핸들러에서 금지예요.", ""],
       ["IF_ABAP_TX_MODIFY API", "CUD, determination on modify·on save, action만", ""],
       ["IF_ABAP_TX_FUNCTIONAL, IF_ABAP_TX_READ API", "모두 허용", ""],
       ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_SAVE API", "모두 금지", ""]
@@ -235,7 +235,7 @@ Object.assign(DETAIL, {
 "RAP: SET ENTITIES ... BLOCKED / UNBLOCKED": {
   g: [
     ["규칙", [
-      ["root_ent", "RAP BO 루트 엔티티 전체 이름. 그 BO의 Behavior Pool에서만. 자식, abstract·interface·projection 루트, 확장은 불가", ""],
+      ["root_ent", "RAP BO 루트 엔티티 전체 이름. 그 BO의 Behavior Pool에서만. 자식, abstract·interface·projection 루트, 확장은 안 돼요.", ""],
       ["막히는 문장", "MODIFY, READ, GET PERMISSIONS, SET LOCKS (IN LOCAL MODE 포함)", ""],
       ["범위", "RAP 트랜잭션 끝까지", ""],
       ["카운터", "BLOCKED마다 +1, UNBLOCKED마다 -1(음수 불가). 0이면 풀림, 1 이상이면 막힘. 값은 short dump에서만 보여요", ""],

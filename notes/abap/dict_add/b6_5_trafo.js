@@ -36,7 +36,7 @@ Object.assign(DETAIL, {
       ["XSDQNAME", "xsd:QName: {URI}name ↔ prefix:name (JSON에서는 지원 안 함)", ""],
       ["XSDUUID_RAW, _CHAR, _BASE64", "UUID 8-4-4-4-12 표기", ""],
       ["XSDLANGUAGE / XSDCURRCODE / XSDUNITCODE", "언어 D ↔ DE, 통화, 단위 KM ↔ KMT ISO 코드", ""],
-      ["XSDANY (xstring)", "XML 조각을 그대로 넣고 빼요. 요소 이름과 조각 루트 이름이 다르면 asx:root 속성이 붙어요. 속성 없는 조각은 역직렬화할 수 없고, 기본 네임스페이스 루트는 다룰 수 없어요. JSON에서는 지원 안 함.", ""]
+      ["XSDANY (xstring)", "XML 조각을 그대로 넣고 빼요. 요소 이름과 조각 루트 이름이 다르면 asx:root 속성이 붙어요. 속성 없는 조각은 역직렬화할 수 없고, 기본 네임스페이스 루트는 다룰 수 없어요. JSON에서는 지원 안 해요.", ""]
     ], ["Domain", "매핑", "예"]],
     ["직렬화·역직렬화 때 검사", [
       ["직렬화: n", "숫자만 있어야 해요.", ""],

@@ -110,7 +110,7 @@ Object.assign(DETAIL, {
       ["PUSH CHANNELS", "APC 메시지도 함께 기다려요.", ""],
       ["ASYNCHRONOUS TASKS", "aRFC 콜백도 함께 기다려요.", ""],
       ["UP TO sec SECONDS", "최대 대기 시간이에요. 넘으면 sy-subrc = 8이에요.", ""],
-      ["sy-subrc 4", "조건 거짓, 그리고 AMC receiver(추가 문법을 썼으면 APC·aRFC 등록도) 없음.", ""]
+      ["sy-subrc 4", "조건 거짓, 그리고 AMC receiver(추가 문법을 썼으면 APC·aRFC 등록도) 없어요.", ""]
     ]]
   ],
   n: [
@@ -134,9 +134,9 @@ Object.assign(DETAIL, {
   ],
   g: [
     ["APC 핸들러 클래스의 상위 클래스", [
-      ["CL_APC_WSP_EXT_STATELESS_BASE", "WebSocket, stateless, 서브프로토콜 없음", ""],
+      ["CL_APC_WSP_EXT_STATELESS_BASE", "WebSocket, stateless, 서브프로토콜 없어요.", ""],
       ["CL_APC_WSP_EXT_STATELESS_PCP_B", "WebSocket, stateless, PCP", ""],
-      ["CL_APC_WSP_EXT_STATEFUL_BASE", "WebSocket, stateful, 서브프로토콜 없음", ""],
+      ["CL_APC_WSP_EXT_STATEFUL_BASE", "WebSocket, stateful, 서브프로토콜 없어요.", ""],
       ["CL_APC_WSP_EXT_STATEFUL_PCP_B", "WebSocket, stateful, PCP", ""],
       ["CL_APC_TCP_EXT_STATELESS_BASE", "TCP 소켓, stateless", ""],
       ["CL_APC_TCP_EXT_STATEFUL_BASE", "TCP 소켓, stateful", ""]
