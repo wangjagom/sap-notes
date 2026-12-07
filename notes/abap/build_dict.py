@@ -41,6 +41,8 @@ css = '''
 .tree .k-link.on { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 .tree .k-link.obs { color: #b6bcc6; }
 .tree .k-link .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree .tc-sub { margin: 10px 8px 2px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.tree .tc-sub:first-child { margin-top: 4px; }
 .tag-core { flex: none; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--accent-ink); }
 .grp-head .n { margin-left: 6px; font-weight: 500; color: var(--muted); }
 details.cat > summary.grp-head { cursor: pointer; list-style: none; display: flex; align-items: center; }
@@ -116,6 +118,19 @@ const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function hl(t, q){ const e = esc(t); return q ? e.replace(new RegExp('(' + reEsc(esc(q)) + ')', 'ig'), '<mark>$1</mark>') : e; }
 function store(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+// 트랜잭션 코드 분류: 다른 항목 본문에 나오는 코드 이름(SE11 등)에 링크를 걸어요. 원본 데이터는 그대로 두고 화면에서만 바꿔요.
+const TC_GRP = ['개발', '테스트·디버깅', '사용자·권한', '시스템·운영', '이송'];
+// SP01·SP02는 Support Package 표기(7.40 SP02 등)와 겹쳐서 자동 링크에서 빼요.
+const TC_KEYS = entries.filter(e => e.c === 'tcode' && !['SP01', 'SP02'].includes(e.k)).map(e => e.k).sort((a, b) => b.length - a.length);
+const TC_RE = TC_KEYS.length ? new RegExp('(\\[\\[[^\\]]*\\]\\])|(^|[^A-Za-z0-9_/])(' + TC_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z0-9_])', 'g') : null;
+const tcLink = (t, self) => (TC_RE && typeof t === 'string') ? t.replace(TC_RE, (m, lk, pre, k) => lk ? lk : k === self ? m : pre + '[[' + k + ']]') : t;
+entries.forEach(e => {
+  const self = e.c === 'tcode' ? e.k : null;
+  if (!self) e.a = tcLink(e.a);
+  const d = e.det; if (!d) return;
+  ['p', 'n'].forEach(f => { if (d[f]) d[f] = d[f].map(t => tcLink(t, self)); });
+  (d.g || []).forEach(g => g[1].forEach(r => { r[1] = tcLink(r[1], self); }));
+});
 ''' + kwre + r'''
 // 코드 색: 노트와 같은 토큰 이름(tk-k, tk-s, tk-c)
 function paint(src){
@@ -141,7 +156,9 @@ const tableWrap = (heads, rows, cls) => '<div class="table-wrap"><table data-col
 function score(e, ql, terms){
   const k = e.k.toLowerCase();
   let s = 0;
+  const al = e.det && e.det.al ? e.det.al.join(' | ').toLowerCase() : '';
   if (k === ql) s = 100; else if (k.startsWith(ql)) s = 80; else if (k.includes(ql)) s = 60;
+  else if (al && al.includes(ql)) s = 58;
   else {
     const hay = (e.d + ' ' + e.s + ' ' + e.a + ' ' + CATS[e.c]).toLowerCase(), desc = e.d.toLowerCase();
     if (terms.some(t => k.includes(t))) s = 55;
@@ -172,9 +189,10 @@ function renderTree(){
     const list = entries.filter(e => e.c === c && (!hide || !e.o));
     if (!list.length) return '';
     const open = openCats.has(c) || list.some(e => e.id === current);
-    return '<details class="cat" data-c="' + c + '"' + (open ? ' open' : '') + '><summary class="grp-head">' + CATS[c] + '<span class="n">' + list.length + '</span></summary><ul class="tree">' + list.map(e =>
-      '<li><a class="k-link' + (e.o ? ' obs' : '') + (current === e.id ? ' on' : '') + '" href="#' + e.id + '"><span class="t">' + esc(e.k) + '</span>' +
-      (e.core ? '<span class="tag-core">핵심</span>' : '') + '</a></li>').join('') + '</ul></details>';
+    const li = e => '<li><a class="k-link' + (e.o ? ' obs' : '') + (current === e.id ? ' on' : '') + '" href="#' + e.id + '"><span class="t">' + esc(e.k) + '</span>' +
+      (e.core ? '<span class="tag-core">핵심</span>' : '') + '</a></li>';
+    const body = c === 'tcode' ? TC_GRP.map(g => { const sub = list.filter(e => e.det && e.det.grp === g); return sub.length ? '<li class="tc-sub">' + esc(g) + '</li>' + sub.map(li).join('') : ''; }).join('') : list.map(li).join('');
+    return '<details class="cat" data-c="' + c + '"' + (open ? ' open' : '') + '><summary class="grp-head">' + CATS[c] + '<span class="n">' + list.length + '</span></summary><ul class="tree">' + body + '</ul></details>';
   }).join('');
 }
 function renderResults(){
@@ -229,6 +247,9 @@ function renderEntry(e){
   if (vr) b.push('<li>구·신 비교</li>');
   if (b.length) h += '<ul class="badges">' + b.join('') + '</ul>';
   h += '</header>';
+  const isTc = e.c === 'tcode';
+  if (isTc) h += '<p class="note-box env"><b>화면 안내</b>키워드 문서 밖 내용이에요. S/4HANA 2023 SAP GUI·ADT 기준이라 시스템마다 다를 수 있어요.</p>' +
+    (det && det.grp ? '<p class="cap-note">묶음: ' + esc(det.grp) + (det.al && det.al.length ? ' · 이렇게도 찾아요: ' + det.al.map(esc).join(', ') : '') + '</p>' : '');
   if (e.o) h += '<p class="note-box obs"><b>옛 문법</b>원문에서 Obsolete로 분류된 키워드예요. 남의 코드에서 읽을 줄만 알면 되고, 새 코드에서는 아래 "대신 쓸 것"을 써요.</p>';
   if (vr){
     const m = synMode();
@@ -249,14 +270,16 @@ function renderEntry(e){
     if (det.order) h += '<h3>순서</h3><p class="note-box order"><b>순서 중요</b>' + esc(det.order) + '</p>';
     const hd = det.h || ['옵션', '하는 일', '예'];
     det.g.forEach(g => {
-      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(g[2] || hd, g[1].map(r => ['<code>' + kwl(esc(r[0])) + '</code>', kwl(esc(r[1])), r[2] ? '<code>' + kwl(esc(r[2])) + '</code>' : '']), 'opt-table');
+      const gh = g[2] || hd;
+      h += '<h3>' + esc(g[0]) + '</h3>' + tableWrap(gh, g[1].map(r => ['<code>' + kwl(esc(r[0])) + '</code>', kwl(esc(r[1])), r[2] ? '<code>' + kwl(esc(r[2])) + '</code>' : ''].slice(0, gh.length)), 'opt-table');
     });
     if (det.n && det.n.length) h += '<h3>주의할 점</h3><ol>' + det.n.map(t => '<li>' + kwl(esc(t)) + '</li>').join('') + '</ol>';
     const guiTxt = [e.a, det.order].concat(det.p || [], det.n || [], det.chk || [], det.g.map(g => g[1].map(r => r.join(' ')).join(' '))).join(' ');
-    if (GUI_RE.test(guiTxt)) h += '<p class="note-box env"><b>화면 안내</b>트랜잭션·도구 이름과 화면 설명은 키워드 문서 밖 내용이에요. S/4HANA 2023의 SAP GUI·ADT 기준이라 시스템마다 다를 수 있어요.</p>';
+    if (!isTc && GUI_RE.test(guiTxt)) h += '<p class="note-box env"><b>화면 안내</b>트랜잭션·도구 이름과 화면 설명은 키워드 문서 밖 내용이에요. S/4HANA 2023의 SAP GUI·ADT 기준이라 시스템마다 다를 수 있어요.</p>';
     if (det.chk && det.chk.length) h += '<h3>확인 필요</h3>' + det.chk.map(t => '<p class="note-box chk"><b>확인 필요</b>' + esc(t) + '</p>').join('');
   }
   h += '<h3>원문</h3>' + (e.f ? '<p><a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + e.f + '" target="_blank" rel="noopener">' + e.f + ' ↗</a>' + (det && det.src ? det.src.map(x => ' · <a href="https://help.sap.com/doc/abapdocu_758_index_htm/7.58/en-US/' + x + '" target="_blank" rel="noopener">' + x + ' ↗</a>').join('') : '') + '<br><span class="cap-note">SAP 온라인 도움말(7.58)이 새 탭에서 열려요. 브라우저 번역으로 한국어로 볼 수 있어요.</span></p>'
+    : isTc ? '<p class="cap-note">키워드 문서에 없는 내용이에요. 트랜잭션 코드는 ABAP 키워드 문서가 다루지 않는 SAP GUI 화면 안내예요.</p>'
     : '<p class="cap-note">이 키워드는 원문 파일을 따로 찾지 못했어요.</p>');
   const same = navOrder.filter(x => x.c === e.c && x !== e && !x.o);
   if (same.length) h += '<h3>같은 분류의 키워드</h3><ul class="links">' + same.map(x => '<li><a href="#' + x.id + '">' + esc(x.k) + '</a></li>').join('') + '</ul>';
