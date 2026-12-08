@@ -12,6 +12,43 @@
 
 FLOWS = [
   {
+    'id': 'flow-map',
+    'title': 'ABAP 프로그램이 실행되는 전체 흐름 (지도)',
+    'lead': '트랜잭션이나 F8로 프로그램을 실행하면 무엇이 어디에 올라가고, 어떤 순서로 돌고, 언제 DB에 저장되는지를 한 장으로 보여 주는 지도예요. 각 단계는 자세한 흐름으로 이어져요.',
+    'blocks': [
+      ('fig', 'flow_map'),
+      ('p', '로그온하면 사용자 세션이 열리고, 창(ABAP 세션)마다 ABAP Memory가 하나씩 있어요. 프로그램을 부를 때마다 내부 세션이 새로 생기고, 그 프로그램과 데이터·객체는 그 내부 세션 안에만 있어요. 자세한 내용은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]과 [[내부 세션 안의 프로그램 (프로그램 그룹)]]에 있어요.'),
+      ('h', '단계별로 이어지는 흐름'),
+      ('table', ['단계', '일어나는 일', '자세히 보기', '배우는 시점'], [
+        ['① 실행 시작', '트랜잭션·실행(F8)·[[SUBMIT]]으로 프로그램을 시작하면 새 내부 세션이 열리고 그 프로그램이 로드돼요. 이 프로그램이 주 프로그램 그룹의 주 프로그램이에요.', '[[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]], [[실행 프로그램 흐름 (SUBMIT 뒤)]]', '기초'],
+        ['② 리포트 이벤트', '[[LOAD-OF-PROGRAM]] → [[INITIALIZATION]] → 선택 화면 → [[START-OF-SELECTION]] 순서로 런타임 환경이 이벤트 블록을 불러요.', '{{flow-events}}, {{flow-leave}}, {{flow-message}}', '기초'],
+        ['③ 화면 프로그램', '트랜잭션으로 시작한 Module Pool은 PBO → 화면 → PAI → 다음 화면을 되풀이해요. 다음 화면이 0이면 끝나요.', '{{flow-dynpro}}', '화면 단원'],
+        ['④ 데이터 읽기', '[[SELECT]]로 읽은 줄을 인터널 테이블에 담고, [[LOOP AT itab]]으로 한 줄씩 꺼내 출력해요.', '{{flow-itab}}, {{flow-join}}, {{flow-f4}}', '기초~SE11'],
+        ['⑤ 모듈 호출', 'FORM, 함수 모듈, 메서드를 불러요. 다른 프로그램(함수 그룹, 전역 클래스)은 처음 쓸 때 지금 내부 세션에 추가 프로그램 그룹으로 올라와요.', '{{flow-call}}, {{flow-fugr}}, [[프로시저 호출 (내부·외부, 프로그램 그룹)]]', '모듈화 단원'],
+        ['⑥ 저장', '잠금 → 쓰기 → [[COMMIT WORK]] 순서예요. 화면이 바뀔 때마다 암묵적 DB 커밋이 일어나요.', '{{flow-save}}', '저장·LUW 단원'],
+        ['⑦ 다른 프로그램 호출', '[[SUBMIT]] … AND RETURN, [[CALL TRANSACTION]]은 내부 세션을 위에 쌓아요. AND RETURN 없는 SUBMIT은 지금 내부 세션을 바꾸고, [[LEAVE TO TRANSACTION]]은 모두 지우고 새로 시작해요.', '{{flow-callprog}}', '프로그램 호출 단원'],
+        ['⑧ 종료', '주 프로그램이 끝나면 내부 세션이 닫히고, 그 안에 로드된 프로그램과 데이터·객체가 함께 사라져요. 쌓인 내부 세션이었으면 부른 프로그램으로 돌아가요.', '{{flow-callprog}}, [[LEAVE PROGRAM]]', '프로그램 호출 단원'],
+      ]),
+      ('h', '처음 읽는 순서'),
+      ('ol', [
+        '{{flow-map}}: 프로그램은 내부 세션 안에서 돌고, 내부 세션은 ABAP 세션, ABAP 세션은 사용자 세션 안에 있어요.',
+        '{{flow-events}}: 실행 프로그램은 코드에 적은 순서가 아니라 런타임 환경이 정한 이벤트 순서로 돌아가요.',
+        '{{flow-leave}}: EXIT는 가장 안쪽 반복문만, RETURN은 처리 블록 전체를 끝내요.',
+        '{{flow-message}}: E 메시지는 AT SELECTION-SCREEN에서 내야 입력 화면에 머물러 고칠 수 있어요.',
+        '{{flow-itab}}: LOOP에서 꺼낸 구조체는 복사본이라 MODIFY를 해야 테이블 줄이 바뀌어요.',
+        '{{flow-join}}: INNER JOIN은 짝이 있는 줄만, LEFT OUTER JOIN은 왼쪽 테이블 줄을 모두 남겨요.',
+        '{{flow-f4}}: IMP는 화면 값을 검색 조건으로 받고, EXP는 고른 값을 화면으로 돌려줘요.',
+        '{{flow-call}}: FORM은 위치(순서)로, 메서드는 이름으로 파라미터를 짝지어요.',
+        '{{flow-fugr}}: 함수 그룹은 첫 CALL FUNCTION 때 로드되고, 그룹 전역 데이터는 내부 세션이 끝날 때까지 남아요.',
+        '{{flow-dynpro}}: PAI에서 끝내지 않으면 다음 화면이 자기 번호라서 PBO부터 다시 돌아요.',
+        '{{flow-save}}: DB 변경은 COMMIT WORK로 확정되고, 화면이 바뀌면 암묵적 DB 커밋이 일어나요.',
+        '{{flow-callprog}}: SUBMIT … AND RETURN과 CALL TRANSACTION은 내부 세션을 쌓고, LEAVE TO TRANSACTION은 모두 지워요.',
+      ]),
+      ('h', '흐름을 익히는 방법'),
+      ('p', '먼저 각 흐름의 그림과 순서 목록만 읽고 전체 순서를 잡아요. 그다음 링크된 키워드 페이지는 그 흐름에서 쓰이는 부분만 읽어요. 마지막으로 흐름의 코드 예를 디버거에서 한 단계씩 실행(F5)하면서 정말 그 순서로 도는지 확인해요.'),
+    ],
+  },
+  {
     'id': 'flow-events',
     'title': '실행 프로그램의 이벤트 순서',
     'lead': '실행 프로그램(REPORT)은 코드에 적은 순서가 아니라 런타임 환경이 정한 이벤트 순서대로 돌아가요.',
@@ -252,6 +289,82 @@ START-OF-SELECTION.
     ],
   },
   {
+    'id': 'flow-callprog',
+    'title': '다른 프로그램 부르기: SUBMIT, CALL TRANSACTION과 내부 세션',
+    'lead': '다른 프로그램을 부르는 문장마다 내부 세션을 쌓을지, 바꿀지, 새로 시작할지가 달라요. 그래서 돌아올 수 있는지와 값을 넘기는 방법도 달라요.',
+    'blocks': [
+      ('fig', 'callprog_stack'),
+      ('p', '한 ABAP 세션(창) 안에서 서로 불러 이어진 프로그램들을 호출 순서(call sequence)라고 해요. 호출 순서의 내부 세션은 스택처럼 쌓여요. 메모리 층은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에 있어요.'),
+      ('h', '문장별 비교'),
+      ('table', ['문장', '내부 세션', '돌아오나요', '값 넘기기'], [
+        ['[[CALL FUNCTION]], 외부 [[PERFORM]]', '새 내부 세션을 만들지 않아요. 같은 내부 세션에서 실행되고, 함수 그룹은 처음 부를 때 추가 프로그램 그룹으로 올라와요. {{flow-fugr}}', '네. 호출한 문장 다음으로 돌아와요.', '파라미터(EXPORTING, IMPORTING, CHANGING, TABLES)'],
+        ['[[SUBMIT]] … AND RETURN', '지금 호출 순서에 새 내부 세션을 쌓아요. 부른 쪽 내부 세션과 지금 SAP LUW는 그대로 남아요.', '네. 불린 프로그램이 끝나면 SUBMIT 다음 문장부터 계속해요.', 'WITH(선택 화면 값), ABAP Memory'],
+        ['[[CALL TRANSACTION]]', '지금 호출 순서에 새 내부 세션을 쌓아요. 부른 쪽 내부 세션과 지금 SAP LUW는 그대로 남아요.', '네. 트랜잭션이 끝나거나 [[LEAVE PROGRAM]]으로 나가면 CALL TRANSACTION 다음 문장부터 계속해요.', 'SPA/GPA(<code>AND SKIP FIRST SCREEN</code>과 함께), ABAP Memory'],
+        ['[[SUBMIT]] (AND RETURN 없음)', '불린 프로그램의 내부 세션이 지금 내부 세션을 대신해요.', '아니요. 불린 프로그램이 끝나면 지금 프로그램을 시작한 곳으로 가요.', 'WITH(선택 화면 값)'],
+        ['[[LEAVE TO TRANSACTION]]', '지금 호출 순서를 모두 끝내요. 쌓인 내부 세션을 모두 지우고, 새 내부 세션에서 트랜잭션을 시작해요.', '아니요. 트랜잭션이 끝나면 호출 순서의 첫 프로그램을 부른 곳으로 가요.', 'SPA/GPA. ABAP Memory는 지워져요.'],
+        ['[[LEAVE PROGRAM]]', '지금 주 프로그램을 끝내고 그 내부 세션을 지워요.', 'CALL TRANSACTION이나 SUBMIT … AND RETURN으로 불렸으면 부른 곳 다음으로 돌아가요. LEAVE TO TRANSACTION이나 트랜잭션 코드로 시작했으면 호출 순서의 첫 프로그램을 부른 곳으로, AND RETURN 없는 SUBMIT으로 시작했으면 부른 프로그램을 시작한 곳으로 가요.', '—'],
+      ]),
+      ('warn', '한 호출 순서의 내부 세션은 최대 9개예요. SUBMIT … AND RETURN이나 CALL TRANSACTION으로 이 수를 넘기면 프로그램이 끝나고 호출 순서 전체가 지워져요.'),
+      ('h', 'SAP LUW와 DB 커밋'),
+      ('ul', [
+        'SUBMIT … AND RETURN과 CALL TRANSACTION은 새 [[SAP LUW]]를 열지만 DB LUW는 새로 열지 않아요. 그래서 불린 프로그램의 DB 롤백이 부른 쪽에서 등록한 업데이트까지 지울 수 있어요. 문서는 이를 막으려면 부르기 전에 DB 커밋을 하라고 해요.',
+        'AND RETURN 없는 SUBMIT, LEAVE TO TRANSACTION, LEAVE PROGRAM은 지금 SAP LUW를 끝내지만 등록한 업데이트를 실행하지 않아요. 그래서 그 전에 [[COMMIT WORK]]나 [[ROLLBACK WORK]]를 직접 써요. {{flow-save}}',
+      ]),
+      ('h', '값 넘기는 방법'),
+      ('table', ['방법', '저장되는 곳', '어디까지 보이나요', '문장'], [
+        ['선택 화면 값', '불린 프로그램의 선택 화면', 'SUBMIT으로 부르는 그 프로그램', '<code>SUBMIT … WITH</code> [[SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)]]'],
+        ['ABAP Memory', 'ABAP 세션', '같은 호출 순서의 프로그램끼리 함께 써요. 최상위 트랜잭션이 살아 있는 동안 남고, LEAVE TO TRANSACTION이면 지워져요.', '[[EXPORT]] … TO MEMORY ID, [[IMPORT]] … FROM MEMORY ID'],
+        ['SPA/GPA 파라미터', '사용자 세션의 User Memory', '같은 로그온의 다른 창(ABAP 세션)과도 함께 써요. 다만 문서는 한 ABAP 세션 안에서 값을 넘길 때만 쓰라고 해요. 동시에 도는 창이 값을 바꿀 수 있어서예요.', '[[SET PARAMETER]], [[GET PARAMETER]]'],
+      ]),
+      ('ver', 'ABAP Memory에는 참조(객체 참조 등)를 넣을 수 없어요. 객체는 내부 세션 안에서만 살아서, 불린 프로그램에 객체를 넘기는 방법으로 쓸 수 없어요. 같은 MEMORY ID로 다시 EXPORT하면 이전 내용을 통째로 덮어써요.'),
+      ('h', '코드 예 (7.58 문법)'),
+      ('code', """REPORT zr_called.
+
+PARAMETERS pa_carr TYPE spfli-carrid.
+
+START-OF-SELECTION.
+  SELECT *
+    FROM spfli
+    WHERE carrid = @pa_carr
+    INTO TABLE @DATA(gt_spfli).
+
+  " 부른 프로그램에 돌려줄 값을 ABAP Memory에 넣어요
+  EXPORT spfli_tab = gt_spfli TO MEMORY ID 'ZR_CALLED_SPFLI'.""", '불리는 쪽 · 프로그램 이름은 예시'),
+      ('code', """REPORT zr_caller.
+
+PARAMETERS pa_carr TYPE spfli-carrid DEFAULT 'AA'.
+
+DATA gt_spfli TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.
+
+START-OF-SELECTION.
+  " 선택 화면 값은 WITH로 넘겨요. 선택 화면 없이 바로 실행돼요
+  SUBMIT zr_called
+    WITH pa_carr = pa_carr
+    AND RETURN.
+
+  " 여기부터는 zr_called가 끝난 뒤에 실행돼요
+  IMPORT spfli_tab = gt_spfli FROM MEMORY ID 'ZR_CALLED_SPFLI'.
+  IF sy-subrc <> 0.                       " 4: 찾지 못함
+    MESSAGE s000(zmc05c) DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+  DELETE FROM MEMORY ID 'ZR_CALLED_SPFLI'.
+
+  LOOP AT gt_spfli INTO DATA(gs_spfli).
+    WRITE: / gs_spfli-carrid, gs_spfli-connid.
+  ENDLOOP.""", '부르는 쪽 · ABAP 7.58'),
+      ('ul', [
+        'WITH 왼쪽 <code>pa_carr</code>는 불리는 프로그램의 파라미터 이름이고, 오른쪽은 지금 프로그램의 값이에요.',
+        '불리는 프로그램이 WRITE로 리스트를 만들면 그 리스트가 먼저 보이고, 사용자가 리스트를 닫은 뒤에 돌아와요. 리스트가 비어 있으면 바로 돌아와요. [[실행 프로그램 흐름 (SUBMIT 뒤)]]',
+        '선택 화면을 보여 주려면 <code>VIA SELECTION-SCREEN</code>을 붙여요.',
+      ]),
+      ('code', """SET PARAMETER ID 'CAR' FIELD pa_carr.   " User Memory에 넣어요
+CALL TRANSACTION 'ZT02' WITH AUTHORITY-CHECK
+                        AND SKIP FIRST SCREEN.""", 'CALL TRANSACTION · 트랜잭션 ZT02는 예시'),
+      ('p', 'SET PARAMETER로 User Memory에 값을 넣어 두고, AND SKIP FIRST SCREEN으로 불린 트랜잭션의 첫 화면을 건너뛰어요. 첫 화면의 어느 입력 칸이 파라미터 ID CAR와 연결되는지는 시스템에서 확인해요.'),
+    ],
+  },
+  {
     'id': 'flow-itab',
     'title': '데이터 읽고 인터널 테이블로 처리하기',
     'lead': 'DB에서 필요한 줄을 한 번에 인터널 테이블로 읽고, 그 안에서 한 줄씩 꺼내 처리해요.',
@@ -305,6 +418,85 @@ SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
     ],
   },
   {
+    'id': 'flow-save',
+    'title': '데이터 저장 흐름: 잠금, 쓰기, COMMIT WORK',
+    'lead': 'DB에 쓰는 문장은 바로 확정되지 않아요. 잠금으로 다른 사람과 겹치지 않게 막고, [[COMMIT WORK]]로 확정하거나 [[ROLLBACK WORK]]로 취소해요.',
+    'blocks': [
+      ('fig', 'save_flow'),
+      ('h', '순서'),
+      ('ol', [
+        'SE11에서 잠금 객체(Lock Object)를 만들고 활성화해요. 활성화하면 <code>ENQUEUE_</code>와 <code>DEQUEUE_</code> 뒤에 잠금 객체 이름이 붙은 함수 모듈 두 개가 생겨요(예: 잠금 객체 EZ_FL → ENQUEUE_EZ_FL, 이름은 예시). [[SAP 잠금 (ENQUEUE / DEQUEUE)]]',
+        'ENQUEUE_ 함수 모듈을 [[CALL FUNCTION]]으로 불러 쓰려는 줄을 잠가요. 다른 사용자가 이미 잠갔으면 예외 FOREIGN_LOCK으로 끝나요. sy-subrc가 0이 아니면 쓰지 않고 메시지를 내요.',
+        '[[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]로 써요. 문장마다 sy-subrc를 확인해요. INSERT는 같은 키가 있으면 4, UPDATE와 DELETE는 바뀐 줄이 없으면 4예요. 처리한 줄 수는 sy-dbcnt에 들어가요.',
+        '모두 성공했으면 [[COMMIT WORK]]로 확정하고, 하나라도 실패했으면 [[ROLLBACK WORK]]로 지금 LUW의 변경을 모두 취소해요. 이미 COMMIT WORK한 변경은 ROLLBACK WORK로 되돌릴 수 없어요.',
+        'DEQUEUE_ 함수 모듈로 잠금을 풀어요. 잠금이 언제 풀리는지는 ENQUEUE를 부를 때 넘긴 _SCOPE에 따라 달라요(아래 표).',
+      ]),
+      ('table', ['_SCOPE', '잠금이 풀리는 때'], [
+        ['1', 'SAP LUW와 묶이지 않아요. DEQUEUE 함수 모듈을 부르거나 프로그램이 끝날 때 풀려요.'],
+        ['2', '잠금을 업데이트에 넘겨요. 업데이트 함수 모듈을 등록한 뒤 COMMIT WORK나 ROLLBACK WORK로 SAP LUW가 끝나면 풀려요. 프로그램이 끝나도 업데이트가 끝날 때까지 남을 수 있어요.'],
+        ['3', '프로그램과 업데이트 둘 다 풀어야 해요. 둘 중 마지막 쪽이 풀 때 완전히 풀려요.'],
+      ]),
+      ('p', '업데이트 함수 모듈 없이 직접 UPDATE를 하는 수업 코드는 COMMIT WORK 뒤에 DEQUEUE 함수 모듈을 불러 직접 풀어요. 지금 걸린 잠금은 [[SM12]]에서 봐요.'),
+      ('p', '[[DB 잠금 (Database Lock)]]은 따로 있어요. INSERT, UPDATE 같은 문장을 실행하면 DB가 그 줄에 스스로 배타 잠금을 걸지만, 늦어도 다음 DB 커밋·롤백에서 풀려요. 그래서 여러 화면에 걸쳐 데이터를 지키려면 SAP 잠금을 써요. SAP 잠금은 ENQUEUE를 부르지 않는 프로그램은 막지 못해요.'),
+      ('h', 'DB LUW와 SAP LUW'),
+      ('table', ['구분', 'DB LUW', 'SAP LUW'], [
+        ['무엇', 'DB가 "전부 되거나 전부 안 되게" 처리하는 작업 묶음이에요. [[Database LUW (DB 커밋·롤백)]]', '여러 화면에 걸친 변경을 등록해 두었다가 한 번에 반영하는 ABAP의 방법이에요.'],
+        ['끝나는 때', 'DB 커밋이나 DB 롤백. COMMIT WORK, ROLLBACK WORK도 열린 모든 DB 연결에 커밋·롤백을 일으켜요.', '[[COMMIT WORK]]나 [[ROLLBACK WORK]]'],
+        ['화면이 바뀔 때', '화면 단계(dialog step)가 끝날 때마다 암묵적 DB 커밋이 일어나서 DB LUW가 끝나요. 다음 화면 단계는 다른 work process에서 돌 수 있기 때문이에요.', '끝나지 않아요. 등록해 둔 변경은 COMMIT WORK 때까지 기다려요.'],
+        ['새 내부 세션', '[[SUBMIT]] … AND RETURN, [[CALL TRANSACTION]]은 DB LUW를 끝내지 않아요.', '새 내부 세션이 열리면 새 SAP LUW가 시작돼요.'],
+        ['업데이트 함수 모듈', '—', '[[CALL FUNCTION ... IN UPDATE TASK]]로 등록하면 COMMIT WORK 때 업데이트 work process에서 실행돼요. ROLLBACK WORK는 등록을 지워요.'],
+        ['서브루틴 등록', '—', '[[PERFORM ... ON COMMIT / ON ROLLBACK]]으로 등록한 FORM은 COMMIT WORK(또는 ROLLBACK WORK) 때 지금 work process에서 실행돼요.'],
+      ]),
+      ('p', '암묵적 DB 커밋은 화면 단계 끝 말고도 일어나요. 오류(E)·정보(I)·경고(W) 메시지를 보낼 때, sRFC·aRFC로 함수 모듈을 부를 때, <code>WAIT UP TO</code> 같은 문장에서도 일어나요. 그래서 화면 0100에서 UPDATE하고 화면 0200에서 ROLLBACK WORK를 해도 앞의 UPDATE는 되돌아가지 않아요. 여러 화면에 걸친 변경을 한 번에 확정하거나 취소하려면 SAP LUW(업데이트 함수 모듈)를 써요.'),
+      ('h', '코드 예 (수업 형태)'),
+      ('code', """REPORT zr_save_demo.
+
+* zflight_copy 테이블, 잠금 객체 EZ_FL, 메시지 클래스는 예시예요
+PARAMETERS: pa_carr  TYPE zflight_copy-carrid,
+            pa_conn  TYPE zflight_copy-connid,
+            pa_price TYPE zflight_copy-price.
+
+START-OF-SELECTION.
+  " ① 잠금
+  CALL FUNCTION 'ENQUEUE_EZ_FL'
+    EXPORTING
+      mode_zflight_copy = 'E'
+      carrid            = pa_carr
+      connid            = pa_conn
+    EXCEPTIONS
+      foreign_lock      = 1
+      system_failure    = 2
+      OTHERS            = 3.
+  IF sy-subrc <> 0.
+    MESSAGE s000(zmc05c) DISPLAY LIKE 'E'.   " 다른 사람이 쓰는 중
+    RETURN.
+  ENDIF.
+
+  " ② 쓰기
+  UPDATE zflight_copy SET price = @pa_price
+    WHERE carrid = @pa_carr
+      AND connid = @pa_conn.
+
+  " ③ 확정 또는 취소
+  IF sy-subrc = 0.
+    COMMIT WORK.
+    MESSAGE s000(zmc05c).
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE s000(zmc05c) DISPLAY LIKE 'E'.
+  ENDIF.
+
+  " ④ 잠금 해제
+  CALL FUNCTION 'DEQUEUE_EZ_FL'
+    EXPORTING
+      mode_zflight_copy = 'E'
+      carrid            = pa_carr
+      connid            = pa_conn.""", 'ABAP · 7.58'),
+      ('p', 'ENQUEUE_·DEQUEUE_ 함수 모듈의 파라미터 이름(MODE_테이블, 키 필드)은 잠금 객체에 따라 달라요. SE37에서 만들어진 함수 모듈의 파라미터를 확인해요. 키 필드를 비우면 그 필드의 모든 값이 잠겨요. 위 예는 FLDATE를 비워서 그 노선의 모든 날짜를 잠가요.'),
+      ('warn', 'SE11의 외래 키와 카디널리티는 INSERT를 막지 않아요. ABAP SQL은 외래 키를 검사하지 않아요. 규칙은 쓰기 전에 프로그램에서 검사해요. [[DDIC: Foreign Key·Check Table]]'),
+    ],
+  },
+  {
     'id': 'flow-f4',
     'title': 'Search Help 값 흐름 (IMP · EXP)',
     'lead': '입력 칸에서 값 목록(F4)을 누르면 Search Help가 화면과 값을 주고받아요. Search Help는 SE11에서 만드는 Dictionary 객체예요.',
@@ -334,10 +526,10 @@ SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
       ]),
       ('h', '끝내거나 다른 화면으로 가는 방법'),
       ('table', ['문장', '하는 일', '언제'], [
-        ['[[LEAVE SCREEN]] <code>LEAVE TO SCREEN 0</code>', '다음 화면을 0으로 정하고 지금 화면을 바로 끝내요. 화면 순서가 끝나서, 트랜잭션으로 시작했으면 프로그램이 끝나요.', 'BACK, CANC'],
-        ['[[SET SCREEN]] <code>SET SCREEN 200</code>', '다음 화면만 바꿔요. PAI의 나머지 문장은 계속 실행돼요.', '처리를 마치고 다른 화면으로'],
+        ['<span>[[LEAVE SCREEN]] <code>LEAVE TO SCREEN 0</code></span>', '다음 화면을 0으로 정하고 지금 화면을 바로 끝내요. 화면 순서가 끝나서, 트랜잭션으로 시작했으면 프로그램이 끝나요.', 'BACK, CANC'],
+        ['<span>[[SET SCREEN]] <code>SET SCREEN 200</code></span>', '다음 화면만 바꿔요. PAI의 나머지 문장은 계속 실행돼요.', '처리를 마치고 다른 화면으로'],
         ['[[LEAVE PROGRAM]]', '프로그램을 바로 끝내요. 화면 순서와 관계없어요.', 'EXIT'],
-        ['[[CALL SCREEN]] <code>CALL SCREEN 200</code>', '지금 화면 위에 새 화면 순서를 쌓아요. 그 순서가 0으로 끝나면 CALL SCREEN 다음 문장으로 돌아와요.', '팝업, 하위 화면'],
+        ['<span>[[CALL SCREEN]] <code>CALL SCREEN 200</code></span>', '지금 화면 위에 새 화면 순서를 쌓아요. 그 순서가 0으로 끝나면 CALL SCREEN 다음 문장으로 돌아와요.', '팝업, 하위 화면'],
       ]),
       ('h', '코드 예 (수업 형태)'),
       ('code', """* 흐름 로직 (Screen 0100, SE51 또는 SE80)
@@ -374,6 +566,24 @@ ENDMODULE.""", 'ABAP · 화면 프로그램'),
   },
 ]
 
+
+# 흐름끼리 잇는 링크: 글 안의 {{flow-id}}를 그 흐름 제목 링크로 바꿔요
+import re as _re
+_FT = {_f['id']: _f['title'] for _f in FLOWS}
+def _fl(t):
+    if isinstance(t, str):
+        return _re.sub(r'\{\{(flow-[a-z0-9-]+)\}\}', lambda m: '<a href="#' + m.group(1) + '">' + _FT[m.group(1)] + '</a>', t)
+    if isinstance(t, (list, tuple)):
+        return type(t)(_fl(x) for x in t)
+    return t
+for _f in FLOWS:
+    _f['blocks'] = [_fl(_b) for _b in _f['blocks']]
+
+# 좁은 화면에서 표 칸은 grid라서 글과 링크가 섞이면 칸이 갈라져요. 새 흐름의 표 칸은 <span> 하나로 감싸요.
+for _f in FLOWS:
+    if _f['id'] in ('flow-map', 'flow-save', 'flow-callprog'):
+        _f['blocks'] = [('table', _b[1], [['<span>' + _c + '</span>' for _c in _r] for _r in _b[2]]) if _b[0] == 'table' else _b for _b in _f['blocks']]
+
 # 키워드 페이지에 바로 보여 줄 그림
 KWFIG = {
   'LOAD-OF-PROGRAM': ['ev', 'fugr_load'], 'INITIALIZATION': ['ev'], 'AT SELECTION-SCREEN': ['ev'], 'START-OF-SELECTION': ['ev'],
@@ -400,3 +610,11 @@ import glob as _g, json as _j, os as _o
 for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'dict_add', '*_kwfig.json'))):
     for _k, _v in _j.load(open(_f, encoding='utf-8')).items():
         KWFIG[_k] = list(dict.fromkeys(KWFIG.get(_k, []) + _v))
+
+# 전체 지도·저장·프로그램 호출 흐름 그림 (tools/figs_b13.py)
+for _k, _v in {
+    'COMMIT WORK': ['save_flow'], 'ROLLBACK WORK': ['save_flow'], 'SAP 잠금 (ENQUEUE / DEQUEUE)': ['save_flow'], 'SAP LUW': ['save_flow'],
+    'SUBMIT': ['callprog_stack'], 'CALL TRANSACTION': ['callprog_stack'], 'LEAVE TO TRANSACTION': ['callprog_stack'],
+    '세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)': ['flow_map', 'callprog_stack'],
+}.items():
+    KWFIG[_k] = list(dict.fromkeys(KWFIG.get(_k, []) + _v))
