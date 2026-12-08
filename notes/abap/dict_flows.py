@@ -230,6 +230,61 @@ SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
       ('p', '수업에서는 Structure 필드에 Search Help를 연결하는 방식을 많이 썼어요. Data Element에도 연결할 수 있어요. [[PARAMETERS]]에 <code>MATCHCODE OBJECT</code>로 직접 붙일 수도 있지만, 권하지 않는 방식이라고 했어요.'),
     ],
   },
+  {
+    'id': 'flow-dynpro',
+    'title': '화면 프로그램 흐름: PBO, 화면, PAI, 다음 화면',
+    'lead': '화면 프로그램(Module Pool)은 트랜잭션으로 시작해서 [[dynpro: PROCESS (PBO, PAI, POH, POV)]]의 PBO → 화면 → PAI를 되풀이해요. 다음 화면이 0이 되면 끝나요.',
+    'blocks': [
+      ('fig', 'dynflow'),
+      ('h', '순서'),
+      ('ol', [
+        '[[SE93]]으로 만든 트랜잭션을 실행해요. 프로그램이 새 내부 세션에 올라가고, 트랜잭션에 적힌 첫 화면(예: 100)이 정해져요. Module Pool은 실행(F8)으로 바로 돌릴 수 없어요.',
+        'PBO: 흐름 로직의 PROCESS BEFORE OUTPUT에서 [[dynpro: MODULE (흐름 로직에서 부르기)]]로 OUTPUT 모듈을 불러요. 여기서 [[SET PF-STATUS]]와 [[SET TITLEBAR]]로 GUI Status와 제목을 정해요.',
+        'PBO가 끝나면 ABAP 변수의 값이 같은 이름의 화면 필드로 옮겨지고 화면이 떠요.',
+        '사용자가 기능 코드가 붙은 버튼·메뉴·기능 키를 누르면 PAI가 시작돼요. 기능 코드는 sy-ucomm과 OK Code 필드에 들어가요. [[기능 코드와 OK_CODE (사용자 동작)]]',
+        'PAI: 화면 필드 값이 ABAP 변수로 옮겨지고, PROCESS AFTER INPUT에서 INPUT 모듈을 불러요. 보통 <code>CASE sy-ucomm</code>으로 버튼마다 처리해요.',
+        'PAI가 끝나면 다음 화면으로 가요. 다음 화면은 화면 속성의 Next Screen 값이고, 기본값은 자기 번호예요. 그래서 바꾸지 않으면 같은 화면의 PBO부터 다시 시작해요. [[화면 순서 (다음 화면과 화면 흐름)]]',
+      ]),
+      ('h', '끝내거나 다른 화면으로 가는 방법'),
+      ('table', ['문장', '하는 일', '언제'], [
+        ['[[LEAVE SCREEN]] <code>LEAVE TO SCREEN 0</code>', '다음 화면을 0으로 정하고 지금 화면을 바로 끝내요. 화면 순서가 끝나서, 트랜잭션으로 시작했으면 프로그램이 끝나요.', 'BACK, CANC'],
+        ['[[SET SCREEN]] <code>SET SCREEN 200</code>', '다음 화면만 바꿔요. PAI의 나머지 문장은 계속 실행돼요.', '처리를 마치고 다른 화면으로'],
+        ['[[LEAVE PROGRAM]]', '프로그램을 바로 끝내요. 화면 순서와 관계없어요.', 'EXIT'],
+        ['[[CALL SCREEN]] <code>CALL SCREEN 200</code>', '지금 화면 위에 새 화면 순서를 쌓아요. 그 순서가 0으로 끝나면 CALL SCREEN 다음 문장으로 돌아와요.', '팝업, 하위 화면'],
+      ]),
+      ('h', '코드 예 (수업 형태)'),
+      ('code', """* 흐름 로직 (Screen 0100, SE51 또는 SE80)
+PROCESS BEFORE OUTPUT.
+  MODULE status_0100.
+
+PROCESS AFTER INPUT.
+  MODULE user_command_0100.
+
+* Include MZC30501O01 (PBO 모듈, 이름은 예시)
+MODULE status_0100 OUTPUT.
+  SET PF-STATUS 'S100'.     " 더블클릭해서 SE41로 만들어요
+  SET TITLEBAR 'T100'.
+ENDMODULE.
+
+* Include MZC30501I01 (PAI 모듈, 이름은 예시)
+MODULE user_command_0100 INPUT.
+  CASE sy-ucomm.
+    WHEN 'BACK' OR 'CANC'.
+      LEAVE TO SCREEN 0.    " 화면 순서 끝 → 프로그램 끝
+    WHEN 'EXIT'.
+      LEAVE PROGRAM.
+  ENDCASE.
+ENDMODULE.""", 'ABAP · 화면 프로그램'),
+      ('ul', [
+        '흐름 로직에는 DATA 같은 선언을 쓸 수 없어요. 변수는 TOP include(예: MZC30501TOP)에 선언해요.',
+        'Module Pool에서는 [[START-OF-SELECTION]] 같은 실행 프로그램 이벤트가 일어나지 않아요. [[LOAD-OF-PROGRAM]]은 일어나요.',
+        '모듈 이름 끝의 _0100은 관례예요. 같은 모듈을 여러 화면의 흐름 로직에서 불러도 돼요. 화면마다 다르게 하려면 sy-dynnr을 봐요.',
+        '화면 번호 1000은 쓰지 않아요. 실행 프로그램의 기본 선택 화면 번호예요. 0번 화면은 만들 수 없어요.',
+      ]),
+      ('warn', 'BACK 기능 코드를 GUI Status에 만들어도 PAI에서 처리하지 않으면 화면이 닫히지 않아요. 다음 화면이 자기 번호라서 같은 화면이 PBO부터 다시 그려져요.'),
+      ('p', '수업 정리 노트 <a href="../#ch-14">14장 화면 프로그램</a>에 만드는 순서와 그림 11이 있어요.'),
+    ],
+  },
 ]
 
 # 키워드 페이지에 바로 보여 줄 그림
@@ -240,6 +295,7 @@ KWFIG = {
   'PERFORM': ['fig4'], 'METHOD': ['meth'], 'METHODS': ['meth'],
   'APPEND': ['fig6'], 'MODIFY itab': ['fig7'], 'LOOP AT itab': ['fig7'], 'READ TABLE itab': ['fig8'],
   'SELECT, JOIN': ['fig9'],
+  '화면 순서 (다음 화면과 화면 흐름)': ['dynflow'],
 }
 
 # 원본 전체 묶음 1 (내부 데이터 처리)

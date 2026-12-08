@@ -197,6 +197,33 @@ class Fig:
                 f'<text x="52" y="40" {TITLE}>{e(self.title)}</text>' + "".join(self.p) + "</svg>")
 
 
+def _fig11():
+    """그림 11: 화면 프로그램(Module Pool)의 PBO → 화면 → PAI → 다음 화면 흐름."""
+    f = Fig("Screen 0100 (module pool)", 520)
+    BW, LX = 245, 47 + 245 + SH + 14
+    a = f.box(56, ["PROCESS BEFORE OUTPUT.", "  MODULE status_0100."], w=BW)
+    b = f.box(a["sbot"] + GAP, ["MODULE status_0100 OUTPUT.", "  SET PF-STATUS 'S100'.", "  SET TITLEBAR 'T100'.", "ENDMODULE."], w=BW)
+    f.conn(a["cx"], a["sbot"], b["top"])
+    s = f.fieldscreen(b["sbot"] + GAP, [("CARRID", "AA")])
+    f.conn(a["cx"], b["sbot"], s["top"])
+    c = f.box(s["bot"] + GAP, ["PROCESS AFTER INPUT.", "  MODULE user_command_0100."], w=BW)
+    f.conn(a["cx"], s["bot"], c["top"])
+    d = f.box(c["sbot"] + GAP, ["MODULE user_command_0100 INPUT.", "  CASE sy-ucomm.", "    WHEN 'BACK'.", "      LEAVE TO SCREEN 0.",
+                               "    WHEN 'EXIT'.", "      LEAVE PROGRAM.", "  ENDCASE.", "ENDMODULE."], w=BW)
+    f.conn(a["cx"], c["sbot"], d["top"])
+    x, y = src(d, 7); ty = a["L"][0]["y"]
+    f.arrow([(x, y), (30, y), (30, ty), (47, ty)])
+    f.label(LX, a["L"][0]["y"], "① PBO: 화면을 보여 주기 전")
+    f.label(LX, b["L"][1]["y"], "GUI Status와 제목을 정해요")
+    f.label(LX, s["top"] + 30, "② 화면 100이 떠요")
+    f.label(LX, s["top"] + 46, "버튼 → 기능 코드 → sy-ucomm")
+    f.label(LX, c["L"][0]["y"], "③ PAI: 버튼을 누른 뒤")
+    f.label(LX, d["L"][3]["y"], "다음 화면 0: 화면 순서 끝")
+    f.label(LX, d["L"][5]["y"], "프로그램을 바로 끝내요")
+    f.alabel(30, d["L"][7]["y"], "그 밖: 다음 화면 100 → ① PBO", LX)
+    return f.svg("화면 100은 PBO에서 GUI Status와 제목을 정한 뒤 화면을 보여 주고, 버튼을 누르면 PAI에서 sy-ucomm으로 처리해요. BACK은 LEAVE TO SCREEN 0으로 화면 순서를 끝내고, EXIT는 LEAVE PROGRAM으로 프로그램을 끝내요. 둘 다 아니면 다음 화면이 기본값 100이라 PBO부터 다시 시작해요")
+
+
 def src(b, i):  # start point just left of a line's text
     return b["L"][i]["x"] - 4, b["L"][i]["y"]
 
@@ -364,6 +391,9 @@ def _build():
     f.label(304, top + 140, "값 목록(F4)")
     FIGS["fig10"] = (f.svg("화면에 입력된 CARRID 값이 IMP로 값 목록의 검색 조건이 되고, 목록에서 고른 줄의 CONNID가 EXP로 화면 입력 칸에 들어가요"),
                      "그림 10. IMP는 화면에 입력된 값이 값 목록으로, EXP는 목록에서 고른 값이 화면으로 가요.")
+
+    # ---- 그림 11: 화면 프로그램 흐름 ----
+    FIGS["fig11"] = (_fig11(), "그림 11. 화면 프로그램은 PBO → 화면 → PAI 순서로 돌아요. 다음 화면 기본값이 자기 번호(100)라서, PAI에서 끝내지 않으면 PBO부터 다시 시작해요.")
 
     return FIGS
 
