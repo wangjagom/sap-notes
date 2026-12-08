@@ -1,3 +1,7 @@
+/* 코드 글꼴에 섞인 한글이 Windows 고정폭 글꼴(굴림체 등)로 떨어지지 않게, 한글 글자만 시스템 고딕으로 받아요. */
+@font-face { font-family: 'KoMonoFallback'; font-weight: 100 900;
+  src: local('Pretendard'), local('Malgun Gothic'), local('MalgunGothic'), local('Apple SD Gothic Neo'), local('AppleSDGothicNeo-Regular'), local('Noto Sans KR'), local('Noto Sans CJK KR'), local('NanumGothic');
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF; }
 
 /* 레이아웃: 문서 사이트 구조(왼쪽 묶음 메뉴 + 가운데 읽기 칼럼), 흰 바탕, gray-950 글자, sky 강조색, 어두운 코드 패널.
    SAP 백엔드 총정리와 같은 디자인 체계. */
@@ -18,7 +22,7 @@
   --code-bg: #1a1b26;
   --code-ink: #c0caf5;
   --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Pretendard', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'Pretendard', 'KoMonoFallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
