@@ -11,7 +11,7 @@ NOTES = [
      'tags': ['자바스크립트', 'XML View', '바인딩', '필터·정렬']},
     {'slug': 'abap', 'icon': 't-db-blue-E', 'title': 'SAP ABAP 수업 정리 노트',
      'desc': 'SAP GUI 첫 화면부터 ABAP 문법, ABAP Dictionary, View와 Search Help까지. 실제 SAP 화면 사진과 함께 배운 순서대로 정리했어요.',
-     'tags': ['SE38', 'SE11', 'SELECT', '인터널 테이블'], 'updated': '11월 26일 수업까지 반영'},
+     'tags': ['SE38', 'SE11', 'SELECT', '인터널 테이블'], 'updated': '12월 8일 수업까지 반영'},
 ]
 TOOLS = [{'title': 'ABAP 7.58 키워드 사전', 'desc': 'ABAP 키워드 350개를 한국어로 정리한 사전', 'url': 'abap/keywords/', 'local': True},
          {'title': 'ERD 설계 도구', 'desc': '테이블 관계를 그려 보는 도구', 'url': 'https://wangjagom.github.io/erd-designer/'}]

@@ -165,6 +165,93 @@ START-OF-SELECTION.
     ],
   },
   {
+    'id': 'flow-fugr',
+    'title': '함수 그룹이 메모리에 올라가는 흐름: CALL FUNCTION과 LOAD-OF-PROGRAM',
+    'lead': '함수 그룹은 프로그램이 시작될 때가 아니라, 그 그룹의 함수 모듈을 처음 호출하는 순간 메모리에 올라가요. [[LOAD-OF-PROGRAM]]은 프로그램마다 따로 있어서, 함수 그룹의 LOAD-OF-PROGRAM은 그때 한 번 실행돼요.',
+    'blocks': [
+      ('fig', 'fugr_load'),
+      ('h', '순서'),
+      ('ol', [
+        '[[SUBMIT]]·실행(F8)·트랜잭션으로 프로그램을 시작하면 새 내부 세션이 열리고 그 프로그램이 로드돼요. 이 프로그램이 메인 프로그램 그룹의 주 프로그램이에요. 리포트의 LOAD-OF-PROGRAM이 [[INITIALIZATION]]보다 먼저 실행돼요.',
+        '함수 그룹은 이 시점에 로드되지 않아요. 코드에 [[CALL FUNCTION]]이 있어도 그 줄이 실행되지 않으면(IF 조건이 거짓 등) 끝까지 로드되지 않아요.',
+        '아직 로드되지 않은 함수 그룹의 함수를 CALL FUNCTION으로 처음 부르면, 그 함수 그룹(메인 프로그램 SAPL&lt;그룹명&gt;)이 같은 내부 세션에 추가 프로그램 그룹으로 로드돼요. 함수 그룹의 LOAD-OF-PROGRAM이 호출된 함수보다 먼저 실행돼요.',
+        '같은 내부 세션에서 같은 그룹의 함수를 다시 부르면 LOAD-OF-PROGRAM은 실행되지 않아요. 그룹 전역 데이터(TOP 인클루드)는 이전 값 그대로 남아 있어요.',
+        '내부 세션이 끝나면 로드된 프로그램과 그 전역 데이터가 함께 사라져요. SUBMIT이나 트랜잭션으로 새 내부 세션이 열리면, 그 세션에서 함수 그룹을 쓸 때 다시 로드되고 LOAD-OF-PROGRAM도 다시 실행돼요.',
+      ]),
+      ('p', '자세한 규칙은 [[내부 세션 안의 프로그램 (프로그램 그룹)]]과 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에 있어요.'),
+      ('h', '프로그램 종류별 로드 시점'),
+      ('table', ['프로그램', '로드 시점', 'LOAD-OF-PROGRAM 실행'], [
+        ['실행 프로그램(<code>REPORT</code>)', 'F8·SUBMIT으로 시작할 때. 새 내부 세션의 메인 프로그램 그룹이 돼요.', '시작 직후, [[INITIALIZATION]] 전'],
+        ['모듈 풀(<code>PROGRAM</code>)', '트랜잭션으로 시작할 때. 새 내부 세션의 메인 프로그램 그룹이 돼요.', '시작 직후'],
+        ['함수 그룹([[FUNCTION-POOL]])', '그 그룹을 처음 밖에서 쓸 때(주로 첫 CALL FUNCTION). 추가 프로그램 그룹이 돼요.', '호출된 함수보다 먼저'],
+        ['서브루틴 풀(<code>PROGRAM</code>)', '외부 PERFORM으로 처음 부를 때. 새 그룹을 만들지 않고 부른 쪽 프로그램 그룹에 실려요.', '호출된 FORM보다 먼저'],
+      ]),
+      ('h', '왜 미리 올리지 않나요?'),
+      ('p', 'CALL FUNCTION은 함수 이름을 문자열로 받아요. 리터럴뿐 아니라 변수에 담은 이름도 돼요. 실행 중에 그 이름으로 함수 모듈과 소속 함수 그룹을 찾아서 불러요. 그래서 실제로 그 줄이 실행될 때 함수 그룹이 로드돼요. 없는 함수 이름이면 그 줄을 실행할 때 예외가 나고, 처리하지 않으면 런타임 오류가 나요.'),
+      ('p', 'CALL FUNCTION 말고도 함수 그룹의 프로시저나 서브스크린을 처음 쓰면 로드돼요. 예를 들어 [[PERFORM subr(prog)]] 같은 외부 PERFORM으로 함수 그룹 안의 FORM을 부를 때, 함수 그룹의 화면을 서브스크린으로 넣을 때예요. 반대로 절대 타입 이름처럼 선언만 쓰려고 로드할 때는 LOAD-OF-PROGRAM이 실행되지 않아요.'),
+      ('p', 'RFC([[CALL FUNCTION DESTINATION]])나 업데이트([[CALL FUNCTION ... IN UPDATE TASK]])로 부른 함수는 지금 내부 세션이 아니라 따로 열린 세션에서 실행돼요. 그래서 지금 세션의 그룹 전역 데이터를 같이 쓰지 않아요.'),
+      ('h', '함수 그룹의 구성'),
+      ('table', ['프로그램', '내용', '참고'], [
+        ['<code>SAPL&lt;그룹명&gt;</code>', '함수 그룹의 실체인 메인 프로그램이에요. 인클루드 목록만 있어요.', 'F8로 직접 실행할 수 없어요'],
+        ['<code>L&lt;그룹명&gt;TOP</code>', '[[FUNCTION-POOL]] 문과 그룹 전역 데이터', '그룹 안 모든 함수가 같이 써요'],
+        ['<code>L&lt;그룹명&gt;UXX</code>', '함수 모듈 인클루드 목록', '시스템이 관리해요'],
+        ['<code>L&lt;그룹명&gt;U01</code>, U02 …', '함수 모듈 하나당 인클루드 하나([[FUNCTION]] … ENDFUNCTION)', 'SE37에서 만들면 생겨요'],
+      ]),
+      ('p', '그룹 안 함수들은 메인 프로그램 SAPL&lt;그룹명&gt; 하나로 묶여 컴파일돼요. 그래서 한 함수를 고치고 활성화할 때 그룹 전체가 함께 검사돼요.'),
+      ('h', '코드 예 (7.58 문법)'),
+      ('code', """* 함수 그룹 Z_CUST (이름은 예시)
+* --- 인클루드 LZ_CUSTTOP: 그룹 전역 데이터
+FUNCTION-POOL z_cust.
+DATA gt_cust_buffer TYPE SORTED TABLE OF zcust_master   " 예시 테이블
+                    WITH UNIQUE KEY kunnr.
+
+* --- TOP 뒤에 넣은 별도 인클루드(관례, 이름은 예시)
+LOAD-OF-PROGRAM.
+  " 함수 그룹이 이 내부 세션에 처음 로드될 때 한 번만 실행돼요
+  SELECT * FROM zcust_master
+    INTO TABLE @gt_cust_buffer.
+
+* --- 함수 모듈 Z_GET_CUST (인클루드 LZ_CUSTU01)
+FUNCTION z_get_cust.
+*"  IMPORTING VALUE(IV_KUNNR) TYPE ZCUST_MASTER-KUNNR
+*"  EXPORTING VALUE(ES_CUST)  TYPE ZCUST_MASTER
+*"  EXCEPTIONS NOT_FOUND
+  READ TABLE gt_cust_buffer INTO es_cust
+       WITH TABLE KEY kunnr = iv_kunnr.
+  IF sy-subrc <> 0.
+    RAISE not_found.
+  ENDIF.
+ENDFUNCTION.""", '함수 그룹 쪽 · ABAP 7.58'),
+      ('code', """REPORT zr_fugr_demo.
+
+PARAMETERS pa_kunnr TYPE zcust_master-kunnr.
+
+DATA gs_cust TYPE zcust_master.
+
+START-OF-SELECTION.
+  " 첫 호출: 함수 그룹이 로드되고 LOAD-OF-PROGRAM이 먼저 실행돼요
+  CALL FUNCTION 'Z_GET_CUST'
+    EXPORTING  iv_kunnr  = pa_kunnr
+    IMPORTING  es_cust   = gs_cust
+    EXCEPTIONS not_found = 1
+               OTHERS    = 2.
+
+  " 두 번째 호출: 이미 로드돼 있어서 함수만 실행돼요(버퍼를 다시 읽지 않아요)
+  CALL FUNCTION 'Z_GET_CUST'
+    EXPORTING  iv_kunnr  = pa_kunnr
+    IMPORTING  es_cust   = gs_cust
+    EXCEPTIONS not_found = 1
+               OTHERS    = 2.""", '호출 쪽 · ABAP 7.58'),
+      ('warn', '버퍼에 읽어 둔 데이터는 그 사이 다른 사용자가 DB를 바꿔도 갱신되지 않아요. 자주 바뀌는 트랜잭션 데이터는 버퍼링하지 말고 거의 안 바뀌는 마스터 데이터에만 써요. 호출마다 새로 시작해야 하는 값은 그룹 전역 변수가 아니라 함수 안의 지역 변수로 선언해요.'),
+      ('h', '직접 확인하기'),
+      ('ol', [
+        '함수 그룹의 LOAD-OF-PROGRAM에 [[BREAK-POINT]]를 넣고 리포트를 실행하면, 첫 CALL FUNCTION 줄이 실행될 때 멈춰요. 두 번째 호출에서는 멈추지 않아요. 실습 뒤에는 꼭 지워요.',
+        '디버거에서 로드된 프로그램 목록을 보는 도구로 SAPL&lt;그룹명&gt;이 언제 목록에 나타나는지 확인해요. 도구 이름과 위치는 시스템에서 확인해요.',
+      ]),
+      ('ver', '7.58에서 함수 모듈은 폐기된 문법이 아니에요. 다만 새로 만드는 재사용 로직은 클래스와 메서드를 권장해요. 클래스 풀도 처음 밖에서 쓰일 때 추가 프로그램 그룹으로 로드돼요. 클래스 풀에는 프로그램 생성자(LOAD-OF-PROGRAM)가 없고, 전역 클래스의 정적 생성자(<code>CLASS-METHODS class_constructor</code>)가 그 역할을 해요.'),
+    ],
+  },
+  {
     'id': 'flow-itab',
     'title': '데이터 읽고 인터널 테이블로 처리하기',
     'lead': 'DB에서 필요한 줄을 한 번에 인터널 테이블로 읽고, 그 안에서 한 줄씩 꺼내 처리해요.',
@@ -289,13 +376,15 @@ ENDMODULE.""", 'ABAP · 화면 프로그램'),
 
 # 키워드 페이지에 바로 보여 줄 그림
 KWFIG = {
-  'LOAD-OF-PROGRAM': ['ev'], 'INITIALIZATION': ['ev'], 'AT SELECTION-SCREEN': ['ev'], 'START-OF-SELECTION': ['ev'],
+  'LOAD-OF-PROGRAM': ['ev', 'fugr_load'], 'INITIALIZATION': ['ev'], 'AT SELECTION-SCREEN': ['ev'], 'START-OF-SELECTION': ['ev'],
   'EXIT': ['fig3', 'exit_ev'], 'STOP': ['stop_ev'], 'RETURN': ['ret_meth'],
   'MESSAGE': ['fig5'], 'LEAVE LIST-PROCESSING': ['fig5'],
   'PERFORM': ['fig4'], 'METHOD': ['meth'], 'METHODS': ['meth'],
   'APPEND': ['fig6'], 'MODIFY itab': ['fig7'], 'LOOP AT itab': ['fig7'], 'READ TABLE itab': ['fig8'],
   'SELECT, JOIN': ['fig9'],
   '화면 순서 (다음 화면과 화면 흐름)': ['dynflow'],
+  'CALL FUNCTION': ['fugr_load'],
+  'FUNCTION-POOL': ['fugr_load'],
 }
 
 # 원본 전체 묶음 1 (내부 데이터 처리)
