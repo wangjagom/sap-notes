@@ -12,6 +12,19 @@ TITLE = 'font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="
 LABEL = 'font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000"'
 SH, LH, PAD, CW, GAP = 5, 16, 16, 7.2, 20
 FILL = "#99CCFF"
+NAVY = "#000080"
+CIRC = "①②③④⑤⑥⑦⑧⑨⑩"
+LABELB = 'font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000"'
+
+
+def _is_note(ln):
+    """코드가 아닌 설명 줄인지: 한글이 들어 있거나 '* '로 시작하는 제목 줄이에요(ABAP 주석 '"'은 코드로 봐요)."""
+    b = ln.strip()
+    if '"' in b:
+        b = b.split('"')[0].strip()
+        if not b:
+            return False
+    return b.startswith("* ") or bool(re.search("[가-힣]", b))
 MODE = "narrow"   # "wide": 선 왼쪽 설명을 왼쪽에 쓰는 넓은 그림
 AH = 7
 RH = 18   # grid row height
@@ -27,12 +40,22 @@ class Fig:
         self.maxy = max(self.maxy, y)
 
     def text(self, x, y, s, kind=CODE):
+        if kind != CODE and kind != CELL and any(c in CIRC for c in s):
+            # 단계 번호(①…)는 작은 남색 "STEP n"으로 그려요
+            out = ""
+            for part in re.split("([" + CIRC + "])", s):
+                if part and part in CIRC:
+                    out += f'<tspan font-size="9" font-weight="bold" fill="{NAVY}" letter-spacing="0.5">STEP {CIRC.index(part) + 1}</tspan>'
+                elif part:
+                    out += f'<tspan>{e(part)}</tspan>'
+            self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" {kind}>{out}</text>')
+            return
         self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" {kind}>{e(s)}</text>')
 
     @staticmethod
     def _tw(s):
         """11px 설명 글자의 폭을 넉넉하게 어림해요."""
-        return sum(11 if ("가" <= c <= "힣" or c in "①②③→") else 3 if c == " " else 7.5 if c.isupper() else 6 for c in s)
+        return sum(32 if c in CIRC else 11 if ("가" <= c <= "힣" or c in "→") else 3 if c == " " else 7.5 if c.isupper() else 6 for c in s)
 
     def label(self, x, y, s):
         assert x + self._tw(s) <= self.width - 4, ("label overflow", s, x + self._tw(s), self.width)
@@ -44,7 +67,7 @@ class Fig:
         self.nal += 1
         if MODE == "wide":
             self.lo = min(self.lo, lane - 6 - self._tw(s))
-            self.p.append(f'<text x="{lane-6}" y="{y+4:.1f}" text-anchor="end" {LABEL}>{e(s)}</text>')
+            self.text(lane - 6, y + 4, s, 'text-anchor="end" ' + LABEL)
         else:
             self.label(rx, y, s)
 
@@ -52,17 +75,64 @@ class Fig:
         self.p.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#999999" stroke-width="2"/>')
 
     def box(self, y, lines, x=47, w=233):
+        """하늘색 + Courier 상자에는 실제 ABAP 코드만 넣어요. 한글 설명이나 '* 제목' 줄은 Arial로,
+        줄이 모두 설명이면 흰 상자(회색 테두리)로 그려요. 줄 앞의 ①… 은 남색 번호 표시가 돼요."""
         h = len(lines) * LH + PAD
+        kinds = [_is_note(ln) for ln in lines]
+        concept = all(kinds)
         self.p.append(f'<rect x="{x+SH}" y="{y+SH}" width="{w}" height="{h}" fill="#808080"/>')
-        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{FILL}"/>')
+        if concept:
+            self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>')
+        else:
+            self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{FILL}"/>')
         info = {"x": x, "w": w, "top": y, "bot": y + h, "sbot": y + h + SH, "cx": x + w / 2, "L": []}
         for i, ln in enumerate(lines):
             ind = len(ln) - len(ln.lstrip(" "))
+            body = ln.strip()
             tx = x + 6 + ind * CW
             base = y + 17 + i * LH
-            assert tx + len(ln.strip()) * CW <= x + w - 3, ("overflow", ln)
-            self.text(tx, base, ln.strip())
+            if body[:1] in CIRC:                      # 단계 표시: 남색 네모 + 흰 숫자
+                n = CIRC.index(body[0]) + 1
+                self.p.append(f'<rect x="{tx:.1f}" y="{base-10:.1f}" width="12" height="12" fill="{NAVY}"/>')
+                self.p.append(f'<text x="{tx+6:.1f}" y="{base-0.5:.1f}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF">{n}</text>')
+                body = body[1:].strip(); tx += 17
+            if kinds[i]:
+                head = body.startswith("* ")
+                txt = body[2:] if head else body
+                assert tx + self._tw(txt) <= x + w - 3, ("overflow", ln)
+                self.text(tx, base, txt, LABELB if head else LABEL)
+            else:
+                assert tx + len(body) * CW <= x + w - 3, ("overflow", ln)
+                self.text(tx, base, body)
             info["L"].append({"x": tx, "y": base - 4})
+        self._y(y + h + SH)
+        self.rx = max(self.rx, x + w + SH)
+        return info
+
+    def card(self, y, step, title, code=None, note=None, x=47, w=233):
+        """단계 카드: 흰 바탕·회색 테두리·그림자, 위에 남색 STEP n, 굵은 Arial 제목, 그 아래 코드 띠(하늘색 Courier), 설명(Arial)."""
+        code = code or []
+        ch = len(code) * LH + 8 if code else 0
+        h = 34 + (ch + 6 if code else 0) + (16 if note else 0) + 6
+        self.p.append(f'<rect x="{x+SH}" y="{y+SH}" width="{w}" height="{h}" fill="#808080"/>')
+        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>')
+        self.p.append(f'<text x="{x+10}" y="{y+13}" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="{NAVY}" letter-spacing="1">STEP {step}</text>')
+        assert x + 10 + self._tw(title) <= x + w - 3, ("card title overflow", title)
+        self.text(x + 10, y + 27, title, LABELB)
+        info = {"x": x, "w": w, "top": y, "bot": y + h, "sbot": y + h + SH, "cx": x + w / 2, "L": [], "ty": y + 23}
+        yy = y + 34
+        if code:
+            self.p.append(f'<rect x="{x+10}" y="{yy}" width="{w-20}" height="{ch}" fill="{FILL}"/>')
+            for i, ln in enumerate(code):
+                ind = len(ln) - len(ln.lstrip(" "))
+                tx = x + 16 + ind * CW
+                assert tx + len(ln.strip()) * CW <= x + w - 13, ("card code overflow", ln)
+                self.text(tx, yy + 16 + i * LH, ln.strip())
+                info["L"].append({"x": tx, "y": yy + 12 + i * LH})
+            yy += ch + 6
+        if note:
+            assert x + 12 + self._tw(note) <= x + w - 3, ("card note overflow", note)
+            self.text(x + 12, yy + 10, note, LABEL)
         self._y(y + h + SH)
         self.rx = max(self.rx, x + w + SH)
         return info
@@ -319,7 +389,7 @@ def _build():
                     "그림 6. APPEND는 구조체 변수의 내용을 인터널 테이블 맨 끝 줄에 복사해요.")
 
     # ---- 그림 7: LOOP AT INTO / MODIFY ----
-    f = Fig("LOOP AT / MODIFY", 470)
+    f = Fig("LOOP AT / MODIFY", 500)
     COLS3 = [("CARRID", 64), ("CONNID", 64), ("CFLAG", 56)]
     gt = f.grid(47, 74, "gt_info", COLS3, [["AA", "0017", ""], ["AA", "0064", ""], ["LH", "0400", ""]], hl=(0,))
     b = f.box(gt["bot"] + 22, ["LOOP AT gt_info INTO gs_info.", "  gs_info-cflag = 'X'.", "  MODIFY gt_info FROM gs_info.", "ENDLOOP."])

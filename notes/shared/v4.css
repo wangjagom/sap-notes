@@ -245,6 +245,7 @@ details.more .code { margin: 8px 0 12px; }
 .flowsvg .chip { fill: #fff; stroke: var(--accent); stroke-width: 1.4; }
 .flowsvg .chip-n { fill: var(--accent-ink); font-size: 13.5px; font-weight: 700; }
 .flowsvg .chip-d { fill: var(--muted); font-size: 12px; }
+.flowsvg .chip-step { fill: #000080; font-size: 9px; font-weight: 700; letter-spacing: .5px; }
 .flowsvg .win { fill: #fff; stroke: rgb(3 7 18 / 0.16); stroke-width: 1.2; }
 .flowsvg .bar { fill: #f3f4f6; }
 .flowsvg .bar-t { fill: var(--ink); font-size: 11px; font-weight: 700; }

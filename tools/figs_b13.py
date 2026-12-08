@@ -48,32 +48,31 @@ def _flow_map():
     y0 = top + 208 + 34
     _bold(f, 20, y0, "실행 순서")
     steps = [
-        (["tcode / F8 / SUBMIT"], "실행 시작", "세션과 메모리 영역"),
-        (["LOAD-OF-PROGRAM."], "새 내부 세션 · 프로그램 로드", "함수 그룹 로드 흐름"),
-        (["INITIALIZATION.", "START-OF-SELECTION.", "PBO / PAI (dynpro)"], "리포트 이벤트 또는 화면", "이벤트 순서 · 화면 프로그램 흐름"),
-        (["SELECT ... INTO TABLE", "LOOP AT itab ..."], "데이터 읽기", "인터널 테이블 · JOIN · F4"),
-        (["PERFORM / CALL FUNCTION", "obj->method( )"], "모듈 호출 (같은 내부 세션)", "모듈화 · 함수 그룹 로드"),
-        (["ENQUEUE_... / UPDATE ...", "COMMIT WORK."], "저장", "데이터 저장 흐름"),
-        (["SUBMIT ... AND RETURN", "CALL TRANSACTION ..."], "다른 프로그램 호출: 새 내부 세션", "다른 프로그램 부르기"),
-        (["LEAVE PROGRAM."], "종료 · 내부 세션 정리", "다른 프로그램 부르기"),
+        ("실행 시작", None, "트랜잭션 · 실행(F8) · SUBMIT", "세션과 메모리 영역"),
+        ("새 내부 세션 · 프로그램 로드", ["LOAD-OF-PROGRAM."], None, "함수 그룹 로드 흐름"),
+        ("리포트 이벤트 또는 화면", ["INITIALIZATION.", "START-OF-SELECTION."], "화면 프로그램이면 PBO → 화면 → PAI", "이벤트 순서 · 화면 프로그램 흐름"),
+        ("데이터 읽기", ["SELECT ... INTO TABLE @gt_x.", "LOOP AT gt_x INTO gs_x."], None, "인터널 테이블 · JOIN · F4"),
+        ("모듈 호출 (같은 내부 세션)", ["PERFORM calc.", "CALL FUNCTION 'Z_GET_CUST'.", "go_obj->run( )."], None, "모듈화 · 함수 그룹 로드"),
+        ("저장", ["CALL FUNCTION 'ENQUEUE_EZ_FL'.", "UPDATE zflight_copy SET ...", "COMMIT WORK."], None, "데이터 저장 흐름"),
+        ("다른 프로그램 호출: 새 내부 세션", ["SUBMIT zr_b AND RETURN.", "CALL TRANSACTION 'ZT02'."], None, "다른 프로그램 부르기"),
+        ("종료 · 내부 세션 정리", ["LEAVE PROGRAM."], None, "다른 프로그램 부르기"),
     ]
-    LX, BW = 300, 220
-    y, prev, boxes = y0 + 12, None, []
-    for i, (code, name, flow) in enumerate(steps):
-        bx = f.box(y, code, x=56, w=BW)
+    LX, BW = 326, 250
+    y, prev, cards = y0 + 12, None, []
+    for i, (title, code, note, flow) in enumerate(steps):
+        c = f.card(y, i + 1, title, code, note, x=56, w=BW)
         if prev:
-            f.conn(prev["cx"], prev["sbot"], bx["top"])
-        ly = bx["L"][0]["y"]
-        f.label(LX, ly, f"{'①②③④⑤⑥⑦⑧'[i]} {name}")
-        _small(f, LX + 14, ly + 15, "→ " + flow)
-        boxes.append(bx)
-        prev = bx
-        y = bx["sbot"] + 16
-    # ⑦에서 새 내부 세션 → ②로 돌아가는 선
-    s7, s2 = boxes[6], boxes[1]
-    x7, y7 = s7["x"], s7["L"][0]["y"]
-    ty = s2["L"][0]["y"]
-    f.arrow([(x7, y7), (36, y7), (36, ty), (s2["x"], ty)])
+            f.conn(prev["cx"], prev["sbot"], c["top"])
+        _small(f, LX, c["ty"] - 10, "자세히")
+        _small(f, LX, c["ty"] + 5, flow)
+        cards.append(c)
+        prev = c
+        y = c["sbot"] + 16
+    # STEP 7에서 새 내부 세션 → STEP 2로 돌아가는 선
+    s7, s2 = cards[6], cards[1]
+    f.arrow([(s7["x"], s7["ty"]), (36, s7["ty"]), (36, s2["ty"]), (s2["x"], s2["ty"])])
+    f.p.append('<text x="20" y="%d" %s>STEP 7에서 새 내부 세션이 열리면 STEP 2부터 다시 시작해요</text>' % (cards[-1]["sbot"] + 22, SMALL))
+    f._y(cards[-1]["sbot"] + 28)
     f.rx = max(f.rx, 508); f.lo = min(f.lo, 14)
     return f.svg("위: 사용자 세션 안에 ABAP 세션, 그 안에 쌓일 수 있는 내부 세션, 내부 세션 안에 주 프로그램 그룹과 추가 프로그램 그룹이 있어요. "
                  "아래: 실행 시작, 내부 세션 생성과 로드, 리포트 이벤트 또는 화면, 데이터 읽기, 모듈 호출, 저장, 다른 프로그램 호출, 종료 순서예요. "
