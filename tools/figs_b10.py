@@ -4,6 +4,7 @@ from sap_figures import Fig, GAP, FILL, RH, LABEL, src, tip
 
 def build():
     F = {}
+    return F  # b10_session은 원문 그림을 참고해 figs_b11.py에서 다시 그렸어요
     f = Fig("Sessions and memory areas", 470)
     u = f.box(56, ["사용자 세션 (로그온)"], w=233)
     a = f.box(u["sbot"] + GAP, ["ABAP 세션 (화면 창 1개)", "  ABAP 메모리 (호출 순서)"], w=233)

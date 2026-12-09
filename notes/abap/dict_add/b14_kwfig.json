@@ -1,0 +1,70 @@
+{
+  "ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)": [
+    "b11_platform"
+  ],
+  "내부 세션 안의 프로그램 (프로그램 그룹)": [
+    "b11_internal_session",
+    "b11_prog_group"
+  ],
+  "프로시저 호출 (내부·외부, 프로그램 그룹)": [
+    "b11_call_proc",
+    "b11_prog_group"
+  ],
+  "SAP LUW": [
+    "b11_sap_luw"
+  ],
+  "deep 데이터 객체 메모리 (공유·최대 크기)": [
+    "b11_deep"
+  ],
+  "구조체 종류 (flat·nested·deep)": [
+    "b11_deep_struct"
+  ],
+  "UNION, INTERSECT, EXCEPT": [
+    "b11_set_ops"
+  ],
+  "CDS: UNION, INTERSECT, EXCEPT (View Entity)": [
+    "b11_set_ops"
+  ],
+  "ABAP 타입 계층 (데이터 타입·객체 타입)": [
+    "b11_types"
+  ],
+  "다이나프로 (Dynpro) 기본": [
+    "b11_gui"
+  ],
+  "화면 요소 (Screen Painter 레이아웃)": [
+    "b11_gui"
+  ],
+  "ICF (Internet Communication Framework, HTTP 서버·클라이언트)": [
+    "b11_icf"
+  ],
+  "Shared Objects 개요 (영역·영역 인스턴스)": [
+    "b11_shm"
+  ],
+  "Shared Objects: 루트 객체·객체 만들기": [
+    "b11_shm"
+  ],
+  "가이드라인: 일반 규칙 (관심사 분리, KISS, 정확성·품질)": [
+    "b11_soc"
+  ],
+  "스트림 (Streaming)": [
+    "b11_streaming"
+  ],
+  "CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)": [
+    "b11_ddic_cds"
+  ],
+  "XSL Transformation (XSLT, 항등 변환 ID)": [
+    "b11_asxml"
+  ],
+  "CALL TRANSFORMATION": [
+    "b11_asxml"
+  ],
+  "RAP: Behavior Definition (BDEF) 개요": [
+    "b11_bdef"
+  ],
+  "RAP BDL: interface (Interface BDEF)": [
+    "b11_rap_iface"
+  ],
+  "CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)": [
+    "b11_rap_iface"
+  ]
+}

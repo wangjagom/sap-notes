@@ -20,32 +20,24 @@ def _small(f, x, y, s):
 
 def _flow_map():
     f = Fig("Program execution map", 520)
-    # ---- 위: 메모리 층 ----
+    # ---- 위: 메모리 층 (원문 그림 abdoc_memory1.gif와 같은 틀 모양) ----
+    from figs_b14 import frame, strip, node, WHITE, GRAY2
     _bold(f, 20, 70, "메모리 층")
-    top = 80
-    # 사용자 세션
-    f.p.append(f'<rect x="20" y="{top}" width="488" height="208" {DASH}/>')
-    _bold(f, 30, top + 18, "사용자 세션 (로그온)")
-    f.label(250, top + 14, "User Memory: SPA/GPA 파라미터")
-    # ABAP 세션
-    t2 = top + 30
-    f.p.append(f'<rect x="32" y="{t2}" width="464" height="168" fill="#FFFFFF" stroke="#000" stroke-width="1"/>')
-    _bold(f, 42, t2 + 18, "ABAP 세션 (창 하나)")
-    f.label(250, t2 + 14, "ABAP Memory: EXPORT/IMPORT")
-    # 내부 세션 (쌓여요)
-    t3 = t2 + 38
-    for k in (2, 1):
-        f.p.append(f'<rect x="{44 + 6 * k}" y="{t3 - 6 * k}" width="430" height="112" fill="#F0F0F0" stroke="#808080" stroke-width="1"/>')
-    f.p.append(f'<rect x="44" y="{t3}" width="430" height="112" fill="#FFFFFF" stroke="#000" stroke-width="1"/>')
-    _bold(f, 54, t3 + 18, "내부 세션 (최대 9개까지 쌓여요)")
-    _bold(f, 56, t3 + 38, "주 프로그램 그룹")
-    a = f.box(t3 + 46, ["REPORT zr_demo."], x=56, w=170)
-    _bold(f, 250, t3 + 38, "추가 프로그램 그룹")
-    b = f.box(t3 + 46, ["SAPLZ_CUST", "ZCL_FLIGHT_API"], x=250, w=170)
-    f.label(56, a["sbot"] + 14, "데이터·객체는 이 안에서만 살아요")
-    f._y(top + 208)
-    # ---- 아래: 실행 순서 ----
-    y0 = top + 208 + 34
+    frame(f, 20, 80, 488, 216, "User Session (로그온 하나)")
+    strip(f, 28, 98, 472, "User Memory: SPA/GPA (SET/GET PARAMETER)", fill=WHITE)
+    frame(f, 28, 122, 460, 164, "ABAP Session (창 하나)", fill=WHITE, stack=1)
+    strip(f, 36, 140, 444, "ABAP Memory: EXPORT/IMPORT … MEMORY", fill=GRAY2)
+    frame(f, 36, 164, 428, 110, "Internal Session (프로그램 실행마다, 최대 9개 쌓여요)", stack=2)
+    frame(f, 44, 186, 196, 78, "Main Program Group", fill=WHITE)
+    node(f, 52, 208, 180, 22, ["Executable Program"], fill=WHITE, shadow=False)
+    f.label(52, 248, "REPORT · 모듈 풀")
+    frame(f, 248, 186, 208, 78, "Additional Program Group", fill=WHITE)
+    node(f, 256, 208, 94, 22, ["Function Group"], fill=WHITE, shadow=False)
+    node(f, 356, 208, 92, 22, ["Class Pool"], fill=WHITE, shadow=False)
+    f.label(256, 248, "처음 쓸 때 올라와요")
+    f.label(20, 316, "변수와 객체는 자기 내부 세션 안에만 있어요. 프로그램이 끝나면 함께 사라져요.")
+    f._y(320)
+    y0 = 352
     _bold(f, 20, y0, "실행 순서")
     steps = [
         ("실행 시작", None, "트랜잭션 · 실행(F8) · SUBMIT", "세션과 메모리 영역"),

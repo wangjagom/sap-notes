@@ -191,6 +191,7 @@ DATA gv_sum TYPE i.
 START-OF-SELECTION.
   gv_sum = lcl_calc=>add( iv_a = 10 iv_b = 20 ).
   WRITE gv_sum.""", 'ABAP · 7.58'),
+      ('fig', 'b11_call_proc'),
       ('h', '파라미터 비교'),
       ('table', ['하는 일', 'FORM (옛 문법)', 'METHOD'], [
         ['값을 받기만 해요', '<code>USING</code>', '<code>IMPORTING</code> (메서드 안에서 바꿀 수 없어요)'],
@@ -228,6 +229,7 @@ START-OF-SELECTION.
       ('p', 'CALL FUNCTION 말고도 함수 그룹의 프로시저나 서브스크린을 처음 쓰면 로드돼요. 예를 들어 [[PERFORM subr(prog)]] 같은 외부 PERFORM으로 함수 그룹 안의 FORM을 부를 때, 함수 그룹의 화면을 서브스크린으로 넣을 때예요. 반대로 절대 타입 이름처럼 선언만 쓰려고 로드할 때는 LOAD-OF-PROGRAM이 실행되지 않아요.'),
       ('p', 'RFC([[CALL FUNCTION DESTINATION]])나 업데이트([[CALL FUNCTION ... IN UPDATE TASK]])로 부른 함수는 지금 내부 세션이 아니라 따로 열린 세션에서 실행돼요. 그래서 지금 세션의 그룹 전역 데이터를 같이 쓰지 않아요.'),
       ('h', '함수 그룹의 구성'),
+      ('fig', 'b11_prog_group'),
       ('table', ['프로그램', '내용', '참고'], [
         ['<code>SAPL&lt;그룹명&gt;</code>', '함수 그룹의 실체인 메인 프로그램이에요. 인클루드 목록만 있어요.', 'F8로 직접 실행할 수 없어요'],
         ['<code>L&lt;그룹명&gt;TOP</code>', '[[FUNCTION-POOL]] 문과 그룹 전역 데이터', '그룹 안 모든 함수가 같이 써요'],
@@ -295,6 +297,7 @@ START-OF-SELECTION.
     'blocks': [
       ('fig', 'callprog_stack'),
       ('p', '한 ABAP 세션(창) 안에서 서로 불러 이어진 프로그램들을 호출 순서(call sequence)라고 해요. 호출 순서의 내부 세션은 스택처럼 쌓여요. 메모리 층은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에 있어요.'),
+      ('fig', 'b10_session'),
       ('h', '문장별 비교'),
       ('table', ['문장', '내부 세션', '돌아오나요', '값 넘기기'], [
         ['[[CALL FUNCTION]], 외부 [[PERFORM]]', '새 내부 세션을 만들지 않아요. 같은 내부 세션에서 실행되고, 함수 그룹은 처음 부를 때 추가 프로그램 그룹으로 올라와요. {{flow-fugr}}', '네. 호출한 문장 다음으로 돌아와요.', '파라미터(EXPORTING, IMPORTING, CHANGING, TABLES)'],
@@ -439,6 +442,7 @@ SORT gt_info BY carrid connid.""", 'ABAP · 7.58'),
       ('p', '업데이트 함수 모듈 없이 직접 UPDATE를 하는 수업 코드는 COMMIT WORK 뒤에 DEQUEUE 함수 모듈을 불러 직접 풀어요. 지금 걸린 잠금은 [[SM12]]에서 봐요.'),
       ('p', '[[DB 잠금 (Database Lock)]]은 따로 있어요. INSERT, UPDATE 같은 문장을 실행하면 DB가 그 줄에 스스로 배타 잠금을 걸지만, 늦어도 다음 DB 커밋·롤백에서 풀려요. 그래서 여러 화면에 걸쳐 데이터를 지키려면 SAP 잠금을 써요. SAP 잠금은 ENQUEUE를 부르지 않는 프로그램은 막지 못해요.'),
       ('h', 'DB LUW와 SAP LUW'),
+      ('fig', 'b11_sap_luw'),
       ('table', ['구분', 'DB LUW', 'SAP LUW'], [
         ['무엇', 'DB가 "전부 되거나 전부 안 되게" 처리하는 작업 묶음이에요. [[Database LUW (DB 커밋·롤백)]]', '여러 화면에 걸친 변경을 등록해 두었다가 한 번에 반영하는 ABAP의 방법이에요.'],
         ['끝나는 때', 'DB 커밋이나 DB 롤백. COMMIT WORK, ROLLBACK WORK도 열린 모든 DB 연결에 커밋·롤백을 일으켜요.', '[[COMMIT WORK]]나 [[ROLLBACK WORK]]'],
@@ -524,6 +528,7 @@ START-OF-SELECTION.
         'PAI: 화면 필드 값이 ABAP 변수로 옮겨지고, PROCESS AFTER INPUT에서 INPUT 모듈을 불러요. 보통 <code>CASE sy-ucomm</code>으로 버튼마다 처리해요.',
         'PAI가 끝나면 다음 화면으로 가요. 다음 화면은 화면 속성의 Next Screen 값이고, 기본값은 자기 번호예요. 그래서 바꾸지 않으면 같은 화면의 PBO부터 다시 시작해요. [[화면 순서 (다음 화면과 화면 흐름)]]',
       ]),
+      ('fig', 'b11_gui'),
       ('h', '끝내거나 다른 화면으로 가는 방법'),
       ('table', ['문장', '하는 일', '언제'], [
         ['<span>[[LEAVE SCREEN]] <code>LEAVE TO SCREEN 0</code></span>', '다음 화면을 0으로 정하고 지금 화면을 바로 끝내요. 화면 순서가 끝나서, 트랜잭션으로 시작했으면 프로그램이 끝나요.', 'BACK, CANC'],
