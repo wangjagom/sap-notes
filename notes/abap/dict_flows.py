@@ -18,6 +18,14 @@ FLOWS = [
     'blocks': [
       ('fig', 'flow_map'),
       ('p', '로그온하면 사용자 세션이 열리고, 창(ABAP 세션)마다 ABAP Memory가 하나씩 있어요. 프로그램을 부를 때마다 내부 세션이 새로 생기고, 그 프로그램과 데이터·객체는 그 내부 세션 안에만 있어요. 자세한 내용은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]과 [[내부 세션 안의 프로그램 (프로그램 그룹)]]에 있어요.'),
+      ('table', ['문서 용어', '수업·화면에서 부르는 이름', '뜻'], [
+        ['<span>AS 인스턴스</span>', '<span>SAP 인스턴스, 애플리케이션 서버</span>', '<span>한 SAP 시스템은 DB 하나에 AS 인스턴스를 여러 개 둘 수 있어요. 인스턴스가 하나뿐이면 그 인스턴스가 멈출 때 아무도 접속하지 못해요. 그래서 운영 시스템은 보통 2개 이상 둬요.</span>'],
+        ['<span>사용자 세션 (User Session)</span>', '<span>유저 세션</span>', '<span>로그온 한 번에 하나 생겨요. [[SM04]]에서 로그온한 사용자와 세션을 봐요.</span>'],
+        ['<span>ABAP 세션</span>', '<span>익스터널 세션(External Session), 창(윈도우)</span>', '<span>SAP GUI 창 하나예요. 사용자 세션 하나에 여러 개 열 수 있어요(문서상 최대 16개, 실제 수는 시스템 설정이라 시스템에서 확인해요).</span>'],
+        ['<span>내부 세션 (Internal Session)</span>', '<span>인터널 세션</span>', '<span>프로그램을 실행할 때마다 생기고, 한 창에 최대 9개까지 쌓여요.</span>'],
+        ['<span>추가 프로그램 그룹 (Additional Program Group)</span>', '<span>오디셔널 프로그램</span>', '<span>같은 내부 세션 안에 나중에 올라온 함수 그룹·클래스 풀이에요. 처음 쓸 때 올라와요. 문서 용어는 "추가 프로그램 그룹"이에요.</span>'],
+      ]),
+      ('p', '화면 단계(dialog step) 하나는 비어 있는 Dialog Work Process 하나가 맡아 처리해요. 화면 단계는 버튼을 누른 뒤 PAI부터 다음 화면 PBO까지예요. 다음 화면 단계는 다른 Work Process가 맡을 수 있어요. 그래서 화면 단계가 끝날 때마다 암묵적 DB 커밋이 일어나요({{flow-save}}). 지금 일하는 Work Process는 [[SM50]]에서 봐요.'),
       ('h', '단계별로 이어지는 흐름'),
       ('table', ['단계', '일어나는 일', '자세히 보기', '배우는 시점'], [
         ['① 실행 시작', '트랜잭션·실행(F8)·[[SUBMIT]]으로 프로그램을 시작하면 새 내부 세션이 열리고 그 프로그램이 로드돼요. 이 프로그램이 주 프로그램 그룹의 주 프로그램이에요.', '[[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]], [[실행 프로그램 흐름 (SUBMIT 뒤)]]', '기초'],
@@ -217,6 +225,7 @@ START-OF-SELECTION.
         '내부 세션이 끝나면 로드된 프로그램과 그 전역 데이터가 함께 사라져요. SUBMIT이나 트랜잭션으로 새 내부 세션이 열리면, 그 세션에서 함수 그룹을 쓸 때 다시 로드되고 LOAD-OF-PROGRAM도 다시 실행돼요.',
       ]),
       ('p', '자세한 규칙은 [[내부 세션 안의 프로그램 (프로그램 그룹)]]과 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에 있어요.'),
+      ('p', '수업에서는 이렇게 나중에 올라온 함수 그룹을 "오디셔널 프로그램(Additional Program)"이라고도 불러요. 문서 용어로는 추가 프로그램 그룹(Additional Program Group)이에요. 처음 실행한 프로그램이 있는 쪽은 메인 프로그램 그룹(Main Program Group)이에요.'),
       ('h', '프로그램 종류별 로드 시점'),
       ('table', ['프로그램', '로드 시점', 'LOAD-OF-PROGRAM 실행'], [
         ['실행 프로그램(<code>REPORT</code>)', 'F8·SUBMIT으로 시작할 때. 새 내부 세션의 메인 프로그램 그룹이 돼요.', '시작 직후, [[INITIALIZATION]] 전'],
@@ -237,6 +246,17 @@ START-OF-SELECTION.
         ['<code>L&lt;그룹명&gt;U01</code>, U02 …', '함수 모듈 하나당 인클루드 하나([[FUNCTION]] … ENDFUNCTION)', 'SE37에서 만들면 생겨요'],
       ]),
       ('p', '그룹 안 함수들은 메인 프로그램 SAPL&lt;그룹명&gt; 하나로 묶여 컴파일돼요. 그래서 한 함수를 고치고 활성화할 때 그룹 전체가 함께 검사돼요.'),
+      ('h', '함수 모듈을 만들 때 알아 둘 것 (SE37)'),
+      ('table', ['항목', '내용', '참고'], [
+        ['<span>프로그램 Type</span>', '<span>함수 그룹 메인 프로그램은 Type F예요. 실행 프로그램은 1, 모듈 풀은 M, 클래스 풀은 K, Include는 I, 서브루틴 풀은 S예요.</span>', '<span>[[ABAP 프로그램 유형]]</span>'],
+        ['<span>이름</span>', '<span>함수 그룹 ZFGC05의 메인 프로그램은 SAPLZFGC05예요. SAPL로 시작하면 함수 그룹이에요.</span>', '<span>이름은 예시예요</span>'],
+        ['<span>활성화 순서</span>', '<span>새로 만든 객체는 처음에 inactive예요. 함수 그룹을 먼저 활성화해야 그 안의 함수 모듈을 활성화하고 쓸 수 있어요.</span>', '<span>활성화(Ctrl+F3)</span>'],
+        ['<span>변수 범위</span>', '<span>FUNCTION … ENDFUNCTION 안의 DATA는 지역 변수라서 호출마다 새로 시작해요. TOP Include의 DATA는 그룹 전역 변수라서 같은 내부 세션 동안 남아요.</span>', '<span>[[FUNCTION]]</span>'],
+        ['<span>Attributes의 Processing Type</span>', '<span>Normal(일반), Remote-Enabled(RFC로 다른 시스템에서 호출), Update Module(업데이트 작업)이에요. Update Module은 V1(먼저, 중요한 변경)과 V2(V1 뒤, 통계처럼 덜 중요한 변경)로 나뉘어요.</span>', '<span>[[CALL FUNCTION ... IN UPDATE TASK]]</span>'],
+        ['<span>그룹 크기</span>', '<span>함수 하나를 불러도 그룹 전체가 메모리에 올라가고 전역 데이터를 같이 써요. 그래서 관련된 함수만 작게 묶어요(수업 기준: 5개 안팎).</span>', '<span>설계 조언</span>'],
+        ['<span>파라미터 이름</span>', '<span>iv_(Importing 값), ev_(Exporting), cv_(Changing), it_·et_(테이블)처럼 앞글자로 방향을 나타내요.</span>', '<span>이름 관례</span>'],
+      ]),
+      ('p', '수업에서는 함수 모듈 안에 기본 조건만 두고 처리는 서브루틴(FORM)으로 나눠요. 7.58 문서에서 서브루틴은 폐기된 문법이라, 새 코드에서는 메서드로 나누는 것을 권장해요.'),
       ('h', '코드 예 (7.58 문법)'),
       ('code', """* 함수 그룹 Z_CUST (이름은 예시)
 * --- 인클루드 LZ_CUSTTOP: 그룹 전역 데이터
@@ -497,6 +517,13 @@ START-OF-SELECTION.
       carrid            = pa_carr
       connid            = pa_conn.""", 'ABAP · 7.58'),
       ('p', 'ENQUEUE_·DEQUEUE_ 함수 모듈의 파라미터 이름(MODE_테이블, 키 필드)은 잠금 객체에 따라 달라요. SE37에서 만들어진 함수 모듈의 파라미터를 확인해요. 키 필드를 비우면 그 필드의 모든 값이 잠겨요. 위 예는 FLDATE를 비워서 그 노선의 모든 날짜를 잠가요.'),
+      ('h', '쓰기 문장을 쓸 때 주의'),
+      ('ul', [
+        '[[DELETE dbtab]]에서 WHERE 없이 <code>DELETE FROM ztc0501.</code>처럼 쓰면 현재 클라이언트의 모든 행이 지워져요. 쓰지 않아요.',
+        '[[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]은 DB 데이터를 바로 바꿔요. 수업 단계에서는 연습용 Z 테이블에만 쓰고, SAP 표준 테이블은 이 문장으로 바꾸지 않아요.',
+        '[[TABLES]]로 테이블 이름과 같은 작업 영역을 만들면 <code>MODIFY ztc0501.</code>처럼 FROM을, <code>SELECT ... FROM ztc0501.</code>처럼 INTO를 생략할 수 있어요. 7.58 문서에서 이 짧은 형태와 TABLES 작업 영역은 폐기된 문법이에요. FROM과 INTO를 직접 써요.',
+        'DB 관리 화면(DBACOCKPIT)은 보기만 하고 설정을 바꾸지 않아요.',
+      ]),
       ('warn', 'SE11의 외래 키와 카디널리티는 INSERT를 막지 않아요. ABAP SQL은 외래 키를 검사하지 않아요. 규칙은 쓰기 전에 프로그램에서 검사해요. [[DDIC: Foreign Key·Check Table]]'),
     ],
   },
