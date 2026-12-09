@@ -8,10 +8,10 @@ body = src[src.index('<body>') + len('<body>'):]
 
 ICONS = {'ch-0': 't-book-x-E', 'ch-1': 't-window-blue-E', 'ch-2': 't-pencil-blue-E', 'ch-3': 't-box-x-E',
          'ch-4': 't-sign-x-E', 'ch-5': 't-dropdown-x-E', 'ch-6': 't-cabinet-x-E', 'ch-7': 't-chain-x-E',
-         'ch-8': 't-db-blue-E', 'ch-9': 't-puzzle-x-E', 'ch-10': 't-warn-x-E', 'ch-11': 't-table-blue-E', 'ch-12': 't-layers-blue-E', 'ch-13': 't-magnifier-x-E', 'ch-14': 't-window-blue-E', 'appx-f': 't-pencil-blue-E', 'appx-a': 't-magnifier-x-E',
+         'ch-8': 't-db-blue-E', 'ch-9': 't-puzzle-x-E', 'ch-10': 't-warn-x-E', 'ch-11': 't-table-blue-E', 'ch-12': 't-layers-blue-E', 'ch-13': 't-magnifier-x-E', 'ch-14': 't-window-blue-E', 'ch-15': 't-puzzle-x-E', 'appx-f': 't-pencil-blue-E', 'appx-a': 't-magnifier-x-E',
          'appx-b': 't-note-x-E', 'appx-c': 't-book-teal-E', 'appx-e': 't-layers-blue-E'}
 GROUPS = [('시작하기', ['ch-0']), ('SAP GUI', ['ch-1', 'ch-2']), ('ABAP 기초 문법', ['ch-3', 'ch-4', 'ch-5']),
-          ('ABAP Dictionary', ['ch-6', 'ch-7']), ('데이터와 모듈화', ['ch-8', 'ch-9', 'ch-10', 'ch-11']), ('Dictionary 활용', ['ch-12', 'ch-13']), ('화면 프로그램', ['ch-14']),
+          ('ABAP Dictionary', ['ch-6', 'ch-7']), ('데이터와 모듈화', ['ch-8', 'ch-9', 'ch-10', 'ch-11']), ('Dictionary 활용', ['ch-12', 'ch-13']), ('화면 프로그램', ['ch-14']), ('함수 모듈', ['ch-15']),
           ('부록', ['appx-a', 'appx-b', 'appx-c', 'appx-e', 'appx-f'])]
 
 def strip(x): return html.unescape(re.sub('<[^>]+>', '', x)).strip()
@@ -59,7 +59,7 @@ body = re.sub(r'<header class="masthead">.*?</header>', '''<header class="masthe
   <p class="kicker">SAP CODE 부트캠프 수업 노트</p>
   <h1>SAP ABAP 수업 정리 노트</h1>
   <p class="sub">배운 순서대로, 키워드와 한 줄 설명으로 정리했어요.</p>
-  <p class="updated"><span class="dot" aria-hidden="true"></span>2026년 12월 8일 수업까지 반영</p>
+  <p class="updated"><span class="dot" aria-hidden="true"></span>2026년 12월 9일 수업까지 반영</p>
   <p class="dict-link"><a href="keywords/">ABAP 7.58 키워드 사전</a>에서 키워드 350개를 따로 찾아볼 수 있어요.</p>
   <p class="meta"><span>SAP S/4HANA 2023</span><span>ABAP 7.58</span><span>클라이언트 100</span></p>
   <p class="intro-line">"주의"는 꼭 지킬 점, "비유"는 낯선 개념을 익숙한 것에 빗댄 설명이에요. 점선 밑줄 <span class="term" data-tip="이렇게 생긴 말은 마우스를 올리거나 눌러서 짧은 뜻을 볼 수 있어요.">용어</span>는 눌러서 뜻을 봐요. "더 알아보기"는 처음엔 안 봐도 되는 내용이에요.</p>
@@ -90,7 +90,7 @@ for g, ids in GROUPS:
     parts.append('</ol>')
 nav = '''<nav class="nav" id="nav" aria-label="개념 메뉴">
   <a class="nav-brand" href="#top">SAP ABAP 수업 정리 노트</a>
-  <p class="nav-updated">12월 8일 수업까지 반영</p>
+  <p class="nav-updated">12월 9일 수업까지 반영</p>
   <a class="nav-dict" href="keywords/">ABAP 7.58 키워드 사전 →</a>
   <div class="view-toggle vt-nav" role="group" aria-label="보기 방식"><button type="button" data-mode="core" aria-pressed="true">핵심만</button><button type="button" data-mode="full" aria-pressed="false">자세히</button></div>
   <div class="nav-head">
