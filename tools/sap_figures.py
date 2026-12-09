@@ -47,7 +47,10 @@ class Fig:
                 if part and part in CIRC:
                     out += f'<tspan font-size="9" font-weight="bold" fill="{NAVY}" letter-spacing="0.5">STEP {CIRC.index(part) + 1}</tspan>'
                 elif part:
-                    out += f'<tspan>{e(part)}</tspan>'
+                    if out and part[:1] == " ":   # STEP n 뒤 띄어쓰기가 사라지지 않게 간격을 줘요
+                        out += f'<tspan dx="5">{e(part[1:])}</tspan>'
+                    else:
+                        out += f'<tspan>{e(part)}</tspan>'
             self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" {kind}>{out}</text>')
             return
         self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" {kind}>{e(s)}</text>')
