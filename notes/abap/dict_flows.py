@@ -165,6 +165,20 @@ START-OF-SELECTION.
     MESSAGE s000(zmc05c) DISPLAY LIKE 'E'.   " 모양만 오류
     LEAVE LIST-PROCESSING.                    " 입력 화면으로
   ENDIF.""", 'ABAP · 7.58'),
+      ('h', '화면 프로그램에서: S와 I가 보이는 때'),
+      ('p', 'S는 처리를 멈추지 않아요. 메시지를 담아 두었다가 <b>다음에 SAP GUI로 보내지는 화면</b>의 상태 표시줄에 보여 줘요. 이미 떠 있는 화면에는 새로 쓸 수 없어서예요. I는 그 자리에서 대화 상자로 보여 주고, 사용자가 닫을 때까지 MESSAGE 줄에서 기다렸다가 다음 줄부터 계속해요.'),
+      ('code', """* 100번 PAI (수업 형태, 메시지 클래스는 예시)
+WHEN 'SEARCH'.
+  MESSAGE s001(zmc05c) WITH 'Call Screen - Bef'.
+  CALL SCREEN 200.      " S 메시지는 200번 화면 상태 표시줄에 보여요
+* s 대신 i로 쓰면 CALL SCREEN 전에 대화 상자가 먼저 떠요""", 'ABAP · 화면 프로그램'),
+      ('table', ['보낸 곳', 'S', 'I', 'E'], [
+        ['<span>PAI 모듈</span>', '<span>다음 화면 상태 표시줄</span>', '<span>바로 대화 상자, 닫으면 계속</span>', '<span>PAI를 멈추고 PBO 없이 지금 화면으로 돌아가요</span>'],
+        ['<span>PBO 모듈, INITIALIZATION</span>', '<span>곧 보내지는 이 화면 상태 표시줄</span>', '<span>S로 바뀌어 처리돼요</span>', '<span>A로 바뀌어 프로그램이 끝나요</span>'],
+        ['<span>AT SELECTION-SCREEN</span>', '<span>다음 화면 상태 표시줄</span>', '<span>바로 대화 상자</span>', '<span>입력 화면으로 돌아가 다시 입력받아요</span>'],
+        ['<span>START-OF-SELECTION</span>', '<span>다음 화면(리스트) 상태 표시줄</span>', '<span>바로 대화 상자</span>', '<span>프로그램이 끝나요(입력 화면으로 못 돌아가요)</span>'],
+      ]),
+      ('p', '전체 표(A, W, X와 POH·POV, 리스트 이벤트, 배치·백그라운드·RFC)는 [[메시지 동작 (처리 환경별)]]에 있어요. 원문 제목은 Behavior of Messages(Messages in Dialog Processing)예요. 시스템의 DEMO_MESSAGES 프로그램으로 직접 확인할 수 있어요.'),
       ('p', '메시지 문구는 SE91 메시지 클래스에 번호로 등록해 두고 불러요. 그래야 로그인 언어로 번역돼요.'),
     ],
   },
