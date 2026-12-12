@@ -1038,10 +1038,10 @@ const DETAIL = {
       ["ON BLOCK 블록", "블록 하나를 검사할 때예요.", ""],
       ["ON RADIOBUTTON GROUP 그룹", "라디오 버튼 그룹을 검사할 때예요.", ""],
       ["ON VALUE-REQUEST FOR 필드", "그 필드에서 F4(입력 도움말)를 눌렀을 때예요.", ""],
-      ["ON HELP-REQUEST FOR 필드", "그 필드에서 F1(도움말)을 눌렀을 때예요.", ""],
       ["OUTPUT", "셀렉션 스크린이 그려지기 직전이에요. LOOP AT SCREEN으로 필드를 숨기거나 잠글 때 써요.", "AT SELECTION-SCREEN OUTPUT."]
     ]],
     ["더 있는 이벤트 (원본 전체)", [
+      ["ON HELP-REQUEST FOR 필드", "그 필드에서 F1(도움말)을 눌렀을 때예요.", ""],
       ["ON END OF selcrit", "여러 값 입력 창에서 선택 테이블 전체가 넘어온 뒤예요. ON selcrit는 줄마다 일어나요.", ""],
       ["ON EXIT-COMMAND", "뒤로·종료·취소를 누르면 이것만 일어나요. 정리 작업을 해요.", ""],
       ["ON HELP-REQUEST | VALUE-REQUEST FOR selcrit-low | selcrit-high", "선택 기준은 아래·위 칸을 따로 지정해요.", ""]
@@ -2417,7 +2417,9 @@ Object.assign(DETAIL, {
       ["sy-index", "DO, WHILE의 현재 회차예요.", ""],
       ["sy-dbcnt", "SQL로 처리한 줄 수예요.", ""],
       ["sy-datum / sy-uzeit", "오늘 날짜 / 현재 시각(서버 기준)이에요.", ""],
-      ["sy-uname", "로그인한 사용자 ID예요.", ""],
+      ["sy-uname", "로그인한 사용자 ID예요.", ""]
+    ]],
+    ["그 밖의 필드", [
       ["sy-mandt", "현재 클라이언트예요.", ""],
       ["sy-langu", "로그인 언어예요.", ""],
       ["sy-ucomm", "화면에서 누른 기능 코드예요.", ""],
@@ -2801,11 +2803,11 @@ Object.assign(DETAIL, {
       ["필드 LIKE '패턴'", "%는 여러 글자, _는 한 글자예요.", "WHERE cityfrom LIKE 'FRANK%'"],
       ["필드 IN @범위테이블", "SELECT-OPTIONS, RANGE 조건이에요.", "WHERE carrid IN @so_carr"],
       ["필드 IN ( 값1, 값2 )", "값 목록 중 하나예요.", "WHERE class IN ( 'C', 'F' )"],
-      ["필드 IS [NOT] NULL / IS [NOT] INITIAL", "널이거나 초기값인지 봐요.", ""],
-      ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있는지 봐요.", ""],
       ["AND / OR / NOT / ( )", "조건을 묶어요.", ""]
     ]],
     ["심화", [
+      ["필드 IS [NOT] NULL / IS [NOT] INITIAL", "널이거나 초기값인지 봐요.", ""],
+      ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있는지 봐요.", ""],
       ["NULL 컬럼", "조건에 쓴 컬럼이 NULL이면 결과를 알 수 없어서, 그 줄은 결과에 들어가지 않아요.", ""]
     ], ["주제", "설명", "예"]]
   ],
