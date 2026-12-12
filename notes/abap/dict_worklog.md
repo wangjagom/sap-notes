@@ -3,8 +3,20 @@
 세션이 바뀌어도 이어서 할 수 있게, 작업을 끝낼 때마다 한 줄씩 남겨요.
 새 세션은 이 파일의 마지막 줄부터 이어서 해요.
 
+## 묶음 표
+
+| 묶음 | 항목 | 상태 |
+|---|---|---|
+| 0 | 시험 10개: SELECT, LOOP AT itab, READ TABLE itab, DATA, PARAMETERS, MESSAGE, LOOP AT SCREEN, FIELD-SYMBOLS, VALUE #( ), MOVE | 끝 |
+| 1 | 진도표 3~10장 (30개): REPORT, WRITE, PROGRAM, DATA BEGIN OF, TYPES, TYPES BEGIN OF, CONSTANTS, TABLES, = (대입 연산자), CLEAR, MOVE-CORRESPONDING, IF, CASE, IS INITIAL, 비교 연산자 = <> < > <= >=, AND OR NOT, +=, -=, *=, /= (계산 대입), INITIALIZATION, AT SELECTION-SCREEN, START-OF-SELECTION, RETURN, EXIT, CHECK, SELECT SINGLE, SELECT, WHERE, SELECT, INTO, 시스템 필드 sy-, FORM, PERFORM, INCLUDE | 다음 |
+| 2 | 진도표 11~16장 (19개): LEAVE LIST-PROCESSING, 텍스트 심볼 (text-xxx), APPEND, MODIFY itab, DELETE itab, SORT itab, INSERT itab, TYPES, 테이블 타입, SELECT, JOIN, CALL SCREEN, MODULE, SET PF-STATUS, SET TITLEBAR, SET SCREEN, LEAVE SCREEN, LEAVE PROGRAM, dynpro: PROCESS (PBO, PAI, POH, POV), CALL FUNCTION, FUNCTION | |
+| 3~ | 나머지 입문·기본 → 심화 순서. 묶음 2가 끝나면 단계를 매겨서 나눠요 | |
+
+## 기록
+
 | 날짜 | 한 일 | 다음 할 일 |
 |---|---|---|
 | 2026-12-12 | 정리 기준(dict_guide.md), 수업 진도표(dict_progress.json) 초안 | 사전 화면에 lvl·pre·진도 표시 자리 만들기 (기준 2-1, 2-2) |
 | 2026-12-12 | 사전 화면에 lvl·pre 표시, 진도표로 "수업에서 배움"·홈 "지금까지 배운 키워드", 키워드 수 자동 계산(1144). SELECT에만 lvl·pre 예시 값. 브랜치 dict-ui | 확인 후 main 반영. 그다음 시험할 10개 정리(기준 6) + 홈 "처음 시작하는 순서"(기준 2-1) |
 | 2026-12-12 | 시험 10개(SELECT, LOOP AT itab, READ TABLE itab, DATA, PARAMETERS, MESSAGE, LOOP AT SCREEN, FIELD-SYMBOLS, VALUE #( ), MOVE)를 Sonnet이 기준대로 정리. 브랜치 dict-pilot-sonnet, 그림(fig5·7·8)은 점검만 | Opus 결과(dict-pilot-opus)와 나란히 비교(기준 7). 그림 고칠 점은 보고서 참고 |
+| 2026-12-12 | 묶음 0 반영: Sonnet 시험 결과에 입문 예제 인라인 선언 제거(SELECT, LOOP AT itab, READ TABLE itab, DATA, FIELD-SYMBOLS), 선행 항목 정리. 기준 확정(작업 방식 6번), dict_diff.cjs·dict-entry 스킬 추가. 남은 경고: MESSAGE tn 형태가 "메시지 쓰는 법" 한 줄로 합쳐짐(내용은 남음) | 묶음 1 |
