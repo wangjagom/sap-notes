@@ -10,5 +10,6 @@ Thumbs.db
 node_modules/
 dist/
 .astro/
-.claude/
+.claude/*
+!.claude/skills/
 notes/ui5/base.html

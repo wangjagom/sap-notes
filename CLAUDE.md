@@ -1,0 +1,40 @@
+# sap-notes
+
+부트캠프(SAP CODE) 학습 노트 사이트. https://wangjagom.github.io/sap-notes/
+수업 환경: S/4HANA 2023, ABAP 7.58, SAP GUI 8.00.
+
+## 구조
+
+- `notes/abap/base.html` → `python notes/abap/build.py` → `public/abap/index.html` (ABAP 수업 노트)
+- `notes/abap/dict-src.html` + `dict_add/*.js` + `dict_flows.py` → `python notes/abap/build_dict.py` → `public/abap/keywords/index.html` (ABAP 7.58 키워드 사전)
+- `notes/ui5/src/*.txt` → `python notes/ui5/build.py` → `public/sap-ui5/index.html`
+- 노트를 고친 뒤 마지막에 `python notes/home/build.py` (홈의 키워드 수 갱신)
+- 그림: `tools/sap_figures.py`(Fig 클래스) + `tools/figs_b*.py`의 `build()`
+- 사전 항목 검사: `node tools/check_dict_add.cjs`
+- 배포: main에 push하면 GitHub Actions(`deploy.yml`)가 Astro로 빌드해 GitHub Pages에 올려요.
+
+## 문구 규칙
+
+- 해요체, 짧은 문장. 굵은 글씨는 최소로.
+- SAP 용어는 영어 그대로 (Domain, Data Element, Check Table 등). 번역하지 않아요.
+- 단축키는 기능 이름 뒤 괄호: 실행(F8).
+- "키"라고 쓰지 말고 PK, FK로 써요.
+- 변수명은 gv_/gs_/gt_/pa_. Z 객체는 예시라고 밝혀요.
+- 같은 개념은 많이 쓰는 이름 하나로 통일해요. 다른 이름은 "이렇게도 불러요" 정도로만.
+- SE16N은 넣지 않아요.
+- 서버 IP, 비밀번호, 계정 정보, 작성자 개인정보는 절대 넣지 않아요.
+- 모르는 메뉴·단축키·필드명은 추측하지 말고 "시스템에서 확인해요"로 남기거나 확인할 부분에 적어요.
+- SAP 문서 원문을 그대로 옮기지 않아요. 우리 말로 풀어 정리해요.
+
+## 디자인 규칙
+
+- 글꼴 Pretendard. 박스 안에 박스 넣지 않기. 아이콘 뒤 색 배경 없음.
+- 장식(그림·아이콘·애니메이션)은 이해에 필요한 이유가 있을 때만.
+- 그림: 하늘색 Courier 상자에는 실제 코드만, 설명은 Arial, 단계 번호는 남색 "STEP n" 라벨.
+- 모바일(390px)에서 가로 스크롤이 생기면 안 돼요.
+
+## 작업 방식
+
+- 기존 내용은 요청 없이 바꾸지 않아요.
+- 작업은 브랜치에서 하고, 배포는 `/deploy` 스킬 순서를 따라요.
+- 커밋 메시지는 짧은 한국어.
