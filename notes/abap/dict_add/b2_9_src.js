@@ -152,8 +152,6 @@ G("RAISE SHORTDUMP", ["메시지 연결 (묶음 2 보충)", [
   ["RAISE SHORTDUMP oref", "기존 예외 객체로. 이 모양에는 MESSAGE를 못 붙여요.", ""]
 ]]);
 
-N("IF", "ELSEIF는 몇 개든 쓸 수 있고, 위에서부터 처음 참인 블록 하나만 실행해요. ELSE는 하나만, 맨 끝에 와요.");
-N("CASE", "WHEN 뒤에 OR로 여러 값을 적을 수 있어요. WHEN OTHERS는 맨 끝에 하나만 와요. 비교는 = 규칙으로 해요.");
 N("CASE TYPE OF", "WHEN TYPE class INTO target으로 맞는 타입의 참조를 바로 받을 수 있어요. 정적으로 절대 맞을 수 없는 타입을 적으면 문법 오류예요.");
 N("REDUCE #( )", "제네릭 파라미터에 REDUCE #( )를 넘기면 INIT 뒤 첫 선언의 타입을 쓰고, 맞지 않으면 csequence → string, numeric → decfloat34 같은 규칙으로 정해요.");
 N("SET PARAMETER", "SPA/GPA 파라미터는 사용자 메모리에 있어서 같은 사용자 로그온의 여러 세션이 함께 써요. 프로그램에서 쓰는 파라미터 이름은 TPARA 테이블(PARAMID 열)에 대문자로 등록돼 있어야 해요. 다른 애플리케이션의 파라미터를 실수로 덮어쓰지 않게 조심해요.", "SU01의 Parameters 탭에 넣은 값은 로그온할 때 자동으로 설정돼요. 여러 세션이 병렬로 같은 파라미터를 쓰는 프로그래밍은 권하지 않아요.");

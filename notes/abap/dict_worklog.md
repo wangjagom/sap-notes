@@ -8,7 +8,7 @@
 | 묶음 | 항목 | 상태 |
 |---|---|---|
 | 0 | 시험 10개: SELECT, LOOP AT itab, READ TABLE itab, DATA, PARAMETERS, MESSAGE, LOOP AT SCREEN, FIELD-SYMBOLS, VALUE #( ), MOVE | 끝 |
-| 1 | 진도표 3~10장 (30개): REPORT, WRITE, PROGRAM, DATA BEGIN OF, TYPES, TYPES BEGIN OF, CONSTANTS, TABLES, = (대입 연산자), CLEAR, MOVE-CORRESPONDING, IF, CASE, IS INITIAL, 비교 연산자 = <> < > <= >=, AND OR NOT, +=, -=, *=, /= (계산 대입), INITIALIZATION, AT SELECTION-SCREEN, START-OF-SELECTION, RETURN, EXIT, CHECK, SELECT SINGLE, SELECT, WHERE, SELECT, INTO, 시스템 필드 sy-, FORM, PERFORM, INCLUDE | 다음 |
+| 1 | 진도표 3~10장 (30개): REPORT, WRITE, PROGRAM, DATA BEGIN OF, TYPES, TYPES BEGIN OF, CONSTANTS, TABLES, = (대입 연산자), CLEAR, MOVE-CORRESPONDING, IF, CASE, IS INITIAL, 비교 연산자 = <> < > <= >=, AND OR NOT, +=, -=, *=, /= (계산 대입), INITIALIZATION, AT SELECTION-SCREEN, START-OF-SELECTION, RETURN, EXIT, CHECK, SELECT SINGLE, SELECT, WHERE, SELECT, INTO, 시스템 필드 sy-, FORM, PERFORM, INCLUDE | 끝 (원문과 다른 곳은 아래 기록 참고, 반영 대기) |
 | 2 | 진도표 11~16장 (19개): LEAVE LIST-PROCESSING, 텍스트 심볼 (text-xxx), APPEND, MODIFY itab, DELETE itab, SORT itab, INSERT itab, TYPES, 테이블 타입, SELECT, JOIN, CALL SCREEN, MODULE, SET PF-STATUS, SET TITLEBAR, SET SCREEN, LEAVE SCREEN, LEAVE PROGRAM, dynpro: PROCESS (PBO, PAI, POH, POV), CALL FUNCTION, FUNCTION | |
 | 3~ | 나머지 입문·기본 → 심화 순서. 묶음 2가 끝나면 단계를 매겨서 나눠요 | |
 
@@ -20,3 +20,4 @@
 | 2026-12-12 | 사전 화면에 lvl·pre 표시, 진도표로 "수업에서 배움"·홈 "지금까지 배운 키워드", 키워드 수 자동 계산(1144). SELECT에만 lvl·pre 예시 값. 브랜치 dict-ui | 확인 후 main 반영. 그다음 시험할 10개 정리(기준 6) + 홈 "처음 시작하는 순서"(기준 2-1) |
 | 2026-12-12 | 시험 10개(SELECT, LOOP AT itab, READ TABLE itab, DATA, PARAMETERS, MESSAGE, LOOP AT SCREEN, FIELD-SYMBOLS, VALUE #( ), MOVE)를 Sonnet이 기준대로 정리. 브랜치 dict-pilot-sonnet, 그림(fig5·7·8)은 점검만 | Opus 결과(dict-pilot-opus)와 나란히 비교(기준 7). 그림 고칠 점은 보고서 참고 |
 | 2026-12-12 | 묶음 0 반영: Sonnet 시험 결과에 입문 예제 인라인 선언 제거(SELECT, LOOP AT itab, READ TABLE itab, DATA, FIELD-SYMBOLS), 선행 항목 정리. 기준 확정(작업 방식 6번), dict_diff.cjs·dict-entry 스킬 추가. 남은 경고: MESSAGE tn 형태가 "메시지 쓰는 법" 한 줄로 합쳐짐(내용은 남음) | 묶음 1 |
+| 2026-12-12 | 묶음 1 (30개) 정리: lvl·pre 추가, 입문 예제의 인라인 선언 제거와 gv_/gs_/gt_·pa_/so_ 이름 정리, 예제를 선언부터 따라 칠 수 있게 보완, 보충 파일(b10_9, b2_9, b4_9, b5_9, b9_9)의 REPORT·IF·CASE·AT SELECTION-SCREEN·SELECT SINGLE·SELECT, WHERE·SELECT, INTO·FORM 내용을 본 항목으로 합침(옵션·주의는 빠짐없이 옮김), FORM 긴 내용은 하위 항목 "FORM, 세부"(b9_5_form_detail.js)로 나눔. 남은 경고: FORM(옵션 9→6, 주의 7→4: 모두 FORM, 세부로 옮김), REPORT(옵션 8→5: 중복 옵션을 합침) | 원문과 다른 곳 7건은 사용자 확인 후 반영(고치지 않고 그대로 둠). 다음은 묶음 2 |

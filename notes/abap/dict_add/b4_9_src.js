@@ -17,13 +17,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k]) (DETAIL[k].g = DETAIL[k].g || []).push(g); else console.warn('no DETAIL', k); };
 const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(...t); else console.warn('no DETAIL', k); };
 
-G("SELECT SINGLE", ["잠금 옵션과 sy-subrc", [
-  ["FOR UPDATE", "읽은 줄에 DB 배타 잠금. WHERE에 PK 전체를 = 와 AND로 써야 해요 (아니면 결과 없음, sy-subrc = 8)", "SELECT SINGLE ... FOR UPDATE"],
-  ["FOR UPDATE NOWAIT", "기다리지 않고 잠금 시도. 못 걸면 sy-subrc = 6, 데이터 안 읽음. 문장 맨 끝에 써요", "... INTO @ls FOR UPDATE NOWAIT."],
-  ["같이 못 쓰는 것", "FOR ALL ENTRIES, ORDER BY, UP TO, OFFSET. OPEN CURSOR·서브쿼리에서도 못 써요", ""]
-]]);
-N("SELECT SINGLE", "여러 줄이 조건에 맞으면 그중 아무 한 줄이에요. 순서가 필요하면 ORDER BY ... UP TO 1 ROWS를 써요(이건 표 형태라 INTO TABLE이나 ENDSELECT가 필요해요).", "FOR UPDATE는 쓰기가 허용된 소스에만 쓰고, 잘못 쓰면 교착(deadlock)이 생길 수 있어요. 버퍼도 건너뛰어요.");
-
 G("SELECT, JOIN", ["더 있는 옵션", [
   ["CROSS JOIN", "ON 없이 두 소스의 모든 줄 조합 (7.51)", "FROM t000 CROSS JOIN t100"],
   ["INNER | LEFT OUTER | RIGHT OUTER 카디널리티 JOIN", "ONE TO ONE, MANY TO ONE, EXACT ONE TO ... 등. 일부 DB에서만 최적화에 쓰여요. 데이터와 맞아야 해요 (7.58)", "LEFT OUTER MANY TO ONE JOIN"],
@@ -32,8 +25,6 @@ G("SELECT, JOIN", ["더 있는 옵션", [
 N("SELECT, JOIN", "카디널리티를 안 쓰면 기본은 MANY TO MANY예요. 틀린 카디널리티를 주면 결과가 틀릴 수 있어요.");
 
 N("SELECT, FOR ALL ENTRIES", "중복 줄은 DB나 AS ABAP에서 지워져요. 결과에 PK 전체를 넣지 않으면 서로 다른 줄이 하나로 합쳐질 수 있어요.", "인터널 테이블이 비면 클라이언트 조건까지 포함해 WHERE 전체가 무시돼요(USING ALL CLIENTS면 모든 클라이언트를 읽어요).", "JOIN, 서브쿼리, FROM @itab로 바꿀 수 있는지 먼저 생각해요.");
-
-N("SELECT, WHERE", "WHERE의 모든 관계식은 [[ABAP SQL: 조건 (sql_cond)]]와 그 아래 항목(비교, LIKE, IN, BETWEEN·IS NULL·EXISTS, 범위 테이블, 동적 조건, 서브쿼리)에 정리했어요.");
 
 G("SELECT, GROUP BY", ["더 있는 옵션", [
   ["GROUP BY (grouping_syntax)", "동적 묶음 기준", "GROUP BY (lv_group)"],
@@ -44,14 +35,6 @@ N("SELECT, GROUP BY", "GROUPING SETS와 GROUPING( )은 [[GROUP BY GROUPING SETS,
 N("SELECT, HAVING", "HAVING 왼쪽에는 집계 식과 GROUP BY의 컬럼, 오른쪽에는 기본 피연산자와 집계 식을 써요. GROUP BY 없이 HAVING을 쓰면 결과 전체가 한 묶음이에요.");
 
 N("SELECT, ORDER BY", "ORDER BY 컬럼으로 SELECT 목록의 별칭이나 SQL 식도 쓸 수 있고, (column_syntax)로 동적으로 정할 수 있어요. UNION 등과 쓰면 PRIMARY KEY는 안 돼요.");
-
-G("SELECT, INTO", ["더 있는 옵션", [
-  ["... EXTENDED RESULT @oref", "확장 결과 객체", "SELECT, EXTENDED RESULT"],
-  ["... CREATING READER|LOCATOR FOR ...", "LOB 핸들 클래스 지정", "ABAP SQL: LOB 핸들 (스트리밍·로케이터)"],
-  ["INTO NEW @dref / NEW @DATA(dref)", "익명 데이터 객체에 넣고 참조 받기", "SELECT, INTO 대상 (@DATA, @FINAL, NEW)"],
-  ["INTO @FINAL(x)", "변경할 수 없는 인라인 선언", ""]
-]]);
-N("SELECT, INTO", "대입 규칙은 [[SELECT, 대입 규칙 (결과 → ABAP 타입)]], NULL 표시자는 [[SELECT, INDICATORS (NULL 표시자)]]를 봐요.");
 
 N("SELECT, UP TO n ROWS", "INTO를 맨 끝에 쓰면 UP TO, OFFSET은 INTO 뒤에 써요. OFFSET은 ORDER BY가 있어야 해요. 서브쿼리에서는 ORDER BY 뒤에 UP TO, 그 뒤에 OFFSET 순서예요.", "n에는 b, s, i, int8 타입만 되고 리터럴·상수 0은 안 돼요(7.51 엄격 모드). 변수가 0이면 제한이 없어요.");
 

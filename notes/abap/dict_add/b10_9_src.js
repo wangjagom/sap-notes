@@ -68,13 +68,6 @@ function pushG(k, title, rows, head) {
 }
 function pushN(k, ...ns) { if (DETAIL[k]) DETAIL[k].n = (DETAIL[k].n || []).concat(ns); }
 
-pushG("REPORT", "list_options 세부 (기본 리스트 추가)", [
-  ["NO STANDARD PAGE HEADING", "기본 리스트의 표준 페이지 머리말(표준 제목과 열 제목)을 숨기고 sy-wtitl을 N으로 설정해요.", "NEW-PAGE의 NO-TITLE|WITH-TITLE, NO-HEADING|WITH-HEADING으로 리스트를 만들 때 덮어쓸 수 있어요."],
-  ["LINE-SIZE width", "기본 리스트와 상세 리스트의 줄 너비를 width 글자로 정하고 sy-linsz에 넣어요. 줄 버퍼의 글자 수와 리스트의 열 수가 이 값이에요. width는 양수로 직접 써야 하고 최대 1023이에요.", "생략하면 현재 다이나프로 창 너비 기준의 표준 너비(sy-linsz는 0)가 쓰이고 최소한 표준 크기 GUI 창만큼은 돼요. SUBMIT의 LINE-SIZE를 덮어쓰고 NEW-PAGE의 LINE-SIZE로 덮어쓸 수 있어요. 타입 풀 SLIST의 상수 SLIST_MAX_LINESIZE가 현재 최대 너비이고, REPORT에서는 쓸 수 없지만 NEW-PAGE에서는 쓸 수 있어요."],
-  ["LINE-COUNT page_lines[(footer_lines)]", "기본 리스트의 페이지 길이를 page_lines 줄로 정하고 sy-linct에 넣어요. footer_lines는 END-OF-PAGE 이벤트 블록에서 쓸 페이지 바닥글 줄 수를 예약해요. 둘 다 양수를 직접 써야 해요.", "생략하거나 page_lines가 0 미만 또는 60000 초과이면 페이지 길이는 내부적으로 60000이에요. SUBMIT의 값을 덮어쓰고 NEW-PAGE의 LINE-COUNT로 덮어쓸 수 있어요. 화면 리스트와 스풀 리스트는 기본값을 권해요. 고정 줄 수는 레이아웃이 고정된 양식 같은 리스트에만 의미가 있어요."]
-]);
-pushN("REPORT", "예: REPORT myreport LINE-COUNT 65(8) LINE-SIZE 132. 는 페이지 길이 65줄(그중 8줄은 바닥글), 줄 너비 132글자예요.");
-
 pushN("METHOD", "내부용 추가 BY KERNEL MODULE p1 ...은 메서드를 ABAP이 아니라 커널의 모듈로 구현된 커널 메서드로 정의해요(METHOD와 ENDMETHOD 사이에 문장 불가). 애플리케이션 프로그램에서 쓰지 않아요. 전역 클래스에서는 Class Builder 소스 편집기에 직접 써야 하고 메서드 속성에는 나타나지 않아요. ENDMETHOD는 METHOD로 시작한 메서드 구현을 닫아요.");
 pushN("MODULE", "ENDMODULE은 MODULE로 시작한 모듈 정의를 닫는 문장이에요.");
 pushN("BREAK-POINT", "내부용 추가 AT NEXT APPLICATION STATEMENT는 log_text 뒤에 쓸 수 있고 ID와는 같이 못 써요. 이름이 %_로 시작하는 시스템 프로그램·모듈·서브루틴·함수 모듈에서만 쓸모가 있어요. 시스템 디버깅이 꺼져 있으면 그 컨텍스트 밖의 다음 문장에서 멈추고, 켜져 있으면 BREAK-POINT에서 멈춰요. 이 추가 없이 시스템 디버깅이 꺼져 있으면 그 컨텍스트의 BREAK-POINT는 무시돼요. 애플리케이션 프로그램에서 쓰지 않아요.");

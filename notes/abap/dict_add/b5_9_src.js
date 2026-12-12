@@ -40,13 +40,6 @@ G("SELECT-OPTIONS", ["더 있는 옵션 (원본 전체)", [
 N("SELECT-OPTIONS", "선택 테이블은 헤더 줄이 있는 표준 테이블이에요. 헤더 줄은 읽지도 바꾸지도 말고, 따로 작업 영역이나 필드 심볼로 다뤄요.");
 N("SELECT-OPTIONS", "선택 옵션 CP·NP는 첫 칸에 * 또는 +가 있어야 해요. *나 +를 입력하면 자동으로 CP가 돼요. 아이콘이 초록이면 I, 빨강이면 E예요.");
 
-G("AT SELECTION-SCREEN", ["더 있는 이벤트 (원본 전체)", [
-  ["ON END OF selcrit", "여러 값 입력 창에서 선택 테이블 전체가 넘어온 뒤예요. ON selcrit는 줄마다 일어나요.", ""],
-  ["ON EXIT-COMMAND", "뒤로·종료·취소를 누르면 이것만 일어나요. 정리 작업을 해요.", ""],
-  ["ON HELP-REQUEST | VALUE-REQUEST FOR selcrit-low | selcrit-high", "선택 기준은 아래·위 칸을 따로 지정해요.", ""]
-], ["추가", "언제", "참고"]]);
-N("AT SELECTION-SCREEN", "이벤트 순서와 처리가 끝나는 경우는 [[셀렉션 스크린 처리 (이벤트 순서)]]를 봐요.");
-
 G("SELECTION-SCREEN, BEGIN OF (화면)", ["TITLE과 AS WINDOW 자세히", [
   ["TITLE title", "8자 이하 이름이면 c 70 전역 변수가 생기고, TEXT-idf면 텍스트 심볼을 써요. 없으면 프로그램 제목이에요.", "TITLE TEXT-t01"],
   ["AS WINDOW", "CALL SELECTION-SCREEN ... STARTING AT으로 모달 대화 상자로 띄워요. 경고·오류 메시지도 대화 상자로 보여요.", ""],
