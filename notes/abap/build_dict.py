@@ -28,6 +28,8 @@ import re as _re
 data += '\nconst FIGS = ' + _js({k: [_figs[k][0], _re.sub(r'^그림 \d+\. ', '', _figs[k][1])] for k in sorted(_used)}) + ';\n'
 data += 'const FLOWS = ' + _js(FLOWS) + ';\n'
 data += 'const KWFIG = ' + _js(KWFIG) + ';\n'
+# 수업 진도표 (dict_guide.md 2-2): 장 번호와 그 장에서 배운 항목 이름
+data += 'const PROG = ' + _js(json.load(open(B + 'dict_progress.json', encoding='utf-8'))) + ';\n'
 kwre = re.search(r'^const KW = .*$', src, re.M).group(0)
 
 css = '''
@@ -86,6 +88,14 @@ h1.kwh { font-family: var(--font-mono); font-size: 34px; letter-spacing: -0.02em
 .flow-list span { display: block; font-size: 14px; color: var(--muted); }
 .shot.svgfig { margin: 14px 0 8px; }
 .links.flows a { font-family: inherit; }
+/* ---- 단계·먼저 볼 항목·수업 진도 (dict_guide.md 2-1, 2-2) ---- */
+.badges li.lvl { background: #eef2f7; color: #334155; }
+.badges li.learned { background: #ecfdf5; color: #047857; }
+.pre-line { margin: 0 0 10px; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+.prog-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.prog-list > li { margin: 0; padding: 0; }
+.prog-list .ch { display: block; margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.prog-list .ch span { margin-right: 6px; color: var(--accent-ink); }
 '''
 
 markup = '''<header class="topbar">
@@ -221,6 +231,9 @@ function renderHome(){
   let h = '<header class="masthead"><p class="kicker">SAP CODE 부트캠프 수업 노트</p><h1>ABAP 7.58 키워드 사전</h1>' +
     '<p class="sub">키워드 ' + entries.length + '개를 한국어로 정리했어요. 왼쪽 목록이나 검색에서 고르면 그 키워드만 열려요.</p>' +
     '<p class="meta"><span>SAP S/4HANA 2023</span><span>ABAP 7.58</span><span>핵심 ' + core.length + '개</span><span>구·신 문법 비교 ' + verList.length + '개</span><span>쓰지 말 것 ' + entries.filter(e => e.o).length + '개</span></p></header>';
+  const progCh = PROG.map(c => [c, c.entries.filter(k => byKey[k])]).filter(x => x[1].length);
+  if (progCh.length) h += '<h3>지금까지 배운 키워드</h3><p>수업 노트의 장 순서대로 모았어요. 수업에서 배운 키워드 페이지에는 "수업에서 배움" 표시가 붙어 있어요.</p><ol class="prog-list">' +
+    progCh.map(([c, ks]) => '<li><span class="ch"><span>' + c.ch + '장</span>' + esc(c.title) + '</span><ul class="links">' + ks.map(k => link(byKey[k])).join('') + '</ul></li>').join('') + '</ol>';
   h += '<h3>흐름으로 보기</h3><p>키워드가 실제로 어떤 순서로 실행되고 값이 어디로 가는지 그림으로 정리했어요. 모두 ABAP 7.58 기준이에요.</p><ul class="flow-list">' +
     FLOWS.map(f => '<li><a href="#' + f.id + '"><b>' + esc(f.title) + '</b><span>' + esc(f.lead.replace(/\[\[|\]\]/g, '')) + '</span></a></li>').join('') + '</ul>';
   h += '<h3>자주 쓰는 핵심 키워드</h3><p>수업에서 자주 쓰는 키워드예요. 옵션 표와 주의할 점이 가장 자세해요.</p><ul class="links">' + core.map(link).join('') + '</ul>';
@@ -240,8 +253,14 @@ function renderEntry(e){
   $('tb-cur').textContent = e.k;
   const det = e.det, vr = VER[e.k];
   const pos = navOrder.indexOf(e), prev = navOrder[pos - 1], next = navOrder[pos + 1];
-  let h = '<header class="masthead"><p class="kicker">' + CATS[e.c] + '</p><h1 class="kwh">' + esc(e.k) + '</h1><p class="sub">' + esc(e.d) + '</p>';
+  const lvl = det && ['입문', '기본', '심화'].includes(det.lvl) ? det.lvl : '';
+  const pre = det && Array.isArray(det.pre) ? det.pre.filter(k => k !== e.k).slice(0, 3) : [];
+  const lc = learnedCh[e.k];
+  let h = '<header class="masthead">' + (pre.length ? '<p class="pre-line">먼저 보면 좋아요: ' + pre.map(k => byKey[k] ? '<a href="#' + byKey[k].id + '"><code>' + esc(k) + '</code></a>' : '<code>' + esc(k) + '</code>').join(' · ') + '</p>' : '') +
+    '<p class="kicker">' + CATS[e.c] + '</p><h1 class="kwh">' + esc(e.k) + '</h1><p class="sub">' + esc(e.d) + '</p>';
   const b = [];
+  if (lvl) b.push('<li class="lvl">' + lvl + '</li>');
+  if (lc) b.push('<li class="learned">수업에서 배움 · ' + lc.ch + '장</li>');
   if (e.o) b.push('<li class="obs">쓰지 말 것 · 옛 문법</li>');
   if (e.core) b.push('<li class="core">핵심 키워드</li>');
   if (vr) b.push('<li>구·신 비교</li>');
@@ -291,6 +310,8 @@ function renderEntry(e){
 // ---------- 흐름으로 보기 ----------
 const byKey = Object.fromEntries(entries.map(e => [e.k, e]));
 const flowById = Object.fromEntries(FLOWS.map(f => [f.id, f]));
+// 수업 진도: 항목 이름 → 배운 장
+const learnedCh = {}; PROG.forEach(c => c.entries.forEach(k => { if (!(k in learnedCh)) learnedCh[k] = c; }));
 const kwl = t => t.replace(/\[\[([^\]]+)\]\]/g, (m, k) => byKey[k] ? '<a href="#' + byKey[k].id + '"><code>' + esc(k) + '</code></a>' : '<code>' + esc(k) + '</code>');
 const figHtml = id => FIGS[id] ? '<figure class="shot svgfig">' + FIGS[id][0] + '<figcaption>' + esc(FIGS[id][1]) + '</figcaption></figure>' : '';
 const flowsFor = k => FLOWS.filter(f => JSON.stringify(f.blocks).includes('[[' + k + ']]') || f.lead.includes('[[' + k + ']]'));

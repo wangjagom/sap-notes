@@ -1,7 +1,9 @@
 """첫 화면 → public/index.html (노트와 같은 글꼴·색)"""
-import os, re, json, html
+import os, re, json, html, sys
 
 H = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.insert(0, H + '../abap')
+from dict_count import dict_count
 ROOT = H + '../../'
 S = H + '../shared/'
 
@@ -13,7 +15,7 @@ NOTES = [
      'desc': 'SAP GUI 첫 화면부터 ABAP 문법, ABAP Dictionary, View와 Search Help까지. 실제 SAP 화면 사진과 함께 배운 순서대로 정리했어요.',
      'tags': ['SE38', 'SE11', 'SELECT', '인터널 테이블'], 'updated': '12월 9일 수업까지 반영'},
 ]
-TOOLS = [{'title': 'ABAP 7.58 키워드 사전', 'desc': 'ABAP 키워드 350개를 한국어로 정리한 사전', 'url': 'abap/keywords/', 'local': True},
+TOOLS = [{'title': 'ABAP 7.58 키워드 사전', 'desc': 'ABAP 키워드 %d개를 한국어로 정리한 사전' % dict_count(), 'url': 'abap/keywords/', 'local': True},
          {'title': 'ERD 설계 도구', 'desc': '테이블 관계를 그려 보는 도구', 'url': 'https://wangjagom.github.io/erd-designer/'}]
 
 
