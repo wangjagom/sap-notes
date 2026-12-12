@@ -17,8 +17,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k]) (DETAIL[k].g = DETAIL[k].g || []).push(g); else console.warn('no DETAIL', k); };
 const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(...t); else console.warn('no DETAIL', k); };
 
-N("SELECT", "절 전체 순서, sy-subrc(0, 4, 6, 8), sy-dbcnt는 [[SELECT 절 구성 (mainquery_clauses)]]에, SELECT 반복은 [[ENDSELECT (SELECT 반복)]]에 정리했어요.");
-
 G("SELECT SINGLE", ["잠금 옵션과 sy-subrc", [
   ["FOR UPDATE", "읽은 줄에 DB 배타 잠금. WHERE에 PK 전체를 = 와 AND로 써야 해요 (아니면 결과 없음, sy-subrc = 8)", "SELECT SINGLE ... FOR UPDATE"],
   ["FOR UPDATE NOWAIT", "기다리지 않고 잠금 시도. 못 걸면 sy-subrc = 6, 데이터 안 읽음. 문장 맨 끝에 써요", "... INTO @ls FOR UPDATE NOWAIT."],

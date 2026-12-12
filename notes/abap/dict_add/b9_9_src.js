@@ -31,8 +31,8 @@ N("FORM", "ENDFORM은 FORM으로 연 서브루틴 정의를 닫아요.");
 N("LOCAL", "함수 모듈과 서브루틴에서 임시로 값을 보호하는 옛 방식을 모아 둔 '임시 데이터 저장' 장에 속해요.");
 N("LEAVE", "다른 옵션 없이 LEAVE만 쓰는 형태를 '옛 LEAVE'로 분류해요.");
 N("ON CHANGE OF", "ENDON은 ON CHANGE OF로 연 문장 블록을 닫아요.");
-N("MOVE", "EXACT 옵션: MOVE EXACT source TO destination은 destination = EXACT #( source )와 같은 무손실 대입이에요. 값이 사라지거나 잘못되면 예외가 나고, 예외가 나면 문장은 실행되지 않고 대상은 바뀌지 않아요. EXACT 없이 변환 예외를 처리하면 대상의 값은 정해지지 않아요. EXACT를 쓰면 source는 데이터 오브젝트만 되고, EXACT 없이는 데이터 오브젝트 외에 함수형 메서드 호출과 일부 내장 함수도 source로 쓸 수 있어요(확장 함수형 오퍼랜드 위치).",
-  "MOVE에서 못 쓰는 것: source에 생성자 식, 테이블 식, 계산식. destination에 인라인 선언 DATA(var), FINAL(var)이나 쓰기 가능한 식. 이런 건 대입 연산자 = 에서만 돼요.",
+N("MOVE", "source에 생성자 식, 테이블 식, 계산식을 못 쓰고, destination에 인라인 선언 DATA(var), FINAL(var)이나 쓰기 가능한 식을 못 써요. 이런 건 대입 연산자 =에서만 돼요.",
+  "EXACT 없이 변환 예외를 처리하면 대상의 값은 정해지지 않아요. EXACT를 쓰면 source는 데이터 오브젝트만 되고, EXACT 없이는 함수형 메서드 호출과 일부 내장 함수도 source로 쓸 수 있어요.",
   "열거형(enumerated) 오브젝트에 MOVE EXACT나 EXACT 연산자를 쓰면 원래 안 되는 대입(숫자 값 대입)이 가능해져요.",
   "MOVE source ?TO destination은 destination ?= source와 같아요. 둘 다 참조 타입이어야 하고 ?TO는 다운캐스트를 허용하고 TO는 업캐스트만 허용해요.");
 N("COMPUTE", "옛 계산 문장은 모두 쓰지 않는 대신 계산식과 += -= *= /= 대입 연산자를 써요. COMPUTE, ADD, SUBTRACT, MULTIPLY, DIVIDE, 그리고 -CORRESPONDING, ADD ... THEN ... UNTIL이 이 장에 있어요.");

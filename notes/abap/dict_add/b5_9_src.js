@@ -30,19 +30,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k] && DETAIL[k].g) DETAIL[k].g.push(g); };
 const N = (k, t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(t); };
 
-G("PARAMETERS", ["더 있는 옵션 (원본 전체)", [
-  ["LIKE dobj", "이미 선언한 변수의 속성(DDIC 참조 포함)을 그대로 받아요.", "PARAMETERS p_carr LIKE gs_spfli-carrid."],
-  ["LIKE (name)", "c 132 변수를 만들고, 실행 중 name에 든 DDIC 구조 성분 이름대로 길이·F1·F4를 보여 줘요. 선택 텍스트가 없으면 이름표가 'Dynamic Parameter'예요.", ""],
-  ["TYPE p DECIMALS dec", "p 타입의 소수 자리를 정해요.", "PARAMETERS p_rate TYPE p LENGTH 8 DECIMALS 2."],
-  ["VISIBLE LENGTH vlen", "보이는 길이를 줄이고 내용은 스크롤돼요.", ""],
-  ["AS LISTBOX VISIBLE LENGTH vlen [USER-COMMAND fcode] [OBLIGATORY]", "드롭다운으로 만들어요. USER-COMMAND를 주면 고르는 즉시 AT SELECTION-SCREEN이 일어나요.", ""],
-  ["RADIOBUTTON GROUP group (4글자)", "한 셀렉션 스크린에 같은 그룹이 둘 이상 있어야 하고, 그룹 이름은 프로그램 전체에서 유일해야 해요.", ""],
-  ["DEFAULT의 전달 시점", "SUBMIT이면 LOAD-OF-PROGRAM과 INITIALIZATION 사이, 그 밖에는 첫 CALL SELECTION-SCREEN 때 OUTPUT 전에 넣어요. 이미 값이 있으면 넣지 않아요. DEFAULT는 MEMORY ID보다 우선해요.", ""],
-  ["VALUE CHECK", "DDIC 타입에만 써요. Domain 고정값과 Check Table로 검사해요. 빈 값도 Check Table 검사를 해서 OBLIGATORY와 함께 쓰는 것이 좋아요. CHECKBOX, RADIOBUTTON, LISTBOX, NO-DISPLAY와 함께 못 써요.", ""]
-], ["옵션", "하는 일", "예"]]);
-N("PARAMETERS", "NO-DISPLAY 파라미터는 참조 타입·열거형 말고 어떤 타입이든 될 수 있고 SUBMIT ... WITH로만 채워요. 입력 필드가 있는 파라미터는 타입이 기본·평평해야 하고 f, xstring은 안 돼요(string은 가능).");
-N("PARAMETERS", "DDIC 타입을 참조하면 F1·F4와 변환 루틴은 따라오지만, 일반 화면처럼 DDIC 자동 값 검사는 하지 않아요. 검사가 필요하면 VALUE CHECK나 [[AT SELECTION-SCREEN]]에서 직접 해요.");
-
 G("SELECT-OPTIONS", ["더 있는 옵션 (원본 전체)", [
   ["FOR (name)", "low·high를 c 45로 만들고, 실행 중 name에 든 DDIC 성분대로 길이·F1·F4를 보여 줘요.", ""],
   ["VISIBLE LENGTH vlen", "입력 칸의 보이는 길이를 줄여요.", ""],

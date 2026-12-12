@@ -75,17 +75,6 @@ pushG("REPORT", "list_options 세부 (기본 리스트 추가)", [
 ]);
 pushN("REPORT", "예: REPORT myreport LINE-COUNT 65(8) LINE-SIZE 132. 는 페이지 길이 65줄(그중 8줄은 바닥글), 줄 너비 132글자예요.");
 
-pushG("MESSAGE", "메시지 지정 방식 (msg와 text, INTO 세부)", [
-  ["tn (정적 짧은 형태)", "메시지 유형 t(한 글자)와 번호 n(3자리)을 바로 이어서 써요. 메시지 클래스는 프로그램 시작 문장의 MESSAGE-ID로 정해요.", "MESSAGE i014. (REPORT rep MESSAGE-ID sabapdemos.)"],
-  ["tn(id) (정적 긴 형태)", "메시지 클래스를 괄호에 직접 써요. MESSAGE-ID를 덮어쓰고, 괄호 안 이름은 변수 내용이 아니라 그 이름의 메시지 클래스예요.", "MESSAGE i014(sabapdemos)."],
-  ["ID mid TYPE mtype NUMBER num (동적 형태)", "메시지 클래스, 유형, 번호를 데이터 객체 내용으로 줘요. mid, mtype은 대문자 문자형이고 num은 길이 3인 n 타입이에요. 잘못된 유형은 잡을 수 없는 예외를 일으켜요.", "MESSAGE ID mid TYPE mtype NUMBER num."],
-  ["oref [TYPE mtype]", "IF_T100_MESSAGE를 구현한 클래스의 객체 참조로 메시지를 정해요(함수형 오퍼랜드 위치). WITH와 INTO는 쓸 수 없어요. T100KEY의 MSGID, MSGNO, ATTR1~ATTR4를 평가해요. 유형은 TYPE으로 주거나, 정적으로 IF_T100_DYN_MSG를 알면 MSGTY가 쓰여요.", "[[메시지 시스템 인터페이스 (IF_T100_MESSAGE, IF_T100_DYN_MSG)]]. IF_MESSAGE만 구현한 클래스는 호환성으로 GET_TEXT, GET_LONGTEXT 반환값을 짧은·긴 텍스트로 쓰고 sy-msgid, sy-msgno는 따로 채워지지 않아요."],
-  ["text TYPE mtype", "문자열을 메시지의 짧은 텍스트로 보내요(문자형 식 위치, 앞 300글자만). 긴 텍스트는 정의할 수 없고 WITH와 INTO를 쓸 수 없어요.", "sy-msgid, sy-msgno가 특정 값으로 채워지지 않아서 드물게만 써요. any, data 형식 파라미터가 오퍼랜드이면 MESSAGE text 변형으로 처리돼요."],
-  ["INTO text", "메시지의 짧은 텍스트를 text에 넣어요. 메시지 유형은 상관없고 프로그램 흐름이 끊기지 않고 메시지 처리도 일어나지 않아요. text는 문자형 변수나 인라인 선언(DATA( ), FINAL( ), string)이에요.", "text 변형이나 oref 변형에는 쓸 수 없어요."]
-], ["형태", "내용", "예·참고"]);
-pushN("MESSAGE", "메시지를 찾는 순서: 로그온 언어 → AS ABAP의 보조 언어 → 영어예요. 모두 없으면 메시지 유형, 클래스, 번호를 대문자로 콜론(:)으로 이은 글자가 짧은 텍스트가 돼요. MESSAGE의 시스템 필드는 항상 지정한 값으로 채워져요.",
-  "메시지 최대 길이는 269이고, T100의 짧은 텍스트(최대 73글자)에 한 글자 자리 표시자 &를 4개까지 둘 수 있고 WITH로 최대 50글자 문자열로 바꿔요. 확장 프로그램 검사가 정적으로 지정한 메시지의 존재를 확인해요.");
-
 pushN("METHOD", "내부용 추가 BY KERNEL MODULE p1 ...은 메서드를 ABAP이 아니라 커널의 모듈로 구현된 커널 메서드로 정의해요(METHOD와 ENDMETHOD 사이에 문장 불가). 애플리케이션 프로그램에서 쓰지 않아요. 전역 클래스에서는 Class Builder 소스 편집기에 직접 써야 하고 메서드 속성에는 나타나지 않아요. ENDMETHOD는 METHOD로 시작한 메서드 구현을 닫아요.");
 pushN("MODULE", "ENDMODULE은 MODULE로 시작한 모듈 정의를 닫는 문장이에요.");
 pushN("BREAK-POINT", "내부용 추가 AT NEXT APPLICATION STATEMENT는 log_text 뒤에 쓸 수 있고 ID와는 같이 못 써요. 이름이 %_로 시작하는 시스템 프로그램·모듈·서브루틴·함수 모듈에서만 쓸모가 있어요. 시스템 디버깅이 꺼져 있으면 그 컨텍스트 밖의 다음 문장에서 멈추고, 켜져 있으면 BREAK-POINT에서 멈춰요. 이 추가 없이 시스템 디버깅이 꺼져 있으면 그 컨텍스트의 BREAK-POINT는 무시돼요. 애플리케이션 프로그램에서 쓰지 않아요.");
