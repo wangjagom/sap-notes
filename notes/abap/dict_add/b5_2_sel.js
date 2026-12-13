@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 5: 화면·리스트 (2) 셀렉션 스크린 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["셀렉션 스크린 (개요)","abenselection_screen_overview.htm","sel",0,"PARAMETERS, SELECT-OPTIONS, SELECTION-SCREEN 문장만으로 만드는 특별한 다이나프로예요. Screen Painter 없이 프로그램을 활성화할 때 화면과 흐름 로직이 자동으로 만들어져요. 실행 프로그램에는 1000번 기본 셀렉션 스크린이 있어요.","REPORT zflight_list.\n\nPARAMETERS p_carr TYPE s_carr_id OBLIGATORY.   \" 1000번 화면\nSELECT-OPTIONS s_date FOR sy-datum.\n\nSELECTION-SCREEN BEGIN OF SCREEN 500 TITLE TEXT-t01 AS WINDOW.\n  PARAMETERS p_max TYPE i DEFAULT 100.         \" 500번 화면\nSELECTION-SCREEN END OF SCREEN 500.",""],
+["셀렉션 스크린 (개요)","abenselection_screen_overview.htm","sel",0,"PARAMETERS, SELECT-OPTIONS, SELECTION-SCREEN 문장만으로 만드는 입력 화면이에요. Screen Painter 없이 프로그램을 활성화할 때 자동으로 만들어져요.","REPORT zflight_list.   \" zflight_list는 예시 이름이에요\n\nPARAMETERS pa_carr TYPE s_carr_id OBLIGATORY.   \" 1000번 화면\nSELECT-OPTIONS so_date FOR sy-datum.\n\nSELECTION-SCREEN BEGIN OF SCREEN 500 TITLE TEXT-t01 AS WINDOW.\n  PARAMETERS pa_max TYPE i DEFAULT 100.         \" 500번 화면\nSELECTION-SCREEN END OF SCREEN 500.",""],
 ["셀렉션 스크린 처리 (이벤트 순서)","abenselection_screen_events.htm","sel",0,"셀렉션 스크린에는 대화 모듈이 없고, 대신 PBO에서 AT SELECTION-SCREEN OUTPUT, PAI에서 여러 AT SELECTION-SCREEN 이벤트가 정해진 순서로 일어나요. 실행(F8)이나 뒤로·종료·취소를 눌러야 셀렉션 스크린 처리가 끝나요.","TABLES sscrfields.\nPARAMETERS p_carr TYPE s_carr_id.\nSELECT-OPTIONS s_conn FOR sflight-connid.\n\nAT SELECTION-SCREEN OUTPUT.            \" PBO\nAT SELECTION-SCREEN ON p_carr.         \" 필드 하나\nAT SELECTION-SCREEN ON END OF s_conn.  \" 여러 값 입력 창 전체\nAT SELECTION-SCREEN.                   \" 마지막: 전체 검사\n  IF sscrfields-ucomm = 'ONLI'.        \" 실행(F8)\n  ENDIF.",""],
 ["SELECTION-SCREEN, AS SUBSCREEN","abapselection-screen_subscreen.htm","sel",0,"셀렉션 스크린을 서브스크린 화면으로 정의해요. 셀렉션 스크린의 탭 블록, 일반 화면의 서브스크린 영역·탭 페이지에 넣어 써요. CALL SELECTION-SCREEN으로 직접 부를 수는 없어요.","SELECTION-SCREEN BEGIN OF SCREEN 100 AS SUBSCREEN NO INTERVALS.\n  PARAMETERS p_carr TYPE s_carr_id.\n  SELECT-OPTIONS s_conn FOR sflight-connid.\nSELECTION-SCREEN END OF SCREEN 100.",""],
 ["SELECTION-SCREEN, COMMENT","abapselection-screen_comment.htm","sel",0,"셀렉션 스크린에 글자만 보이는 출력 필드를 만들어요. 위치와 길이를 꼭 주고, 텍스트 심볼이나 8자 이하 이름(같은 이름의 c 83 전역 변수가 생겨요)으로 글자를 정해요. FOR FIELD로 입력 필드에 이어 붙일 수 있어요.","SELECTION-SCREEN BEGIN OF LINE.\n  SELECTION-SCREEN COMMENT 1(20) TEXT-c01 FOR FIELD p_carr.\n  PARAMETERS p_carr TYPE s_carr_id.\n  SELECTION-SCREEN COMMENT 40(30) gv_name.   \" 실행 중 글자를 넣어요\nSELECTION-SCREEN END OF LINE.",""],
@@ -14,12 +14,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "셀렉션 스크린 (개요)": {
-  src: ["abenselection_screen.htm", "abenselection_screen_create.htm", "abapselection-screen_standard.htm", "abenselection_screen_call.htm"],
-  p: [
-    "셀렉션 스크린은 실행 프로그램, 함수 그룹, 모듈 풀의 전역 선언부에서 정의해요. 일반 화면과 같은 번호 공간을 써서, 실행 프로그램에서는 1000번이 기본 셀렉션 스크린 몫이에요. 따로 정의하는 셀렉션 스크린은 [[SELECTION-SCREEN, BEGIN OF (화면)]]으로 만들어요.",
-    "하는 일은 두 가지예요. ① 사용자에게 값 하나(선택 파라미터, [[PARAMETERS]])와 범위 조건(선택 기준, [[SELECT-OPTIONS]])을 받아요. ② 실행 프로그램의 인터페이스 역할을 해서, [[SUBMIT]]으로 부르는 쪽이 입력 필드를 채울 수 있어요.",
-    "자동으로 만들어진 화면은 직접 고칠 수 없어요. 그래서 입력 칸의 특수 글자(!, =, _) 처리 같은 기본 설정을 끌 수 없어요."
-  ],
+  lvl: "기본", pre: ["PARAMETERS", "SELECT-OPTIONS", "SELECTION-SCREEN"],
+  p: ["셀렉션 스크린은 실행 프로그램, 함수 그룹, 모듈 풀의 전역 선언부에서 정의해요. 일반 화면과 같은 번호 공간을 써서, 실행 프로그램에서는 1000번이 기본 셀렉션 스크린 몫이에요. 따로 정의하는 셀렉션 스크린은 [[SELECTION-SCREEN, BEGIN OF (화면)]]으로 만들어요.", "하는 일은 두 가지예요. ① 사용자에게 값 하나(선택 파라미터, [[PARAMETERS]])와 범위 조건(선택 기준, [[SELECT-OPTIONS]])을 받아요. ② 실행 프로그램의 인터페이스 역할을 해서, [[SUBMIT]]으로 부르는 쪽이 입력 필드를 채울 수 있어요.", "자동으로 만들어진 화면은 직접 고칠 수 없어요. 그래서 입력 칸의 특수 글자(!, =, _) 처리 같은 기본 설정을 끌 수 없어요."],
   g: [
     ["기본 셀렉션 스크린 (1000)", [
       ["실행 프로그램", "BEGIN OF SCREEN ... END OF SCREEN 밖에 쓴 PARAMETERS, SELECT-OPTIONS, SELECTION-SCREEN이 모두 1000번 화면에 들어가요.", ""],
@@ -32,7 +28,7 @@ Object.assign(DETAIL, {
       ["대화 트랜잭션의 첫 화면", "셀렉션 스크린을 첫 화면으로 쓸 수 있지만 예상대로 동작하지 않을 때가 많아 권하지 않아요.", ""],
       ["CALL SELECTION-SCREEN", "프로그램 안에서 직접 불러요.", "CALL SELECTION-SCREEN 500."]
     ], ["방법", "동작", "예"]],
-    ["GUI 상태와 제목", [
+    ["심화: GUI 상태와 제목", [
       ["GUI 상태", "런타임이 기본 상태를 정해요. PBO에서 SET PF-STATUS가 먹힌다는 보장이 없어요.", "꼭 필요하면 RS_SET_SELSCREEN_STATUS 등 함수 모듈"],
       ["제목", "기본은 프로그램 속성의 제목이에요.", ""],
       ["따로 정의한 화면의 제목", "BEGIN OF SCREEN ... TITLE로 정해요.", ""],
@@ -43,6 +39,12 @@ Object.assign(DETAIL, {
     "셀렉션 스크린의 표시 언어는 텍스트 환경 언어(SET LOCALE LANGUAGE로 바꿀 수 있음)예요. 일반 화면은 로그온 언어라서 달라요.",
     "셀렉션 스크린 최대 폭은 83칸이에요. 넘으면 잘리거나 화면이 만들어지지 않아요. 요소가 겹쳐도 화면을 만들 때 오류가 나요.",
     "SELECTION-SCREEN으로 만든 요소 이름은 셀렉션 스크린이 달라도 한 이름 공간을 써요. 여러 화면에서 같은 요소를 쓰려면 [[SELECTION-SCREEN INCLUDE]]를 써요."
+  ],
+  src: [
+    "abenselection_screen.htm",
+    "abenselection_screen_create.htm",
+    "abapselection-screen_standard.htm",
+    "abenselection_screen_call.htm"
   ]
 },
 "셀렉션 스크린 처리 (이벤트 순서)": {

@@ -4,9 +4,9 @@ D.push(
 ["SELECT 절 구성 (mainquery_clauses)","abapselect_mainquery.htm","sql",0,"단독 SELECT 문장의 메인 쿼리에 쓰는 절과 옵션 전체예요. SINGLE, FROM, FIELDS(또는 SELECT 목록), FOR ALL ENTRIES, WHERE, GROUP BY, HAVING, ORDER BY, INTO, ABAP 옵션 순서로 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, SUM( seatsocc ) AS occ\n  WHERE fldate >= @sy-datum\n  GROUP BY carrid, connid\n  HAVING SUM( seatsocc ) > 100\n  ORDER BY occ DESCENDING\n  INTO TABLE @DATA(lt_sum)\n  UP TO 10 ROWS.",""],
 ["ENDSELECT (SELECT 반복)","abapendselect.htm","sql",0,"INTO TABLE 없이 여러 줄을 읽는 SELECT는 반복(SELECT 루프)이 되고 ENDSELECT로 닫아요. 줄마다(또는 PACKAGE SIZE 묶음마다) 한 번씩 반복 본문이 실행돼요.","SELECT carrid, connid, fldate\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(ls_flight).\n  \" 줄마다 실행 (sy-dbcnt = 지금까지 읽은 줄 수)\nENDSELECT.\nIF sy-subrc <> 0.\n  \" 한 줄도 없었어요\nENDIF.",""],
 ["UNION, INTERSECT, EXCEPT","abapunion.htm","sql",0,"여러 쿼리의 결과를 집합처럼 합쳐요. UNION은 합집합, INTERSECT는 교집합, EXCEPT는 차집합이에요. 기본은 중복을 없애고(DISTINCT), UNION ALL은 중복도 남겨요.","SELECT FROM spfli FIELDS carrid, cityfrom AS city\n  WHERE carrid = 'LH'\nUNION\nSELECT FROM spfli FIELDS carrid, cityto AS city\n  WHERE carrid = 'LH'\nORDER BY city\nINTO TABLE @DATA(lt_cities).",""],
-["SELECT, FROM (데이터 소스)","abapfrom_clause.htm","sql",0,"어디서 읽을지 정해요. DB 테이블, DDIC View, CDS 엔티티, 공통 테이블 식(+cte), 계층 데이터, 인터널 테이블(@itab)을 하나 쓰거나 JOIN으로 묶어요. 이름을 실행 중에 정할 수도 있어요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  INTO TABLE @DATA(lt_carr).\n\nDATA(lv_tab) = `SPFLI`.\nSELECT FROM (lv_tab)\n  FIELDS carrid, connid\n  INTO TABLE @DATA(lt_any).",""],
+["SELECT, FROM (데이터 소스)","abapfrom_clause.htm","sql",0,"어디서 읽을지 정해요. DB 테이블, View, CDS 엔티티, 인터널 테이블(@itab) 등을 하나 쓰거나 JOIN으로 묶어요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  INTO TABLE @DATA(gt_carr).\n\nDATA(gv_tab) = `SPFLI`.\nSELECT FROM (gv_tab)\n  FIELDS carrid, connid\n  INTO TABLE @DATA(gt_any).",""],
 ["SELECT, FROM @itab","abapselect_itab.htm","sql",0,"인터널 테이블을 DB 테이블처럼 SELECT의 데이터 소스로 써요. 별칭(AS)이 꼭 필요해요. ABAP SQL Engine이 처리할 수 있으면 메모리에서, 아니면 DB 임시 테이블로 옮겨서 처리해요.","SELECT FROM @lt_spfli AS s\n  INNER JOIN scarr AS c ON c~carrid = s~carrid\n  FIELDS s~carrid, s~connid, c~carrname\n  INTO TABLE @DATA(lt_join).",""],
-["SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)","abapselect_clause.htm","sql",0,"결과의 컬럼을 정해요. * 는 모든 컬럼, 소스~* 는 그 소스의 모든 컬럼, 아니면 SQL 식을 쉼표로 나열하고 AS로 별칭을 붙여요. DISTINCT는 중복 줄을 없애요. FROM 뒤에 쓰면 FIELDS로 시작해요.","SELECT DISTINCT carrid, cityfrom\n  FROM spfli\n  INTO TABLE @DATA(lt_a).\n\nSELECT FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  FIELDS f~*, c~carrname AS name\n  INTO TABLE @DATA(lt_b).",""],
+["SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)","abapselect_clause.htm","sql",0,"결과의 컬럼을 정해요. *는 모든 컬럼, 소스~*는 그 소스의 모든 컬럼이에요. 아니면 SQL 식을 쉼표로 나열하고 AS로 별칭을 붙여요.","SELECT DISTINCT carrid, cityfrom\n  FROM spfli\n  INTO TABLE @DATA(gt_a).\n\nSELECT FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  FIELDS f~*, c~carrname AS name\n  INTO TABLE @DATA(gt_b).",""],
 ["SQL 계층 (CDS 계층, HIERARCHY 생성기)","abenselect_hierarchy.htm","sql",0,"부모-자식 관계(계층 연관)로 만든 계층 데이터를 FROM에서 읽어요. CDS 계층, HIERARCHY( ... ) 생성기, CTE 계층 세 가지가 있고, 결과에 HIERARCHY_LEVEL 같은 계층 컬럼이 붙어요.","SELECT FROM HIERARCHY(\n         SOURCE demo_cds_parent_child\n         CHILD TO PARENT ASSOCIATION _parent\n         START WHERE parent IS INITIAL\n         SIBLINGS ORDER BY id )\n  FIELDS id, parent, hierarchy_level, hierarchy_rank\n  INTO TABLE @DATA(lt_tree).",""],
 ["SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)","abenselect_hierarchy_navigators.htm","sql",0,"SQL 계층에서 시작 노드의 자손, 조상, 형제를 고르거나(노드 탐색기), 자손·조상 값을 집계해요(집계 탐색기). FROM 절에 데이터 소스로 써요.","SELECT FROM HIERARCHY_DESCENDANTS(\n         SOURCE demo_cds_simple_tree( p_id = 1 )\n         START WHERE id = 2\n         DISTANCE FROM 1 TO 2 )\n  FIELDS id, parent, hierarchy_distance\n  INTO TABLE @DATA(lt_desc).",""],
 ["WITH, HIERARCHY (CTE 계층)","abapwith_hierarchy.htm","sql",0,"공통 테이블 식(CTE)을 SQL 계층으로 내보내요. 그 CTE의 서브쿼리는 SQL 계층 하나만 읽어야 하고, 뒤 쿼리에서 계층처럼(탐색기의 SOURCE 등) 쓸 수 있어요.","WITH +tree AS (\n  SELECT FROM demo_cds_simple_tree( p_id = 1 )\n    FIELDS id, parent )\n  WITH HIERARCHY demo_cds_simple_tree\nSELECT FROM HIERARCHY_DESCENDANTS( SOURCE +tree START WHERE id = 1 )\n  FIELDS id, parent\n  INTO TABLE @DATA(lt_rows).",""],
@@ -94,24 +94,29 @@ Object.assign(DETAIL, {
   ]
 },
 "SELECT, FROM (데이터 소스)": {
-  src: ["abapselect_data_source.htm"],
+  lvl: "기본", pre: ["SELECT"],
   g: [
     ["FROM에 쓸 수 있는 것", [
       ["dbtab | view [WITH PRIVILEGED ACCESS]", "DB 테이블, DDIC DB View, Projection View, External View", "FROM scarr"],
       ["cds_entity[( 파라미터 )][경로 식]", "CDS 엔티티. 파라미터, 경로 식 가능해요.", "FROM demo_cds_view( p = 1 )"],
       ["+cte[경로 식]", "WITH에서 정의한 공통 테이블 식", "FROM +carr"],
-      ["계층 데이터", "CDS 계층, HIERARCHY( ), 계층 탐색기", "SQL 계층 (CDS 계층, HIERARCHY 생성기)"],
-      ["@itab", "인터널 테이블 (AS 필수)", "FROM @lt AS t"],
+      ["@itab", "인터널 테이블 (AS 필수)", "FROM @gt AS t"],
       ["join", "INNER, LEFT/RIGHT OUTER, CROSS JOIN", "SELECT, JOIN"],
-      ["(source_syntax) [AS 별칭]", "동적 소스(글자 변수·테이블). 오류는 CX_SY_DYNAMIC_OSQL_ERROR", "FROM (lv_tab)"]
+      ["(source_syntax) [AS 별칭]", "동적 소스(글자 변수·테이블). 오류는 CX_SY_DYNAMIC_OSQL_ERROR", "FROM (gv_tab)"]
+    ], ["모양", "뜻", "예"]],
+    ["심화", [
+      ["계층 데이터", "CDS 계층, HIERARCHY( ), 계층 탐색기", "SQL 계층 (CDS 계층, HIERARCHY 생성기)"],
+      ["CDS가 관리하는 DDIC View", "CDS가 관리하는 DDIC View(CDS DDIC-based View의 SQL View)를 직접 읽는 것은 Obsolete이고 7.50 엄격 모드에서 금지예요. CDS 엔티티 이름으로 읽어요.", ""]
     ], ["모양", "뜻", "예"]]
   ],
   n: [
     "AS 별칭을 붙이면 다른 절에서는 별칭~컬럼으로 써요. 동적 소스에 AS를 붙이려면 소스가 하나여야 해요.",
-    "View는 키 필드가 앞쪽에 모여 있는 것만 읽을 수 있어요.",
-    "CDS가 관리하는 DDIC View(CDS DDIC-based View의 SQL View)를 직접 읽는 것은 Obsolete이고 7.50 엄격 모드에서 금지예요. CDS 엔티티 이름으로 읽어요.",
+    "View는 PK 필드가 앞쪽에 모여 있는 것만 읽을 수 있어요.",
     "보조 연결에서도 테이블은 지금 시스템의 ABAP Dictionary에 같은 이름으로 있어야 해요.",
     "동적 소스는 보안 위험이 있어요. 외부 입력은 CL_ABAP_DYN_PRG로 검사해요."
+  ],
+  src: [
+    "abapselect_data_source.htm"
   ]
 },
 "SELECT, FROM @itab": {
@@ -125,29 +130,34 @@ Object.assign(DETAIL, {
   n: ["컬럼 타입은 ABAP 타입을 알맞은 Dictionary 타입으로 바꿔서 정해요. Dictionary 타입을 참조해 선언했으면 그 타입을 그대로 써요.", "ORDER BY PRIMARY KEY는 인터널 테이블의 기본 키로 정렬해요.", "7.52부터 쓸 수 있어요."]
 },
 "SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)": {
-  src: ["abapfields_clause.htm", "abapselect_list.htm", "abapselect_clause_col_spec.htm"],
+  lvl: "기본", pre: ["SELECT", "SELECT, FROM (데이터 소스)"],
   g: [
     ["SELECT 목록 모양", [
       ["*", "모든 소스의 모든 컬럼을 FROM 순서대로. INTO에는 대상 하나만", "SELECT *"],
       ["소스~*", "그 소스의 모든 컬럼. 집계 식과 같이 못 써요", "f~*"],
       ["col_spec [AS 별칭]", "SQL 식 하나로 컬럼 하나", "seatsmax - seatsocc AS free"],
-      ["(column_syntax)", "동적 목록", "SELECT (lv_cols)"],
       ["DISTINCT", "같은 줄 중복 제거. STRING 등 LOB 컬럼이 있거나 SINGLE이면 못 써요", "SELECT DISTINCT carrid"],
       ["FIELDS", "FROM 뒤에 선택 목록을 쓸 때 앞에 붙여요. FROM 앞이면 쓰지 않아요", "FROM scarr FIELDS carrid"]
     ], ["모양", "뜻", "예"]],
-    ["col_spec 종류", [
+    ["심화: 동적 목록과 col_spec", [
+      ["(column_syntax)", "동적 목록", "SELECT (gv_cols)"],
       ["col", "컬럼. 결과 타입은 Dictionary 타입", "carrid"],
       ["literal, @dobj, @( expr )", "값 그대로", "'X' AS flag"],
       ["sql_func, sql_arith, sql_cast, sql_string, sql_case", "계산 식", "upper( carrname ) AS up"],
       ["sql_agg", "집계 식", "COUNT( * ) AS cnt"],
       ["sql_win", "윈도 식", "RANK( ) OVER( ... ) AS rk"]
-    ]]
+    ], ["모양", "뜻", "예"]]
   ],
   n: [
     "컬럼이 아닌 식은 INTO CORRESPONDING, @DATA( ), ORDER BY에서 쓰려면 AS 별칭이 꼭 있어야 해요.",
     "INTO CORRESPONDING FIELDS를 쓰면 이름이 맞는 컬럼만 DB로 보내는 SELECT 목록에 남아요.",
     "LCHR, LRAW 컬럼을 읽으면 그 길이 필드도 같이, 바로 앞에 읽어야 해요.",
     "DISTINCT는 UP TO, OFFSET보다 먼저 적용돼요. DB 부하가 커서 버퍼도 건너뛰어요."
+  ],
+  src: [
+    "abapfields_clause.htm",
+    "abapselect_list.htm",
+    "abapselect_clause_col_spec.htm"
   ]
 },
 "SQL 계층 (CDS 계층, HIERARCHY 생성기)": {

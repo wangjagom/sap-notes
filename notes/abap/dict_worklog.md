@@ -10,7 +10,10 @@
 | 0 | 시험 10개: SELECT, LOOP AT itab, READ TABLE itab, DATA, PARAMETERS, MESSAGE, LOOP AT SCREEN, FIELD-SYMBOLS, VALUE #( ), MOVE | 끝 |
 | 1 | 진도표 3~10장 (30개): REPORT, WRITE, PROGRAM, DATA BEGIN OF, TYPES, TYPES BEGIN OF, CONSTANTS, TABLES, = (대입 연산자), CLEAR, MOVE-CORRESPONDING, IF, CASE, IS INITIAL, 비교 연산자 = <> < > <= >=, AND OR NOT, +=, -=, *=, /= (계산 대입), INITIALIZATION, AT SELECTION-SCREEN, START-OF-SELECTION, RETURN, EXIT, CHECK, SELECT SINGLE, SELECT, WHERE, SELECT, INTO, 시스템 필드 sy-, FORM, PERFORM, INCLUDE | 끝 |
 | 2 | 진도표 11~16장 (19개): LEAVE LIST-PROCESSING, 텍스트 심볼 (text-xxx), APPEND, MODIFY itab, DELETE itab, SORT itab, INSERT itab, TYPES, 테이블 타입, SELECT, JOIN, CALL SCREEN, MODULE, SET PF-STATUS, SET TITLEBAR, SET SCREEN, LEAVE SCREEN, LEAVE PROGRAM, dynpro: PROCESS (PBO, PAI, POH, POV), CALL FUNCTION, FUNCTION | 끝 |
-| 3~ | 나머지 입문·기본 → 심화 순서. 묶음 2가 끝나면 단계를 매겨서 나눠요 | |
+| 3 | 입문 36개 (목록: dict_plan.json 묶음 3) | 끝 |
+| 4 | 입문 35개 (묶음마다 40개 안팎, 목록: dict_plan.json) | |
+| 5~12 | 기본 319개 (묶음마다 40개 안팎, 목록: dict_plan.json) | |
+| 13~29 | 심화(옛 문법 172개는 심화의 뒤쪽) 695개 (묶음마다 40개 안팎, 목록: dict_plan.json) | |
 
 ## 기록
 
@@ -24,3 +27,4 @@
 | 2026-12-12 | 묶음 1 후속: 원문과 다른 곳 7건 반영(REPORT DEFINING DATABASE, PROGRAM, INITIALIZATION, TABLES, sy-subrc 주의, sy-cprog, SELECT SINGLE FOR UPDATE). 대조 못 한 버전·문장 3건(+= 7.54, RETURN 값 7.58, a = b = c)과 TABLES의 SELECT INTO 생략, FOR UPDATE 위치는 chk에 남김. 입문 항목에 새로 넣은 드문 옵션·주의(BYTE MODE, O/Z/M, 중첩 구조 등)는 항목 안의 "심화" 묶음으로 내림 | 남은 경고: FORM(옵션·주의를 FORM, 세부로 옮김), REPORT(중복 옵션 합침). 첨부 원문에 없어 chk에 못 넣은 것: WRITE 형식 옵션과 `*` 잘림 표시, SELECT SINGLE 못 찾을 때 sy-subrc 4. 다음은 묶음 2 |
 | 2026-12-13 | 묶음 2 (19개) 정리: lvl·pre 추가(입문: APPEND, MODIFY itab, DELETE itab, SORT itab, TYPES, 테이블 타입 / 나머지는 기본), 예제를 선언부터 따라 칠 수 있게 보완하고 gv_/gs_/gt_·pa_ 이름으로 정리(V 비교 5건 포함), 입문 항목의 드문 옵션(INITIAL LINE, ASSIGNING, SORTED BY, STABLE, AS TEXT, TABLE ... FROM wa, WITH TABLE KEY, 보조 Key)은 처음부터 "심화" 묶음에 넣음, 보충 파일(b10_9, b4_9, b5_9)의 MODULE·SELECT, JOIN·SET PF-STATUS·SET TITLEBAR 내용을 본 항목으로 합침(옵션·주의는 빠짐없이 옮김), CALL FUNCTION 첫 묶음 7줄을 나눔. 원문 HTML(묶음 2)을 받지 못해 대조는 못 함. 확신 없는 문장(CROSS JOIN 7.51·카디널리티 7.58, 제목 70자·STLI, 텍스트 요소 메뉴 경로, 패턴 버튼 등)은 chk에 남김 | dict_diff 경고 없음. 그림 고칠 점(점검만): dynpro PROCESS 그림 제목 영어(Dynpro flow)·lv_next, APPEND·MODIFY itab 그림이 gs_info/gt_info라 본문(gs_flight)과 이름이 다름 | 확인 후 main 반영. 묶음 2 원문 HTML을 받으면 대조해서 원문과 다른 곳 목록 작성. 그다음 묶음 3 |
 | 2026-12-13 | 묶음 2 후속: LEAVE PROGRAM 주의 2개가 보충 파일 b12_dynflow.js에서 한 번 더 붙어 중복되던 것을 파일째 제거(내용은 본 항목에 이미 있음). 정리한 항목 전체의 중복·묶음 수 한도 검사(dups.cjs)는 이상 없음 | 확인 후 main 반영 |
+| 2026-12-13 | 묶음 3 (입문 36개) 정리 + 남은 1,085개 분류. 분류: 입문 71, 기본 319, 심화 695(옛 문법 172 포함)를 dict_plan.json에 묶음 3~29로 나눔(처음 매긴 단계라 정리할 때 내용을 보고 고쳐요). 묶음 3: lvl·pre, 입문 D[5]의 인라인 선언 제거와 DATA 선언·gv_/gs_/gt_·pa_/so_ 이름 정리(V 비교 9건 포함), 드문 옵션은 "심화" 묶음으로, 보충 파일(b4_9, b5_9)의 SELECT-OPTIONS·GROUP BY·ORDER BY·UP TO·집계·INSERT·UPDATE·MODIFY·DELETE·COMMIT·ROLLBACK 호출을 본 항목으로 합침, COMMIT WORK의 실행 순서는 하위 항목 "COMMIT WORK, 세부"로 나눔. 원문 HTML 없이 정리해 대조는 못 함. 확신 없는 문장(7.51·7.53 표기, UP TO 위치, MATCH_RESULT_TAB 이름 등)은 chk에 남김 | dict_diff 경고는 COMMIT WORK 1건(옵션이 "COMMIT WORK, 세부"로 이동한 것). 확인 후 main 반영(묶음 2·3 함께). 그다음 묶음 4(입문 35개) |

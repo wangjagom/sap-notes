@@ -30,15 +30,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k] && DETAIL[k].g) DETAIL[k].g.push(g); };
 const N = (k, t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(t); };
 
-G("SELECT-OPTIONS", ["더 있는 옵션 (원본 전체)", [
-  ["FOR (name)", "low·high를 c 45로 만들고, 실행 중 name에 든 DDIC 성분대로 길이·F1·F4를 보여 줘요.", ""],
-  ["VISIBLE LENGTH vlen", "입력 칸의 보이는 길이를 줄여요.", ""],
-  ["DEFAULT val1 [TO val2] [OPTION opt] [SIGN sgn]", "첫 줄의 low, high, option, sign 시작값을 정해요. option은 TO가 없으면 eq·ne·ge·gt·le·lt·cp·np, 있으면 bt·nb예요. sign은 i·e예요.", "DEFAULT 'AA' TO 'LH' OPTION nb SIGN i"],
-  ["NO DATABASE SELECTION", "논리 DB의 동적 선택으로 값이 넘어가지 않게 해요(옛 기술).", ""],
-  ["SELECT_OPTIONS_RESTRICT", "화면을 보내기 전에 고를 수 있는 선택 옵션을 줄이고 E(제외)를 막는 함수 모듈이에요.", ""]
-], ["옵션", "하는 일", "예"]]);
-N("SELECT-OPTIONS", "선택 테이블은 헤더 줄이 있는 표준 테이블이에요. 헤더 줄은 읽지도 바꾸지도 말고, 따로 작업 영역이나 필드 심볼로 다뤄요.");
-N("SELECT-OPTIONS", "선택 옵션 CP·NP는 첫 칸에 * 또는 +가 있어야 해요. *나 +를 입력하면 자동으로 CP가 돼요. 아이콘이 초록이면 I, 빨강이면 E예요.");
 
 G("SELECTION-SCREEN, BEGIN OF (화면)", ["TITLE과 AS WINDOW 자세히", [
   ["TITLE title", "8자 이하 이름이면 c 70 전역 변수가 생기고, TEXT-idf면 텍스트 심볼을 써요. 없으면 프로그램 제목이에요.", "TITLE TEXT-t01"],

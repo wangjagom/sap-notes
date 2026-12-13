@@ -2,21 +2,21 @@
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["ABAP Platform (ABAP Cloud / Classic ABAP)", "abenabap_platform.htm", "prog", 0, "ABAP 프로그램을 만들고 실행하는 기술 기반이에요. 쓰는 방식에 따라 제약이 있는 ABAP Cloud(BTP ABAP Environment, S/4HANA Cloud)와 제약이 없는 Classic ABAP(S/4HANA 온프레미스 등)으로 나뉘어요.", "\" ABAP Cloud: 언어 버전 'ABAP for Cloud Development', Released API만, ADT만\n\" Classic ABAP: Standard ABAP, 모든 저장소 객체, SE80과 ADT 모두\n\" 사용자 이름은 두 쪽 모두 Released API로 읽을 수 있어요\nFINAL(lv_user) = cl_abap_context_info=>get_user_technical_name( ).", ""],
-["ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)", "abenabap_overview.htm", "prog", 0, "ABAP은 SAP가 업무용 프로그램을 만들려고 만든 4세대 언어예요. AS ABAP 위에서 실행되고, DB 접근·인터널 테이블·LUW·RFC·XML 처리를 언어 안에 품고 있어요.", "\" 객체 지향 모델(권장)과 절차 모델(함수 모듈)을 함께 쓸 수 있어요\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    METHODS get_count RETURNING VALUE(rv_count) TYPE i.\nENDCLASS.\nCLASS lcl_flight IMPLEMENTATION.\n  METHOD get_count.\n    SELECT COUNT(*) FROM sflight INTO @rv_count.\n  ENDMETHOD.\nENDCLASS.", ""],
+["ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)","abenabap_overview.htm","prog",0,"ABAP은 SAP가 업무용 프로그램을 만들려고 만든 4세대 언어예요. AS ABAP 위에서 실행되고, DB 접근·인터널 테이블·LUW·RFC·XML 처리를 언어 안에 품고 있어요.","\" 객체 지향 모델(권장)과 절차 모델(함수 모듈)을 함께 쓸 수 있어요\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    METHODS get_count RETURNING VALUE(rv_count) TYPE i.\nENDCLASS.\nCLASS lcl_flight IMPLEMENTATION.\n  METHOD get_count.\n    SELECT COUNT(*) FROM sflight INTO @rv_count.\n  ENDMETHOD.\nENDCLASS.",""],
 ["세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)", "abenmemory_organization.htm", "prog", 0, "ABAP 프로그램은 AS 인스턴스 → 사용자 세션 → ABAP 세션 → 내부 세션 안에서 실행돼요. 층마다 쓸 수 있는 메모리가 달라요: Shared Memory, User Memory(SPA/GPA), ABAP Memory, 세션 메모리.", "SET PARAMETER ID 'CAR' FIELD 'LH'.        \" User Memory (사용자 세션)\nEXPORT carrid = 'LH' TO MEMORY ID 'ZFL'.  \" ABAP Memory (호출 순서)\nDATA(lo_info) = NEW cl_session_info( ).   \" 지금 세션 정보\nFINAL(lv_inst) = cl_abap_syst=>get_instance_name( ).", ""],
 ["내부 세션 안의 프로그램 (프로그램 그룹)", "abeninternal_session.htm", "prog", 0, "내부 세션 하나에 여러 프로그램이 프로그램 그룹으로 묶여 올라가요. SUBMIT·트랜잭션으로 부른 프로그램이 주 프로그램 그룹을 만들고, 밖에서 처음 쓰인 클래스 풀·함수 그룹은 추가 프로그램 그룹을 만들어요.", "\" 함수 그룹 SFLIGHTS가 처음 쓰이면 추가 프로그램 그룹이 생겨요\nCALL FUNCTION 'Z_FLIGHT_READ'\n  EXPORTING iv_carrid = 'LH'.\n\" 다시 부르면 같은 함수 그룹의 전역 데이터가 그대로 남아 있어요", ""],
 ["ABAP 문자 집합 (Unicode, UCS-2)", "abencharacter_sets.htm", "prog", 0, "지금 AS ABAP은 Unicode 시스템만 지원해요. 시스템 코드 페이지는 UTF-16이지만 ABAP 언어는 그 부분 집합인 UCS-2로 다뤄서, 글자 하나를 항상 2바이트로 봐요.", "\" 한 글자가 몇 바이트인지\nFINAL(lv_size) = cl_abap_char_utilities=>charsize.   \" 2\n\" 서로게이트 쌍(이모지 등)은 ABAP에서 두 글자로 세요\nDATA(lv_len) = strlen( lv_text ).", ""],
 ["ABAP 언어 버전 (Standard ABAP, ABAP for Cloud Development, Key Users)", "abenabap_versions.htm", "prog", 0, "모든 ABAP 프로그램은 '언어 버전' 속성을 가져요. 버전에 따라 쓸 수 있는 문장, 접근할 수 있는 저장소 객체, 문법 규칙이 달라져요.", "\" 프로그램 속성에서 정해요 (ADT: Properties > General > ABAP Language Version)\n\" ABAP for Cloud Development에서는 아래가 문법 오류예요\nWRITE / 'Hello'.            \" 클래식 리스트 금지\nCALL TRANSACTION 'SE38'.    \" 금지", ""],
-["ABAP 문장 구조 (토큰, 키워드, 마침표)", "abenabap_statements.htm", "prog", 0, "ABAP 문장은 ABAP 단어, 피연산자, 연산자 같은 토큰으로 이뤄지고 마침표(.)로 끝나요. 토큰 사이는 공백이나 줄바꿈으로 나누고, 대소문자를 가리지 않아요.", "DELETE lt_flight WHERE carrid = 'LH'\n                   AND ( seatsocc < 10 OR seatsocc > 300 ).\n\" 키워드 DELETE, 추가어 WHERE, 연산자 = < > AND OR,\n\" 피연산자 lt_flight carrid seatsocc, 괄호", ""],
-["체인 문장 (: ,)", "abenchained_statements.htm", "prog", 0, "앞부분이 같은 문장 여러 개를 하나로 묶는 표기예요. 같은 앞부분을 한 번 쓰고 콜론(:), 나머지 부분은 쉼표(,)로 나누고 마침표로 끝내요. 실행은 따로 쓴 문장과 똑같아요.", "DATA: lv_carrid TYPE s_carr_id,\n      lv_connid TYPE s_conn_id.\n\nTYPES: BEGIN OF ty_key,\n         carrid TYPE s_carr_id,\n         connid TYPE s_conn_id,\n       END OF ty_key.", ""],
+["ABAP 문장 구조 (토큰, 키워드, 마침표)","abenabap_statements.htm","prog",0,"ABAP 문장은 ABAP 단어, 피연산자, 연산자 같은 토큰으로 이뤄지고 마침표(.)로 끝나요. 토큰 사이는 공백이나 줄바꿈으로 나누고, 대소문자를 가리지 않아요.","DELETE gt_flight WHERE carrid = 'LH'\n                   AND ( seatsocc < 10 OR seatsocc > 300 ).\n\" 키워드 DELETE, 추가어 WHERE, 연산자 = < > AND OR,\n\" 피연산자 gt_flight carrid seatsocc, 괄호",""],
+["체인 문장 (: ,)","abenchained_statements.htm","prog",0,"앞부분이 같은 문장 여러 개를 하나로 묶는 표기예요. 같은 앞부분을 한 번 쓰고 콜론(:), 나머지 부분은 쉼표(,)로 나누고 마침표로 끝내요. 실행은 따로 쓴 문장과 똑같아요.","DATA: gv_carrid TYPE s_carr_id,\n      gv_connid TYPE s_conn_id.\n\nTYPES: BEGIN OF ty_key,\n         carrid TYPE s_carr_id,\n         connid TYPE s_conn_id,\n       END OF ty_key.",""],
 ["피연산자 위치 (읽기·쓰기, 피연산자 타입)", "abenoperand_positions.htm", "prog", 0, "문장에서 피연산자가 오는 자리예요. 값을 읽기만 하는 읽기 위치와 값을 바꾸는 쓰기 위치가 있고, 자리마다 기대하는 타입(피연산자 타입)이 있어요. 타입이 다르면 변환 규칙으로 바꾸고, 못 바꾸면 오류예요.", "DATA lv_text TYPE string.\nlv_text = 42.              \" 쓰기 위치 lv_text, 읽기 위치 42 → 변환\nDO lines( lt_flight ) TIMES. \" 숫자 식 위치\nENDDO.", ""],
 ["선언 위치 (인라인 선언을 쓸 수 있는 곳)", "abendeclaration_positions.htm", "prog", 0, "DATA(var), FINAL(var), FIELD-SYMBOL(<fs>)로 인라인 선언을 할 수 있는 쓰기 위치예요. 피연산자 타입을 완전히 알 수 있고 값을 읽지 않고 통째로 덮어쓰는 자리만 해당해요.", "DATA(lv_count) = lines( lt_flight ).\nSELECT * FROM scarr INTO TABLE @DATA(lt_carr).\nREAD TABLE lt_carr INTO DATA(ls_carr) INDEX 1.\nLOOP AT lt_carr ASSIGNING FIELD-SYMBOL(<ls_c>).\nENDLOOP.\nFIND `LH` IN lv_text MATCH OFFSET DATA(lv_off).", ""],
 ["식 위치 (일반·숫자·글자·타임스탬프·함수형)", "abengeneral_expression_positions.htm", "prog", 0, "읽기 위치 가운데 함수나 식을 직접 쓸 수 있는 자리예요. 자리 종류에 따라 쓸 수 있는 식이 달라요. 일반 식 위치가 가장 넓고, 함수형 위치는 함수형 메서드·생성자 식·테이블 식 정도만 돼요.", "lv_total = lv_a + lv_b * 2.                      \" 일반 식 위치\nDO lines( lt_flight ) TIMES. ENDDO.              \" 숫자 식 위치\nFIND PCRE `(` && lv_sub && `)+` IN lv_text.      \" 글자 식 위치\nLOOP AT lo_api->get_flights( ) INTO DATA(ls_f).  \" 함수형 위치\nENDLOOP.", ""],
-["주석 (*, \")", "abencomment.htm", "prog", 0, "소스를 읽는 사람을 위한 설명이에요. 컴파일러는 무시해요. 줄 맨 앞의 *는 그 줄 전체를, 어디서든 \"는 그 뒤 끝까지를 주석으로 만들어요.", "*----------------------------------------------------------*\n* 항공편 좌석 점유율 계산\n*----------------------------------------------------------*\nDATA lv_rate TYPE p DECIMALS 2.   \" 백분율\n\n\" 좌석이 0이면 나누지 않아요 (0으로 나누기 방지)\nIF ls_flight-seatsmax > 0.\n  lv_rate = ls_flight-seatsocc * 100 / ls_flight-seatsmax.\nENDIF.  \" seatsmax > 0", ""],
+["주석 (*, \")","abencomment.htm","prog",0,"소스를 읽는 사람을 위한 설명이에요. 컴파일러는 무시해요. 줄 맨 앞의 *는 그 줄 전체를, 어디서든 \"는 그 뒤 끝까지를 주석으로 만들어요.","*----------------------------------------------------------*\n* 항공편 좌석 점유율 계산\n*----------------------------------------------------------*\nDATA gs_flight TYPE sflight.\nDATA gv_rate   TYPE p DECIMALS 2.   \" 백분율\n\n\" 좌석이 0이면 나누지 않아요 (0으로 나누기 방지)\nIF gs_flight-seatsmax > 0.\n  gv_rate = gs_flight-seatsocc * 100 / gs_flight-seatsmax.\nENDIF.  \" seatsmax > 0",""],
 ["ABAP Doc (\"!)", "abendoccomment.htm", "prog", 0, "선언 바로 앞에 \"!로 시작하는 주석을 달면 ADT가 HTML 문서로 바꿔 보여 줘요. @parameter, @raising, @exception으로 파라미터와 예외를 설명하고, 일부 HTML 태그로 서식을 넣어요.", "\"! 항공편 좌석을 예약해요\n\"! @parameter iv_carrid | 항공사 코드\n\"! @parameter iv_connid | 노선 번호\n\"! @parameter rv_ok     | 예약되면 abap_true\n\"! @raising zcx_no_seat | 빈 좌석이 없을 때\nMETHODS book\n  IMPORTING iv_carrid    TYPE s_carr_id\n            iv_connid    TYPE s_conn_id\n  RETURNING VALUE(rv_ok) TYPE abap_bool\n  RAISING   zcx_no_seat.", ""],
 ["프라그마 (##)", "abenpragma.htm", "prog", 0, "문법 검사와 확장 프로그램 검사(SLIN)의 경고를 숨기는 프로그램 지시어예요. ##코드[파라미터] 모양이고 대소문자를 가리지 않아요. 지금 문장(다음 . 이나 , 까지)에 적용돼요.", "DATA lv_unused TYPE string ##NEEDED.\nlv_text = 'Hello' ##NO_TEXT.\n\nMETHODS substring ##SHADOW[SUBSTRING]   \" 내장 함수 가리기 경고 숨김\n  RETURNING VALUE(rv) TYPE string.", ""],
 ["의사 주석 (\"#EC)", "abenpseudo_comment.htm", "prog", 0, "검사와 테스트를 조절하던 주석 모양 지시어예요. 대부분 프라그마나 진짜 추가어로 바뀌어 옛 문법이고, 지금은 Code Inspector용 \"#EC CI_...만 써요.", "SELECT carrid, connid\n  FROM spfli\n  INTO TABLE @DATA(lt_conn)\n  BYPASSING BUFFER.        \"#EC CI_BUFFSUBQ\n\" 위 의사 주석은 Code Inspector 경고를 숨겨요 (자체 버퍼를 쓰는 경우)", ""],
-["이름 규칙과 네임스페이스", "abennaming_conventions.htm", "prog", 0, "프로그램 안에서 만드는 이름(타입, 변수, 클래스, 매크로, 프로시저)의 규칙이에요. 최대 30자, 영문자·숫자·밑줄만, 영문자나 밑줄로 시작해요. 대소문자는 가리지 않아요.", "DATA lv_carrid TYPE s_carr_id.        \" 좋음\nDATA /abc/lv_flag TYPE abap_bool.      \" 네임스페이스 접두사 포함 30자 이내\nFIELD-SYMBOLS <ls_flight> TYPE sflight.  \" 필드 심볼은 < >가 이름의 일부\n\" DATA space TYPE c.                   \" 금지: 예약된 이름", ""],
+["이름 규칙과 네임스페이스","abennaming_conventions.htm","prog",0,"프로그램 안에서 만드는 이름(타입, 변수, 클래스, 매크로, 프로시저)의 규칙이에요. 최대 30자, 영문자·숫자·밑줄만, 영문자나 밑줄로 시작해요. 대소문자는 가리지 않아요.","DATA gv_carrid TYPE s_carr_id.        \" 좋음\nDATA /abc/gv_flag TYPE abap_bool.      \" 네임스페이스 접두사 포함 30자 이내\nFIELD-SYMBOLS <gs_flight> TYPE sflight.  \" 필드 심볼은 < >가 이름의 일부\n\" DATA space TYPE c.                   \" 금지: 예약된 이름",""],
 ["ABAP 프로그램 유형", "abenprogram_type_oview.htm", "prog", 0, "프로그램 유형은 프로그램에 넣을 수 있는 선언과 처리 블록, 실행 방법을 정해요. 클래스 풀, 인터페이스 풀, 함수 그룹, 실행 프로그램, 모듈 풀, 서브루틴 풀, 타입 그룹이 있고 각자 시작 문장이 정해져 있어요.", "REPORT zflight_list.          \" 실행 프로그램: SUBMIT, 트랜잭션\n\" FUNCTION-POOL zflight.     \" 함수 그룹\n\" CLASS-POOL.                \" 클래스 풀 (도구가 만들어요)\n\" PROGRAM zsubpool.          \" 모듈 풀 / 서브루틴 풀", ""],
 ["처리 블록과 모듈화 (프로시저, 다이얼로그 모듈, 이벤트 블록)", "abenabap_language_modularization.htm", "prog", 0, "ABAP 프로그램은 처리 블록으로 나뉘어요. 처리 블록은 프로시저(메서드, 함수 모듈, 옛 서브루틴), 다이얼로그 모듈, 이벤트 블록 세 가지예요. 전역 선언부에 속하지 않는 실행 문장은 모두 어느 처리 블록 안에 있어야 해요.", "REPORT zdemo.\nDATA gv_count TYPE i.        \" 전역 선언\n\nLOAD-OF-PROGRAM.             \" 프로그램 생성자 (이벤트 블록)\n  gv_count = 0.\n\nSTART-OF-SELECTION.          \" 리포팅 이벤트\n  lcl_main=>run( ).          \" 일은 메서드에 맡겨요", ""],
 ["프로시저 파라미터 인터페이스 (값 전달·참조 전달)", "abenformal_parameters_oview.htm", "prog", 0, "프로시저의 형식 파라미터(입력, 출력, 입출력, 반환값)와 예외를 정한 부분이에요. 파라미터마다 참조 전달과 값 전달 중 하나를 골라요. 참조 전달은 빠르고, 값 전달은 안전해요.", "METHODS change\n  IMPORTING iv_carrid        TYPE s_carr_id      \" 참조 전달: 바꿀 수 없음\n  EXPORTING VALUE(ev_count)  TYPE i              \" 값 전달: 시작할 때 초기화\n  CHANGING  ct_flight        TYPE ty_t_flight    \" 참조 전달: 큰 데이터\n  RETURNING VALUE(rv_ok)     TYPE abap_bool      \" 반환값은 항상 값 전달\n  RAISING   zcx_flight.", ""],
@@ -86,62 +86,28 @@ Object.assign(DETAIL, {
  ]
 },
 "ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)": {
- "src": [
-  "abenabap_reference.htm",
-  "abenabap_oview.htm",
-  "abenorganization_of_modules.htm"
- ],
- "p": [
-  "ABAP을 쓰려면 ABAP 시스템의 애플리케이션 계층인 AS ABAP이 있어야 해요. AS ABAP은 시스템 ID(SID)로 구별하고, 하나 이상의 AS 인스턴스로 이뤄져요. 인스턴스끼리는 메시지 서버로 통신해요.",
-  "각 AS 인스턴스에는 work process가 있어요. 종류는 dialog, enqueue, background, spool, update예요. work process는 인스턴스가 살아 있는 동안 표준 DB 연결로 DB에 로그온해 있어요.",
-  "바깥과 연결하는 통신 부품은 SAP GUI용 dispatcher, 다른 시스템용 RFC 인터페이스, 웹·인터넷용 ICM(HTTP, HTTPS, SMTP)이에요. ABAP Channels(AMC, APC)로 이벤트 기반 통신도 해요.",
-  "언어가 여러 기능을 직접 품고 있어서 정적 검사와 성능에 유리하지만, 그만큼 일반 언어보다 문장이 훨씬 많아요."
- ],
- "g": [
-  [
-   "ABAP의 특징",
-   [
-    [
-     "프로그래밍 모델",
-     "ABAP Objects(클래스·인터페이스)와 절차 모델(함수 모듈, 서브루틴)이 서로 섞여 쓰여요. 새 개발은 ABAP Objects를 권장해요.",
-     ""
-    ],
-    [
-     "데이터 모델링",
-     "ABAP Dictionary와 ABAP CDS로 DB 위의 데이터 모델을 정의해요.",
-     "DDIC 테이블, CDS 뷰 엔티티"
-    ],
-    [
-     "DB 접근",
-     "ABAP SQL(클라이언트 자동 처리, 테이블 버퍼), AMDP(HANA 프로시저), Native SQL·ADBC를 써요.",
-     "SELECT ... FROM scarr"
-    ],
-    [
-     "인터널 테이블",
-     "메모리 안에서 표 모양 대량 데이터를 동적으로 다뤄요.",
-     ""
-    ],
-    [
-     "LUW 개념",
-     "여러 사용자가 같은 DB를 동시에 쓰도록 실행 환경에 LUW 개념이 들어 있어요.",
-     "COMMIT WORK"
-    ],
-    [
-     "다국어",
-     "언어에 따라 바뀌는 부분을 소스 밖(텍스트 풀, 메시지)에 두고 실행할 때 불러와요.",
-     ""
-    ]
-   ],
-   [
-    "항목",
-    "설명",
-    "예"
-   ]
+  lvl: "기본", pre: [],
+  p: ["ABAP을 쓰려면 ABAP 시스템의 애플리케이션 계층인 AS ABAP이 있어야 해요. AS ABAP은 시스템 ID(SID)로 구별하고, 하나 이상의 AS 인스턴스로 이뤄져요. 인스턴스끼리는 메시지 서버로 통신해요.", "각 AS 인스턴스에는 work process가 있어요. 종류는 dialog, enqueue, background, spool, update예요. work process는 인스턴스가 살아 있는 동안 표준 DB 연결로 DB에 로그온해 있어요.", "바깥과 연결하는 통신 부품은 SAP GUI용 dispatcher, 다른 시스템용 RFC 인터페이스, 웹·인터넷용 ICM(HTTP, HTTPS, SMTP)이에요. ABAP Channels(AMC, APC)로 이벤트 기반 통신도 해요.", "언어가 여러 기능을 직접 품고 있어서 정적 검사와 성능에 유리하지만, 그만큼 일반 언어보다 문장이 훨씬 많아요."],
+  g: [
+    ["ABAP의 특징", [
+      ["프로그래밍 모델", "ABAP Objects(클래스·인터페이스)와 절차 모델(함수 모듈, 서브루틴)이 서로 섞여 쓰여요. 새 개발은 ABAP Objects를 권장해요.", ""],
+      ["데이터 모델링", "ABAP Dictionary와 ABAP CDS로 DB 위의 데이터 모델을 정의해요.", "DDIC 테이블, CDS 뷰 엔티티"],
+      ["DB 접근", "ABAP SQL(클라이언트 자동 처리, 테이블 버퍼), AMDP(HANA 프로시저), Native SQL·ADBC를 써요.", "SELECT ... FROM scarr"],
+      ["인터널 테이블", "메모리 안에서 표 모양 대량 데이터를 동적으로 다뤄요.", ""],
+      ["LUW 개념", "여러 사용자가 같은 DB를 동시에 쓰도록 실행 환경에 LUW 개념이 들어 있어요.", "COMMIT WORK"],
+      ["다국어", "언어에 따라 바뀌는 부분을 소스 밖(텍스트 풀, 메시지)에 두고 실행할 때 불러와요.", ""]
+    ], ["항목", "설명", "예"]]
+  ],
+  n: [
+    "AS ABAP 구조와 세션은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에서 이어서 봐요."
+  ],
+  src: [
+    "abenabap_reference.htm",
+    "abenabap_oview.htm",
+    "abenorganization_of_modules.htm",
+    "abenabap.htm",
+    "abenportability.htm"
   ]
- ],
- "n": [
-  "AS ABAP 구조와 세션은 [[세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)]]에서 이어서 봐요."
- ]
 },
 "세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)": {
  "src": [
@@ -426,111 +392,47 @@ Object.assign(DETAIL, {
  ]
 },
 "ABAP 문장 구조 (토큰, 키워드, 마침표)": {
- "src": [
-  "abenabap_syntax.htm",
-  "abenabap_statements_overview.htm",
-  "abenabap_words.htm",
-  "abensyntax_conventions.htm"
- ],
- "p": [
-  "문장의 첫 ABAP 단어가 키워드이고, 나머지 단어는 추가어(addition)예요. 대입(=)이나 메서드 호출처럼 키워드가 없는 문장도 있어요.",
-  "ABAP 단어는 다른 언어의 예약어와 달리 이름으로 쓰는 것이 금지되지는 않아요. 하지만 헷갈리니 피하고, 새 문장이 생겨도 겹치지 않게 이름 규칙(lv_, lt_ 같은 접두사)을 지켜요.",
-  "키워드 문서의 문법 표기: 대문자는 ABAP 단어, 소문자는 피연산자, 기울어진 [ ]는 생략 가능, | 는 하나만 고르기, { }는 묶음, ...는 다른 부분이 더 올 수 있다는 뜻이에요."
- ],
- "g": [
-  [
-   "특수 문자",
-   [
-    [
-     "( )",
-     "식의 계산 순서, 함수·메서드 호출, 피연산자 목록을 나타내요. 계산 순서 괄호는 앞뒤를 공백으로 띄워야 해요.",
-     "( a + b ) * c"
-    ],
-    [
-     ": ,",
-     "체인 문장을 만들어요.",
-     "DATA: a TYPE i, b TYPE i."
-    ],
-    [
-     "- -> =>",
-     "피연산자 이름의 일부(성분 선택자)예요.",
-     "ls_f-carrid, lo->m( ), lcl=>c"
-    ],
-    [
-     "[ ] { } |",
-     "식의 일부예요(테이블 식, 문자열 템플릿).",
-     "lt_f[ 1 ], |{ lv }|"
-    ],
-    [
-     ".",
-     "문장 끝이에요. 앞에 공백이 없어도 돼요.",
-     ""
-    ]
-   ],
-   [
-    "문자",
-    "하는 일",
-    "예"
-   ]
+  lvl: "입문", pre: [],
+  p: ["문장의 첫 ABAP 단어가 키워드이고, 나머지 단어는 추가어(addition)예요. 대입(=)이나 메서드 호출처럼 키워드가 없는 문장도 있어요.", "ABAP 단어는 다른 언어의 예약어와 달리 이름으로 쓰는 것이 금지되지는 않아요. 하지만 헷갈리니 피하고, 새 문장이 생겨도 겹치지 않게 이름 규칙(lv_, lt_ 같은 접두사)을 지켜요.", "키워드 문서의 문법 표기: 대문자는 ABAP 단어, 소문자는 피연산자, 기울어진 [ ]는 생략 가능, | 는 하나만 고르기, { }는 묶음, ...는 다른 부분이 더 올 수 있다는 뜻이에요."],
+  g: [
+    ["특수 문자", [
+      ["( )", "식의 계산 순서, 함수·메서드 호출, 피연산자 목록을 나타내요. 계산 순서 괄호는 앞뒤를 공백으로 띄워야 해요.", "( a + b ) * c"],
+      [": ,", "체인 문장을 만들어요.", "DATA: a TYPE i, b TYPE i."],
+      ["- -> =>", "피연산자 이름의 일부(성분 선택자)예요.", "gs_f-carrid, lo->m( ), lcl=>c"],
+      ["[ ] { } |", "식의 일부예요(테이블 식, 문자열 템플릿).", "gt_f[ 1 ], |{ lv }|"],
+      [".", "문장 끝이에요. 앞에 공백이 없어도 돼요.", ""]
+    ], ["문자", "하는 일", "예"]],
+    ["심화: 길이 한도", [
+      ["문장 하나", "이론상 128 × 1024 = 131072자예요. 토큰 수와 리터럴에 따라 실제로는 거의 130000자예요.", ""],
+      ["체인 문장", "문장 하나당 최대 28400자예요.", ""]
+    ], ["대상", "한도", "참고"]]
   ],
-  [
-   "길이 한도",
-   [
-    [
-     "문장 하나",
-     "이론상 128 × 1024 = 131072자예요. 토큰 수와 리터럴에 따라 실제로는 거의 130000자예요.",
-     ""
-    ],
-    [
-     "체인 문장",
-     "문장 하나당 최대 28400자예요.",
-     ""
-    ]
-   ],
-   [
-    "대상",
-    "한도",
-    "참고"
-   ]
+  n: [
+    "클래스 밖의 옛 문법 일부는 토큰 사이 구분자를 빼도 되지만 쓰지 않아요.",
+    "주제별 문장 목록은 원문의 'ABAP Statements, Overview', 모든 ABAP 단어는 'ABAP Words, Overview'에 있어요."
+  ],
+  src: [
+    "abenabap_syntax.htm",
+    "abenabap_statements_overview.htm",
+    "abenabap_words.htm",
+    "abensyntax_conventions.htm"
   ]
- ],
- "n": [
-  "클래스 밖의 옛 문법 일부는 토큰 사이 구분자를 빼도 되지만 쓰지 않아요.",
-  "주제별 문장 목록은 원문의 'ABAP Statements, Overview', 모든 ABAP 단어는 'ABAP Words, Overview'에 있어요."
- ]
 },
 "체인 문장 (: ,)": {
- "g": [
-  [
-   "모양",
-   [
-    [
-     "initial_part: rest1, rest2, ... .",
-     "rest마다 initial_part를 앞에 붙인 문장으로 풀어요.",
-     "WRITE: / 'A', / 'B'."
-    ],
-    [
-     "앞부분이 키워드보다 길 때",
-     "같은 앞부분은 키워드에 한정되지 않아요.",
-     "ADD 1 TO: lv_a, lv_b."
-    ],
-    [
-     "콜론이 또 나오면",
-     "첫 콜론 뒤의 콜론은 공백처럼 취급해요.",
-     ""
-    ]
-   ],
-   [
-    "모양",
-    "뜻",
-    "예"
-   ]
+  lvl: "입문", pre: ["DATA", "TYPES"],
+  g: [
+    ["모양", [
+      ["initial_part: rest1, rest2, ... .", "rest마다 initial_part를 앞에 붙인 문장으로 풀어요.", "WRITE: / 'A', / 'B'."],
+      ["앞부분이 키워드보다 길 때", "같은 앞부분은 키워드에 한정되지 않아요.", "ADD 1 TO: gv_a, gv_b."]
+    ], ["모양", "뜻", "예"]],
+    ["심화", [
+      ["콜론이 또 나오면", "첫 콜론 뒤의 콜론은 공백처럼 취급해요.", ""]
+    ], ["모양", "뜻", "예"]]
+  ],
+  n: [
+    "복잡한 문장이나 식·함수 호출과 섞으면 문법은 맞지만 뜻이 엉뚱한 문장이 되기 쉬워요. 선언에만 써요([[가이드라인: 다른 표기법 (체인 문장, 메서드 호출, 대입, 계산)]]).",
+    "프라그마를 체인 문장의 콜론 앞에 쓰면 체인 전체에 적용돼요([[프라그마 (##)]])."
   ]
- ],
- "n": [
-  "복잡한 문장이나 식·함수 호출과 섞으면 문법은 맞지만 뜻이 엉뚱한 문장이 되기 쉬워요. 선언에만 써요([[가이드라인: 다른 표기법 (체인 문장, 메서드 호출, 대입, 계산)]]).",
-  "프라그마를 체인 문장의 콜론 앞에 쓰면 체인 전체에 적용돼요([[프라그마 (##)]])."
- ]
 },
 "피연산자 위치 (읽기·쓰기, 피연산자 타입)": {
  "src": [
@@ -759,42 +661,21 @@ Object.assign(DETAIL, {
  ]
 },
 "주석 (*, \")": {
- "g": [
-  [
-   "주석 종류",
-   [
-    [
-     "주석 줄 (*)",
-     "1열의 *는 줄 전체가 주석이에요. 프로그램 구획을 나눌 때 많이 써요.",
-     "* 선언부"
-    ],
-    [
-     "주석 줄 (\")",
-     "빈 줄의 아무 위치에 \"를 쓰면 줄 전체가 주석이에요. 들여쓰기를 맞출 수 있어요.",
-     "  \" 합계 계산"
-    ],
-    [
-     "줄 끝 주석 (\")",
-     "문장 뒤에 \"를 써요. 문자 리터럴 안의 \"와 의사 주석은 예외예요.",
-     "DATA lv TYPE i. \" 개수"
-    ],
-    [
-     "ABAP Doc (\"!)",
-     "특별한 줄 끝 주석이에요. ADT가 문서로 보여 줘요.",
-     "\"! 항공사 코드"
-    ]
-   ],
-   [
-    "종류",
-    "규칙",
-    "예"
-   ]
+  lvl: "입문", pre: [],
+  g: [
+    ["주석 종류", [
+      ["주석 줄 (*)", "1열의 *는 줄 전체가 주석이에요. 프로그램 구획을 나눌 때 많이 써요.", "* 선언부"],
+      ["주석 줄 (\")", "빈 줄의 아무 위치에 \"를 쓰면 줄 전체가 주석이에요. 들여쓰기를 맞출 수 있어요.", "  \" 합계 계산"],
+      ["줄 끝 주석 (\")", "문장 뒤에 \"를 써요. 문자 리터럴 안의 \"와 의사 주석은 예외예요.", "DATA gv TYPE i. \" 개수"]
+    ], ["종류", "규칙", "예"]],
+    ["심화", [
+      ["ABAP Doc (\"!)", "특별한 줄 끝 주석이에요. ADT가 문서로 보여 줘요.", "\"! 항공사 코드"]
+    ], ["종류", "규칙", "예"]]
+  ],
+  n: [
+    "주석은 영어로, '어떻게'보다 '왜'를 적고, 설명하는 문장 앞에 같은 들여쓰기로 둬요([[가이드라인: 주석 (언어, 내용, 위치)]]).",
+    "ABAP Doc은 [[ABAP Doc (\"!)]]을 봐요."
   ]
- ],
- "n": [
-  "주석은 영어로, '어떻게'보다 '왜'를 적고, 설명하는 문장 앞에 같은 들여쓰기로 둬요([[가이드라인: 주석 (언어, 내용, 위치)]]).",
-  "ABAP Doc은 [[ABAP Doc (\"!)]]을 봐요."
- ]
 },
 "ABAP Doc (\"!)": {
  "src": [
@@ -1007,108 +888,33 @@ Object.assign(DETAIL, {
  ]
 },
 "이름 규칙과 네임스페이스": {
- "g": [
-  [
-   "이름 규칙",
-   [
-    [
-     "길이",
-     "최대 30자예요. 네임스페이스 접두사를 포함한 길이예요.",
-     ""
-    ],
-    [
-     "쓸 수 있는 글자",
-     "A~Z, 0~9, _ 이에요. ABAP Objects 밖에서만 다른 글자로 시작할 수 있어요.",
-     ""
-    ],
-    [
-     "네임스페이스 접두사",
-     "/.../ 모양으로 슬래시 사이에 3자 이상이에요.",
-     "/abc/"
-    ],
-    [
-     "필드 심볼",
-     "이름을 < >로 감싸요. < >도 이름의 일부예요.",
-     "<ls_line>"
-    ],
-    [
-     "내장 타입·내장 데이터 객체 이름",
-     "타입이나 데이터 객체 이름으로 못 써요.",
-     "DATA i TYPE i. 는 피해요"
-    ]
-   ],
-   [
-    "항목",
-    "규칙",
-    "예"
-   ]
+  lvl: "입문", pre: ["DATA"],
+  g: [
+    ["이름 규칙", [
+      ["길이", "최대 30자예요. 네임스페이스 접두사를 포함한 길이예요.", ""],
+      ["쓸 수 있는 글자", "A~Z, 0~9, _ 이에요. ABAP Objects 밖에서만 다른 글자로 시작할 수 있어요.", ""],
+      ["네임스페이스 접두사", "/.../ 모양으로 슬래시 사이에 3자 이상이에요.", "/abc/"],
+      ["필드 심볼", "이름을 < >로 감싸요. < >도 이름의 일부예요.", "<gs_line>"],
+      ["내장 타입·내장 데이터 객체 이름", "타입이나 데이터 객체 이름으로 못 써요.", "DATA i TYPE i. 는 피해요"]
+    ], ["항목", "규칙", "예"]],
+    ["예약된 이름", [
+      ["내장 ABAP 타입 이름", "사용자 정의 타입 이름으로 못 써요(ABAP과 DDIC 모두).", "c, i, string ..."],
+      ["table_line", "구조체 성분 이름으로 못 써요.", ""],
+      ["primary_key, loop_key", "보조 테이블 키 이름으로 못 써요.", ""],
+      ["space", "어떤 선언에도 못 써요.", ""],
+      ["me", "클래스 안의 속성, 형식 파라미터, 지역 데이터 이름으로 못 써요.", ""]
+    ], ["이름", "금지 대상", "참고"]],
+    ["심화: 네임스페이스", [
+      ["클래스 선언 밖", "타입, 데이터 객체, 프로시저는 서로 다른 네임스페이스라 이름이 같아도 돼요. 클래스·인터페이스는 데이터 타입과 같은 네임스페이스예요.", ""],
+      ["클래스 선언 안", "타입, 속성, 메서드, 이벤트, 별칭 이름이 모두 서로 달라야 해요.", ""],
+      ["전역", "모든 타입이 한 네임스페이스예요. DDIC 데이터 타입과 같은 이름의 전역 클래스는 못 만들어요. 함수 모듈 이름은 시스템 전체에서 하나예요.", ""]
+    ], ["범위", "규칙", "참고"]]
   ],
-  [
-   "예약된 이름",
-   [
-    [
-     "내장 ABAP 타입 이름",
-     "사용자 정의 타입 이름으로 못 써요(ABAP과 DDIC 모두).",
-     "c, i, string ..."
-    ],
-    [
-     "table_line",
-     "구조체 성분 이름으로 못 써요.",
-     ""
-    ],
-    [
-     "primary_key, loop_key",
-     "보조 테이블 키 이름으로 못 써요.",
-     ""
-    ],
-    [
-     "space",
-     "어떤 선언에도 못 써요.",
-     ""
-    ],
-    [
-     "me",
-     "클래스 안의 속성, 형식 파라미터, 지역 데이터 이름으로 못 써요.",
-     ""
-    ]
-   ],
-   [
-    "이름",
-    "금지 대상",
-    "참고"
-   ]
-  ],
-  [
-   "네임스페이스",
-   [
-    [
-     "클래스 선언 밖",
-     "타입, 데이터 객체, 프로시저는 서로 다른 네임스페이스라 이름이 같아도 돼요. 클래스·인터페이스는 데이터 타입과 같은 네임스페이스예요.",
-     ""
-    ],
-    [
-     "클래스 선언 안",
-     "타입, 속성, 메서드, 이벤트, 별칭 이름이 모두 서로 달라야 해요.",
-     ""
-    ],
-    [
-     "전역",
-     "모든 타입이 한 네임스페이스예요. DDIC 데이터 타입과 같은 이름의 전역 클래스는 못 만들어요. 함수 모듈 이름은 시스템 전체에서 하나예요.",
-     ""
-    ]
-   ],
-   [
-    "범위",
-    "규칙",
-    "참고"
-   ]
+  n: [
+    "sy, syst와 시스템 필드, 옛 screen은 예약은 아니지만 같은 이름을 만들면 그것을 가려요. 만들지 않아요.",
+    "문법 검사가 규칙을 모두 검사하지는 않지만 지켜야 해요. DEMO_CHARACTERS_IN_ABAP_NAMES로 확인할 수 있어요.",
+    "이름 짓는 요령은 [[가이드라인: 이름 짓기]]를 봐요."
   ]
- ],
- "n": [
-  "sy, syst와 시스템 필드, 옛 screen은 예약은 아니지만 같은 이름을 만들면 그것을 가려요. 만들지 않아요.",
-  "문법 검사가 규칙을 모두 검사하지는 않지만 지켜야 해요. DEMO_CHARACTERS_IN_ABAP_NAMES로 확인할 수 있어요.",
-  "이름 짓는 요령은 [[가이드라인: 이름 짓기]]를 봐요."
- ]
 },
 "ABAP 프로그램 유형": {
  "src": [

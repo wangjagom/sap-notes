@@ -20,19 +20,11 @@ const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(.
 
 N("SELECT, FOR ALL ENTRIES", "중복 줄은 DB나 AS ABAP에서 지워져요. 결과에 PK 전체를 넣지 않으면 서로 다른 줄이 하나로 합쳐질 수 있어요.", "인터널 테이블이 비면 클라이언트 조건까지 포함해 WHERE 전체가 무시돼요(USING ALL CLIENTS면 모든 클라이언트를 읽어요).", "JOIN, 서브쿼리, FROM @itab로 바꿀 수 있는지 먼저 생각해요.");
 
-G("SELECT, GROUP BY", ["더 있는 옵션", [
-  ["GROUP BY (grouping_syntax)", "동적 묶음 기준", "GROUP BY (lv_group)"],
-  ["GROUP BY 식", "SQL 식으로 묶기 (집계·윈도 식 제외)", "GROUP BY substring( carrid, 1, 1 )"]
-]]);
-N("SELECT, GROUP BY", "GROUPING SETS와 GROUPING( )은 [[GROUP BY GROUPING SETS, GROUPING( )]]에, 집계 함수 전체는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)]]에 있어요.");
 
 N("SELECT, HAVING", "HAVING 왼쪽에는 집계 식과 GROUP BY의 컬럼, 오른쪽에는 기본 피연산자와 집계 식을 써요. GROUP BY 없이 HAVING을 쓰면 결과 전체가 한 묶음이에요.");
 
-N("SELECT, ORDER BY", "ORDER BY 컬럼으로 SELECT 목록의 별칭이나 SQL 식도 쓸 수 있고, (column_syntax)로 동적으로 정할 수 있어요. UNION 등과 쓰면 PRIMARY KEY는 안 돼요.");
 
-N("SELECT, UP TO n ROWS", "INTO를 맨 끝에 쓰면 UP TO, OFFSET은 INTO 뒤에 써요. OFFSET은 ORDER BY가 있어야 해요. 서브쿼리에서는 ORDER BY 뒤에 UP TO, 그 뒤에 OFFSET 순서예요.", "n에는 b, s, i, int8 타입만 되고 리터럴·상수 0은 안 돼요(7.51 엄격 모드). 변수가 0이면 제한이 없어요.");
 
-N("SELECT, 집계 함수", "MEDIAN, STDDEV, VAR, CORR, STRING_AGG, AVG AS, ALLOW_PRECISION_LOSS 같은 나머지 함수는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)]]를 봐요.");
 
 G("WITH (공통 테이블 식)", ["더 있는 옵션", [
   ["+cte( name1, name2, ... ) AS ( SELECT ... )", "CTE 결과 컬럼 이름을 직접 정해요", "WITH +c( id, name ) AS ( ... )"],
@@ -59,42 +51,9 @@ G("FETCH", ["sy-subrc, sy-dbcnt", [
 ]]);
 N("FETCH", "열리지 않은 커서면 CX_SY_OPEN_SQL_DB예요. 같은 커서의 여러 FETCH에서 CORRESPONDING FIELDS는 모두 쓰거나 모두 안 써야 하고 대상 타입도 같아야 해요.", "FETCH에서는 NEW 없이 인라인 선언을 못 하고, LOB 핸들도 만들 수 없어요.");
 
-G("INSERT dbtab", ["원본과 sy-subrc", [
-  ["INSERT target FROM ( SELECT ... )", "서브쿼리 결과를 넣어요", "INSERT, MODIFY dbtab FROM ( SELECT ... )"],
-  ["... MAPPING FROM ENTITY", "BDEF 파생 타입 구조·테이블", ""],
-  ["sy-subrc = 0 (wa)", "넣었어요", ""],
-  ["sy-subrc = 2", "라이터 스트림이 있어서 LOB 아닌 성분이 아직 안 쓰였을 수 있어요", ""],
-  ["sy-subrc = 4 (wa)", "같은 PK나 고유 보조 인덱스 값이 있어서 못 넣었어요", ""],
-  ["FROM TABLE + ACCEPTING DUPLICATE KEYS", "넣을 수 있는 줄만 넣고 중복이면 sy-subrc = 4", ""],
-  ["FROM TABLE (ACCEPTING 없이)", "중복이 하나라도 있으면 CX_SY_OPEN_SQL_DB. 잡으면 sy-dbcnt까지 넣은 상태, 보통 ROLLBACK", ""],
-  ["sy-dbcnt", "넣은 줄 수", ""]
-]]);
 
-G("UPDATE", ["sy-subrc", [
-  ["0", "SET: 한 줄 이상 바뀜 / wa: 그 줄이 바뀜 / itab: 모든 줄이 바뀜(빈 테이블 포함)", ""],
-  ["2", "라이터 스트림이 있어서 일부가 아직 안 쓰였어요", ""],
-  ["4", "바뀐 줄이 없거나 일부 줄을 못 바꿨어요 (없는 키, 고유 인덱스 중복)", ""],
-  ["sy-dbcnt", "바뀐 줄 수", ""]
-]]);
-N("UPDATE", "SET 식 전체는 [[UPDATE dbtab, SET 식 (col = f, col = col + f)]], 표시한 필드만 바꾸기는 [[UPDATE dbtab, SET INDICATORS]]를 봐요. RAP 타입이면 MAPPING FROM ENTITY를 붙여요.");
 
-G("MODIFY dbtab", ["원본과 sy-subrc", [
-  ["MODIFY target FROM ( SELECT ... )", "서브쿼리 결과로 넣거나 고쳐요 (7.53)", "INSERT, MODIFY dbtab FROM ( SELECT ... )"],
-  ["sy-subrc = 0", "넣거나 고쳤어요 (itab: 모든 줄, 빈 테이블 포함)", ""],
-  ["sy-subrc = 2", "라이터 스트림 관련", ""],
-  ["sy-subrc = 4", "처리 못 한 줄이 있어요 (고유 보조 인덱스 중복)", ""],
-  ["sy-dbcnt", "처리한 줄 수", ""]
-]]);
 
-G("DELETE dbtab", ["더 있는 옵션과 sy-subrc", [
-  ["DELETE FROM t WHERE ... ORDER BY ... [OFFSET o] [UP TO n ROWS]", "정렬한 뒤 o번째부터 n줄만 지워요. OFFSET은 ORDER BY가 있어야 하고, ORDER BY는 OFFSET이나 UP TO와 함께 써요 (7.51)", "ORDER BY fldate UP TO 100 ROWS"],
-  ["DELETE FROM t (WHERE 없음)", "그 클라이언트의 모든 줄", ""],
-  ["%_HINTS", "WHERE 뒤에 DB 힌트", ""],
-  ["sy-subrc = 0", "한 줄 이상 지웠어요", ""],
-  ["sy-subrc = 4", "지운 줄이 없어요", ""],
-  ["sy-dbcnt", "지운 줄 수", ""]
-]]);
-N("DELETE dbtab", "UP TO를 ORDER BY 없이 쓰면 어느 줄이 지워질지 정해지지 않아요.", "wa·itab로 지울 때는 PK 값만 봐요. 작업 영역은 PK 길이만큼만 맞으면 돼요.");
 
 G("EXPORT", ["더 있는 옵션", [
   ["EXPORT p1 FROM dobj1 ...", "p1 = dobj1과 같아요", ""],
@@ -148,27 +107,7 @@ N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_
 N("CLOSE DATASET", "닫기 실패는 CX_SY_FILE_CLOSE예요. 열리지 않은 파일을 닫아도 오류는 아니에요.");
 N("DELETE DATASET", "sy-subrc: 0 지움, 4 못 지움. 권한은 S_DATASET(삭제 활동)으로 검사하고 없으면 CX_SY_FILE_AUTHORITY예요. 열린 파일은 CX_SY_FILE_OPEN.");
 
-G("COMMIT WORK", ["COMMIT WORK가 하는 일 (순서)", [
-  ["① PERFORM ... ON COMMIT 서브루틴", "등록 순서나 LEVEL 순서로 지금 work process에서", ""],
-  ["② Object Services 이벤트", "영속 객체 변경을 모아 업데이트 모듈로 등록", ""],
-  ["③ VB1 업데이트 모듈", "한 DB LUW에서 등록 순서대로 (AND WAIT면 끝날 때까지 기다림)", ""],
-  ["④ bgRFC (IN BACKGROUND UNIT)", "RFC 목적지마다 한 DB LUW", ""],
-  ["⑤ VB2 업데이트 모듈", "VB1이 모두 성공한 뒤 별도 DB LUW", ""],
-  ["⑥ SAP 잠금 처리", "ENQUEUE의 _SCOPE에 따라", ""],
-  ["⑦ 모든 열린 연결에 DB 커밋", "DB 커서가 모두 닫혀요", ""],
-  ["이벤트 TRANSACTION_FINISHED", "CL_SYSTEM_TRANSACTION_STATE, KIND = COMMIT_WORK", ""]
-]]);
-N("COMMIT WORK", "SAP LUW 전체는 [[SAP LUW]], 업데이트 등록은 [[CALL FUNCTION ... IN UPDATE TASK]]를 봐요. 업데이트 안에서는 금지예요([[업데이트 중 금지 문장과 권한 검사]]).", "Global Temporary Table을 비워 COMMIT_GTT_ERROR를 막아요.");
 
-G("ROLLBACK WORK", ["ROLLBACK WORK가 하는 일", [
-  ["PERFORM ... ON ROLLBACK", "실행", ""],
-  ["PERFORM ... ON COMMIT", "등록 삭제", ""],
-  ["업데이트 모듈, bgRFC 등록", "VB·ARFCS 테이블에서 삭제", ""],
-  ["영속 객체", "속성 초기화", ""],
-  ["SAP 잠금", "_SCOPE = 2 잠금 해제", ""],
-  ["모든 열린 연결 DB 롤백", "커서도 닫혀요", ""]
-]]);
-N("ROLLBACK WORK", "업데이트 중이나 ON COMMIT/ROLLBACK 서브루틴 실행 중에는 금지예요. bgRFC 단위 안에서도 쓰면 안 돼요.", "error_message로 잡은 A 메시지는 암묵적으로 ROLLBACK WORK를 실행해요.");
 
 N("SET UPDATE TASK LOCAL", "sy-subrc: 0 켜짐, 1 이미 일반 업데이트 모듈을 등록해서 못 켬. VB2(낮은 우선순위) 모듈에는 효과가 없어요.", "로컬 업데이트는 별도 업데이트 세션이 아니라 지금 ABAP 세션의 새 내부 세션에서 돌아요.");
 

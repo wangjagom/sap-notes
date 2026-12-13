@@ -2,7 +2,7 @@
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["ABAP-Managed Database Objects","abenabap_managed_db_objects.htm","sql",0,"ABAP 쪽 도구(ABAP Dictionary, ABAP CDS, AMDP)로 만들고 관리하는 DB 객체예요. Transparent Table, DDIC View, CDS 엔티티, AMDP 프로시저가 여기에 들어가요. ABAP SQL, AMDP, Native SQL 세 가지로 접근할 수 있는데 ABAP SQL이 기본이에요.","\" 기본: ABAP SQL로 접근해요\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr).\n\n\" AMDP 프로시저는 메서드 호출로 불러요\nlcl_amdp=>get_flights( EXPORTING iv_carrid = 'LH'\n                       IMPORTING et_flight = DATA(lt_flight) ).",""],
-["ABAP SQL 개요","abenabap_sql.htm","sql",0,"ABAP 문장으로 쓰는 SQL이에요. ABAP SQL 인터페이스가 DB 종류에 맞는 SQL로 바꿔 보내고, 그 과정에서 클라이언트 조건이나 CDS 접근 제어 같은 ABAP 전용 부분을 끼워 넣어요. 기본으로 표준 연결(standard connection)로 ABAP DB 스키마에 접근해요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE carrid = @lv_carrid\n  INTO TABLE @DATA(lt_flight).\n\nUPDATE sflight SET seatsocc = seatsocc + 1\n  WHERE carrid = @lv_carrid AND connid = @lv_connid AND fldate = @lv_date.",""],
+["ABAP SQL 개요","abenabap_sql.htm","sql",0,"ABAP 문장으로 쓰는 SQL이에요. DB 종류에 맞는 SQL로 바꿔 보내고, 클라이언트 조건이나 CDS 접근 제어 같은 ABAP 전용 부분을 끼워 넣어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\n\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE carrid = @gv_carrid\n  INTO TABLE @DATA(gt_flight).\n\nUPDATE zflight_copy SET seatsocc = seatsocc + 1   \" zflight_copy는 예시 Z 테이블이에요\n  WHERE carrid = @gv_carrid AND connid = @gv_connid.",""],
 ["ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)","abenabap_sql_client_handling.htm","sql",0,"ABAP SQL은 클라이언트 컬럼(MANDT)을 알아서 처리해요(implicit client handling). 읽을 때는 지금 클라이언트 조건을 몰래 붙이고, 쓸 때는 클라이언트 값을 지금 클라이언트로 채워요. 다른 클라이언트를 다뤄야 할 때만 USING CLIENT / USING [ALL] CLIENTS [IN]으로 바꿔요.","\" 클라이언트 100의 데이터 읽기\nSELECT carrid, carrname\n  FROM scarr USING CLIENT '100'\n  INTO TABLE @DATA(lt_carr).\n\n\" 범위 테이블에 든 클라이언트 모두\nSELECT carrid FROM scarr\n  USING CLIENTS IN @lr_client\n  INTO TABLE @DATA(lt_any).",""],
 ["ABAP SQL: NULL 값","abenabap_sql_null_values.htm","sql",0,"NULL은 DB가 '값이 정해지지 않음'을 나타내는 특별한 값이에요. ABAP 변수에는 NULL이 없어서, 결과를 변수에 넣을 때 타입의 초깃값으로 바뀌어요. 외부 조인, 집계 함수, SQL 식에서 생길 수 있어요.","SELECT c~carrid, p~connid\n  FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  WHERE p~connid IS NULL          \" 노선이 없는 항공사\n  INTO TABLE @DATA(lt_no_conn).\n\nSELECT carrid, coalesce( currcode, 'EUR' ) AS curr\n  FROM scarr INTO TABLE @DATA(lt_curr).",""],
 ["ABAP SQL Engine","abenabap_sql_engine.htm","sql",0,"DB가 아니라 애플리케이션 서버 메모리에서 SQL을 처리하는 부분이에요. 테이블 버퍼에 있는 데이터와 SELECT ... FROM @itab로 읽는 인터널 테이블을 처리해요. 지원하지 않는 문법을 쓰면 버퍼를 건너뛰거나 인터널 테이블을 DB로 보내요.","\" 인터널 테이블을 SQL로 읽기 (ABAP SQL Engine이 처리)\nSELECT carrid, connid, upper( cityfrom ) AS city\n  FROM @lt_spfli AS s\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_lh).",""],
@@ -38,20 +38,27 @@ Object.assign(DETAIL, {
   n: ["Native SQL과 AMDP는 클라이언트 컬럼을 자동으로 처리하지 않아요. 클라이언트 조건을 직접 넣어야 해요.", "AMDP는 지금 SAP HANA DB에서만 돼요."]
 },
 "ABAP SQL 개요": {
-  src: ["abenabap_sql_oview.htm", "abenabap_sql_reading.htm", "abenabap_sql_writing.htm"],
-  p: [
-    "ABAP SQL은 SQL의 DML(읽기·쓰기) 부분을 ABAP 문장으로 만든 거예요. DB 종류마다 다른 SQL로 바뀌어 실행돼요. 접근할 수 있는 것은 ABAP Dictionary의 DB 테이블, DDIC View, 추상이 아닌 CDS 엔티티뿐이고, DB 스키마 이름은 쓰지 않아요.",
-    "필드 순서는 ABAP Dictionary 정의 순서를 따라요. DB의 실제 컬럼 순서와 달라도 DB 인터페이스가 맞춰 줘요. 실제로 DB에 넘어간 SQL은 SQL Trace(ST05)로 볼 수 있어요.",
-    "버퍼를 쓰지 않는 ABAP SQL 문장은 하나하나가 DB 접근이에요. 데이터는 DB 서버와 애플리케이션 서버 사이에 묶음(패키지) 단위로 오가요.",
-    "읽기 문장은 [[SELECT]], [[WITH (공통 테이블 식)]], [[OPEN CURSOR]]·[[FETCH]]·[[CLOSE CURSOR]]예요. 쓰기 문장은 [[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]예요. [[COMMIT WORK]]와 [[ROLLBACK WORK]]도 ABAP SQL에 속하지만 LUW에서 다뤄요."
+  lvl: "기본", pre: ["SELECT"],
+  p: ["ABAP SQL은 SQL의 DML(읽기·쓰기) 부분을 ABAP 문장으로 만든 거예요. DB 종류마다 다른 SQL로 바뀌어 실행돼요. 접근할 수 있는 것은 ABAP Dictionary의 DB 테이블, DDIC View, 추상이 아닌 CDS 엔티티뿐이고, DB 스키마 이름은 쓰지 않아요.", "필드 순서는 ABAP Dictionary 정의 순서를 따라요. DB의 실제 컬럼 순서와 달라도 DB 인터페이스가 맞춰 줘요. 실제로 DB에 넘어간 SQL은 SQL Trace(ST05)로 볼 수 있어요.", "버퍼를 쓰지 않는 ABAP SQL 문장은 하나하나가 DB 접근이에요. 데이터는 DB 서버와 애플리케이션 서버 사이에 묶음(패키지) 단위로 오가요.", "읽기 문장은 [[SELECT]], [[WITH (공통 테이블 식)]], [[OPEN CURSOR]]·[[FETCH]]·[[CLOSE CURSOR]]예요. 쓰기 문장은 [[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]예요. [[COMMIT WORK]]와 [[ROLLBACK WORK]]도 ABAP SQL에 속하지만 LUW에서 다뤄요."],
+  g: [
+    ["ABAP SQL 문장", [
+      ["SELECT, WITH", "읽기. 결과를 변수·인터널 테이블에 넣거나 SELECT 반복을 열어요", "SELECT ... INTO TABLE @lt"],
+      ["OPEN CURSOR, FETCH, CLOSE CURSOR", "커서로 나눠 읽기", "FETCH NEXT CURSOR @gv_c INTO TABLE @lt PACKAGE SIZE 1000"],
+      ["INSERT, UPDATE, MODIFY, DELETE", "쓰기. 한 줄(wa), 여러 줄(TABLE itab), 조건(SET/WHERE), 서브쿼리", "UPDATE zflight_copy SET ... WHERE ..."],
+      ["COMMIT WORK, ROLLBACK WORK", "SAP LUW 끝내기", "COMMIT WORK AND WAIT."]
+    ]],
+    ["심화", [
+      ["표준 연결", "기본으로 표준 연결(standard connection)로 ABAP DB 스키마에 접근해요.", ""]
+    ], ["항목", "설명", "예"]]
   ],
-  g: [["ABAP SQL 문장", [
-    ["SELECT, WITH", "읽기. 결과를 변수·인터널 테이블에 넣거나 SELECT 반복을 열어요", "SELECT ... INTO TABLE @lt"],
-    ["OPEN CURSOR, FETCH, CLOSE CURSOR", "커서로 나눠 읽기", "FETCH NEXT CURSOR @lv_c INTO TABLE @lt PACKAGE SIZE 1000"],
-    ["INSERT, UPDATE, MODIFY, DELETE", "쓰기. 한 줄(wa), 여러 줄(TABLE itab), 조건(SET/WHERE), 서브쿼리", "UPDATE sflight SET ... WHERE ..."],
-    ["COMMIT WORK, ROLLBACK WORK", "SAP LUW 끝내기", "COMMIT WORK AND WAIT."]
-  ]]],
-  n: ["테이블 작업 영역(TABLES)에 기대는 옛 짧은 형태의 ABAP SQL 문장은 Obsolete예요. 늘 @ 호스트 변수와 INTO를 명시해요."]
+  n: [
+    "테이블 작업 영역(TABLES)에 기대는 옛 짧은 형태의 ABAP SQL 문장은 Obsolete예요. 늘 @ 호스트 변수와 INTO를 명시해요."
+  ],
+  src: [
+    "abenabap_sql_oview.htm",
+    "abenabap_sql_reading.htm",
+    "abenabap_sql_writing.htm"
+  ]
 },
 "ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)": {
   src: ["abapselect_client.htm", "abapiumd_client.htm"],
