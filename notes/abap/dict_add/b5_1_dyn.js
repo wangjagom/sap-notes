@@ -6,7 +6,7 @@ D.push(
 ["다이나프로 필드와 데이터 전달","abenabap_dynpros_fields.htm","dyn",0,"화면 요소에 연결된 화면 쪽 변수(다이나프로 필드)와, 이름이 같은 ABAP 전역 변수 사이의 값 전달 규칙이에요. PBO가 끝나면 프로그램 → 화면, PAI 때는 화면 → 프로그램으로 옮겨요.","TABLES sflight.               \" DDIC 구조를 참조한 화면 필드는 TABLES가 필요해요\nDATA gv_carrid TYPE s_carr_id. \" 프로그램 필드를 가져온 화면 필드\n\nMODULE init_0100 OUTPUT.\n  gv_carrid = 'LH'.            \" PBO 끝에 화면 필드로 옮겨져요\nENDMODULE.",""],
 ["기능 코드와 OK_CODE (사용자 동작)","abenabap_dynpro_user_actions.htm","dyn",0,"버튼, 메뉴, 기능 키, 기능 코드가 붙은 체크박스·라디오 버튼·드롭다운을 누르면 PAI가 일어나고, 그 기능 코드가 sy-ucomm과 OK 필드에 들어가요. 화면마다 OK 필드에 이름을 붙이고 같은 이름의 변수로 받아요.","DATA ok_code TYPE sy-ucomm.\n\nMODULE user_command_0100 INPUT.\n  DATA(lv_code) = ok_code.\n  CLEAR ok_code.\n  CASE lv_code.\n    WHEN 'SAVE'.\n      \" 저장\n    WHEN 'BACK'.\n      LEAVE TO SCREEN 0.\n  ENDCASE.\nENDMODULE.",""],
 ["화면 순서 (다음 화면과 화면 흐름)","abenabap_dynpros_processing.htm","dyn",0,"화면은 PBO → 화면 표시 → 사용자 동작 → PAI 순서로 처리되고, PAI가 끝나면 '다음 화면'이 이어서 불려요. 다음 화면 번호가 0이면 화면 순서가 끝나고 부른 곳으로 돌아가요.","MODULE user_command_0100 INPUT.\n  CASE ok_code.\n    WHEN 'NEXT'.\n      SET SCREEN 200.     \" PAI가 끝나면 200번으로\n    WHEN 'BACK'.\n      LEAVE TO SCREEN 0.  \" 바로 끝내고 CALL SCREEN 다음으로\n  ENDCASE.\nENDMODULE.",""],
-["dynpro: PROCESS (PBO, PAI, POH, POV)","dynpprocess.htm","dyn",0,"화면 흐름 로직의 이벤트 블록을 시작해요. 화면을 보내기 전(PBO), 사용자 동작 뒤(PAI), F1을 눌렀을 때(POH), F4를 눌렀을 때(POV) 네 가지예요.","PROCESS BEFORE OUTPUT.\n  MODULE status_0100.\n\nPROCESS AFTER INPUT.\n  MODULE exit_0100 AT EXIT-COMMAND.\n  MODULE user_command_0100.\n\nPROCESS ON VALUE-REQUEST.\n  FIELD gv_carrid MODULE f4_carrid.",""],
+["dynpro: PROCESS (PBO, PAI, POH, POV)","dynpprocess.htm","dyn",0,"화면 흐름 로직의 이벤트 블록을 시작해요. 화면을 보내기 전(PBO), 사용자 동작 뒤(PAI), F1을 눌렀을 때(POH), F4를 눌렀을 때(POV) 네 가지예요.","PROCESS BEFORE OUTPUT.\n  MODULE status_0100.\n\nPROCESS AFTER INPUT.\n  MODULE exit_0100 AT EXIT-COMMAND.\n  MODULE user_command_0100.",""],
 ["dynpro: MODULE (흐름 로직에서 부르기)","dynpmodule.htm","dyn",0,"흐름 로직에서 ABAP 프로그램의 대화 모듈을 불러요. PAI에서는 AT EXIT-COMMAND, AT CURSOR-SELECTION, ON CHAIN-INPUT/CHAIN-REQUEST 같은 조건을 붙일 수 있어요.","PROCESS AFTER INPUT.\n  MODULE exit_0100 AT EXIT-COMMAND.   \" 기능 유형 E: 입력 검사 전에\n  MODULE pick_0100 AT CURSOR-SELECTION.\n  MODULE user_command_0100.",""],
 ["dynpro: FIELD","dynpfield.htm","dyn",0,"PAI에서 화면 필드 값이 ABAP 프로그램으로 넘어가는 시점을 정하고, 필드 조건에 따라 모듈을 부르거나(입력 검사), POH·POV에서 직접 만든 도움말 모듈을 불러요.","PROCESS AFTER INPUT.\n  FIELD gv_carrid MODULE check_carrid ON REQUEST.\n\nMODULE check_carrid INPUT.\n  SELECT SINGLE @abap_true FROM scarr\n    WHERE carrid = @gv_carrid INTO @DATA(lv_ok).\n  IF sy-subrc <> 0.\n    MESSAGE e001(zmsg) WITH gv_carrid.   \" 이 필드만 다시 입력 가능\n  ENDIF.\nENDMODULE.",""],
 ["dynpro: CHAIN ... ENDCHAIN","dynpchain.htm","dyn",0,"흐름 로직에서 여러 화면 필드를 묶어 한 번에 검사하는 처리 체인을 만들어요. 체인 안 모듈에서 오류 메시지를 내면 체인에 묶인 필드만 다시 입력할 수 있어요.","PROCESS AFTER INPUT.\n  CHAIN.\n    FIELD: gv_carrid, gv_connid.\n    MODULE check_connection ON CHAIN-REQUEST.\n  ENDCHAIN.",""],
@@ -179,22 +179,28 @@ Object.assign(DETAIL, {
   ]
 },
 "dynpro: PROCESS (PBO, PAI, POH, POV)": {
+  lvl: "기본", pre: [],
   g: [
     ["이벤트 블록", [
       ["PROCESS BEFORE OUTPUT.", "PBO: 화면을 SAP GUI로 보내기 전이에요. 블록이 끝나면 전역 변수 → 화면 필드 전달 뒤 화면이 떠요.", "꼭 하나 있어야 해요."],
-      ["PROCESS AFTER INPUT.", "PAI: 기능 코드가 있는 사용자 동작 뒤예요. 자동 입력 검사가 먼저 돌고, 블록 중에 화면 필드 → 전역 변수로 값이 옮겨져요.", ""],
-      ["PROCESS ON HELP-REQUEST.", "POH: F1을 눌렀을 때예요. 커서가 놓인 필드의 FIELD ... MODULE(또는 WITH)이 실행돼요.", ""],
-      ["PROCESS ON VALUE-REQUEST.", "POV: F4를 눌렀을 때예요. FIELD ... MODULE로 직접 만든 입력 도움말을 불러요.", ""]
+      ["PROCESS AFTER INPUT.", "PAI: 기능 코드가 있는 사용자 동작 뒤예요. 자동 입력 검사가 먼저 돌고, 블록 중에 화면 필드 → 전역 변수로 값이 옮겨져요.", ""]
     ], ["모양", "언제", "참고"]],
     ["순서 규칙", [
       ["PBO 위치", "PBO는 PAI보다 뒤에 올 수 없어요.", ""],
       ["POH·POV 위치", "PAI가 먼저 나와 있어야 써요.", ""],
       ["다른 블록", "PROCESS로 시작하는 네 블록 말고는 흐름 로직에 쓸 수 없어요.", ""]
-    ], ["규칙", "내용", "참고"]]
+    ], ["규칙", "내용", "참고"]],
+    ["심화", [
+      ["PROCESS ON HELP-REQUEST.", "POH: F1을 눌렀을 때예요. 커서가 놓인 필드의 FIELD ... MODULE(또는 WITH)이 실행돼요.", ""],
+      ["PROCESS ON VALUE-REQUEST.", "POV: F4를 눌렀을 때예요. FIELD ... MODULE로 직접 만든 입력 도움말을 불러요.", "FIELD gv_carrid MODULE f4_carrid."]
+    ], ["모양", "언제", "참고"]]
   ],
   n: [
     "POH·POV에서는 화면 필드 값이 모듈로 자동 전달되지 않아요. 필요하면 DYNP_VALUES_READ로 읽어요. 처리가 끝나면 PBO 없이 지금 화면으로 돌아가요.",
     "POH·POV 블록을 쓰면 시스템·DDIC의 F1·F4가 가려져요. 기본 도움말이 모자랄 때만 써요."
+  ],
+  chk: [
+    "POH·POV 처리가 끝난 뒤 PBO 없이 지금 화면으로 돌아간다는 설명은 시스템에서 확인해요."
   ]
 },
 "dynpro: MODULE (흐름 로직에서 부르기)": {

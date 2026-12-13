@@ -17,12 +17,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k]) (DETAIL[k].g = DETAIL[k].g || []).push(g); else console.warn('no DETAIL', k); };
 const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(...t); else console.warn('no DETAIL', k); };
 
-G("SELECT, JOIN", ["더 있는 옵션", [
-  ["CROSS JOIN", "ON 없이 두 소스의 모든 줄 조합 (7.51)", "FROM t000 CROSS JOIN t100"],
-  ["INNER | LEFT OUTER | RIGHT OUTER 카디널리티 JOIN", "ONE TO ONE, MANY TO ONE, EXACT ONE TO ... 등. 일부 DB에서만 최적화에 쓰여요. 데이터와 맞아야 해요 (7.58)", "LEFT OUTER MANY TO ONE JOIN"],
-  ["( join )", "괄호로 조인 순서 지정", ""]
-]]);
-N("SELECT, JOIN", "카디널리티를 안 쓰면 기본은 MANY TO MANY예요. 틀린 카디널리티를 주면 결과가 틀릴 수 있어요.");
 
 N("SELECT, FOR ALL ENTRIES", "중복 줄은 DB나 AS ABAP에서 지워져요. 결과에 PK 전체를 넣지 않으면 서로 다른 줄이 하나로 합쳐질 수 있어요.", "인터널 테이블이 비면 클라이언트 조건까지 포함해 WHERE 전체가 무시돼요(USING ALL CLIENTS면 모든 클라이언트를 읽어요).", "JOIN, 서브쿼리, FROM @itab로 바꿀 수 있는지 먼저 생각해요.");
 

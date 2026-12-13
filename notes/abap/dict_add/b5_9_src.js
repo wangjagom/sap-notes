@@ -93,13 +93,6 @@ G("DESCRIBE LIST", ["page_properties (DESCRIBE LIST PAGE p ...)", [
   ["END-LINES", "바닥글로 남겨 둔 줄 수를 받아요.", ""]
 ], ["옵션", "받는 값", "참고"]]);
 
-G("SET PF-STATUS", ["리스트에서 쓸 때", [
-  ["리스트 단계별 상태", "리스트 단계마다 정한 상태가 붙어 있어서, 아래 단계로 돌아가면 그 단계의 상태로 보여요.", ""],
-  ["SET PF-STATUS space.", "표준 리스트 상태(sy-pfkey = STLI)를 정해요. AT LINE-SELECTION이 있으면 F2·더블클릭에 PICK이 붙어요.", ""],
-  ["... IMMEDIATELY", "세부 리스트를 만드는 이벤트 블록에서 쓰면 지금 보이는 리스트(sy-listi)부터 적용해요.", ""]
-], ["경우", "동작", "참고"]]);
-N("SET PF-STATUS", "리스트용 상태는 Menu Painter에서 리스트 상태를 템플릿으로 넣어 만들면 리스트 기본 기능이 함께 들어가요.");
-N("SET TITLEBAR", "리스트에서는 리스트 단계마다 정한 제목이 붙어 있어서, 아래 단계로 돌아가면 그 단계의 제목이 보여요. 제목을 못 찾으면 sy-subrc 4이고 'SAP'이 보여요. 제목은 70자까지예요.");
 
 G("GET CURSOR", ["field_properties (일반 화면)", [
   ["LENGTH len", "커서가 놓인 화면 요소의 길이를 받아요.", ""],

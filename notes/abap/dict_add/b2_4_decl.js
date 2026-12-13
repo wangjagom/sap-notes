@@ -5,7 +5,7 @@ D.push(
 ["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA ls_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @lv_id INTO @ls_doc.\nWHILE ls_doc-content->data_available( ).\n  DATA(lv_chunk) = ls_doc-content->read( 1024 ).\nENDWHILE.\nls_doc-content->close( ).",""],
 ["리터럴 (숫자·문자)","abenliteral.htm","d",0,"소스 코드에 값을 직접 적은 데이터 객체예요. 숫자 리터럴(12, -5), 텍스트 필드 리터럴('abc', 타입 c), 텍스트 문자열 리터럴(`abc`, 타입 string)이 있어요. 소수나 날짜는 문자 리터럴로 적어요.","DATA lv_i TYPE i VALUE 42.            \" 숫자 리터럴 (i)\nDATA lv_p TYPE p DECIMALS 2 VALUE '12.50'.  \" 소수는 문자 리터럴\nDATA lv_c TYPE c LENGTH 3 VALUE 'LH'. \" 텍스트 필드 리터럴\nDATA(lv_s) = `It''s`.                 \" 텍스트 문자열 리터럴\nDATA(lv_big) = 12345678901.           \" 범위를 넘으면 p",""],
 ["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(lv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
-["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"프로그램의 텍스트 요소(text elements)에 따로 관리하는 번역 가능한 텍스트 상수예요. text-세글자ID로 읽고, 'literal'(ID) 모양으로 리터럴과 연결하면 텍스트가 없을 때 리터럴을 대신 써요.","WRITE / text-001.                 \" 텍스트 심볼 001\nMESSAGE 'No data found'(e01) TYPE 'S'.\n\nDATA(lv_title) = CONV string( text-t01 ).",""],
+["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"화면에 보일 글자를 프로그램의 텍스트 요소로 따로 관리해요. text-001처럼 읽고, 번역할 수 있어요.","DATA gv_title TYPE string.\n\nWRITE / text-001.                 \" 텍스트 심볼 001\ngv_title = text-t01.\nMESSAGE 'No data found'(e01) TYPE 'S'.",""],
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
 ["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(lv_count) = lines( lt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(lt_carr).\n\nLOOP AT lt_carr INTO DATA(ls_carr).\nENDLOOP.\n\nREAD TABLE lt_carr INTO DATA(ls_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(lv_value) ).",""],
 ["FINAL( ) 인라인 불변 변수","abenfinal_inline.htm","d",0,"FINAL(var)로 불변 변수를 인라인 선언해요. DATA( )와 같은 자리에 쓰지만, 선언한 그 자리 말고는 어디서도 값을 바꿀 수 없어요. 한 번 정하고 읽기만 하는 값에 써요.","FINAL(lv_today) = cl_abap_context_info=>get_system_date( ).\n\nSELECT * FROM sflight INTO TABLE @FINAL(lt_flights).\n\nLOOP AT lt_flights INTO FINAL(ls_f).\n  \" ls_f = ... 처럼 다시 쓰면 문법 오류예요\nENDLOOP.",""],
@@ -84,16 +84,22 @@ Object.assign(DETAIL, {
   n: ["괄호 안 동적 지정, 쉼표로 나눈 괄호 목록(WHERE ... IN ( ... )), 네이티브 SQL 안에서는 리터럴 연산자를 쓸 수 없어요."]
 },
 "텍스트 심볼 (text-xxx)": {
-  g: [["모양", [
-    ["text-idf", "idf는 영숫자와 _로 된 세 글자 ID예요. 현재 로드된 텍스트 풀에서 읽어요.", "text-001"],
-    ["'literal'(idf)", "텍스트 심볼이 있으면 대신 쓰고, 없으면 리터럴을 써요.", "'Error'(e01)"],
-    ["없는 ID", "text-idf는 초기값인 c 길이 1 필드처럼 다뤄져요.", ""]
-  ]]],
+  lvl: "기본", pre: ["WRITE", "MESSAGE"],
+  g: [
+    ["모양", [
+      ["text-idf", "idf는 영숫자와 _로 된 세 글자 ID예요. 현재 로드된 텍스트 풀에서 읽어요.", "text-001"],
+      ["'literal'(idf)", "텍스트 심볼이 있으면 대신 쓰고, 없으면 리터럴을 써요.", "'Error'(e01)"],
+      ["없는 ID", "text-idf는 초기값인 c 길이 1 필드처럼 다뤄져요.", ""]
+    ]]
+  ],
   n: [
     "타입은 c이고 길이는 텍스트 요소에서 정한 최대 길이(mlen)예요. 상수처럼 읽기 위치에만 써요.",
     "번역 환경과 연결되니 화면에 보이는 텍스트는 텍스트 심볼로 관리해요. 번역하면 길어질 수 있으니 최대 길이를 넉넉히 잡아요.",
     "text라는 이름의 구조체를 만들면 세 글자 컴포넌트와 충돌해요. 구조체 이름을 text로 짓지 않아요.",
     "텍스트 심볼은 SE38 > 이동 > 텍스트 요소에서 관리해요."
+  ],
+  chk: [
+    "텍스트 요소 메뉴 경로(SE38 > 이동 > 텍스트 요소)는 시스템에서 확인해요."
   ]
 },
 "DATA, VALUE·READ-ONLY (data_options)": {
