@@ -1,0 +1,4584 @@
+{
+ "note": "묶음 3부터의 계획. lvl은 초안. mode full = 기준 전체 적용, light = 가볍게(한 줄 정의, lvl, 변수 이름, 예제 규칙만). status: 빈칸 / 진행 / 끝",
+ "batches": [
+  {
+   "id": 3,
+   "mode": "full",
+   "cats": [
+    "asg",
+    "call",
+    "d"
+   ],
+   "entries": [
+    {
+     "name": "! (이름 이스케이프)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ASSIGN",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_CORRESPONDING",
+     "lvl": "기본"
+    },
+    {
+     "name": "FREE",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET REFERENCE",
+     "lvl": "기본"
+    },
+    {
+     "name": "UNASSIGN",
+     "lvl": "기본"
+    },
+    {
+     "name": "UNPACK",
+     "lvl": "기본"
+    },
+    {
+     "name": "계산 타입 (산술식)",
+     "lvl": "기본"
+    },
+    {
+     "name": "다중 대입 (a = b = c)",
+     "lvl": "기본"
+    },
+    {
+     "name": "대입 변환 규칙 (구조체·테이블)",
+     "lvl": "기본"
+    },
+    {
+     "name": "대입 변환 규칙 (기본 타입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "산술 연산자 + - * / DIV MOD **",
+     "lvl": "기본"
+    },
+    {
+     "name": "숫자 타입 고르기 (i, int8, p, decfloat, f)",
+     "lvl": "기본"
+    },
+    {
+     "name": "업캐스트·다운캐스트 (=, ?=)",
+     "lvl": "기본"
+    },
+    {
+     "name": "컴포넌트 선택자 (- -> => ~ ->*)",
+     "lvl": "기본"
+    },
+    {
+     "name": "피연산자 위치 (읽기·쓰기)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CALL TRANSACTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "CALL TRANSACTION, USING (배치 입력 테이블)",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET PARAMETER",
+     "lvl": "기본"
+    },
+    {
+     "name": "LEAVE TO TRANSACTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET PARAMETER",
+     "lvl": "기본"
+    },
+    {
+     "name": "STOP",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUBMIT",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUBMIT, VIA JOB (백그라운드 잡)",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)",
+     "lvl": "기본"
+    },
+    {
+     "name": "실행 프로그램 흐름 (SUBMIT 뒤)",
+     "lvl": "기본"
+    },
+    {
+     "name": "처리 블록 빠져나가기 (RETURN, EXIT, CHECK, STOP)",
+     "lvl": "기본"
+    },
+    {
+     "name": "프로시저 호출 (내부·외부, 프로그램 그룹)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 타입 계층 (데이터 타입·객체 타입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "BOXED (정적 박스)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CREATE DATA",
+     "lvl": "기본"
+    },
+    {
+     "name": "DATA, VALUE·READ-ONLY (data_options)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DATA( ) 인라인 선언",
+     "lvl": "기본"
+    },
+    {
+     "name": "deep 데이터 객체 메모리 (공유·최대 크기)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DESCRIBE DISTANCE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DESCRIBE FIELD",
+     "lvl": "기본"
+    },
+    {
+     "name": "FIELD-SYMBOL( ) 인라인",
+     "lvl": "기본"
+    },
+    {
+     "name": "FINAL( ) 인라인 불변 변수",
+     "lvl": "기본"
+    },
+    {
+     "name": "INCLUDE, TYPE, STRUCTURE",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 4,
+   "mode": "full",
+   "cats": [
+    "d",
+    "ddic"
+   ],
+   "entries": [
+    {
+     "name": "INFOTYPES",
+     "lvl": "기본"
+    },
+    {
+     "name": "space (공백 상수)",
+     "lvl": "기본"
+    },
+    {
+     "name": "STATICS",
+     "lvl": "기본"
+    },
+    {
+     "name": "string·xstring (가변 길이 문자열)",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPES BEGIN OF ENUM",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPES BEGIN OF MESH",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPES, INDICATORS (지시자 구조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPES, RANGE OF",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPES·DATA, LOB HANDLE (LOB 핸들 구조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "구조체 종류 (flat·nested·deep)",
+     "lvl": "기본"
+    },
+    {
+     "name": "내장 ABAP 타입 (숫자·글자·바이트·날짜)",
+     "lvl": "기본"
+    },
+    {
+     "name": "데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)",
+     "lvl": "기본"
+    },
+    {
+     "name": "리터럴 (숫자·문자)",
+     "lvl": "기본"
+    },
+    {
+     "name": "리터럴 연산자 (&)",
+     "lvl": "기본"
+    },
+    {
+     "name": "바이트 순서·정렬 (endian, alignment)",
+     "lvl": "기본"
+    },
+    {
+     "name": "열거형 사용 (enum)",
+     "lvl": "기본"
+    },
+    {
+     "name": "유효 범위와 가시성 (지역·클래스·프로그램)",
+     "lvl": "기본"
+    },
+    {
+     "name": "절대 타입 이름 (\\TYPE=...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "제네릭 ABAP 타입 (any, data, clike ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "참조 변수 (데이터 참조·객체 참조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "타이핑 (TYPE any, TYPE data ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "타이핑 검사 규칙",
+     "lvl": "기본"
+    },
+    {
+     "name": "타입 호환성 (기술 속성)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Dictionary (DDIC)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC DDL: DEFINE DEPENDENCY RULE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC DDL: DEFINE DYNAMIC CACHE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC DDL: DEFINE STRUCTURE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC DDL: DEFINE TABLE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC DDL: EXTEND TYPE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Built-in 타입 목록",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Built-in 함수 (SQL·특수 함수)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Currency·Quantity Field (CURR/CUKY, QUAN/UNIT)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Data Element",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Database Table",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Database View",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Delivery Class",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Domain",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Enhancement Category",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Foreign Key·Check Table",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Generic 타입 (any, numeric)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 5,
+   "mode": "full",
+   "cats": [
+    "ddic",
+    "dt"
+   ],
+   "entries": [
+    {
+     "name": "DDIC: Geodata 타입 (GEOM_EWKB)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Global Temporary Table (GTT)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Help View",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Include Structure",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Index",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Key Field·Client 의존",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Maintenance View",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: NUMC·CLNT·LANG",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Predefined 타입 (ABAP_BOOLEAN 등)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Projection View",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Replacement Object",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Structure",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: Table Type",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: View 종류",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 글자·바이트 타입 (CHAR, SSTRING, STRING, RAW)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 기술 설정 (Technical Settings)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 도구 (SE11, ADT)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 숫자 타입 (INT, DEC, DECFLOAT, FLTP)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 초기값 플래그 (NOT NULL)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 테이블 버퍼링",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 확장 (Append·Customizing Include)",
+     "lvl": "기본"
+    },
+    {
+     "name": "DDIC: 활성화",
+     "lvl": "기본"
+    },
+    {
+     "name": "변환 루틴 (Conversion Exit)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_TSTMP",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_UTCLONG",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONVERT INTO TIME STAMP",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONVERT INTO UTCLONG",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONVERT TIME STAMP",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONVERT UTCLONG",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET TIME",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET TIME STAMP",
+     "lvl": "기본"
+    },
+    {
+     "name": "p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL)",
+     "lvl": "기본"
+    },
+    {
+     "name": "utclong (타임스탬프 타입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "utclong_add( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "utclong_current( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "utclong_diff( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "날짜·시각 시스템 필드 (sy-datum, sy-uzeit, sy-datlo ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "날짜·시각 필드 계산 (d, t)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 6,
+   "mode": "full",
+   "cats": [
+    "dt",
+    "dyn",
+    "exc"
+   ],
+   "entries": [
+    {
+     "name": "날짜·시간·시간대 기본",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONTROLS",
+     "lvl": "기본"
+    },
+    {
+     "name": "dynpro: CALL SUBSCREEN",
+     "lvl": "기본"
+    },
+    {
+     "name": "dynpro: CHAIN ... ENDCHAIN",
+     "lvl": "기본"
+    },
+    {
+     "name": "dynpro: FIELD",
+     "lvl": "기본"
+    },
+    {
+     "name": "dynpro: LOOP WITH CONTROL",
+     "lvl": "기본"
+    },
+    {
+     "name": "dynpro: MODULE (흐름 로직에서 부르기)",
+     "lvl": "기본"
+    },
+    {
+     "name": "EXIT FROM STEP-LOOP",
+     "lvl": "기본"
+    },
+    {
+     "name": "F1 필드 도움말·F4 입력 도움말 (화면)",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET CURSOR",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET PF-STATUS",
+     "lvl": "기본"
+    },
+    {
+     "name": "MODIFY SCREEN",
+     "lvl": "기본"
+    },
+    {
+     "name": "REFRESH CONTROL",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET CURSOR",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET HOLD DATA",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUPPRESS DIALOG",
+     "lvl": "기본"
+    },
+    {
+     "name": "기능 코드와 OK_CODE (사용자 동작)",
+     "lvl": "기본"
+    },
+    {
+     "name": "다이나프로 (Dynpro) 기본",
+     "lvl": "기본"
+    },
+    {
+     "name": "다이나프로 필드와 데이터 전달",
+     "lvl": "기본"
+    },
+    {
+     "name": "드롭다운 리스트 박스 (VRM_SET_VALUES)",
+     "lvl": "기본"
+    },
+    {
+     "name": "스플리터 컨트롤 (CL_DYNPRO_SPLITTER)",
+     "lvl": "기본"
+    },
+    {
+     "name": "커스텀 컨트롤과 Control Framework (CFW)",
+     "lvl": "기본"
+    },
+    {
+     "name": "컨텍스트 메뉴 (CL_CTMENU)",
+     "lvl": "기본"
+    },
+    {
+     "name": "탭스트립 컨트롤 (Tabstrip)",
+     "lvl": "기본"
+    },
+    {
+     "name": "테이블 컨트롤 (Table Control)",
+     "lvl": "기본"
+    },
+    {
+     "name": "화면 속성 동적 변경 (SCREEN 구조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "화면 순서 (다음 화면과 화면 흐름)",
+     "lvl": "기본"
+    },
+    {
+     "name": "화면 요소 (Screen Painter 레이아웃)",
+     "lvl": "기본"
+    },
+    {
+     "name": "화면 입력 검사 (자동 검사, 모듈 검사)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 문장 예외 클래스 (CX_SY_...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CATCH",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLEANUP",
+     "lvl": "기본"
+    },
+    {
+     "name": "RAISE (클래식 예외)",
+     "lvl": "기본"
+    },
+    {
+     "name": "RAISE EXCEPTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "RAISE SHORTDUMP",
+     "lvl": "기본"
+    },
+    {
+     "name": "RESUME",
+     "lvl": "기본"
+    },
+    {
+     "name": "RETRY",
+     "lvl": "기본"
+    },
+    {
+     "name": "TRY",
+     "lvl": "기본"
+    },
+    {
+     "name": "런타임 오류 (short dump, ST22)",
+     "lvl": "기본"
+    },
+    {
+     "name": "예외 범주 (CX_STATIC_CHECK, CX_DYNAMIC_CHECK, CX_NO_CHECK)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 7,
+   "mode": "full",
+   "cats": [
+    "exc",
+    "expr",
+    "flow"
+   ],
+   "entries": [
+    {
+     "name": "예외 처리 흐름 (전파, CX_SY_NO_HANDLER)",
+     "lvl": "기본"
+    },
+    {
+     "name": "예외 클래스 만들기 (CX_ROOT 성분)",
+     "lvl": "기본"
+    },
+    {
+     "name": "예외 텍스트 (IF_T100_MESSAGE, IF_T100_DYN_MSG)",
+     "lvl": "기본"
+    },
+    {
+     "name": "클래스 기반 예외 (개념)",
+     "lvl": "기본"
+    },
+    {
+     "name": "abs( ), sign( ), ceil( ), floor( ), trunc( ), frac( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CAST #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_MATH 등 숫자 시스템 클래스",
+     "lvl": "기본"
+    },
+    {
+     "name": "COND #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "COND·SWITCH 결과 (THROW)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONV #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CORRESPONDING #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "EXACT #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "FILTER #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "FOR ... UNTIL|WHILE (조건 반복 식)",
+     "lvl": "기본"
+    },
+    {
+     "name": "FOR (테이블 반복 식)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ipow( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "LET ... IN (식 안 지역 선언)",
+     "lvl": "기본"
+    },
+    {
+     "name": "NEW #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "nmax( ), nmin( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "REDUCE #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "REF #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "round( ), rescale( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "sqrt( ), exp( ), log( ), sin( ) 등 부동 소수점 함수",
+     "lvl": "기본"
+    },
+    {
+     "name": "SWITCH #( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "xsdbool( ), boolc( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "난수 (CL_ABAP_RANDOM)",
+     "lvl": "기본"
+    },
+    {
+     "name": "내장 함수 문법·숨김",
+     "lvl": "기본"
+    },
+    {
+     "name": "생성자 연산자 개요 (NEW, VALUE, CONV ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "연산자와 식 개요",
+     "lvl": "기본"
+    },
+    {
+     "name": "BETWEEN",
+     "lvl": "기본"
+    },
+    {
+     "name": "BYTE-CO, BYTE-CN, BYTE-CA ... (바이트 비교)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CASE TYPE OF",
+     "lvl": "기본"
+    },
+    {
+     "name": "CO CN CA NA CS NS CP NP",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONTINUE",
+     "lvl": "기본"
+    },
+    {
+     "name": "DO",
+     "lvl": "기본"
+    },
+    {
+     "name": "EQUIV (논리 동치)",
+     "lvl": "기본"
+    },
+    {
+     "name": "IN (셀렉션 테이블)",
+     "lvl": "기본"
+    },
+    {
+     "name": "IS ASSIGNED",
+     "lvl": "기본"
+    },
+    {
+     "name": "IS BOUND",
+     "lvl": "기본"
+    },
+    {
+     "name": "IS INSTANCE OF",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 8,
+   "mode": "full",
+   "cats": [
+    "flow",
+    "it",
+    "oo"
+   ],
+   "entries": [
+    {
+     "name": "IS SUPPLIED",
+     "lvl": "기본"
+    },
+    {
+     "name": "O, Z, M (비트 패턴 비교)",
+     "lvl": "기본"
+    },
+    {
+     "name": "WAIT",
+     "lvl": "기본"
+    },
+    {
+     "name": "WHILE",
+     "lvl": "기본"
+    },
+    {
+     "name": "논리식 (log_exp)",
+     "lvl": "기본"
+    },
+    {
+     "name": "비교 규칙 (비교 타입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "비교 규칙 (참조·구조체·열거형·테이블)",
+     "lvl": "기본"
+    },
+    {
+     "name": "술어 메서드 호출 (if lo->is_ok( ))",
+     "lvl": "기본"
+    },
+    {
+     "name": "AT (LOOP 그룹 처리)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_DIFF",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_ITAB_UTILITIES",
+     "lvl": "기본"
+    },
+    {
+     "name": "COLLECT",
+     "lvl": "기본"
+    },
+    {
+     "name": "DELETE ADJACENT DUPLICATES",
+     "lvl": "기본"
+    },
+    {
+     "name": "DESCRIBE TABLE",
+     "lvl": "기본"
+    },
+    {
+     "name": "FIND IN TABLE",
+     "lvl": "기본"
+    },
+    {
+     "name": "FOR GROUPS ... OF, FOR ... IN GROUP",
+     "lvl": "기본"
+    },
+    {
+     "name": "line_exists( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "line_index( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "lines( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "LOOP AT ... GROUP BY",
+     "lvl": "기본"
+    },
+    {
+     "name": "LOOP AT GROUP",
+     "lvl": "기본"
+    },
+    {
+     "name": "LOOP 안에서 테이블 바꾸기",
+     "lvl": "기본"
+    },
+    {
+     "name": "PROVIDE",
+     "lvl": "기본"
+    },
+    {
+     "name": "REPLACE IN TABLE",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET ASSOCIATION",
+     "lvl": "기본"
+    },
+    {
+     "name": "SUM",
+     "lvl": "기본"
+    },
+    {
+     "name": "기본 테이블 키 (primary_key, 표준 키, 빈 키)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메시 (Mesh)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메시 경로 처리 (LOOP, FOR, INSERT, MODIFY, DELETE mesh_path)",
+     "lvl": "기본"
+    },
+    {
+     "name": "보조 테이블 키 (secondary key)",
+     "lvl": "기본"
+    },
+    {
+     "name": "스트림 (Streaming)",
+     "lvl": "기본"
+    },
+    {
+     "name": "인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)",
+     "lvl": "기본"
+    },
+    {
+     "name": "인터널 테이블 성능",
+     "lvl": "기본"
+    },
+    {
+     "name": "인터널 테이블 성분·키 이름 지정 (comp, table_line, keyname)",
+     "lvl": "기본"
+    },
+    {
+     "name": "인터널 테이블 종류 고르기 (STANDARD·SORTED·HASHED)",
+     "lvl": "기본"
+    },
+    {
+     "name": "키 중복 처리 (unique·non-unique)",
+     "lvl": "기본"
+    },
+    {
+     "name": "테이블 식 itab[ ]",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects 개요",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: ABSTRACT와 FINAL",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: Class Pool·Interface Pool",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 9,
+   "mode": "full",
+   "cats": [
+    "oo"
+   ],
+   "entries": [
+    {
+     "name": "ABAP Objects: Friends",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 가시성 (PUBLIC·PROTECTED·PRIVATE)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 객체와 객체 참조",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 구성 요소 접근 (->, =>, ~, me, super)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 다형성",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 메서드 종류",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 문장 모음과 엄격한 문법",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 상속",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 생성자",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 이벤트",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 인터페이스",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 재정의 (Redefinition)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Objects: 클래스 구성 요소 (속성·타입·상수)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ALIASES",
+     "lvl": "기본"
+    },
+    {
+     "name": "CALL METHOD",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_WEAK_REFERENCE (약한 참조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_SHM_AREA·영역 클래스 (ATTACH_FOR_READ ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS DEFINITION 옵션 (PUBLIC, INHERITING FROM, CREATE ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS-DATA",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS-EVENTS",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS-METHODS",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS-METHODS, class_constructor (정적 생성자)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS, DEFERRED, LOAD",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS, LOCAL FRIENDS",
+     "lvl": "기본"
+    },
+    {
+     "name": "CREATE OBJECT",
+     "lvl": "기본"
+    },
+    {
+     "name": "EVENTS",
+     "lvl": "기본"
+    },
+    {
+     "name": "IF_SHM_BUILD_INSTANCE (영역 생성자)",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACE",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACE intf (정의부)",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACE, DEFERRED, LOAD",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACES",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACES, 구현 옵션 (ABSTRACT METHODS, DATA VALUES ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "me (자기 참조)",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHOD",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHODS",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHODS, ABSTRACT·FINAL",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHODS, constructor (인스턴스 생성자)",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHODS, DEFAULT IGNORE·FAIL",
+     "lvl": "기본"
+    },
+    {
+     "name": "METHODS, FOR EVENT (이벤트 핸들러)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 10,
+   "mode": "full",
+   "cats": [
+    "oo",
+    "prog",
+    "sel"
+   ],
+   "entries": [
+    {
+     "name": "METHODS, REDEFINITION",
+     "lvl": "기본"
+    },
+    {
+     "name": "PUBLIC·PROTECTED·PRIVATE SECTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "RAISE EVENT",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET HANDLER",
+     "lvl": "기본"
+    },
+    {
+     "name": "Shared Objects 개요 (영역·영역 인스턴스)",
+     "lvl": "기본"
+    },
+    {
+     "name": "Shared Objects: 루트 객체·객체 만들기",
+     "lvl": "기본"
+    },
+    {
+     "name": "Shared Objects: 영역 속성 (SHMA)",
+     "lvl": "기본"
+    },
+    {
+     "name": "Shared Objects: 영역 핸들·잠금·버전 상태",
+     "lvl": "기본"
+    },
+    {
+     "name": "super->meth( ) (상위 클래스 메서드 호출)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메서드 파라미터 전달 (EXPORTING·IMPORTING·RECEIVING ...)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메서드 파라미터 정의 (IMPORTING·EXPORTING·CHANGING·RETURNING·RAISING)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메서드 호출 (단독·함수형·체인)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Doc (\"!)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP Platform (ABAP Cloud / Classic ABAP)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 문자 집합 (Unicode, UCS-2)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 문장 구조 (토큰, 키워드, 마침표)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 언어 버전 (Standard ABAP, ABAP for Cloud Development, Key Users)",
+     "lvl": "기본"
+    },
+    {
+     "name": "ABAP 프로그램 유형",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLASS-POOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "DEFINE",
+     "lvl": "기본"
+    },
+    {
+     "name": "FUNCTION-POOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "INTERFACE-POOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "LOAD-OF-PROGRAM",
+     "lvl": "기본"
+    },
+    {
+     "name": "TYPE-POOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "내부 세션 안의 프로그램 (프로그램 그룹)",
+     "lvl": "기본"
+    },
+    {
+     "name": "선언 위치 (인라인 선언을 쓸 수 있는 곳)",
+     "lvl": "기본"
+    },
+    {
+     "name": "세션과 메모리 영역 (사용자 세션, ABAP 세션, 내부 세션)",
+     "lvl": "기본"
+    },
+    {
+     "name": "소스 코드 모듈 (인클루드 프로그램, 매크로 삽입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "식 위치 (일반·숫자·글자·타임스탬프·함수형)",
+     "lvl": "기본"
+    },
+    {
+     "name": "의사 주석 (\"#EC)",
+     "lvl": "기본"
+    },
+    {
+     "name": "이름 규칙과 네임스페이스",
+     "lvl": "기본"
+    },
+    {
+     "name": "주석 (*, \")",
+     "lvl": "기본"
+    },
+    {
+     "name": "처리 블록과 모듈화 (프로시저, 다이얼로그 모듈, 이벤트 블록)",
+     "lvl": "기본"
+    },
+    {
+     "name": "체인 문장 (: ,)",
+     "lvl": "기본"
+    },
+    {
+     "name": "프라그마 (##)",
+     "lvl": "기본"
+    },
+    {
+     "name": "프로시저 파라미터 인터페이스 (값 전달·참조 전달)",
+     "lvl": "기본"
+    },
+    {
+     "name": "피연산자 위치 (읽기·쓰기, 피연산자 타입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "함수 모듈 인터페이스 (Function Builder)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CALL SELECTION-SCREEN",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 11,
+   "mode": "full",
+   "cats": [
+    "sel",
+    "sql",
+    "str"
+   ],
+   "entries": [
+    {
+     "name": "MODIF ID (셀렉션 스크린 수정 그룹)",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT-OPTIONS",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN INCLUDE",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN TAB",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, AS SUBSCREEN",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, BEGIN OF (화면)",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, BLOCK",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, COMMENT",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, FUNCTION KEY",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, LINE",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, PUSHBUTTON",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, SKIP · ULINE",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECTION-SCREEN, TABBED BLOCK",
+     "lvl": "기본"
+    },
+    {
+     "name": "동적 선택 (FREE_SELECTIONS)",
+     "lvl": "기본"
+    },
+    {
+     "name": "셀렉션 스크린 (개요)",
+     "lvl": "기본"
+    },
+    {
+     "name": "셀렉션 스크린 처리 (이벤트 순서)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CLOSE CURSOR",
+     "lvl": "기본"
+    },
+    {
+     "name": "COMMIT CONNECTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "COMMIT WORK",
+     "lvl": "기본"
+    },
+    {
+     "name": "DELETE dbtab",
+     "lvl": "기본"
+    },
+    {
+     "name": "EXEC SQL",
+     "lvl": "기본"
+    },
+    {
+     "name": "FETCH",
+     "lvl": "기본"
+    },
+    {
+     "name": "INSERT dbtab",
+     "lvl": "기본"
+    },
+    {
+     "name": "MODIFY dbtab",
+     "lvl": "기본"
+    },
+    {
+     "name": "OPEN CURSOR",
+     "lvl": "기본"
+    },
+    {
+     "name": "ROLLBACK CONNECTION",
+     "lvl": "기본"
+    },
+    {
+     "name": "ROLLBACK WORK",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, FOR ALL ENTRIES",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, GROUP BY",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, HAVING",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, ORDER BY",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, UP TO n ROWS",
+     "lvl": "기본"
+    },
+    {
+     "name": "SELECT, 집계 함수",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET UPDATE TASK LOCAL",
+     "lvl": "기본"
+    },
+    {
+     "name": "UPDATE",
+     "lvl": "기본"
+    },
+    {
+     "name": "WITH (공통 테이블 식)",
+     "lvl": "기본"
+    },
+    {
+     "name": "&& (문자열 연결)",
+     "lvl": "기본"
+    },
+    {
+     "name": "&&= (연결 대입)",
+     "lvl": "기본"
+    },
+    {
+     "name": "| | (문자열 템플릿)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 12,
+   "mode": "full",
+   "cats": [
+    "str"
+   ],
+   "entries": [
+    {
+     "name": "bit-set( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "char_off( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_CONV_CODEPAGE (코드 페이지 변환)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_GZIP (압축)",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_REGEX, CL_ABAP_MATCHER",
+     "lvl": "기본"
+    },
+    {
+     "name": "CL_ABAP_STRING_UTILITIES (뒤 공백)",
+     "lvl": "기본"
+    },
+    {
+     "name": "cmax( ), cmin( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "concat_lines_of( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONCATENATE",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONDENSE",
+     "lvl": "기본"
+    },
+    {
+     "name": "condense( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "contains( ), contains_any_of( ), contains_any_not_of( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "CONVERT TEXT",
+     "lvl": "기본"
+    },
+    {
+     "name": "distance( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "escape( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "FIND",
+     "lvl": "기본"
+    },
+    {
+     "name": "find( ), count( ) 등 검색 함수",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET BIT",
+     "lvl": "기본"
+    },
+    {
+     "name": "insert( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "match( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "matches( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "OVERLAY",
+     "lvl": "기본"
+    },
+    {
+     "name": "repeat( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "REPLACE",
+     "lvl": "기본"
+    },
+    {
+     "name": "REPLACE substring WITH",
+     "lvl": "기본"
+    },
+    {
+     "name": "replace( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "reverse( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "segment( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET BIT",
+     "lvl": "기본"
+    },
+    {
+     "name": "SHIFT",
+     "lvl": "기본"
+    },
+    {
+     "name": "shift_left( ), shift_right( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "SPLIT",
+     "lvl": "기본"
+    },
+    {
+     "name": "strlen( ) 등 길이 함수",
+     "lvl": "기본"
+    },
+    {
+     "name": "substring( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "to_upper( ), to_lower( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "TRANSLATE",
+     "lvl": "기본"
+    },
+    {
+     "name": "translate( )",
+     "lvl": "기본"
+    },
+    {
+     "name": "WRITE TO",
+     "lvl": "기본"
+    },
+    {
+     "name": "문자열 처리 기본 (뒤 공백, 글자·바이트)",
+     "lvl": "기본"
+    },
+    {
+     "name": "문자열 템플릿 서식 옵션",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 13,
+   "mode": "full",
+   "cats": [
+    "str",
+    "txt"
+   ],
+   "entries": [
+    {
+     "name": "문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)",
+     "lvl": "기본"
+    },
+    {
+     "name": "문자열 함수 모음",
+     "lvl": "기본"
+    },
+    {
+     "name": "비트 식 (BIT-AND, BIT-OR, BIT-XOR, BIT-NOT)",
+     "lvl": "기본"
+    },
+    {
+     "name": "오프셋/길이 (dobj+off(len))",
+     "lvl": "기본"
+    },
+    {
+     "name": "정규식 (PCRE)",
+     "lvl": "기본"
+    },
+    {
+     "name": "정규식 특수 문자 (PCRE)",
+     "lvl": "기본"
+    },
+    {
+     "name": "줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)",
+     "lvl": "기본"
+    },
+    {
+     "name": "GET LOCALE LANGUAGE",
+     "lvl": "기본"
+    },
+    {
+     "name": "INSERT TEXTPOOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "READ TEXTPOOL",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET COUNTRY",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET LANGUAGE",
+     "lvl": "기본"
+    },
+    {
+     "name": "SET LOCALE LANGUAGE",
+     "lvl": "기본"
+    },
+    {
+     "name": "메시지 동작 (처리 환경별)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메시지 시스템 인터페이스 (IF_T100_MESSAGE, IF_T100_DYN_MSG)",
+     "lvl": "기본"
+    },
+    {
+     "name": "메시지 저장 (T100, 메시지 클래스, 자리 표시자)",
+     "lvl": "기본"
+    },
+    {
+     "name": "서식 설정 (숫자·날짜·시간 형식, T005X)",
+     "lvl": "기본"
+    },
+    {
+     "name": "언어 설정 (로그온 언어, 텍스트 환경 언어)",
+     "lvl": "기본"
+    },
+    {
+     "name": "텍스트 풀 (텍스트 요소)",
+     "lvl": "기본"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 14,
+   "mode": "light",
+   "cats": [
+    "asg",
+    "auth",
+    "call",
+    "cds"
+   ],
+   "entries": [
+    {
+     "name": "ADD",
+     "lvl": "심화"
+    },
+    {
+     "name": "ADD-CORRESPONDING",
+     "lvl": "심화"
+    },
+    {
+     "name": "ADD, THEN, UNTIL",
+     "lvl": "심화"
+    },
+    {
+     "name": "ASSIGN TABLE FIELD",
+     "lvl": "심화"
+    },
+    {
+     "name": "ASSIGN, LOCAL COPY",
+     "lvl": "심화"
+    },
+    {
+     "name": "ASSIGN, 옛 casting (TYPE, DECIMALS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CLEAR, WITH NULL",
+     "lvl": "심화"
+    },
+    {
+     "name": "COMPUTE",
+     "lvl": "심화"
+    },
+    {
+     "name": "DIVIDE",
+     "lvl": "심화"
+    },
+    {
+     "name": "DIVIDE-CORRESPONDING",
+     "lvl": "심화"
+    },
+    {
+     "name": "MOVE PERCENTAGE",
+     "lvl": "심화"
+    },
+    {
+     "name": "MULTIPLY",
+     "lvl": "심화"
+    },
+    {
+     "name": "MULTIPLY-CORRESPONDING",
+     "lvl": "심화"
+    },
+    {
+     "name": "PACK",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUBTRACT",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUBTRACT-CORRESPONDING",
+     "lvl": "심화"
+    },
+    {
+     "name": "AUTHORITY-CHECK",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL TRANSACTION, 권한 검사 (WITH|WITHOUT AUTHORITY-CHECK)",
+     "lvl": "심화"
+    },
+    {
+     "name": "권한 개념 (권한 필드·권한 객체·권한 프로파일)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL DIALOG",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION EXCEPTIONS (짧은 형태)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL METHOD, 정적 호출 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL TRANSACTION (옛 변형)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FORM, DEFINITION, IMPLEMENTATION",
+     "lvl": "심화"
+    },
+    {
+     "name": "FUNCTION, LIKE, STRUCTURE (옛 타이핑)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FUNCTION, TABLES 매개변수",
+     "lvl": "심화"
+    },
+    {
+     "name": "LEAVE",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOCAL",
+     "lvl": "심화"
+    },
+    {
+     "name": "PERFORM subr(prog)",
+     "lvl": "심화"
+    },
+    {
+     "name": "데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "함수 모듈 전역 매개변수 (Globalize)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: $projection (식 재사용)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: ABAP CDS 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: Analytical Query (DEFINE TRANSIENT VIEW ENTITY)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: ANNOTATE ENTITY (Metadata Extension)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: ASSOCIATION (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: CASE (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: CAST (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: CDS 관리 DDIC View (@AbapCatalog.sqlViewName, 쓰지 말 것)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: COMPOSITION, ASSOCIATION TO PARENT",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DCL PFCG 조건 (ASPECT pfcg_auth)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DCL 리터럴·사용자 조건",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DCL 상속 조건 (INHERITING CONDITIONS, REPLACING)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DCL 함수와 IF ... THEN ... ELSE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DDIC-based View SELECT·Association (쓰지 말 것)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DDIC-based View 식·함수·조건 (쓰지 말 것)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE ABSTRACT ENTITY",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE ACCESSPOLICY (PFCG_MAPPING, ASPECT)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE ANNOTATION (어노테이션 정의)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE CUSTOM ENTITY",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE HIERARCHY",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE ROLE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE SCALAR FUNCTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE SERVICE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE TABLE FUNCTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE TYPE ... ENUM (Enumerated Type)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE TYPE (Simple Type)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE VIEW ENTITY",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: DEFINE VIEW ENTITY BUFFER (엔티티 버퍼)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: EXTEND SERVICE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: EXTEND VIEW ENTITY",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: GRANT SELECT ON (접근 규칙)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: JOIN (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: NULL 값",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: Projection View 개요 (PROVIDER CONTRACT)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: Projection 목록 (LOCALIZED, VIRTUAL, REDIRECTED TO)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: SELECT (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: SERIES_GENERATE_ (시스템 테이블 함수)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: SQL 함수 (숫자·문자열·COALESCE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: UNION, INTERSECT, EXCEPT (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: View Entity 클라이언트 처리",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: WHERE, GROUP BY, HAVING (View Entity)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: WITH PARAMETERS (입력 파라미터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 15,
+   "mode": "light",
+   "cats": [
+    "cds",
+    "d",
+    "ddic",
+    "dt",
+    "dyn",
+    "enh",
+    "exc",
+    "ext"
+   ],
+   "entries": [
+    {
+     "name": "CDS: 날짜·시각 함수 (DATS_, TSTMP_, UTCL_ ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 데이터 소스 매트릭스와 공통 DDL 요소",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 데이터 타입 (DDIC Built-in 타입 표기)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 변환 함수 (FLTP_TO_DEC, UNIT_CONVERSION, CURRENCY_CONVERSION ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 산술식 (+ - * /)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 선택 목록 (element, KEY, AS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 세션 변수 ($session)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 순환 의존과 엔티티 종류 바꾸기",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 어노테이션 문법 (@Anno)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 어노테이션 평가 (CL_DD_DDL_ANNOTATION_SERVICE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 일반 문법 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 조건 (cds_cond)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 집계식 (SUM, COUNT, AVG ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS: 피연산자 (리터럴, 필드, 열거 상수)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Context (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CONTEXTS",
+     "lvl": "심화"
+    },
+    {
+     "name": "DATA, COMMON PART",
+     "lvl": "심화"
+    },
+    {
+     "name": "DEMAND",
+     "lvl": "심화"
+    },
+    {
+     "name": "FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FIELDS",
+     "lvl": "심화"
+    },
+    {
+     "name": "LIKE (옛 DDIC 참조)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RANGES",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUPPLY",
+     "lvl": "심화"
+    },
+    {
+     "name": "TABLES *",
+     "lvl": "심화"
+    },
+    {
+     "name": "TYPE-POOLS",
+     "lvl": "심화"
+    },
+    {
+     "name": "TYPES, CLIENT SPECIFIED",
+     "lvl": "심화"
+    },
+    {
+     "name": "TYPES, DATA 암묵적 타입 (옛 짧은 형태)",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 시스템 필드 (sy-appli, sy-ttabc 등)",
+     "lvl": "심화"
+    },
+    {
+     "name": "익명 컴포넌트 (구조체 안 리터럴·space)",
+     "lvl": "심화"
+    },
+    {
+     "name": "인터페이스 작업 영역 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DDIC 외부 뷰 (옛, SAP HANA XSC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DDIC: External View (Obsolete)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DDIC: Type Pool",
+     "lvl": "심화"
+    },
+    {
+     "name": "CONVERT DATE",
+     "lvl": "심화"
+    },
+    {
+     "name": "dynpro FIELD VALUES, FIELD SELECT (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "dynpro LOOP, Step Loop (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "dynpro SELECT (옛 흐름 로직)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOOP AT SCREEN, MODIFY SCREEN 짧은 형태",
+     "lvl": "심화"
+    },
+    {
+     "name": "내장 구조 screen (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 UI 개요 (클래식 dynpro·리스트·편집기 호출)",
+     "lvl": "심화"
+    },
+    {
+     "name": "BAdI 개선 (정의·구현·필터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL BADI",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL CUSTOMER-FUNCTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "dynpro CALL CUSTOMER SUBSCREEN",
+     "lvl": "심화"
+    },
+    {
+     "name": "ENHANCEMENT",
+     "lvl": "심화"
+    },
+    {
+     "name": "ENHANCEMENT-POINT",
+     "lvl": "심화"
+    },
+    {
+     "name": "ENHANCEMENT-SECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET BADI",
+     "lvl": "심화"
+    },
+    {
+     "name": "개선 프레임워크 (Enhancement Framework 개요)",
+     "lvl": "심화"
+    },
+    {
+     "name": "소스 코드 개선 (소스 코드 플러그인, 개선 옵션)",
+     "lvl": "심화"
+    },
+    {
+     "name": "암시적 개선 옵션 (Implicit Enhancement Options)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CATCH SYSTEM-EXCEPTIONS",
+     "lvl": "심화"
+    },
+    {
+     "name": "MESSAGE ... RAISING (옛 예외 + 메시지)",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 잡을 수 있는 런타임 오류 (Catchable Runtime Errors)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP과 JSON (JSON-XML, asJSON)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP과 XML 개요 (라이브러리·변환)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP와 JavaScript (CL_JAVA_SCRIPT)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMC (ABAP Messaging Channels)",
+     "lvl": "심화"
+    },
+    {
+     "name": "APC (ABAP Push Channels, WebSocket·TCP)",
+     "lvl": "심화"
+    },
+    {
+     "name": "asXML (정식 XML 표현, ABAP Serialization XML)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL (시스템 함수 호출, 내부용)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION ... IN BACKGROUND TASK (tRFC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION DESTINATION",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION IN BACKGROUND UNIT",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION STARTING NEW TASK",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL METHOD, OLE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL TRANSFORMATION",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL TRANSFORMATION, OBJECTS",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_SYSTEM_UUID (UUID 만들기·변환)",
+     "lvl": "심화"
+    },
+    {
+     "name": "COMMUNICATION",
+     "lvl": "심화"
+    },
+    {
+     "name": "COMMUNICATION, comstep",
+     "lvl": "심화"
+    },
+    {
+     "name": "COMMUNICATION, cpic_options",
+     "lvl": "심화"
+    },
+    {
+     "name": "CREATE OBJECT, OLE",
+     "lvl": "심화"
+    },
+    {
+     "name": "EPP (Extended Passport)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FREE OBJECT, OLE",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET PROPERTY",
+     "lvl": "심화"
+    },
+    {
+     "name": "ICF (Internet Communication Framework, HTTP 서버·클라이언트)",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 16,
+   "mode": "light",
+   "cats": [
+    "ext",
+    "file",
+    "flow",
+    "gdl"
+   ],
+   "entries": [
+    {
+     "name": "iXML Library (DOM 파싱·읽기·쓰기·렌더링)",
+     "lvl": "심화"
+    },
+    {
+     "name": "iXML: DOM 읽기·쓰기 (노드, 반복자, 필터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)",
+     "lvl": "심화"
+    },
+    {
+     "name": "PCP (Push Channel Protocol)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RECEIVE",
+     "lvl": "심화"
+    },
+    {
+     "name": "RFC Destination (SM59, NONE, SELF, BACK)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RFC 개요 (sRFC, aRFC, pRFC, bgRFC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RFC 세션·제약·대화 화면",
+     "lvl": "심화"
+    },
+    {
+     "name": "RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Service Binding (OData, InA, SQL Service)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET PROPERTY, OLE",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: ABAP 객체 접근 (tt:call-method, tt:create-object)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: Simple Transformation 개요·프로그램 구조",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: tt:loop, tt:copy (인터널 테이블·asXML)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: tt:root, tt:parameter, tt:variable (데이터 선언)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: tt:type (타입 정의)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: tt:value (값 변환, map, length, xsd-type, option)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: 데이터 노드 주소 (tt:ref, $ref, .root)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: 리터럴 요소·속성·텍스트·네임스페이스",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: 서브템플릿·재사용 (tt:apply, tt:call, tt:include)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "sXML Library (XML Reader·Writer, JSON)",
+     "lvl": "심화"
+    },
+    {
+     "name": "WAIT FOR ASYNCHRONOUS TASKS",
+     "lvl": "심화"
+    },
+    {
+     "name": "WAIT FOR MESSAGING CHANNELS",
+     "lvl": "심화"
+    },
+    {
+     "name": "WAIT FOR PUSH CHANNELS",
+     "lvl": "심화"
+    },
+    {
+     "name": "WAIT UNTIL (짧은 형태)",
+     "lvl": "심화"
+    },
+    {
+     "name": "XSL Transformation (XSLT, 항등 변환 ID)",
+     "lvl": "심화"
+    },
+    {
+     "name": "운영체제 명령 실행 (SXPG, SM69)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP 파일 인터페이스",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_ABAP_EXPIMP_UTILITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "CLOSE DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "DELETE DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "DELETE FROM (데이터 클러스터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXPORT",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Export/Import 테이블 (INDX 형식)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FREE MEMORY",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "IMPORT",
+     "lvl": "심화"
+    },
+    {
+     "name": "IMPORT DIRECTORY",
+     "lvl": "심화"
+    },
+    {
+     "name": "IMPORT, 변환 옵션 (ACCEPTING PADDING ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "OPEN DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "OPEN DATASET, TYPE / FILTER (OS 옵션)",
+     "lvl": "심화"
+    },
+    {
+     "name": "OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지",
+     "lvl": "심화"
+    },
+    {
+     "name": "READ DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "TRANSFER",
+     "lvl": "심화"
+    },
+    {
+     "name": "TRUNCATE DATASET",
+     "lvl": "심화"
+    },
+    {
+     "name": "데이터 클러스터 (Data Cluster)",
+     "lvl": "심화"
+    },
+    {
+     "name": "물리·논리 파일 이름 (FILE_GET_NAME)",
+     "lvl": "심화"
+    },
+    {
+     "name": "파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CASE ... WHEN (옛 형태)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CHECK SELECT-OPTIONS",
+     "lvl": "심화"
+    },
+    {
+     "name": "DO ... VARYING, WHILE ... VARY",
+     "lvl": "심화"
+    },
+    {
+     "name": "IN 짧은 형태 (selcrit)",
+     "lvl": "심화"
+    },
+    {
+     "name": "IS REQUESTED",
+     "lvl": "심화"
+    },
+    {
+     "name": "ON CHANGE OF",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 비교 연산자 (><, =<, =>)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: C0 계약 규칙 (DDIC, CDS, 서비스 정의)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: C0 계약 규칙 (RAP 비헤이비어 정의)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: C1 계약 — API 소비자 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: C1 계약 — API 제공자 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: C2 계약 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: Released API",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: 릴리스 계약 (C0~C4)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Cloud: 버전별 언어 요소",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: ABAP Objects와 프로그램 유형·속성",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 객체지향 프로그래밍 (캡슐화, 모듈화, 상속, 생성자)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 국제화 (텍스트, 메시지, 문자 집합, 코드 페이지)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 다른 표기법 (체인 문장, 메서드 호출, 대입, 계산)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 대입·계산·데이터 접근 (Robust ABAP)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 데이터 저장 (영속 저장, DB 접근, 클라이언트, 공유 메모리)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 데이터 타입·변수 선언 (Robust ABAP)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 동적 프로그래밍",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 모듈화 단위 1 (함수 모듈·서브루틴, 파라미터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 모듈화 단위 2 (외부 호출, 프로시저 끝내기, 이벤트 블록, 매크로)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 복잡도 (식, 중첩 깊이, 프로시저 크기, 클래스 크기, 죽은 코드)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 사용자 인터페이스 (UI 기술, 클래식 UI 캡슐화, 리스트, 접근성)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 소스 코드 구성 (인클루드 프로그램)",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 17,
+   "mode": "light",
+   "cats": [
+    "gdl",
+    "it",
+    "list"
+   ],
+   "entries": [
+    {
+     "name": "가이드라인: 소스 코드 서식 (대소문자, 줄당 문장, Pretty Printer, 줄 너비)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 시스템 필드 (Robust ABAP)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 오류 처리 (예외, 어서션, 메시지)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 이름 짓기",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 인터널 테이블 (Robust ABAP)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 일반 규칙 (관심사 분리, KISS, 정확성·품질)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 주석 (언어, 내용, 위치)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 최신 ABAP과 정확성 검사 (구문·확장·Code Inspector·ATC)",
+     "lvl": "심화"
+    },
+    {
+     "name": "가이드라인: 프로그램·프로시저 구조 (전역 선언, 지역 선언)",
+     "lvl": "심화"
+    },
+    {
+     "name": "보안: ABAP 명령 인젝션 (프로그램 생성)",
+     "lvl": "심화"
+    },
+    {
+     "name": "보안: 그 밖의 위험 (권한·사용자·시스템·클라이언트·코드 숨기기)",
+     "lvl": "심화"
+    },
+    {
+     "name": "보안: 동적 호출·디렉터리 탐색·시스템 명령·XSS",
+     "lvl": "심화"
+    },
+    {
+     "name": "보안: 외부 입력에 의한 위험 (SQL 인젝션 등)",
+     "lvl": "심화"
+    },
+    {
+     "name": "*sys* (옛 의사 컴포넌트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AT (추출 데이터셋)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AT NEW|END OF <fs> (필드 심볼)",
+     "lvl": "심화"
+    },
+    {
+     "name": "cnt( ), sum( ) (추출)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DATA BEGIN OF ... OCCURS",
+     "lvl": "심화"
+    },
+    {
+     "name": "DATA, OCCURS",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXTRACT",
+     "lvl": "심화"
+    },
+    {
+     "name": "FIELD-GROUPS",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT field-group",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOOP (추출 데이터셋)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOOP AT itab, WHERE TABLE LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "PROVIDE, 짧은 형태",
+     "lvl": "심화"
+    },
+    {
+     "name": "READ TABLE, 옛 검색 키",
+     "lvl": "심화"
+    },
+    {
+     "name": "REFRESH",
+     "lvl": "심화"
+    },
+    {
+     "name": "SEARCH itab",
+     "lvl": "심화"
+    },
+    {
+     "name": "SORT (추출 데이터셋)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SORT (추출), sort_key",
+     "lvl": "심화"
+    },
+    {
+     "name": "SORT itab BY <fs> (필드 심볼)",
+     "lvl": "심화"
+    },
+    {
+     "name": "TYPES, DATA ... TABLE LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "TYPES, OCCURS",
+     "lvl": "심화"
+    },
+    {
+     "name": "WRITE TO itab",
+     "lvl": "심화"
+    },
+    {
+     "name": "인터널 테이블 문장의 짧은 형태 (헤더 라인)",
+     "lvl": "심화"
+    },
+    {
+     "name": "추출 데이터셋 (Extract, 옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "헤더 라인 (Header Line)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AT LINE-SELECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "AT PF",
+     "lvl": "심화"
+    },
+    {
+     "name": "AT USER-COMMAND",
+     "lvl": "심화"
+    },
+    {
+     "name": "BACK",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_ABAP_LIST_UTILITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_DEMO_OUTPUT",
+     "lvl": "심화"
+    },
+    {
+     "name": "DESCRIBE LIST",
+     "lvl": "심화"
+    },
+    {
+     "name": "DETAIL",
+     "lvl": "심화"
+    },
+    {
+     "name": "END-OF-PAGE",
+     "lvl": "심화"
+    },
+    {
+     "name": "FORMAT",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET CURSOR (리스트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "HIDE",
+     "lvl": "심화"
+    },
+    {
+     "name": "INPUT",
+     "lvl": "심화"
+    },
+    {
+     "name": "LEAVE TO LIST-PROCESSING",
+     "lvl": "심화"
+    },
+    {
+     "name": "MAXIMUM",
+     "lvl": "심화"
+    },
+    {
+     "name": "MINIMUM",
+     "lvl": "심화"
+    },
+    {
+     "name": "MODIFY LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "NEW-LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "NEW-PAGE",
+     "lvl": "심화"
+    },
+    {
+     "name": "NEW-PAGE PRINT ON (스풀 리스트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션",
+     "lvl": "심화"
+    },
+    {
+     "name": "NEW-SECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "POSITION",
+     "lvl": "심화"
+    },
+    {
+     "name": "PRINT-CONTROL",
+     "lvl": "심화"
+    },
+    {
+     "name": "PRINT-CONTROL, formats (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "READ LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "RESERVE",
+     "lvl": "심화"
+    },
+    {
+     "name": "SCROLL",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET BLANK LINES",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET CURSOR (리스트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET LEFT SCROLL-BOUNDARY",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET MARGIN",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET USER-COMMAND",
+     "lvl": "심화"
+    },
+    {
+     "name": "SKIP",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUMMARY",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUMMING",
+     "lvl": "심화"
+    },
+    {
+     "name": "TOP-OF-PAGE",
+     "lvl": "심화"
+    },
+    {
+     "name": "ULINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "WINDOW",
+     "lvl": "심화"
+    },
+    {
+     "name": "WRITE AS CHECKBOX · AS ICON · AS SYMBOL · AS LINE",
+     "lvl": "심화"
+    },
+    {
+     "name": "WRITE 서식 옵션 (리스트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "WRITE 출력 길이",
+     "lvl": "심화"
+    },
+    {
+     "name": "리스트 시스템 필드 (sy-lsind, sy-lisel ...)",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 18,
+   "mode": "light",
+   "cats": [
+    "list",
+    "oo",
+    "prog",
+    "rap"
+   ],
+   "entries": [
+    {
+     "name": "스풀 파라미터 (GET_PRINT_PARAMETERS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "클래식 리스트 (개요, 리스트 버퍼)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CLASS ... DEFINITION LOAD, INTERFACE ... LOAD",
+     "lvl": "심화"
+    },
+    {
+     "name": "END-OF-EDITING",
+     "lvl": "심화"
+    },
+    {
+     "name": "END-OF-SELECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "MARK (지원 안 함)",
+     "lvl": "심화"
+    },
+    {
+     "name": "REPORT, DEFINING DATABASE",
+     "lvl": "심화"
+    },
+    {
+     "name": "START-OF-EDITING",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 문법 개요 (Obsolete)",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 문장 구조 (구분 기호·오프셋 연산자 생략)",
+     "lvl": "심화"
+    },
+    {
+     "name": "옛 프로그램 속성 (Unicode 검사 해제 등)",
+     "lvl": "심화"
+    },
+    {
+     "name": "의사 주석 (\"#EC, \"#AU)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABP 핸들러 메서드 옛 선언 (FOR BEHAVIOR 등)",
+     "lvl": "심화"
+    },
+    {
+     "name": "BDEF 파생 타입 FOR LOCK (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET FEATURES (옛 EML)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: abstract (Abstract BDEF)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: action",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: association (create by association, read by association)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: augment (Projection BDEF)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: authorization master / dependent",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: define authorization context",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: define behavior for",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: define behavior for (Extension Node)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: determination",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: determine action",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: early numbering / late numbering",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: etag (etag master, total etag)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: event, managed event",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: extend behavior for (Entity Behavior Extension)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: extensible (확장 허용)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: extension (Base BDEF Extension)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: extension for projection / extension for abstract",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: factory action, save action",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: field (필드 특성)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: foreign entity",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: function",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: group (Implementation Grouping)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: implementation in class ... unique",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: interface (Interface BDEF)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: lock master / lock dependent",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: managed / unmanaged (Implementation Type)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: mapping for (Type Mapping)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: parameter, result (액션·함수 파라미터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: projection (Projection BDEF)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: side effects",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: Standard Operation (create, update, delete)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: strict, strict(2)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: use (재사용)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: validation",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: with additional save / with unmanaged save",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: with draft",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: with managed instance filter",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: with privileged mode",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP BDL: 문법 규칙과 Pragma",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: %cid, %cid_ref (Content ID)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: ABAP EML 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: ABAP RAP 개요 (RAP Business Object)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: AUTHORITY-CHECK DISABLE BEGIN CONTEXT",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: BDEF Derived Type 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: Behavior Definition (BDEF) 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: Business Service (Service Definition, Service Binding)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: COMMIT ENTITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: CONVERT KEY",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: CREATE OBJECT ... FOR TESTING",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: GET PERMISSIONS",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: IN LOCAL MODE",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: MODIFY AUGMENTING ENTITY, ENTITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: MODIFY ENTITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: RAISE ENTITY EVENT",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: READ ENTITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: ROLLBACK ENTITIES",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: SET ENTITIES ... BLOCKED / UNBLOCKED",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: SET LOCKS",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: TYPE REQUEST FOR, TYPE RESPONSE FOR",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 19,
+   "mode": "light",
+   "cats": [
+    "rap",
+    "sel",
+    "sql"
+   ],
+   "entries": [
+    {
+     "name": "RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 구현 규칙 (RAP BO Contract)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 기타 성분 (%control, %data, %target, %param, %action ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 세이버 클래스 (CL_ABAP_BEHAVIOR_SAVER, CL_ABAP_BEHAVIOR_SAVER_FAILED)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 이벤트 핸들러 클래스 (CLASS ... FOR EVENTS OF, FOR ENTITY EVENT)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 핸들러 메서드 FOR DETERMINE, FOR VALIDATE",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 핸들러 메서드 FOR LOCK, FOR NUMBERING, FOR PRECHECK",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 핸들러 메서드 FOR MODIFY, FOR READ",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)",
+     "lvl": "심화"
+    },
+    {
+     "name": "RAP: 핸들러·세이버 메서드 안의 제한",
+     "lvl": "심화"
+    },
+    {
+     "name": "PARAMETER (옛 철자)",
+     "lvl": "심화"
+    },
+    {
+     "name": "PARAMETERS, ldb_options",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT-OPTIONS, ldb_options",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT-OPTIONS, NO DATABASE SELECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECTION-SCREEN DYNAMIC SELECTIONS",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECTION-SCREEN EXCLUDE",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECTION-SCREEN FIELD SELECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECTION-SCREEN, ldb_options (FOR NODE, ID)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECTION-SCREEN, VERSION",
+     "lvl": "심화"
+    },
+    {
+     "name": "&& (SQL 문자열 식)",
+     "lvl": "심화"
+    },
+    {
+     "name": "%_HINTS (DB 힌트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL Engine",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 공백 구분 목록 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 성능 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 쓰기: 대상 (target, 동적 테이블 이름)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 엄격 모드 (Strict Mode)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 옛 문법 개요 (짧은 형태·공백 목록·@ 없는 호스트 변수)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL 옛 호스트 변수 (@ 없음)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: CONNECTION (DB 연결 지정)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: LOB 핸들 (스트리밍·로케이터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: NULL 값",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: SQL 식 (sql_exp)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 작업 영역 규칙",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 조건 (sql_cond)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP SQL: 피연산자 (col, 리터럴, @dobj, @( ))",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP-Managed Database Objects",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP과 SAP HANA",
+     "lvl": "심화"
+    },
+    {
+     "name": "ADBC: CL_SQL_CONNECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "ADBC: CL_SQL_PREPARED_STATEMENT",
+     "lvl": "심화"
+    },
+    {
+     "name": "ADBC: CL_SQL_STATEMENT",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP (ABAP Managed Database Procedures)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP OPTIONS (READ-ONLY, CDS SESSION CLIENT)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP 매크로 ($ABAP.type, $ABAP.schema)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP 예외 클래스 (CX_AMDP_...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP 프로시저 구현 (procedure)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP 함수 구현 (테이블 함수, 스칼라 함수)",
+     "lvl": "심화"
+    },
+    {
+     "name": "AMDP: 클라이언트 처리와 DB 연결",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL DATABASE PROCEDURE",
+     "lvl": "심화"
+    },
+    {
+     "name": "CALL FUNCTION ... IN UPDATE TASK",
+     "lvl": "심화"
+    },
+    {
+     "name": "CASE (SQL 식)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CAST (SQL 식)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CDS DDIC 기반 뷰 이름으로 접근 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_ABAP_DBFEATURES",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_OSQL_REPLACE",
+     "lvl": "심화"
+    },
+    {
+     "name": "COALESCE (SQL)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Controlled SAP LUW (CL_ABAP_TX)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CX_SQL_EXCEPTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "Data Aging (SAP HANA)",
+     "lvl": "심화"
+    },
+    {
+     "name": "Database LUW (DB 커밋·롤백)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DB 연결 (Database Connections)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DB 잠금 (Database Lock)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ENDSELECT (SELECT 반복)",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXEC SQL ... PERFORMING",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXEC SQL: EXECUTE PROCEDURE, CONNECT",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "EXIT FROM SQL",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET node",
+     "lvl": "심화"
+    },
+    {
+     "name": "GROUP BY GROUPING SETS, GROUPING( )",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT, MODIFY dbtab FROM ( SELECT ... )",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT, UPDATE, MODIFY, DELETE dbtab 짧은 형태",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 20,
+   "mode": "light",
+   "cats": [
+    "sql",
+    "str",
+    "tcode"
+   ],
+   "entries": [
+    {
+     "name": "LDB 구성 요소 (구조·선택 화면·데이터베이스 프로그램)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LDB 부가 요소 (검색 도움말·동적 선택·필드 선택·선택 뷰)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LDB 사용 (실행 프로그램 연결, LDB_PROCESS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LDB 예제 (구조·선택 include·데이터베이스 프로그램)",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOOP AT dbtab",
+     "lvl": "심화"
+    },
+    {
+     "name": "METHOD ... BY DATABASE PROCEDURE / FUNCTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "MODIFY·DELETE dbtab, VERSION",
+     "lvl": "심화"
+    },
+    {
+     "name": "Native SQL 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "NODES",
+     "lvl": "심화"
+    },
+    {
+     "name": "Object Services (OS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "OS: Query Service",
+     "lvl": "심화"
+    },
+    {
+     "name": "OS: Transaction Service",
+     "lvl": "심화"
+    },
+    {
+     "name": "PERFORM ... ON COMMIT / ON ROLLBACK",
+     "lvl": "심화"
+    },
+    {
+     "name": "PUT",
+     "lvl": "심화"
+    },
+    {
+     "name": "READ TABLE dbtab",
+     "lvl": "심화"
+    },
+    {
+     "name": "REFRESH, FROM",
+     "lvl": "심화"
+    },
+    {
+     "name": "REJECT",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAP HANA 논리 스키마 (Logical Schema)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAP LUW",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAP 잠금 (ENQUEUE / DEQUEUE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT 절 구성 (mainquery_clauses)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, BYPASSING BUFFER",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, CLIENT SPECIFIED (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, EXTENDED RESULT",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, FROM (데이터 소스)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, FROM @itab",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, INDICATORS (NULL 표시자)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, INTO 대상 (@DATA, @FINAL, NEW)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, PRIVILEGED ACCESS",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, 대입 규칙 (결과 → ABAP 타입)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SELECT, 짧은 형태",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 경로 식 (\\_assoc)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 계층 (CDS 계층, HIERARCHY 생성기)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 산술식 (+ - * /)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 서브쿼리 (subquery_clauses)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 윈도 식 (OVER, ROW_NUMBER, RANK ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: IN (값 목록, 서브쿼리, 튜플)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: IN @range_tab (셀렉션 테이블)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: LIKE ... ESCAPE",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: 동적 조건 (cond_syntax)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 조건: 비교 연산자, ALL / ANY / SOME",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 타임스탬프·시간대 함수 (UTCL_, TSTMP_, ABAP_USER_TIMEZONE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SQL 파라미터 전달 (CDS 입력 파라미터)",
+     "lvl": "심화"
+    },
+    {
+     "name": "UNION, INTERSECT, EXCEPT",
+     "lvl": "심화"
+    },
+    {
+     "name": "UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)",
+     "lvl": "심화"
+    },
+    {
+     "name": "UPDATE dbtab, SET INDICATORS",
+     "lvl": "심화"
+    },
+    {
+     "name": "UPDATE dbtab, SET 식 (col = f, col = col + f)",
+     "lvl": "심화"
+    },
+    {
+     "name": "UPDATE·DELETE, CLIENT SPECIFIED (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "UUID( ) (SQL)",
+     "lvl": "심화"
+    },
+    {
+     "name": "WITH, ASSOCIATIONS (CTE 연관)",
+     "lvl": "심화"
+    },
+    {
+     "name": "WITH, HIERARCHY (CTE 계층)",
+     "lvl": "심화"
+    },
+    {
+     "name": "격리 수준 (Isolation Level)",
+     "lvl": "심화"
+    },
+    {
+     "name": "논리적 데이터베이스 (LDB) 개요",
+     "lvl": "심화"
+    },
+    {
+     "name": "업데이트 중 금지 문장과 권한 검사",
+     "lvl": "심화"
+    },
+    {
+     "name": "테이블 버퍼링 (Table Buffering)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_ABAP_CODEPAGE (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "FIND, REPLACE REGEX posix (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "POSIX 정규식 문법 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "REPLACE substring WITH (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SEARCH",
+     "lvl": "심화"
+    },
+    {
+     "name": "문자열 함수 regex 인수 (옛)",
+     "lvl": "심화"
+    },
+    {
+     "name": "/IWFND/ERROR_LOG",
+     "lvl": "심화"
+    },
+    {
+     "name": "/IWFND/MAINT_SERVICE",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAPDOCU",
+     "lvl": "심화"
+    },
+    {
+     "name": "AL11",
+     "lvl": "심화"
+    },
+    {
+     "name": "ATC",
+     "lvl": "심화"
+    },
+    {
+     "name": "BD87",
+     "lvl": "심화"
+    },
+    {
+     "name": "CG3Y",
+     "lvl": "심화"
+    },
+    {
+     "name": "CG3Z",
+     "lvl": "심화"
+    },
+    {
+     "name": "CMOD",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 21,
+   "mode": "light",
+   "cats": [
+    "tcode",
+    "test"
+   ],
+   "entries": [
+    {
+     "name": "PFCG",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAAB",
+     "lvl": "심화"
+    },
+    {
+     "name": "SAT",
+     "lvl": "심화"
+    },
+    {
+     "name": "SBWP",
+     "lvl": "심화"
+    },
+    {
+     "name": "SCDO",
+     "lvl": "심화"
+    },
+    {
+     "name": "SCI",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE01",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE03",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE09",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE10",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE11",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE14",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE16",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE18",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE19",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE20",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE21",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE24",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE36",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE37",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE38",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE41",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE51",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE61",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE71",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE80",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE91",
+     "lvl": "심화"
+    },
+    {
+     "name": "SE93",
+     "lvl": "심화"
+    },
+    {
+     "name": "SEGW",
+     "lvl": "심화"
+    },
+    {
+     "name": "SFP",
+     "lvl": "심화"
+    },
+    {
+     "name": "SHDB",
+     "lvl": "심화"
+    },
+    {
+     "name": "SICF",
+     "lvl": "심화"
+    },
+    {
+     "name": "SLG0",
+     "lvl": "심화"
+    },
+    {
+     "name": "SLG1",
+     "lvl": "심화"
+    },
+    {
+     "name": "SLIN",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM04",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM12",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM13",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM21",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM30",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM34",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM35",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM36",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM37",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM50",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM58",
+     "lvl": "심화"
+    },
+    {
+     "name": "SM59",
+     "lvl": "심화"
+    },
+    {
+     "name": "SMARTFORMS",
+     "lvl": "심화"
+    },
+    {
+     "name": "SMOD",
+     "lvl": "심화"
+    },
+    {
+     "name": "SNOTE",
+     "lvl": "심화"
+    },
+    {
+     "name": "SNRO",
+     "lvl": "심화"
+    },
+    {
+     "name": "SO10",
+     "lvl": "심화"
+    },
+    {
+     "name": "SOAMANAGER",
+     "lvl": "심화"
+    },
+    {
+     "name": "SOST",
+     "lvl": "심화"
+    },
+    {
+     "name": "SP01",
+     "lvl": "심화"
+    },
+    {
+     "name": "SP02",
+     "lvl": "심화"
+    },
+    {
+     "name": "SPAD",
+     "lvl": "심화"
+    },
+    {
+     "name": "SPAU",
+     "lvl": "심화"
+    },
+    {
+     "name": "SPDD",
+     "lvl": "심화"
+    },
+    {
+     "name": "SPRO",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST01",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST05",
+     "lvl": "심화"
+    },
+    {
+     "name": "ST22",
+     "lvl": "심화"
+    },
+    {
+     "name": "STMS",
+     "lvl": "심화"
+    },
+    {
+     "name": "SU01",
+     "lvl": "심화"
+    },
+    {
+     "name": "SU21",
+     "lvl": "심화"
+    },
+    {
+     "name": "SU24",
+     "lvl": "심화"
+    },
+    {
+     "name": "SU3",
+     "lvl": "심화"
+    },
+    {
+     "name": "SU53",
+     "lvl": "심화"
+    },
+    {
+     "name": "SUIM",
+     "lvl": "심화"
+    },
+    {
+     "name": "WE02",
+     "lvl": "심화"
+    },
+    {
+     "name": "ABAP Unit (단위 테스트)",
+     "lvl": "심화"
+    },
+    {
+     "name": "ASSERT",
+     "lvl": "심화"
+    },
+    {
+     "name": "BREAK-POINT",
+     "lvl": "심화"
+    },
+    {
+     "name": "CL_ABAP_RUNTIME (실행 시간 측정 객체)",
+     "lvl": "심화"
+    },
+    {
+     "name": "CLASS ... FOR TESTING (테스트 클래스)",
+     "lvl": "심화"
+    },
+    {
+     "name": "DELETE TEXTPOOL (내부용)",
+     "lvl": "심화"
+    },
+    {
+     "name": "EDITOR-CALL",
+     "lvl": "심화"
+    },
+    {
+     "name": "EDITOR-CALL FOR itab",
+     "lvl": "심화"
+    },
+    {
+     "name": "GENERATE SUBROUTINE POOL",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "id": 22,
+   "mode": "light",
+   "cats": [
+    "test",
+    "txt"
+   ],
+   "entries": [
+    {
+     "name": "GENERATE SUBROUTINE POOL, error_handling",
+     "lvl": "심화"
+    },
+    {
+     "name": "GET RUN TIME",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT REPORT",
+     "lvl": "심화"
+    },
+    {
+     "name": "INSERT REPORT, UNICODE ENABLING",
+     "lvl": "심화"
+    },
+    {
+     "name": "INTERFACES ... PARTIALLY IMPLEMENTED",
+     "lvl": "심화"
+    },
+    {
+     "name": "LOG-POINT",
+     "lvl": "심화"
+    },
+    {
+     "name": "METHODS, FOR TESTING",
+     "lvl": "심화"
+    },
+    {
+     "name": "READ REPORT",
+     "lvl": "심화"
+    },
+    {
+     "name": "RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SCAN (내부용, ABAP 소스 토큰 분해)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET EXTENDED CHECK",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET RUN TIME ANALYZER",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET RUN TIME CLOCK",
+     "lvl": "심화"
+    },
+    {
+     "name": "SYNTAX-CHECK",
+     "lvl": "심화"
+    },
+    {
+     "name": "TEST-INJECTION",
+     "lvl": "심화"
+    },
+    {
+     "name": "TEST-SEAM",
+     "lvl": "심화"
+    },
+    {
+     "name": "내부용 소스 코드 문장 (GENERATE REPORT, LOAD REPORT, DELETE REPORT, SYNTAX-CHECK FOR PROGRAM)",
+     "lvl": "심화"
+    },
+    {
+     "name": "내부용 테스트 문장 (TRACE-ENTRY, SYNTAX-TRACE, VERIFICATION-MESSAGE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "내부용 화면 문장 (EXPORT/IMPORT/DELETE/GENERATE DYNPRO, SYNTAX-CHECK FOR DYNPRO)",
+     "lvl": "심화"
+    },
+    {
+     "name": "동적 파라미터 표 (PARAMETER-TABLE, EXCEPTION-TABLE)",
+     "lvl": "심화"
+    },
+    {
+     "name": "동적 프로그램 개발 (소스·텍스트 요소·화면 만들기)",
+     "lvl": "심화"
+    },
+    {
+     "name": "체크포인트 (ASSERT, BREAK-POINT, LOG-POINT, SAAB)",
+     "lvl": "심화"
+    },
+    {
+     "name": "테스트 관계 (\"! @testing)",
+     "lvl": "심화"
+    },
+    {
+     "name": "테스트 심 (TEST-SEAM 활용 예)",
+     "lvl": "심화"
+    },
+    {
+     "name": "피연산자 지정 방법 (정적·괄호 동적)",
+     "lvl": "심화"
+    },
+    {
+     "name": "SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)",
+     "lvl": "심화"
+    }
+   ],
+   "status": ""
+  }
+ ]
+}
