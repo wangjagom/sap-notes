@@ -595,7 +595,7 @@ function drawTop(){
  const notes=!$('notes').hidden;
  $('seg').innerHTML=GROUPS.map(g=>{const l=inG(g);return `<button data-g="${esc(g)}" aria-pressed="${!notes&&base.g===g}">${esc(g)}<small>${l.filter(q=>solved.includes(q.id)).length}/${l.length}</small></button>`}).join('')+`<button data-g="notes" aria-pressed="${notes}">노트 정리</button>`;
  $('wipe').hidden=!solved.length;$('wipe').textContent=wipe?'한 번 더 누르면 삭제':'기록 지우기';
- /* 스테이지 줄: 칸 하나가 스테이지 하나. 파란 칸은 통과, 굵은 칸은 지금, 옅은 칸은 아직 잠김 */
+ /* 스테이지 줄: 칸 하나가 스테이지 하나. 파란 칸은 통과, 굵은 칸은 지금, 옅은 칸은 아직 안 푼 스테이지 */
  const l=inG(base.g),i=l.indexOf(base),ok=solved.includes(base.id);
  $('stage').innerHTML=`<div class="st-top"><span class="st-no">스테이지 ${i+1}<small> / ${l.length}</small></span><b>${esc(base.name)}</b>${ok?'<span class="chip">통과</span>':''}</div>`
   +`<div class="sgs">${l.map((q,j)=>{const open=isOpen(q),sv=solved.includes(q.id);
@@ -606,8 +606,8 @@ function drawTop(){
   a.classList.toggle('locked',!open);a.setAttribute('aria-disabled',!open);
   a.textContent=open?a.dataset.t:`${q.g} 스테이지 ${n}에서 열립니다`});
 }
-/* 스테이지: 챕터 첫 문제이거나, 바로 앞 스테이지를 풀었거나, 이미 푼 문제만 열린다 */
-function isOpen(q){const l=inG(q.g),i=l.indexOf(q);return i===0||solved.includes(q.id)||solved.includes(l[i-1].id)}
+/* 스테이지: 풀지 않아도 모든 스테이지를 열어 둔다 */
+function isOpen(q){return true}
 function frontier(g){const l=inG(g);return l.find(q=>!solved.includes(q.id))||l[0]}
 function drawCode(){
  $('sit').innerHTML=sents(edited||!cur.d?situ():cur.d);
@@ -679,7 +679,7 @@ function drawFoot(){
  }
  let b,t,ic;
  const l=inG(base.g),last=l.indexOf(base)===l.length-1;
- if(state==='good'){ic='✓';b='정답';t=(isC()?'아래 설명으로 이유를 한 번 더 확인해 보세요.':`${sol.length}단계를 모두 맞혔습니다.`)+(edited?'':last?` ${base.g} 스테이지를 모두 마쳤습니다.`:' 다음 스테이지가 열렸습니다.')}
+ if(state==='good'){ic='✓';b='정답';t=(isC()?'아래 설명으로 이유를 한 번 더 확인해 보세요.':`${sol.length}단계를 모두 맞혔습니다.`)+(edited?'':last?` ${base.g} 스테이지를 모두 마쳤습니다.`:' 다음 스테이지로 넘어가 보세요.')}
  else if(state==='shown'){ic='!';b=isC()?'정답을 표시했습니다':'정답 순서를 표시했습니다';t='이유를 읽고 다시 풀어 보세요. 맞힌 문제로는 기록되지 않습니다.'}
  else if(isC()){ic='✕';b='오답';t='파란색으로 표시한 보기가 정답입니다.'}
  else{const n=sol.filter((s,i)=>ans[i]===s.k).length,extra=ans.filter(k=>!sol.some(s=>s.k===k)).length;
