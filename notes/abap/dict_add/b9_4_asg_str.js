@@ -3,9 +3,9 @@
 {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
-["ASSIGN, 옛 casting (TYPE, DECIMALS)","abapassign_casting_obsolete.htm","asg",1,"ASSIGN에서 CASTING 없이 TYPE이나 DECIMALS만 써서 메모리 영역을 다른 타입으로 해석하던 옛 형태예요. 클래스 안에서는 금지고, INCREMENT나 RANGE와 같이 못 써요. TYPE 뒤에는 타입을 나타내는 한 글자(C, D, F, I, N, P, T, X, b, s)를 담은 문자형 변수를 써요.","DATA lv_type TYPE c LENGTH 1 VALUE 'I'.\nASSIGN lv_x TO <fs> TYPE lv_type.\nASSIGN lv_p TO <fs> DECIMALS 2.","ASSIGN lv_x TO <fs> CASTING TYPE i.\nASSIGN lv_p TO <fs> CASTING DECIMALS 2."],
-["ASSIGN TABLE FIELD","abapassign_table_field.htm","asg",1,"이름을 문자형 변수에 담아 필드 심볼에 연결하는 동적 ASSIGN의 옛 변형이에요. 현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역 안에서 그 이름을 찾아요. 이름은 대문자로 써야 해요. 클래스 밖에서만 되고 casting_spec, range_spec은 같이 못 써요.","TABLES scarr.\nDATA lv_name TYPE c LENGTH 20 VALUE 'SCARR-CARRID'.\nASSIGN TABLE FIELD (lv_name) TO <fs>.","ASSIGN COMPONENT 'CARRID' OF STRUCTURE ls_scarr TO <fs>. 또는 ASSIGN (lv_name) TO <fs>. (동적 지정)"],
-["CLEAR, WITH NULL","abapclear_with_null.htm","asg",1,"데이터 오브젝트의 모든 바이트를 16진수 0으로 채우는 옛 CLEAR예요. 평평한(flat) 오브젝트여야 하고 ABAP Objects에서는 금지예요. 바이트형 오브젝트에만 쓰라는 뜻이라서 더 안전한 CLEAR WITH val로 바꿔요.","CLEAR lv_f WITH NULL.","CONSTANTS gc_hex TYPE x LENGTH 1 VALUE IS INITIAL.\nCLEAR lv_f WITH gc_hex."],
+["ASSIGN, 옛 casting (TYPE, DECIMALS)","abapassign_casting_obsolete.htm","asg",1,"ASSIGN에서 CASTING 없이 TYPE이나 DECIMALS만 써서 메모리 영역을 다른 타입으로 해석하던 옛 형태예요. 클래스 안에서는 금지고, INCREMENT나 RANGE와 같이 못 써요. TYPE 뒤에는 타입을 나타내는 한 글자(C, D, F, I, N, P, T, X, b, s)를 담은 문자형 변수를 써요.","DATA gv_type TYPE c LENGTH 1 VALUE 'I'.\nASSIGN gv_x TO <fs> TYPE gv_type.\nASSIGN gv_p TO <fs> DECIMALS 2.","ASSIGN gv_x TO <fs> CASTING TYPE i.\nASSIGN gv_p TO <fs> CASTING DECIMALS 2."],
+["ASSIGN TABLE FIELD","abapassign_table_field.htm","asg",1,"이름을 문자형 변수에 담아 필드 심볼에 연결하는 동적 ASSIGN의 옛 변형이에요. 현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역 안에서 그 이름을 찾아요. 이름은 대문자로 써야 해요. 클래스 밖에서만 되고 casting_spec, range_spec은 같이 못 써요.","TABLES scarr.\nDATA gv_name TYPE c LENGTH 20 VALUE 'SCARR-CARRID'.\nASSIGN TABLE FIELD (gv_name) TO <fs>.","ASSIGN COMPONENT 'CARRID' OF STRUCTURE gs_scarr TO <fs>. 또는 ASSIGN (gv_name) TO <fs>. (동적 지정)"],
+["CLEAR, WITH NULL","abapclear_with_null.htm","asg",1,"데이터 오브젝트의 모든 바이트를 16진수 0으로 채우는 옛 CLEAR예요. 평평한(flat) 오브젝트여야 하고 ABAP Objects에서는 금지예요. 바이트형 오브젝트에만 쓰라는 뜻이라서 더 안전한 CLEAR WITH val로 바꿔요.","CLEAR gv_f WITH NULL.","CONSTANTS gc_hex TYPE x LENGTH 1 VALUE IS INITIAL.\nCLEAR gv_f WITH gc_hex."],
 ["REPLACE substring WITH (옛)","abapreplace_obsolete.htm","str",1,"문자열이나 바이트열 dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꾸던 옛 REPLACE예요. 지금은 REPLACE SECTION이나 REPLACE ... OF ... IN 변형이 대신해요.","DATA lv_text TYPE string VALUE 'I know You know'.\nREPLACE 'know' WITH 'knew' INTO lv_text.","REPLACE FIRST OCCURRENCE OF 'know' IN lv_text WITH 'knew'. 또는 lv_text = replace( val = lv_text sub = 'know' with = 'knew' occ = 1 )."],
 ["POSIX 정규식 문법 (옛)","abenregular_expressions_obsolete.htm","str",1,"FIND와 REPLACE의 옛 REGEX 변형, 문자열 함수의 옛 regex 인수, CL_ABAP_REGEX의 CREATE_POSIX와 CL_ABAP_MATCHER에서 쓰는 확장 POSIX 문법이에요. 옛 방식이라 문법 검사 경고가 나고 프라그마 ##regex_posix로 감출 수 있어요. 더 강력하고 대체로 빠른 PCRE로 옮기라고 권해요.","FIND ALL OCCURRENCES OF REGEX 'd*od*' IN 'doobedoddoo'\n  RESULTS DATA(lt_result) ##regex_posix.","PCRE 문법 정규식을 써요: FIND ALL OCCURRENCES OF PCRE '\\d+' IN lv_text ..."],
 ["FIND, REPLACE REGEX posix (옛)","abapfind_replace_regex_obs.htm","str",1,"FIND와 REPLACE에서 REGEX 뒤에 참조 변수 대신 POSIX 정규식 문자열을 직접 쓰는 변형이에요. 결과는 가장 왼쪽 중 가장 긴 부분을 고르는 leftmost-longest 규칙으로 정해요.","FIND REGEX 'a.|[ab]+|b.*' IN lv_text ##regex_posix.","FIND PCRE '...' IN lv_text. 또는 FIND REGEX lo_regex IN ... (참조 변수)"],
@@ -15,29 +15,50 @@ D.push(
 
 Object.assign(DETAIL, {
 "ASSIGN, 옛 casting (TYPE, DECIMALS)": {
-  src: ["abenassign_obsolete.htm"],
-  h: H9,
-  g: [["옛 casting 옵션", [
-    ["... TYPE name", "name은 한 글자 문자형 변수예요. 대소문자를 구분하는 C, D, F, I, N, P, T, X, b, s 중 하나가 들어 있어야 해요. 필드 심볼이 완전히 또는 부분 타입이 정해져 있으면 그 타입과 이 문자가 맞아야 하고 메모리 영역은 필드 심볼 타입으로 해석돼요. 완전 generic이면 메모리 영역을 이 문자의 ABAP 타입으로 해석해요.", "ASSIGN ... CASTING TYPE type"],
-    ["... [TYPE name] DECIMALS dec", "p 타입으로 해석할 때 소수 자리를 정해요.", "ASSIGN ... CASTING DECIMALS dec"]
-  ], H9]],
-  n: ["이 옛 형태에서는 ELSE UNASSIGN을 같이 쓸 수 없어요.", "내장 타입 b, s를 한 글자로 쓰는 것은 문장에서는 원래 쓸 수 없는 이름인데, 이 옛 변형에서만 가능한 예외예요.", "필드 심볼은 FIELD-SYMBOLS의 STRUCTURE 옵션으로 타입 지정할 수도 있었지만 그것도 옛 방식이에요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 casting 옵션", [
+      ["... TYPE name", "name은 한 글자 문자형 변수예요. 대소문자를 구분하는 C, D, F, I, N, P, T, X, b, s 중 하나가 들어 있어야 해요. 필드 심볼이 완전히 또는 부분 타입이 정해져 있으면 그 타입과 이 문자가 맞아야 하고 메모리 영역은 필드 심볼 타입으로 해석돼요. 완전 generic이면 메모리 영역을 이 문자의 ABAP 타입으로 해석해요.", "ASSIGN ... CASTING TYPE type"],
+      ["... [TYPE name] DECIMALS dec", "p 타입으로 해석할 때 소수 자리를 정해요.", "ASSIGN ... CASTING DECIMALS dec"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "이 옛 형태에서는 ELSE UNASSIGN을 같이 쓸 수 없어요.",
+    "내장 타입 b, s를 한 글자로 쓰는 것은 문장에서는 원래 쓸 수 없는 이름인데, 이 옛 변형에서만 가능한 예외예요.",
+    "필드 심볼은 FIELD-SYMBOLS의 STRUCTURE 옵션으로 타입 지정할 수도 있었지만 그것도 옛 방식이에요."
+  ],
+  src: [
+    "abenassign_obsolete.htm"
+  ]
 },
 "ASSIGN TABLE FIELD": {
-  src: [],
-  h: H9,
-  g: [["ASSIGN TABLE FIELD (name) TO <fs>", [
-    ["이름 검색 범위", "현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역이에요. name은 대문자여야 해요.", "ASSIGN COMPONENT ... OF STRUCTURE 또는 동적 ASSIGN"],
-    ["제한", "클래스 안에서는 안 돼요. casting_spec, range_spec을 쓸 수 없고, 인라인 선언 FIELD-SYMBOL( )과 ELSE UNASSIGN도 쓸 수 없어요.", ""]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["ASSIGN TABLE FIELD (name) TO <fs>", [
+      ["이름 검색 범위", "현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역이에요. name은 대문자여야 해요.", "ASSIGN COMPONENT ... OF STRUCTURE 또는 동적 ASSIGN"],
+      ["제한", "클래스 안에서는 안 돼요. casting_spec, range_spec을 쓸 수 없고, 인라인 선언 FIELD-SYMBOL( )과 ELSE UNASSIGN도 쓸 수 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "CLEAR, WITH NULL": {
-  src: [],
-  h: H9,
-  g: [["CLEAR dobj WITH NULL", [
-    ["CLEAR dobj WITH NULL.", "dobj의 모든 바이트를 16진수 0으로 바꿔요. dobj는 평평해야 해요. ABAP Objects에서는 금지예요.", "CLEAR dobj WITH hex. (hex는 값이 초기인 x 상수)"]
-  ], H9]],
-  n: ["바이트형 데이터 오브젝트에만 쓰고, 그 외에는 CLEAR WITH val로 대체해야 안전해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CLEAR dobj WITH NULL", [
+      ["CLEAR dobj WITH NULL.", "dobj의 모든 바이트를 16진수 0으로 바꿔요. dobj는 평평해야 해요. ABAP Objects에서는 금지예요.", "CLEAR dobj WITH hex. (hex는 값이 초기인 x 상수)"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "바이트형 데이터 오브젝트에만 쓰고, 그 외에는 CLEAR WITH val로 대체해야 안전해요."
+  ],
+  src: [
+
+  ]
 },
 "REPLACE substring WITH (옛)": {
   src: [],

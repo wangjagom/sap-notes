@@ -518,7 +518,7 @@ const D = [
 ["DATA","abapdata.htm","d",0,"값을 담는 변수를 만들어요. 변수마다 타입(담을 값의 종류)을 함께 정해요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gs_flight TYPE sflight.\nDATA gt_flight TYPE STANDARD TABLE OF sflight.","값을 넣는 자리에서 DATA(gv_count) = 0.처럼 바로 선언하는 형태도 있어요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["DATA BEGIN OF","abapdata_struc.htm","d",0,"구조체 변수를 TYPES 없이 바로 만들어요.","DATA: BEGIN OF gs_key,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF gs_key.\n\ngs_key-carrid = 'LH'.\ngs_key-connid = '0400'.",""],
 ["DATA, COMMON PART","abapdata_common.htm","d",1,"여러 프로그램이 같이 쓰는 데이터 영역을 만들던 옛 형태예요.","","클래스의 정적 속성"],
-["DATA, OCCURS","abapdata_occurs.htm","it",1,"헤더 라인이 달린 인터널 테이블을 만들던 옛 형태예요.","DATA lt_flight TYPE sflight OCCURS 0 WITH HEADER LINE.","DATA lt_flight TYPE STANDARD TABLE OF sflight WITH EMPTY KEY."],
+["DATA, OCCURS","abapdata_occurs.htm","it",1,"헤더 라인이 달린 인터널 테이블을 만들던 옛 형태예요.","DATA gt_flight TYPE sflight OCCURS 0 WITH HEADER LINE.","DATA gt_flight TYPE STANDARD TABLE OF sflight WITH EMPTY KEY."],
 ["DEFINE","abapdefine.htm","prog",0,"매크로(코드 조각에 이름 붙이기)를 정의해요. 디버깅이 어려워서 가이드라인은 쓰지 말라고 권해요.","","메서드"],
 ["DELETE dbtab","abapdelete_dbtab.htm","sql",0,"DB 테이블에서 줄을 지워요. 조건으로 여러 줄, 또는 구조체의 키로 한 줄을 지워요.","DATA gs_book   TYPE zbook_copy.   \" zbook_copy는 예시 Z 테이블이에요\nDATA gv_carrid TYPE s_carr_id VALUE 'LH'.\n\nDELETE FROM zbook_copy WHERE carrid = @gv_carrid.\nDELETE zbook_copy FROM @gs_book.",""],
 ["DELETE DATASET","abapdelete_dataset.htm","file",0,"애플리케이션 서버의 파일을 지워요.","DELETE DATASET gv_file.",""],
@@ -652,7 +652,7 @@ const D = [
 ["READ TABLE itab","abapread_table.htm","it",0,"인터널 테이블(메모리 안의 여러 줄 데이터)에서 조건에 맞는 줄 하나를 읽어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\nSELECT * FROM sflight INTO TABLE @gt_flight.\nREAD TABLE gt_flight INTO gs_flight WITH KEY carrid = 'LH' connid = '0400'.\nIF sy-subrc = 0.\n  WRITE gs_flight-price.\nENDIF.","테이블 식 gt_flight[ carrid = 'LH' ]도 많이 써요. 아래 구·신 비교와 [[line_exists( )]]를 봐요."],
 ["READ TEXTPOOL","abapread_textpool.htm","txt",0,"프로그램의 텍스트 요소를 읽어요.","",""],
 ["RECEIVE","abapreceive.htm","ext",0,"비동기 RFC(STARTING NEW TASK)의 결과를 받아요.","",""],
-["REFRESH","abaprefresh_itab.htm","it",1,"인터널 테이블을 비우던 옛 명령이에요.","REFRESH lt_flight.","CLEAR lt_flight."],
+["REFRESH","abaprefresh_itab.htm","it",1,"인터널 테이블을 비우던 옛 명령이에요.","REFRESH gt_flight.","CLEAR gt_flight."],
 ["REFRESH CONTROL","abaprefresh_control.htm","dyn",0,"테이블 컨트롤 같은 화면 컨트롤을 초기 상태로 되돌려요.","",""],
 ["REFRESH, FROM","abaprefresh_obsolete.htm","sql",1,"DB 테이블로 인터널 테이블을 채우던 옛 형태예요.","","SELECT ... INTO TABLE"],
 ["REJECT","abapreject.htm","sql",1,"논리 DB 처리에서 쓰던 옛 명령이에요.","",""],
@@ -722,7 +722,7 @@ const D = [
 ["STATICS","abapstatics.htm","d",0,"메서드나 함수 안의 변수예요. 호출이 끝나도 값이 유지돼요.","STATICS sv_calls TYPE i.",""],
 ["STOP","abapstop.htm","call",0,"셀렉션 이벤트 처리를 멈추고 END-OF-SELECTION으로 넘어가요.","",""],
 ["SUBMIT","abapsubmit.htm","call",0,"다른 실행 프로그램을 실행해요. 셀렉션 값을 넘기고, AND RETURN을 붙이면 끝난 뒤 돌아와요.","SUBMIT zflight_list WITH pa_carr = 'LH' AND RETURN.",""],
-["SUBTRACT","abapsubtract_multiply_divide.htm","asg",1,"변수에서 값을 빼는 옛 명령이에요.","SUBTRACT 1 FROM lv_count.","lv_count -= 1."],
+["SUBTRACT","abapsubtract_multiply_divide.htm","asg",1,"변수에서 값을 빼는 옛 명령이에요.","SUBTRACT 1 FROM gv_count.","gv_count -= 1."],
 ["SUBTRACT-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 빼는 옛 명령이에요.","","필드마다 - 연산"],
 ["SUM","abapsum.htm","it",0,"LOOP 안의 AT 블록에서 숫자 필드의 합계를 구해요.","AT END OF carrid.\n  SUM.\n  WRITE: / gs_flight-carrid, gs_flight-paymentsum.\nENDAT.",""],
 ["SUMMARY","abapsummary.htm","list",1,"리스트 출력 형식 옛 명령이에요.","","FORMAT"],
@@ -17842,6 +17842,41 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 26: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["헤더 라인 (Header Line), 세부","abenitab_header_line.htm","it",1,"헤더 라인 (Header Line)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["인터널 테이블 문장의 짧은 형태 (헤더 라인), 세부","abenitab_short_forms.htm","it",1,"인터널 테이블 문장의 짧은 형태 (헤더 라인)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["EDITOR-CALL FOR itab, 세부","abapeditor-call_for_itab.htm","test",1,"EDITOR-CALL FOR itab의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"헤더 라인 (Header Line), 세부": {
+  lvl: "심화", pre: ["헤더 라인 (Header Line)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "함정: 헤더 라인 있는 TABLES 매개변수를 CLEAR itab.로 비우면 헤더 라인만 비워져요. 본체는 CLEAR itab[].로 비워요.", ""],
+      ["주의 2", "READ TABLE itab INTO itab 같은 암묵적 짧은 형태를 명시적으로 완성한 것도 피해야 할 헤더 라인 사용이에요. 헤더 라인이 불가피하더라도(선택 테이블, TABLES 매개변수) 별도 작업 영역을 써요.", ""],
+      ["주의 3", "수업 코드에서 OCCURS, HEADER LINE, RANGES, TABLES 매개변수는 아직 자주 보여요. 읽을 줄은 알아 둬요.", ""]
+    ]]
+  ]
+},
+"인터널 테이블 문장의 짧은 형태 (헤더 라인), 세부": {
+  lvl: "심화", pre: ["인터널 테이블 문장의 짧은 형태 (헤더 라인)"],
+  g: [
+    ["암묵적으로 붙는 헤더 라인 (이어서)", [
+      ["DELETE TABLE itab.", "헤더 라인의 값을 키로 줄을 지워요.", "DELETE TABLE itab FROM wa."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ]
+},
+"EDITOR-CALL FOR itab, 세부": {
+  lvl: "심화", pre: ["EDITOR-CALL FOR itab"],
+  g: [
+    ["옵션과 sy-subrc (이어서)", [
+      ["sy-subrc 4", "저장 기능으로 끝내지 않았어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -27646,8 +27681,8 @@ D.push(
 ["CLASS ... DEFINITION LOAD, INTERFACE ... LOAD","abapclass_interface_load.htm","oo",1,"전역 클래스·인터페이스를 미리 로드하라고 컴파일러에 알리던 옛 문장이에요. 지금 ABAP 컴파일러는 이 문장을 무시해요. 클래스나 인터페이스는 컴포넌트에 처음 접근할 때 자동으로 로드돼요.","CLASS cl_gui_cfw DEFINITION LOAD.\nINTERFACE if_ixml_node LOAD.","그냥 지워요. 상호 참조 때문에 필요한 경우는 CLASS ... DEFINITION DEFERRED를 써요."],
 ["인터페이스 작업 영역 (옛)","abeninterface_areas_obsolete.htm","d",1,"프로그램 그룹마다 하나만 만들어져서 주 프로그램과 거기서 로드한 프로그램이 함께 쓰는 전역 작업 영역이에요(TABLES, NODES, DATA ... COMMON PART). 프로그램 그룹이 사용자 동작·필드 값에 따라 달라질 수 있어서 오류가 나기 쉬워요. 지금도 쓸 수 있는 건 TABLES로 선언한 테이블 작업 영역뿐이고, COMMON PART와 TABLES *는 완전히 옛 방식이에요. NODES는 논리적 데이터베이스를 쓰지 않으면 필요 없어요.","TABLES scarr.            \" 테이블 작업 영역 (인터페이스 작업 영역)\nSELECT SINGLE * FROM scarr.   \" 옛 짧은 SELECT가 scarr에 읽어 와요","DATA ls_scarr TYPE scarr. 처럼 직접 선언한 구조와 SELECT SINGLE ... INTO @ls_scarr를 써요. 선택 화면 때문에 TABLES가 필요한 옛 보고서는 읽을 줄만 알아 둬요."],
 ["TYPES, DATA ... TABLE LINE","abaptable_line.htm","it",1,"기본 키를 정할 때 의사 컴포넌트 table_line 대신 TABLE LINE이라고 쓰던 옛 표기예요. 클래스 밖에서만 가능하고 컴파일러가 오류로 취급해도 좋을 호환용이에요.","TYPES ty_itab TYPE SORTED TABLE OF i WITH UNIQUE KEY TABLE LINE.","TYPES ty_itab TYPE SORTED TABLE OF i WITH UNIQUE KEY table_line."],
-["헤더 라인 (Header Line)","abenitab_header_line.htm","it",1,"인터널 테이블 이름이 하나인데 데이터 오브젝트가 둘인 구조예요. 테이블 본체(table body)와, 같은 이름의 줄 하나짜리 작업 영역인 헤더 라인이 함께 있어요. 많은 옛 문장이 작업 영역을 안 쓰면 헤더 라인을 암묵적으로 써요. 클래스 안에서는 못 쓰고, 구조체 컴포넌트나 다른 테이블의 줄로도 못 써요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\n\nitab-carrid = 'LH'.\nAPPEND itab.            \" 헤더 라인을 테이블 본체에 추가\nCLEAR itab[].           \" []가 있어야 본체가 비워져요\nLOOP AT itab.\n  WRITE: / itab-carrid.\nENDLOOP.","DATA lt_scarr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\nDATA ls_scarr TYPE scarr.\nAPPEND ls_scarr TO lt_scarr.\nCLEAR lt_scarr.\nLOOP AT lt_scarr INTO ls_scarr. ... ENDLOOP."],
-["DATA BEGIN OF ... OCCURS","abapdata_begin_of_occurs.htm","it",1,"DATA BEGIN OF itab OCCURS n. ... DATA END OF itab. 로 구조체 줄 타입과 헤더 라인이 있는 표준 테이블을 한 번에 선언하던 가장 옛날 방식이에요. n은 처음 메모리 요구량이고 숫자 리터럴이나 상수여야 해요. 클래스 안에서는 금지고, 이 변형에서는 헤더 라인 생성을 끌 수 없어요.","DATA: BEGIN OF itab OCCURS 0,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF itab.\nitab-carrid = 'LH'.\nAPPEND itab.","DATA: BEGIN OF ls_row,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF ls_row.\nDATA lt_itab LIKE TABLE OF ls_row.\n* 또는 TYPES로 줄 타입을 만들고 TYPE STANDARD TABLE OF ... WITH EMPTY KEY"],
+["헤더 라인 (Header Line)","abenitab_header_line.htm","it",1,"인터널 테이블 이름이 하나인데 데이터 오브젝트가 둘인 구조예요. 테이블 본체(table body)와, 같은 이름의 줄 하나짜리 작업 영역인 헤더 라인이 함께 있어요. 많은 옛 문장이 작업 영역을 안 쓰면 헤더 라인을 암묵적으로 써요. 클래스 안에서는 못 쓰고, 구조체 컴포넌트나 다른 테이블의 줄로도 못 써요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\n\nitab-carrid = 'LH'.\nAPPEND itab.            \" 헤더 라인을 테이블 본체에 추가\nCLEAR itab[].           \" []가 있어야 본체가 비워져요\nLOOP AT itab.\n  WRITE: / itab-carrid.\nENDLOOP.","DATA gt_scarr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\nDATA gs_scarr TYPE scarr.\nAPPEND gs_scarr TO gt_scarr.\nCLEAR gt_scarr.\nLOOP AT gt_scarr INTO gs_scarr. ... ENDLOOP."],
+["DATA BEGIN OF ... OCCURS","abapdata_begin_of_occurs.htm","it",1,"DATA BEGIN OF itab OCCURS n. ... DATA END OF itab. 로 구조체 줄 타입과 헤더 라인이 있는 표준 테이블을 한 번에 선언하던 가장 옛날 방식이에요. n은 처음 메모리 요구량이고 숫자 리터럴이나 상수여야 해요. 클래스 안에서는 금지고, 이 변형에서는 헤더 라인 생성을 끌 수 없어요.","DATA: BEGIN OF itab OCCURS 0,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF itab.\nitab-carrid = 'LH'.\nAPPEND itab.","DATA: BEGIN OF gs_row,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF gs_row.\nDATA gt_itab LIKE TABLE OF gs_row.\n* 또는 TYPES로 줄 타입을 만들고 TYPE STANDARD TABLE OF ... WITH EMPTY KEY"],
 ["FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)","abapfield-symbols_obsolete_typing.htm","d",1,"필드 심볼 선언의 옛 형태 두 가지예요. 타입을 안 쓰면 any로 암묵 타입되고 프로그램 컨텍스트를 로드할 때 상수 space가 연결돼서 선언 직후에도 IS ASSIGNED가 참이에요. STRUCTURE struc DEFAULT dobj는 구조체를 씌운(casting) 필드 심볼이고, dobj가 초기에 연결돼요. 클래스 안에서는 둘 다 금지예요.","FIELD-SYMBOLS <fs_any>.\nDATA lv_wa TYPE c LENGTH 512.\nFIELD-SYMBOLS <ls_scarr> STRUCTURE scarr DEFAULT lv_wa.\n<ls_scarr>-carrid = 'LH'.","FIELD-SYMBOLS <fs_any> TYPE any.\nFIELD-SYMBOLS <ls_scarr> TYPE scarr.\nASSIGN lv_wa TO <ls_scarr> CASTING."],
 ["LIKE (옛 DDIC 참조)","abenlike_obsolete.htm","d",1,"클래스 밖에서 LIKE로 DDIC의 평평한 구조와 그 컴포넌트까지 가리킬 수 있던 옛 방식이에요. TYPES, DATA 같은 선언문, 완전한 타이핑, PARAMETERS에서 쓸 수 있어요. 깊은 DDIC 구조의 평평한 컴포넌트는 가리킬 수 없어요. 같은 이름의 데이터 오브젝트가 지역에 있으면 DDIC 타입이 가려져요.","DATA ls_scarr LIKE scarr.\nDATA lv_id LIKE scarr-carrid.","DATA ls_scarr TYPE scarr.\nDATA lv_id TYPE scarr-carrid.\n* LIKE는 데이터 오브젝트를 가리킬 때만: DATA ls_copy LIKE ls_scarr."]
 );
@@ -27687,13 +27722,21 @@ Object.assign(DETAIL, {
   n: ["클라이언트 의존 CDS table function에 쓰면 AMDP 함수 구현의 반환 줄 구조와 같은 타입이 나와요. 하지만 AMDP 함수 구현은 일반 함수 메서드처럼 호출하지 못하므로 ABAP 프로그램에서는 이 타입이 필요 없어요.", "암묵적 클라이언트 처리는 끄지 않고 필요하면 USING 옵션으로 클라이언트를 바꿔요. 그래서 TYPES의 CLIENT SPECIFIED도 옛 방식이 되었어요."]
 },
 "CLASS ... DEFINITION LOAD, INTERFACE ... LOAD": {
-  src: ["abenaddress_obsolet.htm"],
-  h: H9,
-  g: [["LOAD 변형", [
-    ["CLASS class DEFINITION LOAD.", "클래스를 미리 로드하라는 문장이에요. 컴파일러가 무시해요.", "지워요"],
-    ["INTERFACE intf LOAD.", "인터페이스를 미리 로드하라는 문장이에요. 컴파일러가 무시해요.", "지워요"]
-  ], H9]],
-  n: ["예전에는 전역 클래스·인터페이스에 순환 접근이 있어서 컴파일이 실패할 때만 필요했어요. 지금은 그런 순환이 피해지고 컴포넌트에 처음 접근할 때 자동 로드돼요.", "이 변형은 CLASS·INTERFACE 문에 정의된 문맥 말고 다른 곳에서도 쓸 수 있었어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["LOAD 변형", [
+      ["CLASS class DEFINITION LOAD.", "클래스를 미리 로드하라는 문장이에요. 컴파일러가 무시해요.", "지워요"],
+      ["INTERFACE intf LOAD.", "인터페이스를 미리 로드하라는 문장이에요. 컴파일러가 무시해요.", "지워요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "예전에는 전역 클래스·인터페이스에 순환 접근이 있어서 컴파일이 실패할 때만 필요했어요. 지금은 그런 순환이 피해지고 컴포넌트에 처음 접근할 때 자동 로드돼요.",
+    "이 변형은 CLASS·INTERFACE 문에 정의된 문맥 말고 다른 곳에서도 쓸 수 있었어요."
+  ],
+  src: [
+    "abenaddress_obsolet.htm"
+  ]
 },
 "인터페이스 작업 영역 (옛)": {
   src: [],
@@ -27707,40 +27750,67 @@ Object.assign(DETAIL, {
   n: ["프로그램 그룹에 한 번만 만들어져서 로드된 프로그램끼리 함께 쓰므로 어떤 프로그램이 같은 그룹인지에 따라 동작이 달라지고, 유지 보수도 어려워요."]
 },
 "TYPES, DATA ... TABLE LINE": {
-  src: [],
-  h: H9,
-  g: [["TABLE LINE", [
-    ["WITH ... KEY TABLE LINE", "클래스 밖의 TYPES, DATA 등에서 table_line 대신 쓸 수 있는 옛 표기예요.", "WITH ... KEY table_line"]
-  ], H9]],
-  n: ["컴파일러가 오류로 취급하게 해도 좋을 만큼 호환성 때문에만 남은 표기예요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["TABLE LINE", [
+      ["WITH ... KEY TABLE LINE", "클래스 밖의 TYPES, DATA 등에서 table_line 대신 쓸 수 있는 옛 표기예요.", "WITH ... KEY table_line"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "컴파일러가 오류로 취급하게 해도 좋을 만큼 호환성 때문에만 남은 표기예요."
+  ],
+  src: [
+
+  ]
 },
 "헤더 라인 (Header Line)": {
-  src: ["abapdata_header_line.htm", "abenitab_declare_obsolete.htm"],
-  h: H9,
-  p: ["헤더 라인은 인터널 테이블과 이름이 같고 줄 타입이 같은 작업 영역이에요. 그래서 한 프로그램에 같은 이름의 데이터 오브젝트가 둘 있어요. 이름만 쓰면 문장과 오퍼랜드 위치에 따라 헤더 라인이거나 테이블 본체예요. 헤더 라인을 쓰는 이유가 따로 없고 성능 이점도 없어요.",
-    "본체만 가리키려면 이름 뒤에 [ ]를 붙여요(itab[]). 헤더 라인이 없는 테이블은 [ ]를 안 붙여도 늘 본체예요. 문법 검사가 [ ]를 붙이라고 강제하는 위치도 많아요. 아주 옛 프로그램에서는 [ ] 대신 의사 컴포넌트 *sys*를 쓰기도 했어요."],
-  g: [["헤더 라인이 생기는 경우", [
-    ["DATA ... WITH HEADER LINE", "DATA TABLE OF, DATA RANGE OF에서 만들어요. 테이블 타입의 줄이 테이블 같은 타입이면 안 되지만, 테이블 같은 컴포넌트를 가진 구조 줄은 괜찮아요.", "별도 작업 영역 DATA wa TYPE ..."],
-    ["DATA BEGIN OF ... OCCURS", "구조체 표준 테이블과 헤더 라인을 같이 만들어요.", "DATA lt LIKE TABLE OF wa."],
-    ["RANGES", "범위 테이블과 헤더 라인을 만들어요.", "DATA r TYPE RANGE OF ..."],
-    ["SELECT-OPTIONS", "선택 테이블(헤더 라인 있음)을 만들어요.", "선택 테이블은 헤더 라인을 쓰지 말고 별도 작업 영역을 써요"],
-    ["TABLES 매개변수 (함수 모듈·서브루틴)", "넘기는 테이블에 헤더 라인이 없으면 빈 헤더 라인이 만들어져요.", "CHANGING 매개변수"]
-  ], H9], ["이름만 썼을 때 본체를 가리키는 위치", [
-    ["인터널 테이블 처리 문장에서 처리할 테이블을 쓰는 자리", "예: LOOP AT itab, SORT itab, DELETE itab.", ""],
-    ["테이블을 받는 식 안", "FOR ... IN itab, 테이블 식, SPLIT ... INTO TABLE, CONCATENATE LINES OF, SELECT ... INTO TABLE, READ REPORT ... INTO.", ""],
-    ["그 밖에 본체", "EXPORT/IMPORT 데이터 클러스터, FREE, 옛 SEARCH, ABAP SQL 동적 토큰(DB 테이블 제외).", ""],
-    ["그 밖의 위치", "대부분 헤더 라인이에요.", "itab[]로 본체를 분명히 가리켜요"]
-  ], H9]],
-  n: ["LIKE로 헤더 라인 있는 테이블을 가리키면 헤더 라인 자체(itab)나 본체(itab[]) 중 하나만 가리켜요. 헤더 라인 포함 전체 테이블은 가리킬 수 없어요.", "필드 심볼, 포매 매개변수(TABLES 제외), 데이터 참조는 본체나 헤더 라인 중 하나만 가리켜서 모호하지 않아요. 헤더 라인 있는 테이블을 TABLES 매개변수에 넘기면 본체와 헤더 라인이 모두 넘어가요.", "RTTS는 헤더 라인을 지원하지 않아요. 타입 설명 오브젝트는 본체나 헤더 라인 중 한쪽만 설명해요. CREATE DATA로는 헤더 라인 있는 테이블을 만들 수 없어요.", "함정: 헤더 라인 있는 TABLES 매개변수를 CLEAR itab.로 비우면 헤더 라인만 비워져요. 본체는 CLEAR itab[].로 비워요.", "READ TABLE itab INTO itab 같은 암묵적 짧은 형태를 명시적으로 완성한 것도 피해야 할 헤더 라인 사용이에요. 헤더 라인이 불가피하더라도(선택 테이블, TABLES 매개변수) 별도 작업 영역을 써요.", "수업 코드에서 OCCURS, HEADER LINE, RANGES, TABLES 매개변수는 아직 자주 보여요. 읽을 줄은 알아 둬요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  p: ["헤더 라인은 인터널 테이블과 이름이 같고 줄 타입이 같은 작업 영역이에요. 그래서 한 프로그램에 같은 이름의 데이터 오브젝트가 둘 있어요. 이름만 쓰면 문장과 오퍼랜드 위치에 따라 헤더 라인이거나 테이블 본체예요. 헤더 라인을 쓰는 이유가 따로 없고 성능 이점도 없어요.", "본체만 가리키려면 이름 뒤에 [ ]를 붙여요(itab[]). 헤더 라인이 없는 테이블은 [ ]를 안 붙여도 늘 본체예요. 문법 검사가 [ ]를 붙이라고 강제하는 위치도 많아요. 아주 옛 프로그램에서는 [ ] 대신 의사 컴포넌트 *sys*를 쓰기도 했어요."],
+  g: [
+    ["헤더 라인이 생기는 경우", [
+      ["DATA ... WITH HEADER LINE", "DATA TABLE OF, DATA RANGE OF에서 만들어요. 테이블 타입의 줄이 테이블 같은 타입이면 안 되지만, 테이블 같은 컴포넌트를 가진 구조 줄은 괜찮아요.", "별도 작업 영역 DATA wa TYPE ..."],
+      ["DATA BEGIN OF ... OCCURS", "구조체 표준 테이블과 헤더 라인을 같이 만들어요.", "DATA lt LIKE TABLE OF wa."],
+      ["RANGES", "범위 테이블과 헤더 라인을 만들어요.", "DATA r TYPE RANGE OF ..."],
+      ["SELECT-OPTIONS", "선택 테이블(헤더 라인 있음)을 만들어요.", "선택 테이블은 헤더 라인을 쓰지 말고 별도 작업 영역을 써요"],
+      ["TABLES 매개변수 (함수 모듈·서브루틴)", "넘기는 테이블에 헤더 라인이 없으면 빈 헤더 라인이 만들어져요.", "CHANGING 매개변수"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["이름만 썼을 때 본체를 가리키는 위치", [
+      ["인터널 테이블 처리 문장에서 처리할 테이블을 쓰는 자리", "예: LOOP AT itab, SORT itab, DELETE itab.", ""],
+      ["테이블을 받는 식 안", "FOR ... IN itab, 테이블 식, SPLIT ... INTO TABLE, CONCATENATE LINES OF, SELECT ... INTO TABLE, READ REPORT ... INTO.", ""],
+      ["그 밖에 본체", "EXPORT/IMPORT 데이터 클러스터, FREE, 옛 SEARCH, ABAP SQL 동적 토큰(DB 테이블 제외).", ""],
+      ["그 밖의 위치", "대부분 헤더 라인이에요.", "itab[]로 본체를 분명히 가리켜요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "LIKE로 헤더 라인 있는 테이블을 가리키면 헤더 라인 자체(itab)나 본체(itab[]) 중 하나만 가리켜요. 헤더 라인 포함 전체 테이블은 가리킬 수 없어요.",
+    "필드 심볼, 포매 매개변수(TABLES 제외), 데이터 참조는 본체나 헤더 라인 중 하나만 가리켜서 모호하지 않아요. 헤더 라인 있는 테이블을 TABLES 매개변수에 넘기면 본체와 헤더 라인이 모두 넘어가요.",
+    "RTTS는 헤더 라인을 지원하지 않아요. 타입 설명 오브젝트는 본체나 헤더 라인 중 한쪽만 설명해요. CREATE DATA로는 헤더 라인 있는 테이블을 만들 수 없어요.",
+    "나머지 옵션과 주의는 [[헤더 라인 (Header Line), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapdata_header_line.htm",
+    "abenitab_declare_obsolete.htm"
+  ]
 },
 "DATA BEGIN OF ... OCCURS": {
-  src: [],
-  h: H9,
-  g: [["문장 모양", [
-    ["DATA BEGIN OF itab OCCURS n. ... DATA END OF itab.", "구조체 줄 타입의 표준 테이블 itab과 헤더 라인을 선언해요. 사이 선언이 줄 타입의 컴포넌트예요. n은 숫자 리터럴이나 숫자 상수로 처음 메모리 요구량을 정해요.", "DATA BEGIN OF wa. ... DATA END OF wa. DATA itab LIKE TABLE OF wa."],
-    ["... VALID BETWEEN intlim1 AND intlim2", "DATA END OF에 붙여요. 옛 PROVIDE 문장이 간격 한계로 쓸 컬럼(d, i, n, t 타입)을 정해요.", "PROVIDE 자체를 쓰지 않아요"]
-  ], H9]],
-  n: ["이 문장 묶음이 인터널 테이블의 가장 오래된 선언 형태예요. 줄이 열(컬럼)로 이루어진 진짜 테이블이었어요.", "대체 코드에서 헤더 라인 역할은 작업 영역 wa가 맡아요. LIKE TABLE OF wa는 테이블 타입과 키를 기본값으로 채운 짧은 선언이에요.", "이 형태는 클래스 안에서 금지고, 헤더 라인을 끌 수 없어요. 새로 쓰면 안 돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["문장 모양", [
+      ["DATA BEGIN OF itab OCCURS n. ... DATA END OF itab.", "구조체 줄 타입의 표준 테이블 itab과 헤더 라인을 선언해요. 사이 선언이 줄 타입의 컴포넌트예요. n은 숫자 리터럴이나 숫자 상수로 처음 메모리 요구량을 정해요.", "DATA BEGIN OF wa. ... DATA END OF wa. DATA itab LIKE TABLE OF wa."],
+      ["... VALID BETWEEN intlim1 AND intlim2", "DATA END OF에 붙여요. 옛 PROVIDE 문장이 간격 한계로 쓸 컬럼(d, i, n, t 타입)을 정해요.", "PROVIDE 자체를 쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "이 문장 묶음이 인터널 테이블의 가장 오래된 선언 형태예요. 줄이 열(컬럼)로 이루어진 진짜 테이블이었어요.",
+    "대체 코드에서 헤더 라인 역할은 작업 영역 wa가 맡아요. LIKE TABLE OF wa는 테이블 타입과 키를 기본값으로 채운 짧은 선언이에요.",
+    "이 형태는 클래스 안에서 금지고, 헤더 라인을 끌 수 없어요. 새로 쓰면 안 돼요."
+  ],
+  src: [
+
+  ]
 },
 "FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)": {
   src: ["abenfield_symbols_obsolete.htm"],
@@ -27895,9 +27965,9 @@ Object.assign(DETAIL, {
 {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
-["ASSIGN, 옛 casting (TYPE, DECIMALS)","abapassign_casting_obsolete.htm","asg",1,"ASSIGN에서 CASTING 없이 TYPE이나 DECIMALS만 써서 메모리 영역을 다른 타입으로 해석하던 옛 형태예요. 클래스 안에서는 금지고, INCREMENT나 RANGE와 같이 못 써요. TYPE 뒤에는 타입을 나타내는 한 글자(C, D, F, I, N, P, T, X, b, s)를 담은 문자형 변수를 써요.","DATA lv_type TYPE c LENGTH 1 VALUE 'I'.\nASSIGN lv_x TO <fs> TYPE lv_type.\nASSIGN lv_p TO <fs> DECIMALS 2.","ASSIGN lv_x TO <fs> CASTING TYPE i.\nASSIGN lv_p TO <fs> CASTING DECIMALS 2."],
-["ASSIGN TABLE FIELD","abapassign_table_field.htm","asg",1,"이름을 문자형 변수에 담아 필드 심볼에 연결하는 동적 ASSIGN의 옛 변형이에요. 현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역 안에서 그 이름을 찾아요. 이름은 대문자로 써야 해요. 클래스 밖에서만 되고 casting_spec, range_spec은 같이 못 써요.","TABLES scarr.\nDATA lv_name TYPE c LENGTH 20 VALUE 'SCARR-CARRID'.\nASSIGN TABLE FIELD (lv_name) TO <fs>.","ASSIGN COMPONENT 'CARRID' OF STRUCTURE ls_scarr TO <fs>. 또는 ASSIGN (lv_name) TO <fs>. (동적 지정)"],
-["CLEAR, WITH NULL","abapclear_with_null.htm","asg",1,"데이터 오브젝트의 모든 바이트를 16진수 0으로 채우는 옛 CLEAR예요. 평평한(flat) 오브젝트여야 하고 ABAP Objects에서는 금지예요. 바이트형 오브젝트에만 쓰라는 뜻이라서 더 안전한 CLEAR WITH val로 바꿔요.","CLEAR lv_f WITH NULL.","CONSTANTS gc_hex TYPE x LENGTH 1 VALUE IS INITIAL.\nCLEAR lv_f WITH gc_hex."],
+["ASSIGN, 옛 casting (TYPE, DECIMALS)","abapassign_casting_obsolete.htm","asg",1,"ASSIGN에서 CASTING 없이 TYPE이나 DECIMALS만 써서 메모리 영역을 다른 타입으로 해석하던 옛 형태예요. 클래스 안에서는 금지고, INCREMENT나 RANGE와 같이 못 써요. TYPE 뒤에는 타입을 나타내는 한 글자(C, D, F, I, N, P, T, X, b, s)를 담은 문자형 변수를 써요.","DATA gv_type TYPE c LENGTH 1 VALUE 'I'.\nASSIGN gv_x TO <fs> TYPE gv_type.\nASSIGN gv_p TO <fs> DECIMALS 2.","ASSIGN gv_x TO <fs> CASTING TYPE i.\nASSIGN gv_p TO <fs> CASTING DECIMALS 2."],
+["ASSIGN TABLE FIELD","abapassign_table_field.htm","asg",1,"이름을 문자형 변수에 담아 필드 심볼에 연결하는 동적 ASSIGN의 옛 변형이에요. 현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역 안에서 그 이름을 찾아요. 이름은 대문자로 써야 해요. 클래스 밖에서만 되고 casting_spec, range_spec은 같이 못 써요.","TABLES scarr.\nDATA gv_name TYPE c LENGTH 20 VALUE 'SCARR-CARRID'.\nASSIGN TABLE FIELD (gv_name) TO <fs>.","ASSIGN COMPONENT 'CARRID' OF STRUCTURE gs_scarr TO <fs>. 또는 ASSIGN (gv_name) TO <fs>. (동적 지정)"],
+["CLEAR, WITH NULL","abapclear_with_null.htm","asg",1,"데이터 오브젝트의 모든 바이트를 16진수 0으로 채우는 옛 CLEAR예요. 평평한(flat) 오브젝트여야 하고 ABAP Objects에서는 금지예요. 바이트형 오브젝트에만 쓰라는 뜻이라서 더 안전한 CLEAR WITH val로 바꿔요.","CLEAR gv_f WITH NULL.","CONSTANTS gc_hex TYPE x LENGTH 1 VALUE IS INITIAL.\nCLEAR gv_f WITH gc_hex."],
 ["REPLACE substring WITH (옛)","abapreplace_obsolete.htm","str",1,"문자열이나 바이트열 dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꾸던 옛 REPLACE예요. 지금은 REPLACE SECTION이나 REPLACE ... OF ... IN 변형이 대신해요.","DATA lv_text TYPE string VALUE 'I know You know'.\nREPLACE 'know' WITH 'knew' INTO lv_text.","REPLACE FIRST OCCURRENCE OF 'know' IN lv_text WITH 'knew'. 또는 lv_text = replace( val = lv_text sub = 'know' with = 'knew' occ = 1 )."],
 ["POSIX 정규식 문법 (옛)","abenregular_expressions_obsolete.htm","str",1,"FIND와 REPLACE의 옛 REGEX 변형, 문자열 함수의 옛 regex 인수, CL_ABAP_REGEX의 CREATE_POSIX와 CL_ABAP_MATCHER에서 쓰는 확장 POSIX 문법이에요. 옛 방식이라 문법 검사 경고가 나고 프라그마 ##regex_posix로 감출 수 있어요. 더 강력하고 대체로 빠른 PCRE로 옮기라고 권해요.","FIND ALL OCCURRENCES OF REGEX 'd*od*' IN 'doobedoddoo'\n  RESULTS DATA(lt_result) ##regex_posix.","PCRE 문법 정규식을 써요: FIND ALL OCCURRENCES OF PCRE '\\d+' IN lv_text ..."],
 ["FIND, REPLACE REGEX posix (옛)","abapfind_replace_regex_obs.htm","str",1,"FIND와 REPLACE에서 REGEX 뒤에 참조 변수 대신 POSIX 정규식 문자열을 직접 쓰는 변형이에요. 결과는 가장 왼쪽 중 가장 긴 부분을 고르는 leftmost-longest 규칙으로 정해요.","FIND REGEX 'a.|[ab]+|b.*' IN lv_text ##regex_posix.","FIND PCRE '...' IN lv_text. 또는 FIND REGEX lo_regex IN ... (참조 변수)"],
@@ -27907,29 +27977,50 @@ D.push(
 
 Object.assign(DETAIL, {
 "ASSIGN, 옛 casting (TYPE, DECIMALS)": {
-  src: ["abenassign_obsolete.htm"],
-  h: H9,
-  g: [["옛 casting 옵션", [
-    ["... TYPE name", "name은 한 글자 문자형 변수예요. 대소문자를 구분하는 C, D, F, I, N, P, T, X, b, s 중 하나가 들어 있어야 해요. 필드 심볼이 완전히 또는 부분 타입이 정해져 있으면 그 타입과 이 문자가 맞아야 하고 메모리 영역은 필드 심볼 타입으로 해석돼요. 완전 generic이면 메모리 영역을 이 문자의 ABAP 타입으로 해석해요.", "ASSIGN ... CASTING TYPE type"],
-    ["... [TYPE name] DECIMALS dec", "p 타입으로 해석할 때 소수 자리를 정해요.", "ASSIGN ... CASTING DECIMALS dec"]
-  ], H9]],
-  n: ["이 옛 형태에서는 ELSE UNASSIGN을 같이 쓸 수 없어요.", "내장 타입 b, s를 한 글자로 쓰는 것은 문장에서는 원래 쓸 수 없는 이름인데, 이 옛 변형에서만 가능한 예외예요.", "필드 심볼은 FIELD-SYMBOLS의 STRUCTURE 옵션으로 타입 지정할 수도 있었지만 그것도 옛 방식이에요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 casting 옵션", [
+      ["... TYPE name", "name은 한 글자 문자형 변수예요. 대소문자를 구분하는 C, D, F, I, N, P, T, X, b, s 중 하나가 들어 있어야 해요. 필드 심볼이 완전히 또는 부분 타입이 정해져 있으면 그 타입과 이 문자가 맞아야 하고 메모리 영역은 필드 심볼 타입으로 해석돼요. 완전 generic이면 메모리 영역을 이 문자의 ABAP 타입으로 해석해요.", "ASSIGN ... CASTING TYPE type"],
+      ["... [TYPE name] DECIMALS dec", "p 타입으로 해석할 때 소수 자리를 정해요.", "ASSIGN ... CASTING DECIMALS dec"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "이 옛 형태에서는 ELSE UNASSIGN을 같이 쓸 수 없어요.",
+    "내장 타입 b, s를 한 글자로 쓰는 것은 문장에서는 원래 쓸 수 없는 이름인데, 이 옛 변형에서만 가능한 예외예요.",
+    "필드 심볼은 FIELD-SYMBOLS의 STRUCTURE 옵션으로 타입 지정할 수도 있었지만 그것도 옛 방식이에요."
+  ],
+  src: [
+    "abenassign_obsolete.htm"
+  ]
 },
 "ASSIGN TABLE FIELD": {
-  src: [],
-  h: H9,
-  g: [["ASSIGN TABLE FIELD (name) TO <fs>", [
-    ["이름 검색 범위", "현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역이에요. name은 대문자여야 해요.", "ASSIGN COMPONENT ... OF STRUCTURE 또는 동적 ASSIGN"],
-    ["제한", "클래스 안에서는 안 돼요. casting_spec, range_spec을 쓸 수 없고, 인라인 선언 FIELD-SYMBOL( )과 ELSE UNASSIGN도 쓸 수 없어요.", ""]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["ASSIGN TABLE FIELD (name) TO <fs>", [
+      ["이름 검색 범위", "현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역이에요. name은 대문자여야 해요.", "ASSIGN COMPONENT ... OF STRUCTURE 또는 동적 ASSIGN"],
+      ["제한", "클래스 안에서는 안 돼요. casting_spec, range_spec을 쓸 수 없고, 인라인 선언 FIELD-SYMBOL( )과 ELSE UNASSIGN도 쓸 수 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "CLEAR, WITH NULL": {
-  src: [],
-  h: H9,
-  g: [["CLEAR dobj WITH NULL", [
-    ["CLEAR dobj WITH NULL.", "dobj의 모든 바이트를 16진수 0으로 바꿔요. dobj는 평평해야 해요. ABAP Objects에서는 금지예요.", "CLEAR dobj WITH hex. (hex는 값이 초기인 x 상수)"]
-  ], H9]],
-  n: ["바이트형 데이터 오브젝트에만 쓰고, 그 외에는 CLEAR WITH val로 대체해야 안전해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CLEAR dobj WITH NULL", [
+      ["CLEAR dobj WITH NULL.", "dobj의 모든 바이트를 16진수 0으로 바꿔요. dobj는 평평해야 해요. ABAP Objects에서는 금지예요.", "CLEAR dobj WITH hex. (hex는 값이 초기인 x 상수)"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "바이트형 데이터 오브젝트에만 쓰고, 그 외에는 CLEAR WITH val로 대체해야 안전해요."
+  ],
+  src: [
+
+  ]
 },
 "REPLACE substring WITH (옛)": {
   src: [],
@@ -28048,14 +28139,14 @@ Object.assign(DETAIL, {
 {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
-["인터널 테이블 문장의 짧은 형태 (헤더 라인)","abenitab_short_forms.htm","it",1,"헤더 라인이 있는 표준 테이블에서만 쓸 수 있는 짧은 문장이에요. 작업 영역을 안 쓰면 INTO itab, itab INTO, itab TO, FROM itab이 암묵적으로 붙고 여기서 itab은 헤더 라인이에요. 클래스 안에서는 금지예요. 대상은 READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY, DELETE예요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\nitab-carrid = 'LH'.\nAPPEND itab.                   \" APPEND itab TO itab[]\nREAD TABLE itab INDEX 1.       \" INTO itab 가 암묵적으로 붙어요\nLOOP AT itab.                  \" INTO itab 가 암묵적으로 붙어요\n  MODIFY itab.\nENDLOOP.","DATA lt_scarr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\nDATA ls_scarr TYPE scarr.\nAPPEND ls_scarr TO lt_scarr.\nREAD TABLE lt_scarr INTO ls_scarr INDEX 1.\nLOOP AT lt_scarr INTO ls_scarr. ... ENDLOOP."],
+["인터널 테이블 문장의 짧은 형태 (헤더 라인)","abenitab_short_forms.htm","it",1,"헤더 라인이 있는 표준 테이블에서만 쓸 수 있는 짧은 문장이에요. 작업 영역을 안 쓰면 INTO itab, itab INTO, itab TO, FROM itab이 암묵적으로 붙고 여기서 itab은 헤더 라인이에요. 클래스 안에서는 금지예요. 대상은 READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY, DELETE예요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\nitab-carrid = 'LH'.\nAPPEND itab.                   \" APPEND itab TO itab[]\nREAD TABLE itab INDEX 1.       \" INTO itab 가 암묵적으로 붙어요\nLOOP AT itab.                  \" INTO itab 가 암묵적으로 붙어요\n  MODIFY itab.\nENDLOOP.","DATA gt_scarr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\nDATA gs_scarr TYPE scarr.\nAPPEND gs_scarr TO gt_scarr.\nREAD TABLE gt_scarr INTO gs_scarr INDEX 1.\nLOOP AT gt_scarr INTO gs_scarr. ... ENDLOOP."],
 ["*sys* (옛 의사 컴포넌트)","abensys_table_body.htm","it",1,"헤더 라인이 있는 옛 표준 테이블에서 테이블 본체를 가리키는 옛 표기 itab-*sys*예요. itab[]와 같은 뜻이에요.","DATA itab TYPE TABLE OF scarr WITH HEADER LINE.\nSELECT * FROM scarr INTO TABLE itab-*sys*.","itab[] 처럼 대괄호를 쓰거나, 아예 헤더 라인 없는 테이블을 써요."],
-["READ TABLE, 옛 검색 키","abapread_table_obsolet.htm","it",1,"READ TABLE에서 클래스 밖에서만 쓸 수 있는 검색 키 세 가지 옛 형태예요. 키를 안 쓰는 형태(헤더 라인의 표준 키 값으로 검색), WITH KEY dobj(왼쪽 정렬한 앞부분 비교), WITH KEY = dobj(줄 전체 비교)가 있어요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\nitab-carrid = 'LH'.\nREAD TABLE itab.                  \" 키 생략\nREAD TABLE itab WITH KEY = ls_x.  \" 줄 전체 비교","READ TABLE lt_scarr INTO ls_scarr WITH KEY carrid = 'LH'.\nREAD TABLE lt_i TRANSPORTING NO FIELDS WITH KEY table_line = 5."],
-["LOOP AT itab, WHERE TABLE LINE","abaploop_table_line.htm","it",1,"LOOP의 WHERE 조건에서 의사 컴포넌트 table_line 대신 TABLE LINE이라고 쓰던 옛 표기예요. 클래스 밖에서만 가능하고 컴파일러가 오류로 취급해도 좋을 호환용이에요.","LOOP AT lt_i INTO lv_i WHERE TABLE LINE > 10.\nENDLOOP.","LOOP AT lt_i INTO lv_i WHERE table_line > 10."],
-["AT NEW|END OF <fs> (필드 심볼)","abapat_itab_obsolete.htm","it",1,"LOOP에서 INTO wa나 ASSIGNING <fs>를 쓸 때 AT NEW, AT END OF 뒤에 필드 심볼을 쓰면 wa나 <fs>의 해당 컴포넌트가 이 필드 심볼에 연결돼요. 클래스 밖에서만 가능해요.","lv_name = 'WA-COL1'.\nASSIGN (lv_name) TO <comp>.\nLOOP AT lt_itab INTO ls_wa.\n  AT NEW <comp>.\n  ENDAT.\nENDLOOP.","lv_name = 'COL1'.\nLOOP AT lt_itab INTO ls_wa.\n  AT NEW (lv_name).\n  ENDAT.\nENDLOOP."],
-["SORT itab BY <fs> (필드 심볼)","abapsort_itab_obsolete.htm","it",1,"헤더 라인이 있는 인터널 테이블에서 SORT ... BY 뒤에 필드 심볼을 정렬 기준으로 쓰던 옛 형태예요. 필드 심볼에 헤더 라인의 컴포넌트나 헤더 라인 전체가 연결돼 있으면 그 기준으로 정렬하고, 연결이 없으면 무시하고, 다른 오브젝트가 연결되면 잡을 수 없는 예외가 나요.","lv_name = 'ITAB-COL1'.\nASSIGN (lv_name) TO <fs>.\nSORT itab BY <fs>.","lv_name = 'COL1'.\nSORT itab BY (lv_name)."],
-["SEARCH itab","abapsearch_itab.htm","it",1,"인덱스 테이블의 줄들에서 패턴을 찾는 옛 문장이에요. 해시 테이블과 보조 키가 있는 테이블에는 쓸 수 없어요. 헤더 라인은 찾지 않아요. 처음 찾은 곳에서 멈추고 sy-tabix에 줄 인덱스, sy-fdpos에 줄 안 오프셋이 들어가요.","DATA lt_text TYPE STANDARD TABLE OF string WITH EMPTY KEY.\nSEARCH lt_text FOR 'see' AND MARK.","FIND 'see' IN TABLE lt_text MATCH LINE DATA(lv_line) MATCH OFFSET DATA(lv_off)."],
-["PROVIDE, 짧은 형태","abapprovide_obsolete.htm","it",1,"HR 인포타입(INFOTYPES 문으로 선언했거나 같은 구조) 인터널 테이블을 위한 옛 PROVIDE예요. FIELDS 없이 컴포넌트를 나열해서 긴 형태와 구분해요. 전문가용이고 HR 환경은 ABAP 자체가 아니라서 원본에도 설명이 없어요. 클래스 안에서는 금지예요.","PROVIDE col1 col2 FROM itab1\n        col1 col2 FROM itab2\n        BETWEEN lv_low AND lv_high.\nENDPROVIDE.","긴 형태 PROVIDE FIELDS ... FROM ... INTO ... VALID ... BOUNDS ... ENDPROVIDE, 또는 인터널 테이블 LOOP으로 처리해요."],
+["READ TABLE, 옛 검색 키","abapread_table_obsolet.htm","it",1,"READ TABLE에서 클래스 밖에서만 쓸 수 있는 검색 키 세 가지 옛 형태예요. 키를 안 쓰는 형태(헤더 라인의 표준 키 값으로 검색), WITH KEY dobj(왼쪽 정렬한 앞부분 비교), WITH KEY = dobj(줄 전체 비교)가 있어요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\nitab-carrid = 'LH'.\nREAD TABLE itab.                  \" 키 생략\nREAD TABLE itab WITH KEY = gs_x.  \" 줄 전체 비교","READ TABLE gt_scarr INTO gs_scarr WITH KEY carrid = 'LH'.\nREAD TABLE gt_i TRANSPORTING NO FIELDS WITH KEY table_line = 5."],
+["LOOP AT itab, WHERE TABLE LINE","abaploop_table_line.htm","it",1,"LOOP의 WHERE 조건에서 의사 컴포넌트 table_line 대신 TABLE LINE이라고 쓰던 옛 표기예요. 클래스 밖에서만 가능하고 컴파일러가 오류로 취급해도 좋을 호환용이에요.","LOOP AT gt_i INTO gv_i WHERE TABLE LINE > 10.\nENDLOOP.","LOOP AT gt_i INTO gv_i WHERE table_line > 10."],
+["AT NEW|END OF <fs> (필드 심볼)","abapat_itab_obsolete.htm","it",1,"LOOP에서 INTO wa나 ASSIGNING <fs>를 쓸 때 AT NEW, AT END OF 뒤에 필드 심볼을 쓰면 wa나 <fs>의 해당 컴포넌트가 이 필드 심볼에 연결돼요. 클래스 밖에서만 가능해요.","gv_name = 'WA-COL1'.\nASSIGN (gv_name) TO <comp>.\nLOOP AT gt_itab INTO gs_wa.\n  AT NEW <comp>.\n  ENDAT.\nENDLOOP.","gv_name = 'COL1'.\nLOOP AT gt_itab INTO gs_wa.\n  AT NEW (gv_name).\n  ENDAT.\nENDLOOP."],
+["SORT itab BY <fs> (필드 심볼)","abapsort_itab_obsolete.htm","it",1,"헤더 라인이 있는 인터널 테이블에서 SORT ... BY 뒤에 필드 심볼을 정렬 기준으로 쓰던 옛 형태예요. 필드 심볼에 헤더 라인의 컴포넌트나 헤더 라인 전체가 연결돼 있으면 그 기준으로 정렬하고, 연결이 없으면 무시하고, 다른 오브젝트가 연결되면 잡을 수 없는 예외가 나요.","gv_name = 'ITAB-COL1'.\nASSIGN (gv_name) TO <fs>.\nSORT itab BY <fs>.","gv_name = 'COL1'.\nSORT itab BY (gv_name)."],
+["SEARCH itab","abapsearch_itab.htm","it",1,"인덱스 테이블의 줄들에서 패턴을 찾는 옛 문장이에요. 해시 테이블과 보조 키가 있는 테이블에는 쓸 수 없어요. 헤더 라인은 찾지 않아요. 처음 찾은 곳에서 멈추고 sy-tabix에 줄 인덱스, sy-fdpos에 줄 안 오프셋이 들어가요.","DATA gt_text TYPE STANDARD TABLE OF string WITH EMPTY KEY.\nSEARCH gt_text FOR 'see' AND MARK.","FIND 'see' IN TABLE gt_text MATCH LINE DATA(gv_line) MATCH OFFSET DATA(gv_off)."],
+["PROVIDE, 짧은 형태","abapprovide_obsolete.htm","it",1,"HR 인포타입(INFOTYPES 문으로 선언했거나 같은 구조) 인터널 테이블을 위한 옛 PROVIDE예요. FIELDS 없이 컴포넌트를 나열해서 긴 형태와 구분해요. 전문가용이고 HR 환경은 ABAP 자체가 아니라서 원본에도 설명이 없어요. 클래스 안에서는 금지예요.","PROVIDE col1 col2 FROM itab1\n        col1 col2 FROM itab2\n        BETWEEN gv_low AND gv_high.\nENDPROVIDE.","긴 형태 PROVIDE FIELDS ... FROM ... INTO ... VALID ... BOUNDS ... ENDPROVIDE, 또는 인터널 테이블 LOOP으로 처리해요."],
 ["추출 데이터셋 (Extract, 옛)","abenabap_extracts_extended.htm","it",1,"프로그램의 내부 세션 안에 프로그램당 하나만 있는 데이터셋이에요. 데이터 오브젝트가 아니라서 타입이 없고, 줄마다 구조가 달라도 돼요. FIELD-GROUPS로 줄 구조를 선언하고 INSERT로 실행 중에 정해요. EXTRACT, SORT, LOOP, AT 문장으로 처리하고 내용을 명시적으로 지울 수 없어요.","FIELD-GROUPS: header, flight.\nINSERT sflight-carrid sflight-connid INTO header.\nINSERT sflight-fldate INTO flight.\nEXTRACT flight.","별도의 인터널 테이블(필요하면 그룹 처리 LOOP AT ... GROUP BY)을 써요."],
 ["SORT (추출), sort_key","abapsort_key.htm","it",1,"추출 데이터셋을 정렬할 때 필드 그룹 헤더가 아니라 BY 뒤에 쓴 필드 기준으로 정렬하는 옛 형태예요. 필드는 field group header의 컴포넌트(또는 header의 필드만 있는 필드 그룹)만 쓸 수 있고, 최대 50개예요.","SORT BY sflight-carrid DESCENDING sflight-connid AS TEXT.","인터널 테이블의 SORT lt BY carrid DESCENDING connid."],
 ["AT (추출 데이터셋)","abapat_extract.htm","it",1,"추출 데이터셋을 LOOP로 읽는 동안 그룹이 바뀔 때 실행되는 블록이에요. AT FIRST, AT 필드그룹 [WITH 필드그룹], AT NEW 필드, AT END OF 필드, AT LAST가 있어요. 블록 안에서는 자동으로 생기는 sum(필드)와 cnt(필드)를 쓸 수 있어요.","LOOP.\n  AT FIRST. WRITE / 'start'. ENDAT.\n  AT NEW sflight-carrid. WRITE / sflight-carrid. ENDAT.\n  AT END OF sflight-carrid. WRITE / sum(sflight-seatsocc). ENDAT.\n  AT LAST. WRITE / 'end'. ENDAT.\nENDLOOP.","인터널 테이블 LOOP의 AT NEW, AT END OF, AT LAST 또는 LOOP AT ... GROUP BY"],
@@ -28064,130 +28155,221 @@ D.push(
 
 Object.assign(DETAIL, {
 "인터널 테이블 문장의 짧은 형태 (헤더 라인)": {
-  src: ["abenitab_obsolete.htm"],
-  h: H9,
-  g: [["암묵적으로 붙는 헤더 라인", [
-    ["READ TABLE itab table_key|free_key|index.", "INTO itab이 암묵적으로 붙어요.", "READ TABLE itab INTO wa ..."],
-    ["LOOP AT itab [cond].", "INTO itab이 암묵적으로 붙어요.", "LOOP AT itab INTO wa ... (또는 ASSIGNING <fs>)"],
-    ["INSERT itab_position [result]", "INSERT itab INTO ... 처럼 itab(헤더 라인)이 암묵적으로 붙어요.", "INSERT wa INTO itab ..."],
-    ["COLLECT itab [result].", "COLLECT itab INTO itab[] 처럼 헤더 라인이 쓰여요.", "COLLECT wa INTO itab"],
-    ["APPEND TO itab [SORTED BY comp] [result].", "APPEND itab TO itab[] 처럼 헤더 라인이 쓰여요.", "APPEND wa TO itab"],
-    ["MODIFY table_key|index [TRANSPORTING comp1 comp2 ...] [result].  /  MODIFY itab TRANSPORTING comp1 comp2 ... WHERE ...", "FROM itab이 암묵적으로 붙어요.", "MODIFY itab FROM wa ..."],
-    ["DELETE TABLE itab.", "헤더 라인의 값을 키로 줄을 지워요.", "DELETE TABLE itab FROM wa."]
-  ], H9]],
-  n: ["헤더 라인이 있는 옛 표준 테이블에서만 가능하고 클래스 안에서는 금지예요.", "작업 영역을 명시하는 INTO wa, wa INTO, wa TO, FROM wa로 바꿔요.", "수업 코드의 옛 예제에서는 아직도 LOOP AT itab. APPEND itab. 같은 짧은 형태가 자주 보여요. 읽을 줄은 알아 둬요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["암묵적으로 붙는 헤더 라인", [
+      ["READ TABLE itab table_key|free_key|index.", "INTO itab이 암묵적으로 붙어요.", "READ TABLE itab INTO wa ..."],
+      ["LOOP AT itab [cond].", "INTO itab이 암묵적으로 붙어요.", "LOOP AT itab INTO wa ... (또는 ASSIGNING <fs>)"],
+      ["INSERT itab_position [result]", "INSERT itab INTO ... 처럼 itab(헤더 라인)이 암묵적으로 붙어요.", "INSERT wa INTO itab ..."],
+      ["COLLECT itab [result].", "COLLECT itab INTO itab[] 처럼 헤더 라인이 쓰여요.", "COLLECT wa INTO itab"],
+      ["APPEND TO itab [SORTED BY comp] [result].", "APPEND itab TO itab[] 처럼 헤더 라인이 쓰여요.", "APPEND wa TO itab"],
+      ["MODIFY table_key|index [TRANSPORTING comp1 comp2 ...] [result].  /  MODIFY itab TRANSPORTING comp1 comp2 ... WHERE ...", "FROM itab이 암묵적으로 붙어요.", "MODIFY itab FROM wa ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "헤더 라인이 있는 옛 표준 테이블에서만 가능하고 클래스 안에서는 금지예요.",
+    "작업 영역을 명시하는 INTO wa, wa INTO, wa TO, FROM wa로 바꿔요.",
+    "수업 코드의 옛 예제에서는 아직도 LOOP AT itab. APPEND itab. 같은 짧은 형태가 자주 보여요. 읽을 줄은 알아 둬요.",
+    "나머지 옵션과 주의는 [[인터널 테이블 문장의 짧은 형태 (헤더 라인), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenitab_obsolete.htm"
+  ]
 },
 "*sys* (옛 의사 컴포넌트)": {
-  src: [],
-  h: H9,
-  g: [["itab-*sys*", [
-    ["... itab-*sys* ...", "헤더 라인이 있는 옛 표준 테이블의 테이블 본체를 가리켜요. itab[]와 같아요.", "itab[]"]
-  ], H9]],
-  n: ["헤더 라인이 있는 테이블에도 접근해야 하면 본체는 itab[]만 쓰고 *sys*는 쓰지 말라고 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["itab-*sys*", [
+      ["... itab-*sys* ...", "헤더 라인이 있는 옛 표준 테이블의 테이블 본체를 가리켜요. itab[]와 같아요.", "itab[]"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "헤더 라인이 있는 테이블에도 접근해야 하면 본체는 itab[]만 쓰고 *sys*는 쓰지 말라고 해요."
+  ],
+  src: [
+
+  ]
 },
 "READ TABLE, 옛 검색 키": {
-  src: [],
-  h: H9,
-  g: [["옛 검색 키 3가지", [
-    ["READ TABLE itab [BINARY SEARCH] ... (키 생략)", "itab은 헤더 라인이 있는 표준 테이블이어야 해요. 표준 키 컬럼 값이 헤더 라인과 같은 첫 줄을 읽어요. 헤더 라인의 키 필드가 공백뿐이면 모든 값과 일치하는 것으로 보고, 키 필드가 모두 공백이면 첫 줄을 읽어요. 표준 키에 바이트형 컴포넌트가 있으면 안 돼요.", "READ TABLE itab INTO wa WITH KEY ..."],
-    ["READ TABLE itab WITH KEY dobj", "itab은 표준 테이블이어야 해요. dobj는 평평한 타입이어야 하고, 줄 앞부분이 dobj와 같은(왼쪽 정렬 비교) 첫 줄을 읽어요. 줄이 dobj보다 길면 앞부분을 dobj와 같은 타입으로 간주해요(casting).", "WITH KEY comp = ... 로 컴포넌트를 지정"],
-    ["READ TABLE itab WITH KEY = dobj", "줄 전체 내용이 dobj와 같은 첫 줄을 읽어요. dobj는 줄 타입으로 변환할 수 있어야 하고, 타입이 다르면 변환 규칙에 따라 변환해서 비교해요.", "WITH KEY table_line = dobj"]
-  ], H9]],
-  n: ["키를 생략한 READ TABLE itab ...은 READ TABLE itab FROM wa(wa가 헤더 라인)와 달라요. FROM wa는 테이블 키로 검색하는데, 이때는 공백 키 필드가 모든 값과 일치하지 않아요.", "검색 키 생략은 목표 영역을 암묵적으로 정하는 짧은 형태와 별개로 쓸 수 있어요.", "t 타입 컬럼(예: deptime)은 공백이 아니라 000000이 초기값이라 표준 키에 있으면 보통 일치하는 줄을 못 찾아요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 검색 키 3가지", [
+      ["READ TABLE itab [BINARY SEARCH] ... (키 생략)", "itab은 헤더 라인이 있는 표준 테이블이어야 해요. 표준 키 컬럼 값이 헤더 라인과 같은 첫 줄을 읽어요. 헤더 라인의 키 필드가 공백뿐이면 모든 값과 일치하는 것으로 보고, 키 필드가 모두 공백이면 첫 줄을 읽어요. 표준 키에 바이트형 컴포넌트가 있으면 안 돼요.", "READ TABLE itab INTO wa WITH KEY ..."],
+      ["READ TABLE itab WITH KEY dobj", "itab은 표준 테이블이어야 해요. dobj는 평평한 타입이어야 하고, 줄 앞부분이 dobj와 같은(왼쪽 정렬 비교) 첫 줄을 읽어요. 줄이 dobj보다 길면 앞부분을 dobj와 같은 타입으로 간주해요(casting).", "WITH KEY comp = ... 로 컴포넌트를 지정"],
+      ["READ TABLE itab WITH KEY = dobj", "줄 전체 내용이 dobj와 같은 첫 줄을 읽어요. dobj는 줄 타입으로 변환할 수 있어야 하고, 타입이 다르면 변환 규칙에 따라 변환해서 비교해요.", "WITH KEY table_line = dobj"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "키를 생략한 READ TABLE itab ...은 READ TABLE itab FROM wa(wa가 헤더 라인)와 달라요. FROM wa는 테이블 키로 검색하는데, 이때는 공백 키 필드가 모든 값과 일치하지 않아요.",
+    "검색 키 생략은 목표 영역을 암묵적으로 정하는 짧은 형태와 별개로 쓸 수 있어요.",
+    "t 타입 컬럼(예: deptime)은 공백이 아니라 000000이 초기값이라 표준 키에 있으면 보통 일치하는 줄을 못 찾아요."
+  ],
+  src: [
+
+  ]
 },
 "LOOP AT itab, WHERE TABLE LINE": {
-  src: [],
-  h: H9,
-  g: [["TABLE LINE", [
-    ["LOOP AT itab ... WHERE TABLE LINE ...", "클래스 밖에서 WHERE 조건의 table_line 자리에 쓰던 옛 표기예요.", "WHERE table_line ..."]
-  ], H9]],
-  n: ["컴파일러가 오류로 취급해도 좋을 호환용 표기예요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["TABLE LINE", [
+      ["LOOP AT itab ... WHERE TABLE LINE ...", "클래스 밖에서 WHERE 조건의 table_line 자리에 쓰던 옛 표기예요.", "WHERE table_line ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "컴파일러가 오류로 취급해도 좋을 호환용 표기예요."
+  ],
+  src: [
+
+  ]
 },
 "AT NEW|END OF <fs> (필드 심볼)": {
-  src: [],
-  h: H9,
-  g: [["AT {NEW|END OF} <fsi>", [
-    ["AT NEW <fsi>. / AT END OF <fsi>.", "LOOP에서 INTO wa나 ASSIGNING <fs>를 쓸 때만 가능해요(클래스 밖). 필드 심볼에 연결된 wa나 <fs>의 해당 컴포넌트가 그룹 경계 기준이에요.", "AT NEW (name). AT END OF (name). (컴포넌트 이름을 괄호에 담은 문자형 변수)"]
-  ], H9]],
-  n: ["컴포넌트를 동적으로 정하는 방식은 괄호 (name)로 대체됐어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["AT {NEW|END OF} <fsi>", [
+      ["AT NEW <fsi>. / AT END OF <fsi>.", "LOOP에서 INTO wa나 ASSIGNING <fs>를 쓸 때만 가능해요(클래스 밖). 필드 심볼에 연결된 wa나 <fs>의 해당 컴포넌트가 그룹 경계 기준이에요.", "AT NEW (name). AT END OF (name). (컴포넌트 이름을 괄호에 담은 문자형 변수)"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "컴포넌트를 동적으로 정하는 방식은 괄호 (name)로 대체됐어요."
+  ],
+  src: [
+
+  ]
 },
 "SORT itab BY <fs> (필드 심볼)": {
-  src: [],
-  h: H9,
-  g: [["SORT ... BY <fs>", [
-    ["SORT itab BY <fs1> <fs2> ...", "헤더 라인이 있는 테이블에서 정렬 기준 comp 자리에 필드 심볼을 쓸 수 있어요. 필드 심볼에 헤더 라인 컴포넌트나 헤더 라인 전체가 연결돼 있으면 해당 기준으로 정렬하고, 아무 것도 연결되지 않았으면 무시해요. 다른 데이터 오브젝트가 연결되면 잡을 수 없는 예외예요.", "SORT itab BY (name) — 컴포넌트 이름이 든 괄호 문자형 변수나 인터널 테이블"]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["SORT ... BY <fs>", [
+      ["SORT itab BY <fs1> <fs2> ...", "헤더 라인이 있는 테이블에서 정렬 기준 comp 자리에 필드 심볼을 쓸 수 있어요. 필드 심볼에 헤더 라인 컴포넌트나 헤더 라인 전체가 연결돼 있으면 해당 기준으로 정렬하고, 아무 것도 연결되지 않았으면 무시해요. 다른 데이터 오브젝트가 연결되면 잡을 수 없는 예외예요.", "SORT itab BY (name) — 컴포넌트 이름이 든 괄호 문자형 변수나 인터널 테이블"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "SEARCH itab": {
-  src: [],
-  h: H9,
-  g: [["SEARCH itab FOR pattern", [
-    ["IN {CHARACTER|BYTE} MODE", "문자열 처리인지 바이트열 처리인지 정해요. 안 쓰면 문자 단위로 찾아요. 줄 타입이 처리 종류에 맞아야 해요.", "FIND ... IN TABLE ... IN BYTE MODE"],
-    ["STARTING AT idx1 / ENDING AT idx2", "검색할 줄 범위를 제한해요. idx는 i 타입이고 하나만 쓰면 처음부터, 또는 끝까지예요. idx가 1보다 작거나, idx1이 줄 수보다 크거나, idx2가 idx1보다 작으면 검색하지 않고 sy-subrc = 4예요.", "FROM LINE, TO LINE"],
-    ["ABBREVIATED", "문자 단위 검색에서 줄임 패턴을 써요(SEARCH 문자열 처리와 같아요).", "정규식(PCRE)"],
-    ["AND MARK", "문자 단위 검색에서 찾은 문자열이나 단어를 대문자로 바꿔요(SEARCH 문자열 처리와 같아요).", "REPLACE"]
-  ], H9], ["sy-subrc", [
-    ["0", "itab에서 패턴을 찾았어요. sy-tabix는 줄 인덱스, sy-fdpos는 줄 안 오프셋이에요.", ""],
-    ["4", "찾지 못했어요. sy-fdpos와 sy-tabix는 0이에요.", ""]
-  ], H9]],
-  n: ["SEARCH는 모든 인덱스 테이블을, FIND IN TABLE은 표준 테이블만 지원해요.", "pattern은 처리 종류에 따라 문자형이나 바이트형 데이터 오브젝트이고 SEARCH 문자열 처리와 같은 모양을 쓸 수 있어요.", "SEARCH에서 FIND로 옮길 때의 차이는 [[SEARCH]] 항목의 덧붙임을 봐요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["SEARCH itab FOR pattern", [
+      ["IN {CHARACTER|BYTE} MODE", "문자열 처리인지 바이트열 처리인지 정해요. 안 쓰면 문자 단위로 찾아요. 줄 타입이 처리 종류에 맞아야 해요.", "FIND ... IN TABLE ... IN BYTE MODE"],
+      ["STARTING AT idx1 / ENDING AT idx2", "검색할 줄 범위를 제한해요. idx는 i 타입이고 하나만 쓰면 처음부터, 또는 끝까지예요. idx가 1보다 작거나, idx1이 줄 수보다 크거나, idx2가 idx1보다 작으면 검색하지 않고 sy-subrc = 4예요.", "FROM LINE, TO LINE"],
+      ["ABBREVIATED", "문자 단위 검색에서 줄임 패턴을 써요(SEARCH 문자열 처리와 같아요).", "정규식(PCRE)"],
+      ["AND MARK", "문자 단위 검색에서 찾은 문자열이나 단어를 대문자로 바꿔요(SEARCH 문자열 처리와 같아요).", "REPLACE"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["sy-subrc", [
+      ["0", "itab에서 패턴을 찾았어요. sy-tabix는 줄 인덱스, sy-fdpos는 줄 안 오프셋이에요.", ""],
+      ["4", "찾지 못했어요. sy-fdpos와 sy-tabix는 0이에요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "SEARCH는 모든 인덱스 테이블을, FIND IN TABLE은 표준 테이블만 지원해요.",
+    "pattern은 처리 종류에 따라 문자형이나 바이트형 데이터 오브젝트이고 SEARCH 문자열 처리와 같은 모양을 쓸 수 있어요.",
+    "SEARCH에서 FIND로 옮길 때의 차이는 [[SEARCH]] 항목의 덧붙임을 봐요."
+  ],
+  src: [
+
+  ]
 },
 "PROVIDE, 짧은 형태": {
-  src: [],
-  h: H9,
-  g: [["짧은 형태의 특징", [
-    ["PROVIDE {*|comp1 comp2 ...} FROM itab1 {*|...} FROM itab2 ... BETWEEN extliml AND extlimu.", "FIELDS를 붙이지 않은 형태예요. 같은 테이블을 두 번 쓸 수 없고 테이블에 헤더 라인이 있어야 해요. 긴 형태의 옵션은 런타임이 대신 채워 줘요. 테이블이 정렬되지 않았거나 간격이 겹쳐도 예외가 나지 않아요.", "긴 형태 PROVIDE FIELDS ..."],
-    ["간격 한계 (BOUNDS)", "테이블 선언에서 정해요. DATA ... OCCURS의 DATA END OF ... VALID BETWEEN 컬럼, INFOTYPES로 선언하면 BEGDA와 ENDDA예요. 선언에 없으면 테이블의 첫 두 컬럼이에요.", ""],
-    ["작업 영역 INTO", "각 테이블의 헤더 라인을 암묵적으로 써요.", ""],
-    ["플래그 VALID", "테이블 itab마다 c 길이 1인 itab_valid 데이터 오브젝트가 만들어져요.", ""],
-    ["WHERE, INCLUDING GAPS", "짧은 형태에서는 쓸 수 없어요. 모든 간격마다 반복하도록 강제할 수도 없어요.", ""]
-  ], H9]],
-  n: ["짧은 형태에서는 sy-tabix와 sy-subrc가 채워지지 않아요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["짧은 형태의 특징", [
+      ["PROVIDE {*|comp1 comp2 ...} FROM itab1 {*|...} FROM itab2 ... BETWEEN extliml AND extlimu.", "FIELDS를 붙이지 않은 형태예요. 같은 테이블을 두 번 쓸 수 없고 테이블에 헤더 라인이 있어야 해요. 긴 형태의 옵션은 런타임이 대신 채워 줘요. 테이블이 정렬되지 않았거나 간격이 겹쳐도 예외가 나지 않아요.", "긴 형태 PROVIDE FIELDS ..."],
+      ["간격 한계 (BOUNDS)", "테이블 선언에서 정해요. DATA ... OCCURS의 DATA END OF ... VALID BETWEEN 컬럼, INFOTYPES로 선언하면 BEGDA와 ENDDA예요. 선언에 없으면 테이블의 첫 두 컬럼이에요.", ""],
+      ["작업 영역 INTO", "각 테이블의 헤더 라인을 암묵적으로 써요.", ""],
+      ["플래그 VALID", "테이블 itab마다 c 길이 1인 itab_valid 데이터 오브젝트가 만들어져요.", ""],
+      ["WHERE, INCLUDING GAPS", "짧은 형태에서는 쓸 수 없어요. 모든 간격마다 반복하도록 강제할 수도 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "짧은 형태에서는 sy-tabix와 sy-subrc가 채워지지 않아요."
+  ],
+  src: [
+
+  ]
 },
 "추출 데이터셋 (Extract, 옛)": {
-  src: [],
-  h: H9,
-  p: ["추출 데이터셋은 인터널 테이블처럼 줄 수가 동적이고 이론상 크기 제한이 없어요. 500 KB를 넘으면 운영체제 파일에 저장하고, 실제로는 2 GB(64비트 프로세서는 그 이상)까지 쓸 수 있어요. 인터널 테이블과 달리 줄마다 구조가 달라도 돼요. 줄 구조는 FIELD-GROUPS로 선언하고 실제 구조는 INSERT로 실행 중에 정해요.",
-    "필드 그룹은 클래스 풀과 인터페이스 풀에서는 정의할 수 없지만 다른 프로그램의 로컬 클래스 메서드에서 그 추출 데이터셋을 처리할 수는 있어요."],
-  g: [["추출 처리 문장", [
-    ["FIELD-GROUPS", "필드 그룹 선언", "별도 구조 타입"],
-    ["INSERT ... INTO field_group", "필드 그룹의 구성 필드를 정해요.", ""],
-    ["EXTRACT field_group", "필드 그룹의 현재 값을 추출 데이터셋에 줄 하나로 추가해요.", "APPEND wa TO itab"],
-    ["SORT", "추출 데이터셋을 정렬해요.", "SORT itab"],
-    ["LOOP", "추출 데이터셋을 줄 단위로 읽어요.", "LOOP AT itab"],
-    ["AT ... ENDAT", "그룹이 바뀔 때 실행해요.", "AT NEW|END OF 등"]
-  ], H9]],
-  n: ["추출은 옛 방식이라 인터널 테이블을 써야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  p: ["추출 데이터셋은 인터널 테이블처럼 줄 수가 동적이고 이론상 크기 제한이 없어요. 500 KB를 넘으면 운영체제 파일에 저장하고, 실제로는 2 GB(64비트 프로세서는 그 이상)까지 쓸 수 있어요. 인터널 테이블과 달리 줄마다 구조가 달라도 돼요. 줄 구조는 FIELD-GROUPS로 선언하고 실제 구조는 INSERT로 실행 중에 정해요.", "필드 그룹은 클래스 풀과 인터페이스 풀에서는 정의할 수 없지만 다른 프로그램의 로컬 클래스 메서드에서 그 추출 데이터셋을 처리할 수는 있어요."],
+  g: [
+    ["추출 처리 문장", [
+      ["FIELD-GROUPS", "필드 그룹 선언", "별도 구조 타입"],
+      ["INSERT ... INTO field_group", "필드 그룹의 구성 필드를 정해요.", ""],
+      ["EXTRACT field_group", "필드 그룹의 현재 값을 추출 데이터셋에 줄 하나로 추가해요.", "APPEND wa TO itab"],
+      ["SORT", "추출 데이터셋을 정렬해요.", "SORT itab"],
+      ["LOOP", "추출 데이터셋을 줄 단위로 읽어요.", "LOOP AT itab"],
+      ["AT ... ENDAT", "그룹이 바뀔 때 실행해요.", "AT NEW|END OF 등"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "추출은 옛 방식이라 인터널 테이블을 써야 해요."
+  ],
+  src: [
+
+  ]
 },
 "SORT (추출), sort_key": {
-  src: [],
-  h: H9,
-  g: [["sort_key 옵션", [
-    ["BY field1 field2 ...", "필드 그룹 헤더 대신 BY 뒤의 필드로 정렬해요. field는 field group header의 컴포넌트나 header 필드만 가진 필드 그룹이에요. 정렬 순서는 쓰는 순서이고 필드는 최대 50개예요. 필드 심볼도 쓸 수 있는데 연결이 없으면 무시하고 다른 오브젝트가 연결되면 잡을 수 없는 예외예요.", "SORT itab BY comp1 comp2"],
-    ["ASCENDING | DESCENDING", "그 컴포넌트의 정렬 방향이에요. 안 쓰면 미리 정한 기본 방향이에요.", "SORT ... ASCENDING|DESCENDING"],
-    ["AS TEXT", "텍스트형 컴포넌트를 텍스트 순서로 정렬해요. 텍스트형이 아닌 컴포넌트에는 못 써요. 필드 그룹 뒤에 쓰면 그 그룹의 텍스트형 컴포넌트에만 적용돼요.", "SORT ... AS TEXT"]
-  ], H9]],
-  n: ["비어 있는 customizing include는 field로 쓸 수 없어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["sort_key 옵션", [
+      ["BY field1 field2 ...", "필드 그룹 헤더 대신 BY 뒤의 필드로 정렬해요. field는 field group header의 컴포넌트나 header 필드만 가진 필드 그룹이에요. 정렬 순서는 쓰는 순서이고 필드는 최대 50개예요. 필드 심볼도 쓸 수 있는데 연결이 없으면 무시하고 다른 오브젝트가 연결되면 잡을 수 없는 예외예요.", "SORT itab BY comp1 comp2"],
+      ["ASCENDING | DESCENDING", "그 컴포넌트의 정렬 방향이에요. 안 쓰면 미리 정한 기본 방향이에요.", "SORT ... ASCENDING|DESCENDING"],
+      ["AS TEXT", "텍스트형 컴포넌트를 텍스트 순서로 정렬해요. 텍스트형이 아닌 컴포넌트에는 못 써요. 필드 그룹 뒤에 쓰면 그 그룹의 텍스트형 컴포넌트에만 적용돼요.", "SORT ... AS TEXT"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "비어 있는 customizing include는 field로 쓸 수 없어요."
+  ],
+  src: [
+
+  ]
 },
 "AT (추출 데이터셋)": {
-  src: [],
-  h: H9,
-  g: [["AT 변형", [
-    ["AT FIRST. ... ENDAT.", "추출 데이터셋의 첫 줄에서 실행해요.", ""],
-    ["AT field_groupi [WITH field_groupj].", "EXTRACT field_groupi로 추가한 줄에서 실행해요. WITH를 쓰면 다음 줄이 field_groupj여야 해요.", ""],
-    ["AT NEW fieldi. / AT END OF fieldi.", "fieldi와 그 왼쪽 컴포넌트의 내용이 같은 줄 묶음의 시작과 끝이에요. 그 값들이 그룹 키예요. fieldi는 field group header의 컴포넌트여야 하고 16진수 0인 컴포넌트는 그룹 변경 기준에서 빠져요. 필드 심볼도 쓸 수 있어요.", ""],
-    ["AT LAST. ... ENDAT.", "마지막 줄에서 실행해요.", ""]
-  ], H9]],
-  n: ["문법상 AT 구조는 어떤 순서나 중첩도 가능하지만 효과가 있는 건 그룹 키 컴포넌트 순서대로 중첩 없이 쓰는 배치예요. 보통 추출 데이터셋을 그룹 키로 정렬해요.", "AT-ENDAT 밖의 LOOP 안 문장은 매 반복마다 실행돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["AT 변형", [
+      ["AT FIRST. ... ENDAT.", "추출 데이터셋의 첫 줄에서 실행해요.", ""],
+      ["AT field_groupi [WITH field_groupj].", "EXTRACT field_groupi로 추가한 줄에서 실행해요. WITH를 쓰면 다음 줄이 field_groupj여야 해요.", ""],
+      ["AT NEW fieldi. / AT END OF fieldi.", "fieldi와 그 왼쪽 컴포넌트의 내용이 같은 줄 묶음의 시작과 끝이에요. 그 값들이 그룹 키예요. fieldi는 field group header의 컴포넌트여야 하고 16진수 0인 컴포넌트는 그룹 변경 기준에서 빠져요. 필드 심볼도 쓸 수 있어요.", ""],
+      ["AT LAST. ... ENDAT.", "마지막 줄에서 실행해요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "문법상 AT 구조는 어떤 순서나 중첩도 가능하지만 효과가 있는 건 그룹 키 컴포넌트 순서대로 중첩 없이 쓰는 배치예요. 보통 추출 데이터셋을 그룹 키로 정렬해요.",
+    "AT-ENDAT 밖의 LOOP 안 문장은 매 반복마다 실행돼요."
+  ],
+  src: [
+
+  ]
 },
 "cnt( ), sum( ) (추출)": {
-  src: ["abapsum_extract.htm"],
-  h: H9,
-  g: [["자동 생성 필드", [
-    ["cnt(field)", "i 타입이에요. 숫자가 아닌 field로 정렬했을 때 그룹 레벨이나 전체에서 서로 다른 값의 개수를 담아요.", "REDUCE나 GROUP SIZE"],
-    ["sum(field)", "field와 같은 타입이에요. 숫자 field의 그룹 레벨이나 전체 합계를 담아요.", "REDUCE"]
-  ], H9]],
-  n: ["LOOP 안에서만 접근해요. 정렬된 추출 데이터셋에 대해 AT END OF, AT LAST 블록에서 채워져요. 정렬하지 않고 접근하면 잡을 수 없는 예외가 날 수 있어요.", "cnt, sum이라는 이름의 데이터 오브젝트에 오프셋 없이 cnt(len) 부분 접근을 쓰면 컴파일러가 추출 필드로 해석해요.", "비어 있는 customizing include는 field로 쓸 수 없어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["자동 생성 필드", [
+      ["cnt(field)", "i 타입이에요. 숫자가 아닌 field로 정렬했을 때 그룹 레벨이나 전체에서 서로 다른 값의 개수를 담아요.", "REDUCE나 GROUP SIZE"],
+      ["sum(field)", "field와 같은 타입이에요. 숫자 field의 그룹 레벨이나 전체 합계를 담아요.", "REDUCE"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "LOOP 안에서만 접근해요. 정렬된 추출 데이터셋에 대해 AT END OF, AT LAST 블록에서 채워져요. 정렬하지 않고 접근하면 잡을 수 없는 예외가 날 수 있어요.",
+    "cnt, sum이라는 이름의 데이터 오브젝트에 오프셋 없이 cnt(len) 부분 접근을 쓰면 컴파일러가 추출 필드로 해석해요.",
+    "비어 있는 customizing include는 field로 쓸 수 없어요."
+  ],
+  src: [
+    "abapsum_extract.htm"
+  ]
 }
 });
 }
@@ -28569,9 +28751,9 @@ D.push(
 ["PARAMETER (옛 철자)","abapparameter.htm","sel",1,"PARAMETERS의 옛 철자예요. 같은 문장이에요.","PARAMETER p_carrid TYPE s_carr_id.","PARAMETERS p_carrid TYPE s_carr_id."],
 ["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = ls_pri.\nNEW-PAGE PRINT ON PARAMETERS ls_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
-["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR lt_text TITLE 'Edit' BACKUP INTO lt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
+["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
 ["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
-["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT lv_prog FROM lt_source UNICODE ENABLING 'X'.","INSERT REPORT lv_prog FROM lt_source VERSION '...'."],
+["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT gv_prog FROM gt_source UNICODE ENABLING 'X'.","INSERT REPORT gv_prog FROM gt_source VERSION '...'."],
 ["CALL FUNCTION ... IN BACKGROUND TASK (tRFC)","abapcall_function_background_task.htm","ext",1,"원격 지원 함수 모듈을 트랜잭션 방식(tRFC)으로 부르는 옛 문장이에요. 현재 SAP LUW에 호출을 등록해 두었다가 COMMIT WORK 때 등록 순서대로 실행해요. ROLLBACK WORK는 등록을 지워요. bgRFC가 대신해요.","CALL FUNCTION 'Z_REMOTE_FM' IN BACKGROUND TASK DESTINATION 'DEST1' EXPORTING iv_id = 1.\nCOMMIT WORK.","CALL FUNCTION ... IN BACKGROUND UNIT (bgRFC)"],
 ["WAIT UNTIL (짧은 형태)","abapwait_obsolete.htm","ext",1,"WAIT UNTIL log_exp [UP TO sec SECONDS]. 는 WAIT FOR ASYNCHRONOUS TASKS UNTIL ...와 같아요. 완전한 형태만 써야 비동기 RFC를 기다린다는 뜻이 분명하고 WAIT FOR MESSAGING CHANNELS, WAIT FOR PUSH CHANNELS와 구별돼요.","WAIT UNTIL lv_done = abap_true UP TO 10 SECONDS.","WAIT FOR ASYNCHRONOUS TASKS UNTIL lv_done = abap_true UP TO 10 SECONDS."],
 ["CALL TRANSFORMATION, OBJECTS","abapcall_transformation_objects.htm","ext",1,"XSL 변환에 ABAP 오브젝트 참조를 외부 오브젝트로 넘겨 그 메서드를 부르게 하는 옛 옵션이에요. 동적으로는 abap_trans_objbind_tab 타입 테이블로 넘겨요. 외부 오브젝트도 매개변수처럼 취급해서 PARAMETERS로 넘겨요.","CALL TRANSFORMATION ztrafo SOURCE root = ls_data OBJECTS o1 = lo_obj RESULT XML lv_xml.","CALL TRANSFORMATION ztrafo SOURCE root = ls_data PARAMETERS o1 = lo_obj RESULT XML lv_xml."],
@@ -28720,18 +28902,26 @@ Object.assign(DETAIL, {
   n: ["런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.", "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.", "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요."]
 },
 "EDITOR-CALL FOR itab": {
-  src: ["abentexteditor.htm"],
-  h: H9,
-  g: [["옵션과 sy-subrc", [
-    ["EDITOR-CALL FOR itab", "itab(문자형 줄의 표준 테이블, 보조 키 없음)을 편집기에 넘겨요. 줄은 길이 255 또는 72인 c로 바뀌어 전달되고, 저장하고 끝나면 이전 내용을 지우고 편집기의 줄을 위에서부터 itab에 추가해요.", "CL_GUI_TEXTEDIT"],
-    ["TITLE title", "문자형 데이터 오브젝트의 앞 50글자를 편집기 제목으로 표시해요.", ""],
-    ["DISPLAY-MODE", "표시 모드로 시작해요. 키 조합으로 변경 모드로 바꿀 수 있어요.", ""],
-    ["BACKUP INTO jtab", "편집기를 부르기 전에 itab의 내용을 jtab에 담아 둬요. jtab은 아무 테이블 종류나 되고 줄 타입이 호환되거나 변환 가능해야 해요.", ""],
-    ["sy-subrc 0", "내용을 바꾸고 저장 기능으로 끝냈어요.", ""],
-    ["sy-subrc 2", "저장 기능으로 끝냈는데 바뀐 내용이 없어요.", ""],
-    ["sy-subrc 4", "저장 기능으로 끝내지 않았어요.", ""]
-  ], H9]],
-  n: ["sy-subrc = 0이 반드시 내용이 바뀌었다는 뜻은 아니라고 원문 예제가 짚어요. BACKUP INTO와 비교해서 바뀐 걸 확인해요.", "편집기는 현재 GUI 창의 GUI 컨트롤이고 자체 GUI 상태가 있으며 ABAP 편집기의 일부와 같아요. 줄 폭 설정(255 또는 72자)은 ABAP 편집기에도 적용돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옵션과 sy-subrc", [
+      ["EDITOR-CALL FOR itab", "itab(문자형 줄의 표준 테이블, 보조 키 없음)을 편집기에 넘겨요. 줄은 길이 255 또는 72인 c로 바뀌어 전달되고, 저장하고 끝나면 이전 내용을 지우고 편집기의 줄을 위에서부터 itab에 추가해요.", "CL_GUI_TEXTEDIT"],
+      ["TITLE title", "문자형 데이터 오브젝트의 앞 50글자를 편집기 제목으로 표시해요.", ""],
+      ["DISPLAY-MODE", "표시 모드로 시작해요. 키 조합으로 변경 모드로 바꿀 수 있어요.", ""],
+      ["BACKUP INTO jtab", "편집기를 부르기 전에 itab의 내용을 jtab에 담아 둬요. jtab은 아무 테이블 종류나 되고 줄 타입이 호환되거나 변환 가능해야 해요.", ""],
+      ["sy-subrc 0", "내용을 바꾸고 저장 기능으로 끝냈어요.", ""],
+      ["sy-subrc 2", "저장 기능으로 끝냈는데 바뀐 내용이 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "sy-subrc = 0이 반드시 내용이 바뀌었다는 뜻은 아니라고 원문 예제가 짚어요. BACKUP INTO와 비교해서 바뀐 걸 확인해요.",
+    "편집기는 현재 GUI 창의 GUI 컨트롤이고 자체 GUI 상태가 있으며 ABAP 편집기의 일부와 같아요. 줄 폭 설정(255 또는 72자)은 ABAP 편집기에도 적용돼요.",
+    "나머지 옵션과 주의는 [[EDITOR-CALL FOR itab, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abentexteditor.htm"
+  ]
 },
 "SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)": {
   src: ["abapget_locale_obsolete.htm", "abentext_environment_obsolete.htm"],
@@ -28744,12 +28934,19 @@ Object.assign(DETAIL, {
   n: ["GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."]
 },
 "INSERT REPORT, UNICODE ENABLING": {
-  src: ["abenprogram_editing_obsolete.htm"],
-  h: H9,
-  g: [["UNICODE ENABLING", [
-    ["INSERT REPORT ... UNICODE ENABLING ...", "VERSION과 같은 뜻이에요. VERSION을 쓰면 UNICODE ENABLING은 못 써요.", "INSERT REPORT ... VERSION ..."]
-  ], H9]],
-  n: ["ABAP 언어 버전이 생기기 전에는 Unicode 검사를 정하는 데만 UNICODE ENABLING을 썼어요. 일반 옵션 VERSION은 다른 버전도 정할 수 있어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["UNICODE ENABLING", [
+      ["INSERT REPORT ... UNICODE ENABLING ...", "VERSION과 같은 뜻이에요. VERSION을 쓰면 UNICODE ENABLING은 못 써요.", "INSERT REPORT ... VERSION ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "ABAP 언어 버전이 생기기 전에는 Unicode 검사를 정하는 데만 UNICODE ENABLING을 썼어요. 일반 옵션 VERSION은 다른 버전도 정할 수 있어요."
+  ],
+  src: [
+    "abenprogram_editing_obsolete.htm"
+  ]
 },
 "CALL FUNCTION ... IN BACKGROUND TASK (tRFC)": {
   src: ["abenrfc_obsolete.htm", "abenextern_obsolete.htm"],
@@ -28908,9 +29105,7 @@ N("MOVE", "source에 생성자 식, 테이블 식, 계산식을 못 쓰고, dest
   "열거형(enumerated) 오브젝트에 MOVE EXACT나 EXACT 연산자를 쓰면 원래 안 되는 대입(숫자 값 대입)이 가능해져요.",
   "MOVE source ?TO destination은 destination ?= source와 같아요. 둘 다 참조 타입이어야 하고 ?TO는 다운캐스트를 허용하고 TO는 업캐스트만 허용해요.");
 N("SEARCH", "SEARCH를 FIND로 옮길 때 주의할 점: ENDING AT에 검색 대상 길이보다 큰 위치를 줄 수 있었지만 FIND의 SECTION OF에서는 예외가 나요. STARTING AT에 길이보다 큰 위치를 주면 SEARCH는 sy-subrc를 4로 두지만 FIND의 SECTION OF는 예외가 나요. STARTING AT에 위치 0을 주면 SEARCH는 sy-subrc 4이지만 FIND의 오프셋 -1은 예외예요. SEARCH는 못 찾아도 sy-fdpos를 채우지만 FIND는 sy-fdpos를 바꾸지 않으므로 FIND 뒤에 sy-fdpos를 평가하면 안 돼요. 문자열 함수로 옮기면 규칙이 또 달라서 함수 뒤에는 시스템 필드를 평가할 수 없어요.");
-N("DETAIL", "옛 서식 장에는 DETAIL(FORMAT INTENSIFIED OFF), SUMMARY(FORMAT INTENSIFIED ON), INPUT(FORMAT INPUT ON)이 있고 모두 클래스 안에서 금지예요.");
 N("SUMMING", "옛 계산 장에는 MINIMUM, MAXIMUM, SUMMING이 있어요. 각각 WRITE로 출력한 값의 최소(min_dobj), 최대(max_dobj), 합계(sum_dobj)를 암묵적 전역 변수에 모아요. 프로그램에서 한 번만 쓸 수 있고 클래스에서 금지예요. SUMMING은 숫자 오브젝트만 되고 숫자로 해석할 수 없거나 합계가 넘치면 잡을 수 없는 예외예요. 대체: nmin, nmax 내장 함수와 직접 계산.");
-N("AT PF", "클래식 리스트의 옛 이벤트 장이에요. 기능 키 PFnn 대신 AT USER-COMMAND를 써요.");
 })();
 
 // ===== 묶음 11: 코드로 만들어지는 항목의 단계·선행 항목 =====
@@ -29002,6 +29197,28 @@ Object.assign(DETAIL["DIVIDE-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": 
 Object.assign(DETAIL["MOVE PERCENTAGE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MOVE a TO b PERCENTAGE n.", "a의 앞 n%만 옮겨요.", "b = substring( val = a len = ... )."]]]], "n": []});
 Object.assign(DETAIL["MULTIPLY"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MULTIPLY 변수 BY n.", "변수에 n을 곱해요.", "변수 *= n."]]]], "n": []});
 Object.assign(DETAIL["MULTIPLY-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MULTIPLY-CORRESPONDING s1 BY s2.", "이름이 같은 필드끼리 곱해요.", "s1-f1 *= s2-f1."]]]], "n": []});
+
+// ===== 묶음 26: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["PACK"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["PACK c TO p.", "글자를 packed 숫자로 바꿔요.", "p = c."]]]], "n": []});
+Object.assign(DETAIL["SUBTRACT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUBTRACT n FROM 변수.", "변수에서 n을 빼요.", "변수 -= n."]]]], "n": []});
+Object.assign(DETAIL["SUBTRACT-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUBTRACT-CORRESPONDING s1 FROM s2.", "이름이 같은 필드끼리 빼요.", "s2-f1 -= s1-f1."]]]], "n": []});
+Object.assign(DETAIL["DATA, OCCURS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DATA itab TYPE t OCCURS 0 [WITH HEADER LINE].", "헤더 라인 달린 테이블이에요. 테이블과 작업 영역 이름이 같아 헷갈려요.", "DATA itab TYPE STANDARD TABLE OF t WITH EMPTY KEY. + DATA wa TYPE t."], ["itab[]", "헤더 라인이 있을 때 테이블 본체를 가리키는 표기예요.", "헤더 라인이 없으면 itab만 써요."]]]], "n": ["클래스(ABAP Objects) 안에서는 헤더 라인 테이블을 아예 쓸 수 없어요."]});
+Object.assign(DETAIL["EXTRACT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FIELD-GROUPS / INSERT / EXTRACT", "추출 데이터셋에 줄을 써요.", "인터널 테이블에 APPEND해요."]]]], "n": []});
+Object.assign(DETAIL["FIELD-GROUPS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FIELD-GROUPS 이름.", "추출 데이터셋 필드 그룹이에요.", "인터널 테이블 구조."]]]], "n": []});
+Object.assign(DETAIL["INSERT field-group"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["INSERT f1 f2 INTO 그룹.", "필드 그룹에 필드를 넣어요.", "TYPES로 구조를 정의해요."]]]], "n": []});
+Object.assign(DETAIL["LOOP (추출 데이터셋)"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["LOOP. ... ENDLOOP.", "추출 데이터셋을 돌아요.", "LOOP AT itab ..."]]]], "n": []});
+Object.assign(DETAIL["REFRESH"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["REFRESH itab.", "인터널 테이블을 비워요.", "CLEAR itab."]]]], "n": []});
+Object.assign(DETAIL["SORT (추출 데이터셋)"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SORT [BY ...].", "추출 데이터셋을 정렬해요.", "SORT itab BY ..."]]]], "n": []});
+Object.assign(DETAIL["TYPES, OCCURS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["TYPES t TYPE s OCCURS 0.", "테이블 타입을 만드는 옛 형태예요.", "TYPES t TYPE STANDARD TABLE OF s WITH EMPTY KEY."]]]], "n": []});
+Object.assign(DETAIL["WRITE TO itab"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["WRITE f TO itab INDEX n.", "테이블 줄에 서식 값을 써요.", "MODIFY 또는 테이블 식으로 값을 넣어요."]]]], "n": []});
+Object.assign(DETAIL["EDITOR-CALL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["EDITOR-CALL FOR itab / FOR REPORT ...", "편집기를 띄워요.", "CL_GUI_TEXTEDIT 등 컨트롤."]]]], "n": []});
+Object.assign(DETAIL["SET EXTENDED CHECK"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SET EXTENDED CHECK OFF|ON.", "확장 검사를 끄고 켜요.", "의사 주석 \"#EC 또는 프라그마 ##."]]]], "n": []});
+Object.assign(DETAIL["AT PF"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["AT PFnn.", "기능 키 PFnn을 눌렀을 때예요.", "AT USER-COMMAND + sy-ucomm."]]]], "n": ["클래식 리스트의 옛 이벤트 장이에요. 기능 키 PFnn 대신 AT USER-COMMAND를 써요."]});
+Object.assign(DETAIL["DETAIL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DETAIL.", "리스트 출력 강조를 꺼요.", "FORMAT INTENSIFIED OFF."]]]], "n": ["옛 서식 장에는 DETAIL(FORMAT INTENSIFIED OFF), SUMMARY(FORMAT INTENSIFIED ON), INPUT(FORMAT INPUT ON)이 있고 모두 클래스 안에서 금지예요."]});
+Object.assign(DETAIL["INPUT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["INPUT.", "리스트 입력 가능 칸으로 만들어요.", "FORMAT INPUT ON."]]]], "n": []});
+Object.assign(DETAIL["MAXIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MAXIMUM f.", "WRITE한 값의 최댓값을 모아요.", "인터널 테이블에서 MAX 계산."]]]], "n": []});
+Object.assign(DETAIL["MINIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MINIMUM f.", "WRITE한 값의 최솟값을 모아요.", "인터널 테이블에서 MIN 계산."]]]], "n": []});
+Object.assign(DETAIL["NEW-SECTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["NEW-SECTION.", "인쇄 페이지 번호를 새로 시작해요.", "NEW-PAGE PRINT ON 옵션."]]]], "n": []});
 
 // ===== 묶음 4: 코드로 만들어지는 항목의 단계·선행 항목 =====
 Object.assign(DETAIL["SE11"], {"lvl": "입문", "pre": [], "g": [["자주 쓰는 메뉴·탭·버튼", [["생성 / 변경 / 표시", "첫 화면에서 객체를 새로 만들거나 열어요.", ""], ["표시↔변경", "Display 모드와 Change(Edit) 모드를 바꿔요.", "Ctrl+F1"], ["검사(Check)", "문법과 일관성을 검사해요.", "Ctrl+F2"], ["활성화(Activate)", "저장한 내용을 활성 버전으로 만들어요. 활성화해야 다른 프로그램에서 써요.", "Ctrl+F3"], ["Where-Used List", "이 객체를 쓰는 곳을 찾아요. 바꾸기 전에 영향 범위를 봐요.", "Ctrl+Shift+F3"], ["Technical Settings", "Data Class, Size Category, 버퍼링을 정해요. [[DDIC: 기술 설정 (Technical Settings)]]", ""]], ["메뉴·탭·버튼", "하는 일", "단축키"]], ["비슷한 코드와 차이", [["[[SE16]]", "SE16은 데이터를 보는 화면이에요. 테이블 정의는 SE11에서 바꿔요.", ""], ["[[SE14]]", "SE14는 DB 테이블 자체를 맞추거나 다시 만들어요. 정의 변경은 SE11에서 해요.", ""], ["[[SE80]]", "SE80에서도 DDIC 객체를 열 수 있어요. 패키지 단위로 볼 때 편해요.", ""]], ["코드", "차이"]]], "n": ["Field를 바꾼 뒤 활성화하면 DB 변환이 필요할 수 있어요. 데이터가 많으면 SE14에서 상태를 봐요.", "나머지 옵션과 주의는 [[SE11, 세부]]에 모아 뒀어요."]});

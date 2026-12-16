@@ -1,0 +1,21 @@
+// ===== 묶음 26: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["PACK"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["PACK c TO p.", "글자를 packed 숫자로 바꿔요.", "p = c."]]]], "n": []});
+Object.assign(DETAIL["SUBTRACT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUBTRACT n FROM 변수.", "변수에서 n을 빼요.", "변수 -= n."]]]], "n": []});
+Object.assign(DETAIL["SUBTRACT-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUBTRACT-CORRESPONDING s1 FROM s2.", "이름이 같은 필드끼리 빼요.", "s2-f1 -= s1-f1."]]]], "n": []});
+Object.assign(DETAIL["DATA, OCCURS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DATA itab TYPE t OCCURS 0 [WITH HEADER LINE].", "헤더 라인 달린 테이블이에요. 테이블과 작업 영역 이름이 같아 헷갈려요.", "DATA itab TYPE STANDARD TABLE OF t WITH EMPTY KEY. + DATA wa TYPE t."], ["itab[]", "헤더 라인이 있을 때 테이블 본체를 가리키는 표기예요.", "헤더 라인이 없으면 itab만 써요."]]]], "n": ["클래스(ABAP Objects) 안에서는 헤더 라인 테이블을 아예 쓸 수 없어요."]});
+Object.assign(DETAIL["EXTRACT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FIELD-GROUPS / INSERT / EXTRACT", "추출 데이터셋에 줄을 써요.", "인터널 테이블에 APPEND해요."]]]], "n": []});
+Object.assign(DETAIL["FIELD-GROUPS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FIELD-GROUPS 이름.", "추출 데이터셋 필드 그룹이에요.", "인터널 테이블 구조."]]]], "n": []});
+Object.assign(DETAIL["INSERT field-group"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["INSERT f1 f2 INTO 그룹.", "필드 그룹에 필드를 넣어요.", "TYPES로 구조를 정의해요."]]]], "n": []});
+Object.assign(DETAIL["LOOP (추출 데이터셋)"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["LOOP. ... ENDLOOP.", "추출 데이터셋을 돌아요.", "LOOP AT itab ..."]]]], "n": []});
+Object.assign(DETAIL["REFRESH"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["REFRESH itab.", "인터널 테이블을 비워요.", "CLEAR itab."]]]], "n": []});
+Object.assign(DETAIL["SORT (추출 데이터셋)"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SORT [BY ...].", "추출 데이터셋을 정렬해요.", "SORT itab BY ..."]]]], "n": []});
+Object.assign(DETAIL["TYPES, OCCURS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["TYPES t TYPE s OCCURS 0.", "테이블 타입을 만드는 옛 형태예요.", "TYPES t TYPE STANDARD TABLE OF s WITH EMPTY KEY."]]]], "n": []});
+Object.assign(DETAIL["WRITE TO itab"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["WRITE f TO itab INDEX n.", "테이블 줄에 서식 값을 써요.", "MODIFY 또는 테이블 식으로 값을 넣어요."]]]], "n": []});
+Object.assign(DETAIL["EDITOR-CALL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["EDITOR-CALL FOR itab / FOR REPORT ...", "편집기를 띄워요.", "CL_GUI_TEXTEDIT 등 컨트롤."]]]], "n": []});
+Object.assign(DETAIL["SET EXTENDED CHECK"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SET EXTENDED CHECK OFF|ON.", "확장 검사를 끄고 켜요.", "의사 주석 \"#EC 또는 프라그마 ##."]]]], "n": []});
+Object.assign(DETAIL["AT PF"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["AT PFnn.", "기능 키 PFnn을 눌렀을 때예요.", "AT USER-COMMAND + sy-ucomm."]]]], "n": ["클래식 리스트의 옛 이벤트 장이에요. 기능 키 PFnn 대신 AT USER-COMMAND를 써요."]});
+Object.assign(DETAIL["DETAIL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DETAIL.", "리스트 출력 강조를 꺼요.", "FORMAT INTENSIFIED OFF."]]]], "n": ["옛 서식 장에는 DETAIL(FORMAT INTENSIFIED OFF), SUMMARY(FORMAT INTENSIFIED ON), INPUT(FORMAT INPUT ON)이 있고 모두 클래스 안에서 금지예요."]});
+Object.assign(DETAIL["INPUT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["INPUT.", "리스트 입력 가능 칸으로 만들어요.", "FORMAT INPUT ON."]]]], "n": []});
+Object.assign(DETAIL["MAXIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MAXIMUM f.", "WRITE한 값의 최댓값을 모아요.", "인터널 테이블에서 MAX 계산."]]]], "n": []});
+Object.assign(DETAIL["MINIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MINIMUM f.", "WRITE한 값의 최솟값을 모아요.", "인터널 테이블에서 MIN 계산."]]]], "n": []});
+Object.assign(DETAIL["NEW-SECTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["NEW-SECTION.", "인쇄 페이지 번호를 새로 시작해요.", "NEW-PAGE PRINT ON 옵션."]]]], "n": []});

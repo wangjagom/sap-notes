@@ -14,9 +14,9 @@ D.push(
 ["PARAMETER (옛 철자)","abapparameter.htm","sel",1,"PARAMETERS의 옛 철자예요. 같은 문장이에요.","PARAMETER p_carrid TYPE s_carr_id.","PARAMETERS p_carrid TYPE s_carr_id."],
 ["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = ls_pri.\nNEW-PAGE PRINT ON PARAMETERS ls_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
-["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR lt_text TITLE 'Edit' BACKUP INTO lt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
+["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
 ["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
-["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT lv_prog FROM lt_source UNICODE ENABLING 'X'.","INSERT REPORT lv_prog FROM lt_source VERSION '...'."],
+["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT gv_prog FROM gt_source UNICODE ENABLING 'X'.","INSERT REPORT gv_prog FROM gt_source VERSION '...'."],
 ["CALL FUNCTION ... IN BACKGROUND TASK (tRFC)","abapcall_function_background_task.htm","ext",1,"원격 지원 함수 모듈을 트랜잭션 방식(tRFC)으로 부르는 옛 문장이에요. 현재 SAP LUW에 호출을 등록해 두었다가 COMMIT WORK 때 등록 순서대로 실행해요. ROLLBACK WORK는 등록을 지워요. bgRFC가 대신해요.","CALL FUNCTION 'Z_REMOTE_FM' IN BACKGROUND TASK DESTINATION 'DEST1' EXPORTING iv_id = 1.\nCOMMIT WORK.","CALL FUNCTION ... IN BACKGROUND UNIT (bgRFC)"],
 ["WAIT UNTIL (짧은 형태)","abapwait_obsolete.htm","ext",1,"WAIT UNTIL log_exp [UP TO sec SECONDS]. 는 WAIT FOR ASYNCHRONOUS TASKS UNTIL ...와 같아요. 완전한 형태만 써야 비동기 RFC를 기다린다는 뜻이 분명하고 WAIT FOR MESSAGING CHANNELS, WAIT FOR PUSH CHANNELS와 구별돼요.","WAIT UNTIL lv_done = abap_true UP TO 10 SECONDS.","WAIT FOR ASYNCHRONOUS TASKS UNTIL lv_done = abap_true UP TO 10 SECONDS."],
 ["CALL TRANSFORMATION, OBJECTS","abapcall_transformation_objects.htm","ext",1,"XSL 변환에 ABAP 오브젝트 참조를 외부 오브젝트로 넘겨 그 메서드를 부르게 하는 옛 옵션이에요. 동적으로는 abap_trans_objbind_tab 타입 테이블로 넘겨요. 외부 오브젝트도 매개변수처럼 취급해서 PARAMETERS로 넘겨요.","CALL TRANSFORMATION ztrafo SOURCE root = ls_data OBJECTS o1 = lo_obj RESULT XML lv_xml.","CALL TRANSFORMATION ztrafo SOURCE root = ls_data PARAMETERS o1 = lo_obj RESULT XML lv_xml."],
@@ -165,18 +165,26 @@ Object.assign(DETAIL, {
   n: ["런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.", "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.", "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요."]
 },
 "EDITOR-CALL FOR itab": {
-  src: ["abentexteditor.htm"],
-  h: H9,
-  g: [["옵션과 sy-subrc", [
-    ["EDITOR-CALL FOR itab", "itab(문자형 줄의 표준 테이블, 보조 키 없음)을 편집기에 넘겨요. 줄은 길이 255 또는 72인 c로 바뀌어 전달되고, 저장하고 끝나면 이전 내용을 지우고 편집기의 줄을 위에서부터 itab에 추가해요.", "CL_GUI_TEXTEDIT"],
-    ["TITLE title", "문자형 데이터 오브젝트의 앞 50글자를 편집기 제목으로 표시해요.", ""],
-    ["DISPLAY-MODE", "표시 모드로 시작해요. 키 조합으로 변경 모드로 바꿀 수 있어요.", ""],
-    ["BACKUP INTO jtab", "편집기를 부르기 전에 itab의 내용을 jtab에 담아 둬요. jtab은 아무 테이블 종류나 되고 줄 타입이 호환되거나 변환 가능해야 해요.", ""],
-    ["sy-subrc 0", "내용을 바꾸고 저장 기능으로 끝냈어요.", ""],
-    ["sy-subrc 2", "저장 기능으로 끝냈는데 바뀐 내용이 없어요.", ""],
-    ["sy-subrc 4", "저장 기능으로 끝내지 않았어요.", ""]
-  ], H9]],
-  n: ["sy-subrc = 0이 반드시 내용이 바뀌었다는 뜻은 아니라고 원문 예제가 짚어요. BACKUP INTO와 비교해서 바뀐 걸 확인해요.", "편집기는 현재 GUI 창의 GUI 컨트롤이고 자체 GUI 상태가 있으며 ABAP 편집기의 일부와 같아요. 줄 폭 설정(255 또는 72자)은 ABAP 편집기에도 적용돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옵션과 sy-subrc", [
+      ["EDITOR-CALL FOR itab", "itab(문자형 줄의 표준 테이블, 보조 키 없음)을 편집기에 넘겨요. 줄은 길이 255 또는 72인 c로 바뀌어 전달되고, 저장하고 끝나면 이전 내용을 지우고 편집기의 줄을 위에서부터 itab에 추가해요.", "CL_GUI_TEXTEDIT"],
+      ["TITLE title", "문자형 데이터 오브젝트의 앞 50글자를 편집기 제목으로 표시해요.", ""],
+      ["DISPLAY-MODE", "표시 모드로 시작해요. 키 조합으로 변경 모드로 바꿀 수 있어요.", ""],
+      ["BACKUP INTO jtab", "편집기를 부르기 전에 itab의 내용을 jtab에 담아 둬요. jtab은 아무 테이블 종류나 되고 줄 타입이 호환되거나 변환 가능해야 해요.", ""],
+      ["sy-subrc 0", "내용을 바꾸고 저장 기능으로 끝냈어요.", ""],
+      ["sy-subrc 2", "저장 기능으로 끝냈는데 바뀐 내용이 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "sy-subrc = 0이 반드시 내용이 바뀌었다는 뜻은 아니라고 원문 예제가 짚어요. BACKUP INTO와 비교해서 바뀐 걸 확인해요.",
+    "편집기는 현재 GUI 창의 GUI 컨트롤이고 자체 GUI 상태가 있으며 ABAP 편집기의 일부와 같아요. 줄 폭 설정(255 또는 72자)은 ABAP 편집기에도 적용돼요.",
+    "나머지 옵션과 주의는 [[EDITOR-CALL FOR itab, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abentexteditor.htm"
+  ]
 },
 "SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)": {
   src: ["abapget_locale_obsolete.htm", "abentext_environment_obsolete.htm"],
@@ -189,12 +197,19 @@ Object.assign(DETAIL, {
   n: ["GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."]
 },
 "INSERT REPORT, UNICODE ENABLING": {
-  src: ["abenprogram_editing_obsolete.htm"],
-  h: H9,
-  g: [["UNICODE ENABLING", [
-    ["INSERT REPORT ... UNICODE ENABLING ...", "VERSION과 같은 뜻이에요. VERSION을 쓰면 UNICODE ENABLING은 못 써요.", "INSERT REPORT ... VERSION ..."]
-  ], H9]],
-  n: ["ABAP 언어 버전이 생기기 전에는 Unicode 검사를 정하는 데만 UNICODE ENABLING을 썼어요. 일반 옵션 VERSION은 다른 버전도 정할 수 있어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["UNICODE ENABLING", [
+      ["INSERT REPORT ... UNICODE ENABLING ...", "VERSION과 같은 뜻이에요. VERSION을 쓰면 UNICODE ENABLING은 못 써요.", "INSERT REPORT ... VERSION ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "ABAP 언어 버전이 생기기 전에는 Unicode 검사를 정하는 데만 UNICODE ENABLING을 썼어요. 일반 옵션 VERSION은 다른 버전도 정할 수 있어요."
+  ],
+  src: [
+    "abenprogram_editing_obsolete.htm"
+  ]
 },
 "CALL FUNCTION ... IN BACKGROUND TASK (tRFC)": {
   src: ["abenrfc_obsolete.htm", "abenextern_obsolete.htm"],
