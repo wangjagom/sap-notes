@@ -31,41 +31,11 @@ const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(.
 
 
 
-G("EXPORT", ["더 있는 옵션", [
-  ["EXPORT p1 FROM dobj1 ...", "p1 = dobj1과 같아요", ""],
-  ["EXPORT (ptab)", "동적 목록: 이름 열과 데이터 객체 이름 열이 있는 2열 표", ""],
-  ["... COMPRESSION ON | OFF", "압축. DB 테이블은 기본 ON, 나머지는 기본 OFF", "TO MEMORY ID 'X' COMPRESSION ON"],
-  ["TO DATA BUFFER xstr", "xstring에 저장 (기존 내용 덮어씀)", ""],
-  ["TO INTERNAL TABLE itab", "첫 열 s/i, 둘째 열 x인 표준 테이블에 저장", ""],
-  ["TO DATABASE dbtab(ar) [FROM wa] [CLIENT cl] ID id", "Export/Import 테이블에. 다음 DB 커밋에 확정", "Export/Import 테이블 (INDX 형식)"],
-  ["TO SHARED MEMORY / SHARED BUFFER dbtab(ar) ... ID id", "AS 인스턴스의 공유 메모리. BUFFER는 꽉 차면 오래된 것을 밀어내요", ""]
-]]);
-N("EXPORT", "파라미터 이름은 대문자로 바뀌고 255자까지예요. 참조 타입은 저장할 수 없어요.", "MEMORY ID는 대소문자를 구분하는 60자 이내 글자예요. 같은 ID의 클러스터는 통째로 덮어써요.", "예외는 [[데이터 클러스터 (Data Cluster)]]의 표를 봐요.");
-
-G("IMPORT", ["더 있는 규칙", [
-  ["IMPORT p1 TO dobj1 ...", "p1 = dobj1과 같아요", ""],
-  ["IMPORT (ptab)", "동적 목록", ""],
-  ["없는 파라미터", "무시하고 대상 값은 그대로", ""],
-  ["타입 규칙", "같은 타입이어야 해요. 예외: c 길이 차이, 같은 길이 n → c, 구조 마지막 c 성분 길이, 대상 구조가 더 길면 뒤 성분 초기화", ""],
-  ["... FROM DATABASE dbtab(ar) [TO wa] [CLIENT cl] ID id", "사용자 필드를 wa로 받아요", ""],
-  ["sy-subrc = 0 / 4", "클러스터를 찾음 / 못 찾음", ""]
-]]);
-N("IMPORT", "타입이 다른 대상으로 읽으려면 [[IMPORT, 변환 옵션 (ACCEPTING PADDING ...)]]을 써요. 바이트 순서와 글자 형식은 자동으로 바뀌어요.");
-
-G("IMPORT DIRECTORY", ["결과 itab (구조 CDIR)", [
-  ["NAME (CHAR 30)", "파라미터 이름", ""],
-  ["OTYPE (CHAR 1)", "F 기본 평평, G 문자열, R 평평한 구조, S 깊은 구조, T 평평한 줄 테이블, C 깊은 줄 테이블", ""],
-  ["FTYPE (CHAR 1)", "자세한 타입", ""],
-  ["TFILL (INT4) / FLENG (INT2)", "채운 길이·줄 수 / 길이(바이트)", ""]
-]]);
-
-N("FREE MEMORY", "ID 없는 FREE MEMORY(ABAP 메모리의 모든 클러스터 삭제)는 Obsolete예요. ID가 필수인 DELETE FROM MEMORY ID가 안전해요.");
-N("DELETE FROM (데이터 클러스터)", "sy-subrc: 0 찾아서 지움, 4 못 찾음. DB 삭제 중 SQL 오류는 CX_SY_EXPIMP_DB_SQL_ERROR예요.");
 
 
-N("GET DATASET", "예외: CX_SY_FILE_OPEN_MODE(안 열림), CX_SY_FILE_POSITION(위치 못 읽음), CX_SY_CONVERSION_OVERFLOW(pos가 작음).");
-N("SET DATASET", "POSITION END OF FILE로 끝으로 가요. 예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, 코드 페이지 관련.");
-N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_FILE_TRUNCATE, CX_SY_FILE_AUTHORITY.");
+
+
+
 
 
 

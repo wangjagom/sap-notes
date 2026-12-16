@@ -4,10 +4,10 @@ D.push(
 ["클래스 기반 예외 (개념)","abenexceptions.htm","exc",0,"예외 상황을 예외 클래스의 인스턴스(예외 객체)로 나타내는 방식이에요. 런타임이 일으키거나 RAISE EXCEPTION, THROW로 일으키고, TRY ... CATCH로 처리해요. 처리하지 않은 예외는 RAISING에 선언했으면 호출자에게 전파돼요.","CLASS lcx_no_flight DEFINITION INHERITING FROM cx_static_check.\nENDCLASS.\n\nMETHOD read.   \" METHODS read ... RAISING lcx_no_flight.\n  IF lt_flights IS INITIAL.\n    RAISE EXCEPTION TYPE lcx_no_flight.\n  ENDIF.\nENDMETHOD.\n\nTRY.\n    lo_api->read( ).\n  CATCH lcx_no_flight INTO DATA(lx).\n    MESSAGE lx->get_text( ) TYPE 'I'.\nENDTRY.",""],
 ["예외 범주 (CX_STATIC_CHECK, CX_DYNAMIC_CHECK, CX_NO_CHECK)","abenexception_categories.htm","exc",0,"예외 클래스가 어느 추상 클래스를 상속하느냐가 예외 범주예요. 범주에 따라 프로시저 밖으로 전파할 때 RAISING 선언이 필요한지, 그 검사를 언제 하는지가 달라져요.","\" 호출자가 꼭 처리해야 하는 업무 오류\nCLASS lcx_booking_error DEFINITION INHERITING FROM cx_static_check.\nENDCLASS.\n\" 미리 피할 수 있는 오류 (잘못된 파라미터 등)\nCLASS lcx_bad_input DEFINITION INHERITING FROM cx_dynamic_check.\nENDCLASS.\n\" 어디서나 날 수 있는 심각한 오류\nCLASS lcx_fatal DEFINITION INHERITING FROM cx_no_check.\nENDCLASS.",""],
 ["예외 클래스 만들기 (CX_ROOT 성분)","abenexception_class_create.htm","exc",0,"예외 클래스는 전역(CX_, ZCX_)이나 지역으로 만들어요. 모든 예외 클래스는 CX_ROOT에서 텍스트 읽기 메서드(GET_TEXT, GET_LONGTEXT), 발생 위치(GET_SOURCE_POSITION)와 속성 TEXTID, PREVIOUS, IS_RESUMABLE을 물려받아요.","CLASS zcx_flight DEFINITION PUBLIC\n  INHERITING FROM cx_static_check FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_t100_dyn_msg.\n    DATA mv_carrid TYPE s_carr_id READ-ONLY.\n    METHODS constructor\n      IMPORTING textid    LIKE if_t100_message=>t100key OPTIONAL\n                previous  LIKE previous OPTIONAL\n                iv_carrid TYPE s_carr_id OPTIONAL.\nENDCLASS.",""],
-["예외 텍스트 (IF_T100_MESSAGE, IF_T100_DYN_MSG)","abenexception_texts.htm","exc",0,"예외마다 상황을 설명하는 텍스트가 있어요. 보통 메시지 테이블 T100의 메시지를 예외 텍스트로 써요. 미리 정한 텍스트는 IF_T100_MESSAGE와 상수(SCX_T100KEY)로, 발생할 때 아무 메시지나 붙이려면 IF_T100_DYN_MSG와 RAISE EXCEPTION ... MESSAGE를 써요.","\" 미리 정한 예외 텍스트 사용\nRAISE EXCEPTION TYPE zcx_flight\n  EXPORTING textid    = zcx_flight=>not_found\n            iv_carrid = lv_carrid.\n\n\" 발생할 때 메시지 붙이기 (IF_T100_DYN_MSG)\nRAISE EXCEPTION TYPE zcx_flight\n  MESSAGE e001(zflight) WITH lv_carrid.",""],
+["예외 텍스트 (IF_T100_MESSAGE, IF_T100_DYN_MSG)","abenexception_texts.htm","exc",0,"예외마다 상황을 설명하는 텍스트가 있어요. 보통 메시지 테이블 T100의 메시지를 예외 텍스트로 써요. 미리 정한 텍스트는 IF_T100_MESSAGE와 상수(SCX_T100KEY)로, 발생할 때 아무 메시지나 붙이려면 IF_T100_DYN_MSG와 RAISE EXCEPTION ... MESSAGE를 써요.","\" 미리 정한 예외 텍스트 사용\nRAISE EXCEPTION TYPE zcx_flight\n  EXPORTING textid    = zcx_flight=>not_found\n            iv_carrid = gv_carrid.\n\n\" 발생할 때 메시지 붙이기 (IF_T100_DYN_MSG)\nRAISE EXCEPTION TYPE zcx_flight\n  MESSAGE e001(zflight) WITH gv_carrid.",""],
 ["예외 처리 흐름 (전파, CX_SY_NO_HANDLER)","abenexceptions_system_response.htm","exc",0,"예외가 나면 실행 중인 블록을 멈추고, 안쪽 TRY부터 바깥쪽으로 맞는 CATCH를 찾아요. 찾으면 그 사이 문맥을 정리(CLEANUP 실행)한 뒤 CATCH 블록을 실행해요. 못 찾으면 프로시저 인터페이스를 따라 전파되고, 끝내 처리되지 않으면 런타임 오류가 나요.","METHOD outer.            \" RAISING 없음\n  TRY.\n      inner( ).          \" inner는 lcx_err를 RAISING에 선언\n    CATCH lcx_err.\n      \" 여기서 처리\n  ENDTRY.\nENDMETHOD.\n\n\" outer가 처리하지 않았다면 → CX_SY_NO_HANDLER (원래 예외는 PREVIOUS)",""],
 ["MESSAGE ... RAISING (옛 예외 + 메시지)","abapmessage_raising.htm","exc",1,"함수 모듈이나 메서드에서 옛 비클래스 예외를 일으키면서, 호출자가 그 예외를 EXCEPTIONS로 받지 않으면 메시지를 보내는 문장이에요. 받으면 RAISE처럼 동작하고 sy-msg* 필드가 채워져요.","FUNCTION z_flight_read.\n  \" EXCEPTIONS not_found\n  SELECT SINGLE * FROM sflight WHERE carrid = @iv_carrid INTO @es_flight.\n  IF sy-subrc <> 0.\n    MESSAGE e001(zflight) WITH iv_carrid RAISING not_found.\n  ENDIF.\nENDFUNCTION.","새 코드는 클래스 기반 예외를 쓰고 RAISE EXCEPTION TYPE zcx_... MESSAGE e001(zflight) WITH ...로 메시지를 붙여요."],
-["ABAP 문장 예외 클래스 (CX_SY_...)","abenabap_exception_classes.htm","exc",0,"ABAP 문장을 실행하다 생기는 오류 중 잡을 수 있는 것은 CX_SY_로 시작하는 미리 정의된 예외 클래스로 나요. 상위 클래스를 CATCH하면 하위 예외도 함께 잡혀서, 비슷한 오류 묶음을 한 번에 처리할 수 있어요.","TRY.\n    DATA(lv_r) = lv_a / lv_b.\n    DATA(ls)   = lt_tab[ carrid = 'XX' ].\n    DATA(lv_n) = CONV i( lv_text ).\n  CATCH cx_sy_arithmetic_error INTO DATA(lx_arith).   \" ZERODIVIDE, OVERFLOW ...\n  CATCH cx_sy_itab_line_not_found.\n  CATCH cx_sy_conversion_error.                     \" NO_NUMBER, OVERFLOW ...\nENDTRY.",""],
+["ABAP 문장 예외 클래스 (CX_SY_...)","abenabap_exception_classes.htm","exc",0,"ABAP 문장을 실행하다 생기는 오류 중 잡을 수 있는 것은 CX_SY_로 시작하는 미리 정의된 예외 클래스로 나요. 상위 클래스를 CATCH하면 하위 예외도 함께 잡혀서, 비슷한 오류 묶음을 한 번에 처리할 수 있어요.","TRY.\n    DATA(gv_r) = gv_a / gv_b.\n    DATA(ls)   = gt_tab[ carrid = 'XX' ].\n    DATA(gv_n) = CONV i( gv_text ).\n  CATCH cx_sy_arithmetic_error INTO DATA(gx_arith).   \" ZERODIVIDE, OVERFLOW ...\n  CATCH cx_sy_itab_line_not_found.\n  CATCH cx_sy_conversion_error.                     \" NO_NUMBER, OVERFLOW ...\nENDTRY.",""],
 ["런타임 오류 (short dump, ST22)","abennoncat_exceptions.htm","exc",0,"프로그램을 더 진행할 수 없어 강제로 끝내는 상황이에요. 처리하지 않은 예외, 잡을 수 없는 예외, RAISE SHORTDUMP, 실패한 ASSERT, X 타입 메시지에서 생겨요. DB 롤백이 일어나고 short dump가 남아 ST22에서 볼 수 있어요.","\" 의도적으로 끝내야 할 때\nIF gv_config IS INITIAL.\n  RAISE SHORTDUMP TYPE cx_sy_no_handler.   \" 또는 ASSERT\nENDIF.\n\nASSERT lo_logger IS BOUND.",""],
 ["COND·SWITCH 결과 (THROW)","abenconditional_expression_result.htm","expr",0,"COND, SWITCH의 THEN·ELSE 뒤에 오는 결과 자리 규칙이에요. 값(operand)을 주면 결과 타입으로 바꿔 돌려주고, THROW를 쓰면 그 분기에서 예외나 런타임 오류를 일으켜요.","DATA(lv_text) = SWITCH string( lv_code\n  WHEN 'A' THEN `Active`\n  WHEN 'I' THEN `Inactive`\n  ELSE THROW zcx_flight( MESSAGE e002(zflight) WITH lv_code ) ).\n\nDATA(lv_rate) = COND decfloat34(\n  WHEN lv_seats > 0 THEN lv_occ / lv_seats\n  ELSE THROW SHORTDUMP cx_sy_zerodivide( ) ).",""],
 ["FOR ... UNTIL|WHILE (조건 반복 식)","abenfor_conditional.htm","expr",0,"생성자 식(REDUCE, VALUE, NEW) 안에서 반복 변수를 시작값부터 바꿔 가며 조건이 맞을 때까지 반복해요. DO, WHILE 문의 식 버전이에요. 숫자·날짜·시각 변수는 THEN을 생략하면 1씩 늘어나요.","\" 1부터 10까지 합\nDATA(lv_sum) = REDUCE i( INIT s = 0\n                         FOR i = 1 UNTIL i > 10\n                         NEXT s = s + i ).\n\n\" 다음 7일 날짜 테이블\nTYPES ty_dates TYPE STANDARD TABLE OF d WITH EMPTY KEY.\nDATA(lt_days) = VALUE ty_dates(\n  FOR lv_d = sy-datum WHILE lv_d < sy-datum + 7 ( lv_d ) ).",""]
@@ -66,23 +66,24 @@ Object.assign(DETAIL, {
   ]
 },
 "예외 텍스트 (IF_T100_MESSAGE, IF_T100_DYN_MSG)": {
-  src: ["abenexception_texts_t100.htm", "abenexception_texts_internal.htm", "abenmessage_exceptions.htm"],
-  p: [
-    "예외 텍스트는 예외를 처리하지 않으면 short dump에 나오고, 처리하면 GET_TEXT로 읽어요. 전역 예외 클래스에는 클래스와 같은 이름의 기본 예외 텍스트가 있어요.",
-    "기술적으로 예외 텍스트 하나는 같은 이름의 공개 정적 상수예요. 생성자의 TEXTID에 그 상수를 넘겨 텍스트를 골라요. 안 넘기면 기본 텍스트예요.",
-    "T100 메시지를 쓰려면 IF_T100_MESSAGE를 구현해요. 상수는 SCX_T100KEY 타입 구조로 메시지 클래스(MSGID), 번호(MSGNO), 자리표시자 &1~&4에 연결할 속성 이름(ATTR1~ATTR4)을 담아요.",
-    "IF_T100_DYN_MSG는 IF_T100_MESSAGE를 포함하고, RAISE EXCEPTION ... MESSAGE로 발생할 때 아무 T100 메시지나 연결할 수 있게 해요. 메시지 유형과 MSGV1~MSGV4 속성이 생겨서 MESSAGE lx TYPE ... 로 그대로 보낼 수 있어요.",
-    "IF_T100_MESSAGE를 구현하지 않은 시스템 예외 클래스는 OTR 텍스트를 써요. 내부용이라 응용 프로그램에서는 쓰지 않아요. ADT는 OTR 텍스트를 지원하지 않아요."
+  lvl: "심화", pre: [],
+  p: ["예외 텍스트는 예외를 처리하지 않으면 short dump에 나오고, 처리하면 GET_TEXT로 읽어요. 전역 예외 클래스에는 클래스와 같은 이름의 기본 예외 텍스트가 있어요.", "기술적으로 예외 텍스트 하나는 같은 이름의 공개 정적 상수예요. 생성자의 TEXTID에 그 상수를 넘겨 텍스트를 골라요. 안 넘기면 기본 텍스트예요.", "T100 메시지를 쓰려면 IF_T100_MESSAGE를 구현해요. 상수는 SCX_T100KEY 타입 구조로 메시지 클래스(MSGID), 번호(MSGNO), 자리표시자 &1~&4에 연결할 속성 이름(ATTR1~ATTR4)을 담아요.", "IF_T100_DYN_MSG는 IF_T100_MESSAGE를 포함하고, RAISE EXCEPTION ... MESSAGE로 발생할 때 아무 T100 메시지나 연결할 수 있게 해요. 메시지 유형과 MSGV1~MSGV4 속성이 생겨서 MESSAGE lx TYPE ... 로 그대로 보낼 수 있어요.", "IF_T100_MESSAGE를 구현하지 않은 시스템 예외 클래스는 OTR 텍스트를 써요. 내부용이라 응용 프로그램에서는 쓰지 않아요. ADT는 OTR 텍스트를 지원하지 않아요."],
+  g: [
+    ["방식 비교", [
+      ["IF_T100_MESSAGE + TEXTID 상수", "클래스에 정적으로 정한 의미 있는 텍스트", "textid = zcx_a=>not_found"],
+      ["IF_T100_DYN_MSG + MESSAGE", "발생 지점에서 메시지를 골라 붙여요.", "MESSAGE e001(zmsg) WITH ..."],
+      ["IF_T100_MESSAGE + MESSAGE", "제한적으로 돼요. 예전부터 쓰던 범용 클래스용", ""],
+      ["OTR (SOTR_CONC)", "시스템 클래스 내부용", "쓰지 말 것"]
+    ], ["방식", "쓰임", "예"]]
   ],
-  g: [["방식 비교", [
-    ["IF_T100_MESSAGE + TEXTID 상수", "클래스에 정적으로 정한 의미 있는 텍스트", "textid = zcx_a=>not_found"],
-    ["IF_T100_DYN_MSG + MESSAGE", "발생 지점에서 메시지를 골라 붙여요.", "MESSAGE e001(zmsg) WITH ..."],
-    ["IF_T100_MESSAGE + MESSAGE", "제한적으로 돼요. 예전부터 쓰던 범용 클래스용", ""],
-    ["OTR (SOTR_CONC)", "시스템 클래스 내부용", "쓰지 말 것"]
-  ], ["방식", "쓰임", "예"]]],
   n: [
     "MESSAGE를 쓸 때는 TEXTID를 함께 넘기면 안 돼요.",
     "예외 텍스트 이름(상수 이름)은 클래스 안에서 유일하고 뜻이 드러나게 지어요."
+  ],
+  src: [
+    "abenexception_texts_t100.htm",
+    "abenexception_texts_internal.htm",
+    "abenmessage_exceptions.htm"
   ]
 },
 "예외 처리 흐름 (전파, CX_SY_NO_HANDLER)": {
@@ -120,27 +121,28 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP 문장 예외 클래스 (CX_SY_...)": {
-  src: ["abenabap_language_exceptions.htm"],
-  p: [
-    "ABAP 문장의 오류는 잡을 수 있는 예외(미리 정의된 예외 클래스)와 잡을 수 없는 예외(바로 런타임 오류)로 나뉘어요. 잡을 수 있는 예외도 처리하지 않으면 연결된 런타임 오류로 끝나요.",
-    "이 클래스들은 CX_DYNAMIC_CHECK나 CX_NO_CHECK의 하위 클래스이고, 옛 '잡을 수 있는 런타임 오류'를 대신해요. 각 문장의 설명에 어떤 예외가 나는지 적혀 있어요.",
-    "옛 CATCH SYSTEM-EXCEPTIONS로도 잡을 수 있지만 쓰지 말아요. 한 처리 블록에서 두 방식은 서로 막아요."
+  lvl: "심화", pre: [],
+  p: ["ABAP 문장의 오류는 잡을 수 있는 예외(미리 정의된 예외 클래스)와 잡을 수 없는 예외(바로 런타임 오류)로 나뉘어요. 잡을 수 있는 예외도 처리하지 않으면 연결된 런타임 오류로 끝나요.", "이 클래스들은 CX_DYNAMIC_CHECK나 CX_NO_CHECK의 하위 클래스이고, 옛 '잡을 수 있는 런타임 오류'를 대신해요. 각 문장의 설명에 어떤 예외가 나는지 적혀 있어요.", "옛 CATCH SYSTEM-EXCEPTIONS로도 잡을 수 있지만 쓰지 말아요. 한 처리 블록에서 두 방식은 서로 막아요."],
+  g: [
+    ["자주 만나는 묶음 (상위 → 하위)", [
+      ["CX_SY_ARITHMETIC_ERROR", "CX_SY_ZERODIVIDE, CX_SY_ARITHMETIC_OVERFLOW, CX_SY_ARG_OUT_OF_DOMAIN, CX_SY_PRECISION_LOSS", "계산"],
+      ["CX_SY_CONVERSION_ERROR", "CX_SY_CONVERSION_NO_NUMBER, CX_SY_CONVERSION_OVERFLOW, CX_SY_CONVERSION_NO_DATE_TIME, CX_SY_CONVERSION_NO_BOOLEAN ...", "변환"],
+      ["CX_SY_ASSIGN_ERROR", "CX_SY_ASSIGN_CAST_ERROR, CX_SY_ASSIGN_OUT_OF_RANGE", "ASSIGN"],
+      ["CX_SY_ITAB_ERROR", "CX_SY_ITAB_LINE_NOT_FOUND, CX_SY_ITAB_DUPLICATE_KEY", "인터널 테이블"],
+      ["CX_SY_DATA_ACCESS_ERROR", "CX_SY_RANGE_OUT_OF_BOUNDS, CX_SY_OFFSET_NOT_ALLOWED", "부분 접근"],
+      ["CX_SY_DYN_CALL_ERROR", "CX_SY_DYN_CALL_ILLEGAL_METHOD, ..._ILLEGAL_TYPE, ..._PARAM_NOT_FOUND", "동적 호출"]
+    ], ["상위 클래스", "대표 하위 클래스", "영역"]]
   ],
-  g: [["자주 만나는 묶음 (상위 → 하위)", [
-    ["CX_SY_ARITHMETIC_ERROR", "CX_SY_ZERODIVIDE, CX_SY_ARITHMETIC_OVERFLOW, CX_SY_ARG_OUT_OF_DOMAIN, CX_SY_PRECISION_LOSS", "계산"],
-    ["CX_SY_CONVERSION_ERROR", "CX_SY_CONVERSION_NO_NUMBER, CX_SY_CONVERSION_OVERFLOW, CX_SY_CONVERSION_NO_DATE_TIME, CX_SY_CONVERSION_NO_BOOLEAN ...", "변환"],
-    ["CX_SY_ASSIGN_ERROR", "CX_SY_ASSIGN_CAST_ERROR, CX_SY_ASSIGN_OUT_OF_RANGE", "ASSIGN"],
-    ["CX_SY_ITAB_ERROR", "CX_SY_ITAB_LINE_NOT_FOUND, CX_SY_ITAB_DUPLICATE_KEY", "인터널 테이블"],
-    ["CX_SY_DATA_ACCESS_ERROR", "CX_SY_RANGE_OUT_OF_BOUNDS, CX_SY_OFFSET_NOT_ALLOWED", "부분 접근"],
-    ["CX_SY_DYN_CALL_ERROR", "CX_SY_DYN_CALL_ILLEGAL_METHOD, ..._ILLEGAL_TYPE, ..._PARAM_NOT_FOUND", "동적 호출"],
-    ["CX_SY_OPEN_SQL_ERROR", "CX_SY_OPEN_SQL_DB, CX_SY_DYNAMIC_OSQL_ERROR ...", "ABAP SQL"],
-    ["CX_SY_FILE_ACCESS_ERROR", "CX_SY_FILE_OPEN, CX_SY_FILE_IO ...", "파일"],
-    ["CX_SY_MOVE_CAST_ERROR", "다운캐스트 실패", "?=, CAST"],
-    ["CX_SY_REF_IS_INITIAL", "빈 참조로 메서드 호출", ""],
-    ["CX_SY_NO_HANDLER", "인터페이스 위반으로 전파 실패", "CX_NO_CHECK"]
-  ], ["상위 클래스", "대표 하위 클래스", "영역"]]],
-  n: ["상위 클래스를 CATCH하면 하위 예외도 모두 잡혀요. 구체적인 예외를 먼저, 일반적인 예외를 나중에 적어요."],
-  chk: ["각 예외 클래스의 정확한 상위 클래스(특히 CX_SY_MOVE_CAST_ERROR, CX_SY_ITAB_ERROR 계층)는 abenabap_exception_classes.htm 트리로 다시 확인해요."]
+  n: [
+    "상위 클래스를 CATCH하면 하위 예외도 모두 잡혀요. 구체적인 예외를 먼저, 일반적인 예외를 나중에 적어요.",
+    "나머지 옵션과 주의는 [[ABAP 문장 예외 클래스 (CX_SY_...), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "각 예외 클래스의 정확한 상위 클래스(특히 CX_SY_MOVE_CAST_ERROR, CX_SY_ITAB_ERROR 계층)는 abenabap_exception_classes.htm 트리로 다시 확인해요."
+  ],
+  src: [
+    "abenabap_language_exceptions.htm"
+  ]
 },
 "런타임 오류 (short dump, ST22)": {
   lvl: "기본", pre: ["ASSERT"],

@@ -1,8 +1,8 @@
 // ===== 원본 전체 묶음 4: DB 접근(ABAP SQL)·파일 (8) 데이터 클러스터, ABAP 파일 인터페이스 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["데이터 클러스터 (Data Cluster)","abendata_cluster.htm","file",0,"여러 데이터 객체를 이름 붙여 한 덩어리로 묶어 저장한 것이에요. EXPORT로 저장하고 IMPORT로 읽고 DELETE FROM으로 지워요. 저장 위치는 xstring, 인터널 테이블, ABAP 메모리, DB의 Export/Import 테이블, 공유 메모리예요.","EXPORT carrid = lv_carrid\n       flights = lt_flight\n  TO MEMORY ID 'ZFLIGHT_SEL'.\n\n\" 다른 프로그램(같은 세션)에서\nIMPORT carrid = lv_carrid\n       flights = lt_flight\n  FROM MEMORY ID 'ZFLIGHT_SEL'.\nIF sy-subrc = 4.\n  \" 클러스터가 없어요\nENDIF.",""],
-["Export/Import 테이블 (INDX 형식)","abenexport_data_cluster_indx.htm","file",0,"EXPORT ... TO DATABASE / SHARED MEMORY / SHARED BUFFER에 쓰는, 정해진 구조의 DB 테이블이에요. MANDT, RELID(영역 2자리), ID 키 필드, (SRTF2), 사용자 필드, CLUSTD(클러스터 데이터) 순서로 만들어요. SAP 표준 예로 INDX가 있어요.","\" 한 줄 형식 테이블 zindx_blob: MANDT, RELID, SRTFD, (사용자 필드), CLUSTD (RAWSTRING)\nDATA ls_wa TYPE zindx_blob.\nls_wa-created_by = sy-uname.\n\nEXPORT result = lt_result\n  TO DATABASE zindx_blob(zr) FROM ls_wa ID 'REPORT_2026'.\n\nIMPORT result = lt_result\n  FROM DATABASE zindx_blob(zr) TO ls_wa ID 'REPORT_2026'.",""],
+["데이터 클러스터 (Data Cluster)","abendata_cluster.htm","file",0,"여러 데이터 객체를 이름 붙여 한 덩어리로 묶어 저장한 것이에요. EXPORT로 저장하고 IMPORT로 읽고 DELETE FROM으로 지워요. 저장 위치는 xstring, 인터널 테이블, ABAP 메모리, DB의 Export/Import 테이블, 공유 메모리예요.","EXPORT carrid = gv_carrid\n       flights = gt_flight\n  TO MEMORY ID 'ZFLIGHT_SEL'.\n\n\" 다른 프로그램(같은 세션)에서\nIMPORT carrid = gv_carrid\n       flights = gt_flight\n  FROM MEMORY ID 'ZFLIGHT_SEL'.\nIF sy-subrc = 4.\n  \" 클러스터가 없어요\nENDIF.",""],
+["Export/Import 테이블 (INDX 형식)","abenexport_data_cluster_indx.htm","file",0,"EXPORT ... TO DATABASE / SHARED MEMORY / SHARED BUFFER에 쓰는, 정해진 구조의 DB 테이블이에요. MANDT, RELID(영역 2자리), ID 키 필드, (SRTF2), 사용자 필드, CLUSTD(클러스터 데이터) 순서로 만들어요. SAP 표준 예로 INDX가 있어요.","\" 한 줄 형식 테이블 zindx_blob: MANDT, RELID, SRTFD, (사용자 필드), CLUSTD (RAWSTRING)\nDATA gs_wa TYPE zindx_blob.\ngs_wa-created_by = sy-uname.\n\nEXPORT result = gt_result\n  TO DATABASE zindx_blob(zr) FROM gs_wa ID 'REPORT_2026'.\n\nIMPORT result = gt_result\n  FROM DATABASE zindx_blob(zr) TO gs_wa ID 'REPORT_2026'.",""],
 ["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = ls_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
 ["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(lt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = lv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
 ["ABAP 파일 인터페이스","abenabap_language_files.htm","file",0,"애플리케이션 서버(AS 인스턴스가 도는 호스트)의 파일을 다루는 문장 묶음이에요. OPEN DATASET으로 열고 TRANSFER로 쓰고 READ DATASET으로 읽고 CLOSE DATASET으로 닫아요. 사용자 PC(프레젠테이션 서버)의 파일은 CL_GUI_FRONTEND_SERVICES를 써요.","DATA(gv_file) = `/tmp/zflights.txt`.\nOPEN DATASET gv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nIF sy-subrc = 0.\n  LOOP AT gt_flight INTO DATA(gs_f).\n    TRANSFER |{ gs_f-carrid };{ gs_f-connid };{ gs_f-fldate }| TO gv_file.\n  ENDLOOP.\n  CLOSE DATASET gv_file.\nENDIF.",""],
@@ -14,13 +14,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "데이터 클러스터 (Data Cluster)": {
-  src: ["abenrabax_export_to_database.htm", "abenrabax_import_from_database.htm", "abapexport_internal.htm", "abapimport_internal.htm", "abenimport_text_language.htm"],
-  p: [
-    "데이터 클러스터는 ABAP 문장으로만 읽을 수 있는 형식으로 저장돼요. 저장할 때의 바이트 순서(endian)와 글자 형식이 클러스터에 기록되고, IMPORT 때 지금 환경에 맞게 자동으로 바뀌어요.",
-    "문장: [[EXPORT]](저장), [[IMPORT]](읽기), [[DELETE FROM (데이터 클러스터)]](지우기), [[FREE MEMORY]](ABAP 메모리 지우기), [[IMPORT DIRECTORY]](DB 클러스터 목록). 보완 클래스는 [[CL_ABAP_EXPIMP_UTILITIES]]예요.",
-    "클러스터 하나는 최대 2GB예요. 넘으면 CX_SY_COMPRESSION_ERROR예요. EXPORT의 COMPRESSION ON|OFF로 압축 여부를 정해요(DB 테이블은 기본 ON, 나머지는 기본 OFF).",
-    "텍스트 언어 규칙: MDMP 시스템에서 저장한 Dictionary 구조를 유니코드 시스템에서 IMPORT FROM DATABASE로 읽을 때(또는 반대), 구조의 '텍스트 언어' 필드로 코드 페이지를 정해요. 요즘 유니코드 시스템끼리는 상관없어요."
-  ],
+  lvl: "심화", pre: ["EXPORT", "IMPORT", "DELETE FROM (데이터 클러스터)"],
+  p: ["데이터 클러스터는 ABAP 문장으로만 읽을 수 있는 형식으로 저장돼요. 저장할 때의 바이트 순서(endian)와 글자 형식이 클러스터에 기록되고, IMPORT 때 지금 환경에 맞게 자동으로 바뀌어요.", "문장: [[EXPORT]](저장), [[IMPORT]](읽기), [[DELETE FROM (데이터 클러스터)]](지우기), [[FREE MEMORY]](ABAP 메모리 지우기), [[IMPORT DIRECTORY]](DB 클러스터 목록). 보완 클래스는 [[CL_ABAP_EXPIMP_UTILITIES]]예요.", "클러스터 하나는 최대 2GB예요. 넘으면 CX_SY_COMPRESSION_ERROR예요. EXPORT의 COMPRESSION ON|OFF로 압축 여부를 정해요(DB 테이블은 기본 ON, 나머지는 기본 OFF).", "텍스트 언어 규칙: MDMP 시스템에서 저장한 Dictionary 구조를 유니코드 시스템에서 IMPORT FROM DATABASE로 읽을 때(또는 반대), 구조의 '텍스트 언어' 필드로 코드 페이지를 정해요. 요즘 유니코드 시스템끼리는 상관없어요."],
   g: [
     ["EXPORT 예외 (잡을 수 있음)", [
       ["CX_SY_COMPRESSION_ERROR", "2GB 초과 (EXPORT_TOO_MUCH_DATA)", ""],
@@ -40,10 +35,20 @@ Object.assign(DETAIL, {
       ["IMPORT ... FROM LOGFILE ID key", "업데이트 데이터 레코드(VBDATA)에서 읽어요", ""]
     ]]
   ],
-  n: ["참조 타입이나 참조를 가진 데이터는 EXPORT할 수 없어요. 객체는 CALL TRANSFORMATION으로 직렬화(IF_SERIALIZABLE_OBJECT)한 뒤 저장해요.", "같은 프로그램 사이에 값을 넘길 때는 ABAP 메모리보다 파라미터나 클래스 속성이 더 명확해요."]
+  n: [
+    "참조 타입이나 참조를 가진 데이터는 EXPORT할 수 없어요. 객체는 CALL TRANSFORMATION으로 직렬화(IF_SERIALIZABLE_OBJECT)한 뒤 저장해요.",
+    "같은 프로그램 사이에 값을 넘길 때는 ABAP 메모리보다 파라미터나 클래스 속성이 더 명확해요."
+  ],
+  src: [
+    "abenrabax_export_to_database.htm",
+    "abenrabax_import_from_database.htm",
+    "abapexport_internal.htm",
+    "abapimport_internal.htm",
+    "abenimport_text_language.htm"
+  ]
 },
 "Export/Import 테이블 (INDX 형식)": {
-  src: ["abenindx_type_table_and_sql.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["한 줄 형식 (CLUSTD = RAWSTRING)", [
       ["MANDT (CLNT)", "클라이언트 종속으로 저장할 때만 첫 키 필드", ""],
@@ -63,6 +68,9 @@ Object.assign(DETAIL, {
     "키 필드 전체 길이는 900바이트까지(키로 운반하려면 120바이트까지)예요.",
     "EXPORT ... TO DATABASE / IMPORT ... FROM DATABASE는 테이블 버퍼를 쓰지 않아요. 저장은 다음 DB 커밋 때 확정돼요.",
     "CLUSTD, SRTF2, CLUSTR는 내부 형식이라 SQL로 읽거나 쓰지 말아요. 특히 INSERT는 절대 쓰지 않아요. 관리 작업(영역 단위 DELETE, RELID 바꾸기 UPDATE)에만 ABAP SQL을 써요."
+  ],
+  src: [
+    "abenindx_type_table_and_sql.htm"
   ]
 },
 "IMPORT, 변환 옵션 (ACCEPTING PADDING ...)": {

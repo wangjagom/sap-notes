@@ -245,7 +245,7 @@ Object.assign(DETAIL, {
   ]
 },
 "dynpro: CHAIN ... ENDCHAIN": {
-  src: ["dynpendchain.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["처리 체인", [
       ["CHAIN. ... ENDCHAIN.", "사이에 FIELD와 MODULE을 써서 필드 묶음을 만들어요. 체인은 겹칠 수 없어요. PBO에서는 무시돼요.", ""],
@@ -257,14 +257,14 @@ Object.assign(DETAIL, {
   n: [
     "체인 안에서는 MODULE 뒤에 오는 FIELD의 필드까지 모두 입력 가능해져요. 날짜 시작·끝처럼 함께 고쳐야 하는 필드를 묶을 때 써요.",
     "체인 안에서 고친 필드 값은 PBO 없이 화면으로 다시 옮겨져서 메시지와 함께 보여요."
+  ],
+  src: [
+    "dynpendchain.htm"
   ]
 },
 "dynpro: LOOP WITH CONTROL": {
-  src: ["dynpendloop.htm"],
-  p: [
-    "화면에 테이블 컨트롤이 있으면 컨트롤마다 PBO와 PAI 양쪽에 LOOP ... WITH CONTROL을 하나씩 써야 해요. LOOP 안에는 FIELD, MODULE, CHAIN, ENDCHAIN만 쓸 수 있고 LOOP는 겹칠 수 없어요. 컨트롤이 없으면 LOOP는 무시돼요.",
-    "AT itab 없이 쓰면 바퀴마다 지금 줄의 화면 필드와 같은 이름의 ABAP 변수 사이에서 값이 옮겨져요(PBO는 바퀴 끝, PAI는 바퀴 처음). 모듈에서 인터널 테이블을 직접 읽고 써요."
-  ],
+  lvl: "심화", pre: ["EXIT FROM STEP-LOOP"],
+  p: ["화면에 테이블 컨트롤이 있으면 컨트롤마다 PBO와 PAI 양쪽에 LOOP ... WITH CONTROL을 하나씩 써야 해요. LOOP 안에는 FIELD, MODULE, CHAIN, ENDCHAIN만 쓸 수 있고 LOOP는 겹칠 수 없어요. 컨트롤이 없으면 LOOP는 무시돼요.", "AT itab 없이 쓰면 바퀴마다 지금 줄의 화면 필드와 같은 이름의 ABAP 변수 사이에서 값이 옮겨져요(PBO는 바퀴 끝, PAI는 바퀴 처음). 모듈에서 인터널 테이블을 직접 읽고 써요."],
   g: [
     ["모양", [
       ["LOOP WITH CONTROL tc.", "테이블 컨트롤 tc의 보이는 줄마다 한 번 돌아요.", ""],
@@ -280,14 +280,14 @@ Object.assign(DETAIL, {
   n: [
     "INTO 없이 LOOP AT itab을 쓰면 헤더 줄 있는 테이블이 필요해요. 헤더 줄은 옛 문법이니 INTO wa를 써요. wa는 전역 변수여야 해요.",
     "WITH CONTROL 없는 LOOP는 독립 스텝 루프용 옛 문법이에요. LOOP 처리를 중간에 끝내려면 ABAP 쪽에서 [[EXIT FROM STEP-LOOP]]를 써요."
+  ],
+  src: [
+    "dynpendloop.htm"
   ]
 },
 "dynpro: CALL SUBSCREEN": {
-  src: ["abendynp_subscreen.htm"],
-  p: [
-    "서브스크린은 화면 안에 다른 화면을 실행 중에 끼워 넣는 기법이에요. ABAP의 include와 비슷해요. 화면 exit(Enhancement), 탭스트립, 스플리터도 이 기법을 써요.",
-    "준비: ① 메인 화면에 이름 있는 서브스크린 영역을 만들고(겹치기 금지) ② 화면 유형이 Subscreen인 화면을 만들고(다음 화면은 자기 번호) ③ 흐름 로직에서 CALL SUBSCREEN으로 넣어요. 셀렉션 스크린도 서브스크린으로 정의할 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["서브스크린은 화면 안에 다른 화면을 실행 중에 끼워 넣는 기법이에요. ABAP의 include와 비슷해요. 화면 exit(Enhancement), 탭스트립, 스플리터도 이 기법을 써요.", "준비: ① 메인 화면에 이름 있는 서브스크린 영역을 만들고(겹치기 금지) ② 화면 유형이 Subscreen인 화면을 만들고(다음 화면은 자기 번호) ③ 흐름 로직에서 CALL SUBSCREEN으로 넣어요. 셀렉션 스크린도 서브스크린으로 정의할 수 있어요."],
   g: [
     ["모양", [
       ["CALL SUBSCREEN area INCLUDING prog dynnr. (PBO)", "프로그램 prog의 서브스크린 dynnr을 영역 area에 넣고 그 PBO를 실행해요. area는 직접, prog·dynnr은 변수나 글자 리터럴로 줘요(dynnr은 n 길이 4).", "CALL SUBSCREEN sub INCLUDING sy-repid gv_dynnr."],
@@ -306,14 +306,14 @@ Object.assign(DETAIL, {
     "다른 프로그램의 서브스크린이면 그 프로그램이 내부 세션에 올라오고 LOAD-OF-PROGRAM이 실행돼요. 서브스크린은 자기 프로그램의 대화 모듈과 전역 변수를 써요. 처리 중 sy-dynnr은 서브스크린 번호예요.",
     "재사용할 서브스크린은 함수 그룹에 넣고, 값을 주고받는 함수 모듈을 같이 만드는 것이 좋아요.",
     "옛 형태 CALL CUSTOMER SUBSCREEN도 있어요."
+  ],
+  src: [
+    "abendynp_subscreen.htm"
   ]
 },
 "테이블 컨트롤 (Table Control)": {
-  src: ["abapcontrols_tableview.htm"],
-  p: [
-    "한 줄에 화면 요소를 255개까지 넣을 수 있어요. 열 머리글, 줄·열 선택, 가로·세로 스크롤, 고정 열(lead columns), 사용자 설정 저장 기능이 있어요. 세로 스크롤, 설정 저장, 크기 바꾸기는 PAI를 일으켜요.",
-    "[[CONTROLS]] tc TYPE TABLEVIEW USING SCREEN n은 컨트롤 이름과 같은 이름의 깊은 구조체(타입 CXTAB_CONTROL)를 만들어요. 처음 화면을 부를 때 일부 성분의 시작값을 화면 n의 컨트롤 정의에서 가져와요. current_line 말고는 모두 프로그램에서 바꿀 수 있어요. 처음 상태로 되돌리려면 [[REFRESH CONTROL]]을 써요."
-  ],
+  lvl: "심화", pre: ["CONTROLS", "REFRESH CONTROL"],
+  p: ["한 줄에 화면 요소를 255개까지 넣을 수 있어요. 열 머리글, 줄·열 선택, 가로·세로 스크롤, 고정 열(lead columns), 사용자 설정 저장 기능이 있어요. 세로 스크롤, 설정 저장, 크기 바꾸기는 PAI를 일으켜요.", "[[CONTROLS]] tc TYPE TABLEVIEW USING SCREEN n은 컨트롤 이름과 같은 이름의 깊은 구조체(타입 CXTAB_CONTROL)를 만들어요. 처음 화면을 부를 때 일부 성분의 시작값을 화면 n의 컨트롤 정의에서 가져와요. current_line 말고는 모두 프로그램에서 바꿀 수 있어요. 처음 상태로 되돌리려면 [[REFRESH CONTROL]]을 써요."],
   g: [
     ["CXTAB_CONTROL 성분", [
       ["fixed_cols", "고정(lead) 열 수예요.", ""],
@@ -321,11 +321,7 @@ Object.assign(DETAIL, {
       ["top_line", "다음 PBO에서 맨 위에 보일 줄이에요. PAI 때 스크롤 위치로 정해져요.", ""],
       ["current_line", "흐름 로직 LOOP 안에서 지금 줄이에요. 읽기만 해요.", ""],
       ["left_col", "고정 열 뒤에 처음 보일 가로 스크롤 열 번호예요.", ""],
-      ["line_sel_mode / col_sel_mode", "줄·열 선택 모드예요. 0 없음, 1 하나, 2 여러 개.", ""],
-      ["line_selector", "선택 열이 있는지('X'/공백)예요.", ""],
-      ["h_grid / v_grid", "가로·세로 구분선이 있는지예요.", ""],
-      ["invisible", "컨트롤 전체를 숨길지예요.", ""],
-      ["cols", "열마다 속성을 담은 인터널 테이블(CXTAB_COLUMN)이에요.", ""]
+      ["line_sel_mode / col_sel_mode", "줄·열 선택 모드예요. 0 없음, 1 하나, 2 여러 개.", ""]
     ], ["성분", "뜻", "예"]],
     ["CXTAB_COLUMN 성분 (cols의 줄)", [
       ["screen", "그 열 화면 요소의 속성(SCREEN 구조)이에요. 직접 넣거나 MODIFY SCREEN으로 바꾸고, MODIFY SCREEN이 우선해요.", ""],
@@ -346,16 +342,19 @@ Object.assign(DETAIL, {
   n: [
     "테이블 컨트롤은 스텝 루프를 감싼 것이에요. 독립 스텝 루프는 옛 기술이에요.",
     "LOOP AT itab을 쓰더라도 lines 값은 PBO 전에 직접 itab 줄 수로 넣어 두는 것이 안전해요. 첫 처리 때 자동으로 맞춰진다는 보장이 없어요.",
-    "새 개발에서 표를 보여 줄 때는 ALV Grid(CL_GUI_ALV_GRID, CL_SALV_TABLE)를 더 많이 써요."
+    "새 개발에서 표를 보여 줄 때는 ALV Grid(CL_GUI_ALV_GRID, CL_SALV_TABLE)를 더 많이 써요.",
+    "나머지 옵션과 주의는 [[테이블 컨트롤 (Table Control), 세부]]에 모아 뒀어요."
   ],
-  chk: ["CXTAB_COLUMN의 selected, vislength, invisible 성분 이름은 원문 표의 뒷부분을 줄여 읽었어요. 서버에서 타입 CXTAB_COLUMN을 확인해요."]
+  chk: [
+    "CXTAB_COLUMN의 selected, vislength, invisible 성분 이름은 원문 표의 뒷부분을 줄여 읽었어요. 서버에서 타입 CXTAB_COLUMN을 확인해요."
+  ],
+  src: [
+    "abapcontrols_tableview.htm"
+  ]
 },
 "탭스트립 컨트롤 (Tabstrip)": {
-  src: ["abapcontrols_tabstrip.htm"],
-  p: [
-    "탭 제목은 기술적으로 푸시 버튼과 같아서 이름, 글자, 기능 코드가 있고 아이콘이나 동적 글자도 쓸 수 있어요. 탭 영역을 처음 만들면 탭 제목이 두 개 있고, 같은 줄에 버튼을 더 만들면 탭이 늘어요.",
-    "[[CONTROLS]] ts TYPE TABSTRIP은 타입 CXTAB_TABSTRIP 구조체를 만드는데, 프로그램에서는 activetab 성분만 써요. PBO에서 activetab에 탭 제목의 기능 코드를 넣으면 그 탭이 열리고(기본은 첫 탭), PAI에서는 지금 열린 탭의 기능 코드가 들어 있어요."
-  ],
+  lvl: "심화", pre: ["SELECTION-SCREEN, TABBED BLOCK", "CONTROLS"],
+  p: ["탭 제목은 기술적으로 푸시 버튼과 같아서 이름, 글자, 기능 코드가 있고 아이콘이나 동적 글자도 쓸 수 있어요. 탭 영역을 처음 만들면 탭 제목이 두 개 있고, 같은 줄에 버튼을 더 만들면 탭이 늘어요.", "[[CONTROLS]] ts TYPE TABSTRIP은 타입 CXTAB_TABSTRIP 구조체를 만드는데, 프로그램에서는 activetab 성분만 써요. PBO에서 activetab에 탭 제목의 기능 코드를 넣으면 그 탭이 열리고(기본은 첫 탭), PAI에서는 지금 열린 탭의 기능 코드가 들어 있어요."],
   g: [
     ["넘기는 두 방법", [
       ["SAP GUI에서 넘기기", "탭마다 서브스크린 영역을 따로 두고 탭 기능 코드 유형을 P로 해요. 탭을 눌러도 PAI가 없고, PBO에서 모든 영역에 서브스크린을 넣어 둬요.", "CALL SUBSCREEN: sub1 INCLUDING sy-repid '0110', sub2 INCLUDING sy-repid '0120'."],
@@ -365,9 +364,13 @@ Object.assign(DETAIL, {
   n: [
     "SAP GUI에서 넘기면 탭을 바꿀 때 입력 검사와 데이터 전달이 없어요. 다른 PAI 동작이 있을 때 모든 서브스크린을 한꺼번에 검사하고 옮겨요. ABAP에서 넘기면 탭을 누를 때마다 지금 탭의 입력을 검사하고 옮겨요.",
     "셀렉션 스크린에서는 [[SELECTION-SCREEN, TABBED BLOCK]]으로 탭을 만들어요."
+  ],
+  src: [
+    "abapcontrols_tabstrip.htm"
   ]
 },
 "스플리터 컨트롤 (CL_DYNPRO_SPLITTER)": {
+  lvl: "심화", pre: [],
   g: [
     ["CL_DYNPRO_SPLITTER 주요 메서드", [
       ["constructor (name)", "화면을 보내기 전에 스플리터 컨트롤 이름으로 객체를 만들면 그 컨트롤과 묶여요.", "NEW cl_dynpro_splitter( name = 'SPLIT' )"],
@@ -388,11 +391,8 @@ Object.assign(DETAIL, {
   ]
 },
 "커스텀 컨트롤과 Control Framework (CFW)": {
-  p: [
-    "컨트롤은 프레젠테이션 서버(SAP GUI 쪽)에서 도는 소프트웨어 부품이에요(ActiveX나 JavaBeans). 애플리케이션 서버의 ABAP 프로그램은 SAP Control Framework(CFW)의 전역 클래스로 컨트롤을 움직여요. 통신은 내부적으로 RFC로 해요.",
-    "메서드 호출은 자동화 큐(automation queue)에 모였다가 동기화 시점에 한꺼번에 보내져요. PBO 끝이 자동 동기화 시점이고, CL_GUI_CFW=>FLUSH로 직접 보낼 수도 있어요.",
-    "컨트롤 위의 사용자 동작은 자동으로 서버에 오지 않아요. 컨트롤 클래스의 SET_REGISTERED_EVENTS로 이벤트를 등록하고 SET HANDLER로 처리 메서드를 연결해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["컨트롤은 프레젠테이션 서버(SAP GUI 쪽)에서 도는 소프트웨어 부품이에요(ActiveX나 JavaBeans). 애플리케이션 서버의 ABAP 프로그램은 SAP Control Framework(CFW)의 전역 클래스로 컨트롤을 움직여요. 통신은 내부적으로 RFC로 해요.", "메서드 호출은 자동화 큐(automation queue)에 모였다가 동기화 시점에 한꺼번에 보내져요. PBO 끝이 자동 동기화 시점이고, CL_GUI_CFW=>FLUSH로 직접 보낼 수도 있어요.", "컨트롤 위의 사용자 동작은 자동으로 서버에 오지 않아요. 컨트롤 클래스의 SET_REGISTERED_EVENTS로 이벤트를 등록하고 SET HANDLER로 처리 메서드를 연결해요."],
   g: [
     ["컨테이너 클래스", [
       ["CL_GUI_CUSTOM_CONTAINER", "화면의 커스텀 컨트롤 영역에 묶어요. 생성자에 영역 이름을 줘요.", "NEW cl_gui_custom_container( container_name = 'CC_EDIT' )"],
@@ -415,11 +415,8 @@ Object.assign(DETAIL, {
   ]
 },
 "컨텍스트 메뉴 (CL_CTMENU)": {
-  p: [
-    "대화 상태 GUI 상태마다 표준 컨텍스트 메뉴가 자동으로 생기고, 기능이 연결된 기능 키가 모두 들어가요.",
-    "입출력 필드, 텍스트 필드, 테이블 컨트롤, 그룹 상자, 서브스크린에는 자기 컨텍스트 메뉴를 줄 수 있어요. Screen Painter에서 요소 속성 Context Menu에 ID를 넣으면, 오른쪽 클릭 때 런타임이 CL_CTMENU 객체를 만들어 ON_CTMENU_ID 콜백 서브루틴에 넘겨요. 자기 메뉴가 없는 요소는 위 요소(예: 그룹 상자)의 메뉴를 물려받아요.",
-    "푸시 버튼, 체크박스, 라디오 버튼은 자기 컨텍스트 메뉴를 가질 수 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["대화 상태 GUI 상태마다 표준 컨텍스트 메뉴가 자동으로 생기고, 기능이 연결된 기능 키가 모두 들어가요.", "입출력 필드, 텍스트 필드, 테이블 컨트롤, 그룹 상자, 서브스크린에는 자기 컨텍스트 메뉴를 줄 수 있어요. Screen Painter에서 요소 속성 Context Menu에 ID를 넣으면, 오른쪽 클릭 때 런타임이 CL_CTMENU 객체를 만들어 ON_CTMENU_ID 콜백 서브루틴에 넘겨요. 자기 메뉴가 없는 요소는 위 요소(예: 그룹 상자)의 메뉴를 물려받아요.", "푸시 버튼, 체크박스, 라디오 버튼은 자기 컨텍스트 메뉴를 가질 수 없어요."],
   g: [
     ["CL_CTMENU 주요 메서드", [
       ["LOAD_GUI_STATUS", "Menu Painter에서 미리 만든 컨텍스트 메뉴를 붙여요.", ""],
@@ -427,15 +424,17 @@ Object.assign(DETAIL, {
       ["ADD_MENU / ADD_SUBMENU", "다른 메뉴를 그대로 / 하위 메뉴로 붙여요.", ""],
       ["ADD_SEPARATOR", "구분선을 넣어요.", ""],
       ["HIDE_FUNCTIONS / SHOW_FUNCTIONS", "기능을 숨기거나 보여요.", ""],
-      ["DISABLE_FUNCTIONS / ENABLE_FUNCTIONS", "기능을 끄거나 켜요.", ""],
-      ["SET_DEFAULT_FUNCTION", "강조해 보일 기본 기능을 정해요.", ""]
+      ["DISABLE_FUNCTIONS / ENABLE_FUNCTIONS", "기능을 끄거나 켜요.", ""]
     ], ["메서드", "하는 일", "예"]]
   ],
   n: [
     "컨트롤(ALV 그리드 등)의 컨텍스트 메뉴는 그 컨트롤 클래스가 이벤트로 감싸서 주는 경우가 많아요. 직접 CL_CTMENU를 만들기 전에 컨트롤 문서를 봐요.",
-    "리스트에서도 컨텍스트 메뉴를 쓸 수 있어요(콜백 ON_CTMENU_REQUEST)."
+    "리스트에서도 컨텍스트 메뉴를 쓸 수 있어요(콜백 ON_CTMENU_REQUEST).",
+    "나머지 옵션과 주의는 [[컨텍스트 메뉴 (CL_CTMENU), 세부]]에 모아 뒀어요."
   ],
-  chk: ["리스트용 콜백 서브루틴 이름 ON_CTMENU_REQUEST는 원문 표 뒷부분을 줄여 읽어 확인이 필요해요."]
+  chk: [
+    "리스트용 콜백 서브루틴 이름 ON_CTMENU_REQUEST는 원문 표 뒷부분을 줄여 읽어 확인이 필요해요."
+  ]
 },
 "화면 입력 검사 (자동 검사, 모듈 검사)": {
   lvl: "기본", pre: ["dynpro: FIELD"],
@@ -500,6 +499,7 @@ Object.assign(DETAIL, {
   ]
 },
 "드롭다운 리스트 박스 (VRM_SET_VALUES)": {
+  lvl: "심화", pre: ["PARAMETERS"],
   g: [
     ["값 목록 채우기 (Value List 속성)", [
       ["빈칸 (권장)", "필드에 연결된 입력 도움말에서 목록을 가져와요. 도움말은 두 열짜리가 좋아요.", ""],

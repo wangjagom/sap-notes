@@ -380,7 +380,7 @@ const D = [
 ["EXIT","abapexit_loop.htm","flow",0,"반복문을 완전히 빠져나가요. 반복 밖에서 쓰면 처리 블록을 빠져나가요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\n\nSELECT * FROM sflight INTO TABLE @gt_flight.\nLOOP AT gt_flight INTO gs_flight.\n  IF gs_flight-price > 1000.\n    EXIT.\n  ENDIF.\nENDLOOP.",""],
 ["EXIT FROM SQL","abapexit_sql.htm","sql",1,"네이티브 SQL 커서 처리용 옛 명령이에요.","",""],
 ["EXIT FROM STEP-LOOP","abapexit_step-loop.htm","dyn",0,"화면의 스텝 루프 처리를 끝내요.","",""],
-["EXPORT","abapexport_data_cluster.htm","file",0,"데이터를 묶어서 ABAP 메모리, DB, 공유 메모리 같은 곳에 저장해요. IMPORT로 다시 읽어요.","EXPORT flights = lt_flight TO MEMORY ID 'ZFLIGHT'.",""],
+["EXPORT","abapexport_data_cluster.htm","file",0,"데이터를 묶어서 ABAP 메모리, DB, 공유 메모리 같은 곳에 저장해요. IMPORT로 다시 읽어요.","EXPORT flights = gt_flight TO MEMORY ID 'ZFLIGHT'.",""],
 ["EXTRACT","abapextract.htm","it",1,"추출 데이터셋에 줄을 쓰던 옛 명령이에요.","","인터널 테이블"],
 ["FETCH","abapfetch.htm","sql",0,"열린 DB 커서에서 다음 줄(또는 묶음)을 읽어요. 큰 데이터를 나눠 읽을 때 써요.","FETCH NEXT CURSOR @gv_cursor\n  INTO TABLE @gt_book PACKAGE SIZE 1000.",""],
 ["FIELD-GROUPS","abapfield-groups.htm","it",1,"추출 데이터셋용 필드 그룹을 선언하던 옛 명령이에요.","",""],
@@ -411,7 +411,7 @@ const D = [
 ["GET TIME STAMP","abapget_time-stamp.htm","dt",0,"현재 UTC 타임스탬프를 숫자형으로 얻어요.","GET TIME STAMP FIELD DATA(gv_ts).","utclong_current( )"],
 ["HIDE","abaphide.htm","list",0,"리스트 줄을 출력할 때 값을 숨겨서 저장해 둬요. 그 줄을 선택하면 값이 다시 채워져요.","LOOP AT gt_flight INTO gs_flight.\n  WRITE / gs_flight-connid.\n  HIDE gs_flight-connid.\nENDLOOP.",""],
 ["IF","abapif.htm","flow",0,"조건이 참일 때만 실행해요. ELSEIF와 ELSE로 다른 경우를 이어 붙여요.","DATA gv_seats_free TYPE i VALUE 5.\n\nIF gv_seats_free = 0.\n  WRITE 'Full'.\nELSEIF gv_seats_free < 10.\n  WRITE 'Few seats left'.\nELSE.\n  WRITE 'Seats available'.\nENDIF.",""],
-["IMPORT","abapimport_data_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 읽어 와요. 이름을 맞춰 받아요.","IMPORT flights = lt_flight FROM MEMORY ID 'ZFLIGHT'.",""],
+["IMPORT","abapimport_data_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 읽어 와요. 이름을 맞춰 받아요.","IMPORT flights = gt_flight FROM MEMORY ID 'ZFLIGHT'.",""],
 ["IMPORT DIRECTORY","abapimport_directory.htm","file",0,"DB에 저장된 데이터 클러스터의 목록을 읽어요.","",""],
 ["INCLUDE","abapinclude_prog.htm","prog",0,"인클루드 프로그램의 소스를 그 자리에 끼워 넣어요. 큰 프로그램을 나눌 때 써요.","INCLUDE zflight_top.   \" zflight_top은 예시 이름이에요",""],
 ["INCLUDE, TYPE, STRUCTURE","abapinclude_type.htm","d",0,"구조체 안에 다른 구조체의 필드를 통째로 넣어요.","TYPES BEGIN OF ty_out.\n  INCLUDE TYPE sflight.\nTYPES   carrname TYPE s_carrname,\n      END OF ty_out.",""],
@@ -2736,16 +2736,44 @@ Object.assign(DETAIL, {
   ]
 },
 "RAISE SHORTDUMP": {
-  g: [["옵션", [["RAISE SHORTDUMP TYPE 클래스 / NEW 클래스( )", "예외 객체를 담아 실행 오류로 프로그램을 끝내요.", ""]]]],
-  n: ["더 진행하면 안 되는 심각한 상황에서만 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RAISE SHORTDUMP TYPE 클래스 / NEW 클래스( )", "예외 객체를 담아 실행 오류로 프로그램을 끝내요.", ""]
+    ]],
+    ["메시지 연결 (묶음 2 보충)", [
+      ["RAISE SHORTDUMP TYPE cx MESSAGE tn(id) WITH ...", "short dump에 보일 메시지를 연결해요. 문법은 RAISE EXCEPTION ... MESSAGE와 같아요.", ""],
+      ["RAISE SHORTDUMP oref", "기존 예외 객체로. 이 모양에는 MESSAGE를 못 붙여요.", ""]
+    ]]
+  ],
+  n: [
+    "더 진행하면 안 되는 심각한 상황에서만 써요."
+  ],
+  src: [
+    "abapraise_shortdump_message.htm"
+  ]
 },
 "RESUME": {
-  g: [["옵션", [["RESUME.", "CATCH BEFORE UNWIND 안에서, 예외가 난 다음 문장부터 다시 진행해요.", ""]]]],
-  n: ["RAISE RESUMABLE EXCEPTION으로 낸 예외에만 쓸 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RESUME.", "CATCH BEFORE UNWIND 안에서, 예외가 난 다음 문장부터 다시 진행해요.", ""]
+    ]]
+  ],
+  n: [
+    "RAISE RESUMABLE EXCEPTION으로 낸 예외에만 쓸 수 있어요."
+  ]
 },
 "RETRY": {
-  g: [["옵션", [["RETRY.", "CATCH 안에서 TRY 블록을 처음부터 다시 실행해요.", ""]]]],
-  n: ["원인을 고치지 않고 RETRY하면 끝없이 반복돼요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RETRY.", "CATCH 안에서 TRY 블록을 처음부터 다시 실행해요.", ""]
+    ]]
+  ],
+  n: [
+    "원인을 고치지 않고 RETRY하면 끝없이 반복돼요."
+  ]
 },
 "CATCH": {
   lvl: "입문", pre: ["TRY"],
@@ -2763,11 +2791,16 @@ Object.assign(DETAIL, {
   ]
 },
 "CLEANUP": {
-  g: [["옵션", [
-    ["CLEANUP.", "TRY에서 난 예외를 여기서 잡지 않고 밖으로 내보낼 때, 그 전에 정리 작업을 해요.", ""],
-    ["CLEANUP INTO 변수.", "나가는 예외 객체를 받아요.", ""]
-  ]]],
-  n: ["CLEANUP 안에서 RETURN 등으로 빠져나갈 수 없어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CLEANUP.", "TRY에서 난 예외를 여기서 잡지 않고 밖으로 내보낼 때, 그 전에 정리 작업을 해요.", ""],
+      ["CLEANUP INTO 변수.", "나가는 예외 객체를 받아요.", ""]
+    ]]
+  ],
+  n: [
+    "CLEANUP 안에서 RETURN 등으로 빠져나갈 수 없어요."
+  ]
 },
 "ALIASES": {
   lvl: "심화", pre: [],
@@ -4238,37 +4271,116 @@ Object.assign(DETAIL, {
   ]
 },
 "DELETE FROM (데이터 클러스터)": {
-  g: [["어디서?", [
-    ["DELETE FROM MEMORY ID 아이디", "ABAP 메모리의 클러스터를 지워요.", ""],
-    ["DELETE FROM DATABASE 테이블(영역) ID 아이디", "DB(INDX 형) 클러스터를 지워요.", ""],
-    ["DELETE FROM SHARED BUFFER / SHARED MEMORY ...", "공유 버퍼·메모리의 클러스터를 지워요.", ""]
-  ]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["어디서?", [
+      ["DELETE FROM MEMORY ID 아이디", "ABAP 메모리의 클러스터를 지워요.", ""],
+      ["DELETE FROM DATABASE 테이블(영역) ID 아이디", "DB(INDX 형) 클러스터를 지워요.", ""],
+      ["DELETE FROM SHARED BUFFER / SHARED MEMORY ...", "공유 버퍼·메모리의 클러스터를 지워요.", ""]
+    ]]
+  ],
+  n: [
+    "sy-subrc: 0 찾아서 지움, 4 못 찾음. DB 삭제 중 SQL 오류는 CX_SY_EXPIMP_DB_SQL_ERROR예요."
+  ]
 },
 "EXPORT": {
+  lvl: "심화", pre: [],
   g: [
-    ["무엇을?", [["EXPORT 이름1 = 변수1 이름2 = 변수2 ...", "여러 변수를 이름을 붙여 묶어요.", "EXPORT flights = lt_flight count = lv_n TO MEMORY ID 'ZFL'."]]],
+    ["무엇을?", [
+      ["EXPORT 이름1 = 변수1 이름2 = 변수2 ...", "여러 변수를 이름을 붙여 묶어요.", "EXPORT flights = gt_flight count = gv_n TO MEMORY ID 'ZFL'."]
+    ]],
     ["어디로?", [
       ["TO MEMORY ID 아이디", "ABAP 메모리(같은 세션의 호출 프로그램 사이)에 저장해요.", ""],
       ["TO DATABASE 테이블(영역) ID 아이디", "DB에 저장해요.", ""],
       ["TO SHARED BUFFER / SHARED MEMORY ...", "서버의 공유 메모리에 저장해요.", ""],
       ["TO DATA BUFFER 변수", "xstring 변수에 담아요.", ""]
+    ]],
+    ["더 있는 옵션", [
+      ["EXPORT p1 FROM dobj1 ...", "p1 = dobj1과 같아요", ""],
+      ["EXPORT (ptab)", "동적 목록: 이름 열과 데이터 객체 이름 열이 있는 2열 표", ""],
+      ["... COMPRESSION ON | OFF", "압축. DB 테이블은 기본 ON, 나머지는 기본 OFF", "TO MEMORY ID 'X' COMPRESSION ON"],
+      ["TO DATA BUFFER xstr", "xstring에 저장 (기존 내용 덮어씀)", ""],
+      ["TO INTERNAL TABLE itab", "첫 열 s/i, 둘째 열 x인 표준 테이블에 저장", ""],
+      ["TO DATABASE dbtab(ar) [FROM wa] [CLIENT cl] ID id", "Export/Import 테이블에. 다음 DB 커밋에 확정", "Export/Import 테이블 (INDX 형식)"]
     ]]
   ],
-  n: ["IMPORT에서 같은 이름과 호환되는 타입으로 받아야 해요."]
+  n: [
+    "IMPORT에서 같은 이름과 호환되는 타입으로 받아야 해요.",
+    "파라미터 이름은 대문자로 바뀌고 255자까지예요. 참조 타입은 저장할 수 없어요.",
+    "MEMORY ID는 대소문자를 구분하는 60자 이내 글자예요. 같은 ID의 클러스터는 통째로 덮어써요.",
+    "나머지 옵션과 주의는 [[EXPORT, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapexport_data_cluster_param.htm",
+    "abapexport_data_cluster_medium.htm"
+  ]
 },
-"FREE MEMORY": { g: [["옵션", [["FREE MEMORY [ID 아이디].", "ABAP 메모리의 클러스터를 지워요. ID가 없으면 모두 지워요.", ""]]]], n: [] },
-"GET DATASET": { g: [["옵션", [["GET DATASET 파일 [POSITION 변수] [ATTRIBUTES 변수].", "현재 읽기·쓰기 위치와 파일 속성을 받아요.", ""]]]], n: [] },
+"FREE MEMORY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["FREE MEMORY [ID 아이디].", "ABAP 메모리의 클러스터를 지워요. ID가 없으면 모두 지워요.", ""]
+    ]]
+  ],
+  n: [
+    "ID 없는 FREE MEMORY(ABAP 메모리의 모든 클러스터 삭제)는 Obsolete예요. ID가 필수인 DELETE FROM MEMORY ID가 안전해요."
+  ]
+},
+"GET DATASET": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET DATASET 파일 [POSITION 변수] [ATTRIBUTES 변수].", "현재 읽기·쓰기 위치와 파일 속성을 받아요.", ""]
+    ]]
+  ],
+  n: [
+    "예외: CX_SY_FILE_OPEN_MODE(안 열림), CX_SY_FILE_POSITION(위치 못 읽음), CX_SY_CONVERSION_OVERFLOW(pos가 작음)."
+  ]
+},
 "IMPORT": {
-  g: [["어디서?", [
-    ["IMPORT 이름 = 변수 FROM MEMORY ID 아이디", "ABAP 메모리에서 읽어요.", ""],
-    ["... FROM DATABASE 테이블(영역) ID 아이디", "DB에서 읽어요.", ""],
-    ["... FROM SHARED BUFFER / SHARED MEMORY ...", "공유 메모리에서 읽어요.", ""],
-    ["... FROM DATA BUFFER 변수", "xstring에서 읽어요.", ""]
-  ]]],
-  n: ["찾지 못하면 sy-subrc가 4예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["어디서?", [
+      ["IMPORT 이름 = 변수 FROM MEMORY ID 아이디", "ABAP 메모리에서 읽어요.", ""],
+      ["... FROM DATABASE 테이블(영역) ID 아이디", "DB에서 읽어요.", ""],
+      ["... FROM SHARED BUFFER / SHARED MEMORY ...", "공유 메모리에서 읽어요.", ""],
+      ["... FROM DATA BUFFER 변수", "xstring에서 읽어요.", ""]
+    ]],
+    ["더 있는 규칙", [
+      ["IMPORT p1 TO dobj1 ...", "p1 = dobj1과 같아요", ""],
+      ["IMPORT (ptab)", "동적 목록", ""],
+      ["없는 파라미터", "무시하고 대상 값은 그대로", ""],
+      ["타입 규칙", "같은 타입이어야 해요. 예외: c 길이 차이, 같은 길이 n → c, 구조 마지막 c 성분 길이, 대상 구조가 더 길면 뒤 성분 초기화", ""],
+      ["... FROM DATABASE dbtab(ar) [TO wa] [CLIENT cl] ID id", "사용자 필드를 wa로 받아요", ""],
+      ["sy-subrc = 0 / 4", "클러스터를 찾음 / 못 찾음", ""]
+    ]]
+  ],
+  n: [
+    "찾지 못하면 sy-subrc가 4예요.",
+    "타입이 다른 대상으로 읽으려면 [[IMPORT, 변환 옵션 (ACCEPTING PADDING ...)]]을 써요. 바이트 순서와 글자 형식은 자동으로 바뀌어요."
+  ],
+  src: [
+    "abapimport_parameterlist.htm",
+    "abapimport_medium.htm"
+  ]
 },
-"IMPORT DIRECTORY": { g: [["옵션", [["IMPORT DIRECTORY INTO itab FROM DATABASE 테이블(영역) ID 아이디.", "DB 클러스터에 저장된 항목 목록을 읽어요.", ""]]]], n: [] },
+"IMPORT DIRECTORY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["IMPORT DIRECTORY INTO itab FROM DATABASE 테이블(영역) ID 아이디.", "DB 클러스터에 저장된 항목 목록을 읽어요.", ""]
+    ]],
+    ["결과 itab (구조 CDIR)", [
+      ["NAME (CHAR 30)", "파라미터 이름", ""],
+      ["OTYPE (CHAR 1)", "F 기본 평평, G 문자열, R 평평한 구조, S 깊은 구조, T 평평한 줄 테이블, C 깊은 줄 테이블", ""],
+      ["FTYPE (CHAR 1)", "자세한 타입", ""],
+      ["TFILL (INT4) / FLENG (INT2)", "채운 길이·줄 수 / 길이(바이트)", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "OPEN DATASET": {
   lvl: "기본", pre: [],
   g: [
@@ -4318,7 +4430,17 @@ Object.assign(DETAIL, {
     "예외: CX_SY_FILE_OPEN_MODE(안 열렸거나 FOR APPENDING), CX_SY_FILE_IO, CX_SY_CONVERSION_CODEPAGE."
   ]
 },
-"SET DATASET": { g: [["옵션", [["SET DATASET 파일 [POSITION n|END OF FILE] [ATTRIBUTES ...].", "읽기·쓰기 위치나 속성을 바꿔요.", ""]]]], n: [] },
+"SET DATASET": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET DATASET 파일 [POSITION n|END OF FILE] [ATTRIBUTES ...].", "읽기·쓰기 위치나 속성을 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "POSITION END OF FILE로 끝으로 가요. 예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, 코드 페이지 관련."
+  ]
+},
 "TRANSFER": {
   lvl: "기본", pre: [],
   g: [
@@ -4331,7 +4453,17 @@ Object.assign(DETAIL, {
     "열리지 않은 파일이면 문장이 파일을 자동으로 열지 않고 CX_SY_FILE_OPEN_MODE예요. 그 밖의 예외: CX_SY_FILE_IO, CX_SY_FILE_AUTHORITY, CX_SY_CONVERSION_CODEPAGE, CX_SY_TOO_MANY_FILES."
   ]
 },
-"TRUNCATE DATASET": { g: [["옵션", [["TRUNCATE DATASET 파일 AT CURRENT POSITION | AT POSITION n.", "파일을 그 위치에서 잘라요.", ""]]]], n: [] },
+"TRUNCATE DATASET": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["TRUNCATE DATASET 파일 AT CURRENT POSITION | AT POSITION n.", "파일을 그 위치에서 잘라요.", ""]
+    ]]
+  ],
+  n: [
+    "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_FILE_TRUNCATE, CX_SY_FILE_AUTHORITY."
+  ]
+},
 "CONDENSE": {
   lvl: "입문", pre: ["DATA"],
   g: [
