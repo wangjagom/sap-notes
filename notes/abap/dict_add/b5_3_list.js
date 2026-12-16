@@ -280,11 +280,8 @@ Object.assign(DETAIL, {
   chk: ["메서드 이름(DYNAMIC_OUTPUT_LENGTH 등)은 원문에 없어요. 서버의 CL_ABAP_LIST_UTILITIES 정의에서 확인이 필요해요."]
 },
 "변환 루틴 (Conversion Exit)": {
-  p: [
-    "변환 루틴은 DDIC Domain의 속성, Screen Painter 화면 필드 속성, WRITE ... USING EDIT MASK '==CNVRT'로 붙여요.",
-    "화면 필드가 변환 루틴이 있는 Domain을 참조하거나 속성에 직접 붙어 있으면, 화면 → ABAP 때 INPUT, ABAP → 화면 때 OUTPUT 루틴이 자동으로 돌아요. ABAP 변수가 그런 Domain을 참조하면 [[WRITE]]와 [[WRITE TO]]가 기본으로 OUTPUT 루틴을 써요. USING [NO] EDIT MASK로 바꿀 수 있어요.",
-    "셀렉션 스크린 필드([[PARAMETERS]], [[SELECT-OPTIONS]])와 SUBMIT으로 넘긴 값에도 변환 루틴이 돌아요."
-  ],
+  lvl: "기본", pre: ["WRITE", "WRITE TO", "PARAMETERS"],
+  p: ["변환 루틴은 DDIC Domain의 속성, Screen Painter 화면 필드 속성, WRITE ... USING EDIT MASK '==CNVRT'로 붙여요.", "화면 필드가 변환 루틴이 있는 Domain을 참조하거나 속성에 직접 붙어 있으면, 화면 → ABAP 때 INPUT, ABAP → 화면 때 OUTPUT 루틴이 자동으로 돌아요. ABAP 변수가 그런 Domain을 참조하면 [[WRITE]]와 [[WRITE TO]]가 기본으로 OUTPUT 루틴을 써요. USING [NO] EDIT MASK로 바꿀 수 있어요.", "셀렉션 스크린 필드([[PARAMETERS]], [[SELECT-OPTIONS]])와 SUBMIT으로 넘긴 값에도 변환 루틴이 돌아요."],
   g: [
     ["함수 모듈 규칙", [
       ["CONVERSION_EXIT_CNVRT_INPUT", "보이는 형식 → ABAP 내부 형식이에요.", "ALPHA: '123' → '0000000123'"],
@@ -303,7 +300,9 @@ Object.assign(DETAIL, {
     "변환 루틴 안에서는 프로그램 흐름을 끊거나 SAP LUW를 끝내는 문장을 쓸 수 없어요. OUTPUT 루틴에서는 종료 메시지(A)만, INPUT 루틴에서는 종료·오류 메시지 등 일부만 허용돼요.",
     "WRITE의 다른 서식 옵션은 변환 루틴이 실행되면 무시돼요."
   ],
-  chk: ["INPUT 루틴에서 허용되는 메시지 종류 목록이 원문 뒷부분에 있어요(종료, 오류 ... ). MATN1, CUNIT은 원문 밖 일반 지식이라 서버에서 확인해요."]
+  chk: [
+    "INPUT 루틴에서 허용되는 메시지 종류 목록이 원문 뒷부분에 있어요(종료, 오류 ... ). MATN1, CUNIT은 원문 밖 일반 지식이라 서버에서 확인해요."
+  ]
 },
 "CL_DEMO_OUTPUT": {
   g: [

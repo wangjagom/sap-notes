@@ -1,9 +1,9 @@
 // ===== 원본 전체 묶음 3: 클래스·DDIC (3) View, 확장, Replacement Object, Tuning Object, 활성화, 도구 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["DDIC: View 종류","abenddic_views.htm","ddic",0,"하나 이상의 Database Table 열을 모아 만든 '보는 창'이에요. 데이터를 따로 저장하지 않고 기본 테이블에서 읽어요. SE11 → View에서 Database View, Projection View, Maintenance View, Help View 중 하나를 골라 만들어요. 새 데이터 모델은 CDS View로 만들어요.","\" Database View ZV_CARR_CONN (SCARR + SPFLI)\nSELECT carrid, carrname, connid, cityfrom, cityto\n  FROM zv_carr_conn\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_view).",""],
-["DDIC: Database View","abenddic_database_views.htm","ddic",0,"기본 테이블들을 Inner Join으로 묶은 View예요. 활성화하면 데이터베이스에 SQL View(CREATE VIEW)가 만들어져서 ABAP SQL, AMDP, Native SQL, CDS 모두에서 읽을 수 있어요. 기본 테이블이 하나면 쓰기도 할 수 있어요.","\" SE11 → View → Database view ZV_CARR_CONN\n\"   Tables/Join Conditions: SCARR-MANDT = SPFLI-MANDT\n\"                           SCARR-CARRID = SPFLI-CARRID\nSELECT * FROM zv_carr_conn\n  INTO TABLE @DATA(lt_rows)\n  UP TO 100 ROWS.",""],
-["DDIC: Projection View","abenddic_projection_views.htm","ddic",0,"테이블 하나에서 필드 일부만 보이게 하는 View예요. 데이터베이스에 View를 만들지 않고, ABAP SQL이 실행될 때 기본 테이블 SQL로 바꿔요. 선택 조건은 못 줘요. ABAP SQL로만 읽고 쓸 수 있어요.","\" Projection View ZP_SPFLI: CARRID, CONNID, CITYFROM, CITYTO만\nSELECT * FROM zp_spfli\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_proj).",""],
+["DDIC: View 종류","abenddic_views.htm","ddic",0,"하나 이상의 Database Table 열을 모아 만든 '보는 창'이에요. 데이터를 따로 저장하지 않고 기본 테이블에서 읽어요. SE11 → View에서 Database View, Projection View, Maintenance View, Help View 중 하나를 골라 만들어요. 새 데이터 모델은 CDS View로 만들어요.","\" Database View ZV_CARR_CONN (SCARR + SPFLI)\nSELECT carrid, carrname, connid, cityfrom, cityto\n  FROM zv_carr_conn\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(gt_view).",""],
+["DDIC: Database View","abenddic_database_views.htm","ddic",0,"기본 테이블들을 Inner Join으로 묶은 View예요. 활성화하면 데이터베이스에 SQL View(CREATE VIEW)가 만들어져서 ABAP SQL, AMDP, Native SQL, CDS 모두에서 읽을 수 있어요. 기본 테이블이 하나면 쓰기도 할 수 있어요.","\" SE11 → View → Database view ZV_CARR_CONN\n\"   Tables/Join Conditions: SCARR-MANDT = SPFLI-MANDT\n\"                           SCARR-CARRID = SPFLI-CARRID\nSELECT * FROM zv_carr_conn\n  INTO TABLE @DATA(gt_rows)\n  UP TO 100 ROWS.",""],
+["DDIC: Projection View","abenddic_projection_views.htm","ddic",0,"테이블 하나에서 필드 일부만 보이게 하는 View예요. 데이터베이스에 View를 만들지 않고, ABAP SQL이 실행될 때 기본 테이블 SQL로 바꿔요. 선택 조건은 못 줘요. ABAP SQL로만 읽고 쓸 수 있어요.","\" Projection View ZP_SPFLI: CARRID, CONNID, CITYFROM, CITYTO만\nSELECT * FROM zp_spfli\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(gt_proj).",""],
 ["DDIC: Maintenance View","abenddic_maintenance_views.htm","ddic",0,"Foreign Key로 이어진 여러 테이블을 SM30 한 화면에서 같이 고치기 위한 View예요. 데이터베이스에 만들지 않고 ABAP SQL로도 못 읽어요. SE54(Table Maintenance Generator)로 유지보수 화면을 만들어 SM30/SM31에서 써요.","\" SE11 → View → Maintenance view ZVM_CARR\n\"   Primary table SCARR, Secondary table SCARRT (FK)\n\" SE54로 유지보수 화면 생성 → SM30에서 ZVM_CARR 입력",""],
 ["DDIC: Help View","abenddic_help_views.htm","ddic",0,"Search Help의 선택 방법으로 쓰는 View예요. Outer Join이라서 기본(primary) 테이블 줄은 보조 테이블에 짝이 없어도 모두 보여요. 데이터베이스에 만들지 않고 ABAP SQL로 못 읽어요.","\" SE11 → View → Help view ZVH_CONN\n\"   Primary table SPFLI, Secondary table SCARR (FK)\n\" Search Help ZSH_CONN의 Selection Method = ZVH_CONN",""],
 ["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(lt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
@@ -18,13 +18,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "DDIC: View 종류": {
-  src: ["abenddic_view_names.htm", "abenddic_table_views.htm"],
-  p: [
-    "View로 필드를 줄이는 것을 Projection, 줄을 거르는 것을 Selection이라고 해요. 여러 테이블은 Join으로 묶어요.",
-    "Table View 정의는 기본 테이블(Basis Tables), View 필드, 키, Join 조건, 선택 조건, Maintenance Status로 이뤄져요. SE11 View 화면의 탭 이름과 같아요.",
-    "View 필드에 기본 테이블과 다른 Data Element를 줄 수 있어요. 단, 같은 Domain을 쓰는 Data Element여야 해요(Projection View는 안 돼요). 레이블 같은 의미 속성을 바꿀 때 써요.",
-    "View 키는 기본 테이블 키와 Join 조건에서 정해져요. 키 필드는 맨 앞에 붙어 있어야 하고, 사이에 낀 필드는 자동으로 키가 돼요. 키를 못 찾으면 모든 필드가 키가 돼서 느려요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["View로 필드를 줄이는 것을 Projection, 줄을 거르는 것을 Selection이라고 해요. 여러 테이블은 Join으로 묶어요.", "Table View 정의는 기본 테이블(Basis Tables), View 필드, 키, Join 조건, 선택 조건, Maintenance Status로 이뤄져요. SE11 View 화면의 탭 이름과 같아요.", "View 필드에 기본 테이블과 다른 Data Element를 줄 수 있어요. 단, 같은 Domain을 쓰는 Data Element여야 해요(Projection View는 안 돼요). 레이블 같은 의미 속성을 바꿀 때 써요.", "View 키는 기본 테이블 키와 Join 조건에서 정해져요. 키 필드는 맨 앞에 붙어 있어야 하고, 사이에 낀 필드는 자동으로 키가 돼요. 키를 못 찾으면 모든 필드가 키가 돼서 느려요."],
   g: [
     ["View 종류 비교", [
       ["Database View", "DB에 SQL View 생성, Inner Join. ABAP SQL·AMDP·Native SQL·CDS로 읽어요", "DDIC: Database View"],
@@ -48,18 +43,16 @@ Object.assign(DETAIL, {
     "Table View의 기본 테이블은 Database Table만 돼요. 다른 View를 기본으로 쓸 수 없어요.",
     "ABAP SQL로 읽을 수 있는 View(Database, Projection)의 클라이언트 의존 여부는 첫 열이 CLNT인지로 정해요. 기본 테이블의 의존 여부는 무시해요.",
     "모든 필드가 키인 View에 UPDATE FROM, MODIFY FROM으로 쓰지 않아요(Database View는 경고, Projection View는 오류).",
-    "Table View는 Dictionary DDL로 관리할 수 없어요. SE11에서만 만들어요.",
-    "View를 정의하는 것은 보통 데이터 모델 설계 단계의 일이고, 기본 테이블에 알맞은 Index가 있어야 빨라요."
+    "나머지 옵션과 주의는 [[DDIC: View 종류, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_view_names.htm",
+    "abenddic_table_views.htm"
   ]
 },
 "DDIC: Database View": {
-  src: [],
-  p: [
-    "기본 테이블은 Transparent Table과 GTT가 될 수 있어요. 기본 테이블이 아직 DB에 없어도 View를 활성화할 수 있지만, 그러면 DB에 View도 만들어지지 않아요.",
-    "View 필드는 기본 테이블 필드를 하나씩 고르거나, *로 테이블 전체 필드를 넣을 수 있어요. *로 넣은 뒤 -로 일부를 뺄 수 있고, 기본 테이블 구조가 바뀌면 View도 따라 바뀌어요. View 필드 이름은 30글자까지 다르게 지을 수 있어요.",
-    "Join 조건은 기본 테이블 필드끼리 = 로만 비교해요. 두 테이블 사이에 Foreign Key가 있으면 SE11이 Join 조건으로 제안해 줘요(Relationships 버튼).",
-    "Foreign Key 필드를 View 필드로 넣으면 FK 속성이 유지돼요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["기본 테이블은 Transparent Table과 GTT가 될 수 있어요. 기본 테이블이 아직 DB에 없어도 View를 활성화할 수 있지만, 그러면 DB에 View도 만들어지지 않아요.", "View 필드는 기본 테이블 필드를 하나씩 고르거나, *로 테이블 전체 필드를 넣을 수 있어요. *로 넣은 뒤 -로 일부를 뺄 수 있고, 기본 테이블 구조가 바뀌면 View도 따라 바뀌어요. View 필드 이름은 30글자까지 다르게 지을 수 있어요.", "Join 조건은 기본 테이블 필드끼리 = 로만 비교해요. 두 테이블 사이에 Foreign Key가 있으면 SE11이 Join 조건으로 제안해 줘요(Relationships 버튼).", "Foreign Key 필드를 View 필드로 넣으면 FK 속성이 유지돼요."],
   g: [
     ["Maintenance Status (Access)", [
       ["Read only", "ABAP SQL로 읽기만", ""],
@@ -82,10 +75,13 @@ Object.assign(DETAIL, {
     "View로 INSERT하려면 View에 없는 모든 필드에 초기값 플래그가 있어야 안전해요. 기존 줄을 고치는 것은 View에 모든 Key Field가 있으면 문제없어요.",
     "Maintenance Status의 Display/Maintenance 설정은 Access 설정과 맞아야 해요. 기본 테이블이 여럿이면 Display/Maintenance not allowed만 돼요.",
     "SAP View는 Append View로 원본을 고치지 않고 필드를 늘려요([[DDIC: 확장 (Append·Customizing Include)]])."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Projection View": {
-  src: [],
+  lvl: "기본", pre: [],
   g: [
     ["특징", [
       ["기본 테이블", "하나. Transparent Table 또는 GTT", "SPFLI"],
@@ -99,16 +95,14 @@ Object.assign(DETAIL, {
   n: [
     "Projection은 Database View로도 만들 수 있어요. Projection View는 DB 객체를 만들지 않는다는 점이 달라요.",
     "Data Element를 바꿔 의미 속성을 다르게 주는 기능은 Projection View에서 못 써요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Maintenance View": {
-  src: [],
-  p: [
-    "처음 넣은 테이블이 Primary Table, Foreign Key로 이어 붙인 테이블이 Secondary Table이에요. Join 조건은 항상 Foreign Key에서 가져와요. Inner Join이에요.",
-    "Secondary Table은 Primary Table(또는 바로 앞 Secondary Table)에 N:1이어야 해요. 그래야 Primary 줄 하나에 Secondary 줄이 많아야 하나가 돼요. Secondary Table이 Check Table이면 N:1이에요. Secondary Table이 FK Table이면 FK 필드가 키이거나 Cardinality가 N:1 또는 N:C여야 해요.",
-    "Primary Table의 Key Field는 모두 View에 있어야 해요. Secondary Table의 Key Field 중 Join으로 이미 이어진 것이 아니면 그것도 넣어야 해요.",
-    "키를 시간 독립 부분과 시간 의존 부분(날짜·시각 필드)으로 나눌 수 있어요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["처음 넣은 테이블이 Primary Table, Foreign Key로 이어 붙인 테이블이 Secondary Table이에요. Join 조건은 항상 Foreign Key에서 가져와요. Inner Join이에요.", "Secondary Table은 Primary Table(또는 바로 앞 Secondary Table)에 N:1이어야 해요. 그래야 Primary 줄 하나에 Secondary 줄이 많아야 하나가 돼요. Secondary Table이 Check Table이면 N:1이에요. Secondary Table이 FK Table이면 FK 필드가 키이거나 Cardinality가 N:1 또는 N:C여야 해요.", "Primary Table의 Key Field는 모두 View에 있어야 해요. Secondary Table의 Key Field 중 Join으로 이미 이어진 것이 아니면 그것도 넣어야 해요.", "키를 시간 독립 부분과 시간 의존 부분(날짜·시각 필드)으로 나눌 수 있어요."],
   g: [
     ["Maintenance Status (Access)", [
       ["Read only", "읽기만", ""],
@@ -128,10 +122,13 @@ Object.assign(DETAIL, {
     "Text Table과 묶으면 로그온 언어가 자동으로 골라져요.",
     "Maintenance View에도 Delivery Class가 있어요. SM30이 이것을 보고, G나 E면 TRESC에 고객 네임스페이스가 있어야 해요. 기본 테이블의 Delivery Class는 따로 있어요.",
     "Display/Maintenance not allowed는 Maintenance View에서 고를 수 없어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Help View": {
-  src: [],
+  lvl: "기본", pre: [],
   g: [
     ["특징", [
       ["Join", "Outer Join. Primary Table 줄은 항상 모두 보여요. 짝 없는 Secondary 필드는 초기값", ""],
@@ -144,6 +141,9 @@ Object.assign(DETAIL, {
     "Database View는 Inner Join이라 설명 텍스트가 없는 줄이 결과에서 빠져요. 설명 같은 보조 정보를 붙일 때는 Help View가 알맞아요.",
     "테이블과 그 Text Table만으로 고르면 Help View가 필요 없어요. 테이블을 Search Help 선택 방법으로 바로 쓰면 Text Table 필드도 파라미터가 돼요.",
     "Secondary Table 필드로 자주 거르면 Help View 대신 Database View와 Index를 만들어요. Help View는 항상 Primary Table부터 읽어서, Primary Table 조건만 속도에 도움이 돼요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: External View (Obsolete)": {

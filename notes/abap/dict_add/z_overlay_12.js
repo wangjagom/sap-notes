@@ -1,0 +1,27 @@
+// ===== 묶음 12: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["SE61"], {"lvl": "기본", "pre": ["DDIC: Data Element"]});
+Object.assign(DETAIL["SM30"], {"lvl": "기본", "pre": ["SE11", "SE16"]});
+Object.assign(DETAIL["SMARTFORMS"], {"lvl": "기본", "pre": []});
+Object.assign(DETAIL["SFP"], {"lvl": "기본", "pre": ["SMARTFORMS", "FUNCTION"]});
+Object.assign(DETAIL["SHDB"], {"lvl": "기본", "pre": ["CALL TRANSACTION, USING (배치 입력 테이블)", "CALL TRANSACTION"]});
+Object.assign(DETAIL["ABAPDOCU"], {"lvl": "기본", "pre": ["ABAP 개요 (AS ABAP, 프로그래밍 모델, 특징)"]});
+Object.assign(DETAIL["ST22"], {"lvl": "기본", "pre": ["런타임 오류 (short dump, ST22)", "TRY", "CATCH"]});
+Object.assign(DETAIL["SAT"], {"lvl": "기본", "pre": ["SELECT"]});
+Object.assign(DETAIL["ST05"], {"lvl": "기본", "pre": ["SELECT", "SELECT, FOR ALL ENTRIES", "SAP 잠금 (ENQUEUE / DEQUEUE)"]});
+Object.assign(DETAIL["SLIN"], {"lvl": "기본", "pre": ["가이드라인: 최신 ABAP과 정확성 검사 (구문·확장·Code Inspector·ATC)"]});
+Object.assign(DETAIL["SCI"], {"lvl": "기본", "pre": ["가이드라인: 최신 ABAP과 정확성 검사 (구문·확장·Code Inspector·ATC)", "SLIN"]});
+Object.assign(DETAIL["ATC"], {"lvl": "기본", "pre": ["가이드라인: 최신 ABAP과 정확성 검사 (구문·확장·Code Inspector·ATC)", "ABAP Unit (단위 테스트)", "SCI"]});
+Object.assign(DETAIL["SLG1"], {"lvl": "기본", "pre": ["MESSAGE", "ST22"]});
+Object.assign(DETAIL["SU01"], {"lvl": "기본", "pre": ["권한 개념 (권한 필드·권한 객체·권한 프로파일)", "GET PARAMETER", "SET PARAMETER"]});
+Object.assign(DETAIL["SU53"], {"lvl": "기본", "pre": ["AUTHORITY-CHECK", "권한 개념 (권한 필드·권한 객체·권한 프로파일)"]});
+Object.assign(DETAIL["SM12"], {"lvl": "기본", "pre": ["SAP 잠금 (ENQUEUE / DEQUEUE)", "SAP LUW", "COMMIT WORK"]});
+Object.assign(DETAIL["SM13"], {"lvl": "기본", "pre": ["SAP LUW", "COMMIT WORK", "SM12"]});
+Object.assign(DETAIL["SM36"], {"lvl": "기본", "pre": ["SUBMIT"]});
+Object.assign(DETAIL["SM37"], {"lvl": "기본", "pre": ["SM36"]});
+Object.assign(DETAIL["SM35"], {"lvl": "기본", "pre": ["CALL TRANSACTION, USING (배치 입력 테이블)", "SHDB"]});
+Object.assign(DETAIL["SP01"], {"lvl": "기본", "pre": []});
+Object.assign(DETAIL["AL11"], {"lvl": "기본", "pre": ["OPEN DATASET", "READ DATASET", "TRANSFER"]});
+Object.assign(DETAIL["SPRO"], {"lvl": "기본", "pre": ["SM30"]});
+Object.assign(DETAIL["SE09"], {"lvl": "기본", "pre": ["SE21"]});
+Object.assign(DETAIL["SE10"], {"lvl": "기본", "pre": ["SE09"]});
+Object.assign(DETAIL["SE01"], {"lvl": "기본", "pre": ["SE09"]});

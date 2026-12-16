@@ -5,7 +5,7 @@ D.push(
 ["DDIC: 기술 설정 (Technical Settings)","abenddic_database_tables_techspec.htm","ddic",0,"Database Table의 물리적 속성이에요. Data Class, Size Category, 버퍼링, Logging, Storage Type, Load Unit을 정해요. SE11 툴바의 기술 설정(Technical Settings) 버튼으로 들어가고, 테이블과 따로 활성화·이송되는 독립 객체예요.","\" SE11 → 테이블 → Technical Settings\n\"   Data Class     APPL0 (마스터 데이터)\n\"   Size Category  0\n\"   Buffering      not allowed\n\"   Log Changes    off\n\"   Storage Type   Column Store",""],
 ["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(lv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(lt_name).    \" 버퍼를 건너뛰고 DB에서",""],
 ["DDIC: Key Field·Client 의존","abenddic_database_tables_key.htm","ddic",0,"테이블 필드 중 Key 표시(PK)를 한 필드들이 테이블의 Primary Key가 돼요. Key Field는 테이블 맨 앞에 붙어 있어야 하고 16개까지예요. 첫 Key Field가 CLNT 타입(MANDT)이면 클라이언트 의존 테이블이 돼요.","\" PK = MANDT + CARRID + CONNID (클라이언트 의존)\nDATA gs_spfli TYPE spfli.\n\nSELECT SINGLE *\n  FROM spfli\n  WHERE carrid = 'LH'\n    AND connid = '0400'\n  INTO @gs_spfli.   \" MANDT는 자동으로 현재 클라이언트",""],
-["DDIC: 초기값 플래그 (NOT NULL)","abenddic_database_tables_init.htm","ddic",0,"테이블 필드의 Initial Values 칸이에요. 켜면 데이터베이스에서 NOT NULL이 되고, 기존 테이블에 새 필드를 넣을 때 모든 줄에 타입 초기값을 채워요. 끄고 새 필드를 넣으면 기존 줄에 NULL이 들어갈 수 있어요.","\" NULL 값은 ABAP 변수에 대응하는 값이 없어요. WHERE로 찾아요\nSELECT carrid, connid\n  FROM zflight_log\n  WHERE logtxt IS NULL\n  INTO TABLE @DATA(lt_null).",""],
+["DDIC: 초기값 플래그 (NOT NULL)","abenddic_database_tables_init.htm","ddic",0,"테이블 필드의 Initial Values 칸이에요. 켜면 데이터베이스에서 NOT NULL이 되고, 기존 테이블에 새 필드를 넣을 때 모든 줄에 타입 초기값을 채워요. 끄고 새 필드를 넣으면 기존 줄에 NULL이 들어갈 수 있어요.","\" NULL 값은 ABAP 변수에 대응하는 값이 없어요. WHERE로 찾아요\nSELECT carrid, connid\n  FROM zflight_log\n  WHERE logtxt IS NULL\n  INTO TABLE @DATA(gt_null).",""],
 ["DDIC: Foreign Key·Check Table","abenddic_database_tables_forkeyrel.htm","ddic",0,"테이블 필드에 Check Table을 연결해 '이 필드 값은 Check Table의 PK에 있어야 한다'는 관계를 정해요. 필드가 있는 쪽이 Foreign Key Table, 값 목록 쪽이 Check Table이에요. 화면 입력 검사·F4 도움말·View·Lock Object에서 쓰고, ABAP SQL은 FK를 검사하지 않아요.","\" SPFLI-CARRID → Check Table SCARR (FK)\n\" ABAP SQL은 FK를 검사하지 않으니 쓰기 전에 직접 확인해요\nDATA gs_new    TYPE spfli.\nDATA gv_exists TYPE abap_bool.\n\nSELECT SINGLE @abap_true\n  FROM scarr\n  WHERE carrid = @gs_new-carrid\n  INTO @gv_exists.\nIF gv_exists = abap_true.\n  INSERT spfli FROM @gs_new.\nENDIF.",""],
 ["DDIC: Delivery Class","abenddic_database_tables_delivery.htm","ddic",0,"테이블 데이터를 설치·업그레이드·클라이언트 복사·이송할 때 어떻게 다룰지 정한 분류예요. SE11 Delivery and Maintenance 탭에서 정해요. 업무 데이터는 A, 고객 Customizing은 C를 가장 많이 써요.","\" SE11 → Delivery and Maintenance 탭\n\"   Delivery Class   A  (Application table)\n\"   Data Browser/Table View Maint.  Display/Maintenance Allowed\n\" DDL: @AbapCatalog.deliveryClass : #A",""],
 ["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(lt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
@@ -152,12 +152,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 초기값 플래그 (NOT NULL)": {
-  src: [],
-  p: [
-    "대부분의 데이터베이스에서는 플래그가 없어도 필드가 NOT NULL로 만들어져요. 새 테이블을 만들 때와 테이블을 조정할 때는 모든 필드가 NOT NULL이 돼요. 조정 없이 ALTER TABLE로 필드를 붙일 때만, 플래그가 없으면 일부 DB에서 NULL 허용 필드가 돼요.",
-    "Include 전체에 플래그를 주면 원래 플래그가 있던 성분만 유지돼요. Include에 플래그를 주지 않으면 모든 성분의 플래그가 꺼져요.",
-    "DB에서 실제로 NOT NULL인지는 SE11 Utilities → Database Object로 확인해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["대부분의 데이터베이스에서는 플래그가 없어도 필드가 NOT NULL로 만들어져요. 새 테이블을 만들 때와 테이블을 조정할 때는 모든 필드가 NOT NULL이 돼요. 조정 없이 ALTER TABLE로 필드를 붙일 때만, 플래그가 없으면 일부 DB에서 NULL 허용 필드가 돼요.", "Include 전체에 플래그를 주면 원래 플래그가 있던 성분만 유지돼요. Include에 플래그를 주지 않으면 모든 성분의 플래그가 꺼져요.", "DB에서 실제로 NOT NULL인지는 SE11 Utilities → Database Object로 확인해요."],
   g: [
     ["설정할 수 없는 타입", [
       ["LCHR, LRAW, VARC", "초기값이 없는 타입", ""],
@@ -169,6 +165,9 @@ Object.assign(DETAIL, {
   n: [
     "줄이 많은 테이블에 새 필드를 넣으면서 플래그를 켜면 모든 줄에 초기값을 쓰느라 오래 걸려요. 꼭 필요할 때만 켜요.",
     "NULL은 ABAP에 대응 값이 없어요. 읽으면 타입 초기값이 들어오고, 구분하려면 WHERE ... IS [NOT] NULL을 써요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Foreign Key·Check Table": {
@@ -209,7 +208,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Delivery Class": {
-  src: [],
+  lvl: "기본", pre: [],
   g: [
     ["Delivery Class", [
       ["A", "업무 테이블(마스터·트랜잭션 데이터). 비어서 배달. 클라이언트 복사는 프로필 설정에 따라. 고객 시스템 사이 이송은 모두", "ZFLIGHT_LOG"],
@@ -217,8 +216,7 @@ Object.assign(DETAIL, {
       ["L", "시스템마다 쓰는 로컬 데이터. 복사·가져오기·이송 모두 안 해요. GTT는 항상 L", ""],
       ["G (Obsolete)", "SAP가 넣기만 하는 Customizing. 새로 지정할 수 없어요. 대신 C", ""],
       ["E", "고객도 넣을 수 있는 시스템 테이블. TRESC에 고객 네임스페이스 필요", ""],
-      ["S", "SAP 시스템 테이블. 데이터를 Repository 객체처럼 다뤄요", ""],
-      ["W", "시스템 관리 데이터. 관리 객체의 이송 객체로 옮겨요", "TFDIR"]
+      ["S", "SAP 시스템 테이블. 데이터를 Repository 객체처럼 다뤄요", ""]
     ], ["값", "뜻", "예"]],
     ["경우별 처리 (클라이언트 의존 테이블)", [
       ["클라이언트 복사", "A: 프로필 플래그가 있을 때만 / C, G, E, S: 복사 / L, W: 안 해요.", ""],
@@ -230,7 +228,11 @@ Object.assign(DETAIL, {
   n: [
     "클라이언트 독립 데이터는 A, C에서 복사·가져오기를 하지 않아요.",
     "SAP Cloud의 AS ABAP에서는 G를 C처럼 다뤄요.",
-    "Replacement Object가 있는 테이블 내용은 이송하지 않아요."
+    "Replacement Object가 있는 테이블 내용은 이송하지 않아요.",
+    "나머지 옵션과 주의는 [[DDIC: Delivery Class, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Index": {
