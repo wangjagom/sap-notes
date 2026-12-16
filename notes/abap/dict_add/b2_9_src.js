@@ -108,16 +108,6 @@ N("CREATE DATA",
   "메모리가 부족하거나 동적 타입 이름이 틀리면 CX_SY_CREATE_DATA_ERROR 예외가 나요.",
   "새 코드에서 타입이 정적으로 정해져 있으면 NEW #( )가 더 짧아요. CREATE DATA는 타입을 실행 중에 정할 때 써요.");
 
-G("CREATE OBJECT", ["더 많은 모양 (묶음 2 보충)", [
-  ["CREATE OBJECT oref.", "oref의 정적 타입 클래스로 만들어요. 추상 클래스나 인터페이스면 TYPE이 필요해요.", ""],
-  ["... TYPE class | TYPE (name)", "하위 클래스나 동적으로 정한 클래스로 만들어요(업캐스트).", ""],
-  ["... AREA HANDLE handle", "Shared Objects 영역에 만들어요. 클래스가 SHARED MEMORY ENABLED여야 해요.", ""],
-  ["... EXPORTING p1 = a1 ... EXCEPTIONS ...", "인스턴스 생성자 파라미터", ""],
-  ["... PARAMETER-TABLE ptab EXCEPTION-TABLE etab", "동적 생성자 파라미터", ""]
-]]);
-N("CREATE OBJECT",
-  "생성자가 예외로 끝나면 객체는 만들어지지 않고 oref는 원래 값을 유지해요.",
-  "동적 클래스 이름이 없으면 CX_SY_CREATE_OBJECT_ERROR 예외가 나요.");
 
 G("NEW #( )", ["파라미터 모양 (묶음 2 보충)", [
   ["NEW dtype( )", "초기값을 가진 익명 데이터 객체", ""],
@@ -128,12 +118,6 @@ G("NEW #( )", ["파라미터 모양 (묶음 2 보충)", [
 ]]);
 N("NEW #( )", "NEW로 만든 결과를 같은 참조 변수에 대입하면, 식이 끝날 때까지 원래 참조를 식 안에서 쓸 수 있어요.");
 
-G("SET HANDLER", ["등록 대상 (묶음 2 보충)", [
-  ["SET HANDLER h1 h2 FOR oref", "특정 객체의 인스턴스 이벤트", ""],
-  ["SET HANDLER h FOR ALL INSTANCES", "지금과 앞으로 만들어질 모든 객체", ""],
-  ["SET HANDLER h (FOR 없음)", "정적 이벤트(CLASS-EVENTS) 핸들러", ""],
-  ["... ACTIVATION abap_false", "등록을 해제해요.", "ACTIVATION space"]
-]]);
 
 G("RAISE EXCEPTION", ["더 자세한 모양 (묶음 2 보충)", [
   ["RAISE EXCEPTION TYPE cx EXPORTING p1 = a1", "예외 객체를 만들며 생성자 파라미터를 넘겨요.", ""],

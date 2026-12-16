@@ -8,9 +8,9 @@ D.push(
 ["CALL TRANSACTION, USING (배치 입력 테이블)","abapcall_transaction_using.htm","call",0,"트랜잭션을 BDCDATA 테이블(배치 입력 테이블)로 실행해요. 화면 번호, 필드 이름, 값, OK 코드를 미리 채워 두면 사용자 입력 없이 트랜잭션 화면을 자동으로 진행해요. 결과는 sy-subrc와 MESSAGES INTO로 받아요.","DATA lt_bdc TYPE STANDARD TABLE OF bdcdata WITH EMPTY KEY.\nDATA lt_msg TYPE STANDARD TABLE OF bdcmsgcoll WITH EMPTY KEY.\n\nlt_bdc = VALUE #(\n  ( program = 'SAPMTEST' dynpro = '0100' dynbegin = 'X' )\n  ( fnam = 'GV_CARRID' fval = 'LH' )\n  ( fnam = 'BDC_OKCODE' fval = '=SAVE' ) ).\n\nCALL TRANSACTION 'ZFLIGHT' WITH AUTHORITY-CHECK\n  USING lt_bdc MODE 'N' UPDATE 'S'\n  MESSAGES INTO lt_msg.",""],
 ["CALL TRANSACTION, 권한 검사 (WITH|WITHOUT AUTHORITY-CHECK)","abapcall_transaction_authority.htm","auth",0,"CALL TRANSACTION을 실행하기 전에 사용자가 그 트랜잭션을 실행할 권한이 있는지 검사할지 정해요. WITH AUTHORITY-CHECK가 권장 방식이고, 둘 다 안 쓰는 옛 모양은 쓰지 말아야 해요.","TRY.\n    CALL TRANSACTION 'SE38' WITH AUTHORITY-CHECK.\n  CATCH cx_sy_authorization_error.\n    MESSAGE 'No authorization' TYPE 'E'.\nENDTRY.",""],
 ["프로시저 호출 (내부·외부, 프로그램 그룹)","abencall_procedures.htm","call",0,"프로시저(메서드, 함수 모듈, 서브루틴)를 같은 프로그램에서 부르면 내부 호출, 다른 프로그램의 것을 부르면 외부 호출이에요. 외부 호출 때 대상 프로그램이 내부 세션에 올라오고 프로그램 그룹에 속하게 돼요. 외부 호출은 전역 클래스 메서드와 함수 모듈만 쓰는 게 안전해요.","\" 내부 호출\nlo_local->run( ).\n\n\" 외부 호출 (권장)\nzcl_flight_api=>get_flights( iv_carrid = 'LH' ).\nCALL FUNCTION 'Z_FLIGHT_READ' EXPORTING iv_carrid = 'LH'.\n\n\" 외부 호출 (비권장)\nPERFORM calc IN PROGRAM zother IF FOUND.",""],
-["메서드 호출 (단독·함수형·체인)","abenmethod_calls_static.htm","oo",0,"메서드를 정적으로 부르는 세 모양이에요. 문장 하나로 부르는 단독 호출, 식 안에서 반환값을 쓰는 함수형 호출, 반환된 참조에 이어서 다음 메서드를 부르는 메서드 체인이에요.","lo_flight->book( iv_seats = 2 ).                  \" 단독 호출\nlcl_log=>write( `start` ).                        \" 정적 메서드\nIF lo_flight->is_full( ).                         \" 함수형 호출\nENDIF.\nDATA(lv_name) = lo_plan->get_flight( 1 )->get_name( ).  \" 체인\nlcl_factory=>create( )->run( ).                   \" 체인 단독 호출",""],
+["메서드 호출 (단독·함수형·체인)","abenmethod_calls_static.htm","oo",0,"메서드를 정적으로 부르는 세 모양이에요. 문장 하나로 부르는 단독 호출, 식 안에서 반환값을 쓰는 함수형 호출, 반환된 참조에 이어서 다음 메서드를 부르는 메서드 체인이에요.","lo_flight->book( iv_seats = 2 ).                  \" 단독 호출\nlcl_log=>write( `start` ).                        \" 정적 메서드\nIF lo_flight->is_full( ).                         \" 함수형 호출\nENDIF.\nDATA(gv_name) = lo_plan->get_flight( 1 )->get_name( ).  \" 체인\nlcl_factory=>create( )->run( ).                   \" 체인 단독 호출",""],
 ["super->meth( ) (상위 클래스 메서드 호출)","abapcall_method_meth_super.htm","oo",0,"하위 클래스에서 다시 정의한(REDEFINITION) 메서드 안에서 바로 위 상위 클래스의 같은 메서드 구현을 불러요. 하위 클래스 생성자에서는 super->constructor로 상위 생성자를 꼭 불러요.","CLASS lcl_car IMPLEMENTATION.\n  METHOD constructor.\n    super->constructor( iv_wheels = 4 ).\n  ENDMETHOD.\n  METHOD describe.\n    rv_text = super->describe( ) && ` (car)`.\n  ENDMETHOD.\nENDCLASS.",""],
-["메서드 파라미터 전달 (EXPORTING·IMPORTING·RECEIVING ...)","abapcall_method_parameters.htm","oo",0,"메서드를 부를 때 실제 파라미터를 형식 파라미터에 연결하는 문법이에요. 입력은 EXPORTING, 출력은 IMPORTING, 입출력은 CHANGING, 반환값은 RECEIVING, 옛 예외는 EXCEPTIONS로 적어요. 입력만 있으면 EXPORTING을 생략할 수 있어요.","lo_f->set( 'LH' ).                              \" 입력 하나(또는 PREFERRED)\nlo_f->set( iv_carrid = 'LH' iv_connid = '0400' ).\nlo_f->get( EXPORTING iv_id   = 1\n           IMPORTING ev_name = DATA(lv_name)\n           CHANGING  ct_log  = lt_log ).\nlo_f->calc( EXPORTING iv_x = 2 RECEIVING rv_y = DATA(lv_y) ).",""],
+["메서드 파라미터 전달 (EXPORTING·IMPORTING·RECEIVING ...)","abapcall_method_parameters.htm","oo",0,"메서드를 부를 때 실제 파라미터를 형식 파라미터에 연결하는 문법이에요. 입력은 EXPORTING, 출력은 IMPORTING, 입출력은 CHANGING, 반환값은 RECEIVING, 옛 예외는 EXCEPTIONS로 적어요. 입력만 있으면 EXPORTING을 생략할 수 있어요.","lo_f->set( 'LH' ).                              \" 입력 하나(또는 PREFERRED)\nlo_f->set( iv_carrid = 'LH' iv_connid = '0400' ).\nlo_f->get( EXPORTING iv_id   = 1\n           IMPORTING ev_name = DATA(gv_name)\n           CHANGING  ct_log  = gt_log ).\nlo_f->calc( EXPORTING iv_x = 2 RECEIVING rv_y = DATA(gv_y) ).",""],
 ["동적 파라미터 표 (PARAMETER-TABLE, EXCEPTION-TABLE)","abapcall_method_parameter_tables.htm","test",0,"동적 호출(CALL METHOD (name), CALL FUNCTION, CREATE OBJECT ... TYPE (name))에서 실제 파라미터와 예외를 내부 테이블로 넘겨요. 이름·종류·값 참조를 줄마다 적어요.","DATA(lt_par) = VALUE abap_parmbind_tab(\n  ( name  = 'IV_CARRID'\n    kind  = cl_abap_objectdescr=>exporting\n    value = REF #( lv_carrid ) )\n  ( name  = 'RV_COUNT'\n    kind  = cl_abap_objectdescr=>receiving\n    value = REF #( lv_count ) ) ).\n\nCALL METHOD lo_obj->('COUNT_FLIGHTS') PARAMETER-TABLE lt_par.",""],
 ["처리 블록 빠져나가기 (RETURN, EXIT, CHECK, STOP)","abenleave_processing_blocks.htm","call",0,"처리 블록(프로시저, 이벤트 블록, 다이얼로그 모듈)을 끝까지 실행하지 않고 빠져나가는 방법을 정리했어요. 프로시저는 RETURN으로 빠져나가는 것이 가이드라인이에요. 루프 밖의 EXIT, CHECK도 블록을 끝내지만 이벤트 블록마다 동작이 조금 달라요.","METHOD check_flight.\n  IF iv_carrid IS INITIAL.\n    RETURN.                 \" 권장\n  ENDIF.\n  CHECK iv_connid IS NOT INITIAL.   \" 루프 밖: 거짓이면 메서드 종료\n  ...\nENDMETHOD.",""]
 );
@@ -155,33 +155,39 @@ Object.assign(DETAIL, {
   ], ["종류", "설명", "예"]]]
 },
 "메서드 호출 (단독·함수형·체인)": {
-  src: ["abenmethod_calls.htm", "abapcall_method_static_short.htm", "abapcall_method_meth_ident_stat.htm", "abapcall_method_functional.htm", "abapcall_method_static_chain.htm"],
-  p: [
-    "메서드 이름 지정: 같은 클래스 안에서는 meth, 인스턴스 메서드는 oref->meth, 정적 메서드는 class=>meth, 인터페이스 메서드는 oref->intf~meth나 iref->meth, 상위 구현은 super->meth예요.",
-    "함수형 호출은 RETURNING 반환값이 있는 메서드를 식 위치(대입 오른쪽, 논리식, 다른 호출의 실제 파라미터 등)에 써요. 반환값이 구조체면 바로 -comp, 참조면 ->로 이어 쓸 수 있어요.",
-    "메서드 체인은 앞 메서드가 돌려준 참조로 다음 인스턴스 메서드를 불러요. 마지막에 메서드 대신 속성(->attr)에 접근할 수도 있어요.",
-    "메서드를 부르는 순간 sy-subrc는 0이 돼요."
+  lvl: "기본", pre: [],
+  p: ["메서드 이름 지정: 같은 클래스 안에서는 meth, 인스턴스 메서드는 oref->meth, 정적 메서드는 class=>meth, 인터페이스 메서드는 oref->intf~meth나 iref->meth, 상위 구현은 super->meth예요.", "함수형 호출은 RETURNING 반환값이 있는 메서드를 식 위치(대입 오른쪽, 논리식, 다른 호출의 실제 파라미터 등)에 써요. 반환값이 구조체면 바로 -comp, 참조면 ->로 이어 쓸 수 있어요.", "메서드 체인은 앞 메서드가 돌려준 참조로 다음 인스턴스 메서드를 불러요. 마지막에 메서드 대신 속성(->attr)에 접근할 수도 있어요.", "메서드를 부르는 순간 sy-subrc는 0이 돼요."],
+  g: [
+    ["모양", [
+      ["meth( ).", "파라미터 없는 단독 호출", "lo->run( )."],
+      ["meth( a ).", "입력 파라미터 하나(또는 PREFERRED PARAMETER)", "lo->set( 'LH' )."],
+      ["meth( p1 = a1 p2 = a2 ).", "입력 파라미터 여러 개", ""],
+      ["meth( EXPORTING ... IMPORTING ... CHANGING ... RECEIVING ... ).", "모든 종류 파라미터", ""],
+      ["... = meth( ... )", "함수형 호출", "DATA(lv) = lo->get( )."],
+      ["meth( )->meth2( )", "체인 호출", ""]
+    ], ["모양", "설명", "예"]]
   ],
-  g: [["모양", [
-    ["meth( ).", "파라미터 없는 단독 호출", "lo->run( )."],
-    ["meth( a ).", "입력 파라미터 하나(또는 PREFERRED PARAMETER)", "lo->set( 'LH' )."],
-    ["meth( p1 = a1 p2 = a2 ).", "입력 파라미터 여러 개", ""],
-    ["meth( EXPORTING ... IMPORTING ... CHANGING ... RECEIVING ... ).", "모든 종류 파라미터", ""],
-    ["... = meth( ... )", "함수형 호출", "DATA(lv) = lo->get( )."],
-    ["meth( )->meth2( )", "체인 호출", ""],
-    ["meth( )-comp", "반환 구조체의 컴포넌트", "lo->get_row( )-carrid"],
-    ["CALL METHOD meth EXPORTING ...", "옛 정적 모양. 지금은 동적 호출에만 써요.", "CALL METHOD"]
-  ], ["모양", "설명", "예"]]],
   n: [
     "함수형 호출로 식 위치에 쓰면 EXCEPTIONS(옛 예외)를 처리할 수 없어요. 옛 예외가 있는 메서드는 단독 호출로 불러요.",
-    "같은 이름의 내장 함수가 있으면 클래스 안에서는 메서드가 우선해요."
+    "같은 이름의 내장 함수가 있으면 클래스 안에서는 메서드가 우선해요.",
+    "나머지 옵션과 주의는 [[메서드 호출 (단독·함수형·체인), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenmethod_calls.htm",
+    "abapcall_method_static_short.htm",
+    "abapcall_method_meth_ident_stat.htm",
+    "abapcall_method_functional.htm",
+    "abapcall_method_static_chain.htm"
   ]
 },
 "super->meth( ) (상위 클래스 메서드 호출)": {
-  g: [["모양", [
-    ["super->meth( ... )", "REDEFINITION한 메서드 안에서 바로 위 상위 클래스의 구현을 불러요. oref->meth와 같은 위치, 같은 파라미터 규칙이에요.", ""],
-    ["super->constructor( ... )", "하위 클래스 인스턴스 생성자 안에서 상위 생성자를 불러요. 꼭 불러야 해요.", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["super->meth( ... )", "REDEFINITION한 메서드 안에서 바로 위 상위 클래스의 구현을 불러요. oref->meth와 같은 위치, 같은 파라미터 규칙이에요.", ""],
+      ["super->constructor( ... )", "하위 클래스 인스턴스 생성자 안에서 상위 생성자를 불러요. 꼭 불러야 해요.", ""]
+    ]]
+  ],
   n: [
     "super->constructor를 부르기 전에는 me->와 인스턴스 성분에 접근할 수 없고, RETURN·CHECK로 생성자를 빠져나갈 수 없어요.",
     "상위 생성자는 한 번만, 그리고 생성자 안에서만 부를 수 있어요.",
@@ -189,14 +195,17 @@ Object.assign(DETAIL, {
   ]
 },
 "메서드 파라미터 전달 (EXPORTING·IMPORTING·RECEIVING ...)": {
+  lvl: "기본", pre: [],
   order: "EXPORTING → IMPORTING → CHANGING → RECEIVING → EXCEPTIONS",
-  g: [["파라미터 목록", [
-    ["EXPORTING p = a", "입력 파라미터에 값을 넘겨요. 함수·식도 돼요.", ""],
-    ["IMPORTING p = a", "출력 파라미터 값을 받아요. DATA( ) 인라인 선언도 돼요.", "IMPORTING ev = DATA(lv)"],
-    ["CHANGING p = a", "입출력 파라미터", ""],
-    ["RECEIVING r = a", "반환값을 받아요(단독 호출일 때).", ""],
-    ["EXCEPTIONS e1 = n1 ... [OTHERS = n] [error_message = n]", "옛 비클래스 예외를 sy-subrc 값으로 받아요.", ""]
-  ], ["추가 문법", "하는 일", "예"]]],
+  g: [
+    ["파라미터 목록", [
+      ["EXPORTING p = a", "입력 파라미터에 값을 넘겨요. 함수·식도 돼요.", ""],
+      ["IMPORTING p = a", "출력 파라미터 값을 받아요. DATA( ) 인라인 선언도 돼요.", "IMPORTING ev = DATA(lv)"],
+      ["CHANGING p = a", "입출력 파라미터", ""],
+      ["RECEIVING r = a", "반환값을 받아요(단독 호출일 때).", ""],
+      ["EXCEPTIONS e1 = n1 ... [OTHERS = n] [error_message = n]", "옛 비클래스 예외를 sy-subrc 값으로 받아요.", ""]
+    ], ["추가 문법", "하는 일", "예"]]
+  ],
   n: [
     "입력 파라미터만 넘길 때는 EXPORTING을 생략해요. meth( p1 = a1 ).",
     "선택 파라미터는 생략할 수 있어요. 받았는지는 메서드 안에서 [[IS SUPPLIED]]로 확인해요.",

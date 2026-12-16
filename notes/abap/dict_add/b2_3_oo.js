@@ -16,43 +16,47 @@ D.push(
 
 Object.assign(DETAIL, {
 "CLASS DEFINITION 옵션 (PUBLIC, INHERITING FROM, CREATE ...)": {
-  src: ["abapclass_definition.htm"],
-  g: [["옵션", [
-    ["PUBLIC", "클래스 라이브러리의 전역 클래스로 만들어요. 클래스 풀에서 한 클래스에만 붙고, Class Builder가 자동으로 넣어요. 없으면 그 프로그램의 지역 클래스예요.", "CLASS zcl_a DEFINITION PUBLIC."],
-    ["INHERITING FROM super", "super의 직접 하위 클래스가 돼요. 상위 클래스는 하나뿐이에요(단일 상속). 안 적으면 빈 추상 클래스 object를 상속해요.", ""],
-    ["ABSTRACT", "추상 클래스예요. 인스턴스를 만들 수 없고, 추상 메서드를 가질 수 있어요.", ""],
-    ["FINAL", "최종 클래스예요. 하위 클래스를 만들 수 없고, 모든 메서드가 자동으로 최종이에요.", ""],
-    ["CREATE PUBLIC", "어디서나 인스턴스를 만들 수 있어요(기본값).", ""],
-    ["CREATE PROTECTED", "자기 클래스, 하위 클래스, 친구만 만들 수 있어요.", ""],
-    ["CREATE PRIVATE", "자기 클래스와 친구만 만들 수 있어요. 싱글턴·팩토리 패턴에 써요.", ""],
-    ["SHARED MEMORY ENABLED", "인스턴스를 Shared Objects 영역(공유 메모리)에 만들 수 있어요.", ""],
-    ["FOR TESTING", "ABAP Unit 테스트 클래스예요.", ""],
-    ["FOR BEHAVIOR OF", "RAP 동작 풀(behavior pool)의 전역 클래스예요.", ""],
-    ["[GLOBAL] FRIENDS c1 i1 ...", "적은 클래스·인터페이스가 이 클래스의 protected·private 성분에 접근할 수 있어요. GLOBAL은 전역 클래스에서 다른 전역 클래스를 친구로 지정할 때 써요.", ""]
-  ]]],
+  lvl: "기본", pre: ["METHODS, REDEFINITION"],
+  g: [
+    ["옵션", [
+      ["PUBLIC", "클래스 라이브러리의 전역 클래스로 만들어요. 클래스 풀에서 한 클래스에만 붙고, Class Builder가 자동으로 넣어요. 없으면 그 프로그램의 지역 클래스예요.", "CLASS zcl_a DEFINITION PUBLIC."],
+      ["INHERITING FROM super", "super의 직접 하위 클래스가 돼요. 상위 클래스는 하나뿐이에요(단일 상속). 안 적으면 빈 추상 클래스 object를 상속해요.", ""],
+      ["ABSTRACT", "추상 클래스예요. 인스턴스를 만들 수 없고, 추상 메서드를 가질 수 있어요.", ""],
+      ["FINAL", "최종 클래스예요. 하위 클래스를 만들 수 없고, 모든 메서드가 자동으로 최종이에요.", ""],
+      ["CREATE PUBLIC", "어디서나 인스턴스를 만들 수 있어요(기본값).", ""],
+      ["CREATE PROTECTED", "자기 클래스, 하위 클래스, 친구만 만들 수 있어요.", ""]
+    ]]
+  ],
   n: [
     "하위 클래스는 상위 클래스의 모든 성분을 공개 영역 그대로 물려받지만, public·protected 성분만 볼 수 있어요. 물려받은 메서드는 [[METHODS, REDEFINITION]]으로 다시 구현할 수 있어요.",
     "상속 경로에 있는 모든 클래스의 public·protected 성분은 한 이름 공간이에요. 하위 클래스에서 같은 이름의 새 성분을 만들 수 없어요(생성자는 예외).",
     "CREATE PROTECTED·PRIVATE 클래스를 상속하면, 하위 클래스도 그 이상으로 넓힐 수 없어요(상위 클래스가 친구로 지정한 경우는 예외).",
-    "친구 관계는 한 방향이고 물려받지 않아요. 친구의 하위 클래스는 친구가 아니에요."
+    "나머지 옵션과 주의는 [[CLASS DEFINITION 옵션 (PUBLIC, INHERITING FROM, CREATE ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapclass_definition.htm"
   ]
 },
 "PUBLIC·PROTECTED·PRIVATE SECTION": {
-  src: ["abapprotected.htm", "abapprivate.htm", "abenclass_component.htm"],
-  p: [
-    "공개 영역은 클래스 선언부(CLASS ... DEFINITION과 ENDCLASS 사이)에서만 써요. 각 영역에는 TYPES, DATA, CLASS-DATA, CONSTANTS, METHODS, CLASS-METHODS, EVENTS, CLASS-EVENTS, INTERFACES, ALIASES를 둘 수 있어요.",
-    "클래스가 ABAP Objects에서 가장 작은 캡슐화 단위예요. 그래서 메서드는 자기 객체뿐 아니라 같은 클래스의 다른 인스턴스의 private 성분도 쓸 수 있어요."
+  lvl: "기본", pre: [],
+  p: ["공개 영역은 클래스 선언부(CLASS ... DEFINITION과 ENDCLASS 사이)에서만 써요. 각 영역에는 TYPES, DATA, CLASS-DATA, CONSTANTS, METHODS, CLASS-METHODS, EVENTS, CLASS-EVENTS, INTERFACES, ALIASES를 둘 수 있어요.", "클래스가 ABAP Objects에서 가장 작은 캡슐화 단위예요. 그래서 메서드는 자기 객체뿐 아니라 같은 클래스의 다른 인스턴스의 private 성분도 쓸 수 있어요."],
+  g: [
+    ["접근 범위", [
+      ["PUBLIC SECTION", "모든 곳 (클래스의 바깥 인터페이스)", "공개 메서드, READ-ONLY 속성"],
+      ["PROTECTED SECTION", "자기 클래스, 하위 클래스, 친구", "하위 클래스가 다시 정의할 메서드"],
+      ["PRIVATE SECTION", "자기 클래스, 친구", "내부 상태"]
+    ], ["영역", "접근할 수 있는 곳", "쓰임"]]
   ],
-  g: [["접근 범위", [
-    ["PUBLIC SECTION", "모든 곳 (클래스의 바깥 인터페이스)", "공개 메서드, READ-ONLY 속성"],
-    ["PROTECTED SECTION", "자기 클래스, 하위 클래스, 친구", "하위 클래스가 다시 정의할 메서드"],
-    ["PRIVATE SECTION", "자기 클래스, 친구", "내부 상태"]
-  ], ["영역", "접근할 수 있는 곳", "쓰임"]]],
   n: [
     "하위 클래스 안에서도 상위 클래스 타입의 참조 변수로는 protected 성분에 접근할 수 없어요(다른 갈래의 객체를 바꿀 수 있기 때문이에요).",
     "private 메서드는 다시 정의할 수 없어요. 그래서 ABSTRACT로 만들 수도 없어요.",
     "protected·private 속성이라도 참조나 필드 심볼로 밖에 넘기면 바깥에서 바뀔 수 있어요.",
     "패키지 개념(package check)이 켜져 있으면 공개 영역이어도 다른 패키지에서 쓰지 못할 수 있어요."
+  ],
+  src: [
+    "abapprotected.htm",
+    "abapprivate.htm",
+    "abenclass_component.htm"
   ]
 },
 "CLASS, LOCAL FRIENDS": {
@@ -66,57 +70,68 @@ Object.assign(DETAIL, {
   ]
 },
 "INTERFACE intf (정의부)": {
-  src: ["abeninterface_component.htm", "abapendinterface.htm"],
-  g: [["옵션과 성분", [
-    ["INTERFACE intf PUBLIC.", "전역 인터페이스예요. 인터페이스 풀에서 Class Builder가 만들어요.", ""],
-    ["TYPES, CONSTANTS", "타입·상수. intf=>c_x 처럼 바로 쓸 수 있어요.", "lif_a=>c_width"],
-    ["DATA, CLASS-DATA", "인스턴스·정적 속성. 구현 클래스에서 intf~attr이 돼요.", ""],
-    ["METHODS, CLASS-METHODS", "메서드 선언만 있어요. 항상 암시적으로 추상이에요.", ""],
-    ["EVENTS, CLASS-EVENTS", "이벤트", ""],
-    ["INTERFACES intf2", "다른 인터페이스를 포함해 합성 인터페이스를 만들어요.", ""],
-    ["ALIASES", "성분 별칭", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션과 성분", [
+      ["INTERFACE intf PUBLIC.", "전역 인터페이스예요. 인터페이스 풀에서 Class Builder가 만들어요.", ""],
+      ["TYPES, CONSTANTS", "타입·상수. intf=>c_x 처럼 바로 쓸 수 있어요.", "lif_a=>c_width"],
+      ["DATA, CLASS-DATA", "인스턴스·정적 속성. 구현 클래스에서 intf~attr이 돼요.", ""],
+      ["METHODS, CLASS-METHODS", "메서드 선언만 있어요. 항상 암시적으로 추상이에요.", ""],
+      ["EVENTS, CLASS-EVENTS", "이벤트", ""],
+      ["INTERFACES intf2", "다른 인터페이스를 포함해 합성 인터페이스를 만들어요.", ""]
+    ]]
+  ],
   n: [
     "인터페이스에서는 ABSTRACT, FINAL, REDEFINITION을 쓸 수 없어요. 선택 메서드는 [[METHODS, DEFAULT IGNORE·FAIL]]로 만들어요.",
-    "인터페이스 상수·타입을 쓰려고 인터페이스를 구현할 필요는 없어요."
+    "인터페이스 상수·타입을 쓰려고 인터페이스를 구현할 필요는 없어요.",
+    "나머지 옵션과 주의는 [[INTERFACE intf (정의부), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abeninterface_component.htm",
+    "abapendinterface.htm"
   ]
 },
 "메서드 파라미터 정의 (IMPORTING·EXPORTING·CHANGING·RETURNING·RAISING)": {
-  src: ["abapmethods_functional.htm", "abapmethods_parameters.htm", "abapclass-methods_general.htm", "abapclass-methods_functional.htm"],
+  lvl: "기본", pre: [],
   order: "IMPORTING → EXPORTING → CHANGING → RETURNING → RAISING|EXCEPTIONS",
-  p: [
-    "함수형 메서드는 RETURNING VALUE(r)로 반환값을 하나 가진 메서드예요. IMPORTING, EXPORTING, CHANGING, RAISING과 함께 쓸 수 있고, 반환값은 정확히 하나예요. 반환값은 항상 값 전달이고 완전한 타입이어야 해요.",
-    "파라미터 이름만 적으면 참조 전달, VALUE(p)는 값 전달, REFERENCE(p)는 참조 전달을 명시해요. 참조로 받은 IMPORTING 파라미터는 메서드 안에서 바꿀 수 없어요.",
-    "모든 형식 파라미터에는 타입 지정(TYPE, LIKE, TYPE REF TO ...)이 꼭 있어야 해요. 실제 파라미터를 넘길 때 이 타입으로 검사해요. 자세한 규칙은 [[타이핑 (TYPE any, TYPE data ...)]]에 있어요.",
-    "선택 파라미터를 받았는지는 메서드 안에서 [[IS SUPPLIED]]로 확인해요."
+  p: ["함수형 메서드는 RETURNING VALUE(r)로 반환값을 하나 가진 메서드예요. IMPORTING, EXPORTING, CHANGING, RAISING과 함께 쓸 수 있고, 반환값은 정확히 하나예요. 반환값은 항상 값 전달이고 완전한 타입이어야 해요.", "파라미터 이름만 적으면 참조 전달, VALUE(p)는 값 전달, REFERENCE(p)는 참조 전달을 명시해요. 참조로 받은 IMPORTING 파라미터는 메서드 안에서 바꿀 수 없어요.", "모든 형식 파라미터에는 타입 지정(TYPE, LIKE, TYPE REF TO ...)이 꼭 있어야 해요. 실제 파라미터를 넘길 때 이 타입으로 검사해요. 자세한 규칙은 [[타이핑 (TYPE any, TYPE data ...)]]에 있어요.", "선택 파라미터를 받았는지는 메서드 안에서 [[IS SUPPLIED]]로 확인해요."],
+  g: [
+    ["추가 문법", [
+      ["IMPORTING p TYPE t", "입력 파라미터. 선택이 아니면 호출할 때 꼭 넘겨야 해요.", ""],
+      ["... PREFERRED PARAMETER p", "모든 입력·입출력 파라미터가 선택일 때, meth( a ) 모양으로 부르면 a를 p에 넣어요.", ""],
+      ["EXPORTING p TYPE t", "출력 파라미터. 값 전달이면 메서드가 정상 종료할 때만 실제 파라미터로 복사돼요.", ""],
+      ["CHANGING p TYPE t", "입출력 파라미터", ""],
+      ["RETURNING VALUE(r) TYPE t", "반환값 하나. 함수형 호출 meth( )에 써요.", ""],
+      ["RAISING cx1 RESUMABLE(cx2)", "전파하는 클래스 기반 예외. RESUMABLE은 재개 가능하게 전파해요.", ""]
+    ]]
   ],
-  g: [["추가 문법", [
-    ["IMPORTING p TYPE t", "입력 파라미터. 선택이 아니면 호출할 때 꼭 넘겨야 해요.", ""],
-    ["... PREFERRED PARAMETER p", "모든 입력·입출력 파라미터가 선택일 때, meth( a ) 모양으로 부르면 a를 p에 넣어요.", ""],
-    ["EXPORTING p TYPE t", "출력 파라미터. 값 전달이면 메서드가 정상 종료할 때만 실제 파라미터로 복사돼요.", ""],
-    ["CHANGING p TYPE t", "입출력 파라미터", ""],
-    ["RETURNING VALUE(r) TYPE t", "반환값 하나. 함수형 호출 meth( )에 써요.", ""],
-    ["RAISING cx1 RESUMABLE(cx2)", "전파하는 클래스 기반 예외. RESUMABLE은 재개 가능하게 전파해요.", ""],
-    ["EXCEPTIONS e1 e2", "옛 비클래스 예외. RAISING과 같이 못 써요.", "쓰지 말 것"],
-    ["OPTIONAL", "선택 파라미터. 안 넘기면 타입의 초기값이에요.", ""],
-    ["DEFAULT def", "선택 파라미터. 안 넘기면 def의 값을 써요.", "DEFAULT sy-datum"],
-    ["VALUE(p) / REFERENCE(p)", "값 전달 / 참조 전달", ""]
-  ]]],
   n: [
     "EXPORTING 파라미터를 참조 전달로 받으면 메서드 시작 시점에 실제 파라미터의 원래 값이 그대로 보이고, 예외로 끝나도 바뀐 값이 남아요. 값 전달이면 시작할 때 초기화되고 정상 종료 때만 복사돼요.",
     "RETURNING 파라미터는 메서드 시작할 때 초기화돼요. 그래서 반환값을 받는 변수를 메서드 안에서 다시 읽으면 안 돼요.",
-    "참조 변수 타입 파라미터는 메서드가 바꿀 수 없으면 업캐스트처럼 검사하고, 바꿀 수 있으면 실제 파라미터와 호환돼야 해요."
+    "참조 변수 타입 파라미터는 메서드가 바꿀 수 없으면 업캐스트처럼 검사하고, 바꿀 수 있으면 실제 파라미터와 호환돼야 해요.",
+    "나머지 옵션과 주의는 [[메서드 파라미터 정의 (IMPORTING·EXPORTING·CHANGING·RETURNING·RAISING), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapmethods_functional.htm",
+    "abapmethods_parameters.htm",
+    "abapclass-methods_general.htm",
+    "abapclass-methods_functional.htm"
   ]
 },
 "METHODS, ABSTRACT·FINAL": {
-  g: [["규칙", [
-    ["ABSTRACT", "추상 클래스에서만 써요. 구현부에 METHOD를 쓰지 않고, 하위 클래스가 REDEFINITION으로 구현해요.", ""],
-    ["FINAL", "하위 클래스에서 다시 정의할 수 없어요. FINAL 클래스에서는 이미 모든 메서드가 최종이라 붙일 수 없어요.", ""],
-    ["인스턴스 생성자", "ABSTRACT 불가. 항상 최종이라 FINAL은 적어도 되고 안 적어도 돼요.", ""],
-    ["정적 메서드", "다시 정의할 수 없으므로 ABSTRACT, FINAL 둘 다 못 써요.", ""],
-    ["private 메서드", "다시 정의할 수 없으므로 ABSTRACT를 못 써요.", ""]
-  ]]],
-  n: ["인터페이스 메서드는 항상 암시적으로 추상이에요. 구현 클래스에서 추상이나 최종으로 만들려면 [[INTERFACES, 구현 옵션 (ABSTRACT METHODS, DATA VALUES ...)]]을 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["ABSTRACT", "추상 클래스에서만 써요. 구현부에 METHOD를 쓰지 않고, 하위 클래스가 REDEFINITION으로 구현해요.", ""],
+      ["FINAL", "하위 클래스에서 다시 정의할 수 없어요. FINAL 클래스에서는 이미 모든 메서드가 최종이라 붙일 수 없어요.", ""],
+      ["인스턴스 생성자", "ABSTRACT 불가. 항상 최종이라 FINAL은 적어도 되고 안 적어도 돼요.", ""],
+      ["정적 메서드", "다시 정의할 수 없으므로 ABSTRACT, FINAL 둘 다 못 써요.", ""],
+      ["private 메서드", "다시 정의할 수 없으므로 ABSTRACT를 못 써요.", ""]
+    ]]
+  ],
+  n: [
+    "인터페이스 메서드는 항상 암시적으로 추상이에요. 구현 클래스에서 추상이나 최종으로 만들려면 [[INTERFACES, 구현 옵션 (ABSTRACT METHODS, DATA VALUES ...)]]을 써요."
+  ]
 },
 "METHODS, DEFAULT IGNORE·FAIL": {
   g: [["동작", [
@@ -130,53 +145,59 @@ Object.assign(DETAIL, {
   ]
 },
 "METHODS, constructor (인스턴스 생성자)": {
-  p: [
-    "모든 클래스에는 constructor라는 메서드가 미리 있어요. 직접 선언하지 않으면 바로 위 상위 클래스의 파라미터 인터페이스를 그대로 쓰고 그 생성자를 자동으로 불러요.",
-    "하위 클래스에서 생성자를 구현하면 super->constructor( )를 반드시 직접 불러야 해요(상위가 object뿐인 클래스는 예외). 상위 생성자를 부르기 전에는 me->와 인스턴스 성분을 쓸 수 없고, RETURN이나 CHECK로 빠져나갈 수도 없어요.",
-    "생성자가 예외로 끝나면 객체는 만들어지지 않고 참조 변수는 원래 값을 유지해요."
+  lvl: "기본", pre: [],
+  p: ["모든 클래스에는 constructor라는 메서드가 미리 있어요. 직접 선언하지 않으면 바로 위 상위 클래스의 파라미터 인터페이스를 그대로 쓰고 그 생성자를 자동으로 불러요.", "하위 클래스에서 생성자를 구현하면 super->constructor( )를 반드시 직접 불러야 해요(상위가 object뿐인 클래스는 예외). 상위 생성자를 부르기 전에는 me->와 인스턴스 성분을 쓸 수 없고, RETURN이나 CHECK로 빠져나갈 수도 없어요.", "생성자가 예외로 끝나면 객체는 만들어지지 않고 참조 변수는 원래 값을 유지해요."],
+  g: [
+    ["선언 모양", [
+      ["METHODS constructor [FINAL]", "인스턴스 생성자", ""],
+      ["IMPORTING params [PREFERRED PARAMETER p]", "입력 파라미터만 가질 수 있어요. EXPORTING, CHANGING, RETURNING은 없어요.", ""],
+      ["RAISING cx ... / EXCEPTIONS e ...", "예외 선언", ""]
+    ]],
+    ["지역 클래스에서 선언할 수 있는 영역", [
+      ["CREATE PUBLIC", "PUBLIC SECTION", ""],
+      ["CREATE PROTECTED", "PUBLIC 또는 PROTECTED SECTION", ""],
+      ["CREATE PRIVATE", "PUBLIC, PROTECTED, PRIVATE SECTION 어디든", ""]
+    ], ["CREATE 옵션", "생성자 위치", "비고"]]
   ],
-  g: [["선언 모양", [
-    ["METHODS constructor [FINAL]", "인스턴스 생성자", ""],
-    ["IMPORTING params [PREFERRED PARAMETER p]", "입력 파라미터만 가질 수 있어요. EXPORTING, CHANGING, RETURNING은 없어요.", ""],
-    ["RAISING cx ... / EXCEPTIONS e ...", "예외 선언", ""]
-  ]],
-  ["지역 클래스에서 선언할 수 있는 영역", [
-    ["CREATE PUBLIC", "PUBLIC SECTION", ""],
-    ["CREATE PROTECTED", "PUBLIC 또는 PROTECTED SECTION", ""],
-    ["CREATE PRIVATE", "PUBLIC, PROTECTED, PRIVATE SECTION 어디든", ""]
-  ], ["CREATE 옵션", "생성자 위치", "비고"]]],
   n: [
     "전역 클래스에서는 기술적 이유로 항상 PUBLIC SECTION에 선언해요.",
     "상위 클래스 생성자 안에서 다시 정의된 메서드를 부르면 하위 클래스 구현이 아니라 상위 클래스 구현이 실행돼요."
   ]
 },
 "CLASS-METHODS, class_constructor (정적 생성자)": {
-  p: [
-    "'클래스에 접근'은 인스턴스를 만들거나 =>로 정적 성분을 쓰는 것이에요. 클래스의 타입이나 상수만 쓰는 것은 접근으로 치지 않아서 정적 생성자를 부르지 않아요.",
-    "하위 클래스에 처음 접근하면, 상속 트리에서 아직 정적 생성자가 실행되지 않은 가장 위 상위 클래스부터 차례로 내려오며 실행해요."
+  lvl: "기본", pre: [],
+  p: ["'클래스에 접근'은 인스턴스를 만들거나 =>로 정적 성분을 쓰는 것이에요. 클래스의 타입이나 상수만 쓰는 것은 접근으로 치지 않아서 정적 생성자를 부르지 않아요.", "하위 클래스에 처음 접근하면, 상속 트리에서 아직 정적 생성자가 실행되지 않은 가장 위 상위 클래스부터 차례로 내려오며 실행해요."],
+  g: [
+    ["규칙", [
+      ["선언 위치", "PUBLIC SECTION에만", ""],
+      ["파라미터", "없어요. 클래스 기반 예외도 RAISING으로 선언할 수 없어요.", ""],
+      ["접근", "자기 클래스의 정적 성분만. 자기 클래스 이름을 명시해 부를 수 없어요.", ""],
+      ["실행 시점", "정해지지 않았지만 첫 접근 전에는 반드시 실행돼요.", ""],
+      ["끝까지 실행", "중간에 실패하면 실행 오류가 나요.", ""]
+    ]]
   ],
-  g: [["규칙", [
-    ["선언 위치", "PUBLIC SECTION에만", ""],
-    ["파라미터", "없어요. 클래스 기반 예외도 RAISING으로 선언할 수 없어요.", ""],
-    ["접근", "자기 클래스의 정적 성분만. 자기 클래스 이름을 명시해 부를 수 없어요.", ""],
-    ["실행 시점", "정해지지 않았지만 첫 접근 전에는 반드시 실행돼요.", ""],
-    ["끝까지 실행", "중간에 실패하면 실행 오류가 나요.", ""]
-  ]]],
-  n: ["정적 생성자끼리 실행 순서는 프로그램 흐름에 따라 달라지니 순서에 기대지 않게 만들어요."]
+  n: [
+    "정적 생성자끼리 실행 순서는 프로그램 흐름에 따라 달라지니 순서에 기대지 않게 만들어요."
+  ]
 },
 "METHODS, FOR EVENT (이벤트 핸들러)": {
-  src: ["abapclass-methods_event_handler.htm"],
-  g: [["규칙", [
-    ["FOR EVENT evt OF class|intf", "그 클래스(와 하위 클래스) 또는 인터페이스를 구현한 클래스의 이벤트를 처리해요.", ""],
-    ["IMPORTING p1 p2 ...", "이벤트에 정의된 출력 파라미터 이름만 적을 수 있어요. 모두 선택 파라미터예요.", ""],
-    ["IMPORTING ... sender", "인스턴스 이벤트일 때 이벤트를 일으킨 객체 참조를 받아요.", ""],
-    ["CLASS-METHODS ... FOR EVENT", "정적 메서드 핸들러", ""],
-    ["ABSTRACT, FINAL, DEFAULT", "일반 메서드처럼 붙일 수 있어요.", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["FOR EVENT evt OF class|intf", "그 클래스(와 하위 클래스) 또는 인터페이스를 구현한 클래스의 이벤트를 처리해요.", ""],
+      ["IMPORTING p1 p2 ...", "이벤트에 정의된 출력 파라미터 이름만 적을 수 있어요. 모두 선택 파라미터예요.", ""],
+      ["IMPORTING ... sender", "인스턴스 이벤트일 때 이벤트를 일으킨 객체 참조를 받아요.", ""],
+      ["CLASS-METHODS ... FOR EVENT", "정적 메서드 핸들러", ""],
+      ["ABSTRACT, FINAL, DEFAULT", "일반 메서드처럼 붙일 수 있어요.", ""]
+    ]]
+  ],
   n: [
     "핸들러의 공개 영역은 이벤트의 공개 영역보다 넓을 수 없어요.",
     "이벤트 핸들러에는 RAISING으로 클래스 기반 예외를 선언할 수 없어요.",
     "RAP 비즈니스 이벤트용 METHODS ... FOR ENTITY EVENT와는 다른 문법이에요."
+  ],
+  src: [
+    "abapclass-methods_event_handler.htm"
   ]
 },
 "INTERFACES, 구현 옵션 (ABSTRACT METHODS, DATA VALUES ...)": {

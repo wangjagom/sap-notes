@@ -21,12 +21,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABAP Objects 개요": {
-  src: ["abenobject_orientation.htm", "abenclass_interface_definition.htm", "abenclasses.htm"],
-  p: [
-    "객체 지향의 기본 개념은 객체(속성 + 메서드), 클래스(객체의 설계도), 객체 참조(객체를 가리키는 주소)예요. 객체의 특징으로 캡슐화, 다형성, 상속이 있어요([[ABAP Objects: 가시성 (PUBLIC·PROTECTED·PRIVATE)]], [[ABAP Objects: 다형성]], [[ABAP Objects: 상속]]).",
-    "클래스 정의는 선언부(CLASS ... DEFINITION)와 구현부(CLASS ... IMPLEMENTATION)로 나뉘어요. 선언부에 모든 구성 요소를 가시성 구역에 나눠 적고, 메서드가 있으면 구현부에서 METHOD ... ENDMETHOD로 구현해요. 인터페이스는 INTERFACE ... ENDINTERFACE로 선언만 하고 구현부가 없어요.",
-    "전역 클래스와 지역 클래스는 저장 위치와 보이는 범위만 다르고 쓰는 방법은 거의 같아요. 전역 클래스는 공개 인터페이스에 공개 타입만 쓸 수 있고, 전역·지역 Friends를 구분해요."
-  ],
+  lvl: "기본", pre: ["CLASS", "METHODS", "INTERFACE"],
+  p: ["객체 지향의 기본 개념은 객체(속성 + 메서드), 클래스(객체의 설계도), 객체 참조(객체를 가리키는 주소)예요. 객체의 특징으로 캡슐화, 다형성, 상속이 있어요([[ABAP Objects: 가시성 (PUBLIC·PROTECTED·PRIVATE)]], [[ABAP Objects: 다형성]], [[ABAP Objects: 상속]]).", "클래스 정의는 선언부(CLASS ... DEFINITION)와 구현부(CLASS ... IMPLEMENTATION)로 나뉘어요. 선언부에 모든 구성 요소를 가시성 구역에 나눠 적고, 메서드가 있으면 구현부에서 METHOD ... ENDMETHOD로 구현해요. 인터페이스는 INTERFACE ... ENDINTERFACE로 선언만 하고 구현부가 없어요.", "전역 클래스와 지역 클래스는 저장 위치와 보이는 범위만 다르고 쓰는 방법은 거의 같아요. 전역 클래스는 공개 인터페이스에 공개 타입만 쓸 수 있고, 전역·지역 Friends를 구분해요."],
   g: [
     ["전역 vs 지역 클래스", [
       ["전역 클래스", "Class Library(Repository)의 Class Pool에 저장. 모든 프로그램에서 보여요(패키지 검사). CLASS ... DEFINITION PUBLIC", "ZCL_FLIGHT_UTIL"],
@@ -44,17 +40,16 @@ Object.assign(DETAIL, {
     "지역 클래스의 선언부는 전역 데이터 선언에 속해서 프로그램 앞쪽에 둬요. 구현부는 위치가 상관없지만 보통 끝이나 선언부 바로 뒤에 둬요. 뒤에 둘 때는 다음 실행 문장을 START-OF-SELECTION 같은 처리 블록에 넣어요.",
     "여러 프로그램이 쓰는 클래스는 전역 클래스로 만들어요. 지역 클래스를 Include로 돌려 쓰지 않아요.",
     "문장 자체는 [[CLASS]], [[METHODS]], [[INTERFACE]]를 봐요. 예제 패키지 SABAP_DEMOS_CAR_RENTAL에 완성된 객체 지향 앱이 있어요."
+  ],
+  src: [
+    "abenobject_orientation.htm",
+    "abenclass_interface_definition.htm",
+    "abenclasses.htm"
   ]
 },
 "ABAP Objects: 클래스 구성 요소 (속성·타입·상수)": {
-  src: ["abenclass_attributes.htm", "abenclass_types_constants.htm"],
-  p: [
-    "클래스 안에서는 모든 구성 요소가 보이고, 모두 한 이름 공간이라 이름이 달라야 해요. 인터페이스에도 같은 구성 요소를 선언할 수 있어요.",
-    "인스턴스 속성(DATA)은 객체마다 상태를 가지고, 정적 속성(CLASS-DATA)은 클래스에 하나만 있어서 모든 객체가 같이 봐요. 한 객체가 바꾸면 다른 객체에도 보여요. 프로그램이 끝날 때까지 살아 있어요.",
-    "READ-ONLY를 주면 밖에서는 읽기만 돼요(PRIVATE가 아닌 속성). 구조체 속성은 BOXED로 Static Box를 만들어 잘 안 쓰는 구조체의 메모리를 아낄 수 있어요(초기값 공유).",
-    "속성의 데이터 타입은 클래스의 정적 속성이에요. 그래서 객체를 만들지 않고도 LIKE cl_x=>attr 이나 LIKE lo_ref->attr 처럼 타입을 가져올 수 있어요.",
-    "공개 TYPES와 CONSTANTS를 전역 클래스에 두면 Type Pool이 필요 없어요. 상수는 값을 바꿀 수 없는 정적 속성이에요."
-  ],
+  lvl: "기본", pre: ["CLASS-DATA"],
+  p: ["클래스 안에서는 모든 구성 요소가 보이고, 모두 한 이름 공간이라 이름이 달라야 해요. 인터페이스에도 같은 구성 요소를 선언할 수 있어요.", "인스턴스 속성(DATA)은 객체마다 상태를 가지고, 정적 속성(CLASS-DATA)은 클래스에 하나만 있어서 모든 객체가 같이 봐요. 한 객체가 바꾸면 다른 객체에도 보여요. 프로그램이 끝날 때까지 살아 있어요.", "READ-ONLY를 주면 밖에서는 읽기만 돼요(PRIVATE가 아닌 속성). 구조체 속성은 BOXED로 Static Box를 만들어 잘 안 쓰는 구조체의 메모리를 아낄 수 있어요(초기값 공유).", "속성의 데이터 타입은 클래스의 정적 속성이에요. 그래서 객체를 만들지 않고도 LIKE cl_x=>attr 이나 LIKE lo_ref->attr 처럼 타입을 가져올 수 있어요.", "공개 TYPES와 CONSTANTS를 전역 클래스에 두면 Type Pool이 필요 없어요. 상수는 값을 바꿀 수 없는 정적 속성이에요."],
   g: [
     ["구성 요소", [
       ["DATA / CLASS-DATA", "인스턴스 속성 / 정적 속성", "DATA mv_id TYPE i."],
@@ -69,16 +64,15 @@ Object.assign(DETAIL, {
     "초기 참조 변수로 인스턴스 속성에 접근하면 잡을 수 없는 예외가 나요(인스턴스 메서드 호출은 잡을 수 있는 예외).",
     "COMMON PART는 클래스에서 못 써요.",
     "정적 속성 문장은 [[CLASS-DATA]]를 봐요."
+  ],
+  src: [
+    "abenclass_attributes.htm",
+    "abenclass_types_constants.htm"
   ]
 },
 "ABAP Objects: 가시성 (PUBLIC·PROTECTED·PRIVATE)": {
-  src: ["abeninheritance_visibility.htm"],
-  p: [
-    "PUBLIC 구성 요소가 클래스의 공개 인터페이스예요. 꼭 필요한 것만 PUBLIC에 두고 신중하게 설계해요. 전역 클래스는 릴리스한 뒤에 공개 부분을 바꾸기 어려워요.",
-    "캡슐화 단위는 클래스예요. 그래서 메서드는 같은 클래스의 다른 객체의 PRIVATE 구성 요소에도 접근할 수 있어요. 단, 하위 클래스는 상위 클래스의 PRIVATE에 접근할 수 없어요(Friends가 아니면).",
-    "상속해도 구성 요소의 가시성은 바뀌지 않아요. 하위 클래스의 PUBLIC = 자기 PUBLIC + 모든 상위 PUBLIC, PROTECTED = 자기 PROTECTED + 모든 상위 PROTECTED, PRIVATE = 자기 PRIVATE뿐이에요. 밖에서 보면 PROTECTED는 PRIVATE와 같아요.",
-    "하위 클래스는 상속 트리의 다른 가지에 있는 클래스의 PROTECTED 구성 요소에는 접근할 수 없어요. 같은 상위 클래스에서 물려받았어도요(그림 참고)."
-  ],
+  lvl: "기본", pre: ["PUBLIC·PROTECTED·PRIVATE SECTION"],
+  p: ["PUBLIC 구성 요소가 클래스의 공개 인터페이스예요. 꼭 필요한 것만 PUBLIC에 두고 신중하게 설계해요. 전역 클래스는 릴리스한 뒤에 공개 부분을 바꾸기 어려워요.", "캡슐화 단위는 클래스예요. 그래서 메서드는 같은 클래스의 다른 객체의 PRIVATE 구성 요소에도 접근할 수 있어요. 단, 하위 클래스는 상위 클래스의 PRIVATE에 접근할 수 없어요(Friends가 아니면).", "상속해도 구성 요소의 가시성은 바뀌지 않아요. 하위 클래스의 PUBLIC = 자기 PUBLIC + 모든 상위 PUBLIC, PROTECTED = 자기 PROTECTED + 모든 상위 PROTECTED, PRIVATE = 자기 PRIVATE뿐이에요. 밖에서 보면 PROTECTED는 PRIVATE와 같아요.", "하위 클래스는 상속 트리의 다른 가지에 있는 클래스의 PROTECTED 구성 요소에는 접근할 수 없어요. 같은 상위 클래스에서 물려받았어도요(그림 참고)."],
   g: [
     ["누가 볼 수 있나", [
       ["같은 클래스와 Friends", "PUBLIC O / PROTECTED O / PRIVATE O", ""],
@@ -95,16 +89,16 @@ Object.assign(DETAIL, {
     "원문은 가시성 구역이 '최대 네 개'라고 해요. 7.58에는 PUBLIC, PROTECTED, PRIVATE에 더해 패키지 가시성 구역이 언급돼요.",
     "구역을 여는 문장은 [[PUBLIC·PROTECTED·PRIVATE SECTION]]을 봐요."
   ],
-  chk: ["네 번째 가시성 구역(패키지 가시성, PACKAGE SECTION)의 문법과 규칙은 이 묶음 원문에 설명이 없어요. 또 키워드 목록 원문에는 PRIVATE SECTION 설명이 'package visibility section'으로 적혀 있어 원문 오타로 보여요. 7.58 서버 문서에서 확인해요."]
+  chk: [
+    "네 번째 가시성 구역(패키지 가시성, PACKAGE SECTION)의 문법과 규칙은 이 묶음 원문에 설명이 없어요. 또 키워드 목록 원문에는 PRIVATE SECTION 설명이 'package visibility section'으로 적혀 있어 원문 오타로 보여요. 7.58 서버 문서에서 확인해요."
+  ],
+  src: [
+    "abeninheritance_visibility.htm"
+  ]
 },
 "ABAP Objects: 메서드 종류": {
-  src: ["abenmethod_parameters.htm", "abenkernel_methods.htm", "abenc_destructor.htm"],
-  p: [
-    "메서드는 자기 클래스의 모든 객체의 모든 속성에 접근할 수 있어요. 정적 호출은 meth( ... ) 식, 동적 호출은 CALL METHOD예요.",
-    "인스턴스 메서드는 모든 속성을 쓰고 모든 이벤트를 발생시켜요. 정적 메서드는 정적 속성만 쓰고 정적 이벤트만 발생시켜요.",
-    "함수형 메서드는 RETURNING 파라미터가 정확히 하나예요. 독립 문장뿐 아니라 식 안(피연산자 자리)에서도 부르고, 메서드 체인(a( )->b( ))도 만들어요.",
-    "파라미터는 IMPORTING, EXPORTING, CHANGING, RETURNING이에요. 이름만 쓰면 참조 전달, VALUE(p)면 값 전달이에요. RETURNING은 값 전달만 돼요. 참조 전달 IMPORTING은 메서드 안에서 바꿀 수 없어요. 모든 파라미터는 TYPE·LIKE로 타입을 줘야 해요. 입력 파라미터는 OPTIONAL(초기값)이나 DEFAULT(시작 값)로 선택 파라미터가 돼요."
-  ],
+  lvl: "기본", pre: ["메서드 파라미터 정의 (IMPORTING·EXPORTING·CHANGING·RETURNING·RAISING)"],
+  p: ["메서드는 자기 클래스의 모든 객체의 모든 속성에 접근할 수 있어요. 정적 호출은 meth( ... ) 식, 동적 호출은 CALL METHOD예요.", "인스턴스 메서드는 모든 속성을 쓰고 모든 이벤트를 발생시켜요. 정적 메서드는 정적 속성만 쓰고 정적 이벤트만 발생시켜요.", "함수형 메서드는 RETURNING 파라미터가 정확히 하나예요. 독립 문장뿐 아니라 식 안(피연산자 자리)에서도 부르고, 메서드 체인(a( )->b( ))도 만들어요.", "파라미터는 IMPORTING, EXPORTING, CHANGING, RETURNING이에요. 이름만 쓰면 참조 전달, VALUE(p)면 값 전달이에요. RETURNING은 값 전달만 돼요. 참조 전달 IMPORTING은 메서드 안에서 바꿀 수 없어요. 모든 파라미터는 TYPE·LIKE로 타입을 줘야 해요. 입력 파라미터는 OPTIONAL(초기값)이나 DEFAULT(시작 값)로 선택 파라미터가 돼요."],
   g: [
     ["메서드 종류", [
       ["인스턴스 메서드", "METHODS. 객체로 불러요", "lo->run( )"],
@@ -112,9 +106,7 @@ Object.assign(DETAIL, {
       ["생성자", "constructor, class_constructor. 자동 호출", ""],
       ["함수형 메서드", "RETURNING 하나. 식 안에서 호출", "IF lo->is_ok( )."],
       ["선택 메서드", "인터페이스에서 DEFAULT IGNORE(빈 메서드)·DEFAULT FAIL(예외)", ""],
-      ["AMDP 메서드", "BY DATABASE PROCEDURE / FUNCTION. DB에서 실행", ""],
-      ["커널 메서드", "BY KERNEL MODULE. SAP 내부용. 구현부는 비어 있어야 해요", ""],
-      ["C 소멸자", "destructor. SAP 내부용. SYSTEM-CALL C-DESTRUCTOR만 가능해요.", ""]
+      ["AMDP 메서드", "BY DATABASE PROCEDURE / FUNCTION. DB에서 실행", ""]
     ], ["종류", "내용", "예"]],
     ["파라미터 전달", [
       ["p", "참조 전달(기본)", "IMPORTING iv_id TYPE i"],
@@ -127,18 +119,18 @@ Object.assign(DETAIL, {
     "클래스 메서드는 이름이 같은 내장 함수를 가려요(파라미터 수·타입과 무관). 메서드 이름을 내장 함수(lines, strlen ...)와 같게 짓지 않아요.",
     "초기 참조 변수로 인스턴스 메서드를 부르면 잡을 수 있는 예외(CX_SY_REF_IS_INITIAL)가 나요.",
     "ABAP에는 일반 ABAP 코드로 쓰는 소멸자가 없어요. 자원 정리는 메서드를 직접 불러서 해요.",
-    "파라미터 문법은 [[메서드 파라미터 정의 (IMPORTING·EXPORTING·CHANGING·RETURNING·RAISING)]]를 봐요."
+    "나머지 옵션과 주의는 [[ABAP Objects: 메서드 종류, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenmethod_parameters.htm",
+    "abenkernel_methods.htm",
+    "abenc_destructor.htm"
   ]
 },
 "ABAP Objects: 생성자": {
-  src: ["abenconstructor_visibility.htm", "abeninheritance_constructors.htm"],
-  p: [
-    "속성의 처음 값은 DATA ... VALUE로 정적으로 줄 수 있어요. 처음 상태를 실행 중에 정해야 할 때 생성자가 필요해요.",
-    "인스턴스 생성자는 IMPORTING 파라미터와 예외만 가질 수 있어요(출력 파라미터 없음). 전역 클래스는 PUBLIC SECTION에서만 선언해요. 지역 클래스는 CREATE 옵션과 같거나 더 넓은 구역에 선언해요. 선언하지 않으면 상위 클래스 생성자의 인터페이스를 쓰는 암시적 생성자가 있어요.",
-    "정적 생성자는 PUBLIC SECTION에 CLASS-METHODS class_constructor로 선언하고, 파라미터와 예외가 없어요. 객체를 만들거나 정적 구성 요소(타입·상수 제외)를 처음 쓰기 직전에 불려요. 실행 시점과 여러 클래스 사이의 순서는 정해져 있지 않아요.",
-    "상속에서 하위 클래스 생성자는 반드시 super->constructor( )로 바로 위 상위 클래스 생성자를 불러야 해요(object의 바로 아래 클래스는 예외). super->constructor 전에는 정적 메서드처럼 동작해서 me와 인스턴스 구성 요소를 쓸 수 없어요."
-  ],
+  lvl: "기본", pre: ["METHODS, constructor (인스턴스 생성자)", "CLASS-METHODS, class_constructor (정적 생성자)"],
   order: "NEW lcl_c( ) 실행 → lcl_c의 constructor 시작 → super->constructor( ) → 상위 constructor 실행 → 돌아와서 lcl_c의 나머지 실행. 정적 생성자는 아직 안 불린 가장 위 상위 클래스부터 아래로 차례로 불려요.",
+  p: ["속성의 처음 값은 DATA ... VALUE로 정적으로 줄 수 있어요. 처음 상태를 실행 중에 정해야 할 때 생성자가 필요해요.", "인스턴스 생성자는 IMPORTING 파라미터와 예외만 가질 수 있어요(출력 파라미터 없음). 전역 클래스는 PUBLIC SECTION에서만 선언해요. 지역 클래스는 CREATE 옵션과 같거나 더 넓은 구역에 선언해요. 선언하지 않으면 상위 클래스 생성자의 인터페이스를 쓰는 암시적 생성자가 있어요.", "정적 생성자는 PUBLIC SECTION에 CLASS-METHODS class_constructor로 선언하고, 파라미터와 예외가 없어요. 객체를 만들거나 정적 구성 요소(타입·상수 제외)를 처음 쓰기 직전에 불려요. 실행 시점과 여러 클래스 사이의 순서는 정해져 있지 않아요.", "상속에서 하위 클래스 생성자는 반드시 super->constructor( )로 바로 위 상위 클래스 생성자를 불러야 해요(object의 바로 아래 클래스는 예외). super->constructor 전에는 정적 메서드처럼 동작해서 me와 인스턴스 구성 요소를 쓸 수 없어요."],
   g: [
     ["인스턴스 생성자 vs 정적 생성자", [
       ["이름", "constructor / class_constructor", ""],
@@ -162,6 +154,10 @@ Object.assign(DETAIL, {
     "생성자 안에서 me로 인스턴스 메서드를 부르면, 하위 클래스가 재정의했더라도 생성자 클래스의 구현이 실행돼요(일반 규칙의 예외).",
     "정적 생성자는 자기 클래스의 정적 메서드를 부를 수 있지만, 그 메서드는 정적 생성자가 다 끝났다고 가정하면 안 돼요.",
     "선언 문법은 [[METHODS, constructor (인스턴스 생성자)]], [[CLASS-METHODS, class_constructor (정적 생성자)]]를 봐요."
+  ],
+  src: [
+    "abenconstructor_visibility.htm",
+    "abeninheritance_constructors.htm"
   ]
 },
 "ABAP Objects: 상속": {

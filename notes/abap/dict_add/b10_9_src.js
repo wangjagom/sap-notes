@@ -68,7 +68,6 @@ function pushG(k, title, rows, head) {
 }
 function pushN(k, ...ns) { if (DETAIL[k]) DETAIL[k].n = (DETAIL[k].n || []).concat(ns); }
 
-pushN("METHOD", "내부용 추가 BY KERNEL MODULE p1 ...은 메서드를 ABAP이 아니라 커널의 모듈로 구현된 커널 메서드로 정의해요(METHOD와 ENDMETHOD 사이에 문장 불가). 애플리케이션 프로그램에서 쓰지 않아요. 전역 클래스에서는 Class Builder 소스 편집기에 직접 써야 하고 메서드 속성에는 나타나지 않아요. ENDMETHOD는 METHOD로 시작한 메서드 구현을 닫아요.");
 pushN("BREAK-POINT", "내부용 추가 AT NEXT APPLICATION STATEMENT는 log_text 뒤에 쓸 수 있고 ID와는 같이 못 써요. 이름이 %_로 시작하는 시스템 프로그램·모듈·서브루틴·함수 모듈에서만 쓸모가 있어요. 시스템 디버깅이 꺼져 있으면 그 컨텍스트 밖의 다음 문장에서 멈추고, 켜져 있으면 BREAK-POINT에서 멈춰요. 이 추가 없이 시스템 디버깅이 꺼져 있으면 그 컨텍스트의 BREAK-POINT는 무시돼요. 애플리케이션 프로그램에서 쓰지 않아요.");
 const stateNote = "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요.";
 pushN("READ REPORT", stateNote);
