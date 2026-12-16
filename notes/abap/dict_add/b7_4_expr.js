@@ -17,14 +17,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "CDS: 피연산자 (리터럴, 필드, 열거 상수)": {
-  src: ["abencds_operands_and_expr_v2.htm", "abencds_literal_v2.htm", "abencds_typed_literal_v2.htm", "abencds_untyped_literal_v2.htm", "abencds_field_v2.htm", "abencds_expressions_v2.htm"],
-  p: [
-    "View Entity의 피연산자는 기본 피연산자(리터럴, 필드, 파라미터, 세션 변수, 열거 상수)와 식(산술식, 집계식, CASE, CAST, 내장 함수), 조건, 경로 식으로 나뉘어요.",
-    "타입 리터럴 abap.타입'값'은 LCHR, LRAW, GEOM_EWKB, PREC, ACCP, DF16_SCL, DF34_SCL, VARC를 뺀 모든 DDIC Built-in 타입에 쓸 수 있어요. 길이·소수 자리는 값에서 정해지고 따로 쓰지 않아요. 타입을 분명히 하고 호환성 검사를 받을 수 있어서 타입 없는 리터럴보다 권장해요. View Entity와 Hierarchy에서 타입 없는 리터럴이 되는 모든 곳에 쓸 수 있지만, Association ON 조건에는 아직 쓸 수 없어요.",
-    "타입 없는 문자 리터럴 '...'은 숫자로만 되어 있으면 NUMC, 아니면 CHAR이고 최대 1333자예요. 타입 없는 숫자 리터럴은 소수점이 없으면 값에 따라 INT1/INT2/INT4/INT8, 소수점이 있으면 FLTP예요. 0.5는 되지만 .5는 안 돼요. 부호가 붙은 리터럴은 산술식으로 취급돼요.",
-    "필드는 [entity.]field 또는 [alias.]field로 써요. AS로 붙인 별칭은 쓸 수 없어요(Association ON 조건만 예외). 조인이 있으면 접두사가 꼭 필요해요.",
-    "열거 상수는 EnumType.#EnumConstant 모양이고 타입은 ENUM이에요(→ [[CDS: DEFINE TYPE ... ENUM (Enumerated Type)]])."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE TYPE ... ENUM (Enumerated Type)"],
+  p: ["View Entity의 피연산자는 기본 피연산자(리터럴, 필드, 파라미터, 세션 변수, 열거 상수)와 식(산술식, 집계식, CASE, CAST, 내장 함수), 조건, 경로 식으로 나뉘어요.", "타입 리터럴 abap.타입'값'은 LCHR, LRAW, GEOM_EWKB, PREC, ACCP, DF16_SCL, DF34_SCL, VARC를 뺀 모든 DDIC Built-in 타입에 쓸 수 있어요. 길이·소수 자리는 값에서 정해지고 따로 쓰지 않아요. 타입을 분명히 하고 호환성 검사를 받을 수 있어서 타입 없는 리터럴보다 권장해요. View Entity와 Hierarchy에서 타입 없는 리터럴이 되는 모든 곳에 쓸 수 있지만, Association ON 조건에는 아직 쓸 수 없어요.", "타입 없는 문자 리터럴 '...'은 숫자로만 되어 있으면 NUMC, 아니면 CHAR이고 최대 1333자예요. 타입 없는 숫자 리터럴은 소수점이 없으면 값에 따라 INT1/INT2/INT4/INT8, 소수점이 있으면 FLTP예요. 0.5는 되지만 .5는 안 돼요. 부호가 붙은 리터럴은 산술식으로 취급돼요.", "필드는 [entity.]field 또는 [alias.]field로 써요. AS로 붙인 별칭은 쓸 수 없어요(Association ON 조건만 예외). 조인이 있으면 접두사가 꼭 필요해요.", "열거 상수는 EnumType.#EnumConstant 모양이고 타입은 ENUM이에요(→ [[CDS: DEFINE TYPE ... ENUM (Enumerated Type)]])."],
   g: [
     ["타입 리터럴 종류", [
       ["정수", "abap.int1'…', abap.int2'…', abap.int4'…', abap.int8'…': 숫자열과 앞 부호. 빈 값 '' 불가, +0 불가(-0은 가능)", "abap.int4'42'"],
@@ -32,8 +26,7 @@ Object.assign(DETAIL, {
       ["문자", "abap.char'…', abap.sstring'…', abap.string'…', abap.numc'…'", "abap.char'LH'"],
       ["바이트", "abap.raw'…', abap.rawstring'…'(16진수)", "abap.raw'AA'"],
       ["특별한 의미의 문자형", "abap.clnt'…', abap.lang'…', abap.cuky'…', abap.unit'…'", "abap.cuky'EUR'"],
-      ["날짜·시각", "abap.dats'…', abap.tims'…', abap.datn'…', abap.timn'…', abap.utcl'…'", "abap.datn'20260101'"],
-      ["금액·수량", "abap.curr'…', abap.quan'…'", "abap.curr'123.45'"]
+      ["날짜·시각", "abap.dats'…', abap.tims'…', abap.datn'…', abap.timn'…', abap.utcl'…'", "abap.datn'20260101'"]
     ], ["종류", "모양", "예"]],
     ["이스케이프", [
       ["작은따옴표", "'' 또는 \\' 로 써요", "'It''s'"],
@@ -43,15 +36,21 @@ Object.assign(DETAIL, {
   n: [
     "CDS 리터럴에는 리터럴 연산자(&)를 쓸 수 없어요.",
     "View Entity에서는 Domain 고정값을 직접 쓸 수 없어요. 다만 고정값이 있는 다른 CDS 엔티티의 요소를 가져올 수는 있어요.",
-    "타입 없는 리터럴은 CHAR, NUMC, INT1, INT2, INT4, INT8, FLTP만 돼요. 다른 타입을 기대하는 자리에는 타입 리터럴이나 CAST를 써요(일부 날짜 함수는 예외로 리터럴을 받아요). 소수 리터럴을 팩 숫자로 바꾸려면 FLTP_TO_DEC를 써요."
+    "타입 없는 리터럴은 CHAR, NUMC, INT1, INT2, INT4, INT8, FLTP만 돼요. 다른 타입을 기대하는 자리에는 타입 리터럴이나 CAST를 써요(일부 날짜 함수는 예외로 리터럴을 받아요). 소수 리터럴을 팩 숫자로 바꾸려면 FLTP_TO_DEC를 써요.",
+    "나머지 옵션과 주의는 [[CDS: 피연산자 (리터럴, 필드, 열거 상수), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_operands_and_expr_v2.htm",
+    "abencds_literal_v2.htm",
+    "abencds_typed_literal_v2.htm",
+    "abencds_untyped_literal_v2.htm",
+    "abencds_field_v2.htm",
+    "abencds_expressions_v2.htm"
   ]
 },
 "CDS: 세션 변수 ($session)": {
-  src: ["abencds_session_var_builtin_v2.htm", "abencds_session_var_application_v2.htm"],
-  p: [
-    "모양은 $session.vname이에요. 대소문자는 $session.vname, $Session.Vname, $SESSION.VNAME 세 가지만 돼요.",
-    "내장 세션 변수는 ABAP SQL로 뷰를 읽을 때 값이 정해지고 ABAP 프로그램에서 바꿀 수 없어요. 응용 세션 변수는 특정 응용을 위해 전용 시스템 프로그램이 특별한 시스템 클래스로 채워요."
-  ],
+  lvl: "심화", pre: ["SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)"],
+  p: ["모양은 $session.vname이에요. 대소문자는 $session.vname, $Session.Vname, $SESSION.VNAME 세 가지만 돼요.", "내장 세션 변수는 ABAP SQL로 뷰를 읽을 때 값이 정해지고 ABAP 프로그램에서 바꿀 수 없어요. 응용 세션 변수는 특정 응용을 위해 전용 시스템 프로그램이 특별한 시스템 클래스로 채워요."],
   g: [
     ["내장 세션 변수", [
       ["user", "현재 사용자(sy-uname), CHAR", "$session.user"],
@@ -70,8 +69,11 @@ Object.assign(DETAIL, {
     "ABAP SQL이 아닌 방법으로 뷰를 읽으면 세션 변수 값은 정의되지 않아요(SAP HANA는 예외).",
     "파라미터에 @Environment.systemField를 붙이면 ABAP SQL이 시스템 값을 자동으로 넘겨줘서, 보통은 세션 변수보다 이 방법이 더 좋아요. 이 어노테이션은 응용 세션 변수와는 관계없어요.",
     "현재 시스템 시각은 세션 변수로 읽을 수 없어요. 파라미터 + @Environment.systemField: #SYSTEM_TIME을 써요.",
-    "응용 세션 변수를 쓰는 View Entity는 대체 객체(replacement object)로 쓸 수 있어야 해서 입력 파라미터가 없어야 해요. AMDP에서 쓸 수 없고, ADT Data Preview도 안 돼요. 응용 세션 변수는 View Entity에서만 지원하고, 응용 프로그램에서는 읽기만 해요.",
-    "HANA 세션 변수 자체는 [[SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)]]를 봐요."
+    "나머지 옵션과 주의는 [[CDS: 세션 변수 ($session), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_session_var_builtin_v2.htm",
+    "abencds_session_var_application_v2.htm"
   ]
 },
 "CDS: 산술식 (+ - * /)": {

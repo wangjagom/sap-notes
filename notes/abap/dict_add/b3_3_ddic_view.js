@@ -7,12 +7,12 @@ D.push(
 ["DDIC: Maintenance View","abenddic_maintenance_views.htm","ddic",0,"Foreign Key로 이어진 여러 테이블을 SM30 한 화면에서 같이 고치기 위한 View예요. 데이터베이스에 만들지 않고 ABAP SQL로도 못 읽어요. SE54(Table Maintenance Generator)로 유지보수 화면을 만들어 SM30/SM31에서 써요.","\" SE11 → View → Maintenance view ZVM_CARR\n\"   Primary table SCARR, Secondary table SCARRT (FK)\n\" SE54로 유지보수 화면 생성 → SM30에서 ZVM_CARR 입력",""],
 ["DDIC: Help View","abenddic_help_views.htm","ddic",0,"Search Help의 선택 방법으로 쓰는 View예요. Outer Join이라서 기본(primary) 테이블 줄은 보조 테이블에 짝이 없어도 모두 보여요. 데이터베이스에 만들지 않고 ABAP SQL로 못 읽어요.","\" SE11 → View → Help view ZVH_CONN\n\"   Primary table SPFLI, Secondary table SCARR (FK)\n\" Search Help ZSH_CONN의 Selection Method = ZVH_CONN",""],
 ["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(lt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
-["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(lt_meal).",""],
+["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(gt_meal).",""],
 ["DDIC DDL: EXTEND TYPE","abenddicddl_extend_type.htm","ddic",0,"ADT에서 Append Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 기존 Structure나 Database Table에 성분을 붙이고, EXTEND로 기존 필드의 Search Help·Foreign Key를 덮어써요.","@EndUserText.label : 'Append for SFLIGHT'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\nextend type sflight with zasflight {\n  zzmeal : abap.char(10);\n}",""],
-["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(lt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
+["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(gt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
 ["DDIC DDL: DEFINE DEPENDENCY RULE","abenddicddl_define_drul.htm","ddic",0,"HANA Tuning Object인 Dependency Rule을 정의하는 Dictionary DDL 문장이에요. WHERE·ON 조건에서 어떤 모양(IF)을 찾으면 HANA 옵티마이저가 추가 조건(THEN)을 AND로 붙여요. 결과를 바꾸지 않는 최적화용이에요. 지금은 SAP만 만들 수 있어요.","DEFINE FILTER DEPENDENCY RULE zdrul_aging\n  ON zflight_hist\n  IF { zflight_hist.fldate >= $1 }\n  THEN { zflight_hist.temperature >= $1 }",""],
 ["DDIC DDL: DEFINE DYNAMIC CACHE","abenddicddl_define_dynamic_cache.htm","ddic",0,"HANA Tuning Object인 Dynamic Cache를 정의하는 Dictionary DDL 문장이에요. 테이블 하나에 집계 서브쿼리를 정해 두면 HANA가 결과를 캐시하고, INSERT로 테이블이 바뀌면 캐시도 자동으로 갱신해요. ABAP에서 캐시를 직접 읽지는 않아요.","DEFINE DYNAMIC CACHE zcache_seats\n  ON sflight\n  { carrid, SUM( seatsocc ) }\n  WHERE carrid = 'LH' OR carrid = 'UA'\n  CREATION CONFIGURABLE DEFAULT ON;",""],
-["DDIC: 활성화","abenddic_activation.htm","ddic",0,"DDIC 객체를 활성화(Ctrl+F3)하면 Name Table(nametab)에 런타임 객체가 만들어지고, 그 객체를 쓰는 다른 DDIC 객체도 같이 다시 활성화돼요. 쓰는 프로그램과 화면은 다음에 실행될 때 다시 생성돼요.","\" SE11: 활성화(Ctrl+F3) → 활성화 로그 확인\n\" 런타임 객체 보기: Utilities → Runtime Object\nDATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_name( 'SPFLI' ) ).\nDATA(lt_comp) = lo_struct->get_components( ).",""],
+["DDIC: 활성화","abenddic_activation.htm","ddic",0,"DDIC 객체를 활성화(Ctrl+F3)하면 Name Table(nametab)에 런타임 객체가 만들어지고, 그 객체를 쓰는 다른 DDIC 객체도 같이 다시 활성화돼요. 쓰는 프로그램과 화면은 다음에 실행될 때 다시 생성돼요.","\" SE11: 활성화(Ctrl+F3) → 활성화 로그 확인\n\" 런타임 객체 보기: Utilities → Runtime Object\nDATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_name( 'SPFLI' ) ).\nDATA(gt_comp) = lo_struct->get_components( ).",""],
 ["DDIC: 도구 (SE11, ADT)","abenddic_tools.htm","ddic",0,"DDIC 객체를 만드는 도구예요. SAP GUI의 SE11(ABAP Dictionary 도구, 폼 화면)과 ADT(Eclipse)의 폼 편집기·소스 편집기(DEFINE STRUCTURE, DEFINE TABLE, EXTEND TYPE 등)가 있어요. 대부분의 객체는 둘 다로 만들 수 있어요.","\" SE11 첫 화면\n\"   Database table / View / Data type / Type Group / Domain\n\"   Search help / Lock object\n\" ADT: File → New → Other ABAP Repository Object → Dictionary",""]
 );
 
@@ -169,14 +169,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 확장 (Append·Customizing Include)": {
-  src: ["abenddic_customizing_includes.htm", "abenddic_append_structures.htm", "abenddic_append_views.htm", "abenddic_fixed_value_appends.htm"],
-  p: [
-    "Customizing Include는 SAP가 미리 표시해 둔 자리(CI_ 고객, SI_ 파트너 이름의 빈 구조체)에 고객이 필드를 채우는 방식이고, Append Structure는 아무 곳에나(테이블·구조체 끝에) 붙이는 방식이에요. 둘 다 Enhancement Category가 허락해야 해요([[DDIC: Enhancement Category]]).",
-    "Append Structure는 한 테이블·구조체에만 붙지만, 한 테이블에 여러 개를 붙일 수 있어요. 테이블을 활성화하면 붙은 Append를 모두 찾아 필드·FK·Search Help를 덧붙여요. Append를 활성화하면 대상 테이블이 맞춰 바뀌어요. 기존 테이블은 조정하지 않아서 DDIC와 DB의 필드 순서가 달라질 수 있어요.",
-    "Append는 고객 네임스페이스(Z, Y)에 있어서 업그레이드 때 덮어쓰이지 않고, 업그레이드 뒤 다시 붙어요. 성분 이름도 ZZ처럼 고객 네임스페이스로 지어요.",
-    "Append View는 SAP Database View에 기본 테이블의 필드를 더해요. 기본 테이블·Join·선택 조건은 못 바꿔요. 활성화하면 같은 이름의 Append Structure가 만들어져요.",
-    "Fixed Value Append는 SAP Domain에 Fixed Value나 구간을 더해요. 한 Domain에 여러 개를 둘 수 있어요."
-  ],
+  lvl: "심화", pre: ["DDIC: Enhancement Category"],
+  p: ["Customizing Include는 SAP가 미리 표시해 둔 자리(CI_ 고객, SI_ 파트너 이름의 빈 구조체)에 고객이 필드를 채우는 방식이고, Append Structure는 아무 곳에나(테이블·구조체 끝에) 붙이는 방식이에요. 둘 다 Enhancement Category가 허락해야 해요([[DDIC: Enhancement Category]]).", "Append Structure는 한 테이블·구조체에만 붙지만, 한 테이블에 여러 개를 붙일 수 있어요. 테이블을 활성화하면 붙은 Append를 모두 찾아 필드·FK·Search Help를 덧붙여요. Append를 활성화하면 대상 테이블이 맞춰 바뀌어요. 기존 테이블은 조정하지 않아서 DDIC와 DB의 필드 순서가 달라질 수 있어요.", "Append는 고객 네임스페이스(Z, Y)에 있어서 업그레이드 때 덮어쓰이지 않고, 업그레이드 뒤 다시 붙어요. 성분 이름도 ZZ처럼 고객 네임스페이스로 지어요.", "Append View는 SAP Database View에 기본 테이블의 필드를 더해요. 기본 테이블·Join·선택 조건은 못 바꿔요. 활성화하면 같은 이름의 Append Structure가 만들어져요.", "Fixed Value Append는 SAP Domain에 Fixed Value나 구간을 더해요. 한 Domain에 여러 개를 둘 수 있어요."],
   g: [
     ["확장 방법 비교", [
       ["Customizing Include", "CI_/SI_ 예약 자리 채우기. 여러 테이블에 포함돼 있으면 모두 바뀌어요. 조정 없어요.", "CI_EKKODB"],
@@ -199,10 +193,16 @@ Object.assign(DETAIL, {
     "같은 구조체를 여러 테이블에 붙이려면 각 Append Structure 안에 Include로 넣어요.",
     "CDS 엔티티는 CDS Entity Extension으로 늘려요.",
     "ADT에서는 [[DDIC DDL: EXTEND TYPE]]로 Append Structure를 정의해요."
+  ],
+  src: [
+    "abenddic_customizing_includes.htm",
+    "abenddic_append_structures.htm",
+    "abenddic_append_views.htm",
+    "abenddic_fixed_value_appends.htm"
   ]
 },
 "DDIC DDL: EXTEND TYPE": {
-  src: ["abenddic_extend_type.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["문법 요소", [
       ["structure_annos", "DEFINE STRUCTURE와 같은 필수 애너테이션(@EndUserText.label, @AbapCatalog.enhancement.category)", ""],
@@ -215,16 +215,14 @@ Object.assign(DETAIL, {
   n: [
     "Append Structure의 모든 속성은 EXTEND TYPE이나 SE11 중 어느 쪽으로도 정할 수 있어요.",
     "소스는 저장·이송되지 않고 메타데이터에서 만들어 보여 줘요. 주석 // , /* */ 를 쓸 수 있어요."
+  ],
+  src: [
+    "abenddic_extend_type.htm"
   ]
 },
 "DDIC: Replacement Object": {
-  src: [],
-  p: [
-    "조건: CDS View 성분 수가 같고, 클라이언트 열을 뺀 모든 성분에 같은 이름 요소가 있고, 타입·길이·소수 자리가 같아야 해요. 순서는 달라도 돼요. CDS View에 입력 파라미터가 있으면 안 돼요.",
-    "나중에 CDS View가 바뀌어서 조건이 깨지면 ABAP SQL 읽기 때 런타임 오류 DBSQL_REDIRECT_INCONSISTENCY가 나요.",
-    "고객 시스템에서는 직접 만든 Database View에만 Replacement Object를 정할 수 있고, Database Table에는 못 정해요. GTT, Projection·Maintenance·Help View, CDS View에도 못 정해요.",
-    "Replacement Object를 읽을 때 CDS 접근 제어(CDS Role)는 평가되지 않아요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["조건: CDS View 성분 수가 같고, 클라이언트 열을 뺀 모든 성분에 같은 이름 요소가 있고, 타입·길이·소수 자리가 같아야 해요. 순서는 달라도 돼요. CDS View에 입력 파라미터가 있으면 안 돼요.", "나중에 CDS View가 바뀌어서 조건이 깨지면 ABAP SQL 읽기 때 런타임 오류 DBSQL_REDIRECT_INCONSISTENCY가 나요.", "고객 시스템에서는 직접 만든 Database View에만 Replacement Object를 정할 수 있고, Database Table에는 못 정해요. GTT, Projection·Maintenance·Help View, CDS View에도 못 정해요.", "Replacement Object를 읽을 때 CDS 접근 제어(CDS Role)는 평가되지 않아요."],
   g: [
     ["어떤 접근이 바뀌나", [
       ["ABAP SQL SELECT (서브쿼리, OPEN CURSOR 포함)", "Replacement Object로 가요. 테이블 버퍼도 건너뛰어요", "바뀜"],
@@ -240,16 +238,14 @@ Object.assign(DETAIL, {
     "지정한 뒤에는 원래 테이블에 쓰지 않아요(경고, 앞으로 금지 예정). CDS View가 원래 테이블을 읽으면 안 돼요. 내용 이송도 하지 않고, 버퍼링은 꺼요.",
     "Data Browser처럼 ABAP SQL을 쓰는 도구는 자동으로 Replacement Object를 읽지만, RAP Query Engine처럼 Native SQL·AMDP를 쓰는 도구는 그렇지 않아요.",
     "테이블이 다음 시스템에서 확장되면 CDS View도 CDS Entity Extension으로 같이 확장해요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE DEPENDENCY RULE": {
-  src: ["abenddic_tuning_objects.htm", "abenddic_dependency_rules.htm", "abenddic_define_dependency_rule.htm", "abenddicddl_define_filter_drul.htm", "abenddicddl_define_join_drul.htm"],
-  p: [
-    "Tuning Object는 다른 객체의 기술 설정·튜닝을 따로 정의·이송하는 Repository 객체예요. DDIC에는 HANA Tuning Object로 Dependency Rule과 Dynamic Cache가 있어요([[DDIC DDL: DEFINE DYNAMIC CACHE]]).",
-    "Dependency Rule은 DRUL 소스 하나에 하나씩 정의하고, 소스째 저장·이송돼요. 이름은 30글자까지, DDIC 타입 이름 공간이고 DRUL 소스 이름과 같아야 해요.",
-    "보통 의미 있는 열(날짜)과 기술 열(Data Aging의 Temperature 열)을 이어요. 앱이 날짜로 조건을 주면 기술 열 조건이 저절로 붙어서 오래된 데이터 접근이 빨라져요.",
-    "옵티마이저가 패턴을 항상 찾는다는 보장이 없어요(CTE, 별명 등). 그래서 추가 조건이 결과를 바꾸면 안 돼요. 결과가 옵티마이저에 따라 달라지면 안 되니까요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Tuning Object는 다른 객체의 기술 설정·튜닝을 따로 정의·이송하는 Repository 객체예요. DDIC에는 HANA Tuning Object로 Dependency Rule과 Dynamic Cache가 있어요([[DDIC DDL: DEFINE DYNAMIC CACHE]]).", "Dependency Rule은 DRUL 소스 하나에 하나씩 정의하고, 소스째 저장·이송돼요. 이름은 30글자까지, DDIC 타입 이름 공간이고 DRUL 소스 이름과 같아야 해요.", "보통 의미 있는 열(날짜)과 기술 열(Data Aging의 Temperature 열)을 이어요. 앱이 날짜로 조건을 주면 기술 열 조건이 저절로 붙어서 오래된 데이터 접근이 빨라져요.", "옵티마이저가 패턴을 항상 찾는다는 보장이 없어요(CTE, 별명 등). 그래서 추가 조건이 결과를 바꾸면 안 돼요. 결과가 옵티마이저에 따라 달라지면 안 되니까요."],
   g: [
     ["두 종류", [
       ["DEFINE FILTER DEPENDENCY RULE drul ON dbtab", "테이블 하나. WHERE 조건에서 패턴을 찾아 필터 조건을 붙여요", ""],
@@ -270,14 +266,18 @@ Object.assign(DETAIL, {
     "Dependency Rule은 Database Table에만 정의해요. View에는 못 해요. ABAP SQL, AMDP, Native SQL, 테이블을 쓰는 View 모두에서 평가돼요. Calculation View처럼 SQL이 아닌 읽기에서는 평가되지 않아요.",
     "추가된 조건은 SQL Trace(ST05)의 Display Execution Plan에서 볼 수 있어요.",
     "파트너·고객은 지금 Dependency Rule을 만들 수 없어요."
+  ],
+  src: [
+    "abenddic_tuning_objects.htm",
+    "abenddic_dependency_rules.htm",
+    "abenddic_define_dependency_rule.htm",
+    "abenddicddl_define_filter_drul.htm",
+    "abenddicddl_define_join_drul.htm"
   ]
 },
 "DDIC DDL: DEFINE DYNAMIC CACHE": {
-  src: ["abenddic_dynamic_caches.htm", "abenddic_define_dynamic_cache.htm"],
-  p: [
-    "HANA의 Dynamic Result Cache와 DDIC를 잇는 Tuning Object예요. DB에 SQL View로 만들어져서 View Cache라고도 해요. HANA의 Static Result Cache는 DDIC에 통합되지 않았어요.",
-    "DTDC 소스 하나에 하나씩 정의하고 소스째 저장·이송돼요. Name Table이나 DDIC 런타임 객체를 만들지 않아서 ABAP에서 읽을 수 없어요. Switch Framework로 켜고 끌 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["HANA의 Dynamic Result Cache와 DDIC를 잇는 Tuning Object예요. DB에 SQL View로 만들어져서 View Cache라고도 해요. HANA의 Static Result Cache는 DDIC에 통합되지 않았어요.", "DTDC 소스 하나에 하나씩 정의하고 소스째 저장·이송돼요. Name Table이나 DDIC 런타임 객체를 만들지 않아서 ABAP에서 읽을 수 없어요. Switch Framework로 켜고 끌 수 있어요."],
   g: [
     ["문법 요소", [
       ["DEFINE DYNAMIC CACHE name ON dbtab", "테이블 하나. Data Aging 테이블 불가. 한 테이블에 여러 캐시 가능해요.", ""],
@@ -290,15 +290,15 @@ Object.assign(DETAIL, {
   n: [
     "집계 함수 인수는 필드, 리터럴, 산술식, CASE 식이 될 수 있어요.",
     "이름은 30글자까지, DDIC 타입 이름 공간이고 DTDC 소스 이름과 같아야 해요."
+  ],
+  src: [
+    "abenddic_dynamic_caches.htm",
+    "abenddic_define_dynamic_cache.htm"
   ]
 },
 "DDIC: 활성화": {
-  src: [],
-  p: [
-    "DDIC 타입을 활성화하면 Name Table에 DDIC 런타임 객체(활성화 시각 포함)가 만들어지거나 갱신돼요. ABAP 런타임은 이것을 읽어 타입 정보를 써요. 런타임 객체는 AS 인스턴스 공유 메모리에 버퍼링돼요. SE11 Utilities → Runtime Object로 볼 수 있어요.",
-    "쓰는 DDIC 객체는 바로 같이 활성화돼요. 쓰는 프로그램·화면은 소스 시각이 갱신되고, 다음에 쓸 때 Load 시각과 비교해 다시 생성돼요. 이송된 시스템에서도 이송이 같이 활성화해요.",
-    "타입 변경 때문에 프로그램에 문법 오류가 생겨도 활성화는 막히지 않아요. 프로그램을 실행하거나 문법 검사할 때 드러나요. 쓰는 DDIC 객체가 활성화될 수 없으면 활성화가 안 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["DDIC 타입을 활성화하면 Name Table에 DDIC 런타임 객체(활성화 시각 포함)가 만들어지거나 갱신돼요. ABAP 런타임은 이것을 읽어 타입 정보를 써요. 런타임 객체는 AS 인스턴스 공유 메모리에 버퍼링돼요. SE11 Utilities → Runtime Object로 볼 수 있어요.", "쓰는 DDIC 객체는 바로 같이 활성화돼요. 쓰는 프로그램·화면은 소스 시각이 갱신되고, 다음에 쓸 때 Load 시각과 비교해 다시 생성돼요. 이송된 시스템에서도 이송이 같이 활성화해요.", "타입 변경 때문에 프로그램에 문법 오류가 생겨도 활성화는 막히지 않아요. 프로그램을 실행하거나 문법 검사할 때 드러나요. 쓰는 DDIC 객체가 활성화될 수 없으면 활성화가 안 돼요."],
   g: [
     ["상태", [
       ["Active", "바꾼 타입과 쓰는 객체가 모두 활성화돼요.", ""],
@@ -317,6 +317,9 @@ Object.assign(DETAIL, {
     "기술적 순환 의존은 활성화할 수 없어요. 의미상 순환은 대량 활성화가 단계별로 풀어요.",
     "활성화할 때마다 자세한 로그가 남아요. 오류가 나면 로그부터 봐요.",
     "CDS 엔티티를 활성화해도 Name Table에 런타임 객체가 생겨요. RTTI(CL_ABAP_TYPEDESCR)로 타입 정보를 읽을 수 있어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: 도구 (SE11, ADT)": {

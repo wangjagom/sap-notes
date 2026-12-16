@@ -3,14 +3,14 @@
 D.push(
 ["DDIC: Database Table","abenddic_database_tables.htm","ddic",0,"데이터베이스의 실제 테이블을 DDIC에서 정의한 객체예요. 평평한 구조체(필드 목록) + 기술 설정 + 의미 속성(PK, Foreign Key, Delivery Class ...)으로 이뤄져요. 활성화(Ctrl+F3)하면 데이터베이스에 CREATE TABLE이 실행돼요. ABAP SQL은 DDIC에 정의된 테이블만 읽을 수 있어요.","\" SE11 → Database table → ZFLIGHT_LOG\n\"   MANDT   MANDT      (PK)\n\"   CARRID  S_CARR_ID  (PK)\n\"   CONNID  S_CONN_ID  (PK)\n\"   LOGTXT  CHAR 80\nDATA gs_log TYPE zflight_log.          \" 구조체 타입으로도 써요\nDATA gt_log TYPE STANDARD TABLE OF zflight_log WITH EMPTY KEY.\n\nSELECT * FROM zflight_log\n  WHERE carrid = 'LH'\n  INTO TABLE @gt_log.",""],
 ["DDIC: 기술 설정 (Technical Settings)","abenddic_database_tables_techspec.htm","ddic",0,"Database Table의 물리적 속성이에요. Data Class, Size Category, 버퍼링, Logging, Storage Type, Load Unit을 정해요. SE11 툴바의 기술 설정(Technical Settings) 버튼으로 들어가고, 테이블과 따로 활성화·이송되는 독립 객체예요.","\" SE11 → 테이블 → Technical Settings\n\"   Data Class     APPL0 (마스터 데이터)\n\"   Size Category  0\n\"   Buffering      not allowed\n\"   Log Changes    off\n\"   Storage Type   Column Store",""],
-["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(lv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(lt_name).    \" 버퍼를 건너뛰고 DB에서",""],
+["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(gv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(gt_name).    \" 버퍼를 건너뛰고 DB에서",""],
 ["DDIC: Key Field·Client 의존","abenddic_database_tables_key.htm","ddic",0,"테이블 필드 중 Key 표시(PK)를 한 필드들이 테이블의 Primary Key가 돼요. Key Field는 테이블 맨 앞에 붙어 있어야 하고 16개까지예요. 첫 Key Field가 CLNT 타입(MANDT)이면 클라이언트 의존 테이블이 돼요.","\" PK = MANDT + CARRID + CONNID (클라이언트 의존)\nDATA gs_spfli TYPE spfli.\n\nSELECT SINGLE *\n  FROM spfli\n  WHERE carrid = 'LH'\n    AND connid = '0400'\n  INTO @gs_spfli.   \" MANDT는 자동으로 현재 클라이언트",""],
 ["DDIC: 초기값 플래그 (NOT NULL)","abenddic_database_tables_init.htm","ddic",0,"테이블 필드의 Initial Values 칸이에요. 켜면 데이터베이스에서 NOT NULL이 되고, 기존 테이블에 새 필드를 넣을 때 모든 줄에 타입 초기값을 채워요. 끄고 새 필드를 넣으면 기존 줄에 NULL이 들어갈 수 있어요.","\" NULL 값은 ABAP 변수에 대응하는 값이 없어요. WHERE로 찾아요\nSELECT carrid, connid\n  FROM zflight_log\n  WHERE logtxt IS NULL\n  INTO TABLE @DATA(gt_null).",""],
 ["DDIC: Foreign Key·Check Table","abenddic_database_tables_forkeyrel.htm","ddic",0,"테이블 필드에 Check Table을 연결해 '이 필드 값은 Check Table의 PK에 있어야 한다'는 관계를 정해요. 필드가 있는 쪽이 Foreign Key Table, 값 목록 쪽이 Check Table이에요. 화면 입력 검사·F4 도움말·View·Lock Object에서 쓰고, ABAP SQL은 FK를 검사하지 않아요.","\" SPFLI-CARRID → Check Table SCARR (FK)\n\" ABAP SQL은 FK를 검사하지 않으니 쓰기 전에 직접 확인해요\nDATA gs_new    TYPE spfli.\nDATA gv_exists TYPE abap_bool.\n\nSELECT SINGLE @abap_true\n  FROM scarr\n  WHERE carrid = @gs_new-carrid\n  INTO @gv_exists.\nIF gv_exists = abap_true.\n  INSERT spfli FROM @gs_new.\nENDIF.",""],
 ["DDIC: Delivery Class","abenddic_database_tables_delivery.htm","ddic",0,"테이블 데이터를 설치·업그레이드·클라이언트 복사·이송할 때 어떻게 다룰지 정한 분류예요. SE11 Delivery and Maintenance 탭에서 정해요. 업무 데이터는 A, 고객 Customizing은 C를 가장 많이 써요.","\" SE11 → Delivery and Maintenance 탭\n\"   Delivery Class   A  (Application table)\n\"   Data Browser/Table View Maint.  Display/Maintenance Allowed\n\" DDL: @AbapCatalog.deliveryClass : #A",""],
-["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(lt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
+["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(gt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
 ["DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)","abenddic_database_tables_maint.htm","ddic",0,"테이블을 SE16(Data Browser), ADT Data Preview, SM30/SM31(Table View Maintenance)에서 보고 고칠 수 있는지 정하는 설정이에요. SE11 Delivery and Maintenance 탭의 'Data Browser/Table View Maint.' 칸이에요.","\" SE11 → Delivery and Maintenance\n\"   Display/Maintenance Allowed\n\" DDL\n@AbapCatalog.dataMaintenance : #ALLOWED",""],
-["DDIC: Global Temporary Table (GTT)","abenddic_database_tables_gtt.htm","ddic",0,"한 데이터베이스 LUW 동안만 임시 데이터를 담는 특별한 Transparent Table이에요. LUW가 시작될 때 항상 비어 있어야 해서, ABAP SQL로 채웠으면 LUW가 끝나기 전에 직접 비워야 해요. 안 비우면 암시적 커밋 때 COMMIT_GTT_ERROR가 나요.","\" GTT: @AbapCatalog.tableCategory : #GLOBAL_TEMPORARY\nINSERT zgtt_sum FROM (\n  SELECT carrid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY carrid ).\n\nSELECT * FROM zgtt_sum INTO TABLE @DATA(lt_sum).\n\nDELETE FROM zgtt_sum.    \" WHERE 없이 비워야 해요",""],
+["DDIC: Global Temporary Table (GTT)","abenddic_database_tables_gtt.htm","ddic",0,"한 데이터베이스 LUW 동안만 임시 데이터를 담는 특별한 Transparent Table이에요. LUW가 시작될 때 항상 비어 있어야 해서, ABAP SQL로 채웠으면 LUW가 끝나기 전에 직접 비워야 해요. 안 비우면 암시적 커밋 때 COMMIT_GTT_ERROR가 나요.","\" GTT: @AbapCatalog.tableCategory : #GLOBAL_TEMPORARY\nINSERT zgtt_sum FROM (\n  SELECT carrid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY carrid ).\n\nSELECT * FROM zgtt_sum INTO TABLE @DATA(gt_sum).\n\nDELETE FROM zgtt_sum.    \" WHERE 없이 비워야 해요",""],
 ["DDIC DDL: DEFINE TABLE","abenddicddl_define_table.htm","ddic",0,"ADT(Eclipse)에서 Database Table을 소스 코드로 정의하는 Dictionary DDL 문장이에요. 구조체 애너테이션 + 테이블 애너테이션(Table Category, 유지보수, Delivery Class) 뒤에 { } 안에 필드와 INCLUDE를 적어요. 기술 설정과 Secondary Index는 DDL로 못 쓰고 ADT 폼 화면에서 정해요.","@EndUserText.label : 'Flight log'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\n@AbapCatalog.tableCategory : #TRANSPARENT\n@AbapCatalog.deliveryClass : #A\n@AbapCatalog.dataMaintenance : #RESTRICTED\ndefine table zflight_log {\n  key client : abap.clnt not null;\n  key carrid : s_carr_id not null\n    with foreign key [0..*,1] scarr\n      where mandt = zflight_log.client\n        and carrid = zflight_log.carrid;\n  key connid : s_conn_id not null;\n  logtxt     : abap.char(80);\n}",""]
 );
 
@@ -95,11 +95,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 테이블 버퍼링": {
-  src: [],
-  p: [
-    "버퍼는 데이터베이스 인터페이스가 관리해요. 버퍼링이 켜진 테이블을 ABAP SQL이나 클래식 Dynpro로 읽으면 자동으로 버퍼를 써요. 버퍼를 쓰려면 버퍼링 종류에 따른 조건(예: Single Record는 전체 키로 SELECT SINGLE)이 맞아야 해요.",
-    "버퍼는 AS 인스턴스마다 따로 있어서, 다른 인스턴스에서 바꾼 데이터는 동기화될 때까지 잠깐 옛 값이 보일 수 있어요. 그래서 자주 바뀌거나 항상 최신이어야 하는 데이터에는 쓰지 않아요."
-  ],
+  lvl: "심화", pre: ["DDIC: Database View"],
+  p: ["버퍼는 데이터베이스 인터페이스가 관리해요. 버퍼링이 켜진 테이블을 ABAP SQL이나 클래식 Dynpro로 읽으면 자동으로 버퍼를 써요. 버퍼를 쓰려면 버퍼링 종류에 따른 조건(예: Single Record는 전체 키로 SELECT SINGLE)이 맞아야 해요.", "버퍼는 AS 인스턴스마다 따로 있어서, 다른 인스턴스에서 바꾼 데이터는 동기화될 때까지 잠깐 옛 값이 보일 수 있어요. 그래서 자주 바뀌거나 항상 최신이어야 하는 데이터에는 쓰지 않아요."],
   g: [
     ["버퍼링 허용 (Buffering)", [
       ["Buffering not allowed", "버퍼링 안 해요. 다른 시스템에서도 켜면 안 된다는 뜻이에요", "트랜잭션 데이터"],
@@ -117,7 +114,12 @@ Object.assign(DETAIL, {
     "Database View도 버퍼링할 수 있어요. 기본 테이블이 바뀌면 버퍼 전체가 무효화돼요([[DDIC: Database View]]).",
     "Replacement Object가 있으면 버퍼를 건너뛰어요."
   ],
-  chk: ["버퍼링 종류별 자세한 조건(버퍼를 우회하는 ABAP SQL 문장 목록)은 이 묶음 원문에 없어요. ABAP SQL 쪽 'Table Buffering' 원문(abensap_puffering 계열)에서 확인해요."]
+  chk: [
+    "버퍼링 종류별 자세한 조건(버퍼를 우회하는 ABAP SQL 문장 목록)은 이 묶음 원문에 없어요. ABAP SQL 쪽 'Table Buffering' 원문(abensap_puffering 계열)에서 확인해요."
+  ],
+  src: [
+
+  ]
 },
 "DDIC: Key Field·Client 의존": {
   lvl: "입문", pre: [],
@@ -229,12 +231,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Index": {
-  src: [],
-  p: [
-    "Index는 저장소 객체 기준으로 Standard Index(테이블 정의의 일부로 함께 이송)와 Extension Index(별도 객체로 이송, 원본을 고치지 않음)로 나뉘어요.",
-    "Secondary Index의 DB 이름은 '테이블~ID'예요. 테이블을 만들 때 같이 만들어지고, 같은 시스템에서 나중에 더할 수도 있어요. Index마다 짧은 설명이 꼭 필요하고, 활성화 전에 여러 검사를 해요.",
-    "SAP HANA Column Store에서는 조건 처리가 이미 빨라서 Secondary Index가 필요 없는 경우가 많아요. 크고 자주 읽는 테이블에서 선택도가 높은 열 하나에 만드는 정도가 좋아요. PK에 이미 있는 열에는 만들 필요가 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Index는 저장소 객체 기준으로 Standard Index(테이블 정의의 일부로 함께 이송)와 Extension Index(별도 객체로 이송, 원본을 고치지 않음)로 나뉘어요.", "Secondary Index의 DB 이름은 '테이블~ID'예요. 테이블을 만들 때 같이 만들어지고, 같은 시스템에서 나중에 더할 수도 있어요. Index마다 짧은 설명이 꼭 필요하고, 활성화 전에 여러 검사를 해요.", "SAP HANA Column Store에서는 조건 처리가 이미 빨라서 Secondary Index가 필요 없는 경우가 많아요. 크고 자주 읽는 테이블에서 선택도가 높은 열 하나에 만드는 정도가 좋아요. PK에 이미 있는 열에는 만들 필요가 없어요."],
   g: [
     ["Index 종류", [
       ["Primary Index", "PK로 자동 생성, Unique. ID 0은 예약", ""],
@@ -259,10 +257,13 @@ Object.assign(DETAIL, {
     "STRING, RAWSTRING, GEOM_EWKB 필드는 Index 필드가 될 수 없어요.",
     "Index를 쓸지는 DB 옵티마이저가 정해요. ABAP에서 강제하지 않아요.",
     "Index를 많이 만들면 INSERT·UPDATE가 느려져요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["설정 값", [
       ["Display/Maintenance Not Allowed (#NOT_ALLOWED)", "SE16·Data Preview에서 못 봐요. SE54 유지보수 화면도 못 만들어요(SM30/SM31 불가)", ""],
@@ -274,14 +275,14 @@ Object.assign(DETAIL, {
   n: [
     "도구를 쓰려면 사용자에게 필요한 권한이 모두 있어야 해요.",
     "SM30용 유지보수 화면은 SE11 메뉴 Utilities → Table Maintenance Generator(SE54)로 만들어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Global Temporary Table (GTT)": {
-  src: [],
-  p: [
-    "복잡한 DB 처리를 여러 단계로 나눌 때 중간 결과를 담는 용도예요. 일반 테이블보다 관리 비용이 훨씬 적어요. 대부분의 DB는 커밋·롤백 때 GTT 데이터를 자동으로 지우지만, ABAP SQL은 플랫폼 차이를 막으려고 직접 비우기를 강제해요.",
-    "비우는 방법은 WHERE 없는 DELETE FROM dbtab, 또는 COMMIT WORK, ROLLBACK WORK, COMMIT/ROLLBACK CONNECTION 같은 명시적 커밋·롤백이에요. 다른 모양의 DELETE는 테이블을 다 지워도 오류를 막지 못해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["복잡한 DB 처리를 여러 단계로 나눌 때 중간 결과를 담는 용도예요. 일반 테이블보다 관리 비용이 훨씬 적어요. 대부분의 DB는 커밋·롤백 때 GTT 데이터를 자동으로 지우지만, ABAP SQL은 플랫폼 차이를 막으려고 직접 비우기를 강제해요.", "비우는 방법은 WHERE 없는 DELETE FROM dbtab, 또는 COMMIT WORK, ROLLBACK WORK, COMMIT/ROLLBACK CONNECTION 같은 명시적 커밋·롤백이에요. 다른 모양의 DELETE는 테이블을 다 지워도 오류를 막지 못해요."],
   g: [
     ["GTT에서 정해진 설정", [
       ["Data Class, Size Category", "의미 없음", ""],
@@ -289,8 +290,7 @@ Object.assign(DETAIL, {
       ["Logging", "꺼져 있어요", ""],
       ["Storage Type", "Row Store", ""],
       ["Delivery Class", "L", ""],
-      ["Replacement Object", "못 정해요", ""],
-      ["Key Field", "15개까지", ""]
+      ["Replacement Object", "못 정해요", ""]
     ], ["항목", "값", "예"]],
     ["ABAP SQL 규칙", [
       ["채운 뒤 비우기", "LUW 끝나기 전에 직접 비워야 해요. 안 그러면 암시적 커밋 때 COMMIT_GTT_ERROR", ""],
@@ -301,15 +301,16 @@ Object.assign(DETAIL, {
   n: [
     "COMMIT WORK, ROLLBACK WORK는 열린 모든 DB 연결의 GTT를 비우고, COMMIT/ROLLBACK CONNECTION은 그 연결만 비워요.",
     "서브쿼리를 쓴 INSERT로 채우면 DB 안에서만 처리돼서 좋아요. 한 번의 접근 동안만 필요하면 WITH(CTE)도 대안이에요.",
-    "AMDP나 Native SQL로만 채운 GTT에는 이 규칙이 적용되지 않아요. 반대로 ABAP SQL로 채운 것을 Native SQL로 비워도 오류를 막지 못해요."
+    "AMDP나 Native SQL로만 채운 GTT에는 이 규칙이 적용되지 않아요. 반대로 ABAP SQL로 채운 것을 Native SQL로 비워도 오류를 막지 못해요.",
+    "나머지 옵션과 주의는 [[DDIC: Global Temporary Table (GTT), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE TABLE": {
-  src: ["abenddic_define_table.htm", "abenddicddl_define_table_props.htm", "abenddicddl_define_table_comps.htm", "abenddicddl_define_table_fkprps.htm", "abenddicddl_define_table_forkey.htm", "abenddicddl_define_table_srprps.htm", "abenddicddl_define_table_incl.htm"],
-  p: [
-    "DEFINE TABLE 앞에는 DEFINE STRUCTURE와 같은 구조체 애너테이션(짧은 설명, Enhancement Category)과 선택 확장 애너테이션, 그리고 테이블 애너테이션을 써요([[DDIC DDL: DEFINE STRUCTURE]]).",
-    "필드는 기본 타입만 돼요. 성분 애너테이션(@EndUserText.label, @Semantics.amount.currencyCode 등)은 구조체와 같아요."
-  ],
+  lvl: "심화", pre: ["DDIC DDL: DEFINE STRUCTURE"],
+  p: ["DEFINE TABLE 앞에는 DEFINE STRUCTURE와 같은 구조체 애너테이션(짧은 설명, Enhancement Category)과 선택 확장 애너테이션, 그리고 테이블 애너테이션을 써요([[DDIC DDL: DEFINE STRUCTURE]]).", "필드는 기본 타입만 돼요. 성분 애너테이션(@EndUserText.label, @Semantics.amount.currencyCode 등)은 구조체와 같아요."],
   g: [
     ["테이블 애너테이션 (table_annos)", [
       ["@AbapCatalog.tableCategory (필수)", "#TRANSPARENT, #GLOBAL_TEMPORARY", "#TRANSPARENT"],
@@ -332,22 +333,25 @@ Object.assign(DETAIL, {
       ["n", "1 → 1, [0..1] → C", ""],
       ["m", "1 → 1, [0..1] → C, [1..*] → N, [0..*] → CN", ""],
       ["SPFLI → SCARR (1:CN)", "원문 예제는 [0..*,1]로 써요. Check Table 쪽 1, Foreign Key Table 쪽 0..*", "with foreign key [0..*,1] scarr"]
-    ], ["모양", "하는 일", "예"]],
-    ["Foreign Key 애너테이션 (foreign_key_annos)", [
-      ["@AbapCatalog.foreignKey.label", "FK 짧은 설명", ""],
-      ["@AbapCatalog.foreignKey.keyType", "#NON_KEY, #KEY, #TEXT_KEY", "#KEY"],
-      ["@AbapCatalog.foreignKey.screenCheck", "true / false (화면 입력 검사)", "true"],
-      ["@AbapCatalog.foreignKey.messageClass / messageNumber", "입력 검사 메시지", ""]
-    ], ["애너테이션", "하는 일", "예"]],
-    ["Geodata (geo_annos)", [
-      ["@AbapCatalog.geo.spatialRefSystem : 'id'", "GEOM_EWKB 필드의 Spatial Reference System ID. 없으면 0. 활성화 뒤에는 못 바꿔요", "'4326'"]
-    ], ["애너테이션", "하는 일", "예"]]
+    ], ["모양", "하는 일", "예"]]
   ],
   n: [
     "기술 설정과 Secondary Index는 DDL로 정의할 수 없어요. ADT의 폼 편집기에서 정해요.",
     "확장 애너테이션(C0 릴리스용)은 ADT에서만 관리해요.",
-    "소스는 저장·이송되지 않고, 메타데이터에서 만들어 보여 줘요."
+    "소스는 저장·이송되지 않고, 메타데이터에서 만들어 보여 줘요.",
+    "나머지 옵션과 주의는 [[DDIC DDL: DEFINE TABLE, 세부]]에 모아 뒀어요."
   ],
-  chk: ["카디널리티 [n,m]: 원문 설명은 n(1, [0..1]) 다음 m이라고 하지만, 예제(SPFLI → SCARR, 1:CN)는 [0..*,1]로 적혀 있어요. ADT에서 실제 표기 순서를 확인해요."]
+  chk: [
+    "카디널리티 [n,m]: 원문 설명은 n(1, [0..1]) 다음 m이라고 하지만, 예제(SPFLI → SCARR, 1:CN)는 [0..*,1]로 적혀 있어요. ADT에서 실제 표기 순서를 확인해요."
+  ],
+  src: [
+    "abenddic_define_table.htm",
+    "abenddicddl_define_table_props.htm",
+    "abenddicddl_define_table_comps.htm",
+    "abenddicddl_define_table_fkprps.htm",
+    "abenddicddl_define_table_forkey.htm",
+    "abenddicddl_define_table_srprps.htm",
+    "abenddicddl_define_table_incl.htm"
+  ]
 }
 });

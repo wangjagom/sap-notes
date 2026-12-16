@@ -4,14 +4,14 @@ D.push(
 ["DDIC: Built-in 타입 목록","abenddic_builtin_types.htm","ddic",0,"DDIC의 모든 기본 성분이 바탕으로 삼는 타입이에요(CHAR, NUMC, DEC, DATS, CURR ...). SE11에서 Domain이나 필드의 Data Type 칸에 넣는 값이에요. 프로그램에서는 직접 못 쓰고, DDIC 객체를 거치면 정해진 ABAP 타입(c, n, p, d ...)으로 바뀌어요.","\" Domain ZD_PRICE: CURR 15,2  → ABAP 타입 p LENGTH 8 DECIMALS 2\n\" Domain ZD_CODE : NUMC 4     → ABAP 타입 n LENGTH 4\nDATA gv_price TYPE zde_price.    \" Data Element를 거쳐야 해요\n\nSELECT CAST( seatsmax AS INT8 ) AS seats\n  FROM sflight\n  INTO TABLE @DATA(gt_seats).     \" ABAP SQL CAST에는 DDIC 타입을 써요",""],
 ["DDIC: 숫자 타입 (INT, DEC, DECFLOAT, FLTP)","abenddic_builtin_types_int_pack.htm","ddic",0,"DDIC 숫자 타입이에요. 정수는 INT1·INT2·INT4·INT8, 소수 자리가 정해진 수는 DEC(packed), 자리 수가 자유로운 소수는 DECFLOAT16·DECFLOAT34, 이진 소수는 FLTP예요. DEC 길이는 홀수로 잡아요.","\" Domain ZD_AMOUNT: DEC 15,2 (홀수 길이)\nDATA gv_amount TYPE zde_amount.   \" p LENGTH 8 DECIMALS 2\nDATA gv_small  TYPE int1.         \" 0 ~ 255 (ABAP 타입 b)\nDATA gv_rate   TYPE d34n.         \" DECFLOAT34 Data Element",""],
 ["DDIC: 글자·바이트 타입 (CHAR, SSTRING, STRING, RAW)","abenddic_character_byte_types.htm","ddic",0,"글자 타입은 CHAR(고정 길이), SSTRING(1333까지 가변, 키 가능), STRING(CLOB), LCHR(옛 긴 글자)이고, 바이트 타입은 RAW, RAWSTRING(BLOB), LRAW예요. 테이블 필드에서 CHAR는 1333, RAW는 255까지예요.","\" 테이블 필드\n\"   NAME   CHAR 40        → c LENGTH 40\n\"   NOTE   SSTRING 255    → string (키 가능)\n\"   BODY   STRING         → string (키·Index 불가)\n\"   PHOTO  RAWSTRING      → xstring\nSELECT name, note FROM zcustomer INTO TABLE @DATA(gt_cust).",""],
-["DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)","abenddic_date_time_types.htm","ddic",0,"DATS(YYYYMMDD)와 TIMS(HHMMSS)는 DB에 글자로 저장되는 날짜·시각이에요. DATN, TIMN, UTCLONG은 DB의 진짜 날짜·시각·타임스탬프 타입이에요(HANA만). ACCP는 회계 기간 YYYYMM이에요.","\" 테이블 필드 FLDATE: DATS → ABAP 타입 d\nSELECT carrid, connid, fldate\n  FROM sflight\n  WHERE fldate >= @sy-datum\n  INTO TABLE @DATA(lt_future).\n\nDATA lv_ts TYPE utcl.     \" UTCLONG Data Element → utclong",""],
+["DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)","abenddic_date_time_types.htm","ddic",0,"DATS(YYYYMMDD)와 TIMS(HHMMSS)는 DB에 글자로 저장되는 날짜·시각이에요. DATN, TIMN, UTCLONG은 DB의 진짜 날짜·시각·타임스탬프 타입이에요(HANA만). ACCP는 회계 기간 YYYYMM이에요.","\" 테이블 필드 FLDATE: DATS → ABAP 타입 d\nSELECT carrid, connid, fldate\n  FROM sflight\n  WHERE fldate >= @sy-datum\n  INTO TABLE @DATA(gt_future).\n\nDATA gv_ts TYPE utcl.     \" UTCLONG Data Element → utclong",""],
 ["DDIC: NUMC·CLNT·LANG","abenddic_special_character_types.htm","ddic",0,"특별한 뜻이 있는 글자 타입이에요. NUMC는 숫자만 담는 글자(n), CLNT는 클라이언트(3글자), LANG은 언어 키(1글자)예요. 첫 Key Field가 CLNT면 클라이언트 의존 테이블이 돼요.","\" MANDT  CLNT 3  (첫 Key Field → 클라이언트 의존)\n\" CONNID NUMC 4  → n LENGTH 4\n\" SPRAS  LANG 1  → 화면·WRITE에서는 2글자 ISO 코드 (EN, KO)\nSELECT SINGLE carrname FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(gv_name).",""],
 ["DDIC: Currency·Quantity Field (CURR/CUKY, QUAN/UNIT)","abenddic_currency_field.htm","ddic",0,"금액 필드(CURR)는 통화 키(CUKY) 필드를, 수량 필드(QUAN)는 단위 키(UNIT) 필드를 참조 필드로 꼭 가져야 해요. SE11 Currency/Quantity Fields 탭에서 Reference Table과 Reference Field를 입력해요. 화면과 WRITE는 이 키를 보고 소수 자리를 맞춰요.","\" SFLIGHT-PRICE (CURR) → 참조 필드 SFLIGHT-CURRENCY (CUKY)\nSELECT SINGLE price, currency\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(gs_price).\n\nDATA(gv_text) = |{ gs_price-price CURRENCY = gs_price-currency }|.",""],
-["DDIC: Geodata 타입 (GEOM_EWKB)","abenddic_geo_data.htm","ddic",0,"좌표계 안의 기하 위치를 EWKB 형식으로 담는 타입이에요. HANA의 ST_GEOMETRY에 대응하고 ABAP에서는 xstring이에요. 테이블 필드에 쓰면 Spatial Reference System ID를 꼭 정해요.","\" 테이블 필드 LOCATION: GEOM_EWKB, Spatial Reference System 4326\nSELECT id, AS_GEO_JSON( location ) AS geo\n  FROM zstore\n  INTO TABLE @DATA(lt_geo).",""],
+["DDIC: Geodata 타입 (GEOM_EWKB)","abenddic_geo_data.htm","ddic",0,"좌표계 안의 기하 위치를 EWKB 형식으로 담는 타입이에요. HANA의 ST_GEOMETRY에 대응하고 ABAP에서는 xstring이에요. 테이블 필드에 쓰면 Spatial Reference System ID를 꼭 정해요.","\" 테이블 필드 LOCATION: GEOM_EWKB, Spatial Reference System 4326\nSELECT id, AS_GEO_JSON( location ) AS geo\n  FROM zstore\n  INTO TABLE @DATA(gt_geo).",""],
 ["DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)","abenddic_obsolete_types.htm","ddic",1,"더 이상 쓰지 않는 DDIC 타입이에요. DF16_SCL·DF34_SCL(스케일 열이 따로 필요한 소수), PREC(INT2처럼 동작), VARC(옛 가변 글자)가 있어요. RAP BO 엔티티에서는 못 써요.","\" (옛 방식) Domain 타입 PREC, VARC, DF34_SCL","DECFLOAT16/34, INT2, SSTRING 또는 STRING을 써요."],
 ["DDIC: Generic 타입 (any, numeric)","abenddic_generic_types.htm","ddic",0,"여러 Built-in 타입을 받는 자리 표시자 타입이에요. any와 numeric이 있고, 지금은 CDS Scalar Function 파라미터 타입에만 써요.","DEFINE SCALAR FUNCTION zdemo_double\n  WITH PARAMETERS\n    p1 : numeric\n  RETURNS TYPE OF p1",""],
-["DDIC: Built-in 함수 (SQL·특수 함수)","abenddic_builtin_functions.htm","ddic",0,"DDIC가 관리하는 DB 함수 목록이에요. 숫자·문자열·NULL·UUID용 SQL 함수와 SAP 전용 특수 함수(변환, 날짜·시간)가 있어요. ABAP SQL과 CDS에서 써요. 함수마다 쓸 수 있는 곳(CDS DDIC-based View, View Entity, ABAP SQL)이 달라요.","SELECT carrid,\n       CONCAT_WITH_SPACE( carrid, connid, 1 ) AS id,\n       DIV( seatsocc, 10 ) AS tens,\n       COALESCE( currency, 'EUR' ) AS curr,\n       DATS_DAYS_BETWEEN( @sy-datum, fldate ) AS days\n  FROM sflight\n  INTO TABLE @DATA(lt_calc).",""],
-["DDIC: Predefined 타입 (ABAP_BOOLEAN 등)","abenddic_predef_types.htm","ddic",0,"AS ABAP에 함께 오는 미리 만든 DDIC 타입이에요. Built-in 타입과 이름이 같은 Data Element(INT1, DATN, UTCL ...), 참·거짓용 ABAP_BOOLEAN, FIND·REPLACE·SORT·동적 호출용 구조체·테이블 타입이 있어요.","DATA lv_found TYPE abap_boolean.\nlv_found = abap_true.\n\nFIND ALL OCCURRENCES OF `LH` IN lv_text\n     RESULTS DATA(lt_res).        \" match_result_tab\n\nDATA lt_order TYPE abap_sortorder_tab.\nlt_order = VALUE #( ( name = 'CARRID' ) ( name = 'FLDATE' descending = abap_true ) ).\nSORT lt_flight BY (lt_order).",""]
+["DDIC: Built-in 함수 (SQL·특수 함수)","abenddic_builtin_functions.htm","ddic",0,"DDIC가 관리하는 DB 함수 목록이에요. 숫자·문자열·NULL·UUID용 SQL 함수와 SAP 전용 특수 함수(변환, 날짜·시간)가 있어요. ABAP SQL과 CDS에서 써요. 함수마다 쓸 수 있는 곳(CDS DDIC-based View, View Entity, ABAP SQL)이 달라요.","SELECT carrid,\n       CONCAT_WITH_SPACE( carrid, connid, 1 ) AS id,\n       DIV( seatsocc, 10 ) AS tens,\n       COALESCE( currency, 'EUR' ) AS curr,\n       DATS_DAYS_BETWEEN( @sy-datum, fldate ) AS days\n  FROM sflight\n  INTO TABLE @DATA(gt_calc).",""],
+["DDIC: Predefined 타입 (ABAP_BOOLEAN 등)","abenddic_predef_types.htm","ddic",0,"AS ABAP에 함께 오는 미리 만든 DDIC 타입이에요. Built-in 타입과 이름이 같은 Data Element(INT1, DATN, UTCL ...), 참·거짓용 ABAP_BOOLEAN, FIND·REPLACE·SORT·동적 호출용 구조체·테이블 타입이 있어요.","DATA gv_found TYPE abap_boolean.\ngv_found = abap_true.\n\nFIND ALL OCCURRENCES OF `LH` IN gv_text\n     RESULTS DATA(gt_res).        \" match_result_tab\n\nDATA gt_order TYPE abap_sortorder_tab.\ngt_order = VALUE #( ( name = 'CARRID' ) ( name = 'FLDATE' descending = abap_true ) ).\nSORT gt_flight BY (gt_order).",""]
 );
 
 Object.assign(DETAIL, {
@@ -105,7 +105,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["타입 비교", [
       ["DATS", "CHAR 8로 저장. 쓰기·읽기 때 유효성 검사 없음. 화면 필드만 자동 검사", "d"],
@@ -120,6 +120,9 @@ Object.assign(DETAIL, {
     "새로 만들 때는 가능하면 DATN, TIMN을 써요. 날짜·시간 함수가 이 타입에 최적화돼 있고, DATS·TIMS는 변환이 필요하거나 안 될 수도 있어요.",
     "화면·WRITE 출력 형식(날짜 모양)은 사용자 마스터에서 사람마다 정해요. 출력 길이가 모자라면 구분 글자가 빠져요.",
     "SQL 날짜 함수는 [[DDIC: Built-in 함수 (SQL·특수 함수)]]를 봐요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: NUMC·CLNT·LANG": {
@@ -168,11 +171,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Geodata 타입 (GEOM_EWKB)": {
-  src: ["abenddic_database_tables_sptlrf.htm"],
-  p: [
-    "내부적으로 BLOB이라 RAWSTRING과 같은 규칙·제한이 있어요. ABAP에는 기하 데이터의 의미 표현이 없고, 앱과 HANA 사이에 넘겨주기만 해요. HANA 기하 함수는 AMDP로 써요.",
-    "Spatial Reference System은 좌표계 이름 같은 매개 변수 묶음이고 정수 ID로 정해요. 기본 0은 직교 좌표계예요. 활성화한 뒤에는 바꿀 수 없어요. ABAP이 관리하지 않아서 다음 시스템에 같은 ID가 있다는 보장이 없어요. 앱이 HANA 함수로 직접 준비해야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["내부적으로 BLOB이라 RAWSTRING과 같은 규칙·제한이 있어요. ABAP에는 기하 데이터의 의미 표현이 없고, 앱과 HANA 사이에 넘겨주기만 해요. HANA 기하 함수는 AMDP로 써요.", "Spatial Reference System은 좌표계 이름 같은 매개 변수 묶음이고 정수 ID로 정해요. 기본 0은 직교 좌표계예요. 활성화한 뒤에는 바꿀 수 없어요. ABAP이 관리하지 않아서 다음 시스템에 같은 ID가 있다는 보장이 없어요. 앱이 HANA 함수로 직접 준비해야 해요."],
   g: [
     ["관련 도구", [
       ["HANA View ST_SPATIAL_REFERENCE_SYSTEMS", "쓸 수 있는 ID 목록", ""],
@@ -184,6 +184,9 @@ Object.assign(DETAIL, {
   n: [
     "GEOM_EWKB 열은 ABAP SQL 스트리밍·로케이터의 BLOB으로 지원되지 않아요. 먼저 AS_GEO_JSON으로 JSON으로 바꿔요.",
     "NOT NULL(초기값 플래그)을 줄 수 없고, Key·Index 필드도 될 수 없어요."
+  ],
+  src: [
+    "abenddic_database_tables_sptlrf.htm"
   ]
 },
 "DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)": {
@@ -198,7 +201,7 @@ Object.assign(DETAIL, {
   n: ["이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."]
 },
 "DDIC: Generic 타입 (any, numeric)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["Generic 타입", [
       ["any", "INT1, INT2, INT4, INT8, DEC, CURR, QUAN, DECFLOAT16, DECFLOAT34, FLTP, CHAR, NUMC, STRING, SSTRING, RAW, RAWSTRING, DATS, TIMS, CUKY, UNIT, CLNT", "Analytical Scalar Function에서만"],
@@ -208,15 +211,14 @@ Object.assign(DETAIL, {
   n: [
     "any는 SQL 기반 Scalar Function에서는 못 써요.",
     "ABAP 프로그램의 Generic 타입(any, data, clike ...)과는 다른 것이에요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Built-in 함수 (SQL·특수 함수)": {
-  src: ["abensql_functions.htm", "abensql_functions_numeric.htm", "abensql_functions_string.htm", "abensql_functions_null.htm", "abensql_functions_uuid.htm", "abenddic_special_functions.htm", "abenddic_conversion_functions.htm", "abenddic_date_time_functions.htm"],
-  p: [
-    "SQL 함수는 SQL에서 일반적으로 쓰는 함수이고, 특수 함수는 모든 DB에 기본으로 있지 않은 SAP 전용 함수예요. 피연산자와 타입 규칙은 ABAP SQL·CDS 문서에 있어요.",
-    "ABAP SQL 엔진이 직접 계산할 수 있는 함수(표에 'ABAP SQL 엔진'으로 표시)가 있어요. 그 밖의 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab의 인터널 테이블을 DB로 보내야 해요(문장당 하나만).",
-    "SQL 함수 DIV, MOD는 ABAP 연산자 DIV, MOD와 부호 규칙이 달라요. SQL DIV는 절댓값으로 나눈 뒤 부호를 붙이고, MOD는 음수가 될 수 있어요(DIV × expr2 + MOD = expr1). ABAP MOD는 항상 0 이상이에요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["SQL 함수는 SQL에서 일반적으로 쓰는 함수이고, 특수 함수는 모든 DB에 기본으로 있지 않은 SAP 전용 함수예요. 피연산자와 타입 규칙은 ABAP SQL·CDS 문서에 있어요.", "ABAP SQL 엔진이 직접 계산할 수 있는 함수(표에 'ABAP SQL 엔진'으로 표시)가 있어요. 그 밖의 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab의 인터널 테이블을 DB로 보내야 해요(문장당 하나만).", "SQL 함수 DIV, MOD는 ABAP 연산자 DIV, MOD와 부호 규칙이 달라요. SQL DIV는 절댓값으로 나눈 뒤 부호를 붙이고, MOD는 음수가 될 수 있어요(DIV × expr2 + MOD = expr1). ABAP MOD는 항상 0 이상이에요."],
   g: [
     ["숫자·NULL·UUID 함수", [
       ["ABS, CEIL, FLOOR, DIV, MOD", "절댓값, 올림, 내림, 정수 나눗셈, 나머지. CDS·ABAP SQL·SQL 엔진 모두", "DIV( seatsocc, 10 )"],
@@ -237,33 +239,29 @@ Object.assign(DETAIL, {
       ["LIKE_REGEXPR, LOCATE_REGEXPR, LOCATE_REGEXPR_AFTER", "PCRE 검사·위치", ""],
       ["OCCURRENCES_REGEXPR, SUBSTRING_REGEXPR", "PCRE 개수·부분 문자열", ""],
       ["REPLACE_REGEXPR", "PCRE 바꾸기(View Entity와 ABAP SQL)", ""]
-    ], ["함수", "하는 일", "예"]],
-    ["변환 함수", [
-      ["BINTOHEX, HEXTOBIN", "RAW ↔ CHAR(NUMC)", ""],
-      ["CURRENCY_CONVERSION, UNIT_CONVERSION", "통화·단위 변환", ""],
-      ["TO_BLOB, TO_CLOB, AS_GEO_JSON", "RAW → RAWSTRING, SSTRING → STRING, GEOM_EWKB → JSON (ABAP SQL만)", ""],
-      ["FLTP_TO_DEC", "FLTP → packed (CDS만)", ""],
-      ["DECIMAL_SHIFT", "통화에 맞춰 소수점 이동 (DDIC-based View만)", ""],
-      ["CURR_TO_DECFLOAT_AMOUNT, GET_NUMERIC_VALUE", "금액·수량 → DECFLOAT34 (View Entity만)", ""]
-    ], ["함수", "하는 일", "예"]],
-    ["날짜·시간 함수", [
-      ["DATS_ADD_DAYS, DATS_ADD_MONTHS, DATS_DAYS_BETWEEN, DATS_IS_VALID", "DATS 날짜 계산·검사", "DATS_ADD_DAYS( fldate, 7, 'INITIAL' )"],
-      ["DATN_ADD_DAYS, DATN_ADD_MONTHS, DATN_DAYS_BETWEEN", "DATN 날짜 계산", ""],
-      ["DATS_TO_DATN, DATS_FROM_DATN, TIMS_TO_TIMN, TIMS_FROM_TIMN, TIMS_IS_VALID", "글자형 ↔ DB 날짜·시각 변환, 검사", ""],
-      ["TSTMP_... (ADD_SECONDS, SECONDS_BETWEEN, TO_DATS, TO_TIMS, TO_DST, IS_VALID, CURRENT_UTCTIMESTAMP), DATS_TIMS_TO_TSTMP", "packed 타임스탬프 계산·변환", ""],
-      ["UTCL_CURRENT, UTCL_ADD_SECONDS, UTCL_SECONDS_BETWEEN, TSTMPL_TO_UTCL, TSTMPL_FROM_UTCL", "UTCLONG 타임스탬프", ""],
-      ["ABAP_SYSTEM_TIMEZONE, ABAP_USER_TIMEZONE", "시스템·사용자 시간대", ""],
-      ["ADD_DAYS, ADD_MONTHS, DAYS_BETWEEN, EXTRACT_YEAR ~ EXTRACT_SECOND, DAYNAME, MONTHNAME, WEEKDAY, IS_VALID", "일반 날짜 함수 (ABAP SQL만)", "EXTRACT_YEAR( fldate )"]
     ], ["함수", "하는 일", "예"]]
   ],
   n: [
     "자세한 파라미터(예: DATS_ADD_DAYS의 오류 처리 인수)는 ABAP SQL·CDS 쪽 함수 문서를 봐요.",
-    "ABAP 문장에서 쓰는 내장 함수(substring( ), round( ) ...)와 다른 것이에요. 이것들은 DB에서 실행되는 SQL 함수예요."
+    "ABAP 문장에서 쓰는 내장 함수(substring( ), round( ) ...)와 다른 것이에요. 이것들은 DB에서 실행되는 SQL 함수예요.",
+    "나머지 옵션과 주의는 [[DDIC: Built-in 함수 (SQL·특수 함수), 세부]]에 모아 뒀어요."
   ],
-  chk: ["표에 적은 사용 가능 위치(CDS DDIC-based View / View Entity / ABAP SQL)는 원문 표를 요약했어요. 함수별 정확한 인수 목록은 b4(ABAP SQL)·CDS 묶음 원문에서 확인해요."]
+  chk: [
+    "표에 적은 사용 가능 위치(CDS DDIC-based View / View Entity / ABAP SQL)는 원문 표를 요약했어요. 함수별 정확한 인수 목록은 b4(ABAP SQL)·CDS 묶음 원문에서 확인해요."
+  ],
+  src: [
+    "abensql_functions.htm",
+    "abensql_functions_numeric.htm",
+    "abensql_functions_string.htm",
+    "abensql_functions_null.htm",
+    "abensql_functions_uuid.htm",
+    "abenddic_special_functions.htm",
+    "abenddic_conversion_functions.htm",
+    "abenddic_date_time_functions.htm"
+  ]
 },
 "DDIC: Predefined 타입 (ABAP_BOOLEAN 등)": {
-  src: [],
+  lvl: "심화", pre: ["xsdbool( ), boolc( )"],
   g: [
     ["Built-in 타입과 같은 이름의 Data Element", [
       ["INT1, INT2, INT4", "정수 Data Element", "TYPE int2"],
@@ -281,11 +279,16 @@ Object.assign(DETAIL, {
     ], ["타입·상수", "내용", "예"]],
     ["문장·파라미터용 타입", [
       ["MATCH_RESULT(_TAB), SUBMATCH_RESULT(_TAB), REPL_RESULT(_TAB)", "FIND, REPLACE의 RESULTS", ""],
-      ["ABAP_SORTORDER_TAB", "SORT itab의 동적 정렬 순서", "SORT lt BY (lt_order)"],
+      ["ABAP_SORTORDER_TAB", "SORT itab의 동적 정렬 순서", "SORT lt BY (gt_order)"],
       ["abap_parmbind_tab, abap_excbind_tab", "동적 CALL METHOD 파라미터 표", ""],
       ["abap_func_parmbind_tab, abap_func_excbind_tab", "동적 CALL FUNCTION 파라미터 표", ""]
     ], ["타입", "쓰는 곳", "예"]]
   ],
-  n: ["ABAP에는 참·거짓 Built-in 타입이 없어요. 초기값이 아니면 참, 초기값이면 거짓으로 보는 1글자 필드를 써요. 조건 결과를 담을 때는 [[xsdbool( ), boolc( )]]를 써요."]
+  n: [
+    "ABAP에는 참·거짓 Built-in 타입이 없어요. 초기값이 아니면 참, 초기값이면 거짓으로 보는 1글자 필드를 써요. 조건 결과를 담을 때는 [[xsdbool( ), boolc( )]]를 써요."
+  ],
+  src: [
+
+  ]
 }
 });

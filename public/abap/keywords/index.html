@@ -14143,14 +14143,14 @@ Object.assign(DETAIL, {
 D.push(
 ["DDIC: Database Table","abenddic_database_tables.htm","ddic",0,"데이터베이스의 실제 테이블을 DDIC에서 정의한 객체예요. 평평한 구조체(필드 목록) + 기술 설정 + 의미 속성(PK, Foreign Key, Delivery Class ...)으로 이뤄져요. 활성화(Ctrl+F3)하면 데이터베이스에 CREATE TABLE이 실행돼요. ABAP SQL은 DDIC에 정의된 테이블만 읽을 수 있어요.","\" SE11 → Database table → ZFLIGHT_LOG\n\"   MANDT   MANDT      (PK)\n\"   CARRID  S_CARR_ID  (PK)\n\"   CONNID  S_CONN_ID  (PK)\n\"   LOGTXT  CHAR 80\nDATA gs_log TYPE zflight_log.          \" 구조체 타입으로도 써요\nDATA gt_log TYPE STANDARD TABLE OF zflight_log WITH EMPTY KEY.\n\nSELECT * FROM zflight_log\n  WHERE carrid = 'LH'\n  INTO TABLE @gt_log.",""],
 ["DDIC: 기술 설정 (Technical Settings)","abenddic_database_tables_techspec.htm","ddic",0,"Database Table의 물리적 속성이에요. Data Class, Size Category, 버퍼링, Logging, Storage Type, Load Unit을 정해요. SE11 툴바의 기술 설정(Technical Settings) 버튼으로 들어가고, 테이블과 따로 활성화·이송되는 독립 객체예요.","\" SE11 → 테이블 → Technical Settings\n\"   Data Class     APPL0 (마스터 데이터)\n\"   Size Category  0\n\"   Buffering      not allowed\n\"   Log Changes    off\n\"   Storage Type   Column Store",""],
-["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(lv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(lt_name).    \" 버퍼를 건너뛰고 DB에서",""],
+["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(gv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(gt_name).    \" 버퍼를 건너뛰고 DB에서",""],
 ["DDIC: Key Field·Client 의존","abenddic_database_tables_key.htm","ddic",0,"테이블 필드 중 Key 표시(PK)를 한 필드들이 테이블의 Primary Key가 돼요. Key Field는 테이블 맨 앞에 붙어 있어야 하고 16개까지예요. 첫 Key Field가 CLNT 타입(MANDT)이면 클라이언트 의존 테이블이 돼요.","\" PK = MANDT + CARRID + CONNID (클라이언트 의존)\nDATA gs_spfli TYPE spfli.\n\nSELECT SINGLE *\n  FROM spfli\n  WHERE carrid = 'LH'\n    AND connid = '0400'\n  INTO @gs_spfli.   \" MANDT는 자동으로 현재 클라이언트",""],
 ["DDIC: 초기값 플래그 (NOT NULL)","abenddic_database_tables_init.htm","ddic",0,"테이블 필드의 Initial Values 칸이에요. 켜면 데이터베이스에서 NOT NULL이 되고, 기존 테이블에 새 필드를 넣을 때 모든 줄에 타입 초기값을 채워요. 끄고 새 필드를 넣으면 기존 줄에 NULL이 들어갈 수 있어요.","\" NULL 값은 ABAP 변수에 대응하는 값이 없어요. WHERE로 찾아요\nSELECT carrid, connid\n  FROM zflight_log\n  WHERE logtxt IS NULL\n  INTO TABLE @DATA(gt_null).",""],
 ["DDIC: Foreign Key·Check Table","abenddic_database_tables_forkeyrel.htm","ddic",0,"테이블 필드에 Check Table을 연결해 '이 필드 값은 Check Table의 PK에 있어야 한다'는 관계를 정해요. 필드가 있는 쪽이 Foreign Key Table, 값 목록 쪽이 Check Table이에요. 화면 입력 검사·F4 도움말·View·Lock Object에서 쓰고, ABAP SQL은 FK를 검사하지 않아요.","\" SPFLI-CARRID → Check Table SCARR (FK)\n\" ABAP SQL은 FK를 검사하지 않으니 쓰기 전에 직접 확인해요\nDATA gs_new    TYPE spfli.\nDATA gv_exists TYPE abap_bool.\n\nSELECT SINGLE @abap_true\n  FROM scarr\n  WHERE carrid = @gs_new-carrid\n  INTO @gv_exists.\nIF gv_exists = abap_true.\n  INSERT spfli FROM @gs_new.\nENDIF.",""],
 ["DDIC: Delivery Class","abenddic_database_tables_delivery.htm","ddic",0,"테이블 데이터를 설치·업그레이드·클라이언트 복사·이송할 때 어떻게 다룰지 정한 분류예요. SE11 Delivery and Maintenance 탭에서 정해요. 업무 데이터는 A, 고객 Customizing은 C를 가장 많이 써요.","\" SE11 → Delivery and Maintenance 탭\n\"   Delivery Class   A  (Application table)\n\"   Data Browser/Table View Maint.  Display/Maintenance Allowed\n\" DDL: @AbapCatalog.deliveryClass : #A",""],
-["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(lt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
+["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(gt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
 ["DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)","abenddic_database_tables_maint.htm","ddic",0,"테이블을 SE16(Data Browser), ADT Data Preview, SM30/SM31(Table View Maintenance)에서 보고 고칠 수 있는지 정하는 설정이에요. SE11 Delivery and Maintenance 탭의 'Data Browser/Table View Maint.' 칸이에요.","\" SE11 → Delivery and Maintenance\n\"   Display/Maintenance Allowed\n\" DDL\n@AbapCatalog.dataMaintenance : #ALLOWED",""],
-["DDIC: Global Temporary Table (GTT)","abenddic_database_tables_gtt.htm","ddic",0,"한 데이터베이스 LUW 동안만 임시 데이터를 담는 특별한 Transparent Table이에요. LUW가 시작될 때 항상 비어 있어야 해서, ABAP SQL로 채웠으면 LUW가 끝나기 전에 직접 비워야 해요. 안 비우면 암시적 커밋 때 COMMIT_GTT_ERROR가 나요.","\" GTT: @AbapCatalog.tableCategory : #GLOBAL_TEMPORARY\nINSERT zgtt_sum FROM (\n  SELECT carrid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY carrid ).\n\nSELECT * FROM zgtt_sum INTO TABLE @DATA(lt_sum).\n\nDELETE FROM zgtt_sum.    \" WHERE 없이 비워야 해요",""],
+["DDIC: Global Temporary Table (GTT)","abenddic_database_tables_gtt.htm","ddic",0,"한 데이터베이스 LUW 동안만 임시 데이터를 담는 특별한 Transparent Table이에요. LUW가 시작될 때 항상 비어 있어야 해서, ABAP SQL로 채웠으면 LUW가 끝나기 전에 직접 비워야 해요. 안 비우면 암시적 커밋 때 COMMIT_GTT_ERROR가 나요.","\" GTT: @AbapCatalog.tableCategory : #GLOBAL_TEMPORARY\nINSERT zgtt_sum FROM (\n  SELECT carrid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY carrid ).\n\nSELECT * FROM zgtt_sum INTO TABLE @DATA(gt_sum).\n\nDELETE FROM zgtt_sum.    \" WHERE 없이 비워야 해요",""],
 ["DDIC DDL: DEFINE TABLE","abenddicddl_define_table.htm","ddic",0,"ADT(Eclipse)에서 Database Table을 소스 코드로 정의하는 Dictionary DDL 문장이에요. 구조체 애너테이션 + 테이블 애너테이션(Table Category, 유지보수, Delivery Class) 뒤에 { } 안에 필드와 INCLUDE를 적어요. 기술 설정과 Secondary Index는 DDL로 못 쓰고 ADT 폼 화면에서 정해요.","@EndUserText.label : 'Flight log'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\n@AbapCatalog.tableCategory : #TRANSPARENT\n@AbapCatalog.deliveryClass : #A\n@AbapCatalog.dataMaintenance : #RESTRICTED\ndefine table zflight_log {\n  key client : abap.clnt not null;\n  key carrid : s_carr_id not null\n    with foreign key [0..*,1] scarr\n      where mandt = zflight_log.client\n        and carrid = zflight_log.carrid;\n  key connid : s_conn_id not null;\n  logtxt     : abap.char(80);\n}",""]
 );
 
@@ -14235,11 +14235,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 테이블 버퍼링": {
-  src: [],
-  p: [
-    "버퍼는 데이터베이스 인터페이스가 관리해요. 버퍼링이 켜진 테이블을 ABAP SQL이나 클래식 Dynpro로 읽으면 자동으로 버퍼를 써요. 버퍼를 쓰려면 버퍼링 종류에 따른 조건(예: Single Record는 전체 키로 SELECT SINGLE)이 맞아야 해요.",
-    "버퍼는 AS 인스턴스마다 따로 있어서, 다른 인스턴스에서 바꾼 데이터는 동기화될 때까지 잠깐 옛 값이 보일 수 있어요. 그래서 자주 바뀌거나 항상 최신이어야 하는 데이터에는 쓰지 않아요."
-  ],
+  lvl: "심화", pre: ["DDIC: Database View"],
+  p: ["버퍼는 데이터베이스 인터페이스가 관리해요. 버퍼링이 켜진 테이블을 ABAP SQL이나 클래식 Dynpro로 읽으면 자동으로 버퍼를 써요. 버퍼를 쓰려면 버퍼링 종류에 따른 조건(예: Single Record는 전체 키로 SELECT SINGLE)이 맞아야 해요.", "버퍼는 AS 인스턴스마다 따로 있어서, 다른 인스턴스에서 바꾼 데이터는 동기화될 때까지 잠깐 옛 값이 보일 수 있어요. 그래서 자주 바뀌거나 항상 최신이어야 하는 데이터에는 쓰지 않아요."],
   g: [
     ["버퍼링 허용 (Buffering)", [
       ["Buffering not allowed", "버퍼링 안 해요. 다른 시스템에서도 켜면 안 된다는 뜻이에요", "트랜잭션 데이터"],
@@ -14257,7 +14254,12 @@ Object.assign(DETAIL, {
     "Database View도 버퍼링할 수 있어요. 기본 테이블이 바뀌면 버퍼 전체가 무효화돼요([[DDIC: Database View]]).",
     "Replacement Object가 있으면 버퍼를 건너뛰어요."
   ],
-  chk: ["버퍼링 종류별 자세한 조건(버퍼를 우회하는 ABAP SQL 문장 목록)은 이 묶음 원문에 없어요. ABAP SQL 쪽 'Table Buffering' 원문(abensap_puffering 계열)에서 확인해요."]
+  chk: [
+    "버퍼링 종류별 자세한 조건(버퍼를 우회하는 ABAP SQL 문장 목록)은 이 묶음 원문에 없어요. ABAP SQL 쪽 'Table Buffering' 원문(abensap_puffering 계열)에서 확인해요."
+  ],
+  src: [
+
+  ]
 },
 "DDIC: Key Field·Client 의존": {
   lvl: "입문", pre: [],
@@ -14369,12 +14371,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Index": {
-  src: [],
-  p: [
-    "Index는 저장소 객체 기준으로 Standard Index(테이블 정의의 일부로 함께 이송)와 Extension Index(별도 객체로 이송, 원본을 고치지 않음)로 나뉘어요.",
-    "Secondary Index의 DB 이름은 '테이블~ID'예요. 테이블을 만들 때 같이 만들어지고, 같은 시스템에서 나중에 더할 수도 있어요. Index마다 짧은 설명이 꼭 필요하고, 활성화 전에 여러 검사를 해요.",
-    "SAP HANA Column Store에서는 조건 처리가 이미 빨라서 Secondary Index가 필요 없는 경우가 많아요. 크고 자주 읽는 테이블에서 선택도가 높은 열 하나에 만드는 정도가 좋아요. PK에 이미 있는 열에는 만들 필요가 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Index는 저장소 객체 기준으로 Standard Index(테이블 정의의 일부로 함께 이송)와 Extension Index(별도 객체로 이송, 원본을 고치지 않음)로 나뉘어요.", "Secondary Index의 DB 이름은 '테이블~ID'예요. 테이블을 만들 때 같이 만들어지고, 같은 시스템에서 나중에 더할 수도 있어요. Index마다 짧은 설명이 꼭 필요하고, 활성화 전에 여러 검사를 해요.", "SAP HANA Column Store에서는 조건 처리가 이미 빨라서 Secondary Index가 필요 없는 경우가 많아요. 크고 자주 읽는 테이블에서 선택도가 높은 열 하나에 만드는 정도가 좋아요. PK에 이미 있는 열에는 만들 필요가 없어요."],
   g: [
     ["Index 종류", [
       ["Primary Index", "PK로 자동 생성, Unique. ID 0은 예약", ""],
@@ -14399,10 +14397,13 @@ Object.assign(DETAIL, {
     "STRING, RAWSTRING, GEOM_EWKB 필드는 Index 필드가 될 수 없어요.",
     "Index를 쓸지는 DB 옵티마이저가 정해요. ABAP에서 강제하지 않아요.",
     "Index를 많이 만들면 INSERT·UPDATE가 느려져요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["설정 값", [
       ["Display/Maintenance Not Allowed (#NOT_ALLOWED)", "SE16·Data Preview에서 못 봐요. SE54 유지보수 화면도 못 만들어요(SM30/SM31 불가)", ""],
@@ -14414,14 +14415,14 @@ Object.assign(DETAIL, {
   n: [
     "도구를 쓰려면 사용자에게 필요한 권한이 모두 있어야 해요.",
     "SM30용 유지보수 화면은 SE11 메뉴 Utilities → Table Maintenance Generator(SE54)로 만들어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Global Temporary Table (GTT)": {
-  src: [],
-  p: [
-    "복잡한 DB 처리를 여러 단계로 나눌 때 중간 결과를 담는 용도예요. 일반 테이블보다 관리 비용이 훨씬 적어요. 대부분의 DB는 커밋·롤백 때 GTT 데이터를 자동으로 지우지만, ABAP SQL은 플랫폼 차이를 막으려고 직접 비우기를 강제해요.",
-    "비우는 방법은 WHERE 없는 DELETE FROM dbtab, 또는 COMMIT WORK, ROLLBACK WORK, COMMIT/ROLLBACK CONNECTION 같은 명시적 커밋·롤백이에요. 다른 모양의 DELETE는 테이블을 다 지워도 오류를 막지 못해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["복잡한 DB 처리를 여러 단계로 나눌 때 중간 결과를 담는 용도예요. 일반 테이블보다 관리 비용이 훨씬 적어요. 대부분의 DB는 커밋·롤백 때 GTT 데이터를 자동으로 지우지만, ABAP SQL은 플랫폼 차이를 막으려고 직접 비우기를 강제해요.", "비우는 방법은 WHERE 없는 DELETE FROM dbtab, 또는 COMMIT WORK, ROLLBACK WORK, COMMIT/ROLLBACK CONNECTION 같은 명시적 커밋·롤백이에요. 다른 모양의 DELETE는 테이블을 다 지워도 오류를 막지 못해요."],
   g: [
     ["GTT에서 정해진 설정", [
       ["Data Class, Size Category", "의미 없음", ""],
@@ -14429,8 +14430,7 @@ Object.assign(DETAIL, {
       ["Logging", "꺼져 있어요", ""],
       ["Storage Type", "Row Store", ""],
       ["Delivery Class", "L", ""],
-      ["Replacement Object", "못 정해요", ""],
-      ["Key Field", "15개까지", ""]
+      ["Replacement Object", "못 정해요", ""]
     ], ["항목", "값", "예"]],
     ["ABAP SQL 규칙", [
       ["채운 뒤 비우기", "LUW 끝나기 전에 직접 비워야 해요. 안 그러면 암시적 커밋 때 COMMIT_GTT_ERROR", ""],
@@ -14441,15 +14441,16 @@ Object.assign(DETAIL, {
   n: [
     "COMMIT WORK, ROLLBACK WORK는 열린 모든 DB 연결의 GTT를 비우고, COMMIT/ROLLBACK CONNECTION은 그 연결만 비워요.",
     "서브쿼리를 쓴 INSERT로 채우면 DB 안에서만 처리돼서 좋아요. 한 번의 접근 동안만 필요하면 WITH(CTE)도 대안이에요.",
-    "AMDP나 Native SQL로만 채운 GTT에는 이 규칙이 적용되지 않아요. 반대로 ABAP SQL로 채운 것을 Native SQL로 비워도 오류를 막지 못해요."
+    "AMDP나 Native SQL로만 채운 GTT에는 이 규칙이 적용되지 않아요. 반대로 ABAP SQL로 채운 것을 Native SQL로 비워도 오류를 막지 못해요.",
+    "나머지 옵션과 주의는 [[DDIC: Global Temporary Table (GTT), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE TABLE": {
-  src: ["abenddic_define_table.htm", "abenddicddl_define_table_props.htm", "abenddicddl_define_table_comps.htm", "abenddicddl_define_table_fkprps.htm", "abenddicddl_define_table_forkey.htm", "abenddicddl_define_table_srprps.htm", "abenddicddl_define_table_incl.htm"],
-  p: [
-    "DEFINE TABLE 앞에는 DEFINE STRUCTURE와 같은 구조체 애너테이션(짧은 설명, Enhancement Category)과 선택 확장 애너테이션, 그리고 테이블 애너테이션을 써요([[DDIC DDL: DEFINE STRUCTURE]]).",
-    "필드는 기본 타입만 돼요. 성분 애너테이션(@EndUserText.label, @Semantics.amount.currencyCode 등)은 구조체와 같아요."
-  ],
+  lvl: "심화", pre: ["DDIC DDL: DEFINE STRUCTURE"],
+  p: ["DEFINE TABLE 앞에는 DEFINE STRUCTURE와 같은 구조체 애너테이션(짧은 설명, Enhancement Category)과 선택 확장 애너테이션, 그리고 테이블 애너테이션을 써요([[DDIC DDL: DEFINE STRUCTURE]]).", "필드는 기본 타입만 돼요. 성분 애너테이션(@EndUserText.label, @Semantics.amount.currencyCode 등)은 구조체와 같아요."],
   g: [
     ["테이블 애너테이션 (table_annos)", [
       ["@AbapCatalog.tableCategory (필수)", "#TRANSPARENT, #GLOBAL_TEMPORARY", "#TRANSPARENT"],
@@ -14472,23 +14473,26 @@ Object.assign(DETAIL, {
       ["n", "1 → 1, [0..1] → C", ""],
       ["m", "1 → 1, [0..1] → C, [1..*] → N, [0..*] → CN", ""],
       ["SPFLI → SCARR (1:CN)", "원문 예제는 [0..*,1]로 써요. Check Table 쪽 1, Foreign Key Table 쪽 0..*", "with foreign key [0..*,1] scarr"]
-    ], ["모양", "하는 일", "예"]],
-    ["Foreign Key 애너테이션 (foreign_key_annos)", [
-      ["@AbapCatalog.foreignKey.label", "FK 짧은 설명", ""],
-      ["@AbapCatalog.foreignKey.keyType", "#NON_KEY, #KEY, #TEXT_KEY", "#KEY"],
-      ["@AbapCatalog.foreignKey.screenCheck", "true / false (화면 입력 검사)", "true"],
-      ["@AbapCatalog.foreignKey.messageClass / messageNumber", "입력 검사 메시지", ""]
-    ], ["애너테이션", "하는 일", "예"]],
-    ["Geodata (geo_annos)", [
-      ["@AbapCatalog.geo.spatialRefSystem : 'id'", "GEOM_EWKB 필드의 Spatial Reference System ID. 없으면 0. 활성화 뒤에는 못 바꿔요", "'4326'"]
-    ], ["애너테이션", "하는 일", "예"]]
+    ], ["모양", "하는 일", "예"]]
   ],
   n: [
     "기술 설정과 Secondary Index는 DDL로 정의할 수 없어요. ADT의 폼 편집기에서 정해요.",
     "확장 애너테이션(C0 릴리스용)은 ADT에서만 관리해요.",
-    "소스는 저장·이송되지 않고, 메타데이터에서 만들어 보여 줘요."
+    "소스는 저장·이송되지 않고, 메타데이터에서 만들어 보여 줘요.",
+    "나머지 옵션과 주의는 [[DDIC DDL: DEFINE TABLE, 세부]]에 모아 뒀어요."
   ],
-  chk: ["카디널리티 [n,m]: 원문 설명은 n(1, [0..1]) 다음 m이라고 하지만, 예제(SPFLI → SCARR, 1:CN)는 [0..*,1]로 적혀 있어요. ADT에서 실제 표기 순서를 확인해요."]
+  chk: [
+    "카디널리티 [n,m]: 원문 설명은 n(1, [0..1]) 다음 m이라고 하지만, 예제(SPFLI → SCARR, 1:CN)는 [0..*,1]로 적혀 있어요. ADT에서 실제 표기 순서를 확인해요."
+  ],
+  src: [
+    "abenddic_define_table.htm",
+    "abenddicddl_define_table_props.htm",
+    "abenddicddl_define_table_comps.htm",
+    "abenddicddl_define_table_fkprps.htm",
+    "abenddicddl_define_table_forkey.htm",
+    "abenddicddl_define_table_srprps.htm",
+    "abenddicddl_define_table_incl.htm"
+  ]
 }
 });
 
@@ -14501,12 +14505,12 @@ D.push(
 ["DDIC: Maintenance View","abenddic_maintenance_views.htm","ddic",0,"Foreign Key로 이어진 여러 테이블을 SM30 한 화면에서 같이 고치기 위한 View예요. 데이터베이스에 만들지 않고 ABAP SQL로도 못 읽어요. SE54(Table Maintenance Generator)로 유지보수 화면을 만들어 SM30/SM31에서 써요.","\" SE11 → View → Maintenance view ZVM_CARR\n\"   Primary table SCARR, Secondary table SCARRT (FK)\n\" SE54로 유지보수 화면 생성 → SM30에서 ZVM_CARR 입력",""],
 ["DDIC: Help View","abenddic_help_views.htm","ddic",0,"Search Help의 선택 방법으로 쓰는 View예요. Outer Join이라서 기본(primary) 테이블 줄은 보조 테이블에 짝이 없어도 모두 보여요. 데이터베이스에 만들지 않고 ABAP SQL로 못 읽어요.","\" SE11 → View → Help view ZVH_CONN\n\"   Primary table SPFLI, Secondary table SCARR (FK)\n\" Search Help ZSH_CONN의 Selection Method = ZVH_CONN",""],
 ["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(lt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
-["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(lt_meal).",""],
+["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(gt_meal).",""],
 ["DDIC DDL: EXTEND TYPE","abenddicddl_extend_type.htm","ddic",0,"ADT에서 Append Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 기존 Structure나 Database Table에 성분을 붙이고, EXTEND로 기존 필드의 Search Help·Foreign Key를 덮어써요.","@EndUserText.label : 'Append for SFLIGHT'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\nextend type sflight with zasflight {\n  zzmeal : abap.char(10);\n}",""],
-["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(lt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
+["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(gt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
 ["DDIC DDL: DEFINE DEPENDENCY RULE","abenddicddl_define_drul.htm","ddic",0,"HANA Tuning Object인 Dependency Rule을 정의하는 Dictionary DDL 문장이에요. WHERE·ON 조건에서 어떤 모양(IF)을 찾으면 HANA 옵티마이저가 추가 조건(THEN)을 AND로 붙여요. 결과를 바꾸지 않는 최적화용이에요. 지금은 SAP만 만들 수 있어요.","DEFINE FILTER DEPENDENCY RULE zdrul_aging\n  ON zflight_hist\n  IF { zflight_hist.fldate >= $1 }\n  THEN { zflight_hist.temperature >= $1 }",""],
 ["DDIC DDL: DEFINE DYNAMIC CACHE","abenddicddl_define_dynamic_cache.htm","ddic",0,"HANA Tuning Object인 Dynamic Cache를 정의하는 Dictionary DDL 문장이에요. 테이블 하나에 집계 서브쿼리를 정해 두면 HANA가 결과를 캐시하고, INSERT로 테이블이 바뀌면 캐시도 자동으로 갱신해요. ABAP에서 캐시를 직접 읽지는 않아요.","DEFINE DYNAMIC CACHE zcache_seats\n  ON sflight\n  { carrid, SUM( seatsocc ) }\n  WHERE carrid = 'LH' OR carrid = 'UA'\n  CREATION CONFIGURABLE DEFAULT ON;",""],
-["DDIC: 활성화","abenddic_activation.htm","ddic",0,"DDIC 객체를 활성화(Ctrl+F3)하면 Name Table(nametab)에 런타임 객체가 만들어지고, 그 객체를 쓰는 다른 DDIC 객체도 같이 다시 활성화돼요. 쓰는 프로그램과 화면은 다음에 실행될 때 다시 생성돼요.","\" SE11: 활성화(Ctrl+F3) → 활성화 로그 확인\n\" 런타임 객체 보기: Utilities → Runtime Object\nDATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_name( 'SPFLI' ) ).\nDATA(lt_comp) = lo_struct->get_components( ).",""],
+["DDIC: 활성화","abenddic_activation.htm","ddic",0,"DDIC 객체를 활성화(Ctrl+F3)하면 Name Table(nametab)에 런타임 객체가 만들어지고, 그 객체를 쓰는 다른 DDIC 객체도 같이 다시 활성화돼요. 쓰는 프로그램과 화면은 다음에 실행될 때 다시 생성돼요.","\" SE11: 활성화(Ctrl+F3) → 활성화 로그 확인\n\" 런타임 객체 보기: Utilities → Runtime Object\nDATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_name( 'SPFLI' ) ).\nDATA(gt_comp) = lo_struct->get_components( ).",""],
 ["DDIC: 도구 (SE11, ADT)","abenddic_tools.htm","ddic",0,"DDIC 객체를 만드는 도구예요. SAP GUI의 SE11(ABAP Dictionary 도구, 폼 화면)과 ADT(Eclipse)의 폼 편집기·소스 편집기(DEFINE STRUCTURE, DEFINE TABLE, EXTEND TYPE 등)가 있어요. 대부분의 객체는 둘 다로 만들 수 있어요.","\" SE11 첫 화면\n\"   Database table / View / Data type / Type Group / Domain\n\"   Search help / Lock object\n\" ADT: File → New → Other ABAP Repository Object → Dictionary",""]
 );
 
@@ -14663,14 +14667,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 확장 (Append·Customizing Include)": {
-  src: ["abenddic_customizing_includes.htm", "abenddic_append_structures.htm", "abenddic_append_views.htm", "abenddic_fixed_value_appends.htm"],
-  p: [
-    "Customizing Include는 SAP가 미리 표시해 둔 자리(CI_ 고객, SI_ 파트너 이름의 빈 구조체)에 고객이 필드를 채우는 방식이고, Append Structure는 아무 곳에나(테이블·구조체 끝에) 붙이는 방식이에요. 둘 다 Enhancement Category가 허락해야 해요([[DDIC: Enhancement Category]]).",
-    "Append Structure는 한 테이블·구조체에만 붙지만, 한 테이블에 여러 개를 붙일 수 있어요. 테이블을 활성화하면 붙은 Append를 모두 찾아 필드·FK·Search Help를 덧붙여요. Append를 활성화하면 대상 테이블이 맞춰 바뀌어요. 기존 테이블은 조정하지 않아서 DDIC와 DB의 필드 순서가 달라질 수 있어요.",
-    "Append는 고객 네임스페이스(Z, Y)에 있어서 업그레이드 때 덮어쓰이지 않고, 업그레이드 뒤 다시 붙어요. 성분 이름도 ZZ처럼 고객 네임스페이스로 지어요.",
-    "Append View는 SAP Database View에 기본 테이블의 필드를 더해요. 기본 테이블·Join·선택 조건은 못 바꿔요. 활성화하면 같은 이름의 Append Structure가 만들어져요.",
-    "Fixed Value Append는 SAP Domain에 Fixed Value나 구간을 더해요. 한 Domain에 여러 개를 둘 수 있어요."
-  ],
+  lvl: "심화", pre: ["DDIC: Enhancement Category"],
+  p: ["Customizing Include는 SAP가 미리 표시해 둔 자리(CI_ 고객, SI_ 파트너 이름의 빈 구조체)에 고객이 필드를 채우는 방식이고, Append Structure는 아무 곳에나(테이블·구조체 끝에) 붙이는 방식이에요. 둘 다 Enhancement Category가 허락해야 해요([[DDIC: Enhancement Category]]).", "Append Structure는 한 테이블·구조체에만 붙지만, 한 테이블에 여러 개를 붙일 수 있어요. 테이블을 활성화하면 붙은 Append를 모두 찾아 필드·FK·Search Help를 덧붙여요. Append를 활성화하면 대상 테이블이 맞춰 바뀌어요. 기존 테이블은 조정하지 않아서 DDIC와 DB의 필드 순서가 달라질 수 있어요.", "Append는 고객 네임스페이스(Z, Y)에 있어서 업그레이드 때 덮어쓰이지 않고, 업그레이드 뒤 다시 붙어요. 성분 이름도 ZZ처럼 고객 네임스페이스로 지어요.", "Append View는 SAP Database View에 기본 테이블의 필드를 더해요. 기본 테이블·Join·선택 조건은 못 바꿔요. 활성화하면 같은 이름의 Append Structure가 만들어져요.", "Fixed Value Append는 SAP Domain에 Fixed Value나 구간을 더해요. 한 Domain에 여러 개를 둘 수 있어요."],
   g: [
     ["확장 방법 비교", [
       ["Customizing Include", "CI_/SI_ 예약 자리 채우기. 여러 테이블에 포함돼 있으면 모두 바뀌어요. 조정 없어요.", "CI_EKKODB"],
@@ -14693,10 +14691,16 @@ Object.assign(DETAIL, {
     "같은 구조체를 여러 테이블에 붙이려면 각 Append Structure 안에 Include로 넣어요.",
     "CDS 엔티티는 CDS Entity Extension으로 늘려요.",
     "ADT에서는 [[DDIC DDL: EXTEND TYPE]]로 Append Structure를 정의해요."
+  ],
+  src: [
+    "abenddic_customizing_includes.htm",
+    "abenddic_append_structures.htm",
+    "abenddic_append_views.htm",
+    "abenddic_fixed_value_appends.htm"
   ]
 },
 "DDIC DDL: EXTEND TYPE": {
-  src: ["abenddic_extend_type.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["문법 요소", [
       ["structure_annos", "DEFINE STRUCTURE와 같은 필수 애너테이션(@EndUserText.label, @AbapCatalog.enhancement.category)", ""],
@@ -14709,16 +14713,14 @@ Object.assign(DETAIL, {
   n: [
     "Append Structure의 모든 속성은 EXTEND TYPE이나 SE11 중 어느 쪽으로도 정할 수 있어요.",
     "소스는 저장·이송되지 않고 메타데이터에서 만들어 보여 줘요. 주석 // , /* */ 를 쓸 수 있어요."
+  ],
+  src: [
+    "abenddic_extend_type.htm"
   ]
 },
 "DDIC: Replacement Object": {
-  src: [],
-  p: [
-    "조건: CDS View 성분 수가 같고, 클라이언트 열을 뺀 모든 성분에 같은 이름 요소가 있고, 타입·길이·소수 자리가 같아야 해요. 순서는 달라도 돼요. CDS View에 입력 파라미터가 있으면 안 돼요.",
-    "나중에 CDS View가 바뀌어서 조건이 깨지면 ABAP SQL 읽기 때 런타임 오류 DBSQL_REDIRECT_INCONSISTENCY가 나요.",
-    "고객 시스템에서는 직접 만든 Database View에만 Replacement Object를 정할 수 있고, Database Table에는 못 정해요. GTT, Projection·Maintenance·Help View, CDS View에도 못 정해요.",
-    "Replacement Object를 읽을 때 CDS 접근 제어(CDS Role)는 평가되지 않아요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["조건: CDS View 성분 수가 같고, 클라이언트 열을 뺀 모든 성분에 같은 이름 요소가 있고, 타입·길이·소수 자리가 같아야 해요. 순서는 달라도 돼요. CDS View에 입력 파라미터가 있으면 안 돼요.", "나중에 CDS View가 바뀌어서 조건이 깨지면 ABAP SQL 읽기 때 런타임 오류 DBSQL_REDIRECT_INCONSISTENCY가 나요.", "고객 시스템에서는 직접 만든 Database View에만 Replacement Object를 정할 수 있고, Database Table에는 못 정해요. GTT, Projection·Maintenance·Help View, CDS View에도 못 정해요.", "Replacement Object를 읽을 때 CDS 접근 제어(CDS Role)는 평가되지 않아요."],
   g: [
     ["어떤 접근이 바뀌나", [
       ["ABAP SQL SELECT (서브쿼리, OPEN CURSOR 포함)", "Replacement Object로 가요. 테이블 버퍼도 건너뛰어요", "바뀜"],
@@ -14734,16 +14736,14 @@ Object.assign(DETAIL, {
     "지정한 뒤에는 원래 테이블에 쓰지 않아요(경고, 앞으로 금지 예정). CDS View가 원래 테이블을 읽으면 안 돼요. 내용 이송도 하지 않고, 버퍼링은 꺼요.",
     "Data Browser처럼 ABAP SQL을 쓰는 도구는 자동으로 Replacement Object를 읽지만, RAP Query Engine처럼 Native SQL·AMDP를 쓰는 도구는 그렇지 않아요.",
     "테이블이 다음 시스템에서 확장되면 CDS View도 CDS Entity Extension으로 같이 확장해요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE DEPENDENCY RULE": {
-  src: ["abenddic_tuning_objects.htm", "abenddic_dependency_rules.htm", "abenddic_define_dependency_rule.htm", "abenddicddl_define_filter_drul.htm", "abenddicddl_define_join_drul.htm"],
-  p: [
-    "Tuning Object는 다른 객체의 기술 설정·튜닝을 따로 정의·이송하는 Repository 객체예요. DDIC에는 HANA Tuning Object로 Dependency Rule과 Dynamic Cache가 있어요([[DDIC DDL: DEFINE DYNAMIC CACHE]]).",
-    "Dependency Rule은 DRUL 소스 하나에 하나씩 정의하고, 소스째 저장·이송돼요. 이름은 30글자까지, DDIC 타입 이름 공간이고 DRUL 소스 이름과 같아야 해요.",
-    "보통 의미 있는 열(날짜)과 기술 열(Data Aging의 Temperature 열)을 이어요. 앱이 날짜로 조건을 주면 기술 열 조건이 저절로 붙어서 오래된 데이터 접근이 빨라져요.",
-    "옵티마이저가 패턴을 항상 찾는다는 보장이 없어요(CTE, 별명 등). 그래서 추가 조건이 결과를 바꾸면 안 돼요. 결과가 옵티마이저에 따라 달라지면 안 되니까요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Tuning Object는 다른 객체의 기술 설정·튜닝을 따로 정의·이송하는 Repository 객체예요. DDIC에는 HANA Tuning Object로 Dependency Rule과 Dynamic Cache가 있어요([[DDIC DDL: DEFINE DYNAMIC CACHE]]).", "Dependency Rule은 DRUL 소스 하나에 하나씩 정의하고, 소스째 저장·이송돼요. 이름은 30글자까지, DDIC 타입 이름 공간이고 DRUL 소스 이름과 같아야 해요.", "보통 의미 있는 열(날짜)과 기술 열(Data Aging의 Temperature 열)을 이어요. 앱이 날짜로 조건을 주면 기술 열 조건이 저절로 붙어서 오래된 데이터 접근이 빨라져요.", "옵티마이저가 패턴을 항상 찾는다는 보장이 없어요(CTE, 별명 등). 그래서 추가 조건이 결과를 바꾸면 안 돼요. 결과가 옵티마이저에 따라 달라지면 안 되니까요."],
   g: [
     ["두 종류", [
       ["DEFINE FILTER DEPENDENCY RULE drul ON dbtab", "테이블 하나. WHERE 조건에서 패턴을 찾아 필터 조건을 붙여요", ""],
@@ -14764,14 +14764,18 @@ Object.assign(DETAIL, {
     "Dependency Rule은 Database Table에만 정의해요. View에는 못 해요. ABAP SQL, AMDP, Native SQL, 테이블을 쓰는 View 모두에서 평가돼요. Calculation View처럼 SQL이 아닌 읽기에서는 평가되지 않아요.",
     "추가된 조건은 SQL Trace(ST05)의 Display Execution Plan에서 볼 수 있어요.",
     "파트너·고객은 지금 Dependency Rule을 만들 수 없어요."
+  ],
+  src: [
+    "abenddic_tuning_objects.htm",
+    "abenddic_dependency_rules.htm",
+    "abenddic_define_dependency_rule.htm",
+    "abenddicddl_define_filter_drul.htm",
+    "abenddicddl_define_join_drul.htm"
   ]
 },
 "DDIC DDL: DEFINE DYNAMIC CACHE": {
-  src: ["abenddic_dynamic_caches.htm", "abenddic_define_dynamic_cache.htm"],
-  p: [
-    "HANA의 Dynamic Result Cache와 DDIC를 잇는 Tuning Object예요. DB에 SQL View로 만들어져서 View Cache라고도 해요. HANA의 Static Result Cache는 DDIC에 통합되지 않았어요.",
-    "DTDC 소스 하나에 하나씩 정의하고 소스째 저장·이송돼요. Name Table이나 DDIC 런타임 객체를 만들지 않아서 ABAP에서 읽을 수 없어요. Switch Framework로 켜고 끌 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["HANA의 Dynamic Result Cache와 DDIC를 잇는 Tuning Object예요. DB에 SQL View로 만들어져서 View Cache라고도 해요. HANA의 Static Result Cache는 DDIC에 통합되지 않았어요.", "DTDC 소스 하나에 하나씩 정의하고 소스째 저장·이송돼요. Name Table이나 DDIC 런타임 객체를 만들지 않아서 ABAP에서 읽을 수 없어요. Switch Framework로 켜고 끌 수 있어요."],
   g: [
     ["문법 요소", [
       ["DEFINE DYNAMIC CACHE name ON dbtab", "테이블 하나. Data Aging 테이블 불가. 한 테이블에 여러 캐시 가능해요.", ""],
@@ -14784,15 +14788,15 @@ Object.assign(DETAIL, {
   n: [
     "집계 함수 인수는 필드, 리터럴, 산술식, CASE 식이 될 수 있어요.",
     "이름은 30글자까지, DDIC 타입 이름 공간이고 DTDC 소스 이름과 같아야 해요."
+  ],
+  src: [
+    "abenddic_dynamic_caches.htm",
+    "abenddic_define_dynamic_cache.htm"
   ]
 },
 "DDIC: 활성화": {
-  src: [],
-  p: [
-    "DDIC 타입을 활성화하면 Name Table에 DDIC 런타임 객체(활성화 시각 포함)가 만들어지거나 갱신돼요. ABAP 런타임은 이것을 읽어 타입 정보를 써요. 런타임 객체는 AS 인스턴스 공유 메모리에 버퍼링돼요. SE11 Utilities → Runtime Object로 볼 수 있어요.",
-    "쓰는 DDIC 객체는 바로 같이 활성화돼요. 쓰는 프로그램·화면은 소스 시각이 갱신되고, 다음에 쓸 때 Load 시각과 비교해 다시 생성돼요. 이송된 시스템에서도 이송이 같이 활성화해요.",
-    "타입 변경 때문에 프로그램에 문법 오류가 생겨도 활성화는 막히지 않아요. 프로그램을 실행하거나 문법 검사할 때 드러나요. 쓰는 DDIC 객체가 활성화될 수 없으면 활성화가 안 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["DDIC 타입을 활성화하면 Name Table에 DDIC 런타임 객체(활성화 시각 포함)가 만들어지거나 갱신돼요. ABAP 런타임은 이것을 읽어 타입 정보를 써요. 런타임 객체는 AS 인스턴스 공유 메모리에 버퍼링돼요. SE11 Utilities → Runtime Object로 볼 수 있어요.", "쓰는 DDIC 객체는 바로 같이 활성화돼요. 쓰는 프로그램·화면은 소스 시각이 갱신되고, 다음에 쓸 때 Load 시각과 비교해 다시 생성돼요. 이송된 시스템에서도 이송이 같이 활성화해요.", "타입 변경 때문에 프로그램에 문법 오류가 생겨도 활성화는 막히지 않아요. 프로그램을 실행하거나 문법 검사할 때 드러나요. 쓰는 DDIC 객체가 활성화될 수 없으면 활성화가 안 돼요."],
   g: [
     ["상태", [
       ["Active", "바꾼 타입과 쓰는 객체가 모두 활성화돼요.", ""],
@@ -14811,6 +14815,9 @@ Object.assign(DETAIL, {
     "기술적 순환 의존은 활성화할 수 없어요. 의미상 순환은 대량 활성화가 단계별로 풀어요.",
     "활성화할 때마다 자세한 로그가 남아요. 오류가 나면 로그부터 봐요.",
     "CDS 엔티티를 활성화해도 Name Table에 런타임 객체가 생겨요. RTTI(CL_ABAP_TYPEDESCR)로 타입 정보를 읽을 수 있어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: 도구 (SE11, ADT)": {
@@ -14841,14 +14848,14 @@ D.push(
 ["DDIC: Built-in 타입 목록","abenddic_builtin_types.htm","ddic",0,"DDIC의 모든 기본 성분이 바탕으로 삼는 타입이에요(CHAR, NUMC, DEC, DATS, CURR ...). SE11에서 Domain이나 필드의 Data Type 칸에 넣는 값이에요. 프로그램에서는 직접 못 쓰고, DDIC 객체를 거치면 정해진 ABAP 타입(c, n, p, d ...)으로 바뀌어요.","\" Domain ZD_PRICE: CURR 15,2  → ABAP 타입 p LENGTH 8 DECIMALS 2\n\" Domain ZD_CODE : NUMC 4     → ABAP 타입 n LENGTH 4\nDATA gv_price TYPE zde_price.    \" Data Element를 거쳐야 해요\n\nSELECT CAST( seatsmax AS INT8 ) AS seats\n  FROM sflight\n  INTO TABLE @DATA(gt_seats).     \" ABAP SQL CAST에는 DDIC 타입을 써요",""],
 ["DDIC: 숫자 타입 (INT, DEC, DECFLOAT, FLTP)","abenddic_builtin_types_int_pack.htm","ddic",0,"DDIC 숫자 타입이에요. 정수는 INT1·INT2·INT4·INT8, 소수 자리가 정해진 수는 DEC(packed), 자리 수가 자유로운 소수는 DECFLOAT16·DECFLOAT34, 이진 소수는 FLTP예요. DEC 길이는 홀수로 잡아요.","\" Domain ZD_AMOUNT: DEC 15,2 (홀수 길이)\nDATA gv_amount TYPE zde_amount.   \" p LENGTH 8 DECIMALS 2\nDATA gv_small  TYPE int1.         \" 0 ~ 255 (ABAP 타입 b)\nDATA gv_rate   TYPE d34n.         \" DECFLOAT34 Data Element",""],
 ["DDIC: 글자·바이트 타입 (CHAR, SSTRING, STRING, RAW)","abenddic_character_byte_types.htm","ddic",0,"글자 타입은 CHAR(고정 길이), SSTRING(1333까지 가변, 키 가능), STRING(CLOB), LCHR(옛 긴 글자)이고, 바이트 타입은 RAW, RAWSTRING(BLOB), LRAW예요. 테이블 필드에서 CHAR는 1333, RAW는 255까지예요.","\" 테이블 필드\n\"   NAME   CHAR 40        → c LENGTH 40\n\"   NOTE   SSTRING 255    → string (키 가능)\n\"   BODY   STRING         → string (키·Index 불가)\n\"   PHOTO  RAWSTRING      → xstring\nSELECT name, note FROM zcustomer INTO TABLE @DATA(gt_cust).",""],
-["DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)","abenddic_date_time_types.htm","ddic",0,"DATS(YYYYMMDD)와 TIMS(HHMMSS)는 DB에 글자로 저장되는 날짜·시각이에요. DATN, TIMN, UTCLONG은 DB의 진짜 날짜·시각·타임스탬프 타입이에요(HANA만). ACCP는 회계 기간 YYYYMM이에요.","\" 테이블 필드 FLDATE: DATS → ABAP 타입 d\nSELECT carrid, connid, fldate\n  FROM sflight\n  WHERE fldate >= @sy-datum\n  INTO TABLE @DATA(lt_future).\n\nDATA lv_ts TYPE utcl.     \" UTCLONG Data Element → utclong",""],
+["DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)","abenddic_date_time_types.htm","ddic",0,"DATS(YYYYMMDD)와 TIMS(HHMMSS)는 DB에 글자로 저장되는 날짜·시각이에요. DATN, TIMN, UTCLONG은 DB의 진짜 날짜·시각·타임스탬프 타입이에요(HANA만). ACCP는 회계 기간 YYYYMM이에요.","\" 테이블 필드 FLDATE: DATS → ABAP 타입 d\nSELECT carrid, connid, fldate\n  FROM sflight\n  WHERE fldate >= @sy-datum\n  INTO TABLE @DATA(gt_future).\n\nDATA gv_ts TYPE utcl.     \" UTCLONG Data Element → utclong",""],
 ["DDIC: NUMC·CLNT·LANG","abenddic_special_character_types.htm","ddic",0,"특별한 뜻이 있는 글자 타입이에요. NUMC는 숫자만 담는 글자(n), CLNT는 클라이언트(3글자), LANG은 언어 키(1글자)예요. 첫 Key Field가 CLNT면 클라이언트 의존 테이블이 돼요.","\" MANDT  CLNT 3  (첫 Key Field → 클라이언트 의존)\n\" CONNID NUMC 4  → n LENGTH 4\n\" SPRAS  LANG 1  → 화면·WRITE에서는 2글자 ISO 코드 (EN, KO)\nSELECT SINGLE carrname FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(gv_name).",""],
 ["DDIC: Currency·Quantity Field (CURR/CUKY, QUAN/UNIT)","abenddic_currency_field.htm","ddic",0,"금액 필드(CURR)는 통화 키(CUKY) 필드를, 수량 필드(QUAN)는 단위 키(UNIT) 필드를 참조 필드로 꼭 가져야 해요. SE11 Currency/Quantity Fields 탭에서 Reference Table과 Reference Field를 입력해요. 화면과 WRITE는 이 키를 보고 소수 자리를 맞춰요.","\" SFLIGHT-PRICE (CURR) → 참조 필드 SFLIGHT-CURRENCY (CUKY)\nSELECT SINGLE price, currency\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(gs_price).\n\nDATA(gv_text) = |{ gs_price-price CURRENCY = gs_price-currency }|.",""],
-["DDIC: Geodata 타입 (GEOM_EWKB)","abenddic_geo_data.htm","ddic",0,"좌표계 안의 기하 위치를 EWKB 형식으로 담는 타입이에요. HANA의 ST_GEOMETRY에 대응하고 ABAP에서는 xstring이에요. 테이블 필드에 쓰면 Spatial Reference System ID를 꼭 정해요.","\" 테이블 필드 LOCATION: GEOM_EWKB, Spatial Reference System 4326\nSELECT id, AS_GEO_JSON( location ) AS geo\n  FROM zstore\n  INTO TABLE @DATA(lt_geo).",""],
+["DDIC: Geodata 타입 (GEOM_EWKB)","abenddic_geo_data.htm","ddic",0,"좌표계 안의 기하 위치를 EWKB 형식으로 담는 타입이에요. HANA의 ST_GEOMETRY에 대응하고 ABAP에서는 xstring이에요. 테이블 필드에 쓰면 Spatial Reference System ID를 꼭 정해요.","\" 테이블 필드 LOCATION: GEOM_EWKB, Spatial Reference System 4326\nSELECT id, AS_GEO_JSON( location ) AS geo\n  FROM zstore\n  INTO TABLE @DATA(gt_geo).",""],
 ["DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)","abenddic_obsolete_types.htm","ddic",1,"더 이상 쓰지 않는 DDIC 타입이에요. DF16_SCL·DF34_SCL(스케일 열이 따로 필요한 소수), PREC(INT2처럼 동작), VARC(옛 가변 글자)가 있어요. RAP BO 엔티티에서는 못 써요.","\" (옛 방식) Domain 타입 PREC, VARC, DF34_SCL","DECFLOAT16/34, INT2, SSTRING 또는 STRING을 써요."],
 ["DDIC: Generic 타입 (any, numeric)","abenddic_generic_types.htm","ddic",0,"여러 Built-in 타입을 받는 자리 표시자 타입이에요. any와 numeric이 있고, 지금은 CDS Scalar Function 파라미터 타입에만 써요.","DEFINE SCALAR FUNCTION zdemo_double\n  WITH PARAMETERS\n    p1 : numeric\n  RETURNS TYPE OF p1",""],
-["DDIC: Built-in 함수 (SQL·특수 함수)","abenddic_builtin_functions.htm","ddic",0,"DDIC가 관리하는 DB 함수 목록이에요. 숫자·문자열·NULL·UUID용 SQL 함수와 SAP 전용 특수 함수(변환, 날짜·시간)가 있어요. ABAP SQL과 CDS에서 써요. 함수마다 쓸 수 있는 곳(CDS DDIC-based View, View Entity, ABAP SQL)이 달라요.","SELECT carrid,\n       CONCAT_WITH_SPACE( carrid, connid, 1 ) AS id,\n       DIV( seatsocc, 10 ) AS tens,\n       COALESCE( currency, 'EUR' ) AS curr,\n       DATS_DAYS_BETWEEN( @sy-datum, fldate ) AS days\n  FROM sflight\n  INTO TABLE @DATA(lt_calc).",""],
-["DDIC: Predefined 타입 (ABAP_BOOLEAN 등)","abenddic_predef_types.htm","ddic",0,"AS ABAP에 함께 오는 미리 만든 DDIC 타입이에요. Built-in 타입과 이름이 같은 Data Element(INT1, DATN, UTCL ...), 참·거짓용 ABAP_BOOLEAN, FIND·REPLACE·SORT·동적 호출용 구조체·테이블 타입이 있어요.","DATA lv_found TYPE abap_boolean.\nlv_found = abap_true.\n\nFIND ALL OCCURRENCES OF `LH` IN lv_text\n     RESULTS DATA(lt_res).        \" match_result_tab\n\nDATA lt_order TYPE abap_sortorder_tab.\nlt_order = VALUE #( ( name = 'CARRID' ) ( name = 'FLDATE' descending = abap_true ) ).\nSORT lt_flight BY (lt_order).",""]
+["DDIC: Built-in 함수 (SQL·특수 함수)","abenddic_builtin_functions.htm","ddic",0,"DDIC가 관리하는 DB 함수 목록이에요. 숫자·문자열·NULL·UUID용 SQL 함수와 SAP 전용 특수 함수(변환, 날짜·시간)가 있어요. ABAP SQL과 CDS에서 써요. 함수마다 쓸 수 있는 곳(CDS DDIC-based View, View Entity, ABAP SQL)이 달라요.","SELECT carrid,\n       CONCAT_WITH_SPACE( carrid, connid, 1 ) AS id,\n       DIV( seatsocc, 10 ) AS tens,\n       COALESCE( currency, 'EUR' ) AS curr,\n       DATS_DAYS_BETWEEN( @sy-datum, fldate ) AS days\n  FROM sflight\n  INTO TABLE @DATA(gt_calc).",""],
+["DDIC: Predefined 타입 (ABAP_BOOLEAN 등)","abenddic_predef_types.htm","ddic",0,"AS ABAP에 함께 오는 미리 만든 DDIC 타입이에요. Built-in 타입과 이름이 같은 Data Element(INT1, DATN, UTCL ...), 참·거짓용 ABAP_BOOLEAN, FIND·REPLACE·SORT·동적 호출용 구조체·테이블 타입이 있어요.","DATA gv_found TYPE abap_boolean.\ngv_found = abap_true.\n\nFIND ALL OCCURRENCES OF `LH` IN gv_text\n     RESULTS DATA(gt_res).        \" match_result_tab\n\nDATA gt_order TYPE abap_sortorder_tab.\ngt_order = VALUE #( ( name = 'CARRID' ) ( name = 'FLDATE' descending = abap_true ) ).\nSORT gt_flight BY (gt_order).",""]
 );
 
 Object.assign(DETAIL, {
@@ -14942,7 +14949,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 날짜·시간 타입 (DATS, TIMS, DATN, UTCLONG)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["타입 비교", [
       ["DATS", "CHAR 8로 저장. 쓰기·읽기 때 유효성 검사 없음. 화면 필드만 자동 검사", "d"],
@@ -14957,6 +14964,9 @@ Object.assign(DETAIL, {
     "새로 만들 때는 가능하면 DATN, TIMN을 써요. 날짜·시간 함수가 이 타입에 최적화돼 있고, DATS·TIMS는 변환이 필요하거나 안 될 수도 있어요.",
     "화면·WRITE 출력 형식(날짜 모양)은 사용자 마스터에서 사람마다 정해요. 출력 길이가 모자라면 구분 글자가 빠져요.",
     "SQL 날짜 함수는 [[DDIC: Built-in 함수 (SQL·특수 함수)]]를 봐요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: NUMC·CLNT·LANG": {
@@ -15005,11 +15015,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Geodata 타입 (GEOM_EWKB)": {
-  src: ["abenddic_database_tables_sptlrf.htm"],
-  p: [
-    "내부적으로 BLOB이라 RAWSTRING과 같은 규칙·제한이 있어요. ABAP에는 기하 데이터의 의미 표현이 없고, 앱과 HANA 사이에 넘겨주기만 해요. HANA 기하 함수는 AMDP로 써요.",
-    "Spatial Reference System은 좌표계 이름 같은 매개 변수 묶음이고 정수 ID로 정해요. 기본 0은 직교 좌표계예요. 활성화한 뒤에는 바꿀 수 없어요. ABAP이 관리하지 않아서 다음 시스템에 같은 ID가 있다는 보장이 없어요. 앱이 HANA 함수로 직접 준비해야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["내부적으로 BLOB이라 RAWSTRING과 같은 규칙·제한이 있어요. ABAP에는 기하 데이터의 의미 표현이 없고, 앱과 HANA 사이에 넘겨주기만 해요. HANA 기하 함수는 AMDP로 써요.", "Spatial Reference System은 좌표계 이름 같은 매개 변수 묶음이고 정수 ID로 정해요. 기본 0은 직교 좌표계예요. 활성화한 뒤에는 바꿀 수 없어요. ABAP이 관리하지 않아서 다음 시스템에 같은 ID가 있다는 보장이 없어요. 앱이 HANA 함수로 직접 준비해야 해요."],
   g: [
     ["관련 도구", [
       ["HANA View ST_SPATIAL_REFERENCE_SYSTEMS", "쓸 수 있는 ID 목록", ""],
@@ -15021,6 +15028,9 @@ Object.assign(DETAIL, {
   n: [
     "GEOM_EWKB 열은 ABAP SQL 스트리밍·로케이터의 BLOB으로 지원되지 않아요. 먼저 AS_GEO_JSON으로 JSON으로 바꿔요.",
     "NOT NULL(초기값 플래그)을 줄 수 없고, Key·Index 필드도 될 수 없어요."
+  ],
+  src: [
+    "abenddic_database_tables_sptlrf.htm"
   ]
 },
 "DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)": {
@@ -15035,7 +15045,7 @@ Object.assign(DETAIL, {
   n: ["이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."]
 },
 "DDIC: Generic 타입 (any, numeric)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["Generic 타입", [
       ["any", "INT1, INT2, INT4, INT8, DEC, CURR, QUAN, DECFLOAT16, DECFLOAT34, FLTP, CHAR, NUMC, STRING, SSTRING, RAW, RAWSTRING, DATS, TIMS, CUKY, UNIT, CLNT", "Analytical Scalar Function에서만"],
@@ -15045,15 +15055,14 @@ Object.assign(DETAIL, {
   n: [
     "any는 SQL 기반 Scalar Function에서는 못 써요.",
     "ABAP 프로그램의 Generic 타입(any, data, clike ...)과는 다른 것이에요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Built-in 함수 (SQL·특수 함수)": {
-  src: ["abensql_functions.htm", "abensql_functions_numeric.htm", "abensql_functions_string.htm", "abensql_functions_null.htm", "abensql_functions_uuid.htm", "abenddic_special_functions.htm", "abenddic_conversion_functions.htm", "abenddic_date_time_functions.htm"],
-  p: [
-    "SQL 함수는 SQL에서 일반적으로 쓰는 함수이고, 특수 함수는 모든 DB에 기본으로 있지 않은 SAP 전용 함수예요. 피연산자와 타입 규칙은 ABAP SQL·CDS 문서에 있어요.",
-    "ABAP SQL 엔진이 직접 계산할 수 있는 함수(표에 'ABAP SQL 엔진'으로 표시)가 있어요. 그 밖의 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab의 인터널 테이블을 DB로 보내야 해요(문장당 하나만).",
-    "SQL 함수 DIV, MOD는 ABAP 연산자 DIV, MOD와 부호 규칙이 달라요. SQL DIV는 절댓값으로 나눈 뒤 부호를 붙이고, MOD는 음수가 될 수 있어요(DIV × expr2 + MOD = expr1). ABAP MOD는 항상 0 이상이에요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["SQL 함수는 SQL에서 일반적으로 쓰는 함수이고, 특수 함수는 모든 DB에 기본으로 있지 않은 SAP 전용 함수예요. 피연산자와 타입 규칙은 ABAP SQL·CDS 문서에 있어요.", "ABAP SQL 엔진이 직접 계산할 수 있는 함수(표에 'ABAP SQL 엔진'으로 표시)가 있어요. 그 밖의 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab의 인터널 테이블을 DB로 보내야 해요(문장당 하나만).", "SQL 함수 DIV, MOD는 ABAP 연산자 DIV, MOD와 부호 규칙이 달라요. SQL DIV는 절댓값으로 나눈 뒤 부호를 붙이고, MOD는 음수가 될 수 있어요(DIV × expr2 + MOD = expr1). ABAP MOD는 항상 0 이상이에요."],
   g: [
     ["숫자·NULL·UUID 함수", [
       ["ABS, CEIL, FLOOR, DIV, MOD", "절댓값, 올림, 내림, 정수 나눗셈, 나머지. CDS·ABAP SQL·SQL 엔진 모두", "DIV( seatsocc, 10 )"],
@@ -15074,33 +15083,29 @@ Object.assign(DETAIL, {
       ["LIKE_REGEXPR, LOCATE_REGEXPR, LOCATE_REGEXPR_AFTER", "PCRE 검사·위치", ""],
       ["OCCURRENCES_REGEXPR, SUBSTRING_REGEXPR", "PCRE 개수·부분 문자열", ""],
       ["REPLACE_REGEXPR", "PCRE 바꾸기(View Entity와 ABAP SQL)", ""]
-    ], ["함수", "하는 일", "예"]],
-    ["변환 함수", [
-      ["BINTOHEX, HEXTOBIN", "RAW ↔ CHAR(NUMC)", ""],
-      ["CURRENCY_CONVERSION, UNIT_CONVERSION", "통화·단위 변환", ""],
-      ["TO_BLOB, TO_CLOB, AS_GEO_JSON", "RAW → RAWSTRING, SSTRING → STRING, GEOM_EWKB → JSON (ABAP SQL만)", ""],
-      ["FLTP_TO_DEC", "FLTP → packed (CDS만)", ""],
-      ["DECIMAL_SHIFT", "통화에 맞춰 소수점 이동 (DDIC-based View만)", ""],
-      ["CURR_TO_DECFLOAT_AMOUNT, GET_NUMERIC_VALUE", "금액·수량 → DECFLOAT34 (View Entity만)", ""]
-    ], ["함수", "하는 일", "예"]],
-    ["날짜·시간 함수", [
-      ["DATS_ADD_DAYS, DATS_ADD_MONTHS, DATS_DAYS_BETWEEN, DATS_IS_VALID", "DATS 날짜 계산·검사", "DATS_ADD_DAYS( fldate, 7, 'INITIAL' )"],
-      ["DATN_ADD_DAYS, DATN_ADD_MONTHS, DATN_DAYS_BETWEEN", "DATN 날짜 계산", ""],
-      ["DATS_TO_DATN, DATS_FROM_DATN, TIMS_TO_TIMN, TIMS_FROM_TIMN, TIMS_IS_VALID", "글자형 ↔ DB 날짜·시각 변환, 검사", ""],
-      ["TSTMP_... (ADD_SECONDS, SECONDS_BETWEEN, TO_DATS, TO_TIMS, TO_DST, IS_VALID, CURRENT_UTCTIMESTAMP), DATS_TIMS_TO_TSTMP", "packed 타임스탬프 계산·변환", ""],
-      ["UTCL_CURRENT, UTCL_ADD_SECONDS, UTCL_SECONDS_BETWEEN, TSTMPL_TO_UTCL, TSTMPL_FROM_UTCL", "UTCLONG 타임스탬프", ""],
-      ["ABAP_SYSTEM_TIMEZONE, ABAP_USER_TIMEZONE", "시스템·사용자 시간대", ""],
-      ["ADD_DAYS, ADD_MONTHS, DAYS_BETWEEN, EXTRACT_YEAR ~ EXTRACT_SECOND, DAYNAME, MONTHNAME, WEEKDAY, IS_VALID", "일반 날짜 함수 (ABAP SQL만)", "EXTRACT_YEAR( fldate )"]
     ], ["함수", "하는 일", "예"]]
   ],
   n: [
     "자세한 파라미터(예: DATS_ADD_DAYS의 오류 처리 인수)는 ABAP SQL·CDS 쪽 함수 문서를 봐요.",
-    "ABAP 문장에서 쓰는 내장 함수(substring( ), round( ) ...)와 다른 것이에요. 이것들은 DB에서 실행되는 SQL 함수예요."
+    "ABAP 문장에서 쓰는 내장 함수(substring( ), round( ) ...)와 다른 것이에요. 이것들은 DB에서 실행되는 SQL 함수예요.",
+    "나머지 옵션과 주의는 [[DDIC: Built-in 함수 (SQL·특수 함수), 세부]]에 모아 뒀어요."
   ],
-  chk: ["표에 적은 사용 가능 위치(CDS DDIC-based View / View Entity / ABAP SQL)는 원문 표를 요약했어요. 함수별 정확한 인수 목록은 b4(ABAP SQL)·CDS 묶음 원문에서 확인해요."]
+  chk: [
+    "표에 적은 사용 가능 위치(CDS DDIC-based View / View Entity / ABAP SQL)는 원문 표를 요약했어요. 함수별 정확한 인수 목록은 b4(ABAP SQL)·CDS 묶음 원문에서 확인해요."
+  ],
+  src: [
+    "abensql_functions.htm",
+    "abensql_functions_numeric.htm",
+    "abensql_functions_string.htm",
+    "abensql_functions_null.htm",
+    "abensql_functions_uuid.htm",
+    "abenddic_special_functions.htm",
+    "abenddic_conversion_functions.htm",
+    "abenddic_date_time_functions.htm"
+  ]
 },
 "DDIC: Predefined 타입 (ABAP_BOOLEAN 등)": {
-  src: [],
+  lvl: "심화", pre: ["xsdbool( ), boolc( )"],
   g: [
     ["Built-in 타입과 같은 이름의 Data Element", [
       ["INT1, INT2, INT4", "정수 Data Element", "TYPE int2"],
@@ -15118,12 +15123,17 @@ Object.assign(DETAIL, {
     ], ["타입·상수", "내용", "예"]],
     ["문장·파라미터용 타입", [
       ["MATCH_RESULT(_TAB), SUBMATCH_RESULT(_TAB), REPL_RESULT(_TAB)", "FIND, REPLACE의 RESULTS", ""],
-      ["ABAP_SORTORDER_TAB", "SORT itab의 동적 정렬 순서", "SORT lt BY (lt_order)"],
+      ["ABAP_SORTORDER_TAB", "SORT itab의 동적 정렬 순서", "SORT lt BY (gt_order)"],
       ["abap_parmbind_tab, abap_excbind_tab", "동적 CALL METHOD 파라미터 표", ""],
       ["abap_func_parmbind_tab, abap_func_excbind_tab", "동적 CALL FUNCTION 파라미터 표", ""]
     ], ["타입", "쓰는 곳", "예"]]
   ],
-  n: ["ABAP에는 참·거짓 Built-in 타입이 없어요. 초기값이 아니면 참, 초기값이면 거짓으로 보는 1글자 필드를 써요. 조건 결과를 담을 때는 [[xsdbool( ), boolc( )]]를 써요."]
+  n: [
+    "ABAP에는 참·거짓 Built-in 타입이 없어요. 초기값이 아니면 참, 초기값이면 거짓으로 보는 1글자 필드를 써요. 조건 결과를 담을 때는 [[xsdbool( ), boolc( )]]를 써요."
+  ],
+  src: [
+
+  ]
 }
 });
 
@@ -17087,6 +17097,231 @@ Object.assign(DETAIL, {
       ["00", "SE11에서 활성화. 일반 업무 테이블은 항상 이것", ""],
       ["01, 02, 10", "커널·런타임용 SAP 내부 테이블 전용", ""]
     ], ["값", "뜻", "예"]]
+  ]
+}
+});
+
+// ===== 묶음 22: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["DDIC: Global Temporary Table (GTT), 세부","abenddic_database_tables_gtt.htm","ddic",0,"DDIC: Global Temporary Table (GTT)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["DDIC DDL: DEFINE TABLE, 세부","abenddicddl_define_table.htm","ddic",0,"DDIC DDL: DEFINE TABLE의 나머지 옵션과 주의를 모아 둬요.","",""],
+["DDIC: Built-in 함수 (SQL·특수 함수), 세부","abenddic_builtin_functions.htm","ddic",0,"DDIC: Built-in 함수 (SQL·특수 함수)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: ABAP CDS 개요, 세부","abencds.htm","cds",0,"CDS: ABAP CDS 개요의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 일반 문법 규칙, 세부","abencds_general_syntax_rules.htm","cds",0,"CDS: 일반 문법 규칙의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 데이터 타입 (DDIC Built-in 타입 표기), 세부","abencds_overview_builtin_types.htm","cds",0,"CDS: 데이터 타입 (DDIC Built-in 타입 표기)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: NULL 값, 세부","abencds_null_values.htm","cds",0,"CDS: NULL 값의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 어노테이션 문법 (@Anno), 세부","abencds_annotations_syntax.htm","cds",0,"CDS: 어노테이션 문법 (@Anno)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...), 세부","abencds_annotations_abap_tables.htm","cds",0,"CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: DEFINE VIEW ENTITY, 세부","abencds_define_view_entity.htm","cds",0,"CDS: DEFINE VIEW ENTITY의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: ASSOCIATION (View Entity), 세부","abencds_simple_association_v2.htm","cds",0,"CDS: ASSOCIATION (View Entity)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: COMPOSITION, ASSOCIATION TO PARENT, 세부","abencds_composition_v2.htm","cds",0,"CDS: COMPOSITION, ASSOCIATION TO PARENT의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 선택 목록 (element, KEY, AS), 세부","abencds_select_list_entry_v2.htm","cds",0,"CDS: 선택 목록 (element, KEY, AS)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: WHERE, GROUP BY, HAVING (View Entity), 세부","abencds_select_clauses_v2.htm","cds",0,"CDS: WHERE, GROUP BY, HAVING (View Entity)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 피연산자 (리터럴, 필드, 열거 상수), 세부","abencds_operands_v2.htm","cds",0,"CDS: 피연산자 (리터럴, 필드, 열거 상수)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: 세션 변수 ($session), 세부","abencds_session_variable_v2.htm","cds",0,"CDS: 세션 변수 ($session)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"DDIC: Global Temporary Table (GTT), 세부": {
+  lvl: "심화", pre: ["DDIC: Global Temporary Table (GTT)"],
+  g: [
+    ["GTT에서 정해진 설정 (이어서)", [
+      ["Key Field", "15개까지", ""]
+    ], ["항목", "값", "예"]]
+  ]
+},
+"DDIC DDL: DEFINE TABLE, 세부": {
+  lvl: "심화", pre: ["DDIC DDL: DEFINE TABLE"],
+  g: [
+    ["Foreign Key 애너테이션 (foreign_key_annos)", [
+      ["@AbapCatalog.foreignKey.label", "FK 짧은 설명", ""],
+      ["@AbapCatalog.foreignKey.keyType", "#NON_KEY, #KEY, #TEXT_KEY", "#KEY"],
+      ["@AbapCatalog.foreignKey.screenCheck", "true / false (화면 입력 검사)", "true"],
+      ["@AbapCatalog.foreignKey.messageClass / messageNumber", "입력 검사 메시지", ""]
+    ], ["애너테이션", "하는 일", "예"]],
+    ["Geodata (geo_annos)", [
+      ["@AbapCatalog.geo.spatialRefSystem : 'id'", "GEOM_EWKB 필드의 Spatial Reference System ID. 없으면 0. 활성화 뒤에는 못 바꿔요", "'4326'"]
+    ], ["애너테이션", "하는 일", "예"]]
+  ]
+},
+"DDIC: Built-in 함수 (SQL·특수 함수), 세부": {
+  lvl: "심화", pre: ["DDIC: Built-in 함수 (SQL·특수 함수)"],
+  g: [
+    ["변환 함수", [
+      ["BINTOHEX, HEXTOBIN", "RAW ↔ CHAR(NUMC)", ""],
+      ["CURRENCY_CONVERSION, UNIT_CONVERSION", "통화·단위 변환", ""],
+      ["TO_BLOB, TO_CLOB, AS_GEO_JSON", "RAW → RAWSTRING, SSTRING → STRING, GEOM_EWKB → JSON (ABAP SQL만)", ""],
+      ["FLTP_TO_DEC", "FLTP → packed (CDS만)", ""],
+      ["DECIMAL_SHIFT", "통화에 맞춰 소수점 이동 (DDIC-based View만)", ""],
+      ["CURR_TO_DECFLOAT_AMOUNT, GET_NUMERIC_VALUE", "금액·수량 → DECFLOAT34 (View Entity만)", ""]
+    ], ["함수", "하는 일", "예"]],
+    ["날짜·시간 함수", [
+      ["DATS_ADD_DAYS, DATS_ADD_MONTHS, DATS_DAYS_BETWEEN, DATS_IS_VALID", "DATS 날짜 계산·검사", "DATS_ADD_DAYS( fldate, 7, 'INITIAL' )"],
+      ["DATN_ADD_DAYS, DATN_ADD_MONTHS, DATN_DAYS_BETWEEN", "DATN 날짜 계산", ""],
+      ["DATS_TO_DATN, DATS_FROM_DATN, TIMS_TO_TIMN, TIMS_FROM_TIMN, TIMS_IS_VALID", "글자형 ↔ DB 날짜·시각 변환, 검사", ""],
+      ["TSTMP_... (ADD_SECONDS, SECONDS_BETWEEN, TO_DATS, TO_TIMS, TO_DST, IS_VALID, CURRENT_UTCTIMESTAMP), DATS_TIMS_TO_TSTMP", "packed 타임스탬프 계산·변환", ""],
+      ["UTCL_CURRENT, UTCL_ADD_SECONDS, UTCL_SECONDS_BETWEEN, TSTMPL_TO_UTCL, TSTMPL_FROM_UTCL", "UTCLONG 타임스탬프", ""],
+      ["ABAP_SYSTEM_TIMEZONE, ABAP_USER_TIMEZONE", "시스템·사용자 시간대", ""]
+    ], ["함수", "하는 일", "예"]],
+    ["날짜·시간 함수 (이어서)", [
+      ["ADD_DAYS, ADD_MONTHS, DAYS_BETWEEN, EXTRACT_YEAR ~ EXTRACT_SECOND, DAYNAME, MONTHNAME, WEEKDAY, IS_VALID", "일반 날짜 함수 (ABAP SQL만)", "EXTRACT_YEAR( fldate )"]
+    ], ["함수", "하는 일", "예"]]
+  ]
+},
+"CDS: ABAP CDS 개요, 세부": {
+  lvl: "심화", pre: ["CDS: ABAP CDS 개요"],
+  g: [
+    ["CDS Entity 종류 (DDL) (이어서)", [
+      ["DDIC-based View (Obsolete)", "옛 CDS 뷰. DDIC View를 함께 만들어요.", "define view (쓰지 말 것)"]
+    ], ["종류", "설명", "문법"]]
+  ]
+},
+"CDS: 일반 문법 규칙, 세부": {
+  lvl: "심화", pre: ["CDS: 일반 문법 규칙"],
+  g: [
+    ["규칙 (이어서)", [
+      ["타입 리터럴", "View Entity와 Hierarchy에서 abap.타입'값' 모양으로 써요.", "abap.dats'20260101'"],
+      ["이스케이프", "작은따옴표는 '' 로, 역슬래시는 \\\\ 로 써요. DDIC-based View는 역슬래시 이스케이프가 안 돼요.", "'It''s'"],
+      ["주석", "// 는 줄 끝까지, /* */ 는 줄 안이나 여러 줄", ""],
+      ["구분자", "문장 끝에 세미콜론(;)을 쓸 수 있고, 꼭 필요한 곳도 있어요.", ""]
+    ], ["대상", "규칙", "예"]]
+  ]
+},
+"CDS: 데이터 타입 (DDIC Built-in 타입 표기), 세부": {
+  lvl: "심화", pre: ["CDS: 데이터 타입 (DDIC Built-in 타입 표기)"],
+  g: [
+    ["CDS 표기와 쓸 수 있는 곳 (이어서)", [
+      ["abap.string, abap.rawstring, abap.geom_ewkb", "요소 타이핑만 돼요(파라미터·CAST 불가).", ""],
+      ["abap.accp(6)", "Table Function 요소에만 써요. 오래된 타입이에요.", ""]
+    ], ["표기", "쓸 수 있는 곳", "예"]]
+  ]
+},
+"CDS: NULL 값, 세부": {
+  lvl: "심화", pre: ["CDS: NULL 값"],
+  g: [
+    ["NULL이 생기는 곳과 다루는 법 (이어서)", [
+      ["on_null 파라미터", "날짜·시간 변환 함수에서 NULL 처리 방식을 정해요.", ""]
+    ], ["대상", "설명", "예"]]
+  ]
+},
+"CDS: 어노테이션 문법 (@Anno), 세부": {
+  lvl: "심화", pre: ["CDS: 어노테이션 문법 (@Anno)"],
+  g: [
+    ["주요 자리 (scope)", [
+      ["엔티티·뷰 어노테이션", "DEFINE VIEW ENTITY, DEFINE TABLE FUNCTION 등 문장 앞", "@EndUserText.label"],
+      ["요소 어노테이션", "SELECT 목록·요소 목록의 요소 앞 (DDIC-based는 뒤에도)", "@Semantics.amount.currencyCode"],
+      ["파라미터 어노테이션", "파라미터 앞(일부는 뒤에도)", "@Environment.systemField"],
+      ["확장·메타데이터 확장 어노테이션", "EXTEND, ANNOTATE 문장 앞", "@Metadata.layer"],
+      ["서비스·역할·Access Policy 어노테이션", "DEFINE SERVICE, DEFINE ROLE, DEFINE ACCESSPOLICY, DEFINE PFCG_MAPPING 앞", "@MappingRole"],
+      ["타입 어노테이션", "DEFINE TYPE 앞", "@EndUserText.label"]
+    ], ["자리", "위치", "예"]]
+  ]
+},
+"CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...), 세부": {
+  lvl: "심화", pre: ["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)"],
+  g: [
+    ["엔티티·뷰 어노테이션 (이어서)", [
+      ["AbapCatalog.extensibility.allowNewCompositions", "Composition으로 새 자식 노드를 붙이는 확장 허용", "true"],
+      ["AbapCatalog.entityBuffer.definitionAllowed", "View Entity 버퍼(엔티티 버퍼) 정의 허용", "true"],
+      ["AbapCatalog.dataMaintenance", "데이터 유지보수 방식", "#RESTRICTED"],
+      ["ObjectModel.usageType.serviceQuality / sizeCategory / dataClass", "성능 기대치(#A~#D, #X, #P), 데이터 양(#S~#XXL), 데이터 종류(#MASTER, #TRANSACTIONAL, #CUSTOMIZING ...)", ""],
+      ["ObjectModel.query.implementedBy", "Custom Entity를 구현하는 ABAP 클래스", "'ABAP:ZCL_FLIGHT_QUERY'"],
+      ["Environment.sql.passValueForClient", "클라이언트 필드 비교에 ? 대신 리터럴 값을 넘길지", "true"]
+    ], ["어노테이션", "뜻", "값 예"]],
+    ["엔티티·뷰 어노테이션 (이어서)", [
+      ["ClientHandling.type / algorithm", "Table Function 등의 클라이언트 처리", "#CLIENT_DEPENDENT / #SESSION_VARIABLE"],
+      ["DataAging.noAgingRestriction", "SAP HANA Data Aging에서 옛 데이터 처리", "true"]
+    ], ["어노테이션", "뜻", "값 예"]],
+    ["요소 어노테이션 (이어서)", [
+      ["ObjectModel.virtualElementCalculatedBy", "Projection View 가상 요소를 계산하는 ABAP 클래스", "'ABAP:ZCL_VIRT'"],
+      ["Aggregation.default", "분석용 측정값(measure)의 기본 집계 (#SUM, #MAX ...)", "#SUM"]
+    ], ["어노테이션", "뜻", "값 예"]]
+  ]
+},
+"CDS: DEFINE VIEW ENTITY, 세부": {
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY"],
+  g: [
+    ["서비스 품질 등급 규칙 (ObjectModel.usageType.serviceQuality)", [
+      ["#A", "DDIC 테이블 3개 이하, 함수 호출·대량 집계 금지, 키로 한 행 읽기 1ms(필드 목록)/2ms(*) 미만", ""],
+      ["#B", "테이블 5개 이하, 함수 호출·대량 집계 금지, 한 행 2ms/5ms 미만", ""],
+      ["#C", "테이블 15개 이하, 대량 집계 금지, 한 행 10ms/20ms 미만", ""],
+      ["#D", "테이블 100개 이하, 실제 데이터로 성능을 테스트·감시", ""],
+      ["#X / #P", "#X는 100개 넘게 가능(테스트 필수), #P는 계층 구조용으로 업무 앱에서 직접 쓰지 않아요", ""]
+    ], ["등급", "조건", "예"]],
+    ["View Entity 전용 어노테이션 (이어서)", [
+      ["Metadata.ignorePropagatedAnnotations", "true면 이 뷰의 직접·파생 어노테이션만 평가하고, 아래 뷰에서 상속된 것은 무시해요", "true"],
+      ["ObjectModel.usageType.dataClass", "#TRANSACTIONAL, #MASTER, #ORGANIZATIONAL, #CUSTOMIZING, #META, #MIXED(기본)", "#TRANSACTIONAL"],
+      ["ObjectModel.usageType.serviceQuality", "#A(대량 트랜잭션), #B, #C(단건 조회), #D(분석), #X(특수, 기본), #P(계층 구조용)", "#C"],
+      ["ObjectModel.usageType.sizeCategory", "스캔할 데이터 양: #S(<1천, 기본), #M(<10만), #L(<1천만), #XL(<1억), #XXL(1억 이상)", "#L"]
+    ], ["어노테이션", "뜻", "값 예"]],
+    ["주의 더 보기", [
+      ["주의 1", "전송된 뒤에는 View Entity 이름을 바꿀 수 없어요. 엔티티 종류를 바꾸는 방법은 [[CDS: 순환 의존과 엔티티 종류 바꾸기]]를 봐요.", ""],
+      ["주의 2", "옛 DDIC-based View와 비교는 [[CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)]]를 봐요.", ""]
+    ]]
+  ]
+},
+"CDS: ASSOCIATION (View Entity), 세부": {
+  lvl: "심화", pre: ["CDS: ASSOCIATION (View Entity)"],
+  g: [
+    ["Association과 조인 (언제 조인이 생기나)", [
+      ["FROM 뒤에 경로 식", "INNER JOIN이 생겨요", "from spfli._Carrier"],
+      ["선택 목록에 공개만", "조인이 생기지 않아요. DB SQL에도 나타나지 않아요", "_Carrier"],
+      ["대상 필드를 선택 목록에", "LEFT OUTER JOIN이 생겨요", "_Carrier.carrname"],
+      ["WHERE에 경로 식", "LEFT OUTER JOIN(many to one)이 생겨요", "where _Carrier.currcode = 'EUR'"],
+      ["다른 뷰가 공개된 Association을 사용", "그 뷰에서 LEFT OUTER JOIN이 생겨요", ""],
+      ["ABAP SQL 경로 식", "LEFT OUTER JOIN이 생겨요", "SELECT \\_carrier-carrname ..."]
+    ], ["사용 방법", "DB에서", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "자기 자신을 대상으로 하는 self Association은 정의한 뷰 안에서 조인이 생기는 곳에 쓸 수 없어요. 공개된 self Association은 [[CDS: DEFINE HIERARCHY]]나 ABAP SQL HIERARCHY 생성기의 계층 Association으로 쓸 수 있어요.", ""],
+      ["주의 2", "조인 종류 바꾸기·필터 등 경로 식 속성은 [[CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)]]를 봐요. ABAP SQL에서 쓰는 법은 [[SQL 경로 식 (\\_assoc)]]을 봐요. 순환 의존은 대량 활성화 문제를 일으키니 피해요.", ""]
+    ]]
+  ]
+},
+"CDS: COMPOSITION, ASSOCIATION TO PARENT, 세부": {
+  lvl: "심화", pre: ["CDS: COMPOSITION, ASSOCIATION TO PARENT"],
+  g: [
+    ["규칙 (이어서)", [
+      ["경로 식", "COMPOSITION 대상을 경로 식으로 지정할 수 없어요", ""],
+      ["손자", "자식은 다시 부모가 되어 COMPOSITION을 가질 수 있어요", ""]
+    ], ["대상", "규칙", "예"]]
+  ]
+},
+"CDS: 선택 목록 (element, KEY, AS), 세부": {
+  lvl: "심화", pre: ["CDS: 선택 목록 (element, KEY, AS)"],
+  g: [
+    ["요소 종류 (이어서)", [
+      ["aggr_expr / arith_expr / builtin_func / case_expr / cast_expr AS alias", "집계식, 산술식, 내장 함수, CASE, CAST", "sum( seatsocc ) as Occ"],
+      ["SQL 스칼라 함수 AS alias", "CDS 스칼라 함수 호출", "ZSF_ADD_TAX( ... ) as Gross"],
+      ["$projection.elem (reuse_exp) AS alias", "같은 목록의 앞 식 재사용", "$projection.FreeSeats * 2 as X"],
+      ["EnumConstant AS alias", "CDS 열거 상수", "ZT_STATUS.#CANCELLED as St"]
+    ], ["모양", "뜻", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "공개된 Association의 어노테이션은 CL_DD_DDL_ANNOTATION_SERVICE로 평가할 때 앞 단계 공개에서 상속돼요. 요소 어노테이션 목록은 [[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)]]을 봐요.", ""]
+    ]]
+  ]
+},
+"CDS: WHERE, GROUP BY, HAVING (View Entity), 세부": {
+  lvl: "심화", pre: ["CDS: WHERE, GROUP BY, HAVING (View Entity)"],
+  g: [
+    ["절별 피연산자 (이어서)", [
+      ["경로 식 조건", "WHERE·HAVING의 경로 식은 Non-SQL 대상이 없고 모든 Association이 to-one(또는 to-one 속성 지정)이어야 해요", "_Carrier.carrname"]
+    ], ["대상", "규칙", "예"]]
+  ]
+},
+"CDS: 피연산자 (리터럴, 필드, 열거 상수), 세부": {
+  lvl: "심화", pre: ["CDS: 피연산자 (리터럴, 필드, 열거 상수)"],
+  g: [
+    ["타입 리터럴 종류 (이어서)", [
+      ["금액·수량", "abap.curr'…', abap.quan'…'", "abap.curr'123.45'"]
+    ], ["종류", "모양", "예"]]
+  ]
+},
+"CDS: 세션 변수 ($session), 세부": {
+  lvl: "심화", pre: ["CDS: 세션 변수 ($session)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "응용 세션 변수를 쓰는 View Entity는 대체 객체(replacement object)로 쓸 수 있어야 해서 입력 파라미터가 없어야 해요. AMDP에서 쓸 수 없고, ADT Data Preview도 안 돼요. 응용 세션 변수는 View Entity에서만 지원하고, 응용 프로그램에서는 읽기만 해요.", ""],
+      ["주의 2", "HANA 세션 변수 자체는 [[SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)]]를 봐요.", ""]
+    ]]
   ]
 }
 });
@@ -22610,21 +22845,15 @@ D.push(
 ["CDS: 데이터 타입 (DDIC Built-in 타입 표기)","abencds_overview_builtin_types.htm","cds",0,"CDS에는 자기만의 기본 타입이 없고 DDIC Built-in 타입을 abap.타입 모양으로 써요. 요소·파라미터 타이핑과 CAST 대상에 쓸 수 있는 타입이 조금씩 달라요.","define view entity ZI_FlightTyped\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      cast( seatsmax as abap.int4 )       as SeatsMax,\n      cast( carrid as abap.char( 10 ) )   as CarrierText,\n      cast( price as abap.dec( 15, 2 ) )  as PriceDec\n}",""],
 ["CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)","abencds_calc_quan.htm","cds",0,"CDS에서 금액은 통화 키(CUKY), 수량은 단위 키(UNIT)를 어노테이션으로 참조해야 의미가 생겨요. View Entity는 계산·비교·UNION에서 이 참조를 검사하고, 금액·수량끼리 계산한 결과는 '계산된 수량(calculated quantity)'이 돼요.","define view entity ZI_FlightAmount\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'Currency'\n      price    as Price,\n      currency as Currency,\n      // 참조 정보를 떼고 숫자만\n      get_numeric_value( price ) as PriceValue\n}",""],
 ["CDS: NULL 값","abencds_null_values.htm","cds",0,"NULL은 DB가 '값이 정해지지 않음'을 나타내는 특별한 값이에요. CDS View Entity에서는 외부 조인, 집계 함수, 식에서 NULL이 생길 수 있고, IS NULL, COALESCE, CASE ... ELSE NULL 등으로 다뤄요.","define view entity ZI_CarrierFlights\n  as select from scarr\n    left outer join spfli on spfli.carrid = scarr.carrid\n{\n  key scarr.carrid,\n  key coalesce( spfli.connid, '0000' ) as ConnId,\n      scarr.carrname\n}\nwhere spfli.cityfrom is not null\n   or spfli.carrid is null",""],
-["CDS: DEFINE TYPE (Simple Type)","abencds_define_simple_type.htm","cds",0,"CDS TDL로 기본(elementary) 데이터 타입을 정의해요. Data Element·Domain의 후속이라고 보면 되고, 어노테이션으로 라벨 같은 메타데이터를 함께 넘겨요. CDS 요소·파라미터·CAST와 ABAP의 TYPE 뒤에 쓸 수 있어요.","// TDL 소스 ZT_PRICE\n@EndUserText.label: '항공 요금'\ndefine type ZT_PRICE : abap.dec( 15, 2 );\n\n// TDL 소스 ZT_CARRIER (Data Element 기반)\n@EndUserText.label: '항공사'\ndefine type ZT_CARRIER : s_carr_id;\n\n// ABAP에서\nDATA lv_price TYPE zt_price.",""],
-["CDS: DEFINE TYPE ... ENUM (Enumerated Type)","abencds_define_enum_type.htm","cds",0,"CDS TDL로 열거형(enum) 타입을 정의해요. 허용 값(열거 상수) 목록을 정해 두면, 그 타입으로 선언한 CDS 요소·파라미터·ABAP 변수에는 그 값만 들어갈 수 있어요.","// TDL 소스 ZT_FLIGHT_STATUS\n@EndUserText.label: '항공편 상태'\ndefine type ZT_FLIGHT_STATUS : abap.char( 1 ) enum\n{\n  @EndUserText.label: '계획'\n  PLANNED   = initial;\n  @EndUserText.label: '출발'\n  DEPARTED  = 'D';\n  @EndUserText.label: '취소'\n  CANCELLED = 'C';\n}\n\n// ABAP에서\nDATA lv_status TYPE zt_flight_status.\nlv_status = zt_flight_status-cancelled.",""],
+["CDS: DEFINE TYPE (Simple Type)","abencds_define_simple_type.htm","cds",0,"CDS TDL로 기본(elementary) 데이터 타입을 정의해요. Data Element·Domain의 후속이라고 보면 되고, 어노테이션으로 라벨 같은 메타데이터를 함께 넘겨요. CDS 요소·파라미터·CAST와 ABAP의 TYPE 뒤에 쓸 수 있어요.","// TDL 소스 ZT_PRICE\n@EndUserText.label: '항공 요금'\ndefine type ZT_PRICE : abap.dec( 15, 2 );\n\n// TDL 소스 ZT_CARRIER (Data Element 기반)\n@EndUserText.label: '항공사'\ndefine type ZT_CARRIER : s_carr_id;\n\n// ABAP에서\nDATA gv_price TYPE zt_price.",""],
+["CDS: DEFINE TYPE ... ENUM (Enumerated Type)","abencds_define_enum_type.htm","cds",0,"CDS TDL로 열거형(enum) 타입을 정의해요. 허용 값(열거 상수) 목록을 정해 두면, 그 타입으로 선언한 CDS 요소·파라미터·ABAP 변수에는 그 값만 들어갈 수 있어요.","// TDL 소스 ZT_FLIGHT_STATUS\n@EndUserText.label: '항공편 상태'\ndefine type ZT_FLIGHT_STATUS : abap.char( 1 ) enum\n{\n  @EndUserText.label: '계획'\n  PLANNED   = initial;\n  @EndUserText.label: '출발'\n  DEPARTED  = 'D';\n  @EndUserText.label: '취소'\n  CANCELLED = 'C';\n}\n\n// ABAP에서\nDATA gv_status TYPE zt_flight_status.\ngv_status = zt_flight_status-cancelled.",""],
 ["CDS: DEFINE SCALAR FUNCTION","abencds_define_scalar_function.htm","cds",0,"CDS FDL로 스칼라 함수(값 하나를 돌려주는 함수)를 정의해요. SQL 기반 스칼라 함수는 AMDP 스칼라 함수로 구현하고, View Entity의 식 자리에서 내장 함수처럼 불러 써요.","// FDL 소스 ZSF_ADD_TAX\ndefine scalar function ZSF_ADD_TAX\n  with parameters\n    amount : abap.dec( 15, 2 )\n    rate   : abap.dec( 5, 2 )\n  returns abap.dec( 15, 2 );\n\n// View Entity에서 사용\ndefine view entity ZI_FlightGross\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      ZSF_ADD_TAX( amount => price, rate => abap.dec'10.00' ) as Gross\n}",""]
 );
 
 Object.assign(DETAIL, {
 "CDS: ABAP CDS 개요": {
-  src: ["abencds_syntax.htm", "abencds_language_elements.htm", "abencds_entities.htm", "abencds_f1_ddl_syntax.htm", "abencds_view_entity.htm"],
-  p: [
-    "ABAP CDS는 SAP의 CDS 개념을 AS ABAP에 맞게 구현한 것이에요. DB 테이블 위에 '항공편', '예약' 같은 의미 있는 모델을 만들고, ABAP SQL은 그 모델을 테이블처럼 읽어요. SAP HANA의 인메모리 장점을 살리기 쉬워요. RAP(ABAP RESTful Application Programming Model)은 CDS 데이터 모델 위에 동작(behavior)을 붙여 애플리케이션을 만들어요.",
-    "CDS 객체는 언어별로 다른 소스 코드 종류에 들어가요. 각 소스는 ADT(ABAP Development Tools for Eclipse)에서 편집해요.",
-    "DDL 소스의 CDS Entity는 이름이 전역 타입 네임스페이스에 들어가서, ABAP에서 TYPE ZI_Flight 처럼 구조 타입으로도 쓸 수 있어요. 데이터 정의(Data Definition)의 엔티티 종류는 View Entity, Projection View, Table Function, Hierarchy, Custom Entity, Abstract Entity가 있어요. 옛 DDIC-based View(DEFINE VIEW)는 쓰지 말 것이에요.",
-    "어노테이션(@...)은 모든 CDS 소스에 붙여 메타데이터를 더해요. 원본의 '기능 표(Feature Tables)' 페이지에는 언어 요소마다 처음 나온 릴리스가 정리돼 있어요.",
-    "CDS 모델은 CSN(CDS Schema Notation)이라는 데이터 형식으로 다른 플랫폼(예: SAP Analytics Cloud)과 메타데이터를 주고받을 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP CDS는 SAP의 CDS 개념을 AS ABAP에 맞게 구현한 것이에요. DB 테이블 위에 '항공편', '예약' 같은 의미 있는 모델을 만들고, ABAP SQL은 그 모델을 테이블처럼 읽어요. SAP HANA의 인메모리 장점을 살리기 쉬워요. RAP(ABAP RESTful Application Programming Model)은 CDS 데이터 모델 위에 동작(behavior)을 붙여 애플리케이션을 만들어요.", "CDS 객체는 언어별로 다른 소스 코드 종류에 들어가요. 각 소스는 ADT(ABAP Development Tools for Eclipse)에서 편집해요.", "DDL 소스의 CDS Entity는 이름이 전역 타입 네임스페이스에 들어가서, ABAP에서 TYPE ZI_Flight 처럼 구조 타입으로도 쓸 수 있어요. 데이터 정의(Data Definition)의 엔티티 종류는 View Entity, Projection View, Table Function, Hierarchy, Custom Entity, Abstract Entity가 있어요. 옛 DDIC-based View(DEFINE VIEW)는 쓰지 말 것이에요.", "어노테이션(@...)은 모든 CDS 소스에 붙여 메타데이터를 더해요. 원본의 '기능 표(Feature Tables)' 페이지에는 언어 요소마다 처음 나온 릴리스가 정리돼 있어요.", "CDS 모델은 CSN(CDS Schema Notation)이라는 데이터 형식으로 다른 플랫폼(예: SAP Analytics Cloud)과 메타데이터를 주고받을 수 있어요."],
   g: [
     ["CDS 언어와 소스 종류", [
       ["CDS DDL (Data Definition)", "데이터 모델(엔티티)을 정의해요. 어노테이션 정의(DDLA), 메타데이터 확장(DDLX), 튜닝 객체도 DDL 계열이에요.", "CDS: DEFINE VIEW ENTITY"],
@@ -22640,16 +22869,24 @@ Object.assign(DETAIL, {
       ["Table Function", "AMDP 함수로 결과를 만드는 엔티티", "define table function"],
       ["Hierarchy", "부모-자식 관계로 계층을 만드는 엔티티", "define hierarchy"],
       ["Custom Entity", "ABAP 클래스로 직접 읽는 엔티티 (SQL 불가)", "define custom entity"],
-      ["Abstract Entity", "DB 인스턴스 없이 타입만 정의", "define abstract entity"],
-      ["DDIC-based View (Obsolete)", "옛 CDS 뷰. DDIC View를 함께 만들어요.", "define view (쓰지 말 것)"]
+      ["Abstract Entity", "DB 인스턴스 없이 타입만 정의", "define abstract entity"]
     ], ["종류", "설명", "문법"]]
   ],
   n: [
     "CDS 소스 코드는 SE11이 아니라 ADT에서만 만들고 편집해요. 활성화하면 DB에 SQL 뷰 등이 생기고, 전송된 뒤 대상 시스템에서 다시 활성화돼요.",
-    "새 개발에는 DDIC-based View 대신 [[CDS: DEFINE VIEW ENTITY]]를 써요."
+    "새 개발에는 DDIC-based View 대신 [[CDS: DEFINE VIEW ENTITY]]를 써요.",
+    "나머지 옵션과 주의는 [[CDS: ABAP CDS 개요, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_syntax.htm",
+    "abencds_language_elements.htm",
+    "abencds_entities.htm",
+    "abencds_f1_ddl_syntax.htm",
+    "abencds_view_entity.htm"
   ]
 },
 "CDS: 일반 문법 규칙": {
+  lvl: "심화", pre: [],
   g: [
     ["규칙", [
       ["키워드", "모두 대문자, 모두 소문자, 또는 첫 글자만 대문자로 써요. 그 밖의 섞어 쓰기는 안 돼요.", "SELECT, select, Select"],
@@ -22657,21 +22894,17 @@ Object.assign(DETAIL, {
       ["이름 관례", "Association 이름은 _로 시작하는 것을 권해요.", "_Carrier"],
       ["여러 부분 이름", "점(.)으로 이어요. 경로, 데이터 소스 접두사 붙은 필드, 구조화된 어노테이션에 써요.", "sflight.carrid, _Carrier.carrname"],
       ["예약어", "ALL, AND, AS, ASSOCIATION, AVG, CASE, CAST, COUNT, CROSS, DISTINCT, EXISTS, EXTEND, FROM, FULL, GROUP, HAVING, INNER, JOIN, KEY, LEFT, MAX, MIN, NOT, NULL, ON, OR, ORDER, RIGHT, SELECT, SUM, UNION, VIEW, WHEN, WHERE는 이름으로 못 써요.", ""],
-      ["타입 없는 리터럴", "글자는 작은따옴표 안, 숫자는 0~9 숫자열(부호, 소수점 가능)이에요.", "'LH', 100, -1.5"],
-      ["타입 리터럴", "View Entity와 Hierarchy에서 abap.타입'값' 모양으로 써요.", "abap.dats'20260101'"],
-      ["이스케이프", "작은따옴표는 '' 로, 역슬래시는 \\\\ 로 써요. DDIC-based View는 역슬래시 이스케이프가 안 돼요.", "'It''s'"],
-      ["주석", "// 는 줄 끝까지, /* */ 는 줄 안이나 여러 줄", ""],
-      ["구분자", "문장 끝에 세미콜론(;)을 쓸 수 있고, 꼭 필요한 곳도 있어요.", ""]
+      ["타입 없는 리터럴", "글자는 작은따옴표 안, 숫자는 0~9 숫자열(부호, 소수점 가능)이에요.", "'LH', 100, -1.5"]
     ], ["대상", "규칙", "예"]]
   ],
-  n: ["보호된 이름 목록은 DDIC 테이블 TRESE에 있어요. 파라미터 이름 등은 여기 있는 예약어를 쓸 수 없어요."]
+  n: [
+    "보호된 이름 목록은 DDIC 테이블 TRESE에 있어요. 파라미터 이름 등은 여기 있는 예약어를 쓸 수 없어요.",
+    "나머지 옵션과 주의는 [[CDS: 일반 문법 규칙, 세부]]에 모아 뒀어요."
+  ]
 },
 "CDS: 데이터 타입 (DDIC Built-in 타입 표기)": {
-  src: ["abencds_data_types.htm", "abencds_builtin_types.htm", "abencds_user_defined_types.htm"],
-  p: [
-    "CDS 고유의 기본 타입은 아직 없어요. DDIC Built-in 타입을 abap. 접두사와 함께 써요. 길이·소수 자리가 정해진 타입(INT4 등)은 괄호 값을 생략할 수 있어요. ACCP만은 항상 abap.accp(6)처럼 길이를 써야 해요.",
-    "직접 만든 타입이 필요하면 CDS 사용자 정의 타입(Simple Type, Enumerated Type)을 써요. 이 타입들은 전역 타입처럼 ABAP에서도 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: ["DDIC: Built-in 타입 목록"],
+  p: ["CDS 고유의 기본 타입은 아직 없어요. DDIC Built-in 타입을 abap. 접두사와 함께 써요. 길이·소수 자리가 정해진 타입(INT4 등)은 괄호 값을 생략할 수 있어요. ACCP만은 항상 abap.accp(6)처럼 길이를 써야 해요.", "직접 만든 타입이 필요하면 CDS 사용자 정의 타입(Simple Type, Enumerated Type)을 써요. 이 타입들은 전역 타입처럼 ABAP에서도 쓸 수 있어요."],
   g: [
     ["CDS 표기와 쓸 수 있는 곳", [
       ["abap.char(len), abap.numc(len), abap.sstring(len)", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.char( 10 )"],
@@ -22679,24 +22912,23 @@ Object.assign(DETAIL, {
       ["abap.curr(len,dec), abap.cuky, abap.quan(len,dec), abap.unit", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.curr( 15, 2 )"],
       ["abap.dats, abap.tims, abap.datn, abap.timn, abap.utcl", "요소, 파라미터, CAST 대상 모두 가능해요.", "abap.dats"],
       ["abap.clnt, abap.lang", "요소, 파라미터, CAST 대상 모두 가능해요.", ""],
-      ["abap.raw(len)", "요소, 파라미터는 되지만 CAST 대상은 안 돼요.", ""],
-      ["abap.string, abap.rawstring, abap.geom_ewkb", "요소 타이핑만 돼요(파라미터·CAST 불가).", ""],
-      ["abap.accp(6)", "Table Function 요소에만 써요. 오래된 타입이에요.", ""]
+      ["abap.raw(len)", "요소, 파라미터는 되지만 CAST 대상은 안 돼요.", ""]
     ], ["표기", "쓸 수 있는 곳", "예"]]
   ],
   n: [
     "CDS Simple Type에는 abap.accp와 abap.fltp를 쓸 수 없어요. fltp 대신 decfloat 타입을 써요.",
-    "DDIC 쪽 타입 설명은 [[DDIC: Built-in 타입 목록]]을 봐요."
+    "DDIC 쪽 타입 설명은 [[DDIC: Built-in 타입 목록]]을 봐요.",
+    "나머지 옵션과 주의는 [[CDS: 데이터 타입 (DDIC Built-in 타입 표기), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_data_types.htm",
+    "abencds_builtin_types.htm",
+    "abencds_user_defined_types.htm"
   ]
 },
 "CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)": {
-  src: ["aben_cds_special_data_types.htm", "abencds_amount_field.htm", "abencds_quantity_field.htm", "abencds_calculated_quantity.htm", "abencds_arit_exp_calc_v2.htm"],
-  p: [
-    "금액 필드(amount field)는 통화의 가장 작은 단위로 저장된 정수처럼 다뤄요. 타입은 CURR, DECFLOAT34, DEC, FLTP가 될 수 있어요. CURR이면 @Semantics.amount.currencyCode로 통화 키(CUKY 타입 필드)를 꼭 참조해야 하고, 다른 타입은 참조를 붙이면 금액 필드가 돼요. 소수 자리는 기본 2자리이고, 다른 통화는 TCURX 테이블에 따로 정해요.",
-    "수량 필드(quantity field)는 QUAN, DECFLOAT16/34, DEC, FLTP, INT1/2/4 타입이 될 수 있어요. QUAN이면 @Semantics.quantity.unitOfMeasure로 단위 키(UNIT 타입 필드, T006 값)를 꼭 참조해요.",
-    "계산된 수량(calculated quantity)은 금액·수량 필드로 계산한 결과 타입이에요. DDIC 타입은 DECFLOAT34이고, 같은 뷰 안의 CHAR 타입 '계산된 단위(calculated unit)' 필드를 @Semantics.quantity.unitOfMeasure: 'calculatedUnit'으로 참조해야 해요. 계산된 단위 타이핑에는 Data Element DD_CDS_CALCULATED_UNIT를 쓸 수 있어요.",
-    "View Entity는 산술식, 집계 함수, CASE, UNION, INTERSECT, 비교에서 이 참조를 확인해요. CAST는 금액·수량 정보를 다루지 않아요(대상이 CURR이면 통화 참조, QUAN이면 단위 참조만 필요해요)."
-  ],
+  lvl: "심화", pre: [],
+  p: ["금액 필드(amount field)는 통화의 가장 작은 단위로 저장된 정수처럼 다뤄요. 타입은 CURR, DECFLOAT34, DEC, FLTP가 될 수 있어요. CURR이면 @Semantics.amount.currencyCode로 통화 키(CUKY 타입 필드)를 꼭 참조해야 하고, 다른 타입은 참조를 붙이면 금액 필드가 돼요. 소수 자리는 기본 2자리이고, 다른 통화는 TCURX 테이블에 따로 정해요.", "수량 필드(quantity field)는 QUAN, DECFLOAT16/34, DEC, FLTP, INT1/2/4 타입이 될 수 있어요. QUAN이면 @Semantics.quantity.unitOfMeasure로 단위 키(UNIT 타입 필드, T006 값)를 꼭 참조해요.", "계산된 수량(calculated quantity)은 금액·수량 필드로 계산한 결과 타입이에요. DDIC 타입은 DECFLOAT34이고, 같은 뷰 안의 CHAR 타입 '계산된 단위(calculated unit)' 필드를 @Semantics.quantity.unitOfMeasure: 'calculatedUnit'으로 참조해야 해요. 계산된 단위 타이핑에는 Data Element DD_CDS_CALCULATED_UNIT를 쓸 수 있어요.", "View Entity는 산술식, 집계 함수, CASE, UNION, INTERSECT, 비교에서 이 참조를 확인해요. CAST는 금액·수량 정보를 다루지 않아요(대상이 CURR이면 통화 참조, QUAN이면 단위 참조만 필요해요)."],
   g: [
     ["산술식 결과 (View Entity)", [
       ["금액 ± 금액 (같은 통화 키)", "금액", "price + price"],
@@ -22715,9 +22947,19 @@ Object.assign(DETAIL, {
     "한 뷰에서 계산된 단위 하나는 계산된 수량 하나에만 참조로 쓸 수 있어요.",
     "계산된 수량은 View Entity와 Projection View에서만 돼요."
   ],
-  chk: ["금액·수량 산술식의 모든 조합 결과표(abencds_arit_exp_calc_v2)는 요약만 했어요. 정확한 조합은 원문 표를 확인해요."]
+  chk: [
+    "금액·수량 산술식의 모든 조합 결과표(abencds_arit_exp_calc_v2)는 요약만 했어요. 정확한 조합은 원문 표를 확인해요."
+  ],
+  src: [
+    "aben_cds_special_data_types.htm",
+    "abencds_amount_field.htm",
+    "abencds_quantity_field.htm",
+    "abencds_calculated_quantity.htm",
+    "abencds_arit_exp_calc_v2.htm"
+  ]
 },
 "CDS: NULL 값": {
+  lvl: "심화", pre: ["ABAP SQL: NULL 값"],
   g: [
     ["NULL이 생기는 곳과 다루는 법", [
       ["외부 조인", "짝이 없는 쪽 열이 NULL이 돼요.", "left outer join"],
@@ -22725,20 +22967,17 @@ Object.assign(DETAIL, {
       ["식", "NULL이 들어간 식은 대개 NULL이에요.", ""],
       ["IS [NOT] NULL", "NULL인지 검사해요.", "where x is null"],
       ["COALESCE( a, b )", "a가 NULL이면 b를 돌려줘요.", "coalesce( spfli.connid, '0000' )"],
-      ["CASE ... ELSE NULL", "View Entity의 CASE에서 명시적으로 NULL을 돌려줘요.", ""],
-      ["on_null 파라미터", "날짜·시간 변환 함수에서 NULL 처리 방식을 정해요.", ""]
+      ["CASE ... ELSE NULL", "View Entity의 CASE에서 명시적으로 NULL을 돌려줘요.", ""]
     ], ["대상", "설명", "예"]]
   ],
-  n: ["ABAP으로 읽어 들일 때 NULL은 초기값이 돼요. 자세한 것은 [[ABAP SQL: NULL 값]]을 봐요."]
+  n: [
+    "ABAP으로 읽어 들일 때 NULL은 초기값이 돼요. 자세한 것은 [[ABAP SQL: NULL 값]]을 봐요.",
+    "나머지 옵션과 주의는 [[CDS: NULL 값, 세부]]에 모아 뒀어요."
+  ]
 },
 "CDS: DEFINE TYPE (Simple Type)": {
-  src: ["abencds_tdl.htm", "abencds_types.htm", "abencds_define_type.htm", "abencds_simple_types.htm", "abencds_simple_type_anno.htm", "abencds_dtel.htm", "abencds_simple_type.htm"],
-  p: [
-    "TDL 소스 하나에 타입 하나를 정의하고, 타입 이름과 소스 이름이 같아야 해요. 이름은 전역 타입 네임스페이스에 들어가서 Data Element·클래스 이름과 겹치면 안 돼요. 활성화하면 메타데이터가 시스템 테이블에 생겨요. 한 번 활성화한 이름은 바꿀 수 없어요.",
-    "타입은 세 가지로 지정해요: DDIC Built-in 타입(abap.dec(15,2) 등), DDIC Data Element, 다른 Simple Type. 다른 Simple Type 위에 쌓으면 어노테이션을 물려받고 덮어쓸 수 있어요. 쌓는 깊이는 최대 5단계예요.",
-    "Data Element로 타이핑하면 타입·길이·소수 자리와 함께 변환 루틴, 소문자 허용, 변경 문서 플래그, 필드 라벨이 어노테이션 값으로 물려와요. Search Help, 짧은·긴 라벨, Domain의 출력 길이는 물려오지 않아요. 값 도움은 Consumption.valueHelpDefinition 어노테이션으로 줘요.",
-    "쓸 수 있는 곳: 다른 Simple Type, View Entity와 Projection View의 CAST(Projection은 PRESERVING TYPE과 함께), Custom·Abstract Entity의 요소, 여러 엔티티의 파라미터, ABAP의 TYPE 뒤. RTTI로 속성을 읽을 수 있어요. DDIC 안(Data Element, DDIC View 타이핑)에서는 못 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["TDL 소스 하나에 타입 하나를 정의하고, 타입 이름과 소스 이름이 같아야 해요. 이름은 전역 타입 네임스페이스에 들어가서 Data Element·클래스 이름과 겹치면 안 돼요. 활성화하면 메타데이터가 시스템 테이블에 생겨요. 한 번 활성화한 이름은 바꿀 수 없어요.", "타입은 세 가지로 지정해요: DDIC Built-in 타입(abap.dec(15,2) 등), DDIC Data Element, 다른 Simple Type. 다른 Simple Type 위에 쌓으면 어노테이션을 물려받고 덮어쓸 수 있어요. 쌓는 깊이는 최대 5단계예요.", "Data Element로 타이핑하면 타입·길이·소수 자리와 함께 변환 루틴, 소문자 허용, 변경 문서 플래그, 필드 라벨이 어노테이션 값으로 물려와요. Search Help, 짧은·긴 라벨, Domain의 출력 길이는 물려오지 않아요. 값 도움은 Consumption.valueHelpDefinition 어노테이션으로 줘요.", "쓸 수 있는 곳: 다른 Simple Type, View Entity와 Projection View의 CAST(Projection은 PRESERVING TYPE과 함께), Custom·Abstract Entity의 요소, 여러 엔티티의 파라미터, ABAP의 TYPE 뒤. RTTI로 속성을 읽을 수 있어요. DDIC 안(Data Element, DDIC View 타이핑)에서는 못 써요."],
   g: [
     ["타입 어노테이션 (type_annot)", [
       ["AbapCatalog.typeSpec.changeDocumentRelevant", "이 타입을 참조하는 필드의 변경을 변경 문서에 기록할지", "true / false"],
@@ -22759,16 +22998,20 @@ Object.assign(DETAIL, {
     "Simple Type은 RAP·OData·Fiori용으로 설계돼서 SAP GUI·다이나프로 지원은 기본 수준이에요.",
     "어노테이션 값은 CL_DD_DDL_ANNOTATION_SERVICE로, 타입을 쓰는 필드는 CL_DD_SOBJECT_FACTORY로 평가할 수 있어요.",
     "C1(시스템 내부 사용), C2(원격 API) 계약으로 릴리스할 수 있어요."
+  ],
+  src: [
+    "abencds_tdl.htm",
+    "abencds_types.htm",
+    "abencds_define_type.htm",
+    "abencds_simple_types.htm",
+    "abencds_simple_type_anno.htm",
+    "abencds_dtel.htm",
+    "abencds_simple_type.htm"
   ]
 },
 "CDS: DEFINE TYPE ... ENUM (Enumerated Type)": {
-  src: ["abencds_enumeration_types.htm", "abencds_enum_type_anno.htm", "abencds_use_enum_type.htm", "abencds_enum_field_v2.htm"],
-  p: [
-    "기본 타입(BaseType)은 저장 모양을 정해요: abap.int1, abap.int2, abap.int4, abap.char(1~8), abap.numc(1~8). 각 열거 상수에 기본 타입에 맞는 값(타입 없는 리터럴)을 주고, 정확히 한 상수에는 INITIAL을 줘서 기본 타입의 초기값을 갖게 해요. 상수 이름과 값은 타입 안에서 유일해야 하고, 순서는 상관없어요.",
-    "다른 열거형 위에 쌓으면(DEFINE TYPE ZT_B : ZT_A;) 상수를 그대로 물려받고 ENUM 블록을 쓰지 않아요.",
-    "View Entity에서는 EnumType.#Constant 모양으로 상수를 SELECT 목록, 비교, CASE에 써요. CAST로 열거형 ↔ 기본 타입을 바꿀 수 있어요.",
-    "ABAP에서 쓰면 처음 쓰는 곳 앞에 타입 이름과 같은 열거 구조체가 프로그램 전역에 암시적으로 선언돼요. 구조체 컴포넌트가 상수이고, 정의 순서가 아니라 알파벳 순으로 놓여요. 그다음부터는 ABAP 열거형([[열거형 사용 (enum)]])과 똑같이 써요. 타입 설명 클래스는 CL_ABAP_ENUMDESCR예요."
-  ],
+  lvl: "심화", pre: ["열거형 사용 (enum)"],
+  p: ["기본 타입(BaseType)은 저장 모양을 정해요: abap.int1, abap.int2, abap.int4, abap.char(1~8), abap.numc(1~8). 각 열거 상수에 기본 타입에 맞는 값(타입 없는 리터럴)을 주고, 정확히 한 상수에는 INITIAL을 줘서 기본 타입의 초기값을 갖게 해요. 상수 이름과 값은 타입 안에서 유일해야 하고, 순서는 상관없어요.", "다른 열거형 위에 쌓으면(DEFINE TYPE ZT_B : ZT_A;) 상수를 그대로 물려받고 ENUM 블록을 쓰지 않아요.", "View Entity에서는 EnumType.#Constant 모양으로 상수를 SELECT 목록, 비교, CASE에 써요. CAST로 열거형 ↔ 기본 타입을 바꿀 수 있어요.", "ABAP에서 쓰면 처음 쓰는 곳 앞에 타입 이름과 같은 열거 구조체가 프로그램 전역에 암시적으로 선언돼요. 구조체 컴포넌트가 상수이고, 정의 순서가 아니라 알파벳 순으로 놓여요. 그다음부터는 ABAP 열거형([[열거형 사용 (enum)]])과 똑같이 써요. 타입 설명 클래스는 CL_ABAP_ENUMDESCR예요."],
   g: [
     ["구성 요소", [
       ["@type_annot", "타입 머리 어노테이션 (선택)", "@EndUserText.label: '상태'"],
@@ -22788,17 +23031,19 @@ Object.assign(DETAIL, {
     "열거형은 항상 elementary 타입이에요. 디버거에서는 ENUM으로 보여요.",
     "DDIC 안의 타입으로는 쓸 수 없고, 메타데이터 확장도 지원하지 않아요."
   ],
-  chk: ["CDS 열거형 요소를 쓸 수 있는 연산자 위치의 상세 목록(abencds_use_enum_type)은 요약만 했어요."]
+  chk: [
+    "CDS 열거형 요소를 쓸 수 있는 연산자 위치의 상세 목록(abencds_use_enum_type)은 요약만 했어요."
+  ],
+  src: [
+    "abencds_enumeration_types.htm",
+    "abencds_enum_type_anno.htm",
+    "abencds_use_enum_type.htm",
+    "abencds_enum_field_v2.htm"
+  ]
 },
 "CDS: DEFINE SCALAR FUNCTION": {
-  src: ["abencds_fdl.htm", "abencds_fdl_concept.htm", "abencds_functions.htm", "abencds_scalar_functions.htm", "abencds_ana_scalar_function.htm", "abencds_sql_scalar_function.htm", "abencds_scalar_typing.htm", "abencds_with_reference_type.htm", "abencds_parameter_passing.htm", "abencds_scalar_func_impl_ref.htm"],
-  p: [
-    "CDS 함수는 사용자 정의 함수(SQL 기반 스칼라 함수)와 SAP이 주는 시스템 함수(분석용 스칼라 함수, SQL 기반 스칼라 함수)로 나뉘어요. 내장 함수(숫자·문자열·날짜 함수 등)는 FDL로 정의된 게 아니라 별개예요. Table Function은 이름과 달리 CDS 함수가 아니라 데이터 정의예요.",
-    "SQL 기반 스칼라 함수는 개발 객체 세 개로 이뤄져요. ① FDL의 DEFINE SCALAR FUNCTION(정의), ② ADT 양식 편집기에서 만드는 스칼라 함수 구현 참조(이름 = 함수 이름 + _SQL), ③ FOR SCALAR FUNCTION으로 선언한 AMDP 함수 메서드(SQLScript 구현).",
-    "분석용 스칼라 함수(구현 참조 이름 + _ANA)는 ABAP Analytical Engine 같은 분석 런타임이 계산해요. SAP만 정의할 수 있고 Analytical Query 요소 목록에서 써요: CALENDAR_OPERATION, CALENDAR_SHIFT, DEVIATION_RATIO, HRY_NODE_SIGN_VALUE, RATIO_OF, SQRT.",
-    "이름은 최대 26자(구현 참조 접미사 4자를 남겨요), QCM으로 시작하면 안 되고, 첫째·둘째·셋째·마지막 글자가 _이면 안 돼요. 입력 파라미터 수에는 제한이 없어요.",
-    "부를 때는 ( pname => 실제값, ... )으로 넘겨요. 실제값 타입이 파라미터 타입과 정확히 같아야 해요. 리터럴, 파라미터, 세션 변수, 필드, 내장 함수, 산술식, 집계식, CAST, CASE, 다른 스칼라 함수, $projection, 경로 식을 넘길 수 있어요."
-  ],
+  lvl: "심화", pre: ["AMDP 함수 구현 (테이블 함수, 스칼라 함수)"],
+  p: ["CDS 함수는 사용자 정의 함수(SQL 기반 스칼라 함수)와 SAP이 주는 시스템 함수(분석용 스칼라 함수, SQL 기반 스칼라 함수)로 나뉘어요. 내장 함수(숫자·문자열·날짜 함수 등)는 FDL로 정의된 게 아니라 별개예요. Table Function은 이름과 달리 CDS 함수가 아니라 데이터 정의예요.", "SQL 기반 스칼라 함수는 개발 객체 세 개로 이뤄져요. ① FDL의 DEFINE SCALAR FUNCTION(정의), ② ADT 양식 편집기에서 만드는 스칼라 함수 구현 참조(이름 = 함수 이름 + _SQL), ③ FOR SCALAR FUNCTION으로 선언한 AMDP 함수 메서드(SQLScript 구현).", "분석용 스칼라 함수(구현 참조 이름 + _ANA)는 ABAP Analytical Engine 같은 분석 런타임이 계산해요. SAP만 정의할 수 있고 Analytical Query 요소 목록에서 써요: CALENDAR_OPERATION, CALENDAR_SHIFT, DEVIATION_RATIO, HRY_NODE_SIGN_VALUE, RATIO_OF, SQRT.", "이름은 최대 26자(구현 참조 접미사 4자를 남겨요), QCM으로 시작하면 안 되고, 첫째·둘째·셋째·마지막 글자가 _이면 안 돼요. 입력 파라미터 수에는 제한이 없어요.", "부를 때는 ( pname => 실제값, ... )으로 넘겨요. 실제값 타입이 파라미터 타입과 정확히 같아야 해요. 리터럴, 파라미터, 세션 변수, 필드, 내장 함수, 산술식, 집계식, CAST, CASE, 다른 스칼라 함수, $projection, 경로 식을 넘길 수 있어요."],
   g: [
     ["타이핑 (typing)", [
       ["dtype", "DDIC Built-in 타입", "abap.dec( 15, 2 )"],
@@ -22820,6 +23065,18 @@ Object.assign(DETAIL, {
     "$projection으로 넘긴 값은 어노테이션을 물려받지 않아서 통화·단위 참조가 사라져요.",
     "한 함수는 런타임 환경마다 구현 참조를 하나씩 가질 수 있어요.",
     "AMDP 구현은 [[AMDP 함수 구현 (테이블 함수, 스칼라 함수)]]를 봐요."
+  ],
+  src: [
+    "abencds_fdl.htm",
+    "abencds_fdl_concept.htm",
+    "abencds_functions.htm",
+    "abencds_scalar_functions.htm",
+    "abencds_ana_scalar_function.htm",
+    "abencds_sql_scalar_function.htm",
+    "abencds_scalar_typing.htm",
+    "abencds_with_reference_type.htm",
+    "abencds_parameter_passing.htm",
+    "abencds_scalar_func_impl_ref.htm"
   ]
 }
 });
@@ -22830,20 +23087,14 @@ D.push(
 ["CDS: 어노테이션 문법 (@Anno)","abencds_annotations_syntax.htm","cds",0,"CDS 소스에 @이름: 값 모양으로 메타데이터를 붙이는 문법이에요. 값, 하위 어노테이션({ }), 배열([ ]), 점으로 이은 이름(Anno.sub)을 쓸 수 있고, 어느 자리(scope)에 붙일 수 있는지는 어노테이션 정의가 정해요.","@AccessControl.authorizationCheck: #CHECK\n@EndUserText.label: '항공편'\n@ObjectModel.usageType: { serviceQuality: #A,\n                          sizeCategory:   #L,\n                          dataClass:      #TRANSACTIONAL }\ndefine view entity ZI_Flight\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'currency'\n      price,\n      currency\n}",""],
 ["CDS: DEFINE ANNOTATION (어노테이션 정의)","abencds_f1_define_annotation.htm","cds",0,"어노테이션 자체를 CDS 객체로 정의하는 DDLA 소스 문장이에요. 이름, 값 타입, 열거 기호, 기본값, 하위 어노테이션, 배열 여부를 정해요. 지금은 SAP만 정의할 수 있어서, 읽을 줄만 알면 돼요.","// DDLA 소스 (SAP이 제공하는 모양을 흉내 낸 예)\n@Scope: [#VIEW, #ENTITY]\ndefine annotation ZDemoAnno\n{\n  level    : String(10) enum { LOW; HIGH; } default #LOW;\n  active   : Boolean default true;\n  tags     : array of String(20);\n};",""],
 ["CDS: ANNOTATE ENTITY (Metadata Extension)","abencds_f1_annotate_view.htm","cds",0,"DDL 소스 밖의 별도 DDLX 소스에서 CDS 엔티티에 어노테이션을 더하거나 덮어써요. UI 어노테이션처럼 화면용 메타데이터를 모델과 떼어 놓을 때 써요. 대상 엔티티에 @Metadata.allowExtensions: true가 있어야 해요.","// DDL 소스 쪽\n@Metadata.allowExtensions: true\ndefine view entity ZC_Flight as projection on ZI_Flight { ... }\n\n// DDLX 소스 ZC_FLIGHT_MDE\n@Metadata.layer: #CUSTOMER\nannotate entity ZC_Flight with\n{\n  @UI.lineItem: [ { position: 10 } ]\n  @EndUserText.label: '항공사'\n  carrid;\n  @UI.lineItem: [ { position: 20 } ]\n  connid;\n}",""],
-["CDS: 어노테이션 평가 (CL_DD_DDL_ANNOTATION_SERVICE)","abencds_annotations_analysis.htm","cds",0,"활성화할 때 저장된 어노테이션을 프로그램에서 읽는 방법이에요. CL_DD_DDL_ANNOTATION_SERVICE가 메타데이터 확장 → 직접 지정 → 상속 → 파생 순서로 모아서 돌려줘요.","DATA(lt_annos) = cl_dd_ddl_annotation_service=>get_annos(\n                   entityname = 'ZI_FLIGHT' ).\n\nLOOP AT lt_annos INTO DATA(ls_anno).\n  \" 요소별 어노테이션 이름·값\nENDLOOP.",""],
-["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)","abencds_annotations_abap_tables.htm","cds",0,"ABAP 런타임이 직접 해석하는 SAP 어노테이션 모음이에요. 권한 검사, 버퍼, 확장성, 금액·수량 참조, 파라미터 기본값 같은 기술 동작을 정해요. UI, OData, Analytics 같은 나머지는 프레임워크용 어노테이션이에요.","@AccessControl.authorizationCheck: #CHECK\n@Metadata.allowExtensions: true\n@AbapCatalog.extensibility.extensible: true\ndefine view entity ZI_Booking\n  with parameters\n    @Environment.systemField: #SYSTEM_DATE\n    p_date : abap.dats\n  as select from sbook\n{\n  key carrid,\n  key connid,\n  key fldate,\n  key bookid,\n      @Semantics.amount.currencyCode: 'forcurkey'\n      forcuram,\n      forcurkey\n}\nwhere fldate >= $parameters.p_date",""]
+["CDS: 어노테이션 평가 (CL_DD_DDL_ANNOTATION_SERVICE)","abencds_annotations_analysis.htm","cds",0,"활성화할 때 저장된 어노테이션을 프로그램에서 읽는 방법이에요. CL_DD_DDL_ANNOTATION_SERVICE가 메타데이터 확장 → 직접 지정 → 상속 → 파생 순서로 모아서 돌려줘요.","DATA(gt_annos) = cl_dd_ddl_annotation_service=>get_annos(\n                   entityname = 'ZI_FLIGHT' ).\n\nLOOP AT gt_annos INTO DATA(gs_anno).\n  \" 요소별 어노테이션 이름·값\nENDLOOP.",""],
+["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)","abencds_annotations_abap_tables.htm","cds",0,"ABAP 런타임이 직접 해석하는 SAP 어노테이션 모음이에요. 권한 검사, 버퍼, 확장성, 금액·수량 참조, 파라미터 기본값 같은 기술 동작을 정해요. UI, OData, Analytics 같은 나머지는 프레임워크용 어노테이션이에요.","@AccessControl.authorizationCheck: #CHECK\n@Metadata.allowExtensions: true\n@AbapCatalog.extensibility.extensible: true\ndefine view entity ZI_Booking\n  with parameters\n    @Environment.systemField: #SYSTEM_DATE\n    pa_date : abap.dats\n  as select from sbook\n{\n  key carrid,\n  key connid,\n  key fldate,\n  key bookid,\n      @Semantics.amount.currencyCode: 'forcurkey'\n      forcuram,\n      forcurkey\n}\nwhere fldate >= $parameters.pa_date",""]
 );
 
 Object.assign(DETAIL, {
 "CDS: 어노테이션 문법 (@Anno)": {
-  src: ["abencds_annotations.htm", "abencds_anno_usage.htm", "abencds_annotations_syntax_value.htm", "abencds_annotations_syntax_subanno.htm", "abencds_annotations_syntax_array.htm", "abencds_annotations_syntax_name.htm", "abencds_annotations_scopes.htm", "abencds_annotations_sap.htm", "abencds_annotations_frmwrk.htm", "abencds_annotations_frmwrk_ddla.htm", "abencds_annotations_frmwrk_tables.htm"],
-  p: [
-    "어노테이션은 CDS 객체(엔티티, 역할, 서비스, 타입 등)에 메타데이터를 붙여요. CDS 소스나 메타데이터 확장에 쓰고, 활성화할 때 내부 시스템 테이블에 저장돼요. 문법 검사는 어노테이션 문법이 맞는지만 보고, 이름이 정의에 있는지는 (DDL 소스에서는) 아직 검사하지 않아요. 그래도 정의가 있는 SAP 어노테이션만 써야 해요.",
-    "SAP 어노테이션은 두 가지예요. ABAP 어노테이션은 활성화나 ABAP 런타임에서 해석돼요([[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)]]). 프레임워크용 어노테이션은 UI, OData, Analytics, Consumption, ObjectModel, Search, VDM 같은 다른 소프트웨어 구성 요소가 해석해요. 해석하는 곳이 없는 어노테이션은 무시돼요.",
-    "이름은 글자로 시작하고 글자·숫자·_로 이뤄요. 같은 자리(scope)에서 같은 이름을 두 번 쓸 수 없어요. 하위 어노테이션은 { a: 1, b: 2 }처럼 묶어 쓰거나 Anno.a: 1, Anno.b: 2처럼 점으로 이어 써도 같아요.",
-    "@< 는 쉼표·세미콜론 목록의 요소 뒤에 어노테이션을 붙일 때 써요. View Entity에서는 쓸 수 없어요.",
-    "어떤 자리에 쓸 수 있는지는 정의의 @Scope가 정해요. 원본에 모든 SAP 어노테이션을 보여 주는 프로그램 ABAP_DOCU_CDS_ANNOS_OVERVIEW가 소개돼 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["어노테이션은 CDS 객체(엔티티, 역할, 서비스, 타입 등)에 메타데이터를 붙여요. CDS 소스나 메타데이터 확장에 쓰고, 활성화할 때 내부 시스템 테이블에 저장돼요. 문법 검사는 어노테이션 문법이 맞는지만 보고, 이름이 정의에 있는지는 (DDL 소스에서는) 아직 검사하지 않아요. 그래도 정의가 있는 SAP 어노테이션만 써야 해요.", "SAP 어노테이션은 두 가지예요. ABAP 어노테이션은 활성화나 ABAP 런타임에서 해석돼요([[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)]]). 프레임워크용 어노테이션은 UI, OData, Analytics, Consumption, ObjectModel, Search, VDM 같은 다른 소프트웨어 구성 요소가 해석해요. 해석하는 곳이 없는 어노테이션은 무시돼요.", "이름은 글자로 시작하고 글자·숫자·_로 이뤄요. 같은 자리(scope)에서 같은 이름을 두 번 쓸 수 없어요. 하위 어노테이션은 { a: 1, b: 2 }처럼 묶어 쓰거나 Anno.a: 1, Anno.b: 2처럼 점으로 이어 써도 같아요.", "@< 는 쉼표·세미콜론 목록의 요소 뒤에 어노테이션을 붙일 때 써요. View Entity에서는 쓸 수 없어요.", "어떤 자리에 쓸 수 있는지는 정의의 @Scope가 정해요. 원본에 모든 SAP 어노테이션을 보여 주는 프로그램 ABAP_DOCU_CDS_ANNOS_OVERVIEW가 소개돼 있어요."],
   g: [
     ["값 (value)", [
       ["리터럴", "작은따옴표 글자, 숫자(소수점·지수 표기 가능). 작은따옴표는 '' 또는 \\' 로 이스케이프해요.", "@EndUserText.label: 'Customer''s name'"],
@@ -22856,29 +23107,30 @@ Object.assign(DETAIL, {
       ["Anno: { sub1: v1, sub2: v2 }", "하위 어노테이션을 쉼표로 묶어요.", "@ObjectModel.usageType: { sizeCategory: #S, dataClass: #MASTER }"],
       ["Anno.sub: v", "점으로 이은 구조화된 이름", "@ObjectModel.usageType.sizeCategory: #S"],
       ["Anno: [ e1, e2 ]", "어노테이션 배열. 요소는 값이나 { 하위 어노테이션 }이에요.", "@UI.lineItem: [ { position: 10 }, { position: 20, label: '편명' } ]"]
-    ], ["모양", "뜻", "예"]],
-    ["주요 자리 (scope)", [
-      ["엔티티·뷰 어노테이션", "DEFINE VIEW ENTITY, DEFINE TABLE FUNCTION 등 문장 앞", "@EndUserText.label"],
-      ["요소 어노테이션", "SELECT 목록·요소 목록의 요소 앞 (DDIC-based는 뒤에도)", "@Semantics.amount.currencyCode"],
-      ["파라미터 어노테이션", "파라미터 앞(일부는 뒤에도)", "@Environment.systemField"],
-      ["확장·메타데이터 확장 어노테이션", "EXTEND, ANNOTATE 문장 앞", "@Metadata.layer"],
-      ["서비스·역할·Access Policy 어노테이션", "DEFINE SERVICE, DEFINE ROLE, DEFINE ACCESSPOLICY, DEFINE PFCG_MAPPING 앞", "@MappingRole"],
-      ["타입 어노테이션", "DEFINE TYPE 앞", "@EndUserText.label"]
-    ], ["자리", "위치", "예"]]
+    ], ["모양", "뜻", "예"]]
   ],
   n: [
     "프레임워크용 어노테이션은 그 프레임워크의 규칙을 지켜야 해요. 아니면 그 프레임워크 검사에서 오류가 날 수 있어요.",
-    "배열을 대괄호 안에 바로 중첩하는 것은 DDL 문법상 되지만, 정의에서는 지원하지 않고 평가할 때 돌려주지 않아요."
+    "배열을 대괄호 안에 바로 중첩하는 것은 DDL 문법상 되지만, 정의에서는 지원하지 않고 평가할 때 돌려주지 않아요.",
+    "나머지 옵션과 주의는 [[CDS: 어노테이션 문법 (@Anno), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_annotations.htm",
+    "abencds_anno_usage.htm",
+    "abencds_annotations_syntax_value.htm",
+    "abencds_annotations_syntax_subanno.htm",
+    "abencds_annotations_syntax_array.htm",
+    "abencds_annotations_syntax_name.htm",
+    "abencds_annotations_scopes.htm",
+    "abencds_annotations_sap.htm",
+    "abencds_annotations_frmwrk.htm",
+    "abencds_annotations_frmwrk_ddla.htm",
+    "abencds_annotations_frmwrk_tables.htm"
   ]
 },
 "CDS: DEFINE ANNOTATION (어노테이션 정의)": {
-  src: ["abencds_anno_definition.htm", "abencds_f1_ddla_syntax.htm", "abencds_f1_define_anno_annos.htm", "abencds_f1_define_annotation_type.htm", "abencds_f1_define_annotation_sub.htm", "abencds_f1_define_annotation_arr.htm"],
-  p: [
-    "DDLA 소스 하나에 주 어노테이션(main annotation) 하나를 정의하고, 이름은 소스 이름과 같아야 해요. 이 이름은 대소문자를 구분해요. ADT는 이 정의를 보고 어노테이션에 색을 칠하고 코드 완성을 보여 줘요.",
-    "이름 뒤에는 셋 중 하나가 와요. ① : 타입; (값 어노테이션), ② { 하위 어노테이션 } (구조), ③ : array of 요소 (배열). 하위 어노테이션도 같은 문법을 써서 다시 구조나 배열이 될 수 있어요. 배열 바로 안에 배열은 못 만들지만, 배열 요소의 하위 어노테이션이 배열일 수는 있어요.",
-    "정의 앞의 어노테이션(annotation_annot)은 @Scope: [#ANNOTATION]이 붙은 것만 쓸 수 있고, 아래 하위 어노테이션으로 물려줘요. 하위에서 같은 이름을 다시 쓰면 덮어써요.",
-    "DDLA 소스의 주석은 // 만 되고 -- 는 안 돼요. 고객·파트너는 아직 자기 어노테이션을 정의할 수 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["DDLA 소스 하나에 주 어노테이션(main annotation) 하나를 정의하고, 이름은 소스 이름과 같아야 해요. 이 이름은 대소문자를 구분해요. ADT는 이 정의를 보고 어노테이션에 색을 칠하고 코드 완성을 보여 줘요.", "이름 뒤에는 셋 중 하나가 와요. ① : 타입; (값 어노테이션), ② { 하위 어노테이션 } (구조), ③ : array of 요소 (배열). 하위 어노테이션도 같은 문법을 써서 다시 구조나 배열이 될 수 있어요. 배열 바로 안에 배열은 못 만들지만, 배열 요소의 하위 어노테이션이 배열일 수는 있어요.", "정의 앞의 어노테이션(annotation_annot)은 @Scope: [#ANNOTATION]이 붙은 것만 쓸 수 있고, 아래 하위 어노테이션으로 물려줘요. 하위에서 같은 이름을 다시 쓰면 덮어써요.", "DDLA 소스의 주석은 // 만 되고 -- 는 안 돼요. 고객·파트너는 아직 자기 어노테이션을 정의할 수 없어요."],
   g: [
     ["값 타입 (dtype)", [
       ["Boolean", "true / false", ""],
@@ -22900,22 +23152,25 @@ Object.assign(DETAIL, {
       ["@API.state", "어노테이션 자체의 릴리스 상태", ""],
       ["@AbapAnnotation.definitionHidden", "테스트·데모용으로 숨김", ""]
     ], ["어노테이션", "뜻", "예"]]
+  ],
+  src: [
+    "abencds_anno_definition.htm",
+    "abencds_f1_ddla_syntax.htm",
+    "abencds_f1_define_anno_annos.htm",
+    "abencds_f1_define_annotation_type.htm",
+    "abencds_f1_define_annotation_sub.htm",
+    "abencds_f1_define_annotation_arr.htm"
   ]
 },
 "CDS: ANNOTATE ENTITY (Metadata Extension)": {
-  src: ["abencds_meta_data_extensions.htm", "abencds_f1_ddlx_syntax.htm", "abencds_f1_metadata_ext_annos.htm", "abencds_f1_annotate_view_para_list.htm", "abencds_f1_annotate_view_sele_list.htm", "abencds_meta_data_extension_eval.htm"],
-  p: [
-    "메타데이터 확장(MDE)은 DDLX 소스에 따로 정의하고 따로 전송돼요. View Entity, Projection View, Abstract Entity, DDIC-based View에 만들 수 있어요. ANNOTATE ENTITY는 Table Function을 뺀 모든 엔티티에, ANNOTATE VIEW는 CDS 뷰에 써요.",
-    "@Metadata.layer는 꼭 써야 하고, 엔티티 하나에 MDE 여러 개가 있으면 이 층으로 우선순위를 정해요. 높은 순서: #CUSTOMER > #PARTNER > #INDUSTRY > #LOCALIZATION > #CORE. 높은 층에서 찾은 어노테이션은 낮은 층에서 다시 찾지 않아요. 그 뒤에 엔티티 자신의 어노테이션(직접·상속)이 더해져요. 같은 층에 MDE가 여럿이면 처음 찾은 것을 써요(순서는 정해지지 않았지만 일정해요).",
-    "중괄호 안에는 '어노테이션들 + 요소 이름;'을 세미콜론으로 이어요. 마지막 요소 뒤에도 세미콜론을 써요. 요소마다 어노테이션이 하나 이상 있어야 하고, 각 요소는 한 번만 써요. 요소 이름은 밖에서 보이는 이름(AS 별칭 포함)을 그대로 쓰고, 점 이름은 못 써요.",
-    "PARAMETERS 뒤에는 '어노테이션 + 파라미터 이름'을 쉼표로 이어요. 마지막 뒤에는 쉼표를 쓰지 않아요. :pname이나 $parameters.pname 모양은 쓰지 않아요. @< 뒤붙이기도 안 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["메타데이터 확장(MDE)은 DDLX 소스에 따로 정의하고 따로 전송돼요. View Entity, Projection View, Abstract Entity, DDIC-based View에 만들 수 있어요. ANNOTATE ENTITY는 Table Function을 뺀 모든 엔티티에, ANNOTATE VIEW는 CDS 뷰에 써요.", "@Metadata.layer는 꼭 써야 하고, 엔티티 하나에 MDE 여러 개가 있으면 이 층으로 우선순위를 정해요. 높은 순서: #CUSTOMER > #PARTNER > #INDUSTRY > #LOCALIZATION > #CORE. 높은 층에서 찾은 어노테이션은 낮은 층에서 다시 찾지 않아요. 그 뒤에 엔티티 자신의 어노테이션(직접·상속)이 더해져요. 같은 층에 MDE가 여럿이면 처음 찾은 것을 써요(순서는 정해지지 않았지만 일정해요).", "중괄호 안에는 '어노테이션들 + 요소 이름;'을 세미콜론으로 이어요. 마지막 요소 뒤에도 세미콜론을 써요. 요소마다 어노테이션이 하나 이상 있어야 하고, 각 요소는 한 번만 써요. 요소 이름은 밖에서 보이는 이름(AS 별칭 포함)을 그대로 쓰고, 점 이름은 못 써요.", "PARAMETERS 뒤에는 '어노테이션 + 파라미터 이름'을 쉼표로 이어요. 마지막 뒤에는 쉼표를 쓰지 않아요. :pname이나 $parameters.pname 모양은 쓰지 않아요. @< 뒤붙이기도 안 돼요."],
   g: [
     ["구성", [
       ["@Metadata.layer", "#CORE | #LOCALIZATION | #INDUSTRY | #PARTNER | #CUSTOMER (오른쪽이 높아요)", "@Metadata.layer: #CUSTOMER"],
       ["@entity_annot / @view_annot", "엔티티에 더할 어노테이션", "@UI.headerInfo.typeName: '항공편'"],
       ["ANNOTATE ENTITY cds_entity WITH", "확장할 엔티티", ""],
-      ["PARAMETERS @anno pname, ...", "파라미터 어노테이션", "parameters @EndUserText.label: '날짜' p_date"],
+      ["PARAMETERS @anno pname, ...", "파라미터 어노테이션", "parameters @EndUserText.label: '날짜' pa_date"],
       ["{ @anno element; ... }", "요소 어노테이션. 중괄호는 비워도 돼요.", "@UI.lineItem: [{position: 10}] carrid;"]
     ], ["부분", "뜻", "예"]]
   ],
@@ -22924,16 +23179,19 @@ Object.assign(DETAIL, {
     "없는 요소나 파라미터 이름을 쓰면 오류가 아니라 경고가 나요.",
     "Simple Type, Enumerated Type에는 MDE를 붙일 수 없어요.",
     "평가 순서는 [[CDS: 어노테이션 평가 (CL_DD_DDL_ANNOTATION_SERVICE)]]를 봐요."
+  ],
+  src: [
+    "abencds_meta_data_extensions.htm",
+    "abencds_f1_ddlx_syntax.htm",
+    "abencds_f1_metadata_ext_annos.htm",
+    "abencds_f1_annotate_view_para_list.htm",
+    "abencds_f1_annotate_view_sele_list.htm",
+    "abencds_meta_data_extension_eval.htm"
   ]
 },
 "CDS: 어노테이션 평가 (CL_DD_DDL_ANNOTATION_SERVICE)": {
-  p: [
-    "문법이 맞는 어노테이션은 이름·값과 상관없이 활성화할 때 모두 저장돼요. CL_DD_DDL_ANNOTATION_SERVICE의 메서드는 기본으로 메타데이터 확장의 어노테이션을 먼저, 그다음 엔티티 자신의 어노테이션을 돌려줘요.",
-    "엔티티 자신의 어노테이션은 세 가지예요. 직접 어노테이션은 DDL 소스에 쓴 것이에요(GET_DIRECT_ANNOS_ 메서드는 이것만 읽어요). 상속 어노테이션은 데이터 소스인 다른 CDS 엔티티의 어노테이션(그쪽 MDE 포함)과 DDIC 테이블 필드의 Data Element에서 온 것이에요. 파생 어노테이션은 지정도 상속도 안 됐을 때 연결된 Data Element의 필드 라벨에서 만든 EndUserText.label/quickInfo/heading 등이에요.",
-    "@Metadata.ignorePropagatedAnnotations: true를 쓰면 상속 어노테이션을 무시하게 할 수 있어요.",
-    "값 없이 쓴 어노테이션은 정의의 기본값이 아니라 초기값으로 돌려줘요.",
-    "CL_DD_DDL_ANALYZE의 GET_ANNOTATIONS도 어노테이션을 주지만 DDL 소스만 봐요. MDE, 상속·파생 어노테이션, 텍스트 번역은 빠져요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["문법이 맞는 어노테이션은 이름·값과 상관없이 활성화할 때 모두 저장돼요. CL_DD_DDL_ANNOTATION_SERVICE의 메서드는 기본으로 메타데이터 확장의 어노테이션을 먼저, 그다음 엔티티 자신의 어노테이션을 돌려줘요.", "엔티티 자신의 어노테이션은 세 가지예요. 직접 어노테이션은 DDL 소스에 쓴 것이에요(GET_DIRECT_ANNOS_ 메서드는 이것만 읽어요). 상속 어노테이션은 데이터 소스인 다른 CDS 엔티티의 어노테이션(그쪽 MDE 포함)과 DDIC 테이블 필드의 Data Element에서 온 것이에요. 파생 어노테이션은 지정도 상속도 안 됐을 때 연결된 Data Element의 필드 라벨에서 만든 EndUserText.label/quickInfo/heading 등이에요.", "@Metadata.ignorePropagatedAnnotations: true를 쓰면 상속 어노테이션을 무시하게 할 수 있어요.", "값 없이 쓴 어노테이션은 정의의 기본값이 아니라 초기값으로 돌려줘요.", "CL_DD_DDL_ANALYZE의 GET_ANNOTATIONS도 어노테이션을 주지만 DDL 소스만 봐요. MDE, 상속·파생 어노테이션, 텍스트 번역은 빠져요."],
   g: [
     ["평가 순서", [
       ["1. 메타데이터 확장", "층 우선순위대로 (#CUSTOMER가 가장 높아요)", ""],
@@ -22946,13 +23204,13 @@ Object.assign(DETAIL, {
     "DB 테이블에서 읽는 View Entity가 통화·단위 키 필드에 별칭을 붙이면, 테이블에서 파생되는 Semantics.amount.currencyCode 등을 이 API가 평가하지 못해요.",
     "번역할 텍스트(EndUserText 등)는 로그온 언어로 돌려줘요."
   ],
-  chk: ["CL_DD_DDL_ANNOTATION_SERVICE의 메서드 이름·파라미터(GET_ANNOS 등)는 원문에서 클래스 문서로 넘겨서 확인하지 못했어요. 예제의 호출 모양은 서버의 클래스 정의로 확인해요."]
+  chk: [
+    "CL_DD_DDL_ANNOTATION_SERVICE의 메서드 이름·파라미터(GET_ANNOS 등)는 원문에서 클래스 문서로 넘겨서 확인하지 못했어요. 예제의 호출 모양은 서버의 클래스 정의로 확인해요."
+  ]
 },
 "CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)": {
-  src: ["abencds_annotations_abap.htm", "abencds_annotations_abap_ddla.htm", "abencds_ddl_common_elements.htm", "abencds_f1_entity_annotations.htm", "abencds_f1_element_annotation.htm", "abencds_f1_parameter_annotations.htm"],
-  p: [
-    "ABAP 어노테이션의 자세한 뜻은 쓰는 자리(엔티티, 요소, 파라미터 ...)의 문서에 있어요. 여기서는 자주 쓰는 것을 묶어 보여요. 엔티티 종류별 어노테이션은 [[CDS: DEFINE VIEW ENTITY]] 등 각 항목도 봐요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP 어노테이션의 자세한 뜻은 쓰는 자리(엔티티, 요소, 파라미터 ...)의 문서에 있어요. 여기서는 자주 쓰는 것을 묶어 보여요. 엔티티 종류별 어노테이션은 [[CDS: DEFINE VIEW ENTITY]] 등 각 항목도 봐요."],
   g: [
     ["엔티티·뷰 어노테이션", [
       ["AccessControl.authorizationCheck", "ABAP SQL로 읽을 때 CDS 접근 제어를 할지: #CHECK(역할이 있으면 검사, 없으면 문법 경고), #NOT_REQUIRED(#CHECK와 같지만 경고 없음, 안 쓰면 이 값), #MANDATORY(역할이 꼭 있어야 하고 없으면 실행 오류), #NOT_ALLOWED(검사 안 함, 역할이 있으면 경고), #PRIVILEGED_ONLY(특권 연관용, SADL이 평가)", "#CHECK"],
@@ -22960,15 +23218,7 @@ Object.assign(DETAIL, {
       ["Metadata.allowExtensions", "메타데이터 확장 허용", "true"],
       ["Metadata.ignorePropagatedAnnotations", "상속 어노테이션 무시", "true"],
       ["AbapCatalog.extensibility.extensible", "CDS 엔티티 확장(EXTEND) 허용", "true"],
-      ["AbapCatalog.extensibility.dataSources / allowNewDatasources / elementSuffix / quota.maximumFields / quota.maximumBytes", "확장에서 쓸 수 있는 데이터 소스 별칭, 새 데이터 소스 허용, 확장 필드 접미사(3자), 추가 필드 수(0~1000)·바이트(0~100000) 한도", ""],
-      ["AbapCatalog.extensibility.allowNewCompositions", "Composition으로 새 자식 노드를 붙이는 확장 허용", "true"],
-      ["AbapCatalog.entityBuffer.definitionAllowed", "View Entity 버퍼(엔티티 버퍼) 정의 허용", "true"],
-      ["AbapCatalog.dataMaintenance", "데이터 유지보수 방식", "#RESTRICTED"],
-      ["ObjectModel.usageType.serviceQuality / sizeCategory / dataClass", "성능 기대치(#A~#D, #X, #P), 데이터 양(#S~#XXL), 데이터 종류(#MASTER, #TRANSACTIONAL, #CUSTOMIZING ...)", ""],
-      ["ObjectModel.query.implementedBy", "Custom Entity를 구현하는 ABAP 클래스", "'ABAP:ZCL_FLIGHT_QUERY'"],
-      ["Environment.sql.passValueForClient", "클라이언트 필드 비교에 ? 대신 리터럴 값을 넘길지", "true"],
-      ["ClientHandling.type / algorithm", "Table Function 등의 클라이언트 처리", "#CLIENT_DEPENDENT / #SESSION_VARIABLE"],
-      ["DataAging.noAgingRestriction", "SAP HANA Data Aging에서 옛 데이터 처리", "true"]
+      ["AbapCatalog.extensibility.dataSources / allowNewDatasources / elementSuffix / quota.maximumFields / quota.maximumBytes", "확장에서 쓸 수 있는 데이터 소스 별칭, 새 데이터 소스 허용, 확장 필드 접미사(3자), 추가 필드 수(0~1000)·바이트(0~100000) 한도", ""]
     ], ["어노테이션", "뜻", "값 예"]],
     ["요소 어노테이션", [
       ["EndUserText.label / quickInfo", "요소의 짧은 텍스트, 툴팁", ""],
@@ -22976,9 +23226,7 @@ Object.assign(DETAIL, {
       ["Semantics.quantity.unitOfMeasure", "수량 필드 → 단위 키 요소 이름 (계산된 단위도)", "'unit'"],
       ["Semantics.currencyCode / Semantics.unitOfMeasure", "이 요소가 통화 키 / 단위 키임", "true"],
       ["Environment.sql.passValue", "ABAP SQL 비교에서 이 요소에 ? 대신 리터럴을 넘길지", "true"],
-      ["API.element.releaseState / successor", "릴리스된 엔티티에서 요소별 릴리스 상태(#DEPRECATED 등)와 후속 요소", ""],
-      ["ObjectModel.virtualElementCalculatedBy", "Projection View 가상 요소를 계산하는 ABAP 클래스", "'ABAP:ZCL_VIRT'"],
-      ["Aggregation.default", "분석용 측정값(measure)의 기본 집계 (#SUM, #MAX ...)", "#SUM"]
+      ["API.element.releaseState / successor", "릴리스된 엔티티에서 요소별 릴리스 상태(#DEPRECATED 등)와 후속 요소", ""]
     ], ["어노테이션", "뜻", "값 예"]],
     ["파라미터 어노테이션", [
       ["Environment.systemField", "ABAP SQL에서 파라미터에 값을 안 주면 시스템 필드 값을 넘겨요: #CLIENT, #SYSTEM_DATE, #SYSTEM_TIME, #SYSTEM_LANGUAGE, #USER, #USER_DATE, #USER_TIMEZONE", "#SYSTEM_DATE"],
@@ -22988,18 +23236,29 @@ Object.assign(DETAIL, {
   ],
   n: [
     "AbapCatalog.sqlViewName, AbapCatalog.compiler.compareFilter, AbapCatalog.preserveKey, AbapCatalog.buffering.* 는 DDIC-based View(쓰지 말 것)용이에요.",
-    "어노테이션의 API 릴리스 여부(ABAP Cloud에서 쓸 수 있는지)는 원본 표의 API 열에 나와요."
+    "어노테이션의 API 릴리스 여부(ABAP Cloud에서 쓸 수 있는지)는 원본 표의 API 열에 나와요.",
+    "나머지 옵션과 주의는 [[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...), 세부]]에 모아 뒀어요."
   ],
-  chk: ["ObjectModel.usageType 열거 값 전체는 원문 표를 확인하지 않았어요."]
+  chk: [
+    "ObjectModel.usageType 열거 값 전체는 원문 표를 확인하지 않았어요."
+  ],
+  src: [
+    "abencds_annotations_abap.htm",
+    "abencds_annotations_abap_ddla.htm",
+    "abencds_ddl_common_elements.htm",
+    "abencds_f1_entity_annotations.htm",
+    "abencds_f1_element_annotation.htm",
+    "abencds_f1_parameter_annotations.htm"
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 7: ABAP CDS (3) View Entity 정의·SELECT·Association =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["CDS: DEFINE VIEW ENTITY","abencds_define_view_entity.htm","cds",0,"CDS DDL로 View Entity를 정의해요. SELECT 문 하나로 DB 테이블이나 다른 CDS 엔티티에서 필드를 골라 오는 뷰이고, 옛 DDIC-based View(DEFINE VIEW)의 후속이에요. 활성화하면 같은 이름의 전역 구조 타입도 생겨요.","@AccessControl.authorizationCheck: #CHECK\n@EndUserText.label: '항공편'\ndefine root view entity ZI_Flight\n  with parameters\n    p_date : abap.dats\n  as select from sflight\n  composition [0..*] of ZI_Booking as _Booking\n  association [1..1] to ZI_Carrier as _Carrier\n    on $projection.carrid = _Carrier.carrid\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'currency'\n      price,\n      currency,\n      _Booking,\n      _Carrier\n}\nwhere fldate >= $parameters.p_date","옛 DEFINE VIEW(DDIC-based View, 쓰지 말 것) 대신 이것을 써요."],
+["CDS: DEFINE VIEW ENTITY","abencds_define_view_entity.htm","cds",0,"CDS DDL로 View Entity를 정의해요. SELECT 문 하나로 DB 테이블이나 다른 CDS 엔티티에서 필드를 골라 오는 뷰이고, 옛 DDIC-based View(DEFINE VIEW)의 후속이에요. 활성화하면 같은 이름의 전역 구조 타입도 생겨요.","@AccessControl.authorizationCheck: #CHECK\n@EndUserText.label: '항공편'\ndefine root view entity ZI_Flight\n  with parameters\n    pa_date : abap.dats\n  as select from sflight\n  composition [0..*] of ZI_Booking as _Booking\n  association [1..1] to ZI_Carrier as _Carrier\n    on $projection.carrid = _Carrier.carrid\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'currency'\n      price,\n      currency,\n      _Booking,\n      _Carrier\n}\nwhere fldate >= $parameters.pa_date","옛 DEFINE VIEW(DDIC-based View, 쓰지 말 것) 대신 이것을 써요."],
 ["CDS: View Entity 클라이언트 처리","abencds_v2_view_client_handling.htm","cds",0,"View Entity는 클라이언트를 자동으로 처리해요. 데이터 소스 중 하나라도 클라이언트 종속이면 뷰도 클라이언트 종속이 되고, 세션 변수 $session.client로 현재 클라이언트만 걸러요. 어노테이션으로 바꿀 수 없어요.","// 클라이언트 필드는 선택 목록에 쓰지 않아요\ndefine view entity ZI_CarrierConn\n  as select from scarr\n    inner join spfli on spfli.carrid = scarr.carrid\n{\n  key scarr.carrid,\n  key spfli.connid,\n      scarr.carrname\n}\n// DB에서는 mandt = $session.client 조건이 자동으로 붙어요",""],
-["CDS: WITH PARAMETERS (입력 파라미터)","abencds_parameter_list_v2.htm","cds",0,"CDS 엔티티에 입력 파라미터를 붙여요. 뷰 안에서는 $parameters.이름으로 쓰고, 이 뷰를 데이터 소스로 쓰는 쪽(다른 CDS, ABAP SQL)은 괄호 안에 실제 값을 넘겨야 해요.","define view entity ZI_FlightByDate\n  with parameters\n    @Environment.systemField: #SYSTEM_DATE\n    p_date : abap.dats,\n    p_carr : s_carr_id\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      $parameters.p_date as KeyDate\n}\nwhere carrid = $parameters.p_carr\n  and fldate >= $parameters.p_date\n\n// 다른 CDS에서: from ZI_FlightByDate( p_date : $session.system_date, p_carr : 'LH' )\n// ABAP SQL에서:\nSELECT * FROM zi_flightbydate( p_date = @sy-datum, p_carr = 'LH' )\n  INTO TABLE @DATA(lt_flight).",""],
+["CDS: WITH PARAMETERS (입력 파라미터)","abencds_parameter_list_v2.htm","cds",0,"CDS 엔티티에 입력 파라미터를 붙여요. 뷰 안에서는 $parameters.이름으로 쓰고, 이 뷰를 데이터 소스로 쓰는 쪽(다른 CDS, ABAP SQL)은 괄호 안에 실제 값을 넘겨야 해요.","define view entity ZI_FlightByDate\n  with parameters\n    @Environment.systemField: #SYSTEM_DATE\n    pa_date : abap.dats,\n    pa_carr : s_carr_id\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      $parameters.pa_date as KeyDate\n}\nwhere carrid = $parameters.pa_carr\n  and fldate >= $parameters.pa_date\n\n// 다른 CDS에서: from ZI_FlightByDate( pa_date : $session.system_date, pa_carr : 'LH' )\n// ABAP SQL에서:\nSELECT * FROM zi_flightbydate( pa_date = @sy-datum, pa_carr = 'LH' )\n  INTO TABLE @DATA(gt_flight).",""],
 ["CDS: SELECT (View Entity)","abencds_select_statement_v2.htm","cds",0,"View Entity의 본문인 SELECT 문이에요. FROM 뒤 데이터 소스, Association 정의, 중괄호 안 선택 목록, 그리고 WHERE·GROUP BY·HAVING·집합 연산자 절로 이뤄져요. SELECT *와 ORDER BY는 쓸 수 없어요.","define view entity ZI_ConnSummary\n  as select distinct from spfli as Conn\n  association [1..1] to scarr as _Carrier\n    on $projection.carrid = _Carrier.carrid\n{\n  key Conn.carrid,\n  key Conn.cityfrom,\n      _Carrier\n}\nwhere Conn.countryfr = 'DE'",""],
 ["CDS: JOIN (View Entity)","abencds_joined_data_source_v2.htm","cds",0,"View Entity에서 두 데이터 소스를 INNER / LEFT OUTER / RIGHT OUTER / CROSS JOIN으로 합쳐요. 조인을 쓰면 선택 목록·WHERE의 모든 필드에 데이터 소스 이름(또는 별칭) 접두사가 필요해요.","define view entity ZI_FlightCarrier\n  as select from sflight as f\n    inner join scarr as c\n      on c.carrid = f.carrid\n    left outer to one join spfli as p\n      on  p.carrid = f.carrid\n      and p.connid = f.connid\n{\n  key f.carrid,\n  key f.connid,\n  key f.fldate,\n      c.carrname,\n      p.cityfrom,\n      p.cityto\n}",""],
 ["CDS: ASSOCIATION (View Entity)","abencds_simple_association_v2.htm","cds",0,"CDS Association은 두 엔티티 사이의 관계(ON 조건)를 이름 붙여 정의해 둔 것이에요. 경로 식(_assoc.필드)으로 쓸 때만 DB에서 조인이 되고, 선택 목록에 공개(expose)하면 다른 CDS와 ABAP SQL도 그 관계를 따라갈 수 있어요.","define view entity ZI_Connection\n  as select from spfli\n  association of many to one ZI_Carrier as _Carrier\n    on $projection.carrid = _Carrier.carrid\n  association [0..*] to sflight as _Flight\n    on  _Flight.carrid = spfli.carrid\n    and _Flight.connid = spfli.connid\n    with default filter _Flight.seatsocc < _Flight.seatsmax\n{\n  key carrid,\n  key connid,\n      cityfrom,\n      cityto,\n      _Carrier.carrname as CarrierName,  // 경로 식 → LEFT OUTER JOIN\n      _Carrier,                          // 공개만 → 조인 없음\n      _Flight\n}",""],
@@ -23011,14 +23270,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "CDS: DEFINE VIEW ENTITY": {
-  src: ["abencds_v2_views.htm", "abencds_view_entity_anno.htm", "abencds_define_root_view_v2.htm"],
-  p: [
-    "모양은 [@엔티티 어노테이션 ...] [@뷰 엔티티 어노테이션 ...] [DEFINE] [ROOT] VIEW ENTITY 이름 [parameter_list] AS select_statement [;] 이에요. DEFINE과 끝의 세미콜론은 생략할 수 있어요.",
-    "이름은 최대 30자이고 대소문자를 가리지 않아요(안에서는 대문자로 바뀌어요). DDL 소스 이름과 엔티티 이름이 같아야 해요. 이름은 AS ABAP의 전역 타입 네임스페이스에 들어가서, ABAP에서 TYPE zi_flight, TYPE TABLE OF zi_flight 처럼 구조 타입으로 쓸 수 있어요. 다만 DDIC 객체(테이블 필드 등)의 타입으로는 쓸 수 없어요.",
-    "View Entity는 CDS SQL 엔티티라서 다른 CDS 엔티티의 데이터 소스, ABAP SQL 읽기 문장([[SELECT, FROM (데이터 소스)]])의 데이터 소스로 쓸 수 있어요. ABAP SQL로 CDS 엔티티를 읽으면 그 문장은 [[ABAP SQL 엄격 모드 (Strict Mode)]]로 검사돼요.",
-    "ROOT를 붙이면 이 엔티티가 RAP 비즈니스 객체의 루트 엔티티가 돼요. 루트는 BO마다 정확히 하나이고, 부모가 없으며, COMPOSITION으로 자식을 가질 수 있어요(없어도 돼요). EXTEND VIEW ENTITY로 일반 뷰를 루트로 바꿀 수는 없어요.",
-    "CDS Role(DEFINE ROLE)이 이 엔티티에 정의돼 있으면 ABAP SQL로 읽을 때 접근 제어가 자동으로 적용돼요. @AccessControl.authorizationCheck: #NOT_ALLOWED나 ABAP SQL의 WITH PRIVILEGED ACCESS로 끌 수 있어요."
-  ],
+  lvl: "심화", pre: ["SELECT, FROM (데이터 소스)", "ABAP SQL 엄격 모드 (Strict Mode)"],
+  p: ["모양은 [@엔티티 어노테이션 ...] [@뷰 엔티티 어노테이션 ...] [DEFINE] [ROOT] VIEW ENTITY 이름 [parameter_list] AS select_statement [;] 이에요. DEFINE과 끝의 세미콜론은 생략할 수 있어요.", "이름은 최대 30자이고 대소문자를 가리지 않아요(안에서는 대문자로 바뀌어요). DDL 소스 이름과 엔티티 이름이 같아야 해요. 이름은 AS ABAP의 전역 타입 네임스페이스에 들어가서, ABAP에서 TYPE zi_flight, TYPE TABLE OF zi_flight 처럼 구조 타입으로 쓸 수 있어요. 다만 DDIC 객체(테이블 필드 등)의 타입으로는 쓸 수 없어요.", "View Entity는 CDS SQL 엔티티라서 다른 CDS 엔티티의 데이터 소스, ABAP SQL 읽기 문장([[SELECT, FROM (데이터 소스)]])의 데이터 소스로 쓸 수 있어요. ABAP SQL로 CDS 엔티티를 읽으면 그 문장은 [[ABAP SQL 엄격 모드 (Strict Mode)]]로 검사돼요.", "ROOT를 붙이면 이 엔티티가 RAP 비즈니스 객체의 루트 엔티티가 돼요. 루트는 BO마다 정확히 하나이고, 부모가 없으며, COMPOSITION으로 자식을 가질 수 있어요(없어도 돼요). EXTEND VIEW ENTITY로 일반 뷰를 루트로 바꿀 수는 없어요.", "CDS Role(DEFINE ROLE)이 이 엔티티에 정의돼 있으면 ABAP SQL로 읽을 때 접근 제어가 자동으로 적용돼요. @AccessControl.authorizationCheck: #NOT_ALLOWED나 ABAP SQL의 WITH PRIVILEGED ACCESS로 끌 수 있어요."],
   g: [
     ["View Entity 전용 어노테이션", [
       ["AbapCatalog.dataMaintenance", "ADT Data Preview 같은 도구에서 보기 제한: #RESTRICTED(기본), #DISPLAY_ONLY, #NOT_ALLOWED", "#RESTRICTED"],
@@ -23026,29 +23279,23 @@ Object.assign(DETAIL, {
       ["AbapCatalog.viewEnhancementCategory[ ]", "확장 허용 범위: #PROJECTION_LIST(기본, 선택 목록·Association 추가), #GROUP_BY·#UNION(#PROJECTION_LIST와 함께, 집계·집합 연산자 뷰 확장 허용), #NONE(확장 금지)", "[#PROJECTION_LIST, #UNION]"],
       ["AbapCatalog.extensibility.dataSources[ ] / allowNewDatasources", "확장에서 쓸 수 있는 데이터 소스·Association 별칭 목록. allowNewDatasources는 View Entity에서는 false여야 해요(true는 Projection View만)", "['_Carrier']"],
       ["AccessControl.authorizationCheck", "#CHECK, #NOT_REQUIRED(기본), #MANDATORY, #NOT_ALLOWED, #PRIVILEGED_ONLY", "#CHECK"],
-      ["DataAging.noAgingRestriction", "true면 ABAP SQL이 옛(aged) 데이터까지 모두 읽어요. 기본 false(현재 데이터만)", "true"],
-      ["Metadata.ignorePropagatedAnnotations", "true면 이 뷰의 직접·파생 어노테이션만 평가하고, 아래 뷰에서 상속된 것은 무시해요", "true"],
-      ["ObjectModel.usageType.dataClass", "#TRANSACTIONAL, #MASTER, #ORGANIZATIONAL, #CUSTOMIZING, #META, #MIXED(기본)", "#TRANSACTIONAL"],
-      ["ObjectModel.usageType.serviceQuality", "#A(대량 트랜잭션), #B, #C(단건 조회), #D(분석), #X(특수, 기본), #P(계층 구조용)", "#C"],
-      ["ObjectModel.usageType.sizeCategory", "스캔할 데이터 양: #S(<1천, 기본), #M(<10만), #L(<1천만), #XL(<1억), #XXL(1억 이상)", "#L"]
-    ], ["어노테이션", "뜻", "값 예"]],
-    ["서비스 품질 등급 규칙 (ObjectModel.usageType.serviceQuality)", [
-      ["#A", "DDIC 테이블 3개 이하, 함수 호출·대량 집계 금지, 키로 한 행 읽기 1ms(필드 목록)/2ms(*) 미만", ""],
-      ["#B", "테이블 5개 이하, 함수 호출·대량 집계 금지, 한 행 2ms/5ms 미만", ""],
-      ["#C", "테이블 15개 이하, 대량 집계 금지, 한 행 10ms/20ms 미만", ""],
-      ["#D", "테이블 100개 이하, 실제 데이터로 성능을 테스트·감시", ""],
-      ["#X / #P", "#X는 100개 넘게 가능(테스트 필수), #P는 계층 구조용으로 업무 앱에서 직접 쓰지 않아요", ""]
-    ], ["등급", "조건", "예"]]
+      ["DataAging.noAgingRestriction", "true면 ABAP SQL이 옛(aged) 데이터까지 모두 읽어요. 기본 false(현재 데이터만)", "true"]
+    ], ["어노테이션", "뜻", "값 예"]]
   ],
   n: [
     "View Entity에는 클라이언트 처리 어노테이션, @AbapCatalog.sqlViewName, @AbapCatalog.compiler.compareFilter, @AbapCatalog.preserveKey, @AbapCatalog.buffering.*, @AbapCatalog.dbHints를 쓸 수 없어요. DB 힌트는 프레임워크 어노테이션 @Consumption.dbHints를 써요.",
     "LRAW·LCHR 타입 요소가 있는 뷰는 AbapCatalog.viewEnhancementCategory[#NONE]이 필수예요. #UNION은 이름과 달리 EXCEPT·INTERSECT 뷰 확장도 허용해요.",
     "클라이언트 독립 접근을 하는 뷰에는 접근 제어가 동작하지 않으니 #NOT_ALLOWED를 권해요.",
-    "전송된 뒤에는 View Entity 이름을 바꿀 수 없어요. 엔티티 종류를 바꾸는 방법은 [[CDS: 순환 의존과 엔티티 종류 바꾸기]]를 봐요.",
-    "옛 DDIC-based View와 비교는 [[CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)]]를 봐요."
+    "나머지 옵션과 주의는 [[CDS: DEFINE VIEW ENTITY, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_v2_views.htm",
+    "abencds_view_entity_anno.htm",
+    "abencds_define_root_view_v2.htm"
   ]
 },
 "CDS: View Entity 클라이언트 처리": {
+  lvl: "심화", pre: ["ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)"],
   g: [
     ["조인할 때 자동으로 붙는 클라이언트 조건", [
       ["종속 + 종속", "INNER/LEFT/RIGHT OUTER JOIN은 ON 조건에 두 클라이언트 열 비교를 더해요. CROSS JOIN은 클라이언트 열 ON 조건을 가진 INNER JOIN으로 바뀌어요.", ""],
@@ -23064,20 +23311,15 @@ Object.assign(DETAIL, {
   ]
 },
 "CDS: WITH PARAMETERS (입력 파라미터)": {
-  src: ["abencds_parameter_v2.htm", "abencds_select_parameters_v2.htm", "abencds_f1_param.htm", "abencds_typing.htm"],
-  p: [
-    "파라미터 정의 모양은 [@parameter_annot ...] pname : typing [@<parameter_annot ...] 이에요. 쉼표로 여러 개를 나열해요. 이름은 일반 이름 규칙을 따르고, 슬래시(/)를 쓸 수 없고, TRESE 테이블의 예약어도 안 돼요. 파라미터 이름은 요소·공개 Association과 같은 네임스페이스라서 겹치면 안 돼요. Table Function에서는 connection이라는 이름을 못 써요.",
-    "typing은 DDIC Built-in 타입(abap.char( 10 ) 등), DDIC Data Element, CDS 사용자 정의 타입(Simple Type 등) 중 하나예요. 지금은 기본(elementary) 타입만 되고 구조·테이블 파라미터는 없어요. abap.accp, abap.geom_ewkb, abap.rawstring은 안 되고, abap.string은 View Entity와 Table Function 파라미터에서만 돼요.",
-    "파라미터를 정의할 수 있는 엔티티: View Entity, Analytical Projection View, Table Function, Hierarchy, Custom Entity, Abstract Entity, (옛) DDIC-based View.",
-    "실제 값 넘기기: CDS DDL에서는 엔티티 이름 바로 뒤에 ( pname1 : act1, pname2 : act2 )를 써요. 실제 값으로는 리터럴, 이 뷰의 파라미터, 세션 변수, CDS 열거 상수를 쓸 수 있어요. ABAP SQL에서는 콜론 대신 = 을 써요(→ [[SQL 파라미터 전달 (CDS 입력 파라미터)]])."
-  ],
+  lvl: "심화", pre: ["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)", "SQL 파라미터 전달 (CDS 입력 파라미터)"],
+  p: ["파라미터 정의 모양은 [@parameter_annot ...] pname : typing [@<parameter_annot ...] 이에요. 쉼표로 여러 개를 나열해요. 이름은 일반 이름 규칙을 따르고, 슬래시(/)를 쓸 수 없고, TRESE 테이블의 예약어도 안 돼요. 파라미터 이름은 요소·공개 Association과 같은 네임스페이스라서 겹치면 안 돼요. Table Function에서는 connection이라는 이름을 못 써요.", "typing은 DDIC Built-in 타입(abap.char( 10 ) 등), DDIC Data Element, CDS 사용자 정의 타입(Simple Type 등) 중 하나예요. 지금은 기본(elementary) 타입만 되고 구조·테이블 파라미터는 없어요. abap.accp, abap.geom_ewkb, abap.rawstring은 안 되고, abap.string은 View Entity와 Table Function 파라미터에서만 돼요.", "파라미터를 정의할 수 있는 엔티티: View Entity, Analytical Projection View, Table Function, Hierarchy, Custom Entity, Abstract Entity, (옛) DDIC-based View.", "실제 값 넘기기: CDS DDL에서는 엔티티 이름 바로 뒤에 ( pname1 : act1, pname2 : act2 )를 써요. 실제 값으로는 리터럴, 이 뷰의 파라미터, 세션 변수, CDS 열거 상수를 쓸 수 있어요. ABAP SQL에서는 콜론 대신 = 을 써요(→ [[SQL 파라미터 전달 (CDS 입력 파라미터)]])."],
   g: [
     ["$parameters.pname을 쓸 수 있는 곳 (View Entity)", [
-      ["선택 목록 요소", "별칭(AS)이 꼭 필요하고, 별칭은 파라미터 이름과 달라야 해요", "$parameters.p_date as KeyDate"],
+      ["선택 목록 요소", "별칭(AS)이 꼭 필요하고, 별칭은 파라미터 이름과 달라야 해요", "$parameters.pa_date as KeyDate"],
       ["산술식, 집계식, CASE, CAST, 내장 함수의 피연산자", "타입이 맞아야 해요", "price * $parameters.p_rate"],
-      ["WHERE·HAVING 조건의 오른쪽", "", "where fldate >= $parameters.p_date"],
-      ["JOIN·Association ON 조건의 오른쪽", "", "on _F.carrid = $parameters.p_carr"],
-      ["경로 식 필터·기본 필터 조건의 오른쪽", "", "_Flight[ fldate = $parameters.p_date ]"]
+      ["WHERE·HAVING 조건의 오른쪽", "", "where fldate >= $parameters.pa_date"],
+      ["JOIN·Association ON 조건의 오른쪽", "", "on _F.carrid = $parameters.pa_carr"],
+      ["경로 식 필터·기본 필터 조건의 오른쪽", "", "_Flight[ fldate = $parameters.pa_date ]"]
     ], ["위치", "규칙", "예"]],
     ["실제 파라미터 타입 맞추기", [
       ["같은 타입", "가장 좋아요", ""],
@@ -23089,15 +23331,17 @@ Object.assign(DETAIL, {
   n: [
     "@Environment.systemField로 표시한 파라미터는 ABAP SQL에서 값을 생략하면 해당 시스템 값(#SYSTEM_DATE 등)이 자동으로 넘어가요. 어노테이션은 [[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)]]을 봐요.",
     "지금은 View Entity, Table Function, Hierarchy를 데이터 소스로 쓸 때 실제 파라미터를 넘길 수 있어요. 선택 목록에서 Association을 공개할 때는 대상의 파라미터에 값을 넘길 수 없어요."
+  ],
+  src: [
+    "abencds_parameter_v2.htm",
+    "abencds_select_parameters_v2.htm",
+    "abencds_f1_param.htm",
+    "abencds_typing.htm"
   ]
 },
 "CDS: SELECT (View Entity)": {
-  src: ["abencds_data_source_v2.htm"],
-  p: [
-    "모양: SELECT [DISTINCT] FROM data_source [association1 association2 ...] { select_list } [clauses]. View Entity 정의에서는 AS select from ... 처럼 이어 써요.",
-    "데이터 소스(data_source)는 DDIC DB 테이블, View Entity, Table Function, Hierarchy, (옛) DDIC-based View예요. 이름을 직접 쓰거나 경로 식(path_expr)으로 지정하고, 파라미터가 있으면 실제 값을 넘기고, AS로 별칭을 붙이고, JOIN으로 이어요. 경로 식의 Association 대상으로 Non-SQL 엔티티(Custom Entity 등)는 안 돼요.",
-    "DISTINCT는 모든 열을 비교해서(키 필드만이 아니에요) 중복 행을 없애요. DISTINCT를 쓰면 LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 타입 요소를 쓸 수 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["모양: SELECT [DISTINCT] FROM data_source [association1 association2 ...] { select_list } [clauses]. View Entity 정의에서는 AS select from ... 처럼 이어 써요.", "데이터 소스(data_source)는 DDIC DB 테이블, View Entity, Table Function, Hierarchy, (옛) DDIC-based View예요. 이름을 직접 쓰거나 경로 식(path_expr)으로 지정하고, 파라미터가 있으면 실제 값을 넘기고, AS로 별칭을 붙이고, JOIN으로 이어요. 경로 식의 Association 대상으로 Non-SQL 엔티티(Custom Entity 등)는 안 돼요.", "DISTINCT는 모든 열을 비교해서(키 필드만이 아니에요) 중복 행을 없애요. DISTINCT를 쓰면 LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 타입 요소를 쓸 수 없어요."],
   g: [
     ["SELECT의 구성", [
       ["FROM data_source", "읽을 데이터 소스와 JOIN", "from sflight as f inner join scarr as c on ..."],
@@ -23110,9 +23354,14 @@ Object.assign(DETAIL, {
   n: [
     "FROM 뒤를 경로 식으로 쓰고 이 뷰가 Association도 정의하면, Association ON 조건에 경로 식을 쓸 수 없어 충돌이 생겨요. ON 조건에 $projection을 쓰거나, 데이터 소스에 별칭을 주거나, Association 대상 이름을 접두사로 써서 피해요.",
     "SELECT *(전체 필드)와 ORDER BY는 View Entity에서 지원하지 않아요. 정렬은 ABAP SQL의 ORDER BY로 해요. 엔티티 종류별로 쓸 수 있는 데이터 소스는 [[CDS: 데이터 소스 매트릭스와 공통 DDL 요소]]를 봐요."
+  ],
+  src: [
+    "abencds_data_source_v2.htm"
   ]
 },
 "CDS: JOIN (View Entity)": {
+  lvl: "심화", pre: ["CDS: View Entity 클라이언트 처리", "SELECT, FROM (데이터 소스)"],
+  order: "괄호가 없으면 INNER·OUTER 조인은 ON 조건 배치로 묶여요: 왼쪽부터 가장 가까운 ON 조건이 해당 JOIN에 붙고 그 부분이 암시적으로 괄호 쳐져요. CROSS JOIN은 왼쪽부터 평가해요. ( )로 순서를 명시할 수 있어요.",
   g: [
     ["조인 종류", [
       ["[INNER] [cardinality] JOIN ... ON cds_cond", "ON 조건이 맞는 행만 남겨요. JOIN만 써도 INNER예요.", "inner join scarr as c on c.carrid = f.carrid"],
@@ -23127,19 +23376,14 @@ Object.assign(DETAIL, {
       ["필드 접두사", "필드마다 데이터 소스 이름이나 별칭을 붙여요", "f.carrid = c.carrid"]
     ], ["대상", "규칙", "예"]]
   ],
-  order: "괄호가 없으면 INNER·OUTER 조인은 ON 조건 배치로 묶여요: 왼쪽부터 가장 가까운 ON 조건이 해당 JOIN에 붙고 그 부분이 암시적으로 괄호 쳐져요. CROSS JOIN은 왼쪽부터 평가해요. ( )로 순서를 명시할 수 있어요.",
   n: [
     "CROSS JOIN끼리만 섞으면 순서와 상관없이 결과가 같지만, INNER·OUTER와 섞으면 순서·괄호에 따라 결과가 달라질 수 있어요.",
     "cardinality를 실제 데이터와 다르게 적으면 결과가 정의되지 않을 수 있어요. 조인의 클라이언트 조건은 [[CDS: View Entity 클라이언트 처리]]처럼 자동으로 붙어요. ABAP SQL의 조인은 [[SELECT, FROM (데이터 소스)]]를 봐요."
   ]
 },
 "CDS: ASSOCIATION (View Entity)": {
-  src: ["abencds_association_v2.htm", "abencds_assoc_join_v2.htm", "abencds_cardinality_v2.htm"],
-  p: [
-    "모양: ASSOCIATION [cardinality] [TO] target [AS _assoc] ON cds_cond [WITH DEFAULT FILTER cds_cond]. 현재 뷰가 Association 소스(source), target이 Association 대상(target)이에요. 대상은 DB 테이블, View Entity, Projection View, DDIC-based View, Table Function, Hierarchy, Abstract Entity, Custom Entity가 될 수 있어요.",
-    "Association을 경로 식에서 쓰면 DB에서 조인으로 바뀌어요(소스가 왼쪽, 대상이 오른쪽, ON 조건이 조인 조건). 조인과 비교한 장점은 한 번 정의해서 여러 곳에서 다시 쓸 수 있고 복잡한 조인을 직접 쓰지 않아도 된다는 점이에요.",
-    "대상이 Non-SQL 엔티티(Custom Entity, Abstract Entity)면 조인이 생기는 곳(경로 식 등)에 쓸 수 없어요. 대상이 Projection View면 경로 식에 쓸 수 없고 대상 필드를 선택 목록에 넣을 수도 없어요(공개만 가능)."
-  ],
+  lvl: "심화", pre: ["SQL 경로 식 (\\_assoc)"],
+  p: ["모양: ASSOCIATION [cardinality] [TO] target [AS _assoc] ON cds_cond [WITH DEFAULT FILTER cds_cond]. 현재 뷰가 Association 소스(source), target이 Association 대상(target)이에요. 대상은 DB 테이블, View Entity, Projection View, DDIC-based View, Table Function, Hierarchy, Abstract Entity, Custom Entity가 될 수 있어요.", "Association을 경로 식에서 쓰면 DB에서 조인으로 바뀌어요(소스가 왼쪽, 대상이 오른쪽, ON 조건이 조인 조건). 조인과 비교한 장점은 한 번 정의해서 여러 곳에서 다시 쓸 수 있고 복잡한 조인을 직접 쓰지 않아도 된다는 점이에요.", "대상이 Non-SQL 엔티티(Custom Entity, Abstract Entity)면 조인이 생기는 곳(경로 식 등)에 쓸 수 없어요. 대상이 Projection View면 경로 식에 쓸 수 없고 대상 필드를 선택 목록에 넣을 수도 없어요(공개만 가능)."],
   g: [
     ["추가 부분", [
       ["cardinality (말로)", "OF {EXACT ONE | MANY | ONE} TO {EXACT ONE | MANY | ONE}: 소스와 대상 카디널리티를 함께 적어요. 이때 TO 키워드는 빼요. 권장 방식이에요(일부 경우 성능이 더 좋아요)", "association of many to one ZI_Carrier as _Carrier"],
@@ -23155,31 +23399,23 @@ Object.assign(DETAIL, {
       ["오른쪽(rhs)", "두 데이터 소스의 필드, 타입 없는 리터럴, 파라미터, 세션 변수. LIKE면 문자 리터럴만", ""],
       ["금지", "경로 식, CDS 식, 타입 리터럴(지금은 미지원)", ""],
       ["공개할 때", "Association을 선택 목록에 공개하면 ON 조건의 소스 필드도 선택 목록에 있어야 해요. $projection이 경로 식·리터럴·식을 가리키면 그 Association은 공개할 수 없어요", ""]
-    ], ["대상", "규칙", "예"]],
-    ["Association과 조인 (언제 조인이 생기나)", [
-      ["FROM 뒤에 경로 식", "INNER JOIN이 생겨요", "from spfli._Carrier"],
-      ["선택 목록에 공개만", "조인이 생기지 않아요. DB SQL에도 나타나지 않아요", "_Carrier"],
-      ["대상 필드를 선택 목록에", "LEFT OUTER JOIN이 생겨요", "_Carrier.carrname"],
-      ["WHERE에 경로 식", "LEFT OUTER JOIN(many to one)이 생겨요", "where _Carrier.currcode = 'EUR'"],
-      ["다른 뷰가 공개된 Association을 사용", "그 뷰에서 LEFT OUTER JOIN이 생겨요", ""],
-      ["ABAP SQL 경로 식", "LEFT OUTER JOIN이 생겨요", "SELECT \\_carrier-carrname ..."]
-    ], ["사용 방법", "DB에서", "예"]]
+    ], ["대상", "규칙", "예"]]
   ],
   n: [
     "경로 식으로 만들어지는 LEFT OUTER JOIN은 to-one 카디널리티면 TO ONE, 그 밖이면 TO MANY가 붙어 HANA 최적화에 쓰여요. 실제 데이터와 맞지 않으면 결과가 정의되지 않을 수 있으니 데이터에 맞게 적어요. 맞지 않는 카디널리티는 보통 문법 검사 경고가 나요.",
     "말로 쓰는 문법과 숫자 문법을 섞을 수 없어요. 말로 쓰는 문법은 View Entity, Projection View, Custom Entity, Abstract Entity에서만 돼요. to-child Association의 소스 카디널리티는 EXACT ONE이어야 해요.",
     "숫자 카디널리티를 검사할 때는 ON 조건과 함께 기본 필터도 고려해요.",
-    "자기 자신을 대상으로 하는 self Association은 정의한 뷰 안에서 조인이 생기는 곳에 쓸 수 없어요. 공개된 self Association은 [[CDS: DEFINE HIERARCHY]]나 ABAP SQL HIERARCHY 생성기의 계층 Association으로 쓸 수 있어요.",
-    "조인 종류 바꾸기·필터 등 경로 식 속성은 [[CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)]]를 봐요. ABAP SQL에서 쓰는 법은 [[SQL 경로 식 (\\_assoc)]]을 봐요. 순환 의존은 대량 활성화 문제를 일으키니 피해요."
+    "나머지 옵션과 주의는 [[CDS: ASSOCIATION (View Entity), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_association_v2.htm",
+    "abencds_assoc_join_v2.htm",
+    "abencds_cardinality_v2.htm"
   ]
 },
 "CDS: COMPOSITION, ASSOCIATION TO PARENT": {
-  src: ["abencds_to_parent_assoc_v2.htm"],
-  p: [
-    "COMPOSITION [cardinality] [OF] target [AS _compos] 은 to-child Association이에요. ON 조건을 직접 쓰지 않고, 자식의 to-parent Association ON 조건에서 자동으로 만들어요. WITH DEFAULT FILTER도 쓸 수 없어요. 말로 쓰는 카디널리티의 소스 쪽은 EXACT ONE이어야 하고 생략하면 EXACT ONE이에요.",
-    "ASSOCIATION TO PARENT target [AS _assoc] ON $projection.cds_cond 는 자식에서 부모를 가리켜요. ON 조건이 꼭 필요하고, 카디널리티는 직접 쓸 수 없고 to-one으로 만들어져요. 기본 필터도 안 돼요.",
-    "순서가 중요해요. 자식이 먼저 to-parent Association을 정의해야 부모에서 COMPOSITION을 쓸 수 있어요(반대면 문법 오류). 지울 때는 to-child를 먼저 지워야 to-parent를 지울 수 있어요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY"],
+  p: ["COMPOSITION [cardinality] [OF] target [AS _compos] 은 to-child Association이에요. ON 조건을 직접 쓰지 않고, 자식의 to-parent Association ON 조건에서 자동으로 만들어요. WITH DEFAULT FILTER도 쓸 수 없어요. 말로 쓰는 카디널리티의 소스 쪽은 EXACT ONE이어야 하고 생략하면 EXACT ONE이에요.", "ASSOCIATION TO PARENT target [AS _assoc] ON $projection.cds_cond 는 자식에서 부모를 가리켜요. ON 조건이 꼭 필요하고, 카디널리티는 직접 쓸 수 없고 to-one으로 만들어져요. 기본 필터도 안 돼요.", "순서가 중요해요. 자식이 먼저 to-parent Association을 정의해야 부모에서 COMPOSITION을 쓸 수 있어요(반대면 문법 오류). 지울 때는 to-child를 먼저 지워야 to-parent를 지울 수 있어요."],
   g: [
     ["규칙", [
       ["대상 엔티티", "View Entity, DDIC-based View, Abstract Entity, Custom Entity", ""],
@@ -23187,35 +23423,28 @@ Object.assign(DETAIL, {
       ["루트", "to-child의 대상은 루트일 수 없어요. 루트는 to-parent를 정의할 수 없어요", ""],
       ["자식의 to-parent", "정확히 하나, 자기 자신(self) 대상 불가, 같은 소스의 to-child 대상과 달라야 해요", ""],
       ["키", "to-parent를 정의한 자식, 또는 to-child·to-parent가 있는 뷰는 키 필드가 하나 이상 있어야 해요", ""],
-      ["공개", "to-parent 이름은 선택 목록에 정확히 한 번, 속성·별칭 없이 써야 해요", "_Flight"],
-      ["경로 식", "COMPOSITION 대상을 경로 식으로 지정할 수 없어요", ""],
-      ["손자", "자식은 다시 부모가 되어 COMPOSITION을 가질 수 있어요", ""]
+      ["공개", "to-parent 이름은 선택 목록에 정확히 한 번, 속성·별칭 없이 써야 해요", "_Flight"]
     ], ["대상", "규칙", "예"]]
   ],
   n: [
-    "부모-자식 구조는 RAP의 Behavior Definition과 함께 쓰여요. 구조 그림은 [[CDS: DEFINE VIEW ENTITY]]의 루트 설명을 봐요."
+    "부모-자식 구조는 RAP의 Behavior Definition과 함께 쓰여요. 구조 그림은 [[CDS: DEFINE VIEW ENTITY]]의 루트 설명을 봐요.",
+    "나머지 옵션과 주의는 [[CDS: COMPOSITION, ASSOCIATION TO PARENT, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_to_parent_assoc_v2.htm"
   ]
 },
 "CDS: 선택 목록 (element, KEY, AS)": {
-  src: ["abencds_select_list_v2.htm", "abencds_element_annotations_v2.htm", "abencds_select_list_association_v2.htm"],
-  p: [
-    "요소 이름은 뷰 안에서 유일해야 하고, 파라미터와 같은 네임스페이스예요. 필드는 원래 이름이 요소 이름이 되고 AS로 바꿀 수 있어요. 리터럴·파라미터·세션 변수·식·함수·CASE·CAST·열거 상수·$projection 재사용 식은 AS 별칭이 꼭 필요해요.",
-    "조인을 쓰는 뷰에서는 모든 요소에 데이터 소스 접두사(sflight.carrid)가 필요해요. 이름이 유일해도 마찬가지예요.",
-    "KEY는 키 요소를 표시해요. 키 요소는 선택 목록 맨 앞에 빈틈없이 와야 해요. ABAP SQL의 ORDER BY PRIMARY KEY, 접근 제어, 엔티티 버퍼가 키를 써요. 그 밖에는 의미를 적는 용도이고 DB 고유성을 보장하지 않아요. to-child·to-parent가 없으면 키 없이 정의할 수 있어요.",
-    "Association 공개(expose_assoc): 경로 식을 요소로 쓰면 마지막 Association이 다른 CDS와 ABAP SQL에 공개돼요. 공개한 뷰가 새 Association 소스가 돼요. 공개된 Association은 선택 목록에는 있지만 결과 집합이나 ABAP 구조 타입의 구성 요소는 아니에요. 필터 조건을 붙여 공개하면 별칭이 꼭 필요하고, 일반 Association은 별칭을 바꿔 여러 번 공개할 수 있어요(to-child·to-parent는 안 돼요)."
-  ],
+  lvl: "심화", pre: ["CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)"],
+  p: ["요소 이름은 뷰 안에서 유일해야 하고, 파라미터와 같은 네임스페이스예요. 필드는 원래 이름이 요소 이름이 되고 AS로 바꿀 수 있어요. 리터럴·파라미터·세션 변수·식·함수·CASE·CAST·열거 상수·$projection 재사용 식은 AS 별칭이 꼭 필요해요.", "조인을 쓰는 뷰에서는 모든 요소에 데이터 소스 접두사(sflight.carrid)가 필요해요. 이름이 유일해도 마찬가지예요.", "KEY는 키 요소를 표시해요. 키 요소는 선택 목록 맨 앞에 빈틈없이 와야 해요. ABAP SQL의 ORDER BY PRIMARY KEY, 접근 제어, 엔티티 버퍼가 키를 써요. 그 밖에는 의미를 적는 용도이고 DB 고유성을 보장하지 않아요. to-child·to-parent가 없으면 키 없이 정의할 수 있어요.", "Association 공개(expose_assoc): 경로 식을 요소로 쓰면 마지막 Association이 다른 CDS와 ABAP SQL에 공개돼요. 공개한 뷰가 새 Association 소스가 돼요. 공개된 Association은 선택 목록에는 있지만 결과 집합이나 ABAP 구조 타입의 구성 요소는 아니에요. 필터 조건을 붙여 공개하면 별칭이 꼭 필요하고, 일반 Association은 별칭을 바꿔 여러 번 공개할 수 있어요(to-child·to-parent는 안 돼요)."],
   g: [
     ["요소 종류", [
       ["field [AS alias]", "데이터 소스의 필드", "carrid, f.price as Price"],
       ["expose_assoc [AS alias]", "Association(일반·to-child·to-parent) 공개", "_Carrier"],
       ["path_expr.element [AS alias]", "Association 대상의 필드. 결과에 포함돼요", "_Carrier.carrname"],
       ["literal AS alias", "리터럴", "'X' as Flag"],
-      ["$parameters.p AS alias", "파라미터 (별칭은 파라미터 이름과 달라야 해요)", "$parameters.p_date as KeyDate"],
-      ["$session.v AS alias", "세션 변수", "$session.user as UserName"],
-      ["aggr_expr / arith_expr / builtin_func / case_expr / cast_expr AS alias", "집계식, 산술식, 내장 함수, CASE, CAST", "sum( seatsocc ) as Occ"],
-      ["SQL 스칼라 함수 AS alias", "CDS 스칼라 함수 호출", "ZSF_ADD_TAX( ... ) as Gross"],
-      ["$projection.elem (reuse_exp) AS alias", "같은 목록의 앞 식 재사용", "$projection.FreeSeats * 2 as X"],
-      ["EnumConstant AS alias", "CDS 열거 상수", "ZT_STATUS.#CANCELLED as St"]
+      ["$parameters.p AS alias", "파라미터 (별칭은 파라미터 이름과 달라야 해요)", "$parameters.pa_date as KeyDate"],
+      ["$session.v AS alias", "세션 변수", "$session.user as UserName"]
     ], ["모양", "뜻", "예"]],
     ["추가", [
       ["@element_annot", "요소 앞에 붙이는 어노테이션. View Entity는 어노테이션 정의가 있는지 엄격히 검사해요", "@EndUserText.label: '가격'"],
@@ -23227,17 +23456,18 @@ Object.assign(DETAIL, {
     "DF16_DEC, DF34_DEC, DF16_RAW, DF34_RAW, DF16_SCL, DF34_SCL, PREC, VARC 타입 요소는 쓸 수 없어요. 클라이언트 필드는 선택 목록에 넣을 수 없어요(자동 처리).",
     "CHAR 요소는 최대 1333자예요. LRAW·LCHR 요소는 뷰 맨 끝에 하나만 둘 수 있고, 바로 앞에 최대 길이를 담은 INT2·INT4 필드가 있어야 해요.",
     "*(전체 필드와 Association 공개)는 View Entity에서 쓸 수 없어요.",
-    "공개된 Association의 어노테이션은 CL_DD_DDL_ANNOTATION_SERVICE로 평가할 때 앞 단계 공개에서 상속돼요. 요소 어노테이션 목록은 [[CDS: ABAP 어노테이션 목록 (AbapCatalog, AccessControl, Semantics ...)]]을 봐요."
+    "나머지 옵션과 주의는 [[CDS: 선택 목록 (element, KEY, AS), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_select_list_v2.htm",
+    "abencds_element_annotations_v2.htm",
+    "abencds_select_list_association_v2.htm"
   ]
 },
 "CDS: WHERE, GROUP BY, HAVING (View Entity)": {
-  src: ["abencds_where_clause_v2.htm", "abencds_group_by_v2.htm", "abencds_having_clause_v2.htm"],
-  p: [
-    "WHERE cds_cond: 조건에 맞는 행만 결과에 넣어요. 조건의 필드가 선택 목록에 없어도 돼요.",
-    "GROUP BY field1, ..., path_expr1, ...: 같은 값을 가진 행을 한 행으로 묶어요. 선택 목록에 집계식이 있으면 꼭 써야 하고, 집계식이 아닌 요소는 모두 GROUP BY에 있어야 해요. 데이터 소스의 원래 이름으로 써야 하고 AS 별칭은 못 써요. 선택 목록에 있는 필드·경로 식만 쓸 수 있어요. LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 타입은 안 돼요.",
-    "HAVING cds_cond: GROUP BY와 함께만 쓰고, 묶은 결과에서 조건에 맞지 않는 행을 지워요. 집계식을 쓸 수 있어요.",
-    "조인이 있는 뷰에서는 세 절 모두 필드에 데이터 소스 접두사가 필요해요."
-  ],
+  lvl: "심화", pre: [],
+  order: "WHERE(행 선택) → GROUP BY(묶기) → 집계 계산 → HAVING(묶은 결과 거르기) 순서로 평가해요.",
+  p: ["WHERE cds_cond: 조건에 맞는 행만 결과에 넣어요. 조건의 필드가 선택 목록에 없어도 돼요.", "GROUP BY field1, ..., path_expr1, ...: 같은 값을 가진 행을 한 행으로 묶어요. 선택 목록에 집계식이 있으면 꼭 써야 하고, 집계식이 아닌 요소는 모두 GROUP BY에 있어야 해요. 데이터 소스의 원래 이름으로 써야 하고 AS 별칭은 못 써요. 선택 목록에 있는 필드·경로 식만 쓸 수 있어요. LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 타입은 안 돼요.", "HAVING cds_cond: GROUP BY와 함께만 쓰고, 묶은 결과에서 조건에 맞지 않는 행을 지워요. 집계식을 쓸 수 있어요.", "조인이 있는 뷰에서는 세 절 모두 필드에 데이터 소스 접두사가 필요해요."],
   g: [
     ["절별 피연산자", [
       ["WHERE 연산자", "모든 비교 연산자, BETWEEN, LIKE, IS [NOT] NULL, IS [NOT] INITIAL, NOT/AND/OR", ""],
@@ -23245,24 +23475,23 @@ Object.assign(DETAIL, {
       ["WHERE 오른쪽", "필드, 경로 식, 리터럴, 파라미터, 세션 변수, CAST, 내장 함수, 스칼라 함수, 열거 상수. 비교 연산자면 CASE·산술식도. LIKE면 문자 리터럴만", "where fldate >= $session.system_date"],
       ["HAVING 연산자", "비교 연산자, LIKE, IS [NOT] NULL, NOT/AND/OR. BETWEEN과 IS INITIAL은 안 돼요", ""],
       ["HAVING 왼쪽", "필드, 경로 식, 집계식, CASE, 산술식", "having sum( seatsocc ) > 100"],
-      ["HAVING 오른쪽", "선택 목록 요소, 집계식, 리터럴, 파라미터, 경로 식, CASE, 산술식. LIKE면 문자 리터럴만", ""],
-      ["경로 식 조건", "WHERE·HAVING의 경로 식은 Non-SQL 대상이 없고 모든 Association이 to-one(또는 to-one 속성 지정)이어야 해요", "_Carrier.carrname"]
+      ["HAVING 오른쪽", "선택 목록 요소, 집계식, 리터럴, 파라미터, 경로 식, CASE, 산술식. LIKE면 문자 리터럴만", ""]
     ], ["대상", "규칙", "예"]]
   ],
-  order: "WHERE(행 선택) → GROUP BY(묶기) → 집계 계산 → HAVING(묶은 결과 거르기) 순서로 평가해요.",
   n: [
     "View Entity는 ORDER BY를 지원하지 않아요. 일부 DB가 뷰의 ORDER BY를 지원하지 않고, 뷰를 여러 층 쌓거나 복잡한 조인에서 결과가 정의되지 않을 수 있어서예요.",
-    "조건 문법 자세히는 [[CDS: 조건 (cds_cond)]], 집계식은 [[CDS: 집계식 (SUM, COUNT, AVG ...)]]를 봐요."
+    "조건 문법 자세히는 [[CDS: 조건 (cds_cond)]], 집계식은 [[CDS: 집계식 (SUM, COUNT, AVG ...)]]를 봐요.",
+    "나머지 옵션과 주의는 [[CDS: WHERE, GROUP BY, HAVING (View Entity), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_where_clause_v2.htm",
+    "abencds_group_by_v2.htm",
+    "abencds_having_clause_v2.htm"
   ]
 },
 "CDS: UNION, INTERSECT, EXCEPT (View Entity)": {
-  src: ["abencds_set_operators.htm", "abencds_except_v2.htm", "abencds_intersect_v2.htm"],
-  p: [
-    "UNION [ALL] select_statement: 결과를 합쳐요. ALL이 없으면 먼저 모두 합친 뒤 모든 열(키만이 아니에요)이 같은 중복 행을 하나만 남겨요. INTERSECT select_statement: 모든 결과에 있는 서로 다른 행만 남겨요. EXCEPT select_statement: 첫 결과에서 뒤 결과에 있는 행을 빼고 서로 다른 행만 남겨요.",
-    "공통 조건: 각 SELECT 결과의 요소 수가 같고 같은 위치끼리 타입이 호환돼야 해요. 결과가 다시 다음 집합 연산의 왼쪽이 될 수 있어요. 뷰에 @Metadata.ignorePropagatedAnnotations: true가 꼭 있어야 해요.",
-    "첫 SELECT가 뷰의 모양(signature)을 정해요. 요소 이름(별칭 포함)과 키 요소는 모든 SELECT에서 같아야 하고(다르면 문법 오류), 요소 어노테이션은 첫 SELECT에만 쓸 수 있어요. DDIC 타입은 첫 SELECT 목록이 정하고, DB는 모든 열의 값 범위를 덮는 타입으로 결과를 만들어요.",
-    "UNION은 ( )로 중첩할 수 있어요. 안쪽 UNION을 먼저 합쳐요."
-  ],
+  lvl: "심화", pre: ["UNION, INTERSECT, EXCEPT"],
+  p: ["UNION [ALL] select_statement: 결과를 합쳐요. ALL이 없으면 먼저 모두 합친 뒤 모든 열(키만이 아니에요)이 같은 중복 행을 하나만 남겨요. INTERSECT select_statement: 모든 결과에 있는 서로 다른 행만 남겨요. EXCEPT select_statement: 첫 결과에서 뒤 결과에 있는 행을 빼고 서로 다른 행만 남겨요.", "공통 조건: 각 SELECT 결과의 요소 수가 같고 같은 위치끼리 타입이 호환돼야 해요. 결과가 다시 다음 집합 연산의 왼쪽이 될 수 있어요. 뷰에 @Metadata.ignorePropagatedAnnotations: true가 꼭 있어야 해요.", "첫 SELECT가 뷰의 모양(signature)을 정해요. 요소 이름(별칭 포함)과 키 요소는 모든 SELECT에서 같아야 하고(다르면 문법 오류), 요소 어노테이션은 첫 SELECT에만 쓸 수 있어요. DDIC 타입은 첫 SELECT 목록이 정하고, DB는 모든 열의 값 범위를 덮는 타입으로 결과를 만들어요.", "UNION은 ( )로 중첩할 수 있어요. 안쪽 UNION을 먼저 합쳐요."],
   g: [
     ["타입 규칙", [
       ["UNION ALL", "모든 타입 가능. LRAW·LCHR는 맨 끝 하나만, 바로 앞에 길이용 INT2/INT4 필드", ""],
@@ -23281,7 +23510,14 @@ Object.assign(DETAIL, {
     "UNION으로 합칠 수 있는 SELECT 수의 최대값은 DB마다 달라요. 넘으면 활성화되지 않아요. 첫 SELECT 타입이 짧으면 CAST로 넉넉한 타입을 정해 두는 것이 좋아요. 정규화되지 않은 테이블을 정규화된 모양으로 바꿀 때 UNION이 유용해요.",
     "ABAP SQL의 집합 연산은 [[UNION, INTERSECT, EXCEPT]]를 봐요."
   ],
-  chk: ["타입 호환 표(w/l/d)의 칸별 조합은 옮기지 않았어요. 필요하면 abencds_union_v2.htm 표를 확인해요."]
+  chk: [
+    "타입 호환 표(w/l/d)의 칸별 조합은 옮기지 않았어요. 필요하면 abencds_union_v2.htm 표를 확인해요."
+  ],
+  src: [
+    "abencds_set_operators.htm",
+    "abencds_except_v2.htm",
+    "abencds_intersect_v2.htm"
+  ]
 }
 });
 
@@ -23304,14 +23540,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "CDS: 피연산자 (리터럴, 필드, 열거 상수)": {
-  src: ["abencds_operands_and_expr_v2.htm", "abencds_literal_v2.htm", "abencds_typed_literal_v2.htm", "abencds_untyped_literal_v2.htm", "abencds_field_v2.htm", "abencds_expressions_v2.htm"],
-  p: [
-    "View Entity의 피연산자는 기본 피연산자(리터럴, 필드, 파라미터, 세션 변수, 열거 상수)와 식(산술식, 집계식, CASE, CAST, 내장 함수), 조건, 경로 식으로 나뉘어요.",
-    "타입 리터럴 abap.타입'값'은 LCHR, LRAW, GEOM_EWKB, PREC, ACCP, DF16_SCL, DF34_SCL, VARC를 뺀 모든 DDIC Built-in 타입에 쓸 수 있어요. 길이·소수 자리는 값에서 정해지고 따로 쓰지 않아요. 타입을 분명히 하고 호환성 검사를 받을 수 있어서 타입 없는 리터럴보다 권장해요. View Entity와 Hierarchy에서 타입 없는 리터럴이 되는 모든 곳에 쓸 수 있지만, Association ON 조건에는 아직 쓸 수 없어요.",
-    "타입 없는 문자 리터럴 '...'은 숫자로만 되어 있으면 NUMC, 아니면 CHAR이고 최대 1333자예요. 타입 없는 숫자 리터럴은 소수점이 없으면 값에 따라 INT1/INT2/INT4/INT8, 소수점이 있으면 FLTP예요. 0.5는 되지만 .5는 안 돼요. 부호가 붙은 리터럴은 산술식으로 취급돼요.",
-    "필드는 [entity.]field 또는 [alias.]field로 써요. AS로 붙인 별칭은 쓸 수 없어요(Association ON 조건만 예외). 조인이 있으면 접두사가 꼭 필요해요.",
-    "열거 상수는 EnumType.#EnumConstant 모양이고 타입은 ENUM이에요(→ [[CDS: DEFINE TYPE ... ENUM (Enumerated Type)]])."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE TYPE ... ENUM (Enumerated Type)"],
+  p: ["View Entity의 피연산자는 기본 피연산자(리터럴, 필드, 파라미터, 세션 변수, 열거 상수)와 식(산술식, 집계식, CASE, CAST, 내장 함수), 조건, 경로 식으로 나뉘어요.", "타입 리터럴 abap.타입'값'은 LCHR, LRAW, GEOM_EWKB, PREC, ACCP, DF16_SCL, DF34_SCL, VARC를 뺀 모든 DDIC Built-in 타입에 쓸 수 있어요. 길이·소수 자리는 값에서 정해지고 따로 쓰지 않아요. 타입을 분명히 하고 호환성 검사를 받을 수 있어서 타입 없는 리터럴보다 권장해요. View Entity와 Hierarchy에서 타입 없는 리터럴이 되는 모든 곳에 쓸 수 있지만, Association ON 조건에는 아직 쓸 수 없어요.", "타입 없는 문자 리터럴 '...'은 숫자로만 되어 있으면 NUMC, 아니면 CHAR이고 최대 1333자예요. 타입 없는 숫자 리터럴은 소수점이 없으면 값에 따라 INT1/INT2/INT4/INT8, 소수점이 있으면 FLTP예요. 0.5는 되지만 .5는 안 돼요. 부호가 붙은 리터럴은 산술식으로 취급돼요.", "필드는 [entity.]field 또는 [alias.]field로 써요. AS로 붙인 별칭은 쓸 수 없어요(Association ON 조건만 예외). 조인이 있으면 접두사가 꼭 필요해요.", "열거 상수는 EnumType.#EnumConstant 모양이고 타입은 ENUM이에요(→ [[CDS: DEFINE TYPE ... ENUM (Enumerated Type)]])."],
   g: [
     ["타입 리터럴 종류", [
       ["정수", "abap.int1'…', abap.int2'…', abap.int4'…', abap.int8'…': 숫자열과 앞 부호. 빈 값 '' 불가, +0 불가(-0은 가능)", "abap.int4'42'"],
@@ -23319,8 +23549,7 @@ Object.assign(DETAIL, {
       ["문자", "abap.char'…', abap.sstring'…', abap.string'…', abap.numc'…'", "abap.char'LH'"],
       ["바이트", "abap.raw'…', abap.rawstring'…'(16진수)", "abap.raw'AA'"],
       ["특별한 의미의 문자형", "abap.clnt'…', abap.lang'…', abap.cuky'…', abap.unit'…'", "abap.cuky'EUR'"],
-      ["날짜·시각", "abap.dats'…', abap.tims'…', abap.datn'…', abap.timn'…', abap.utcl'…'", "abap.datn'20260101'"],
-      ["금액·수량", "abap.curr'…', abap.quan'…'", "abap.curr'123.45'"]
+      ["날짜·시각", "abap.dats'…', abap.tims'…', abap.datn'…', abap.timn'…', abap.utcl'…'", "abap.datn'20260101'"]
     ], ["종류", "모양", "예"]],
     ["이스케이프", [
       ["작은따옴표", "'' 또는 \\' 로 써요", "'It''s'"],
@@ -23330,15 +23559,21 @@ Object.assign(DETAIL, {
   n: [
     "CDS 리터럴에는 리터럴 연산자(&)를 쓸 수 없어요.",
     "View Entity에서는 Domain 고정값을 직접 쓸 수 없어요. 다만 고정값이 있는 다른 CDS 엔티티의 요소를 가져올 수는 있어요.",
-    "타입 없는 리터럴은 CHAR, NUMC, INT1, INT2, INT4, INT8, FLTP만 돼요. 다른 타입을 기대하는 자리에는 타입 리터럴이나 CAST를 써요(일부 날짜 함수는 예외로 리터럴을 받아요). 소수 리터럴을 팩 숫자로 바꾸려면 FLTP_TO_DEC를 써요."
+    "타입 없는 리터럴은 CHAR, NUMC, INT1, INT2, INT4, INT8, FLTP만 돼요. 다른 타입을 기대하는 자리에는 타입 리터럴이나 CAST를 써요(일부 날짜 함수는 예외로 리터럴을 받아요). 소수 리터럴을 팩 숫자로 바꾸려면 FLTP_TO_DEC를 써요.",
+    "나머지 옵션과 주의는 [[CDS: 피연산자 (리터럴, 필드, 열거 상수), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_operands_and_expr_v2.htm",
+    "abencds_literal_v2.htm",
+    "abencds_typed_literal_v2.htm",
+    "abencds_untyped_literal_v2.htm",
+    "abencds_field_v2.htm",
+    "abencds_expressions_v2.htm"
   ]
 },
 "CDS: 세션 변수 ($session)": {
-  src: ["abencds_session_var_builtin_v2.htm", "abencds_session_var_application_v2.htm"],
-  p: [
-    "모양은 $session.vname이에요. 대소문자는 $session.vname, $Session.Vname, $SESSION.VNAME 세 가지만 돼요.",
-    "내장 세션 변수는 ABAP SQL로 뷰를 읽을 때 값이 정해지고 ABAP 프로그램에서 바꿀 수 없어요. 응용 세션 변수는 특정 응용을 위해 전용 시스템 프로그램이 특별한 시스템 클래스로 채워요."
-  ],
+  lvl: "심화", pre: ["SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)"],
+  p: ["모양은 $session.vname이에요. 대소문자는 $session.vname, $Session.Vname, $SESSION.VNAME 세 가지만 돼요.", "내장 세션 변수는 ABAP SQL로 뷰를 읽을 때 값이 정해지고 ABAP 프로그램에서 바꿀 수 없어요. 응용 세션 변수는 특정 응용을 위해 전용 시스템 프로그램이 특별한 시스템 클래스로 채워요."],
   g: [
     ["내장 세션 변수", [
       ["user", "현재 사용자(sy-uname), CHAR", "$session.user"],
@@ -23357,8 +23592,11 @@ Object.assign(DETAIL, {
     "ABAP SQL이 아닌 방법으로 뷰를 읽으면 세션 변수 값은 정의되지 않아요(SAP HANA는 예외).",
     "파라미터에 @Environment.systemField를 붙이면 ABAP SQL이 시스템 값을 자동으로 넘겨줘서, 보통은 세션 변수보다 이 방법이 더 좋아요. 이 어노테이션은 응용 세션 변수와는 관계없어요.",
     "현재 시스템 시각은 세션 변수로 읽을 수 없어요. 파라미터 + @Environment.systemField: #SYSTEM_TIME을 써요.",
-    "응용 세션 변수를 쓰는 View Entity는 대체 객체(replacement object)로 쓸 수 있어야 해서 입력 파라미터가 없어야 해요. AMDP에서 쓸 수 없고, ADT Data Preview도 안 돼요. 응용 세션 변수는 View Entity에서만 지원하고, 응용 프로그램에서는 읽기만 해요.",
-    "HANA 세션 변수 자체는 [[SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)]]를 봐요."
+    "나머지 옵션과 주의는 [[CDS: 세션 변수 ($session), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_session_var_builtin_v2.htm",
+    "abencds_session_var_application_v2.htm"
   ]
 },
 "CDS: 산술식 (+ - * /)": {
