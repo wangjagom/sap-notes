@@ -101,5 +101,4 @@ const N = (k, ...t) => { if (DETAIL[k]) { DETAIL[k].n = DETAIL[k].n || []; DETAI
 
 
 
-N("REDUCE #( )", "제네릭 파라미터에 REDUCE #( )를 넘기면 INIT 뒤 첫 선언의 타입을 쓰고, 맞지 않으면 csequence → string, numeric → decfloat34 같은 규칙으로 정해요.");
 })();

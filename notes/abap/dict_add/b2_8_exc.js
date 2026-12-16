@@ -9,8 +9,8 @@ D.push(
 ["MESSAGE ... RAISING (옛 예외 + 메시지)","abapmessage_raising.htm","exc",1,"함수 모듈이나 메서드에서 옛 비클래스 예외를 일으키면서, 호출자가 그 예외를 EXCEPTIONS로 받지 않으면 메시지를 보내는 문장이에요. 받으면 RAISE처럼 동작하고 sy-msg* 필드가 채워져요.","FUNCTION z_flight_read.\n  \" EXCEPTIONS not_found\n  SELECT SINGLE * FROM sflight WHERE carrid = @iv_carrid INTO @es_flight.\n  IF sy-subrc <> 0.\n    MESSAGE e001(zflight) WITH iv_carrid RAISING not_found.\n  ENDIF.\nENDFUNCTION.","새 코드는 클래스 기반 예외를 쓰고 RAISE EXCEPTION TYPE zcx_... MESSAGE e001(zflight) WITH ...로 메시지를 붙여요."],
 ["ABAP 문장 예외 클래스 (CX_SY_...)","abenabap_exception_classes.htm","exc",0,"ABAP 문장을 실행하다 생기는 오류 중 잡을 수 있는 것은 CX_SY_로 시작하는 미리 정의된 예외 클래스로 나요. 상위 클래스를 CATCH하면 하위 예외도 함께 잡혀서, 비슷한 오류 묶음을 한 번에 처리할 수 있어요.","TRY.\n    DATA(gv_r) = gv_a / gv_b.\n    DATA(ls)   = gt_tab[ carrid = 'XX' ].\n    DATA(gv_n) = CONV i( gv_text ).\n  CATCH cx_sy_arithmetic_error INTO DATA(gx_arith).   \" ZERODIVIDE, OVERFLOW ...\n  CATCH cx_sy_itab_line_not_found.\n  CATCH cx_sy_conversion_error.                     \" NO_NUMBER, OVERFLOW ...\nENDTRY.",""],
 ["런타임 오류 (short dump, ST22)","abennoncat_exceptions.htm","exc",0,"프로그램을 더 진행할 수 없어 강제로 끝내는 상황이에요. 처리하지 않은 예외, 잡을 수 없는 예외, RAISE SHORTDUMP, 실패한 ASSERT, X 타입 메시지에서 생겨요. DB 롤백이 일어나고 short dump가 남아 ST22에서 볼 수 있어요.","\" 의도적으로 끝내야 할 때\nIF gv_config IS INITIAL.\n  RAISE SHORTDUMP TYPE cx_sy_no_handler.   \" 또는 ASSERT\nENDIF.\n\nASSERT lo_logger IS BOUND.",""],
-["COND·SWITCH 결과 (THROW)","abenconditional_expression_result.htm","expr",0,"COND, SWITCH의 THEN·ELSE 뒤에 오는 결과 자리 규칙이에요. 값(operand)을 주면 결과 타입으로 바꿔 돌려주고, THROW를 쓰면 그 분기에서 예외나 런타임 오류를 일으켜요.","DATA(lv_text) = SWITCH string( lv_code\n  WHEN 'A' THEN `Active`\n  WHEN 'I' THEN `Inactive`\n  ELSE THROW zcx_flight( MESSAGE e002(zflight) WITH lv_code ) ).\n\nDATA(lv_rate) = COND decfloat34(\n  WHEN lv_seats > 0 THEN lv_occ / lv_seats\n  ELSE THROW SHORTDUMP cx_sy_zerodivide( ) ).",""],
-["FOR ... UNTIL|WHILE (조건 반복 식)","abenfor_conditional.htm","expr",0,"생성자 식(REDUCE, VALUE, NEW) 안에서 반복 변수를 시작값부터 바꿔 가며 조건이 맞을 때까지 반복해요. DO, WHILE 문의 식 버전이에요. 숫자·날짜·시각 변수는 THEN을 생략하면 1씩 늘어나요.","\" 1부터 10까지 합\nDATA(lv_sum) = REDUCE i( INIT s = 0\n                         FOR i = 1 UNTIL i > 10\n                         NEXT s = s + i ).\n\n\" 다음 7일 날짜 테이블\nTYPES ty_dates TYPE STANDARD TABLE OF d WITH EMPTY KEY.\nDATA(lt_days) = VALUE ty_dates(\n  FOR lv_d = sy-datum WHILE lv_d < sy-datum + 7 ( lv_d ) ).",""]
+["COND·SWITCH 결과 (THROW)","abenconditional_expression_result.htm","expr",0,"COND, SWITCH의 THEN·ELSE 뒤에 오는 결과 자리 규칙이에요. 값(operand)을 주면 결과 타입으로 바꿔 돌려주고, THROW를 쓰면 그 분기에서 예외나 런타임 오류를 일으켜요.","DATA(gv_text) = SWITCH string( gv_code\n  WHEN 'A' THEN `Active`\n  WHEN 'I' THEN `Inactive`\n  ELSE THROW zcx_flight( MESSAGE e002(zflight) WITH gv_code ) ).\n\nDATA(gv_rate) = COND decfloat34(\n  WHEN gv_seats > 0 THEN gv_occ / gv_seats\n  ELSE THROW SHORTDUMP cx_sy_zerodivide( ) ).",""],
+["FOR ... UNTIL|WHILE (조건 반복 식)","abenfor_conditional.htm","expr",0,"생성자 식(REDUCE, VALUE, NEW) 안에서 반복 변수를 시작값부터 바꿔 가며 조건이 맞을 때까지 반복해요. DO, WHILE 문의 식 버전이에요. 숫자·날짜·시각 변수는 THEN을 생략하면 1씩 늘어나요.","\" 1부터 10까지 합\nDATA(gv_sum) = REDUCE i( INIT s = 0\n                         FOR i = 1 UNTIL i > 10\n                         NEXT s = s + i ).\n\n\" 다음 7일 날짜 테이블\nTYPES ty_dates TYPE STANDARD TABLE OF d WITH EMPTY KEY.\nDATA(gt_days) = VALUE ty_dates(\n  FOR gv_d = sy-datum WHILE gv_d < sy-datum + 7 ( gv_d ) ).",""]
 );
 
 Object.assign(DETAIL, {
@@ -164,46 +164,54 @@ Object.assign(DETAIL, {
   ]
 },
 "COND·SWITCH 결과 (THROW)": {
-  src: ["abenconditional_expressions.htm", "abencond_constructor_inference.htm"],
-  g: [["결과 자리", [
-    ["operand", "값을 결과 타입으로 바꿔 돌려줘요. 문자열 식이면 결과 타입이 글자형, 비트 식이면 바이트형이어야 해요.", "THEN `Yes`"],
-    ["THROW cx( p1 = a1 )", "RAISE EXCEPTION TYPE처럼 예외를 일으켜요.", "ELSE THROW zcx_a( )"],
-    ["THROW RESUMABLE cx( )", "재개 가능한 예외", ""],
-    ["THROW cx( MESSAGE ... )", "예외에 메시지를 연결해요.", ""],
-    ["THROW SHORTDUMP cx( )", "RAISE SHORTDUMP처럼 런타임 오류를 일으켜요.", ""]
-  ], ["모양", "동작", "예"]],
-  ["# 타입 추론 (제네릭 파라미터에 넘길 때)", [
-    ["첫 THEN 뒤 피연산자 타입이 정적이고 맞아요", "그 타입", ""],
-    ["csequence, clike", "string", ""],
-    ["xsequence", "xstring", ""],
-    ["numeric, decfloat", "decfloat34", ""],
-    ["p (제네릭)", "p 길이 8, 소수 0", ""],
-    ["키가 제네릭인 STANDARD 테이블", "표준 키", ""],
-    ["c, n, x (길이 제네릭)", "구체화할 수 없어 문법 오류", ""]
-  ], ["경우", "추론 타입", "비고"]]],
+  lvl: "심화", pre: ["COND #( )", "SWITCH #( )"],
+  g: [
+    ["결과 자리", [
+      ["operand", "값을 결과 타입으로 바꿔 돌려줘요. 문자열 식이면 결과 타입이 글자형, 비트 식이면 바이트형이어야 해요.", "THEN `Yes`"],
+      ["THROW cx( p1 = a1 )", "RAISE EXCEPTION TYPE처럼 예외를 일으켜요.", "ELSE THROW zcx_a( )"],
+      ["THROW RESUMABLE cx( )", "재개 가능한 예외", ""],
+      ["THROW cx( MESSAGE ... )", "예외에 메시지를 연결해요.", ""],
+      ["THROW SHORTDUMP cx( )", "RAISE SHORTDUMP처럼 런타임 오류를 일으켜요.", ""]
+    ], ["모양", "동작", "예"]],
+    ["# 타입 추론 (제네릭 파라미터에 넘길 때)", [
+      ["첫 THEN 뒤 피연산자 타입이 정적이고 맞아요", "그 타입", ""],
+      ["csequence, clike", "string", ""],
+      ["xsequence", "xstring", ""],
+      ["numeric, decfloat", "decfloat34", ""],
+      ["p (제네릭)", "p 길이 8, 소수 0", ""],
+      ["키가 제네릭인 STANDARD 테이블", "표준 키", ""]
+    ], ["경우", "추론 타입", "비고"]]
+  ],
   n: [
     "결과로 만든 임시 데이터 객체는 문장이 끝나거나 관계식의 참·거짓이 정해지면 지워져요.",
-    "조건 식 자체는 [[COND #( )]], [[SWITCH #( )]] 항목에 있어요."
+    "조건 식 자체는 [[COND #( )]], [[SWITCH #( )]] 항목에 있어요.",
+    "나머지 옵션과 주의는 [[COND·SWITCH 결과 (THROW), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenconditional_expressions.htm",
+    "abencond_constructor_inference.htm"
   ]
 },
 "FOR ... UNTIL|WHILE (조건 반복 식)": {
-  src: ["abeniteration_expressions.htm", "abenfor.htm"],
-  p: [
-    "FOR는 REDUCE(필수)와 테이블을 만드는 VALUE·NEW(선택) 안에 쓰는 반복 식이에요. 조건 반복(UNTIL, WHILE)과 테이블 반복(IN, [[FOR (테이블 반복 식)]])이 있고, 여러 FOR를 중첩할 수 있어요.",
-    "반복 변수 var는 LET 보조 필드와 같은 규칙으로 선언돼요. 그 식 안에서만 보여요.",
-    "UNTIL은 반복 끝에서 검사해서 조건이 참이 되면 멈춰요(최소 한 번 실행). WHILE은 반복 앞에서 검사해서 조건이 거짓이면 멈춰요."
+  lvl: "심화", pre: ["FOR (테이블 반복 식)"],
+  p: ["FOR는 REDUCE(필수)와 테이블을 만드는 VALUE·NEW(선택) 안에 쓰는 반복 식이에요. 조건 반복(UNTIL, WHILE)과 테이블 반복(IN, [[FOR (테이블 반복 식)]])이 있고, 여러 FOR를 중첩할 수 있어요.", "반복 변수 var는 LET 보조 필드와 같은 규칙으로 선언돼요. 그 식 안에서만 보여요.", "UNTIL은 반복 끝에서 검사해서 조건이 참이 되면 멈춰요(최소 한 번 실행). WHILE은 반복 앞에서 검사해서 조건이 거짓이면 멈춰요."],
+  g: [
+    ["모양", [
+      ["FOR var = rhs UNTIL log_exp", "rhs에서 시작, log_exp가 참이 되면 멈춤", "FOR i = 1 UNTIL i > 10"],
+      ["FOR var = rhs WHILE log_exp", "log_exp가 참인 동안", ""],
+      ["... THEN expr", "다음 반복의 var 값. 숫자·d·t가 아니면 꼭 적어요.", "THEN i * 2"],
+      ["... let_exp", "반복마다 LET 보조 필드 계산", "LET sq = i * i IN"],
+      ["REDUCE ... NEXT", "반복마다 누적값 갱신", ""],
+      ["VALUE itab( FOR ... ( line ) )", "반복마다 줄을 추가", ""]
+    ]]
   ],
-  g: [["모양", [
-    ["FOR var = rhs UNTIL log_exp", "rhs에서 시작, log_exp가 참이 되면 멈춤", "FOR i = 1 UNTIL i > 10"],
-    ["FOR var = rhs WHILE log_exp", "log_exp가 참인 동안", ""],
-    ["... THEN expr", "다음 반복의 var 값. 숫자·d·t가 아니면 꼭 적어요.", "THEN i * 2"],
-    ["... let_exp", "반복마다 LET 보조 필드 계산", "LET sq = i * i IN"],
-    ["REDUCE ... NEXT", "반복마다 누적값 갱신", ""],
-    ["VALUE itab( FOR ... ( line ) )", "반복마다 줄을 추가", ""]
-  ]]],
   n: [
     "종료 조건을 잘못 쓰면 끝나지 않는 반복이 돼요. THEN 식이 var를 바꾸는지 꼭 확인해요.",
     "REDUCE에서 # 타입 추론은 INIT 뒤 첫 선언의 타입을 써요. 제네릭 파라미터에 넘길 때 맞지 않으면 COND와 같은 규칙(string, decfloat34 ...)으로 정해요."
+  ],
+  src: [
+    "abeniteration_expressions.htm",
+    "abenfor.htm"
   ]
 }
 });

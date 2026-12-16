@@ -3,14 +3,14 @@ D.push(
 ["날짜·시간·시간대 기본","abendate_time_oview.htm","dt",0,"ABAP에서 날짜(d)와 시각(t)은 그 지역의 현지 날짜·시각이고, 타임스탬프는 세계 표준시(UTC) 기준이에요. 둘 사이는 시간대 규칙(서머타임 포함)으로 바꿔요.","\" UTC 타임스탬프 → 사용자 시간대의 날짜·시각\nCONVERT UTCLONG utclong_current( )\n        TIME ZONE sy-zonlo\n        INTO DATE DATA(gv_date)\n             TIME DATA(gv_time).",""],
 ["날짜·시각 필드 계산 (d, t)","abenchar_date_time_fields_numlike.htm","dt",0,"d 필드는 숫자 자리에서 0001-01-01부터의 날짜 수, t 필드는 자정부터의 초 수로 바뀌어요. 그래서 더하기·빼기로 며칠 뒤, 몇 초 뒤, 두 날짜 사이 일수를 바로 계산할 수 있어요.","DATA(gv_date) = sy-datum.\ngv_date = gv_date + 30.                  \" 30일 뒤\nDATA(gv_days) = gv_date - sy-datum.      \" 30\n\n\" 지난달 마지막 날\ngv_date = sy-datum.\ngv_date+6(2) = '01'.\ngv_date = gv_date - 1.",""],
 ["날짜·시각 시스템 필드 (sy-datum, sy-uzeit, sy-datlo ...)","abentime_system_fields.htm","dt",0,"오늘 날짜, 지금 시각, 사용자 시간대 같은 값이 들어 있는 시스템 필드예요. 시스템 기준(sy-datum, sy-uzeit)과 사용자 기준(sy-datlo, sy-timlo)이 따로 있어요.","WRITE: / sy-datum, sy-uzeit.   \" 시스템 날짜·시각\nWRITE: / sy-datlo, sy-timlo,   \" 사용자 날짜·시각\n         sy-zonlo.             \" 사용자 시간대",""],
-["utclong (타임스탬프 타입)","abenutclong.htm","dt",0,"100나노초까지 담는 내장 타임스탬프 타입이에요. 값은 항상 UTC 기준이고, 7.54부터 쓸 수 있어요. 새 코드에서는 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL) 대신 이 타입을 권장해요.","DATA(lv_now) = utclong_current( ).\nDATA(lv_later) = utclong_add( val = lv_now hours = 2 ).\nIF lv_later > lv_now.\n  WRITE / |{ lv_later TIMEZONE = sy-zonlo }|.\nENDIF.",""],
-["utclong_add( )","abenutclong_add.htm","dt",0,"utclong 타임스탬프에 일, 시, 분, 초를 더하거나 빼요. 빼려면 음수를 넣어요.","DATA(lv_ts) = utclong_add( val = utclong_current( )\n                           days = 1\n                           hours = -3 ).",""],
-["utclong_diff( )","abenutclong_diff.htm","dt",0,"두 utclong 타임스탬프의 차이를 초 단위(decfloat34, 소수 7자리)로 돌려줘요.","DATA(lv_sec) = utclong_diff( high = lv_end low = lv_start ).\nDATA(lv_min) = trunc( lv_sec / 60 ).",""],
-["CONVERT INTO UTCLONG","abapconvert_date_utclong.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 utclong 타임스탬프로 바꿔요. CONVERT UTCLONG의 반대 방향이에요.","CONVERT DATE sy-datlo\n        TIME sy-timlo\n        TIME ZONE sy-zonlo\n        INTO UTCLONG DATA(lv_ts).",""],
-["CL_ABAP_UTCLONG","abentimestamp_system_class.htm","dt",0,"utclong 타임스탬프를 다루는 시스템 클래스예요. 차이를 일·시·분·초로 나눠 받거나(DIFF), 글자에서 타임스탬프를 읽어요(READ).","cl_abap_utclong=>diff( EXPORTING high = lv_end\n                                 low  = lv_start\n                       IMPORTING days    = DATA(lv_d)\n                                 hours   = DATA(lv_h)\n                                 minutes = DATA(lv_m)\n                                 seconds = DATA(lv_s) ).",""],
-["p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL)","abentime_stamps_packed.htm","dt",0,"예전부터 쓰던 타임스탬프 형식이에요. p 숫자 안에 yyyymmddhhmmss(짧은 형식)나 yyyymmddhhmmss.sssssss(긴 형식)로 들어 있어요. 숫자처럼 더하면 안 되고 전용 문장과 CL_ABAP_TSTMP로 다뤄요.","DATA lv_ts TYPE timestampl.\nGET TIME STAMP FIELD lv_ts.\n\n\" 1시간 전 (직접 빼지 말고 클래스로)\nDATA(lv_before) = cl_abap_tstmp=>subtractsecs( tstmp = lv_ts\n                                               secs  = 3600 ).",""],
+["utclong (타임스탬프 타입)","abenutclong.htm","dt",0,"100나노초까지 담는 내장 타임스탬프 타입이에요. 값은 항상 UTC 기준이고, 7.54부터 쓸 수 있어요. 새 코드에서는 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL) 대신 이 타입을 권장해요.","DATA(gv_now) = utclong_current( ).\nDATA(gv_later) = utclong_add( val = gv_now hours = 2 ).\nIF gv_later > gv_now.\n  WRITE / |{ gv_later TIMEZONE = sy-zonlo }|.\nENDIF.",""],
+["utclong_add( )","abenutclong_add.htm","dt",0,"utclong 타임스탬프에 일, 시, 분, 초를 더하거나 빼요. 빼려면 음수를 넣어요.","DATA(gv_ts) = utclong_add( val = utclong_current( )\n                           days = 1\n                           hours = -3 ).",""],
+["utclong_diff( )","abenutclong_diff.htm","dt",0,"두 utclong 타임스탬프의 차이를 초 단위(decfloat34, 소수 7자리)로 돌려줘요.","DATA(gv_sec) = utclong_diff( high = gv_end low = gv_start ).\nDATA(gv_min) = trunc( gv_sec / 60 ).",""],
+["CONVERT INTO UTCLONG","abapconvert_date_utclong.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 utclong 타임스탬프로 바꿔요. CONVERT UTCLONG의 반대 방향이에요.","CONVERT DATE sy-datlo\n        TIME sy-timlo\n        TIME ZONE sy-zonlo\n        INTO UTCLONG DATA(gv_ts).",""],
+["CL_ABAP_UTCLONG","abentimestamp_system_class.htm","dt",0,"utclong 타임스탬프를 다루는 시스템 클래스예요. 차이를 일·시·분·초로 나눠 받거나(DIFF), 글자에서 타임스탬프를 읽어요(READ).","cl_abap_utclong=>diff( EXPORTING high = gv_end\n                                 low  = gv_start\n                       IMPORTING days    = DATA(gv_d)\n                                 hours   = DATA(gv_h)\n                                 minutes = DATA(gv_m)\n                                 seconds = DATA(gv_s) ).",""],
+["p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL)","abentime_stamps_packed.htm","dt",0,"예전부터 쓰던 타임스탬프 형식이에요. p 숫자 안에 yyyymmddhhmmss(짧은 형식)나 yyyymmddhhmmss.sssssss(긴 형식)로 들어 있어요. 숫자처럼 더하면 안 되고 전용 문장과 CL_ABAP_TSTMP로 다뤄요.","DATA gv_ts TYPE timestampl.\nGET TIME STAMP FIELD gv_ts.\n\n\" 1시간 전 (직접 빼지 말고 클래스로)\nDATA(gv_before) = cl_abap_tstmp=>subtractsecs( tstmp = gv_ts\n                                               secs  = 3600 ).",""],
 ["CONVERT INTO TIME STAMP","abapconvert_date_time-stamp.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL)로 바꿔요. CONVERT TIME STAMP의 반대 방향이에요.","DATA gv_ts TYPE timestamp.\nCONVERT DATE sy-datlo TIME sy-timlo\n        INTO TIME STAMP gv_ts TIME ZONE sy-zonlo.\nIF sy-subrc <> 0.\n  \" 4, 8, 12 처리\nENDIF.",""],
-["CL_ABAP_TSTMP","abencl_abap_tstmp.htm","dt",0,"p 타입 타임스탬프에 초를 더하고 빼고, 차이를 구하고, 짧은·긴 형식이나 utclong과 서로 바꾸는 시스템 클래스예요.","DATA(lv_diff) = cl_abap_tstmp=>subtract( tstmp1 = lv_end\n                                         tstmp2 = lv_start ).   \" 초\nDATA(lv_utc)  = cl_abap_tstmp=>tstmp2utclong( lv_ts ).",""],
+["CL_ABAP_TSTMP","abencl_abap_tstmp.htm","dt",0,"p 타입 타임스탬프에 초를 더하고 빼고, 차이를 구하고, 짧은·긴 형식이나 utclong과 서로 바꾸는 시스템 클래스예요.","DATA(gv_diff) = cl_abap_tstmp=>subtract( tstmp1 = gv_end\n                                         tstmp2 = gv_start ).   \" 초\nDATA(gv_utc)  = cl_abap_tstmp=>tstmp2utclong( gv_ts ).",""],
 ["열거형 사용 (enum)","abenenumerated_types_usage.htm","d",0,"정해진 값만 담을 수 있는 열거형 타입과 그 변수·상수를 쓰는 규칙이에요. 메서드 파라미터에 허용된 값만 넘기게 할 때 많이 써요.","TYPES: BEGIN OF ENUM ty_size,\n         size_s,\n         size_m,\n         size_l,\n       END OF ENUM ty_size.\n\nDATA gv_size TYPE ty_size VALUE size_m.\nIF gv_size = size_l.\nENDIF.\nDATA(gv_num) = CONV i( gv_size ).   \" 1 (기본 타입 값)",""]
 );
 
@@ -91,7 +91,7 @@ Object.assign(DETAIL, {
   ]
 },
 "utclong (타임스탬프 타입)": {
-  src: ["abentime_stamps.htm", "abentimestamp_functions.htm", "abentimestamp_conversions.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["다루는 도구", [
       ["utclong_current( )", "지금 시각이에요.", ""],
@@ -113,16 +113,26 @@ Object.assign(DETAIL, {
     "윤초는 없고, 하루는 항상 86400초예요.",
     "범위는 0001-01-01T00:00:00.0000000 ~ 9999-12-31T23:59:59.9999999예요."
   ],
-  chk: ["'7.54부터'라는 도입 릴리스는 릴리스 뉴스 기준이에요. 원문 abennews-754를 확인해 봐요."]
+  chk: [
+    "'7.54부터'라는 도입 릴리스는 릴리스 뉴스 기준이에요. 원문 abennews-754를 확인해 봐요."
+  ],
+  src: [
+    "abentime_stamps.htm",
+    "abentimestamp_functions.htm",
+    "abentimestamp_conversions.htm"
+  ]
 },
 "utclong_add( )": {
-  g: [["파라미터", [
-    ["val = 타임스탬프", "기준 타임스탬프예요. 초기값이면 가장 작은 타임스탬프로 봐요.", ""],
-    ["days = n", "더할 일수(i)예요.", ""],
-    ["hours = n", "더할 시간(i)이에요.", ""],
-    ["minutes = n", "더할 분(int8)이에요.", ""],
-    ["seconds = n", "더할 초(decfloat34, 소수 7자리로 반올림)예요.", "seconds = '0.5'"]
-  ], ["파라미터", "뜻", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val = 타임스탬프", "기준 타임스탬프예요. 초기값이면 가장 작은 타임스탬프로 봐요.", ""],
+      ["days = n", "더할 일수(i)예요.", ""],
+      ["hours = n", "더할 시간(i)이에요.", ""],
+      ["minutes = n", "더할 분(int8)이에요.", ""],
+      ["seconds = n", "더할 초(decfloat34, 소수 7자리로 반올림)예요.", "seconds = '0.5'"]
+    ], ["파라미터", "뜻", "예"]]
+  ],
   n: [
     "days, hours, minutes, seconds 중 하나 이상은 꼭 넣어요. 음수를 넣으면 빼요(utclong_subtract는 없어요).",
     "연, 월 단위는 없어요. 한 달의 초 수가 정해져 있지 않아서예요.",
@@ -130,10 +140,13 @@ Object.assign(DETAIL, {
   ]
 },
 "utclong_diff( )": {
-  g: [["파라미터", [
-    ["high = 타임스탬프2", "나중 시각이에요.", ""],
-    ["low = 타임스탬프1", "이전 시각이에요.", ""]
-  ], ["파라미터", "뜻", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["high = 타임스탬프2", "나중 시각이에요.", ""],
+      ["low = 타임스탬프1", "이전 시각이에요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
   n: [
     "결과는 high - low(초)예요. high가 더 이르면 음수예요.",
     "결과를 i 같은 정수 변수에 넣으면 소수가 반올림돼요. 버리려면 trunc( )를 써요.",
@@ -141,28 +154,37 @@ Object.assign(DETAIL, {
   ]
 },
 "CONVERT INTO UTCLONG": {
-  g: [["옵션", [
-    ["DATE dat", "현지 날짜(d)예요. 잘못된 값이면 CX_SY_CONVERSION_NO_DATE 예외예요.", ""],
-    ["TIME tim", "현지 시각(t)이에요. 240000도 되고, 이때는 다음 날 000000이 돼요. 잘못된 값이면 CX_SY_CONVERSION_NO_TIME 예외예요.", ""],
-    ["FRACTIONAL SECONDS fs", "소수 초(decfloat34, 0 ~ 0.9999999)예요.", ""],
-    ["DAYLIGHT SAVING TIME dst", "X면 서머타임 시각, 공백이면 표준시로 봐요. 빼면 날짜·시각에 맞게 자동으로 정해요.", ""],
-    ["TIME ZONE tz", "TTZZ 테이블의 시간대예요. 비어 있으면 시간 차이 없이 바꿔요.", "TIME ZONE sy-zonlo"],
-    ["INTO UTCLONG ts", "결과 변수예요. DATA( )로 바로 선언할 수 있어요.", ""]
-  ], ["옵션", "뜻", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["DATE dat", "현지 날짜(d)예요. 잘못된 값이면 CX_SY_CONVERSION_NO_DATE 예외예요.", ""],
+      ["TIME tim", "현지 시각(t)이에요. 240000도 되고, 이때는 다음 날 000000이 돼요. 잘못된 값이면 CX_SY_CONVERSION_NO_TIME 예외예요.", ""],
+      ["FRACTIONAL SECONDS fs", "소수 초(decfloat34, 0 ~ 0.9999999)예요.", ""],
+      ["DAYLIGHT SAVING TIME dst", "X면 서머타임 시각, 공백이면 표준시로 봐요. 빼면 날짜·시각에 맞게 자동으로 정해요.", ""],
+      ["TIME ZONE tz", "TTZZ 테이블의 시간대예요. 비어 있으면 시간 차이 없이 바꿔요.", "TIME ZONE sy-zonlo"],
+      ["INTO UTCLONG ts", "결과 변수예요. DATA( )로 바로 선언할 수 있어요.", ""]
+    ], ["옵션", "뜻", "예"]]
+  ],
   n: [
     "시간대가 TTZZ에 없거나, 서머타임 표시가 실제와 맞지 않거나, 결과가 잘못된 타임스탬프면 CX_SY_CONVERSION_NO_DATE_TIME 예외가 나요.",
     "00000000/000000, 00010101/000000, 99991231/235959는 시간 차이 없이 바꿔요."
   ]
 },
 "CL_ABAP_UTCLONG": {
-  g: [["구성 요소", [
-    ["DIFF( high low )", "차이를 days, hours, minutes, seconds로 나눠 돌려줘요.", ""],
-    ["READ( string ... )", "글자에서 타임스탬프를 읽어요.", ""],
-    ["MIN / MAX", "utclong의 가장 작은 값 / 가장 큰 값이에요.", ""]
-  ], ["구성 요소", "하는 일", "예"]]],
-  n: ["DIFF에 초기값을 넘기면 가장 작은 타임스탬프로 봐요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["구성 요소", [
+      ["DIFF( high low )", "차이를 days, hours, minutes, seconds로 나눠 돌려줘요.", ""],
+      ["READ( string ... )", "글자에서 타임스탬프를 읽어요.", ""],
+      ["MIN / MAX", "utclong의 가장 작은 값 / 가장 큰 값이에요.", ""]
+    ], ["구성 요소", "하는 일", "예"]]
+  ],
+  n: [
+    "DIFF에 초기값을 넘기면 가장 작은 타임스탬프로 봐요."
+  ]
 },
 "p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL)": {
+  lvl: "심화", pre: ["utclong (타임스탬프 타입)"],
   g: [
     ["형식", [
       ["TIMESTAMP (p LENGTH 8)", "짧은 형식이에요. yyyymmddhhmmss, 초 단위예요.", "20261204103000"],
@@ -171,7 +193,7 @@ Object.assign(DETAIL, {
     ["타임스탬프로 알아보는 곳", [
       ["GET TIME STAMP FIELD", "지금 시각을 받아요.", ""],
       ["CONVERT TIME STAMP / CONVERT INTO TIME STAMP", "현지 날짜·시각과 서로 바꿔요.", ""],
-      ["문자열 템플릿 TIMESTAMP =, TIMEZONE =", "타임스탬프 모양으로 찍어요.", "|{ lv_ts TIMESTAMP = ISO }|"],
+      ["문자열 템플릿 TIMESTAMP =, TIMEZONE =", "타임스탬프 모양으로 찍어요.", "|{ gv_ts TIMESTAMP = ISO }|"],
       ["WRITE ... TIME ZONE", "리스트에 찍어요.", ""],
       ["CL_ABAP_TSTMP", "계산, 변환, 비교를 해요.", ""],
       ["도메인 XSDDATETIME_Z, XSDDATETIME_LONG_Z", "asXML, asJSON으로 직렬화할 때 타임스탬프로 바꿔요.", ""]
@@ -181,8 +203,7 @@ Object.assign(DETAIL, {
     "그 밖의 자리에서는 그냥 p 숫자예요. 20161004130733 + 3600은 1시간 뒤가 아니라 20161004134333 같은 엉뚱한 값이 돼요. 계산은 CL_ABAP_TSTMP로 해요.",
     "같은 형식끼리 비교(>, <)는 돼요. 짧은 형식과 긴 형식을 바로 비교하는 것은 '고정 소수점 연산' 속성이 켜진 프로그램에서만 맞아요.",
     "긴 형식을 짧은 형식에 그냥 대입하면 반올림돼서 초가 60이 되는 잘못된 값이 생길 수 있어요. MOVE_TO_SHORT_TRUNC나 trunc( )로 버려요.",
-    "0(초기값)은 올바른 타임스탬프가 아니에요. 잘못된 값은 CL_ABAP_TSTMP=>NORMALIZE로 바로잡을 수 있어요.",
-    "문법 검사는 이런 잘못된 사용을 경고하지 않아요. 새 코드에서는 [[utclong (타임스탬프 타입)]]을 고려해요."
+    "나머지 옵션과 주의는 [[p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL), 세부]]에 모아 뒀어요."
   ]
 },
 "CONVERT INTO TIME STAMP": {
@@ -208,18 +229,24 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_ABAP_TSTMP": {
-  g: [["메서드", [
-    ["ADD / SUBTRACTSECS", "초를 더하고 빼요. 잘못된 값이 생기지 않게 해요.", "cl_abap_tstmp=>add( tstmp = lv_ts secs = 60 )"],
-    ["ADD_TO_SHORT / ADD_TO_SHORT_TRUNC", "더한 결과를 짧은 형식으로 줘요. 반올림 / 버림이에요.", ""],
-    ["SUBTRACTSECS_TO_SHORT / ..._TRUNC", "뺀 결과를 짧은 형식으로 줘요.", ""],
-    ["SUBTRACT / TD_SUBTRACT", "두 타임스탬프의 차이(초)를 구해요.", ""],
-    ["MOVE_TO_SHORT / MOVE_TO_SHORT_TRUNC", "긴 형식 → 짧은 형식이에요. 반올림 / 버림이에요.", ""],
-    ["MOVE / MOVE_TRUNC", "긴 형식 ↔ 짧은 형식을 바꿔요.", ""],
-    ["NORMALIZE", "잘못된 값을 올바른 타임스탬프로 바로잡아요.", ""],
-    ["UTCLONG2TSTMP / UTCLONG2TSTMP_SHORT / TSTMP2UTCLONG", "utclong과 p 타임스탬프를 서로 바꿔요.", ""]
-  ], ["메서드", "하는 일", "예"]]],
-  n: ["초 단위 정수 부분을 그대로 두려면 ..._TRUNC 메서드를 써요. 일반 메서드는 소수 초를 반올림해요."],
-  chk: ["SUBTRACT 메서드의 파라미터 이름(tstmp1, tstmp2)은 클래스 문서 기준이에요. SE24나 ADT에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["메서드", [
+      ["ADD / SUBTRACTSECS", "초를 더하고 빼요. 잘못된 값이 생기지 않게 해요.", "cl_abap_tstmp=>add( tstmp = gv_ts secs = 60 )"],
+      ["ADD_TO_SHORT / ADD_TO_SHORT_TRUNC", "더한 결과를 짧은 형식으로 줘요. 반올림 / 버림이에요.", ""],
+      ["SUBTRACTSECS_TO_SHORT / ..._TRUNC", "뺀 결과를 짧은 형식으로 줘요.", ""],
+      ["SUBTRACT / TD_SUBTRACT", "두 타임스탬프의 차이(초)를 구해요.", ""],
+      ["MOVE_TO_SHORT / MOVE_TO_SHORT_TRUNC", "긴 형식 → 짧은 형식이에요. 반올림 / 버림이에요.", ""],
+      ["MOVE / MOVE_TRUNC", "긴 형식 ↔ 짧은 형식을 바꿔요.", ""]
+    ], ["메서드", "하는 일", "예"]]
+  ],
+  n: [
+    "초 단위 정수 부분을 그대로 두려면 ..._TRUNC 메서드를 써요. 일반 메서드는 소수 초를 반올림해요.",
+    "나머지 옵션과 주의는 [[CL_ABAP_TSTMP, 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "SUBTRACT 메서드의 파라미터 이름(tstmp1, tstmp2)은 클래스 문서 기준이에요. SE24나 ADT에서 확인해요."
+  ]
 },
 "열거형 사용 (enum)": {
   lvl: "기본", pre: [],

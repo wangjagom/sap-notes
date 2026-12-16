@@ -605,7 +605,7 @@ const D = [
 ["CORRESPONDING #( )","abenconstructor_expr_corresponding.htm","expr",0,"이름이 같은 필드끼리 값을 옮겨 새 구조체나 테이블을 만들어요. 이름이 다른 필드는 MAPPING으로 연결해요.","gt_out = CORRESPONDING #( gt_flight MAPPING price_local = price ).",""],
 ["COND #( )","abenconditional_expression_cond.htm","expr",0,"조건에 따라 다른 값을 돌려줘요. IF를 식 하나로 쓴 형태예요.","DATA(gv_status) = COND string(\n  WHEN gv_free = 0  THEN `Full`\n  WHEN gv_free < 10 THEN `Few seats`\n  ELSE `Available` ).",""],
 ["SWITCH #( )","abenconditional_expression_switch.htm","expr",0,"한 값에 따라 다른 값을 돌려줘요. CASE를 식 하나로 쓴 형태예요.","DATA(gv_name) = SWITCH string( gv_class\n  WHEN 'F' THEN `First`\n  WHEN 'C' THEN `Business`\n  ELSE `Economy` ).",""],
-["REDUCE #( )","abenconstructor_expression_reduce.htm","expr",0,"인터널 테이블을 돌면서 값 하나(합계 등)로 모아요.","DATA(lv_sum) = REDUCE i( INIT s = 0\n  FOR ls IN lt_flight\n  NEXT s = s + ls-seatsocc ).",""],
+["REDUCE #( )","abenconstructor_expression_reduce.htm","expr",0,"인터널 테이블을 돌면서 값 하나(합계 등)로 모아요.","DATA(gv_sum) = REDUCE i( INIT s = 0\n  FOR ls IN gt_flight\n  NEXT s = s + ls-seatsocc ).",""],
 ["FILTER #( )","abenconstructor_expression_filter.htm","expr",0,"정렬 키나 해시 키가 있는 테이블에서 조건에 맞는 줄만 골라 새 테이블을 만들어요.","",""],
 ["FOR (테이블 반복 식)","abenfor_itab.htm","expr",0,"VALUE나 REDUCE 안에서 인터널 테이블 줄을 하나씩 돌며 새 값을 만들어요.","DATA(gt_ids) = VALUE ty_t_carr( FOR ls IN gt_flight WHERE ( price > 500 ) ( ls-carrid ) ).",""],
 ["REF #( )","abenconstructor_expression_ref.htm","expr",0,"변수의 데이터 참조를 만들어요.","DATA(lr_flight) = REF #( gs_flight ).",""],
@@ -637,7 +637,7 @@ const D = [
 ["translate( )","abentranslate_functions.htm","str",0,"문자를 정한 규칙대로 바꾼 결과를 돌려줘요.","",""],
 ["escape( )","abenescape_functions.htm","str",0,"URL, JSON, HTML 등에 맞게 특수 문자를 바꿔요.","",""],
 ["concat_lines_of( )","abenconcatenation_functions.htm","str",0,"인터널 테이블의 줄들을 이어 붙여 하나의 글자로 만들어요.","DATA(gv_all) = concat_lines_of( table = gt_parts sep = `, ` ).",""],
-["utclong_current( )","abenutclong_current.htm","dt",0,"현재 시각을 utclong 타임스탬프로 돌려줘요.","DATA(lv_now) = utclong_current( ).",""],
+["utclong_current( )","abenutclong_current.htm","dt",0,"현재 시각을 utclong 타임스탬프로 돌려줘요.","DATA(gv_now) = utclong_current( ).",""],
 ["CATCH","abapcatch_try.htm","exc",0,"TRY 블록에서 발생한 예외 클래스를 받아 처리해요. INTO로 예외 객체를 받을 수 있어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\nDATA gx_error  TYPE REF TO cx_sy_itab_line_not_found.\n\nTRY.\n    gs_flight = gt_flight[ 1 ].\n  CATCH cx_sy_itab_line_not_found INTO gx_error.\n    WRITE / gx_error->get_text( ).\nENDTRY.","INTO DATA(gx_error)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["CLEANUP","abapcleanup.htm","exc",0,"예외가 TRY 밖으로 나갈 때 정리 작업을 해요.","",""],
 ["시스템 필드 sy-","abensystem_fields.htm","prog",0,"sy-subrc(성공 여부), sy-tabix(테이블 순번), sy-index(반복 회차), sy-dbcnt(DB 처리 줄 수), sy-datum(오늘 날짜), sy-uname(사용자) 같은 시스템 값 목록이에요.","DATA gs_flight TYPE sflight.\n\nSELECT SINGLE * FROM sflight WHERE carrid = 'LH' INTO @gs_flight.\nIF sy-subrc = 0.\n  WRITE: / sy-datum, sy-uname.\nENDIF.",""],
@@ -2323,8 +2323,15 @@ Object.assign(DETAIL, {
   ]
 },
 "utclong_current( )": {
-  g: [["옵션", [["utclong_current( )", "현재 시각을 utclong으로 돌려줘요.", ""]]]],
-  n: ["utclong_add, utclong_diff 같은 함수로 시간 계산을 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["utclong_current( )", "현재 시각을 utclong으로 돌려줘요.", ""]
+    ]]
+  ],
+  n: [
+    "utclong_add, utclong_diff 같은 함수로 시간 계산을 해요."
+  ]
 }
 });
 
@@ -4855,8 +4862,42 @@ Object.assign(DETAIL, {
     "WHEN에는 같다 비교만 돼요. 범위 조건은 COND를 써요."
   ]
 },
-"REDUCE #( )": { g: [["구성", [["INIT 변수 = 초기값", "누적할 변수를 정해요. 여러 개도 돼요.", "INIT sum = 0"], ["FOR 줄 IN itab [WHERE ( ... )]", "테이블을 돌아요.", ""], ["FOR i = 1 UNTIL|WHILE 조건", "조건 반복이에요.", ""], ["NEXT 변수 = 식", "회차마다 누적 값을 바꿔요.", "NEXT sum = sum + ls-seatsocc"]]]], n: ["결과는 INIT의 첫 번째 변수예요."] },
-"FILTER #( )": { g: [["모양", [["FILTER #( itab WHERE 필드 = 값 )", "조건에 맞는 줄만 남긴 테이블이에요.", ""], ["FILTER #( itab EXCEPT WHERE ... )", "조건에 맞는 줄을 뺀 테이블이에요.", ""], ["FILTER #( itab IN ftab WHERE a = b )", "다른 테이블에 있는 값으로 걸러요.", ""], ["USING KEY 키", "쓸 키를 정해요.", ""]]]], n: ["WHERE에 쓰는 필드는 정렬·해시 키(또는 보조 키)여야 해요. 아니면 VALUE #( FOR ... WHERE )를 써요."] },
+"REDUCE #( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["구성", [
+      ["INIT 변수 = 초기값", "누적할 변수를 정해요. 여러 개도 돼요.", "INIT sum = 0"],
+      ["FOR 줄 IN itab [WHERE ( ... )]", "테이블을 돌아요.", ""],
+      ["FOR i = 1 UNTIL|WHILE 조건", "조건 반복이에요.", ""],
+      ["NEXT 변수 = 식", "회차마다 누적 값을 바꿔요.", "NEXT sum = sum + ls-seatsocc"]
+    ]]
+  ],
+  n: [
+    "결과는 INIT의 첫 번째 변수예요.",
+    "제네릭 파라미터에 REDUCE #( )를 넘기면 INIT 뒤 첫 선언의 타입을 쓰고, 맞지 않으면 csequence → string, numeric → decfloat34 같은 규칙으로 정해요."
+  ],
+  src: [
+    "abenreduce_constructor_inference.htm"
+  ]
+},
+"FILTER #( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["FILTER #( itab WHERE 필드 = 값 )", "조건에 맞는 줄만 남긴 테이블이에요.", ""],
+      ["FILTER #( itab EXCEPT WHERE ... )", "조건에 맞는 줄을 뺀 테이블이에요.", ""],
+      ["FILTER #( itab IN ftab WHERE a = b )", "다른 테이블에 있는 값으로 걸러요.", ""],
+      ["USING KEY 키", "쓸 키를 정해요.", ""]
+    ]]
+  ],
+  n: [
+    "WHERE에 쓰는 필드는 정렬·해시 키(또는 보조 키)여야 해요. 아니면 VALUE #( FOR ... WHERE )를 써요."
+  ],
+  src: [
+    "abenconstructor_expr_filter_basic.htm",
+    "abenconstructor_expr_filter_table.htm"
+  ]
+},
 "FOR (테이블 반복 식)": {
   lvl: "기본", pre: [],
   g: [
@@ -4886,8 +4927,37 @@ Object.assign(DETAIL, {
 
   ]
 },
-"CAST #( )": { g: [["모양", [["CAST 클래스( 참조 )", "참조를 하위 클래스(인터페이스) 타입으로 바꿔요.", "CAST cl_salv_column_table( lo_col )"]]]], n: ["타입이 맞지 않으면 CX_SY_MOVE_CAST_ERROR가 나요. ?= 연산자와 같은 일이에요."] },
-"EXACT #( )": { g: [["모양", [["EXACT 타입( 값 )", "값이 잃는 부분 없이 바뀔 때만 바꿔요.", ""]]]], n: ["잘림·반올림이 생기면 CX_SY_CONVERSION_ERROR 계열 예외가 나요."] },
+"CAST #( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["CAST 클래스( 참조 )", "참조를 하위 클래스(인터페이스) 타입으로 바꿔요.", "CAST cl_salv_column_table( lo_col )"]
+    ]]
+  ],
+  n: [
+    "타입이 맞지 않으면 CX_SY_MOVE_CAST_ERROR가 나요. ?= 연산자와 같은 일이에요."
+  ]
+},
+"EXACT #( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["EXACT 타입( 값 )", "값이 잃는 부분 없이 바뀔 때만 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "잘림·반올림이 생기면 CX_SY_CONVERSION_ERROR 계열 예외가 나요."
+  ],
+  src: [
+    "abenlossless_move.htm",
+    "abapmove_exact.htm",
+    "abenmove_exact_elementary.htm",
+    "abenmove_exact_elementary_valid.htm",
+    "abenmove_exact_elementary_fit.htm",
+    "abenmove_exact_structure.htm",
+    "abenmove_exact_itab.htm"
+  ]
+},
 "xsdbool( ), boolc( )": {
   lvl: "기본", pre: [],
   g: [
@@ -4904,8 +4974,32 @@ Object.assign(DETAIL, {
     "abenlogic_functions.htm"
   ]
 },
-"GET LOCALE LANGUAGE": { g: [["옵션", [["GET LOCALE LANGUAGE 언어 COUNTRY 나라 MODIFIER 변형.", "현재 텍스트 환경 설정을 받아요.", ""]]]], n: [] },
-"INSERT TEXTPOOL": { g: [["옵션", [["INSERT TEXTPOOL 프로그램 FROM itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 저장해요.", ""]]]], n: ["보통은 텍스트 요소 화면에서 직접 고쳐요."] },
+"GET LOCALE LANGUAGE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET LOCALE LANGUAGE 언어 COUNTRY 나라 MODIFIER 변형.", "현재 텍스트 환경 설정을 받아요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"INSERT TEXTPOOL": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["INSERT TEXTPOOL 프로그램 FROM itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 저장해요.", ""]
+    ]]
+  ],
+  n: [
+    "보통은 텍스트 요소 화면에서 직접 고쳐요.",
+    "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요."
+  ],
+  src: [
+    "abapinsert_textpool_internal.htm"
+  ]
+},
 "READ TEXTPOOL": {
   lvl: "기본", pre: [],
   g: [
@@ -4920,7 +5014,17 @@ Object.assign(DETAIL, {
     "abapread_textpool_internal.htm"
   ]
 },
-"SET COUNTRY": { g: [["옵션", [["SET COUNTRY 나라키.", "이후 WRITE의 숫자·날짜 모양을 그 나라 형식으로 바꿔요. 공백이면 사용자 설정으로 돌아가요.", ""]]]], n: [] },
+"SET COUNTRY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET COUNTRY 나라키.", "이후 WRITE의 숫자·날짜 모양을 그 나라 형식으로 바꿔요. 공백이면 사용자 설정으로 돌아가요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "SET LANGUAGE": {
   lvl: "기본", pre: [],
   g: [
@@ -4932,7 +5036,17 @@ Object.assign(DETAIL, {
 
   ]
 },
-"SET LOCALE LANGUAGE": { g: [["옵션", [["SET LOCALE LANGUAGE 언어 [COUNTRY c] [MODIFIER m].", "정렬·대소문자 규칙의 언어 환경을 바꿔요.", ""]]]], n: [] },
+"SET LOCALE LANGUAGE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET LOCALE LANGUAGE 언어 [COUNTRY c] [MODIFIER m].", "정렬·대소문자 규칙의 언어 환경을 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "ASSERT": {
   lvl: "기본", pre: [],
   g: [
@@ -6340,9 +6454,9 @@ V("REDUCE #( )",
 LOOP AT gt_booking INTO gs_booking.
   gv_total = gv_total + gs_booking-forcuram.
 ENDLOOP.`,
-`DATA lv_total TYPE sbook-forcuram.
-lv_total = REDUCE #( INIT s = lv_total
-                     FOR ls IN lt_booking
+`DATA gv_total TYPE sbook-forcuram.
+gv_total = REDUCE #( INIT s = gv_total
+                     FOR ls IN gt_booking
                      NEXT s = s + ls-forcuram ).`,
 ["합계 변수를 0으로 두고 LOOP에서 더해요."],
 ["REDUCE는 INIT으로 시작값, FOR로 반복, NEXT로 누적을 한 식에 적어요. # 은 왼쪽 변수의 타입을 따르고, INIT 변수의 타입이 곧 계산 타입이에요.", "읽기 어려우면 LOOP를 써도 돼요. 둘 다 결과는 같아요."],
@@ -6353,10 +6467,10 @@ V("FILTER #( )",
   APPEND gs_flight TO gt_lh.
 ENDLOOP.`,
 `" FILTER는 거르는 필드가 정렬 키나 해시 키여야 해요
-DATA lt_sorted TYPE SORTED TABLE OF sflight
+DATA gt_sorted TYPE SORTED TABLE OF sflight
                WITH NON-UNIQUE KEY carrid.
-lt_sorted = lt_flight.
-DATA(lt_lh) = FILTER #( lt_sorted WHERE carrid = 'LH' ).`,
+gt_sorted = gt_flight.
+DATA(gt_lh) = FILTER #( gt_sorted WHERE carrid = 'LH' ).`,
 ["LOOP ... WHERE로 골라 다른 테이블에 붙여요."],
 ["FILTER는 키로 빠르게 거르지만, 거르는 필드가 정렬 키나 해시 키(보조 키 포함)여야 해요. 표준 테이블에 키가 없으면 문법 오류가 나요.", "키가 맞지 않으면 VALUE #( FOR ... WHERE ( ... ) )로 걸러요."],
 "7.40 SP08부터");

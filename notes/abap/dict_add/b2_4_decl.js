@@ -9,7 +9,7 @@ D.push(
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
 ["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(gv_count) = lines( gt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\n\nLOOP AT gt_carr INTO DATA(gs_carr).\nENDLOOP.\n\nREAD TABLE gt_carr INTO DATA(gs_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(gv_value) ).",""],
 ["FINAL( ) 인라인 불변 변수","abenfinal_inline.htm","d",0,"FINAL(var)로 불변 변수를 인라인 선언해요. DATA( )와 같은 자리에 쓰지만, 선언한 그 자리 말고는 어디서도 값을 바꿀 수 없어요. 한 번 정하고 읽기만 하는 값에 써요.","FINAL(gv_today) = cl_abap_context_info=>get_system_date( ).\n\nSELECT * FROM sflight INTO TABLE @FINAL(gt_flights).\n\nLOOP AT gt_flights INTO FINAL(gs_f).\n  \" gs_f = ... 처럼 다시 쓰면 문법 오류예요\nENDLOOP.",""],
-["LET ... IN (식 안 지역 선언)","abaplet.htm","expr",0,"생성자 식 안에서 LET으로 보조 변수나 필드 심볼을 만들고 값을 넣어요. 보조 필드는 그 식 안에서만 쓸 수 있어요. 같은 값을 여러 번 쓰거나 식을 읽기 쉽게 나눌 때 써요.","DATA(lv_text) = CONV string(\n  LET lv_rate = '1.1'\n      lv_base = 100\n  IN lv_base * lv_rate ).\n\nDATA(lt_out) = VALUE ty_texts(\n  FOR ls IN lt_flights\n  LET lv_free = ls-seatsmax - ls-seatsocc\n  IN ( |{ ls-carrid } { ls-connid }: { lv_free }| ) ).",""],
+["LET ... IN (식 안 지역 선언)","abaplet.htm","expr",0,"생성자 식 안에서 LET으로 보조 변수나 필드 심볼을 만들고 값을 넣어요. 보조 필드는 그 식 안에서만 쓸 수 있어요. 같은 값을 여러 번 쓰거나 식을 읽기 쉽게 나눌 때 써요.","DATA(gv_text) = CONV string(\n  LET gv_rate = '1.1'\n      gv_base = 100\n  IN gv_base * gv_rate ).\n\nDATA(gt_out) = VALUE ty_texts(\n  FOR ls IN gt_flights\n  LET gv_free = ls-seatsmax - ls-seatsocc\n  IN ( |{ ls-carrid } { ls-connid }: { gv_free }| ) ).",""],
 ["타이핑 (TYPE any, TYPE data ...)","abentyping.htm","d",0,"형식 파라미터와 필드 심볼에 타입을 지정하는 것을 타이핑이라고 해요. 완전한 타입으로 지정하면 기술 속성이 정확히 맞아야 하고, 제네릭 타입으로 지정하면 그 범위 안의 어떤 타입이든 받아요.","METHODS write_any IMPORTING iv_val TYPE any.        \" 제네릭\nMETHODS write_tab IMPORTING it_tab TYPE INDEX TABLE. \" 제네릭 테이블\nMETHODS write_one IMPORTING is_row TYPE sflight.     \" 완전한 타입\n\nFIELD-SYMBOLS <ls_row> TYPE LINE OF ty_flights.\nFIELD-SYMBOLS <lv_num> TYPE numeric.",""],
 ["타이핑 검사 규칙","abentyping_check.htm","d",0,"실제 파라미터를 형식 파라미터에 넘기거나 메모리를 필드 심볼에 연결할 때 타입이 맞는지 검사하는 규칙이에요. 리터럴, 함수형 메서드 반환값, 함수·식을 실제 파라미터로 넘길 때는 특별 규칙이 있어요.","METHODS show IMPORTING iv_len TYPE i\n                       iv_txt TYPE c.     \" c는 길이가 제네릭\n\nshow( iv_len = 10 iv_txt = 'Hello' ).     \" 리터럴: 값 전달, 길이 5\nshow( iv_len = strlen( lv_s ) * 2\n      iv_txt = to_upper( lv_c ) ).        \" 식·함수도 넘길 수 있어요",""]
 );
@@ -169,20 +169,21 @@ Object.assign(DETAIL, {
   ]
 },
 "LET ... IN (식 안 지역 선언)": {
-  src: ["abenlocal_expr_declarations.htm"],
-  p: [
-    "LET 식은 그 식(또는 하위 식)보다 먼저 계산돼요. 보조 필드는 선언한 곳부터 식 안의 피연산자 위치에서 쓸 수 있고, 식 밖에서는 정적으로 접근할 수 없어요.",
-    "보조 필드는 현재 프로시저·프로그램의 데이터 객체와 같은 이름 공간에 있어요. 이미 있는 이름으로 만들 수 없고, LET 뒤에 같은 이름의 변수를 선언할 수도 없어요.",
-    "같은 이름의 보조 필드를 다른 식에서 다시 쓰면 처음 선언한 타입을 따라야 해요."
+  lvl: "심화", pre: [],
+  p: ["LET 식은 그 식(또는 하위 식)보다 먼저 계산돼요. 보조 필드는 선언한 곳부터 식 안의 피연산자 위치에서 쓸 수 있고, 식 밖에서는 정적으로 접근할 수 없어요.", "보조 필드는 현재 프로시저·프로그램의 데이터 객체와 같은 이름 공간에 있어요. 이미 있는 이름으로 만들 수 없고, LET 뒤에 같은 이름의 변수를 선언할 수도 없어요.", "같은 이름의 보조 필드를 다른 식에서 다시 쓰면 처음 선언한 타입을 따라야 해요."],
+  g: [
+    ["모양과 쓰는 곳", [
+      ["LET v = rhs IN", "보조 변수. 타입은 rhs에서 추론해요.", "LET gv_x = 2 IN"],
+      ["LET <fs> = wrexpr IN", "보조 필드 심볼. 쓸 수 있는 식(테이블 식 등)에 연결해요.", "LET <ls> = lt[ 1 ] IN"],
+      ["CONV, VALUE, NEW, REF, EXACT, CORRESPONDING ... ( LET ... IN ... )", "생성자 식 맨 앞", ""],
+      ["COND #( LET ... IN WHEN ... )", "조건 식 맨 앞이나 THEN 뒤", ""],
+      ["FOR ... LET ... IN", "반복마다 계산", ""],
+      ["REDUCE #( INIT ... FOR ... LET ... NEXT ... )", "", ""]
+    ], ["모양", "설명", "예"]]
   ],
-  g: [["모양과 쓰는 곳", [
-    ["LET v = rhs IN", "보조 변수. 타입은 rhs에서 추론해요.", "LET lv_x = 2 IN"],
-    ["LET <fs> = wrexpr IN", "보조 필드 심볼. 쓸 수 있는 식(테이블 식 등)에 연결해요.", "LET <ls> = lt[ 1 ] IN"],
-    ["CONV, VALUE, NEW, REF, EXACT, CORRESPONDING ... ( LET ... IN ... )", "생성자 식 맨 앞", ""],
-    ["COND #( LET ... IN WHEN ... )", "조건 식 맨 앞이나 THEN 뒤", ""],
-    ["FOR ... LET ... IN", "반복마다 계산", ""],
-    ["REDUCE #( INIT ... FOR ... LET ... NEXT ... )", "", ""]
-  ], ["모양", "설명", "예"]]]
+  src: [
+    "abenlocal_expr_declarations.htm"
+  ]
 },
 "타이핑 (TYPE any, TYPE data ...)": {
   lvl: "기본", pre: [],

@@ -8,20 +8,29 @@ D.push(
 );
 Object.assign(DETAIL, {
 "메시지 시스템 인터페이스 (IF_T100_MESSAGE, IF_T100_DYN_MSG)": {
- src: ["abenmessage_interfaces.htm", "abenif_t100_message.htm", "abenif_t100_dyn_msg.htm"],
- g: [["IF_T100_MESSAGE", [
-   ["T100KEY (SCX_T100KEY 타입 구조체 속성)", "구현 클래스에서 T100의 메시지 하나를 가리켜요. MSGID는 메시지 클래스, MSGNO는 메시지 번호, ATTR1~ATTR4는 자리 표시자에 쓸 구현 클래스 속성의 이름이에요.", ""],
-   ["메시지 텍스트 읽기", "IF_T100_MESSAGE는 인터페이스 IF_MESSAGE를 포함해요(단독 인터페이스로 쓰지 않아요). 구현 클래스는 GET_TEXT, GET_LONGTEXT를 CL_MESSAGE_HELPER의 해당 메서드로 구현해서 짧은 텍스트와 긴 텍스트를 돌려줄 수 있어요. MESSAGE oref 문장이나 CL_MESSAGE_HELPER가 T100KEY를 평가해요.", ""],
-   ["평가 규칙", "T100에서 MSGID와 MSGNO에 맞는 메시지를 찾아 그 텍스트를 쓰고, 없으면 메시지 클래스와 번호, 자리 표시자 텍스트를 나열한 짧은 텍스트를 만들어요. &1~&4, &(긴 텍스트는 &V1&~&V4&)는 ATTR1~ATTR4가 가리키는 속성의 내용으로 WITH 추가의 규칙에 따라 바뀌어요. 속성이 없거나 변환할 수 없으면 속성 이름 앞뒤에 &를 붙인 글자가 자리 표시자 텍스트가 되고, ATTRn이 초기값이면 해당 자리 표시자도 초기값이에요.", ""]
- ], ["항목", "내용", "참고"]],
- ["IF_T100_DYN_MSG", [
-   ["추가되는 속성", "IF_T100_MESSAGE를 포함하면서 메시지 유형 속성 MSGTY와 자리 표시자 속성 MSGV1~MSGV4를 미리 정의해 가져요.", ""],
-   ["쓰임", "RAISE EXCEPTION의 MESSAGE 추가나 조건식의 THROW로 클래스 기반 예외를 발생시킬 때 메시지 속성이 예외 클래스의 해당 속성에 자동으로 들어가요. 짧은 형태 USING MESSAGE는 sy-msg... 시스템 필드의 현재 값으로 메시지를 정해서 클래식 예외를 클래스 기반 예외로 바꿀 때 편해요.", ""],
-   ["MESSAGE oref", "oref가 IF_T100_DYN_MSG 객체를 가리키면 TYPE 추가를 생략할 수 있고 MSGTY가 메시지 유형으로 쓰여요.", ""]
- ], ["항목", "내용", "참고"]]],
- n: ["IF_T100_MESSAGE는 예외 클래스의 정해진 예외 텍스트용이고 IF_T100_DYN_MSG는 임의 메시지를 예외 클래스에 연결할 수 있게 해요.",
-     "전역 예외 클래스는 CX_ROOT가 GET_TEXT, GET_LONGTEXT 구현과 별칭을 이미 갖고 있고, 도구가 T100KEY 채우기와 속성·자리 표시자 매핑(예외 발생 때 쓰는 구조 상수)을 도와줘요. 일반 클래스나 로컬 예외 클래스는 T100KEY 채우기를 직접 프로그래밍하고 GET_TEXT는 재정의하지 말고 인스턴스 생성자를 써요.",
-     "자리 표시자 텍스트가 구현 클래스의 속성에서 나오고 그 속성 이름이 T100KEY 성분에 들어 있으니 이중 간접이에요. CL_MESSAGE_HELPER의 GET_LATEST_T100_EXCEPTION 메서드는 PREVIOUS로 이어진 예외 사슬에서 메시지로 예외 텍스트가 정의된 마지막 객체를 돌려줘요. IF_T100_MESSAGE에는 메시지 유형 속성이 없어요."]
+  lvl: "심화", pre: ["MESSAGE", "가이드라인: 오류 처리 (예외, 어서션, 메시지)"],
+  g: [
+    ["IF_T100_MESSAGE", [
+      ["T100KEY (SCX_T100KEY 타입 구조체 속성)", "구현 클래스에서 T100의 메시지 하나를 가리켜요. MSGID는 메시지 클래스, MSGNO는 메시지 번호, ATTR1~ATTR4는 자리 표시자에 쓸 구현 클래스 속성의 이름이에요.", ""],
+      ["메시지 텍스트 읽기", "IF_T100_MESSAGE는 인터페이스 IF_MESSAGE를 포함해요(단독 인터페이스로 쓰지 않아요). 구현 클래스는 GET_TEXT, GET_LONGTEXT를 CL_MESSAGE_HELPER의 해당 메서드로 구현해서 짧은 텍스트와 긴 텍스트를 돌려줄 수 있어요. MESSAGE oref 문장이나 CL_MESSAGE_HELPER가 T100KEY를 평가해요.", ""],
+      ["평가 규칙", "T100에서 MSGID와 MSGNO에 맞는 메시지를 찾아 그 텍스트를 쓰고, 없으면 메시지 클래스와 번호, 자리 표시자 텍스트를 나열한 짧은 텍스트를 만들어요. &1~&4, &(긴 텍스트는 &V1&~&V4&)는 ATTR1~ATTR4가 가리키는 속성의 내용으로 WITH 추가의 규칙에 따라 바뀌어요. 속성이 없거나 변환할 수 없으면 속성 이름 앞뒤에 &를 붙인 글자가 자리 표시자 텍스트가 되고, ATTRn이 초기값이면 해당 자리 표시자도 초기값이에요.", ""]
+    ], ["항목", "내용", "참고"]],
+    ["IF_T100_DYN_MSG", [
+      ["추가되는 속성", "IF_T100_MESSAGE를 포함하면서 메시지 유형 속성 MSGTY와 자리 표시자 속성 MSGV1~MSGV4를 미리 정의해 가져요.", ""],
+      ["쓰임", "RAISE EXCEPTION의 MESSAGE 추가나 조건식의 THROW로 클래스 기반 예외를 발생시킬 때 메시지 속성이 예외 클래스의 해당 속성에 자동으로 들어가요. 짧은 형태 USING MESSAGE는 sy-msg... 시스템 필드의 현재 값으로 메시지를 정해서 클래식 예외를 클래스 기반 예외로 바꿀 때 편해요.", ""],
+      ["MESSAGE oref", "oref가 IF_T100_DYN_MSG 객체를 가리키면 TYPE 추가를 생략할 수 있고 MSGTY가 메시지 유형으로 쓰여요.", ""]
+    ], ["항목", "내용", "참고"]]
+  ],
+  n: [
+    "IF_T100_MESSAGE는 예외 클래스의 정해진 예외 텍스트용이고 IF_T100_DYN_MSG는 임의 메시지를 예외 클래스에 연결할 수 있게 해요.",
+    "전역 예외 클래스는 CX_ROOT가 GET_TEXT, GET_LONGTEXT 구현과 별칭을 이미 갖고 있고, 도구가 T100KEY 채우기와 속성·자리 표시자 매핑(예외 발생 때 쓰는 구조 상수)을 도와줘요. 일반 클래스나 로컬 예외 클래스는 T100KEY 채우기를 직접 프로그래밍하고 GET_TEXT는 재정의하지 말고 인스턴스 생성자를 써요.",
+    "자리 표시자 텍스트가 구현 클래스의 속성에서 나오고 그 속성 이름이 T100KEY 성분에 들어 있으니 이중 간접이에요. CL_MESSAGE_HELPER의 GET_LATEST_T100_EXCEPTION 메서드는 PREVIOUS로 이어진 예외 사슬에서 메시지로 예외 텍스트가 정의된 마지막 객체를 돌려줘요. IF_T100_MESSAGE에는 메시지 유형 속성이 없어요."
+  ],
+  src: [
+    "abenmessage_interfaces.htm",
+    "abenif_t100_message.htm",
+    "abenif_t100_dyn_msg.htm"
+  ]
 },
 });
 
@@ -77,5 +86,4 @@ function pushG(k, title, rows, head) {
 function pushN(k, ...ns) { if (DETAIL[k]) DETAIL[k].n = (DETAIL[k].n || []).concat(ns); }
 
 const stateNote = "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요.";
-pushN("INSERT TEXTPOOL", stateNote);
 })();

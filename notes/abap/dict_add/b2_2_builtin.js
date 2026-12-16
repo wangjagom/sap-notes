@@ -5,7 +5,7 @@ D.push(
 ["제네릭 ABAP 타입 (any, data, clike ...)","abenbuilt_in_types_generic.htm","d",0,"속성 일부만 정한 '느슨한' 타입이에요. 필드 심볼과 형식 파라미터 타입 지정에만 쓰고, 실제 값이 들어올 때 그 타입이 제네릭 타입의 범위 안인지 검사해요. TYPE REF TO 뒤에는 data와 object만 쓸 수 있어요.","METHODS show\n  IMPORTING iv_any  TYPE any\n            iv_text TYPE csequence\n            it_tab  TYPE ANY TABLE.\n\nFIELD-SYMBOLS <lv_num> TYPE numeric.\nDATA lr_any TYPE REF TO data.",""],
 ["space (공백 상수)","abenspace.htm","d",0,"프로그램 어디서나 쓸 수 있는 내장 상수예요. 타입 c, 길이 1이고 공백 한 글자를 담고 있어요. 이름 space는 다른 용도로 쓸 수 없어요.","DATA gv_flag TYPE c LENGTH 1.\n\nIF gv_flag = space.\n  gv_flag = 'X'.\nENDIF.",""],
 ["me (자기 참조)","abenme.htm","oo",0,"인스턴스 메서드 안에서 자동으로 쓸 수 있는 지역 참조 변수예요. 지금 메서드를 실행 중인 객체 자신을 가리켜요. 값을 바꿀 수 없는 상수처럼 다뤄요.","METHOD set_carrid.\n  me->mv_carrid = iv_carrid.   \" 속성과 파라미터 이름이 비슷할 때\n  lcl_log=>add( me ).          \" 자기 자신을 넘기기\nENDMETHOD.",""],
-["내장 함수 문법·숨김","abenbuilt_in_functions_syntax.htm","expr",0,"내장 함수를 부르는 두 가지 모양(이름 없는 인수 하나, 이름 붙은 인수 여러 개)과, 같은 이름의 메서드가 있을 때 함수가 가려지는 규칙이에요.","DATA(lv_len) = strlen( lv_text ).                   \" 이름 없는 인수\nDATA(lv_sub) = substring( val = lv_text off = 2 len = 3 ).  \" 이름 있는 인수",""],
+["내장 함수 문법·숨김","abenbuilt_in_functions_syntax.htm","expr",0,"내장 함수를 부르는 두 가지 모양(이름 없는 인수 하나, 이름 붙은 인수 여러 개)과, 같은 이름의 메서드가 있을 때 함수가 가려지는 규칙이에요.","DATA(gv_len) = strlen( gv_text ).                   \" 이름 없는 인수\nDATA(gv_sub) = substring( val = gv_text off = 2 len = 3 ).  \" 이름 있는 인수",""],
 ["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA gt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\ngt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(gv_s) = CONV string( 42 ).\nDATA(gv_t) = COND #( WHEN lines( gt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
 ["피연산자 위치 (읽기·쓰기)","abenoperands_data_objects.htm","asg",0,"문장에서 데이터 객체가 놓이는 자리는 값을 읽는 읽기 위치와 값을 바꾸는 쓰기 위치로 나뉘어요. 읽기 위치에는 리터럴·상수·식도 오지만, 쓰기 위치에는 바꿀 수 있는 데이터 객체만 와요.","DATA gv_text TYPE c LENGTH 10.\n\ngv_text = 'ABAP'.          \" 왼쪽: 쓰기 위치, 오른쪽: 읽기 위치\ngv_text+4(3) = '7.5'.      \" 오프셋/길이도 쓰기 위치에 올 수 있어요\nDATA(gv_up) = to_upper( gv_text ).  \" 함수는 읽기 위치",""],
 ["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","gs_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
@@ -103,20 +103,25 @@ Object.assign(DETAIL, {
   ]
 },
 "내장 함수 문법·숨김": {
-  src: ["abenbuilt_in_functions.htm", "abenbuilt_in_functions_overview.htm", "abenbuilt_in_functions_hiding.htm"],
-  p: [
-    "이름 없는 인수 하나짜리 함수는 입력 파라미터가 하나인 함수형 메서드 호출과 같은 모양이에요. 이름 있는 인수 함수는 보통 주 인수 val과 선택 인수들로 이뤄져요.",
-    "내장 함수는 기능 위치(읽기 위치)에 써요. 종류는 논리 함수, 숫자 함수, 문자열 함수, 바이트 함수, 테이블 함수, 날짜·시각 함수 등이에요.",
-    "클래스 안에서는 같은 이름의 메서드가 내장 함수를 항상 가려요. 인수 수나 타입이 달라도 마찬가지예요. 정적 메서드는 그 클래스의 모든 메서드에서, 인스턴스 메서드는 인스턴스 메서드에서 가려요."
+  lvl: "심화", pre: [],
+  p: ["이름 없는 인수 하나짜리 함수는 입력 파라미터가 하나인 함수형 메서드 호출과 같은 모양이에요. 이름 있는 인수 함수는 보통 주 인수 val과 선택 인수들로 이뤄져요.", "내장 함수는 기능 위치(읽기 위치)에 써요. 종류는 논리 함수, 숫자 함수, 문자열 함수, 바이트 함수, 테이블 함수, 날짜·시각 함수 등이에요.", "클래스 안에서는 같은 이름의 메서드가 내장 함수를 항상 가려요. 인수 수나 타입이 달라도 마찬가지예요. 정적 메서드는 그 클래스의 모든 메서드에서, 인스턴스 메서드는 인스턴스 메서드에서 가려요."],
+  g: [
+    ["함수 종류 (대표)", [
+      ["논리 함수", "boolc, xsdbool, contains, matches, line_exists", "xsdbool( ), boolc( )"],
+      ["숫자 함수", "abs, ceil, round, nmax, ipow ...", ""],
+      ["문자열 함수", "strlen, substring, find, replace, condense ...", "문자열 함수 모음"],
+      ["테이블 함수", "lines, line_index, line_exists", ""],
+      ["날짜·시각 함수", "utclong_current, utclong_add ...", ""]
+    ], ["갈래", "함수", "더 보기"]]
   ],
-  g: [["함수 종류 (대표)", [
-    ["논리 함수", "boolc, xsdbool, contains, matches, line_exists", "xsdbool( ), boolc( )"],
-    ["숫자 함수", "abs, ceil, round, nmax, ipow ...", ""],
-    ["문자열 함수", "strlen, substring, find, replace, condense ...", "문자열 함수 모음"],
-    ["테이블 함수", "lines, line_index, line_exists", ""],
-    ["날짜·시각 함수", "utclong_current, utclong_add ...", ""]
-  ], ["갈래", "함수", "더 보기"]]],
-  n: ["가려진 내장 함수를 클래스 안에서 쓰고 싶으면 메서드 이름을 바꾸는 수밖에 없어요. 그래서 메서드 이름을 strlen, lines 같은 내장 함수 이름으로 짓지 않아요."]
+  n: [
+    "가려진 내장 함수를 클래스 안에서 쓰고 싶으면 메서드 이름을 바꾸는 수밖에 없어요. 그래서 메서드 이름을 strlen, lines 같은 내장 함수 이름으로 짓지 않아요."
+  ],
+  src: [
+    "abenbuilt_in_functions.htm",
+    "abenbuilt_in_functions_overview.htm",
+    "abenbuilt_in_functions_hiding.htm"
+  ]
 },
 "생성자 연산자 개요 (NEW, VALUE, CONV ...)": {
   lvl: "기본", pre: [],
