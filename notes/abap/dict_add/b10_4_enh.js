@@ -2,10 +2,7 @@
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["개선 프레임워크 (Enhancement Framework 개요)","abenenhancement_framework.htm","enh",0,"표준 코드를 직접 고치지(수정, modification) 않고 ABAP 프로그램에 기능을 끼워 넣는 SAP의 개선 체계예요. 소스 코드 플러그인(소스 코드 개선)과 BAdI(객체 플러그인) 두 갈래가 있어요.","\" 소스 코드 개선: 프로그램 안의 개선 옵션에 코드를 끼워 넣어요\nENHANCEMENT 1 zenh_flight_log.\n  \" 개선 구현 코드\nENDENHANCEMENT.\n\n\" BAdI: 호출 위치에서 구현 클래스의 메서드를 불러요\nGET BADI lo_badi.\nCALL BADI lo_badi->check_flight EXPORTING is_flight = gs_flight.","소스 코드 개선은 [[소스 코드 개선 (소스 코드 플러그인, 개선 옵션)]], BAdI는 [[BAdI 개선 (정의·구현·필터)]]를 봐요."],
-["소스 코드 개선 (소스 코드 플러그인, 개선 옵션)", "abensource_code_enhancement.htm", "enh", 0,
- "소스 코드 플러그인으로 프로그램을 개선해요. 개선할 수 있는 자리(개선 옵션)는 명시적인 것과 암시적인 것이 있고, 개선 구현은 특별한 문장 사이에 쓰며 스위치에 묶어 켜고 꺼요.",
- "\" 개선 옵션을 만드는 쪽(원래 프로그램)\nENHANCEMENT-POINT ep_flight_pre SPOTS zspot_flight.\n\nENHANCEMENT-SECTION es_calc SPOTS zspot_flight.\n  lv_total = lv_price.\nEND-ENHANCEMENT-SECTION.\n\n\" 개선 구현 쪽\nENHANCEMENT 1 zenh_calc.\n  lv_total = lv_price * '1.1'.\nENDENHANCEMENT.",
- "원본 프로그램을 건드리지 않고 Enhancement Implementation 객체로 따로 관리돼요."],
+["소스 코드 개선 (소스 코드 플러그인, 개선 옵션)","abensource_code_enhancement.htm","enh",0,"소스 코드 플러그인으로 프로그램을 개선해요. 개선할 수 있는 자리(개선 옵션)는 명시적인 것과 암시적인 것이 있고, 개선 구현은 특별한 문장 사이에 쓰며 스위치에 묶어 켜고 꺼요.","\" 개선 옵션을 만드는 쪽(원래 프로그램)\nENHANCEMENT-POINT ep_flight_pre SPOTS zspot_flight.\n\nENHANCEMENT-SECTION es_calc SPOTS zspot_flight.\n  gv_total = gv_price.\nEND-ENHANCEMENT-SECTION.\n\n\" 개선 구현 쪽\nENHANCEMENT 1 zenh_calc.\n  gv_total = gv_price * '1.1'.\nENDENHANCEMENT.","원본 프로그램을 건드리지 않고 Enhancement Implementation 객체로 따로 관리돼요."],
 ["암시적 개선 옵션 (Implicit Enhancement Options)", "abenimplicit_enh_points.htm", "enh", 0,
  "ENHANCEMENT-POINT 같은 문장 없이도 ABAP 프로그램의 정해진 위치에 자동으로 있는 개선 옵션이에요. ABAP 편집기에서 보이게 한 뒤 명시적 개선 옵션과 똑같이 소스 코드 개선으로 끼워 넣어요.",
  "\" 편집기: 편집(Edit) → 개선 작업(Enhancement Operations)\n\"        → 암시적 개선 포인트 표시(Show Implicit Enhancement Points)",
@@ -32,33 +29,49 @@ Object.assign(DETAIL, {
   ]
 },
 "소스 코드 개선 (소스 코드 플러그인, 개선 옵션)": {
- src: ["abenexplicit_enh_points.htm", "abapend-enhancement-section.htm", "abenenh_implementation.htm", "abapendenhancement.htm"],
- p: ["개선 옵션은 두 종류예요. 명시적 개선 옵션은 프로그래머가 ENHANCEMENT-POINT 또는 ENHANCEMENT-SECTION으로 직접 만들어요. 암시적 개선 옵션은 문장 없이 정해진 위치에 이미 있어요([[암시적 개선 옵션 (Implicit Enhancement Options)]]).",
-     "개선 구현(소스 코드 플러그인)은 ENHANCEMENT 문장으로 시작해서 ENDENHANCEMENT 문장으로 끝나요. 이 구현은 스위치(Switch Framework)에 묶어서 켜고 끌 수 있어요."],
- g: [["명시적 개선 옵션을 만드는 문장", [
-   ["ENHANCEMENT-POINT", "그 자리에 소스 코드 플러그인을 하나 이상 끼워 넣을 수 있는 위치를 만들어요.", "[[ENHANCEMENT-POINT]]"],
-   ["ENHANCEMENT-SECTION ... END-ENHANCEMENT-SECTION", "코드 구간을 개선 옵션으로 정해요. 구현이 있으면 이 구간을 대신해서 실행돼요.", "[[ENHANCEMENT-SECTION]]"]
- ], ["문장", "하는 일", "참고"]],
- ["개선 구현을 쓰는 문장", [
-   ["ENHANCEMENT", "소스 코드 플러그인을 시작해요.", "[[ENHANCEMENT]]"],
-   ["ENDENHANCEMENT", "ENHANCEMENT로 시작한 플러그인을 닫아요.", ""]
- ], ["문장", "하는 일", "참고"]]],
- n: ["END-ENHANCEMENT-SECTION은 ENHANCEMENT-SECTION으로 연 개선 옵션을 닫는 문장이에요."]
+  lvl: "심화", pre: ["ENHANCEMENT-POINT", "ENHANCEMENT-SECTION", "ENHANCEMENT"],
+  p: ["개선 옵션은 두 종류예요. 명시적 개선 옵션은 프로그래머가 ENHANCEMENT-POINT 또는 ENHANCEMENT-SECTION으로 직접 만들어요. 암시적 개선 옵션은 문장 없이 정해진 위치에 이미 있어요([[암시적 개선 옵션 (Implicit Enhancement Options)]]).", "개선 구현(소스 코드 플러그인)은 ENHANCEMENT 문장으로 시작해서 ENDENHANCEMENT 문장으로 끝나요. 이 구현은 스위치(Switch Framework)에 묶어서 켜고 끌 수 있어요."],
+  g: [
+    ["명시적 개선 옵션을 만드는 문장", [
+      ["ENHANCEMENT-POINT", "그 자리에 소스 코드 플러그인을 하나 이상 끼워 넣을 수 있는 위치를 만들어요.", "[[ENHANCEMENT-POINT]]"],
+      ["ENHANCEMENT-SECTION ... END-ENHANCEMENT-SECTION", "코드 구간을 개선 옵션으로 정해요. 구현이 있으면 이 구간을 대신해서 실행돼요.", "[[ENHANCEMENT-SECTION]]"]
+    ], ["문장", "하는 일", "참고"]],
+    ["개선 구현을 쓰는 문장", [
+      ["ENHANCEMENT", "소스 코드 플러그인을 시작해요.", "[[ENHANCEMENT]]"],
+      ["ENDENHANCEMENT", "ENHANCEMENT로 시작한 플러그인을 닫아요.", ""]
+    ], ["문장", "하는 일", "참고"]]
+  ],
+  n: [
+    "END-ENHANCEMENT-SECTION은 ENHANCEMENT-SECTION으로 연 개선 옵션을 닫는 문장이에요."
+  ],
+  src: [
+    "abenexplicit_enh_points.htm",
+    "abapend-enhancement-section.htm",
+    "abenenh_implementation.htm",
+    "abapendenhancement.htm"
+  ]
 },
 "암시적 개선 옵션 (Implicit Enhancement Options)": {
- src: [],
- g: [["암시적 개선 옵션이 있는 위치", [
-   ["프로그램 끝", "실행 프로그램, 함수 그룹, 모듈 풀, 서브루틴 풀, 인클루드 프로그램의 마지막 줄 뒤예요.", ""],
-   ["프로시저", "구현의 첫 줄 앞과 마지막 줄 뒤예요(시작 문장 다음, END 문장 앞).", ""],
-   ["소스 코드 플러그인", "ENHANCEMENT 다음과 ENDENHANCEMENT 앞이에요.", ""],
-   ["로컬 클래스", "선언부 가시성 영역(visibility section)의 끝이에요.", ""],
-   ["로컬 메서드 선언", "같은 종류 형식 파라미터 목록의 끝이에요.", ""],
-   ["구조 정의", "BEGIN OF ... END OF에서 END OF 문장 앞이에요.", ""]
- ], ["위치", "자리", "예"]]],
- n: ["암시적 개선 구현은 컴파일 단위 하나에만 묶일 수 있어요. 그래서 인클루드 프로그램이 컴파일 단위에 포함되지 않았거나 한 컴파일 단위에 여러 번 포함됐으면 쓸 수 없어요.",
-     "여러 프로그램에 포함된 인클루드인데 ABAP Workbench에서 관련 마스터 프로그램으로 고른 프로그램이 없을 때도 쓸 수 없어요. 그 프로그램 중 하나라도 INCLUDE BOUND 추가로 만든 명시적 개선 옵션을 가지고 있어도 마찬가지예요.",
-     "편집기에서 보려면 편집(Edit) → 개선 작업(Enhancement Operations) → 암시적 개선 포인트 표시(Show Implicit Enhancement Points)를 골라요.",
-     "전역 클래스의 가시성 영역과 함수 모듈, 전역 메서드의 파라미터 인터페이스에도 암시적 옵션이 있어요. Class Builder, Function Builder에서 보고 개선해요. AMDP 메서드에는 암시적 개선 옵션이 없어요."]
+  lvl: "심화", pre: ["ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"],
+  g: [
+    ["암시적 개선 옵션이 있는 위치", [
+      ["프로그램 끝", "실행 프로그램, 함수 그룹, 모듈 풀, 서브루틴 풀, 인클루드 프로그램의 마지막 줄 뒤예요.", ""],
+      ["프로시저", "구현의 첫 줄 앞과 마지막 줄 뒤예요(시작 문장 다음, END 문장 앞).", ""],
+      ["소스 코드 플러그인", "ENHANCEMENT 다음과 ENDENHANCEMENT 앞이에요.", ""],
+      ["로컬 클래스", "선언부 가시성 영역(visibility section)의 끝이에요.", ""],
+      ["로컬 메서드 선언", "같은 종류 형식 파라미터 목록의 끝이에요.", ""],
+      ["구조 정의", "BEGIN OF ... END OF에서 END OF 문장 앞이에요.", ""]
+    ], ["위치", "자리", "예"]]
+  ],
+  n: [
+    "암시적 개선 구현은 컴파일 단위 하나에만 묶일 수 있어요. 그래서 인클루드 프로그램이 컴파일 단위에 포함되지 않았거나 한 컴파일 단위에 여러 번 포함됐으면 쓸 수 없어요.",
+    "여러 프로그램에 포함된 인클루드인데 ABAP Workbench에서 관련 마스터 프로그램으로 고른 프로그램이 없을 때도 쓸 수 없어요. 그 프로그램 중 하나라도 INCLUDE BOUND 추가로 만든 명시적 개선 옵션을 가지고 있어도 마찬가지예요.",
+    "편집기에서 보려면 편집(Edit) → 개선 작업(Enhancement Operations) → 암시적 개선 포인트 표시(Show Implicit Enhancement Points)를 골라요.",
+    "전역 클래스의 가시성 영역과 함수 모듈, 전역 메서드의 파라미터 인터페이스에도 암시적 옵션이 있어요. Class Builder, Function Builder에서 보고 개선해요. AMDP 메서드에는 암시적 개선 옵션이 없어요."
+  ],
+  src: [
+
+  ]
 },
 "BAdI 개선 (정의·구현·필터)": {
   lvl: "기본", pre: ["GET BADI", "CALL BADI"],

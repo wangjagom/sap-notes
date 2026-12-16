@@ -34,33 +34,9 @@ const N = (k, t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(t); 
 
 
 
-G("READ LINE", ["result 자세히", [
-  ["LINE VALUE INTO wa", "리스트 버퍼 줄 전체의 서식된 내용을 wa에 넣어요.", ""],
-  ["FIELD VALUE dobj1 [INTO wa1] ...", "줄에 출력된 변수의 출력 영역을 그 변수(또는 wa)에 넣어요. 같은 이름이 여러 번 있으면 첫 번째만, 없으면 무시해요.", ""],
-  ["변환", "c 타입 원본처럼 변환해요. 변환 루틴은 돌지 않아요. 구분자가 든 숫자는 문제가 될 수 있어서 입력 칸(체크박스 등) 읽기에 주로 쓰고, 다른 값은 HIDE로 저장해요.", ""]
-], ["옵션", "하는 일", "참고"]]);
 
-G("MODIFY LINE", ["source 자세히", [
-  ["LINE VALUE FROM wa", "줄 전체를 wa 내용으로 덮어써요.", ""],
-  ["FIELD VALUE dobj1 [FROM wa1] ...", "출력 영역을 지금 값(또는 wa)으로 바꿔요. 길면 잘리고 짧으면 오른쪽을 공백으로 채워요. LINE VALUE보다 우선해요.", ""],
-  ["LINE FORMAT / FIELD FORMAT dobj ...", "FORMAT의 옵션으로 줄 전체 / 출력 영역의 모양을 바꿔요. FRAMES는 못 써요. FIELD FORMAT이 우선해요.", ""],
-  ["처리 순서", "먼저 줄을 sy-lisel 내용으로 덮은 뒤 위 옵션을 적용해요.", ""]
-], ["옵션", "하는 일", "참고"]]);
 
-G("SCROLL", ["가로·세로 옵션 자세히", [
-  ["TO COLUMN col", "화면의 첫 열을 col로 정해요. 줄 폭을 넘으면 줄 폭으로 하고 sy-subrc 4예요.", ""],
-  ["LEFT | RIGHT [BY n PLACES]", "맨 왼쪽(1) / 맨 오른쪽, 또는 sy-staco에서 n칸 이동해요. 범위를 넘으면 sy-subrc 4예요.", ""],
-  ["TO FIRST PAGE | LAST PAGE | PAGE pag [LINE lin]", "맨 위에 보일 쪽(과 머리글 아래 첫 줄)을 정해요.", ""],
-  ["FORWARD | BACKWARD [n PAGES]", "창 높이(sy-srows)만큼, 또는 n쪽 이동해요.", ""]
-], ["옵션", "하는 일", "참고"]]);
 
-G("DESCRIBE LIST", ["page_properties (DESCRIBE LIST PAGE p ...)", [
-  ["LINE-SIZE / LINE-COUNT", "쪽의 줄 폭 / 쪽 길이를 받아요.", ""],
-  ["LINES", "그 쪽에 출력된 줄 수(머리글·바닥글 포함)를 받아요.", ""],
-  ["FIRST-LINE", "그 쪽 첫 줄의 리스트 전체 기준 번호를 받아요.", ""],
-  ["TOP-LINES / TITLE-LINES / HEAD-LINES", "머리글 줄 수 / 표준 제목 줄 수 / 열 머리글 줄 수를 받아요.", ""],
-  ["END-LINES", "바닥글로 남겨 둔 줄 수를 받아요.", ""]
-], ["옵션", "받는 값", "참고"]]);
 
 
 

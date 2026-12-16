@@ -3437,12 +3437,27 @@ Object.assign(DETAIL, {
   ]
 },
 "DESCRIBE LIST": {
-  g: [["옵션", [
-    ["DESCRIBE LIST NUMBER OF LINES 변수 [INDEX n]", "리스트의 줄 수를 받아요.", ""],
-    ["DESCRIBE LIST NUMBER OF PAGES 변수", "페이지 수를 받아요.", ""],
-    ["DESCRIBE LIST LINE n PAGE 변수", "n번째 줄이 있는 페이지를 받아요.", ""]
-  ]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["DESCRIBE LIST NUMBER OF LINES 변수 [INDEX n]", "리스트의 줄 수를 받아요.", ""],
+      ["DESCRIBE LIST NUMBER OF PAGES 변수", "페이지 수를 받아요.", ""],
+      ["DESCRIBE LIST LINE n PAGE 변수", "n번째 줄이 있는 페이지를 받아요.", ""]
+    ]],
+    ["page_properties (DESCRIBE LIST PAGE p ...)", [
+      ["LINE-SIZE / LINE-COUNT", "쪽의 줄 폭 / 쪽 길이를 받아요.", ""],
+      ["LINES", "그 쪽에 출력된 줄 수(머리글·바닥글 포함)를 받아요.", ""],
+      ["FIRST-LINE", "그 쪽 첫 줄의 리스트 전체 기준 번호를 받아요.", ""],
+      ["TOP-LINES / TITLE-LINES / HEAD-LINES", "머리글 줄 수 / 표준 제목 줄 수 / 열 머리글 줄 수를 받아요.", ""],
+      ["END-LINES", "바닥글로 남겨 둔 줄 수를 받아요.", ""]
+    ], ["옵션", "받는 값", "참고"]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abapdescribe_list_page_properties.htm"
+  ]
 },
 "END-OF-PAGE": {
   lvl: "기본", pre: [],
@@ -3508,13 +3523,27 @@ Object.assign(DETAIL, {
   ]
 },
 "MODIFY LINE": {
-  g: [["옵션", [
-    ["MODIFY LINE n [INDEX idx] [OF PAGE p]", "n번째 리스트 줄을 고쳐요.", ""],
-    ["MODIFY CURRENT LINE", "마지막으로 읽은(선택한) 줄을 고쳐요.", ""],
-    ["... LINE VALUE FROM wa / FIELD VALUE f FROM v", "줄 전체나 필드 값을 바꿔요.", ""],
-    ["... LINE FORMAT ... / FIELD FORMAT f ...", "서식을 바꿔요.", ""]
-  ]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["MODIFY LINE n [INDEX idx] [OF PAGE p]", "n번째 리스트 줄을 고쳐요.", ""],
+      ["MODIFY CURRENT LINE", "마지막으로 읽은(선택한) 줄을 고쳐요.", ""],
+      ["... LINE VALUE FROM wa / FIELD VALUE f FROM v", "줄 전체나 필드 값을 바꿔요.", ""],
+      ["... LINE FORMAT ... / FIELD FORMAT f ...", "서식을 바꿔요.", ""]
+    ]],
+    ["source 자세히", [
+      ["LINE VALUE FROM wa", "줄 전체를 wa 내용으로 덮어써요.", ""],
+      ["FIELD VALUE dobj1 [FROM wa1] ...", "출력 영역을 지금 값(또는 wa)으로 바꿔요. 길면 잘리고 짧으면 오른쪽을 공백으로 채워요. LINE VALUE보다 우선해요.", ""],
+      ["LINE FORMAT / FIELD FORMAT dobj ...", "FORMAT의 옵션으로 줄 전체 / 출력 영역의 모양을 바꿔요. FRAMES는 못 써요. FIELD FORMAT이 우선해요.", ""],
+      ["처리 순서", "먼저 줄을 sy-lisel 내용으로 덮은 뒤 위 옵션을 적용해요.", ""]
+    ], ["옵션", "하는 일", "참고"]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abapmodify_line_modification.htm"
+  ]
 },
 "NEW-LINE": {
   lvl: "입문", pre: ["WRITE"],
@@ -3553,41 +3582,113 @@ Object.assign(DETAIL, {
   ]
 },
 "POSITION": {
-  g: [["옵션", [["POSITION n.", "다음 출력 위치를 n번째 칸으로 정해요.", ""]]]],
-  n: ["WRITE AT n과 같은 효과예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["POSITION n.", "다음 출력 위치를 n번째 칸으로 정해요.", ""]
+    ]]
+  ],
+  n: [
+    "WRITE AT n과 같은 효과예요."
+  ]
 },
 "PRINT-CONTROL": {
-  g: [["옵션", [["PRINT-CONTROL 서식옵션", "인쇄 서식(글꼴 크기 등)을 정해요.", ""]]]],
-  n: ["거의 쓰지 않아요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["PRINT-CONTROL 서식옵션", "인쇄 서식(글꼴 크기 등)을 정해요.", ""]
+    ]]
+  ],
+  n: [
+    "거의 쓰지 않아요."
+  ]
 },
 "READ LINE": {
-  g: [["옵션", [
-    ["READ LINE n [INDEX idx] [OF PAGE p]", "리스트의 n번째 줄을 읽어요. HIDE 값도 되살아나요.", ""],
-    ["READ CURRENT LINE", "마지막으로 선택한 줄을 다시 읽어요.", ""],
-    ["... FIELD VALUE f [INTO v]", "출력된 필드 값(체크박스 등)을 읽어요.", ""],
-    ["... LINE VALUE INTO wa", "줄 전체를 읽어요.", ""]
-  ]]],
-  n: ["리스트 체크박스를 선택한 줄을 찾을 때 DO ... READ LINE sy-index FIELD VALUE 형태로 많이 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["READ LINE n [INDEX idx] [OF PAGE p]", "리스트의 n번째 줄을 읽어요. HIDE 값도 되살아나요.", ""],
+      ["READ CURRENT LINE", "마지막으로 선택한 줄을 다시 읽어요.", ""],
+      ["... FIELD VALUE f [INTO v]", "출력된 필드 값(체크박스 등)을 읽어요.", ""],
+      ["... LINE VALUE INTO wa", "줄 전체를 읽어요.", ""]
+    ]],
+    ["result 자세히", [
+      ["LINE VALUE INTO wa", "리스트 버퍼 줄 전체의 서식된 내용을 wa에 넣어요.", ""],
+      ["FIELD VALUE dobj1 [INTO wa1] ...", "줄에 출력된 변수의 출력 영역을 그 변수(또는 wa)에 넣어요. 같은 이름이 여러 번 있으면 첫 번째만, 없으면 무시해요.", ""],
+      ["변환", "c 타입 원본처럼 변환해요. 변환 루틴은 돌지 않아요. 구분자가 든 숫자는 문제가 될 수 있어서 입력 칸(체크박스 등) 읽기에 주로 쓰고, 다른 값은 HIDE로 저장해요.", ""]
+    ], ["옵션", "하는 일", "참고"]]
+  ],
+  n: [
+    "리스트 체크박스를 선택한 줄을 찾을 때 DO ... READ LINE sy-index FIELD VALUE 형태로 많이 써요."
+  ],
+  src: [
+    "abapread_line_result.htm"
+  ]
 },
 "RESERVE": {
-  g: [["옵션", [["RESERVE n LINES.", "남은 줄이 n줄보다 적으면 새 페이지를 시작해요.", ""]]]],
-  n: ["묶어서 보여야 할 줄이 페이지 사이에서 끊기지 않게 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RESERVE n LINES.", "남은 줄이 n줄보다 적으면 새 페이지를 시작해요.", ""]
+    ]]
+  ],
+  n: [
+    "묶어서 보여야 할 줄이 페이지 사이에서 끊기지 않게 해요."
+  ]
 },
 "SCROLL": {
-  g: [["옵션", [["SCROLL LIST [TO FIRST PAGE|LAST PAGE|PAGE n] [LEFT|RIGHT] ...", "리스트를 프로그램에서 스크롤해요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SCROLL LIST [TO FIRST PAGE|LAST PAGE|PAGE n] [LEFT|RIGHT] ...", "리스트를 프로그램에서 스크롤해요.", ""]
+    ]],
+    ["가로·세로 옵션 자세히", [
+      ["TO COLUMN col", "화면의 첫 열을 col로 정해요. 줄 폭을 넘으면 줄 폭으로 하고 sy-subrc 4예요.", ""],
+      ["LEFT | RIGHT [BY n PLACES]", "맨 왼쪽(1) / 맨 오른쪽, 또는 sy-staco에서 n칸 이동해요. 범위를 넘으면 sy-subrc 4예요.", ""],
+      ["TO FIRST PAGE | LAST PAGE | PAGE pag [LINE lin]", "맨 위에 보일 쪽(과 머리글 아래 첫 줄)을 정해요.", ""],
+      ["FORWARD | BACKWARD [n PAGES]", "창 높이(sy-srows)만큼, 또는 n쪽 이동해요.", ""]
+    ], ["옵션", "하는 일", "참고"]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abapscroll_list_horizontal.htm",
+    "abapscroll_list_vertical.htm"
+  ]
 },
 "SET BLANK LINES": {
-  g: [["옵션", [["SET BLANK LINES ON|OFF.", "빈 줄을 출력할지 정해요. 기본은 OFF예요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET BLANK LINES ON|OFF.", "빈 줄을 출력할지 정해요. 기본은 OFF예요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SET LEFT SCROLL-BOUNDARY": {
-  g: [["옵션", [["SET LEFT SCROLL-BOUNDARY [COLUMN n].", "좌우로 스크롤해도 고정될 왼쪽 영역의 경계를 정해요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET LEFT SCROLL-BOUNDARY [COLUMN n].", "좌우로 스크롤해도 고정될 왼쪽 영역의 경계를 정해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SET MARGIN": {
-  g: [["옵션", [["SET MARGIN x [y].", "인쇄 여백을 정해요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET MARGIN x [y].", "인쇄 여백을 정해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SET USER-COMMAND": {
   lvl: "기본", pre: [],
@@ -3633,8 +3734,15 @@ Object.assign(DETAIL, {
   ]
 },
 "WINDOW": {
-  g: [["옵션", [["WINDOW STARTING AT x1 y1 [ENDING AT x2 y2].", "세부 리스트를 팝업 창에 보여 줘요.", ""]]]],
-  n: ["AT LINE-SELECTION 같은 리스트 이벤트 안에서 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["WINDOW STARTING AT x1 y1 [ENDING AT x2 y2].", "세부 리스트를 팝업 창에 보여 줘요.", ""]
+    ]]
+  ],
+  n: [
+    "AT LINE-SELECTION 같은 리스트 이벤트 안에서 써요."
+  ]
 },
 "CALL SELECTION-SCREEN": {
   lvl: "기본", pre: [],
@@ -3785,7 +3893,19 @@ Object.assign(DETAIL, {
     "다 읽었으면 꼭 닫아요. 열린 커서 수에는 한도가 있어요."
   ]
 },
-"COMMIT CONNECTION": { g: [["옵션", [["COMMIT CONNECTION 연결이름.", "지정한 DB 연결만 확정해요. 기본 연결은 default예요.", ""]]]], n: ["SAP LUW와 상관없이 DB 커밋만 해요."] },
+"COMMIT CONNECTION": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["COMMIT CONNECTION 연결이름.", "지정한 DB 연결만 확정해요. 기본 연결은 default예요.", ""]
+    ]]
+  ],
+  n: [
+    "SAP LUW와 상관없이 DB 커밋만 해요.",
+    "DB_COMMIT 함수 모듈은 애플리케이션 로그용 이벤트를 일으켜요. 소문자가 들어간 이름의 연결(Native SQL·AMDP에서 연 것)은 이 문장으로 처리할 수 없어요.",
+    "연결 종류는 [[DB 연결 (Database Connections)]]를 봐요."
+  ]
+},
 "COMMIT WORK": {
   lvl: "입문", pre: ["INSERT dbtab", "UPDATE"],
   g: [
@@ -3801,7 +3921,18 @@ Object.assign(DETAIL, {
     "Global Temporary Table을 비워 COMMIT_GTT_ERROR를 막아요."
   ]
 },
-"EXEC SQL": { g: [["구성", [["EXEC SQL. 네이티브SQL ENDEXEC.", "DB 고유 SQL을 실행해요. ABAP 변수는 :변수로 써요.", ""]]]], n: ["DB마다 문법이 달라서 이식성이 없어요. 꼭 필요하면 ADBC(CL_SQL_STATEMENT)나 AMDP를 먼저 생각해요."] },
+"EXEC SQL": {
+  lvl: "심화", pre: [],
+  g: [
+    ["구성", [
+      ["EXEC SQL. 네이티브SQL ENDEXEC.", "DB 고유 SQL을 실행해요. ABAP 변수는 :변수로 써요.", ""]
+    ]]
+  ],
+  n: [
+    "DB마다 문법이 달라서 이식성이 없어요. 꼭 필요하면 ADBC(CL_SQL_STATEMENT)나 AMDP를 먼저 생각해요.",
+    "호스트 변수·INTO·커서는 [[EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)]], 프로시저·연결은 [[EXEC SQL: EXECUTE PROCEDURE, CONNECT]]에 있어요. 새 코드는 [[ADBC: CL_SQL_STATEMENT]]를 써요."
+  ]
+},
 "FETCH": {
   lvl: "기본", pre: [],
   g: [
@@ -3846,7 +3977,17 @@ Object.assign(DETAIL, {
     "abapopen_cursor_mainquery.htm"
   ]
 },
-"ROLLBACK CONNECTION": { g: [["옵션", [["ROLLBACK CONNECTION 연결이름.", "지정한 DB 연결의 변경을 취소해요.", ""]]]], n: [] },
+"ROLLBACK CONNECTION": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["ROLLBACK CONNECTION 연결이름.", "지정한 DB 연결의 변경을 취소해요.", ""]
+    ]]
+  ],
+  n: [
+    "그 연결의 Global Temporary Table도 비워요. 업데이트 중 표준 연결에 쓰면 런타임 오류예요."
+  ]
+},
 "ROLLBACK WORK": {
   lvl: "입문", pre: ["COMMIT WORK"],
   g: [
@@ -4662,9 +4803,49 @@ Object.assign(DETAIL, {
 
   ]
 },
-"SYNTAX-CHECK": { g: [["옵션", [["SYNTAX-CHECK FOR itab MESSAGE m LINE l WORD w [PROGRAM p] ...", "소스 테이블의 문법을 검사해요.", ""]]]], n: [] },
-"TEST-INJECTION": { g: [["옵션", [["TEST-INJECTION 이름. ... END-TEST-INJECTION.", "테스트 클래스 안에서, TEST-SEAM 자리에 대신 넣을 코드를 정해요.", ""]]]], n: [] },
-"TEST-SEAM": { g: [["옵션", [["TEST-SEAM 이름. ... END-TEST-SEAM.", "운영 코드에서 테스트 때 바꿀 수 있는 구역을 표시해요.", ""]]]], n: ["가능하면 인터페이스와 테스트 더블로 바꿔 끼우는 설계가 더 좋아요."] },
+"SYNTAX-CHECK": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SYNTAX-CHECK FOR itab MESSAGE m LINE l WORD w [PROGRAM p] ...", "소스 테이블의 문법을 검사해요.", ""]
+    ]],
+    ["오류 분석 추가 (error_handling)와 내부용 추가", [
+      ["INCLUDE incl", "itab 소스에 포함된 인클루드 중 첫 구문 오류가 있는 인클루드 이름을 incl(문자형)에 넣어요.", ""],
+      ["OFFSET off", "첫 오류 토큰의 줄 안 오프셋을 off(타입 i)에 넣어요.", ""],
+      ["MESSAGE-ID mid", "첫 오류 메시지가 DB 테이블 TRMSG에 있는 키를 mid에 넣어요. TRMSG 키는 SPRAS(길이 1), KEYWORD(길이 20), MSGNUMBER(4자리, 앞 3자리가 ID이고 4번째가 공백이나 여러 줄 메시지의 부분 글자)예요. mid는 DDIC 타입 TRMSG_KEY여야 해요(MSGNUMBER 길이 3).", ""],
+      ["내부용: SHORTDUMP-ID sid, TRACE-TABLE trt, REPLACING incl, FRAME ENTRY dir, ID id TABLE idt, FILTER flt", "애플리케이션 프로그램에서 쓰지 않아요. 런타임 오류가 나면 sid에 최대 30자 단축 덤프 키가 들어가요. TRACE-TABLE은 SYNTAX-TRACE ON/OFF가 제어하는 추적 출력을 표준 테이블에 저장해요. FRAME ENTRY는 프로그램 속성을 TRDIR 구조체에서 가져와요. ID id TABLE idt는 id에 따라 정보를 idt에 써요(MSG 경고, CORR 수정 제안, ERR 오류 메시지 등. ERR에서 전체 소스를 처리하지 못하면 sy-subrc가 4 대신 6). FILTER flt는 SYNT_FILTER 값(예: SYNT_FILTER_INTERFACE, SYNT_FILTER_MCALL)에 해당하는 문장만 검사해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abapsyntax-check_error_handling.htm",
+    "abapsyntax-check_internal.htm"
+  ]
+},
+"TEST-INJECTION": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["TEST-INJECTION 이름. ... END-TEST-INJECTION.", "테스트 클래스 안에서, TEST-SEAM 자리에 대신 넣을 코드를 정해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"TEST-SEAM": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["TEST-SEAM 이름. ... END-TEST-SEAM.", "운영 코드에서 테스트 때 바꿀 수 있는 구역을 표시해요.", ""]
+    ]]
+  ],
+  n: [
+    "가능하면 인터페이스와 테스트 더블로 바꿔 끼우는 설계가 더 좋아요."
+  ]
+},
 "CALL BADI": {
   lvl: "기본", pre: [],
   g: [
@@ -4676,9 +4857,39 @@ Object.assign(DETAIL, {
     "구현이 하나도 없으면 아무 일도 일어나지 않아요(대체 구현이 있으면 그것이 불려요)."
   ]
 },
-"ENHANCEMENT": { g: [["옵션", [["ENHANCEMENT 번호 이름. ... ENDENHANCEMENT.", "개선 구현 코드를 감싸요. 편집기가 자동으로 만들어요.", ""]]]], n: [] },
-"ENHANCEMENT-POINT": { g: [["옵션", [["ENHANCEMENT-POINT 이름 SPOTS 스폿 [STATIC] [INCLUDE BOUND].", "코드를 끼워 넣을 수 있는 자리를 표시해요.", ""]]]], n: [] },
-"ENHANCEMENT-SECTION": { g: [["옵션", [["ENHANCEMENT-SECTION 이름 SPOTS 스폿. ... END-ENHANCEMENT-SECTION.", "구현이 있으면 이 구역 전체가 구현 코드로 바뀌어요.", ""]]]], n: [] },
+"ENHANCEMENT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["ENHANCEMENT 번호 이름. ... ENDENHANCEMENT.", "개선 구현 코드를 감싸요. 편집기가 자동으로 만들어요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"ENHANCEMENT-POINT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["ENHANCEMENT-POINT 이름 SPOTS 스폿 [STATIC] [INCLUDE BOUND].", "코드를 끼워 넣을 수 있는 자리를 표시해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"ENHANCEMENT-SECTION": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["ENHANCEMENT-SECTION 이름 SPOTS 스폿. ... END-ENHANCEMENT-SECTION.", "구현이 있으면 이 구역 전체가 구현 코드로 바뀌어요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "GET BADI": {
   lvl: "기본", pre: [],
   g: [

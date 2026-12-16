@@ -11,7 +11,7 @@ D.push(
 ["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","gs_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
 ["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA gv_date TYPE d VALUE '20261204'.\n\nDATA(gv_year)  = gv_date(4).      \" 2026\nDATA(gv_month) = gv_date+4(2).    \" 12\ngv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
 ["! (이름 이스케이프)","abennames_escaping.htm","asg",0,"이름 앞에 !를 붙이면 그 단어를 ABAP 예약어가 아니라 피연산자 이름으로 읽어요. 예약어와 같은 이름의 파라미터·변수를 구별할 때 써요.","METHODS set\n  IMPORTING !value TYPE i\n            !data  TYPE string.",""],
-["피연산자 지정 방법 (정적·괄호 동적)","abenoperands_specifying.htm","test",0,"피연산자 이름을 적는 방법은 세 가지예요. 이름을 직접 적는 정적 지정, 괄호 안 데이터 객체의 내용을 이름으로 쓰는 동적 지정 (name), 그리고 문장마다 정한 특별한 동적 지정이에요.","DATA lv_tab TYPE string VALUE `SCARR`.\nDATA lt_rows TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nSELECT * FROM (lv_tab) INTO TABLE @lt_rows.     \" 동적 테이블 이름\nSORT lt_rows BY ('CARRNAME').                   \" 동적 컴포넌트 이름",""],
+["피연산자 지정 방법 (정적·괄호 동적)","abenoperands_specifying.htm","test",0,"피연산자 이름을 적는 방법은 세 가지예요. 이름을 직접 적는 정적 지정, 괄호 안 데이터 객체의 내용을 이름으로 쓰는 동적 지정 (name), 그리고 문장마다 정한 특별한 동적 지정이에요.","DATA gv_tab TYPE string VALUE `SCARR`.\nDATA gt_rows TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nSELECT * FROM (gv_tab) INTO TABLE @gt_rows.     \" 동적 테이블 이름\nSORT gt_rows BY ('CARRNAME').                   \" 동적 컴포넌트 이름",""],
 ["연산자와 식 개요","abenoperators_expressions.htm","expr",0,"ABAP의 연산자와 식 종류를 정리한 항목이에요. 선언 연산자, 생성자 연산자, 대입·산술·문자열·비트·비교·논리 연산자가 있고, 이들로 논리식, 생성자 식, 테이블 식, 산술식, 문자열 식, 비트 식을 만들어요.","DATA(gv_sum)  = gv_a + gv_b * 2.                 \" 산술식\nDATA(gv_text) = |{ gv_sum } 건|.                 \" 문자열 식\nDATA(gs_row)  = gt_tab[ 1 ].                     \" 테이블 식\nIF gv_sum > 10 AND gv_text IS NOT INITIAL.       \" 논리식\nENDIF.",""]
 );
 
@@ -225,12 +225,17 @@ Object.assign(DETAIL, {
   ]
 },
 "피연산자 지정 방법 (정적·괄호 동적)": {
-  g: [["세 가지 방법", [
-    ["정적 지정", "이름을 직접 적어요. 데이터 객체 이름을 적으면 그 내용이 아니라 이름 자체를 써요.", "SORT itab BY carrid."],
-    ["괄호 안 동적 지정 (name)", "괄호 안 글자형 데이터 객체의 내용이 이름이에요. 대문자로 적어야 하는 경우가 많아요.", "SORT itab BY (lv_comp)."],
-    ["문장별 동적 지정", "문장에 따라 리터럴이나 데이터 객체 내용을 그대로 쓰는 특별한 모양이에요.", "CALL FUNCTION lv_name"]
-  ], ["방법", "설명", "예"]]],
-  n: ["동적 지정의 내용이 맞지 않으면 실행 중에 예외가 나요. 사용자 입력을 그대로 넣지 말고 화이트리스트로 검사해요(코드 주입 방지)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["세 가지 방법", [
+      ["정적 지정", "이름을 직접 적어요. 데이터 객체 이름을 적으면 그 내용이 아니라 이름 자체를 써요.", "SORT itab BY carrid."],
+      ["괄호 안 동적 지정 (name)", "괄호 안 글자형 데이터 객체의 내용이 이름이에요. 대문자로 적어야 하는 경우가 많아요.", "SORT itab BY (gv_comp)."],
+      ["문장별 동적 지정", "문장에 따라 리터럴이나 데이터 객체 내용을 그대로 쓰는 특별한 모양이에요.", "CALL FUNCTION gv_name"]
+    ], ["방법", "설명", "예"]]
+  ],
+  n: [
+    "동적 지정의 내용이 맞지 않으면 실행 중에 예외가 나요. 사용자 입력을 그대로 넣지 말고 화이트리스트로 검사해요(코드 주입 방지)."
+  ]
 },
 "연산자와 식 개요": {
   lvl: "기본", pre: [],

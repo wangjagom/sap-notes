@@ -11,7 +11,7 @@ D.push(
 ["인터널 테이블 성능","abenitab_perfo.htm","it",0,"인터널 테이블을 빠르게 쓰는 요령이에요. 테이블 종류와 키를 알맞게 고르고, WHERE 조건이 키로 최적화되게 쓰고, 줄 단위 대신 묶음으로 처리해요.","\" 키로 최적화되는 WHERE (정렬 키의 앞 필드를 = 로)\nLOOP AT gt_sorted INTO DATA(gs_s)\n     WHERE carrid = 'LH' AND connid = '0400'.\nENDLOOP.\n\n\" 보조 키로 읽기\nLOOP AT gt_flight INTO DATA(gs_f) USING KEY sk_date\n     WHERE fldate = gv_date.\nENDLOOP.",""],
 ["메시 (Mesh)","abenabap_meshes.htm","it",0,"여러 인터널 테이블(노드)을 관계(연관, association)로 묶은 특별한 구조체예요. 외래 키처럼 정의한 관계를 따라가며 줄을 찾을 수 있어서 SELECT 없이 메모리 안에서 데이터를 탐색해요.","TYPES: BEGIN OF MESH ty_mesh,\n         carriers TYPE tt_scarr\n           ASSOCIATION _flights TO flights\n             ON carrid = carrid,\n         flights  TYPE tt_spfli,\n       END OF MESH ty_mesh.\n\nDATA gs_mesh TYPE ty_mesh.\nLOOP AT gs_mesh-carriers\\_flights[ gs_mesh-carriers[ carrid = 'LH' ] ]\n     INTO DATA(gs_conn).\nENDLOOP.",""],
 ["메시 경로 처리 (LOOP, FOR, INSERT, MODIFY, DELETE mesh_path)","abenmesh_path_usage.htm","it",0,"메시 경로(mesh_path)로 찾은 줄을 반복하고, 넣고, 고치고, 지우는 문장이에요. 일반 인터널 테이블 문장과 모양이 같아요.","LOOP AT gs_mesh-carriers\\_flights[ gs_carrier ] INTO DATA(gs_f).\nENDLOOP.\n\nDELETE gs_mesh-carriers\\_flights[ gs_carrier WHERE connid = '0400' ].",""],
-["RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)","abenrtti.htm","test",0,"실행 중에 변수나 타입의 정보를 알아내고(RTTI), 새 타입을 만들 수 있는(RTTC) 시스템 클래스 묶음이에요. 동적 프로그램, 범용 ALV, 파일 변환 등에서 써요.","DATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_data( ls_flight ) ).\n\nLOOP AT lo_struct->components INTO DATA(ls_comp).\n  WRITE / ls_comp-name.\nENDLOOP.",""],
+["RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)","abenrtti.htm","test",0,"실행 중에 변수나 타입의 정보를 알아내고(RTTI), 새 타입을 만들 수 있는(RTTC) 시스템 클래스 묶음이에요. 동적 프로그램, 범용 ALV, 파일 변환 등에서 써요.","DATA(lo_struct) = CAST cl_abap_structdescr(\n  cl_abap_typedescr=>describe_by_data( gs_flight ) ).\n\nLOOP AT lo_struct->components INTO DATA(gs_comp).\n  WRITE / gs_comp-name.\nENDLOOP.",""],
 ["스트림 (Streaming)","abenstreaming.htm","it",0,"큰 데이터를 한 번에 메모리에 올리지 않고 조금씩 읽고 쓰는 방식이에요. 문자열, 인터널 테이블, DB의 LOB 필드에 쓸 수 있어요.","DATA(lo_reader) = NEW cl_abap_string_c_reader( str = gv_big_text ).\nWHILE lo_reader->data_available( ) = abap_true.\n  DATA(gv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""]
 );
 
@@ -292,6 +292,7 @@ Object.assign(DETAIL, {
   ]
 },
 "RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)": {
+  lvl: "심화", pre: [],
   g: [
     ["타입 설명 클래스", [
       ["CL_ABAP_TYPEDESCR", "맨 위 클래스예요. DESCRIBE_BY_DATA( 변수 ), DESCRIBE_BY_NAME( '타입이름' ), DESCRIBE_BY_DATA_REF( 참조 ), DESCRIBE_BY_OBJECT_REF( 객체 )로 설명 객체를 받아요.", ""],
@@ -299,8 +300,7 @@ Object.assign(DETAIL, {
       ["CL_ABAP_ENUMDESCR", "열거형 타입이에요.", ""],
       ["CL_ABAP_STRUCTDESCR", "구조체예요. COMPONENTS, GET_COMPONENTS( )로 필드 목록을 받아요.", ""],
       ["CL_ABAP_TABLEDESCR", "테이블 타입이에요. 줄 타입, 테이블 종류, 키 정보가 있어요.", ""],
-      ["CL_ABAP_REFDESCR", "참조 타입이에요.", ""],
-      ["CL_ABAP_CLASSDESCR / CL_ABAP_INTFDESCR", "클래스 / 인터페이스예요. 속성, 메서드 목록이 있어요.", ""]
+      ["CL_ABAP_REFDESCR", "참조 타입이에요.", ""]
     ], ["클래스", "설명하는 것", "예"]],
     ["새 타입 만들기 (RTTC)", [
       ["CL_ABAP_STRUCTDESCR=>CREATE( 성분 목록 )", "실행 중에 구조체 타입을 만들어요.", ""],
@@ -312,9 +312,11 @@ Object.assign(DETAIL, {
     "타입마다 설명 객체는 딱 하나예요. 객체는 설명 클래스의 메서드로만 얻어요(NEW로 못 만들어요).",
     "DESCRIBE_BY_... 결과는 가장 일반적인 CL_ABAP_TYPEDESCR 타입이라, 구조체 정보를 보려면 CAST cl_abap_structdescr( ... )로 다운캐스트해요.",
     "TYPE_KIND 같은 상수 값은 DESCRIBE FIELD ... TYPE가 돌려주는 한 글자 ID와 같아요.",
-    "두 타입이 호환되는지 실행 중에 보려면 CL_ABAP_DATADESCR의 APPLIES_TO_DATA를 써요."
+    "나머지 옵션과 주의는 [[RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보), 세부]]에 모아 뒀어요."
   ],
-  chk: ["CL_ABAP_STRUCTDESCR=>CREATE, CL_ABAP_TABLEDESCR=>CREATE의 파라미터는 클래스 문서에서 확인해요(원문 RTTS 개요에는 목록만 있어요)."]
+  chk: [
+    "CL_ABAP_STRUCTDESCR=>CREATE, CL_ABAP_TABLEDESCR=>CREATE의 파라미터는 클래스 문서에서 확인해요(원문 RTTS 개요에는 목록만 있어요)."
+  ]
 },
 "스트림 (Streaming)": {
   lvl: "심화", pre: [],

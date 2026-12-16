@@ -10,9 +10,9 @@ D.push(
 ["스풀 파라미터 (GET_PRINT_PARAMETERS)","abenprint_parameters.htm","list",0,"스풀 요청마다 정해야 하는 출력 장치, 부수, 페이지 형식 같은 값이에요. DDIC 구조 PRI_PARAMS(보관용은 ARC_PARAMS)에 담고, 반드시 함수 모듈 GET_PRINT_PARAMETERS로 만들어요.","CALL FUNCTION 'GET_PRINT_PARAMETERS'\n  EXPORTING destination    = 'LP01'\n            copies         = 1\n            immediately    = abap_false\n            no_dialog      = abap_true\n  IMPORTING out_parameters = ls_pri\n            valid          = lv_valid.",""],
 ["GET CURSOR (리스트)","abapget_cursor_list.htm","list",0,"리스트 이벤트 중에 커서가 놓인 출력 필드 이름이나 리스트 줄 번호를 알아내요. 값, 길이, 위치도 함께 받을 수 있어요.","AT LINE-SELECTION.\n  GET CURSOR FIELD DATA(gv_field) VALUE DATA(gv_value).\n  IF sy-subrc = 0 AND gv_field = 'LS_SPFLI-CARRID'.\n    WRITE: / 'Carrier', gv_value.\n  ENDIF.",""],
 ["SET CURSOR (리스트)","abapset_cursor_list.htm","list",0,"다음에 화면에 보일 리스트에서 커서를 놓을 자리를 정해요. 출력 필드와 줄, 줄만, 또는 열·줄 좌표로 정해요.","START-OF-SELECTION.\n  WRITE: / 'Carrier', gv_carrid INPUT ON.\n  SET CURSOR FIELD 'LV_CARRID' LINE 1.",""],
-["CL_ABAP_LIST_UTILITIES","abencl_abap_list_utilities.htm","list",0,"클래식 리스트용 시스템 클래스예요. 출력 길이 계산, 리스트 버퍼 값 변환, 리스트에 필요한 열 수 계산 메서드가 있어서 동아시아 글자가 섞여도 열을 바르게 맞출 수 있어요.","DATA(lv_cols) = cl_abap_list_utilities=>dynamic_output_length( lv_text ).\nWRITE AT /(lv_cols) lv_text.",""],
+["CL_ABAP_LIST_UTILITIES","abencl_abap_list_utilities.htm","list",0,"클래식 리스트용 시스템 클래스예요. 출력 길이 계산, 리스트 버퍼 값 변환, 리스트에 필요한 열 수 계산 메서드가 있어서 동아시아 글자가 섞여도 열을 바르게 맞출 수 있어요.","DATA(gv_cols) = cl_abap_list_utilities=>dynamic_output_length( gv_text ).\nWRITE AT /(gv_cols) gv_text.",""],
 ["변환 루틴 (Conversion Exit)","abenconversion_exits.htm","ddic",0,"화면 필드와 ABAP 변수 사이, 그리고 WRITE 출력 때 기본 변환 대신 실행되는 변환이에요. 5글자 이름 CNVRT마다 CONVERSION_EXIT_CNVRT_INPUT과 _OUTPUT 함수 모듈 두 개로 만들어요. 대표 예는 ALPHA(앞 0 채우기)예요.","DATA lv_matnr TYPE c LENGTH 18 VALUE '123'.\n\nCALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'\n  EXPORTING input  = lv_matnr\n  IMPORTING output = lv_matnr.     \" '000000000000000123'\n\n\" 문자열 템플릿으로도 돼요\nDATA(lv_ext) = |{ lv_matnr ALPHA = OUT }|.   \" '123'",""],
-["CL_DEMO_OUTPUT","abencl_demo_output.htm","list",0,"예제·테스트 프로그램에서 클래식 리스트 없이 데이터를 간단히 보여 주는 클래스예요. 인터널 테이블도 그대로 넘기면 표로 보여요. 운영 프로그램에는 쓰지 말아요.","SELECT carrid, carrname FROM scarr INTO TABLE @DATA(lt_scarr).\n\ncl_demo_output=>new( )->begin_section( `Carriers`\n  )->write_data( lt_scarr\n  )->display( ).\n\n\" 짧게\ncl_demo_output=>display( lt_scarr ).",""]
+["CL_DEMO_OUTPUT","abencl_demo_output.htm","list",0,"예제·테스트 프로그램에서 클래식 리스트 없이 데이터를 간단히 보여 주는 클래스예요. 인터널 테이블도 그대로 넘기면 표로 보여요. 운영 프로그램에는 쓰지 말아요.","SELECT carrid, carrname FROM scarr INTO TABLE @DATA(gt_scarr).\n\ncl_demo_output=>new( )->begin_section( `Carriers`\n  )->write_data( gt_scarr\n  )->display( ).\n\n\" 짧게\ncl_demo_output=>display( gt_scarr ).",""]
 );
 
 Object.assign(DETAIL, {
@@ -157,12 +157,8 @@ Object.assign(DETAIL, {
   ]
 },
 "NEW-PAGE PRINT ON (스풀 리스트)": {
-  src: ["abenprint.htm", "abenprint_on_off.htm", "abenprint_spool.htm", "abenprint_control.htm", "abenprint_screen.htm"],
-  p: [
-    "스풀 리스트는 리스트 버퍼에 남지 않고 페이지마다 스풀 시스템으로 넘어가요. 그래서 아주 커질 수 있지만, 앞 페이지를 다시 참조할 수는 없어요. 스풀 요청의 리스트는 스풀에 저장하거나, 인쇄하거나, ArchiveLink로 보관해요.",
-    "스풀은 NEW-PAGE PRINT ON, 셀렉션 스크린의 실행+인쇄, [[SUBMIT]] ... TO SAP-SPOOL, 백그라운드 작업(VIA JOB + TO SAP-SPOOL)으로 켜져요. 프로그램 시작부터 켜진 스풀은 그 프로그램 안에서 끌 수 없고, 백그라운드에서는 항상 켜져 있어요. NEW-PAGE PRINT ON으로 켠 것만 PRINT OFF로 꺼요.",
-    "스풀 리스트 단계는 20개까지 쌓여요. 단계마다 스풀 요청이 하나이고, 그 단계의 첫 출력이 요청을 열어 번호를 sy-spono에 넣어요. NEW-PAGE PRINT ON으로 만든 단계 위에 다시 NEW-PAGE PRINT ON으로 단계를 쌓을 수는 없어요."
-  ],
+  lvl: "심화", pre: ["SUBMIT"],
+  p: ["스풀 리스트는 리스트 버퍼에 남지 않고 페이지마다 스풀 시스템으로 넘어가요. 그래서 아주 커질 수 있지만, 앞 페이지를 다시 참조할 수는 없어요. 스풀 요청의 리스트는 스풀에 저장하거나, 인쇄하거나, ArchiveLink로 보관해요.", "스풀은 NEW-PAGE PRINT ON, 셀렉션 스크린의 실행+인쇄, [[SUBMIT]] ... TO SAP-SPOOL, 백그라운드 작업(VIA JOB + TO SAP-SPOOL)으로 켜져요. 프로그램 시작부터 켜진 스풀은 그 프로그램 안에서 끌 수 없고, 백그라운드에서는 항상 켜져 있어요. NEW-PAGE PRINT ON으로 켠 것만 PRINT OFF로 꺼요.", "스풀 리스트 단계는 20개까지 쌓여요. 단계마다 스풀 요청이 하나이고, 그 단계의 첫 출력이 요청을 열어 번호를 sy-spono에 넣어요. NEW-PAGE PRINT ON으로 만든 단계 위에 다시 NEW-PAGE PRINT ON으로 단계를 쌓을 수는 없어요."],
   g: [
     ["추가 옵션", [
       ["PRINT ON", "새 스풀 리스트 단계를 열어요. 화면 리스트를 만드는 중이면 그 위에 쌓여요.", ""],
@@ -183,15 +179,18 @@ Object.assign(DETAIL, {
     "기본 스풀 대화 상자를 쓰면 뒤로가기가 동작하지 않고 취소 때 파라미터가 엉킬 수 있어요. GET_PRINT_PARAMETERS로 대화 상자를 먼저 띄우고 PRINT ON ... NO DIALOG를 써요. 파라미터 없이 NO DIALOG만 쓰면 문법 경고가 나요.",
     "PRINT ON 외의 옛 스풀 추가 옵션(DESTINATION, COPIES 등 직접 지정)은 쓰지 말아요.",
     "양식(form) 출력은 스풀 리스트 대신 Adobe Forms, Smart Forms 같은 별도 기술을 써요."
+  ],
+  src: [
+    "abenprint.htm",
+    "abenprint_on_off.htm",
+    "abenprint_spool.htm",
+    "abenprint_control.htm",
+    "abenprint_screen.htm"
   ]
 },
 "스풀 파라미터 (GET_PRINT_PARAMETERS)": {
-  src: ["abenprint_parameters_window.htm", "abenprint_parameters_function.htm", "abenprint_parameters_overview.htm"],
-  p: [
-    "PRI_PARAMS와 ARC_PARAMS는 프로그램에서 직접 고치면 안 돼요. 직접 고친 구조를 NEW-PAGE PRINT ON이나 SUBMIT TO SAP-SPOOL에 넘기면 런타임 오류가 나요. 항상 GET_PRINT_PARAMETERS로 만들어요.",
-    "GET_PRINT_PARAMETERS는 넘긴 값을 기본값으로 쓰고 나머지는 사용자 마스터 등에서 채워서 완전한(또는 빈) 파라미터 묶음을 돌려줘요. 기본으로 스풀 대화 상자를 띄우고, NO_DIALOG = 'X'면 띄우지 않아요.",
-    "실행+인쇄나 화면 리스트 인쇄처럼 대화 상자가 자동으로 뜨는 경우에는 SET_PRINT_PARAMETERS로 기본값을 정해 둬요. INITIALIZATION에서 부르는 것이 좋아요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["PRI_PARAMS와 ARC_PARAMS는 프로그램에서 직접 고치면 안 돼요. 직접 고친 구조를 NEW-PAGE PRINT ON이나 SUBMIT TO SAP-SPOOL에 넘기면 런타임 오류가 나요. 항상 GET_PRINT_PARAMETERS로 만들어요.", "GET_PRINT_PARAMETERS는 넘긴 값을 기본값으로 쓰고 나머지는 사용자 마스터 등에서 채워서 완전한(또는 빈) 파라미터 묶음을 돌려줘요. 기본으로 스풀 대화 상자를 띄우고, NO_DIALOG = 'X'면 띄우지 않아요.", "실행+인쇄나 화면 리스트 인쇄처럼 대화 상자가 자동으로 뜨는 경우에는 SET_PRINT_PARAMETERS로 기본값을 정해 둬요. INITIALIZATION에서 부르는 것이 좋아요."],
   g: [
     ["주요 입력 파라미터 (→ PRI_PARAMS 성분)", [
       ["DESTINATION (PDEST)", "출력 장치(프린터, 팩스)예요.", ""],
@@ -199,12 +198,7 @@ Object.assign(DETAIL, {
       ["IMMEDIATELY (PRIMM)", "X 바로 인쇄, 공백 나중에 직접 인쇄예요.", ""],
       ["LAYOUT (PAART)", "페이지 형식이에요.", ""],
       ["LINE_COUNT (LINCT) / LINE_SIZE (LINSZ)", "쪽당 줄 수 / 줄 폭이에요.", ""],
-      ["LIST_NAME (PLIST) / LIST_TEXT (PRTXT)", "스풀 요청 이름 / 설명이에요.", ""],
-      ["EXPIRATION (PEXPI)", "보관 일수예요. 기본 8일.", ""],
-      ["NEW_LIST_ID (PRNEW)", "X면 새 스풀 요청을 만들어요(기본).", ""],
-      ["RELEASE (PRREL)", "X면 인쇄 뒤 바로 지워요.", ""],
-      ["ARCHIVE_MODE (ARMOD)", "1 인쇄만, 2 보관만, 3 인쇄+보관이에요.", ""],
-      ["IN_PARAMETERS", "PRI_PARAMS 전체를 넘겨요. 따로 준 값이 우선해요.", ""]
+      ["LIST_NAME (PLIST) / LIST_TEXT (PRTXT)", "스풀 요청 이름 / 설명이에요.", ""]
     ], ["파라미터", "뜻", "참고"]],
     ["제어 파라미터", [
       ["NO_DIALOG", "X면 대화 상자를 띄우지 않아요.", ""],
@@ -221,7 +215,13 @@ Object.assign(DETAIL, {
   ],
   n: [
     "GET_PRINT_PARAMETERS는 대화 상자만큼 엄격하게 일관성을 검사하지 않아요. 예를 들어 잘못된 DESTINATION이면 LP01로 바꾸고 IMMEDIATELY를 지워요.",
-    "여러 번 이어 불러서, 처음에는 대화 상자로 받고 나중에 일부 값만 바꿀 수 있어요."
+    "여러 번 이어 불러서, 처음에는 대화 상자로 받고 나중에 일부 값만 바꿀 수 있어요.",
+    "나머지 옵션과 주의는 [[스풀 파라미터 (GET_PRINT_PARAMETERS), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenprint_parameters_window.htm",
+    "abenprint_parameters_function.htm",
+    "abenprint_parameters_overview.htm"
   ]
 },
 "GET CURSOR (리스트)": {
@@ -269,6 +269,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_ABAP_LIST_UTILITIES": {
+  lvl: "심화", pre: [],
   g: [
     ["주요 메서드", [
       ["DYNAMIC_OUTPUT_LENGTH", "값을 리스트에 보이는 데 필요한 열 수를 돌려줘요.", ""],
@@ -276,8 +277,12 @@ Object.assign(DETAIL, {
       ["리스트 버퍼 값 변환", "READ LINE으로 읽은 서식된 값을 원래 타입 값으로 바꿀 때 써요.", ""]
     ], ["메서드", "하는 일", "참고"]]
   ],
-  n: ["원문은 클래스의 용도만 짧게 설명해요. 메서드 이름과 파라미터는 SE24에서 확인해요."],
-  chk: ["메서드 이름(DYNAMIC_OUTPUT_LENGTH 등)은 원문에 없어요. 서버의 CL_ABAP_LIST_UTILITIES 정의에서 확인이 필요해요."]
+  n: [
+    "원문은 클래스의 용도만 짧게 설명해요. 메서드 이름과 파라미터는 SE24에서 확인해요."
+  ],
+  chk: [
+    "메서드 이름(DYNAMIC_OUTPUT_LENGTH 등)은 원문에 없어요. 서버의 CL_ABAP_LIST_UTILITIES 정의에서 확인이 필요해요."
+  ]
 },
 "변환 루틴 (Conversion Exit)": {
   lvl: "기본", pre: ["WRITE", "WRITE TO", "PARAMETERS"],
@@ -305,24 +310,22 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_DEMO_OUTPUT": {
+  lvl: "심화", pre: [],
   g: [
     ["주요 메서드", [
       ["BEGIN_SECTION / NEXT_SECTION / END_SECTION", "제목을 만들고 제목 단계를 열고 닫아요.", ""],
-      ["WRITE_DATA", "어떤 ABAP 데이터든(구조, 테이블 포함) 출력 스트림에 써요.", "write_data( lt_scarr )"],
+      ["WRITE_DATA", "어떤 ABAP 데이터든(구조, 테이블 포함) 출력 스트림에 써요.", "write_data( gt_scarr )"],
       ["WRITE_TEXT / WRITE_XML / WRITE_JSON / WRITE_HTML", "글자, XML, JSON, HTML을 서식 있게 써요.", ""],
       ["WRITE", "데이터와 고정폭 글자를 모두 받는 일반 메서드예요.", ""],
       ["LINE", "가로선을 그어요.", ""],
-      ["DISPLAY", "지금 스트림을 닫고 새로 열어요. SAP GUI가 있으면 창에 보여요. 데이터를 바로 넘길 수도 있어요.", "cl_demo_output=>display( lt_scarr )."],
-      ["DISPLAY_... (정적만)", "WRITE_...처럼 쓰고 바로 보여 줘요.", ""],
-      ["GET", "DISPLAY처럼 닫지만 보여 주지 않고 서식된 결과를 문자열로 돌려줘요.", ""],
-      ["NEW( mode ) / SET_MODE", "인스턴스를 만들거나(정적 메서드용) 출력 형식(HTML 기본, TEXT, JSON, XML)을 정해요.", ""]
+      ["DISPLAY", "지금 스트림을 닫고 새로 열어요. SAP GUI가 있으면 창에 보여요. 데이터를 바로 넘길 수도 있어요.", "cl_demo_output=>display( gt_scarr )."]
     ], ["메서드", "하는 일", "예"]]
   ],
   n: [
     "운영 프로그램에서는 쓰면 안 돼요. 예제, 로컬 테스트, 잠깐의 확인용이에요.",
     "인스턴스 메서드는 자기 참조(me)를 돌려줘서 이어 부를 수 있어요(메서드 체이닝). 인터페이스 IF_DEMO_OUTPUT으로도 써요.",
     "ADT의 ABAP 콘솔과 연결돼서, IF_OO_ADT_CLASSRUN 클래스나 F9로 실행한 프로그램의 출력이 콘솔에 보여요. 간단한 입력용 CL_DEMO_INPUT도 있지만 셀렉션 스크린만큼 강하지 않아요.",
-    "내부적으로 CL_DEMO_OUTPUT_STREAM이 데이터를 XML로 모으고, 처리 클래스가 HTML·텍스트·JSON으로 바꿔요."
+    "나머지 옵션과 주의는 [[CL_DEMO_OUTPUT, 세부]]에 모아 뒀어요."
   ]
 }
 });

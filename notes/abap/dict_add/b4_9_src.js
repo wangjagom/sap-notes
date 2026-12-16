@@ -71,8 +71,5 @@ N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_
 
 N("SET UPDATE TASK LOCAL", "sy-subrc: 0 켜짐, 1 이미 일반 업데이트 모듈을 등록해서 못 켬. VB2(낮은 우선순위) 모듈에는 효과가 없어요.", "로컬 업데이트는 별도 업데이트 세션이 아니라 지금 ABAP 세션의 새 내부 세션에서 돌아요.");
 
-N("COMMIT CONNECTION", "DB_COMMIT 함수 모듈은 애플리케이션 로그용 이벤트를 일으켜요. 소문자가 들어간 이름의 연결(Native SQL·AMDP에서 연 것)은 이 문장으로 처리할 수 없어요.", "연결 종류는 [[DB 연결 (Database Connections)]]를 봐요.");
-N("ROLLBACK CONNECTION", "그 연결의 Global Temporary Table도 비워요. 업데이트 중 표준 연결에 쓰면 런타임 오류예요.");
 
-N("EXEC SQL", "호스트 변수·INTO·커서는 [[EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)]], 프로시저·연결은 [[EXEC SQL: EXECUTE PROCEDURE, CONNECT]]에 있어요. 새 코드는 [[ADBC: CL_SQL_STATEMENT]]를 써요.");
 })();

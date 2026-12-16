@@ -78,10 +78,4 @@ function pushN(k, ...ns) { if (DETAIL[k]) DETAIL[k].n = (DETAIL[k].n || []).conc
 
 const stateNote = "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요.";
 pushN("INSERT TEXTPOOL", stateNote);
-pushG("SYNTAX-CHECK", "오류 분석 추가 (error_handling)와 내부용 추가", [
-  ["INCLUDE incl", "itab 소스에 포함된 인클루드 중 첫 구문 오류가 있는 인클루드 이름을 incl(문자형)에 넣어요.", ""],
-  ["OFFSET off", "첫 오류 토큰의 줄 안 오프셋을 off(타입 i)에 넣어요.", ""],
-  ["MESSAGE-ID mid", "첫 오류 메시지가 DB 테이블 TRMSG에 있는 키를 mid에 넣어요. TRMSG 키는 SPRAS(길이 1), KEYWORD(길이 20), MSGNUMBER(4자리, 앞 3자리가 ID이고 4번째가 공백이나 여러 줄 메시지의 부분 글자)예요. mid는 DDIC 타입 TRMSG_KEY여야 해요(MSGNUMBER 길이 3).", ""],
-  ["내부용: SHORTDUMP-ID sid, TRACE-TABLE trt, REPLACING incl, FRAME ENTRY dir, ID id TABLE idt, FILTER flt", "애플리케이션 프로그램에서 쓰지 않아요. 런타임 오류가 나면 sid에 최대 30자 단축 덤프 키가 들어가요. TRACE-TABLE은 SYNTAX-TRACE ON/OFF가 제어하는 추적 출력을 표준 테이블에 저장해요. FRAME ENTRY는 프로그램 속성을 TRDIR 구조체에서 가져와요. ID id TABLE idt는 id에 따라 정보를 idt에 써요(MSG 경고, CORR 수정 제안, ERR 오류 메시지 등. ERR에서 전체 소스를 처리하지 못하면 sy-subrc가 4 대신 6). FILTER flt는 SYNT_FILTER 값(예: SYNT_FILTER_INTERFACE, SYNT_FILTER_MCALL)에 해당하는 문장만 검사해요.", ""]
-]);
 })();

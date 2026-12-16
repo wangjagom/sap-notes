@@ -134,16 +134,22 @@ Object.assign(DETAIL, {
   ]
 },
 "CALL TRANSACTION, 권한 검사 (WITH|WITHOUT AUTHORITY-CHECK)": {
-  src: ["abenabap_call_transaction.htm", "abapcall_transaction_standard.htm"],
-  g: [["추가 문법", [
-    ["WITH AUTHORITY-CHECK", "실행 전에 권한 객체 S_TCODE와 SE93에서 트랜잭션에 지정한 권한 객체를 검사해요. 권한이 없으면 CX_SY_AUTHORIZATION_ERROR 예외가 나요.", "권장"],
-    ["WITHOUT AUTHORITY-CHECK", "검사하지 않는다는 것을 명시해요. 검사가 필요 없다는 판단을 보여 주는 표시예요.", ""],
-    ["둘 다 없음", "옛 모양이에요. 옛 동작대로 일부 검사만 해요.", "쓰지 말 것"],
-    ["AND SKIP FIRST SCREEN", "첫 화면의 필수 필드가 SPA/GPA 파라미터로 채워지면 첫 화면을 건너뛰어요.", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["추가 문법", [
+      ["WITH AUTHORITY-CHECK", "실행 전에 권한 객체 S_TCODE와 SE93에서 트랜잭션에 지정한 권한 객체를 검사해요. 권한이 없으면 CX_SY_AUTHORIZATION_ERROR 예외가 나요.", "권장"],
+      ["WITHOUT AUTHORITY-CHECK", "검사하지 않는다는 것을 명시해요. 검사가 필요 없다는 판단을 보여 주는 표시예요.", ""],
+      ["둘 다 없음", "옛 모양이에요. 옛 동작대로 일부 검사만 해요.", "쓰지 말 것"],
+      ["AND SKIP FIRST SCREEN", "첫 화면의 필수 필드가 SPA/GPA 파라미터로 채워지면 첫 화면을 건너뛰어요.", ""]
+    ]]
+  ],
   n: [
     "WITH AUTHORITY-CHECK는 AUTHORITY-CHECK 문, AUTHORITY_CHECK_TCODE 함수 모듈, TCDCOUPLES 테이블에 기댄 예전 검사를 대신해요.",
     "CALL TRANSACTION은 새 내부 세션에서 트랜잭션을 실행하고, 끝나면 부른 곳으로 돌아와요. 불린 쪽에서 LEAVE PROGRAM 등으로 끝내면 돌아와요."
+  ],
+  src: [
+    "abenabap_call_transaction.htm",
+    "abapcall_transaction_standard.htm"
   ]
 },
 "프로시저 호출 (내부·외부, 프로그램 그룹)": {
@@ -225,24 +231,33 @@ Object.assign(DETAIL, {
   ]
 },
 "동적 파라미터 표 (PARAMETER-TABLE, EXCEPTION-TABLE)": {
-  src: ["abapcall_method_parameter_tables.htm", "abapcall_function_dynamic.htm", "abapcreate_object_para_tables.htm"],
-  g: [["메서드·객체 생성용 (타입 풀 ABAP)", [
-    ["PARAMETER-TABLE ptab", "ABAP_PARMBIND_TAB(HASHED, 줄 ABAP_PARMBIND). 필수 파라미터마다 한 줄, 선택 파라미터는 원하면 한 줄.", ""],
-    ["- NAME", "형식 파라미터 이름(대문자, c 30)", "'IV_CARRID'"],
-    ["- KIND", "CL_ABAP_OBJECTDESCR=>EXPORTING / IMPORTING / CHANGING / RECEIVING (호출자 관점). 비우면 검사하지 않아요.", ""],
-    ["- VALUE", "실제 파라미터를 가리키는 데이터 참조(REF TO data)", "REF #( lv )"],
-    ["EXCEPTION-TABLE etab", "ABAP_EXCPBIND_TAB. NAME(옛 예외 이름, OTHERS 가능)과 VALUE(sy-subrc 값)", ""]
-  ], ["항목", "내용", "예"]],
-  ["함수 모듈용 (CALL FUNCTION)", [
-    ["PARAMETER-TABLE ptab", "ABAP_FUNC_PARMBIND_TAB. KIND는 ABAP_FUNC_EXPORTING / IMPORTING / TABLES / CHANGING (호출자 관점)", ""],
-    ["EXCEPTION-TABLE etab", "ABAP_FUNC_EXCPBIND_TAB", ""]
-  ], ["항목", "내용", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["메서드·객체 생성용 (타입 풀 ABAP)", [
+      ["PARAMETER-TABLE ptab", "ABAP_PARMBIND_TAB(HASHED, 줄 ABAP_PARMBIND). 필수 파라미터마다 한 줄, 선택 파라미터는 원하면 한 줄.", ""],
+      ["- NAME", "형식 파라미터 이름(대문자, c 30)", "'IV_CARRID'"],
+      ["- KIND", "CL_ABAP_OBJECTDESCR=>EXPORTING / IMPORTING / CHANGING / RECEIVING (호출자 관점). 비우면 검사하지 않아요.", ""],
+      ["- VALUE", "실제 파라미터를 가리키는 데이터 참조(REF TO data)", "REF #( lv )"],
+      ["EXCEPTION-TABLE etab", "ABAP_EXCPBIND_TAB. NAME(옛 예외 이름, OTHERS 가능)과 VALUE(sy-subrc 값)", ""]
+    ], ["항목", "내용", "예"]],
+    ["함수 모듈용 (CALL FUNCTION)", [
+      ["PARAMETER-TABLE ptab", "ABAP_FUNC_PARMBIND_TAB. KIND는 ABAP_FUNC_EXPORTING / IMPORTING / TABLES / CHANGING (호출자 관점)", ""],
+      ["EXCEPTION-TABLE etab", "ABAP_FUNC_EXCPBIND_TAB", ""]
+    ], ["항목", "내용", "예"]]
+  ],
   n: [
     "없는 파라미터 이름이나 맞지 않는 KIND를 넣으면 CX_SY_DYN_CALL_PARAM_NOT_FOUND 같은 잡을 수 있는 예외가 나요.",
     "VALUE 참조가 가리키는 데이터 객체 타입이 형식 파라미터 타이핑에 맞아야 해요. 불일치는 CX_SY_DYN_CALL_ILLEGAL_TYPE이에요.",
     "PARAMETER-TABLE을 쓰면 다른 파라미터 목록(EXPORTING 등)은 같이 쓸 수 없어요."
   ],
-  chk: ["동적 호출 예외 클래스(CX_SY_DYN_CALL_*)의 종류별 발생 조건은 abapcall_method_dynamic.htm 원문에서 다시 확인해요."]
+  chk: [
+    "동적 호출 예외 클래스(CX_SY_DYN_CALL_*)의 종류별 발생 조건은 abapcall_method_dynamic.htm 원문에서 다시 확인해요."
+  ],
+  src: [
+    "abapcall_method_parameter_tables.htm",
+    "abapcall_function_dynamic.htm",
+    "abapcreate_object_para_tables.htm"
+  ]
 },
 "처리 블록 빠져나가기 (RETURN, EXIT, CHECK, STOP)": {
   lvl: "기본", pre: ["LEAVE PROGRAM"],
