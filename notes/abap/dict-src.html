@@ -601,14 +601,14 @@ const D = [
 ["| | (문자열 템플릿)","abenstring_templates.htm","str",0,"글자 안에 { }로 변수와 식을 넣어 문장을 만들어요. 날짜 형식, 앞의 0 제거 같은 서식도 줄 수 있어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\nDATA gv_date   TYPE d VALUE '20261224'.\nDATA gv_text   TYPE string.\n\ngv_text = |{ gv_carrid } { gv_connid ALPHA = OUT } { gv_date DATE = USER }|.",""],
 ["VALUE #( )","abenconstructor_expression_value.htm","expr",0,"구조체나 인터널 테이블 값을 한 번에 만들어요. 적지 않은 필드는 초기값이 돼요.","DATA gs_flight TYPE sflight.\nDATA gt_carr TYPE STANDARD TABLE OF scarr.\ngs_flight = VALUE #( carrid = 'LH' connid = '0400' ).\ngt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).",""],
 ["NEW #( )","abenconstructor_expression_new.htm","expr",0,"객체나 데이터를 새로 만들고 참조를 돌려줘요. CREATE OBJECT의 짧은 형태예요.","DATA(lo_flight) = NEW lcl_flight( iv_carrid = 'LH' ).",""],
-["CONV #( )","abenconstructor_expression_conv.htm","expr",0,"값을 원하는 타입으로 바꿔서 그 자리에 바로 써요.","DATA(lv_text) = CONV string( lv_price ).",""],
-["CORRESPONDING #( )","abenconstructor_expr_corresponding.htm","expr",0,"이름이 같은 필드끼리 값을 옮겨 새 구조체나 테이블을 만들어요. 이름이 다른 필드는 MAPPING으로 연결해요.","lt_out = CORRESPONDING #( lt_flight MAPPING price_local = price ).",""],
-["COND #( )","abenconditional_expression_cond.htm","expr",0,"조건에 따라 다른 값을 돌려줘요. IF를 식 하나로 쓴 형태예요.","DATA(lv_status) = COND string(\n  WHEN lv_free = 0  THEN `Full`\n  WHEN lv_free < 10 THEN `Few seats`\n  ELSE `Available` ).",""],
-["SWITCH #( )","abenconditional_expression_switch.htm","expr",0,"한 값에 따라 다른 값을 돌려줘요. CASE를 식 하나로 쓴 형태예요.","DATA(lv_name) = SWITCH string( lv_class\n  WHEN 'F' THEN `First`\n  WHEN 'C' THEN `Business`\n  ELSE `Economy` ).",""],
+["CONV #( )","abenconstructor_expression_conv.htm","expr",0,"값을 원하는 타입으로 바꿔서 그 자리에 바로 써요.","DATA(gv_text) = CONV string( gv_price ).",""],
+["CORRESPONDING #( )","abenconstructor_expr_corresponding.htm","expr",0,"이름이 같은 필드끼리 값을 옮겨 새 구조체나 테이블을 만들어요. 이름이 다른 필드는 MAPPING으로 연결해요.","gt_out = CORRESPONDING #( gt_flight MAPPING price_local = price ).",""],
+["COND #( )","abenconditional_expression_cond.htm","expr",0,"조건에 따라 다른 값을 돌려줘요. IF를 식 하나로 쓴 형태예요.","DATA(gv_status) = COND string(\n  WHEN gv_free = 0  THEN `Full`\n  WHEN gv_free < 10 THEN `Few seats`\n  ELSE `Available` ).",""],
+["SWITCH #( )","abenconditional_expression_switch.htm","expr",0,"한 값에 따라 다른 값을 돌려줘요. CASE를 식 하나로 쓴 형태예요.","DATA(gv_name) = SWITCH string( gv_class\n  WHEN 'F' THEN `First`\n  WHEN 'C' THEN `Business`\n  ELSE `Economy` ).",""],
 ["REDUCE #( )","abenconstructor_expression_reduce.htm","expr",0,"인터널 테이블을 돌면서 값 하나(합계 등)로 모아요.","DATA(lv_sum) = REDUCE i( INIT s = 0\n  FOR ls IN lt_flight\n  NEXT s = s + ls-seatsocc ).",""],
 ["FILTER #( )","abenconstructor_expression_filter.htm","expr",0,"정렬 키나 해시 키가 있는 테이블에서 조건에 맞는 줄만 골라 새 테이블을 만들어요.","",""],
-["FOR (테이블 반복 식)","abenfor_itab.htm","expr",0,"VALUE나 REDUCE 안에서 인터널 테이블 줄을 하나씩 돌며 새 값을 만들어요.","DATA(lt_ids) = VALUE ty_t_carr( FOR ls IN lt_flight WHERE ( price > 500 ) ( ls-carrid ) ).",""],
-["REF #( )","abenconstructor_expression_ref.htm","expr",0,"변수의 데이터 참조를 만들어요.","DATA(lr_flight) = REF #( ls_flight ).",""],
+["FOR (테이블 반복 식)","abenfor_itab.htm","expr",0,"VALUE나 REDUCE 안에서 인터널 테이블 줄을 하나씩 돌며 새 값을 만들어요.","DATA(gt_ids) = VALUE ty_t_carr( FOR ls IN gt_flight WHERE ( price > 500 ) ( ls-carrid ) ).",""],
+["REF #( )","abenconstructor_expression_ref.htm","expr",0,"변수의 데이터 참조를 만들어요.","DATA(lr_flight) = REF #( gs_flight ).",""],
 ["CAST #( )","abenconstructor_expression_cast.htm","expr",0,"참조 변수를 다른 타입의 참조로 바꿔요(다운캐스트).","",""],
 ["EXACT #( )","abenconstructor_expression_exact.htm","expr",0,"값을 바꿀 때 잘림이나 반올림이 생기면 예외를 내요.","",""],
 ["테이블 식 itab[ ]","abentable_expressions.htm","it",0,"인터널 테이블의 줄 하나를 식으로 바로 읽어요. 못 찾으면 예외(CX_SY_ITAB_LINE_NOT_FOUND)가 나요.","DATA(gs_flight) = gt_flight[ carrid = 'LH' connid = '0400' ].\nDATA(gs_first)  = gt_flight[ 1 ].\nDATA(gs_safe)   = VALUE #( gt_flight[ carrid = 'XX' ] OPTIONAL ).",""],
@@ -624,7 +624,7 @@ const D = [
 ["비교 연산자 = <> < > <= >=","abenlogexp_comp.htm","flow",0,"두 값을 비교해요. EQ, NE, LT, GT, LE, GE로도 쓸 수 있어요.","DATA gv_price TYPE s_price VALUE 600.\n\nIF gv_price >= 500.\n  WRITE 'Expensive'.\nENDIF.",""],
 ["CO CN CA NA CS NS CP NP","abenlogexp_strings.htm","flow",0,"글자 내용을 비교해요. 예를 들어 CS는 포함 여부(대소문자 무시), CP는 * 패턴 일치예요.","IF gv_city CP 'FRANK*'.\nENDIF.",""],
 ["AND OR NOT","abenlogexp_and.htm","flow",0,"조건을 이어 붙이거나 뒤집어요. 괄호로 우선순위를 정해요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_class  TYPE s_class   VALUE 'C'.\n\nIF gv_carrid = 'LH' AND ( gv_class = 'C' OR gv_class = 'F' ).\n  WRITE 'LH business or first'.\nENDIF.",""],
-["xsdbool( ), boolc( )","abenboole_functions.htm","expr",0,"조건 결과를 참('X')·거짓(' ') 값으로 바꿔 변수에 넣어요.","DATA(lv_full) = xsdbool( lv_free = 0 ).",""],
+["xsdbool( ), boolc( )","abenboole_functions.htm","expr",0,"조건 결과를 참('X')·거짓(' ') 값으로 바꿔 변수에 넣어요.","DATA(gv_full) = xsdbool( gv_free = 0 ).",""],
 ["문자열 함수 모음","abenstring_functions.htm","str",0,"strlen, to_upper, to_lower, condense, substring, replace, find, segment, shift_left 같은 문자열 함수 목록이에요.","DATA(gv_len)   = strlen( gv_text ).\nDATA(gv_upper) = to_upper( gv_text ).",""],
 ["substring( )","abensubstring_functions.htm","str",0,"글자의 일부를 위치와 길이로 잘라 돌려줘요.","DATA(gv_year) = substring( val = gv_date off = 0 len = 4 ).",""],
 ["condense( )","abencondense_functions.htm","str",0,"공백을 정리한 글자를 돌려줘요. CONDENSE 명령의 함수형이에요.","",""],
@@ -1544,20 +1544,28 @@ const DETAIL = {
   ]
 },
 "CORRESPONDING #( )": {
+  lvl: "기본", pre: [],
   g: [
     ["어느 필드?", [
-      ["CORRESPONDING #( 원본 )", "이름이 같은 필드끼리 옮겨요.", "ls_out = CORRESPONDING #( ls_sflight )."],
-      ["MAPPING 받는필드 = 원본필드", "이름이 다른 필드도 연결해요.", "CORRESPONDING #( lt_flight MAPPING ticket_price = price )"],
-      ["EXCEPT 필드", "정한 필드는 옮기지 않아요.", "CORRESPONDING #( ls_flight EXCEPT price )"]
+      ["CORRESPONDING #( 원본 )", "이름이 같은 필드끼리 옮겨요.", "gs_out = CORRESPONDING #( gs_sflight )."],
+      ["MAPPING 받는필드 = 원본필드", "이름이 다른 필드도 연결해요.", "CORRESPONDING #( gt_flight MAPPING ticket_price = price )"],
+      ["EXCEPT 필드", "정한 필드는 옮기지 않아요.", "CORRESPONDING #( gs_flight EXCEPT price )"]
     ]],
     ["그 밖의 옵션", [
-      ["BASE ( 기존값 )", "옮겨지지 않는 필드에 기존 값을 남겨요.", "ls_out = CORRESPONDING #( BASE ( ls_out ) ls_sflight )."],
+      ["BASE ( 기존값 )", "옮겨지지 않는 필드에 기존 값을 남겨요.", "gs_out = CORRESPONDING #( BASE ( gs_out ) gs_sflight )."],
       ["DISCARDING DUPLICATES", "유일 키 테이블로 옮길 때 중복 줄을 버리고 오류를 막아요.", ""],
       ["DEEP", "안쪽 구조나 테이블까지 이름으로 옮겨요.", ""]
     ]]
   ],
   n: [
     "CORRESPONDING은 결과를 새로 만들어서, 옮겨지지 않은 필드는 초기값이 돼요. 기존 값을 남기려면 BASE나 MOVE-CORRESPONDING을 써요."
+  ],
+  src: [
+    "abencorresponding_constr_arg_type.htm",
+    "abencorresponding_constr_using.htm",
+    "abencorresponding_constr_mapping.htm",
+    "abencorresponding_constr_dupl.htm",
+    "abencorresponding.htm"
   ]
 },
 "테이블 식 itab[ ]": {
@@ -4325,17 +4333,125 @@ Object.assign(DETAIL, {
 
   ]
 },
-"NEW #( )": { g: [["모양", [["NEW 클래스( 파라미터 )", "객체를 만들고 참조를 돌려줘요. 생성자 파라미터를 넘겨요.", "DATA(lo) = NEW lcl_flight( iv_carrid = 'LH' )."], ["NEW #( ... )", "왼쪽 참조 변수의 타입으로 만들어요.", "lo_flight = NEW #( 'LH' )."], ["NEW 데이터타입( 값 )", "데이터를 만들고 데이터 참조를 돌려줘요.", "DATA(lr) = NEW i( 10 )."]]]], n: ["# 는 왼쪽 타입을 알 수 있을 때만 써요."] },
-"CONV #( )": { g: [["모양", [["CONV 타입( 값 )", "값을 그 타입으로 바꿔요.", "CONV string( lv_num )"], ["CONV #( 값 )", "받는 자리(파라미터 등)의 타입으로 바꿔요.", "lo->set( CONV #( lv_text ) )."]]]], n: ["메서드 파라미터 타입이 맞지 않을 때 임시 변수 없이 쓰기 좋아요."] },
-"COND #( )": { g: [["구성", [["WHEN 조건 THEN 값", "조건이 참이면 그 값이에요. 여러 번 쓸 수 있어요.", ""], ["ELSE 값", "모두 거짓일 때 값이에요.", ""], ["THEN THROW 예외( )", "값 대신 예외를 내요.", ""], ["LET x = ... IN", "식 안의 임시 변수예요.", ""]]]], n: ["ELSE가 없고 모두 거짓이면 초기값이 돼요."] },
-"SWITCH #( )": { g: [["구성", [["SWITCH 타입( 값 WHEN 후보 THEN 결과 ... ELSE 결과 )", "값에 따라 결과를 골라요.", ""], ["THEN THROW 예외( )", "예외를 내요.", ""]]]], n: ["WHEN에는 같다 비교만 돼요. 범위 조건은 COND를 써요."] },
+"NEW #( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["NEW 클래스( 파라미터 )", "객체를 만들고 참조를 돌려줘요. 생성자 파라미터를 넘겨요.", "DATA(lo) = NEW lcl_flight( iv_carrid = 'LH' )."],
+      ["NEW #( ... )", "왼쪽 참조 변수의 타입으로 만들어요.", "lo_flight = NEW #( 'LH' )."],
+      ["NEW 데이터타입( 값 )", "데이터를 만들고 데이터 참조를 돌려줘요.", "DATA(lr) = NEW i( 10 )."]
+    ]],
+    ["파라미터 모양 (묶음 2 보충)", [
+      ["NEW dtype( )", "초기값을 가진 익명 데이터 객체", ""],
+      ["NEW dtype( dobj )", "기본·구조체·테이블·참조 타입에 값 하나", "NEW i( 5 )"],
+      ["NEW struc_type( c1 = v1 c2 = v2 )", "구조체 컴포넌트별 값. BASE도 돼요.", ""],
+      ["NEW itab_type( ( ... ) ( ... ) )", "테이블 줄들. LINES OF, FOR도 돼요.", ""],
+      ["NEW class( p1 = a1 )", "인스턴스 생성자 파라미터로 객체를 만들어요.", ""]
+    ]]
+  ],
+  n: [
+    "# 는 왼쪽 타입을 알 수 있을 때만 써요.",
+    "NEW로 만든 결과를 같은 참조 변수에 대입하면, 식이 끝날 때까지 원래 참조를 식 안에서 쓸 수 있어요."
+  ],
+  src: [
+    "abennew_constructor_params_initial.htm",
+    "abennew_constructor_params_single.htm",
+    "abennew_constructor_params_struct.htm",
+    "abennew_constructor_params_itab.htm",
+    "abennew_constructor_params_lspc.htm",
+    "abennew_constructor_params_class.htm"
+  ]
+},
+"CONV #( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["CONV 타입( 값 )", "값을 그 타입으로 바꿔요.", "CONV string( gv_num )"],
+      ["CONV #( 값 )", "받는 자리(파라미터 등)의 타입으로 바꿔요.", "lo->set( CONV #( gv_text ) )."]
+    ]]
+  ],
+  n: [
+    "메서드 파라미터 타입이 맞지 않을 때 임시 변수 없이 쓰기 좋아요."
+  ],
+  src: [
+    "abenconv_constructor_inference.htm"
+  ]
+},
+"COND #( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["구성", [
+      ["WHEN 조건 THEN 값", "조건이 참이면 그 값이에요. 여러 번 쓸 수 있어요.", ""],
+      ["ELSE 값", "모두 거짓일 때 값이에요.", ""],
+      ["THEN THROW 예외( )", "값 대신 예외를 내요.", ""],
+      ["LET x = ... IN", "식 안의 임시 변수예요.", ""]
+    ]]
+  ],
+  n: [
+    "ELSE가 없고 모두 거짓이면 초기값이 돼요."
+  ]
+},
+"SWITCH #( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["구성", [
+      ["SWITCH 타입( 값 WHEN 후보 THEN 결과 ... ELSE 결과 )", "값에 따라 결과를 골라요.", ""],
+      ["THEN THROW 예외( )", "예외를 내요.", ""]
+    ]]
+  ],
+  n: [
+    "WHEN에는 같다 비교만 돼요. 범위 조건은 COND를 써요."
+  ]
+},
 "REDUCE #( )": { g: [["구성", [["INIT 변수 = 초기값", "누적할 변수를 정해요. 여러 개도 돼요.", "INIT sum = 0"], ["FOR 줄 IN itab [WHERE ( ... )]", "테이블을 돌아요.", ""], ["FOR i = 1 UNTIL|WHILE 조건", "조건 반복이에요.", ""], ["NEXT 변수 = 식", "회차마다 누적 값을 바꿔요.", "NEXT sum = sum + ls-seatsocc"]]]], n: ["결과는 INIT의 첫 번째 변수예요."] },
 "FILTER #( )": { g: [["모양", [["FILTER #( itab WHERE 필드 = 값 )", "조건에 맞는 줄만 남긴 테이블이에요.", ""], ["FILTER #( itab EXCEPT WHERE ... )", "조건에 맞는 줄을 뺀 테이블이에요.", ""], ["FILTER #( itab IN ftab WHERE a = b )", "다른 테이블에 있는 값으로 걸러요.", ""], ["USING KEY 키", "쓸 키를 정해요.", ""]]]], n: ["WHERE에 쓰는 필드는 정렬·해시 키(또는 보조 키)여야 해요. 아니면 VALUE #( FOR ... WHERE )를 써요."] },
-"FOR (테이블 반복 식)": { g: [["모양", [["FOR 줄 IN itab [INDEX INTO i] [WHERE ( 조건 )]", "테이블 줄마다 반복해요.", ""], ["FOR i = 시작 [THEN 식] UNTIL|WHILE 조건", "조건 반복이에요.", ""], ["FOR GROUPS g OF 줄 IN itab GROUP BY ...", "그룹마다 반복해요.", ""]]]], n: ["VALUE, REDUCE, NEW 안에서만 써요.", "WHERE 조건은 괄호로 감싸요."] },
-"REF #( )": { g: [["모양", [["REF #( 변수 )", "변수를 가리키는 데이터 참조예요.", ""], ["REF #( itab[ ... ] OPTIONAL )", "테이블 줄 참조예요. 못 찾으면 초기 참조예요.", ""]]]], n: [] },
+"FOR (테이블 반복 식)": {
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["FOR 줄 IN itab [INDEX INTO i] [WHERE ( 조건 )]", "테이블 줄마다 반복해요.", ""],
+      ["FOR i = 시작 [THEN 식] UNTIL|WHILE 조건", "조건 반복이에요.", ""],
+      ["FOR GROUPS g OF 줄 IN itab GROUP BY ...", "그룹마다 반복해요.", ""]
+    ]]
+  ],
+  n: [
+    "VALUE, REDUCE, NEW 안에서만 써요.",
+    "WHERE 조건은 괄호로 감싸요."
+  ],
+  src: [
+    "abenfor_in_itab.htm"
+  ]
+},
+"REF #( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["REF #( 변수 )", "변수를 가리키는 데이터 참조예요.", ""],
+      ["REF #( itab[ ... ] OPTIONAL )", "테이블 줄 참조예요. 못 찾으면 초기 참조예요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "CAST #( )": { g: [["모양", [["CAST 클래스( 참조 )", "참조를 하위 클래스(인터페이스) 타입으로 바꿔요.", "CAST cl_salv_column_table( lo_col )"]]]], n: ["타입이 맞지 않으면 CX_SY_MOVE_CAST_ERROR가 나요. ?= 연산자와 같은 일이에요."] },
 "EXACT #( )": { g: [["모양", [["EXACT 타입( 값 )", "값이 잃는 부분 없이 바뀔 때만 바꿔요.", ""]]]], n: ["잘림·반올림이 생기면 CX_SY_CONVERSION_ERROR 계열 예외가 나요."] },
-"xsdbool( ), boolc( )": { g: [["함수", [["xsdbool( 조건 )", "참이면 'X', 거짓이면 ' '(abap_bool과 호환)이에요.", ""], ["boolc( 조건 )", "참이면 'X', 거짓이면 ` `(string)이에요.", ""], ["boolx( bool = 조건 bit = n )", "비트 값으로 돌려줘요.", ""]]]], n: ["abap_bool 변수에 넣을 때는 xsdbool을 써요."] },
+"xsdbool( ), boolc( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["함수", [
+      ["xsdbool( 조건 )", "참이면 'X', 거짓이면 ' '(abap_bool과 호환)이에요.", ""],
+      ["boolc( 조건 )", "참이면 'X', 거짓이면 ` `(string)이에요.", ""],
+      ["boolx( bool = 조건 bit = n )", "비트 값으로 돌려줘요.", ""]
+    ]]
+  ],
+  n: [
+    "abap_bool 변수에 넣을 때는 xsdbool을 써요."
+  ],
+  src: [
+    "abenlogic_functions.htm"
+  ]
+},
 "GET LOCALE LANGUAGE": { g: [["옵션", [["GET LOCALE LANGUAGE 언어 COUNTRY 나라 MODIFIER 변형.", "현재 텍스트 환경 설정을 받아요.", ""]]]], n: [] },
 "INSERT TEXTPOOL": { g: [["옵션", [["INSERT TEXTPOOL 프로그램 FROM itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 저장해요.", ""]]]], n: ["보통은 텍스트 요소 화면에서 직접 고쳐요."] },
 "READ TEXTPOOL": {
@@ -5448,12 +5564,12 @@ gt_conn = VALUE #( BASE gt_conn ( carrid = 'UA' connid = '0941' ) ).`,
 
 V("NEW #( )",
 `DATA go_app TYPE REF TO lcl_app.
-CREATE OBJECT go_app EXPORTING iv_carr = p_carr.
+CREATE OBJECT go_app EXPORTING iv_carr = pa_carr.
 
 DATA gr_num TYPE REF TO i.
 CREATE DATA gr_num.
 gr_num->* = 10.`,
-`DATA(lo_app) = NEW lcl_app( iv_carr = p_carr ).
+`DATA(lo_app) = NEW lcl_app( iv_carr = pa_carr ).
 DATA(lr_num) = NEW i( 10 ).`,
 ["객체는 CREATE OBJECT, 데이터는 CREATE DATA로 따로 만들어요."],
 ["NEW 하나로 객체와 데이터를 모두 만들고 값까지 넣어요."],
@@ -5463,7 +5579,7 @@ V("CONV #( )",
 `DATA gv_text TYPE string.
 gv_text = gv_seats.
 go_app->show_text( gv_text ).`,
-`lo_app->show_text( CONV #( lv_seats ) ).`,
+`lo_app->show_text( CONV #( gv_seats ) ).`,
 ["타입이 다른 파라미터에 넘기려면 맞는 타입의 임시 변수를 만들어 옮겼어요."],
 ["CONV #( )가 그 자리에서 파라미터 타입으로 바꿔 줘요. 임시 변수가 필요 없어요."],
 "7.40 SP02부터");
@@ -5473,7 +5589,7 @@ V("CORRESPONDING #( )",
   MOVE-CORRESPONDING gs_flight TO gs_out.
   APPEND gs_out TO gt_out.
 ENDLOOP.`,
-`lt_out = CORRESPONDING #( lt_flight
+`gt_out = CORRESPONDING #( gt_flight
                           MAPPING ticket_price = price
                           EXCEPT seatsocc ).`,
 ["줄마다 MOVE-CORRESPONDING하고 APPEND해요."],
@@ -5488,9 +5604,9 @@ ELSEIF gs_flight-seatsocc = 0.
 ELSE.
   gv_status = '여유'.
 ENDIF.`,
-`DATA(lv_status) = COND string(
-  WHEN ls_flight-seatsocc >= ls_flight-seatsmax THEN '만석'
-  WHEN ls_flight-seatsocc = 0                  THEN '예약 없음'
+`DATA(gv_status) = COND string(
+  WHEN gs_flight-seatsocc >= gs_flight-seatsmax THEN '만석'
+  WHEN gs_flight-seatsocc = 0                  THEN '예약 없음'
   ELSE '여유' ).`,
 ["조건마다 같은 변수에 값을 넣어요."],
 ["값을 고르기만 할 때는 COND가 짧아요. 조건에 따라 여러 문장을 실행해야 하면 IF를 그대로 써요.", "ELSE가 없고 맞는 조건도 없으면 결과는 초기값이에요."],
@@ -5502,7 +5618,7 @@ V("SWITCH #( )",
   WHEN 'C'. gv_text = '비즈니스'.
   WHEN 'F'. gv_text = '퍼스트'.
 ENDCASE.`,
-`DATA(lv_text) = SWITCH string( lv_class
+`DATA(gv_text) = SWITCH string( gv_class
                    WHEN 'Y' THEN '이코노미'
                    WHEN 'C' THEN '비즈니스'
                    WHEN 'F' THEN '퍼스트' ).`,
@@ -5542,7 +5658,7 @@ V("FOR (테이블 반복 식)",
   gs_price-price  = gs_flight-price.
   APPEND gs_price TO gt_price.
 ENDLOOP.`,
-`lt_price = VALUE #( FOR ls IN lt_flight WHERE ( carrid = 'LH' )
+`gt_price = VALUE #( FOR ls IN gt_flight WHERE ( carrid = 'LH' )
                     ( connid = ls-connid price = ls-price ) ).`,
 ["LOOP로 돌며 새 테이블에 한 줄씩 넣어요."],
 ["VALUE #( FOR ... )로 새 테이블을 한 식에서 만들어요. WHERE 조건은 괄호로 감싸요."],
@@ -5552,7 +5668,7 @@ V("REF #( )",
 `DATA gr_flight TYPE REF TO sflight.
 GET REFERENCE OF gs_flight INTO gr_flight.
 go_app->show( gr_flight ).`,
-`lo_app->show( REF #( ls_flight ) ).`,
+`lo_app->show( REF #( gs_flight ) ).`,
 ["참조 변수를 만들고 GET REFERENCE OF로 넣은 뒤 넘겨요."],
 ["REF #( )로 그 자리에서 참조를 만들어 넘겨요."],
 "7.40 SP02부터");
@@ -5574,7 +5690,7 @@ V("xsdbool( ), boolc( )",
 ELSE.
   gv_free = ' '.
 ENDIF.`,
-`DATA(lv_free) = xsdbool( ls_flight-seatsocc < ls_flight-seatsmax ).`,
+`DATA(gv_free) = xsdbool( gs_flight-seatsocc < gs_flight-seatsmax ).`,
 ["조건 결과를 플래그로 넣으려면 IF로 'X'와 공백을 나눠 넣어요."],
 ["xsdbool( )은 조건이 참이면 abap_true, 거짓이면 abap_false를 돌려줘요. boolc( )는 결과가 string이라 비교할 때 헷갈려서 xsdbool( )을 권해요."],
 "7.40 SP08부터");

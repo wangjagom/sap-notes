@@ -5,7 +5,7 @@ D.push(
 ["메시지 저장 (T100, 메시지 클래스, 자리 표시자)", "abenabap_messages_storing.htm", "txt", 0, "메시지는 메시지 클래스(최대 20자)와 번호(3자리)로 구별하는 저장소 객체예요. SE91이나 ADT에서 만들고, 짧은 글은 언어별로 DB 테이블 T100에 저장돼요. 자리 표시자 &1~&4에 MESSAGE ... WITH로 값을 넣어요.", "\" 메시지 클래스 ZFLIGHT, 번호 001: '&1 &2 항공편이 없어요'\nMESSAGE e001(zflight) WITH ls_f-carrid ls_f-connid.\n\n\" 시스템 필드에 메시지 정보가 남아요\nDATA ls_msg TYPE symsg.\nls_msg = CORRESPONDING #( sy ).", ""],
 ["메시지 동작 (처리 환경별)", "abenabap_messages_types.htm", "txt", 0, "MESSAGE 기본형(RAISING, INTO 없이)으로 보낸 메시지가 어떻게 보이고 흐름이 어떻게 바뀌는지는 어디서 보냈는지에 따라 달라요. 다이얼로그(화면·셀렉션 화면·리스트), 배치 인풋, 백그라운드, 업데이트, RFC, ICF, APC, 데몬마다 규칙이 있어요.", "AT SELECTION-SCREEN.\n  IF p_carr IS INITIAL.\n    MESSAGE e010(zflight).   \" 셀렉션 화면으로 돌아가 다시 입력 (8번)\n  ENDIF.\n\nSTART-OF-SELECTION.\n  IF lt_flight IS INITIAL.\n    MESSAGE s011(zflight) DISPLAY LIKE 'E'.  \" 알리고 끝내기\n    RETURN.\n  ENDIF.", ""],
 ["언어 설정 (로그온 언어, 텍스트 환경 언어)","abenlanguage_settings.htm","txt",0,"프로그램의 언어 동작은 두 언어로 정해져요. 로그온 언어는 사용자 세션 동안 바뀌지 않고 화면·메시지·텍스트 풀의 언어예요. 텍스트 환경 언어는 내부 세션마다 있고 정렬 같은 언어 의존 동작을 정해요. 기본은 로그온 언어예요.","FINAL(gv_logon) = cl_abap_syst=>get_logon_language( ).\nFINAL(gv_text)  = cl_abap_syst=>get_language( ).   \" = sy-langu\nASSERT sy-langu = gv_text.                         \" sy-langu를 덮어쓰지 않았는지\n\nSET LOCALE LANGUAGE 'D'.        \" 독일어 기준으로 정렬\nSORT gt_names AS TEXT.\nSET LOCALE LANGUAGE space.      \" 로그온 언어로 되돌리기",""],
-["서식 설정 (숫자·날짜·시간 형식, T005X)", "abencountry.htm", "txt", 0, "숫자(소수점·천 단위 구분자), 날짜(구분자·순서), 시간(24시간·12시간) 출력 형식이에요. 내부 세션이 시작할 때 사용자 마스터 레코드(SU01 기본값)에서 정해지고, SET COUNTRY로 나라별 형식(T005X)으로 바꿀 수 있어요.", "DATA lv_amt TYPE p LENGTH 8 DECIMALS 2 VALUE '1234.56'.\ncl_demo_output=>display(\n  |{ lv_amt NUMBER = ENVIRONMENT }\\n| &&\n  |{ sy-datlo COUNTRY = 'DE ' }\\n| &&      \" 04.12.2026\n  |{ sy-datlo COUNTRY = 'US ' }| ).        \" 12/04/2026", ""]
+["서식 설정 (숫자·날짜·시간 형식, T005X)","abencountry.htm","txt",0,"숫자(소수점·천 단위 구분자), 날짜(구분자·순서), 시간(24시간·12시간) 출력 형식이에요. 내부 세션이 시작할 때 사용자 마스터 레코드(SU01 기본값)에서 정해지고, SET COUNTRY로 나라별 형식(T005X)으로 바꿀 수 있어요.","DATA gv_amt TYPE p LENGTH 8 DECIMALS 2 VALUE '1234.56'.\ncl_demo_output=>display(\n  |{ gv_amt NUMBER = ENVIRONMENT }\\n| &&\n  |{ sy-datlo COUNTRY = 'DE ' }\\n| &&      \" 04.12.2026\n  |{ sy-datlo COUNTRY = 'US ' }| ).        \" 12/04/2026",""]
 );
 
 Object.assign(DETAIL, {
@@ -394,145 +394,38 @@ Object.assign(DETAIL, {
   ]
 },
 "서식 설정 (숫자·날짜·시간 형식, T005X)": {
- "src": [
-  "abencountry_formats.htm",
-  "abennumber_formats.htm",
-  "abendate_formats.htm",
-  "abentime_formats.htm"
- ],
- "g": [
-  [
-   "숫자 형식 (XDEZP)",
-   [
-    [
-     "공백",
-     "소수점 \",\", 천 단위 \".\"",
-     "1.234,56"
-    ],
-    [
-     "X",
-     "소수점 \".\", 천 단위 \",\"",
-     "1,234.56"
-    ],
-    [
-     "Y",
-     "소수점 \",\", 천 단위 공백",
-     "1 234,56"
-    ]
-   ],
-   [
-    "값",
-    "구분자",
-    "예"
-   ]
+  lvl: "기본", pre: [],
+  g: [
+    ["숫자 형식 (XDEZP)", [
+      ["공백", "소수점 \",\", 천 단위 \".\"", "1.234,56"],
+      ["X", "소수점 \".\", 천 단위 \",\"", "1,234.56"],
+      ["Y", "소수점 \",\", 천 단위 공백", "1 234,56"]
+    ], ["값", "구분자", "예"]],
+    ["날짜 형식 (DATFM)", [
+      ["1", "dd.mm.yyyy", "04.12.2026"],
+      ["2", "mm/dd/yyyy", "12/04/2026"],
+      ["3", "mm-dd-yyyy", ""],
+      ["4 / 5 / 6", "yyyy.mm.dd / yyyy/mm/dd / yyyy-mm-dd", "2026-12-04"],
+      ["7 / 8 / 9", "일본 연호 ggyy.mm.dd 등. gg는 천황 연호 글자, yy는 재위 연도예요.", ""],
+      ["A / B", "이슬람력 yyyy/mm/dd 두 가지(나라별 계산 차이). 설정은 TISLCAL, I18N_MAINTAIN_TISLCAL", ""]
+    ], ["값", "형식", "예"]],
+    ["시간 형식 (TIMEFM)", [
+      ["공백", "24시간 hh:mm:ss (ISO-8601, 기본)", "14:30:00"],
+      ["1 / 2", "12시간(1~12) AM/PM, am/pm. 자정·정오는 12:00:00", "02:30:00 PM"],
+      ["3 / 4", "12시간(0~11) AM/PM, am/pm. 자정·정오는 00:00:00", ""]
+    ], ["값", "형식", "예"]]
   ],
-  [
-   "날짜 형식 (DATFM)",
-   [
-    [
-     "1",
-     "dd.mm.yyyy",
-     "04.12.2026"
-    ],
-    [
-     "2",
-     "mm/dd/yyyy",
-     "12/04/2026"
-    ],
-    [
-     "3",
-     "mm-dd-yyyy",
-     ""
-    ],
-    [
-     "4 / 5 / 6",
-     "yyyy.mm.dd / yyyy/mm/dd / yyyy-mm-dd",
-     "2026-12-04"
-    ],
-    [
-     "7 / 8 / 9",
-     "일본 연호 ggyy.mm.dd 등. gg는 천황 연호 글자, yy는 재위 연도예요.",
-     ""
-    ],
-    [
-     "A / B",
-     "이슬람력 yyyy/mm/dd 두 가지(나라별 계산 차이). 설정은 TISLCAL, I18N_MAINTAIN_TISLCAL",
-     ""
-    ],
-    [
-     "C",
-     "이란력(태양력) yyyy/mm/dd",
-     ""
-    ]
-   ],
-   [
-    "값",
-    "형식",
-    "예"
-   ]
+  n: [
+    "d, t 값은 내용과 상관없이 서식을 넣어요. 잘못된 값도 날짜·시간처럼 보여요. 12시간 형식에서 잘못된 값의 AM/PM은 정해지지 않아요.",
+    "화면 시간 필드는 24:00:00(240000)만 예외로 받아요. 12시간 형식에서는 24:00:00 PM으로 보여요. utclong 필드는 올바른 값만 화면에 보이고 넣을 수 있어요.",
+    "기간(시간 차)은 24시간 형식으로만 나타내요.",
+    "나머지 옵션과 주의는 [[서식 설정 (숫자·날짜·시간 형식, T005X), 세부]]에 모아 뒀어요."
   ],
-  [
-   "시간 형식 (TIMEFM)",
-   [
-    [
-     "공백",
-     "24시간 hh:mm:ss (ISO-8601, 기본)",
-     "14:30:00"
-    ],
-    [
-     "1 / 2",
-     "12시간(1~12) AM/PM, am/pm. 자정·정오는 12:00:00",
-     "02:30:00 PM"
-    ],
-    [
-     "3 / 4",
-     "12시간(0~11) AM/PM, am/pm. 자정·정오는 00:00:00",
-     ""
-    ]
-   ],
-   [
-    "값",
-    "형식",
-    "예"
-   ]
-  ],
-  [
-   "영향을 받는 곳",
-   [
-    [
-     "WRITE TO, WRITE",
-     "서식 있는 출력이에요.",
-     ""
-    ],
-    [
-     "문자열 템플릿",
-     "NUMBER, DATE, TIME, TIMESTAMP = ENVIRONMENT, 또는 COUNTRY = ...",
-     "|{ lv_d DATE = ENVIRONMENT }|"
-    ],
-    [
-     "화면(dynpro) 필드",
-     "사용자 마스터 기본값으로 서식을 정해요.",
-     ""
-    ],
-    [
-     "타임스탬프",
-     "날짜·시간 형식을 각 부분에, 소수점은 숫자 형식을 따라요.",
-     ""
-    ]
-   ],
-   [
-    "대상",
-    "설명",
-    "예"
-   ]
+  src: [
+    "abencountry_formats.htm",
+    "abennumber_formats.htm",
+    "abendate_formats.htm",
+    "abentime_formats.htm"
   ]
- ],
- "n": [
-  "d, t 값은 내용과 상관없이 서식을 넣어요. 잘못된 값도 날짜·시간처럼 보여요. 12시간 형식에서 잘못된 값의 AM/PM은 정해지지 않아요.",
-  "화면 시간 필드는 24:00:00(240000)만 예외로 받아요. 12시간 형식에서는 24:00:00 PM으로 보여요. utclong 필드는 올바른 값만 화면에 보이고 넣을 수 있어요.",
-  "기간(시간 차)은 24시간 형식으로만 나타내요.",
-  "사용자 기본값은 USR01의 DCPFM, DATFM, TIMEFM에 있어요. 나라 이름은 T005T에 있어요. 도우미 클래스는 CL_ABAP_DATFM, CL_ABAP_TIMEFM이에요.",
-  "나라 형식 바꾸기는 [[SET COUNTRY]]를 봐요."
- ]
 }
 });

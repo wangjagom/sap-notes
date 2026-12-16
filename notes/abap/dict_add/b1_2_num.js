@@ -1,24 +1,27 @@
 // ===== 원본 전체 묶음 1: 내부 데이터 처리 (2) 숫자 함수·숫자 클래스 =====
 D.push(
-["abs( ), sign( ), ceil( ), floor( ), trunc( ), frac( )","abennumerical_functions.htm","expr",0,"숫자 하나를 받아 절댓값, 부호, 올림, 내림, 정수 부분, 소수 부분을 돌려주는 내장 함수예요.","DATA lv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '-12.34'.\n\nDATA(lv_abs)   = abs( lv_p ).     \" 12.34\nDATA(lv_ceil)  = ceil( lv_p ).    \" -12.00\nDATA(lv_floor) = floor( lv_p ).   \" -13.00\nDATA(lv_trunc) = trunc( lv_p ).   \" -12.00\nDATA(lv_frac)  = frac( lv_p ).    \" -0.34",""],
+["abs( ), sign( ), ceil( ), floor( ), trunc( ), frac( )","abennumerical_functions.htm","expr",0,"숫자 하나를 받아 절댓값, 부호, 올림, 내림, 정수 부분, 소수 부분을 돌려주는 내장 함수예요.","DATA gv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '-12.34'.\n\nDATA(gv_abs)   = abs( gv_p ).     \" 12.34\nDATA(gv_ceil)  = ceil( gv_p ).    \" -12.00\nDATA(gv_floor) = floor( gv_p ).   \" -13.00\nDATA(gv_trunc) = trunc( gv_p ).   \" -12.00\nDATA(gv_frac)  = frac( gv_p ).    \" -0.34",""],
 ["ipow( )","abenpower_function.htm","expr",0,"거듭제곱을 계산해요. ** 연산자와 달리 계산 타입이 f로 바뀌지 않아서 결과가 더 정확하고 보통 더 빨라요.","DATA(lv_pow) = ipow( base = '1.2' exp = 2 ).   \" 1.44\nDATA(lv_kb)  = ipow( base = 2 exp = 10 ).      \" 1024",""],
 ["nmax( ), nmin( )","abennmax_nmin_functions.htm","expr",0,"숫자 2~9개 중에서 가장 큰 값 또는 가장 작은 값을 돌려줘요.","DATA(lv_max) = nmax( val1 = lv_a val2 = lv_b val3 = lv_c ).\nDATA(lv_min) = nmin( val1 = lv_price val2 = 1000 ).",""],
 ["sqrt( ), exp( ), log( ), sin( ) 등 부동 소수점 함수","abenfloating_point_functions.htm","expr",0,"제곱근, 지수, 로그, 삼각 함수 같은 수학 함수예요. 인수가 decfloat면 decfloat34로, 아니면 f로 계산해요.","DATA(lv_root) = sqrt( CONV decfloat34( 2 ) ).\nDATA(lv_ln)   = log( CONV decfloat34( 10 ) ).",""],
-["round( ), rescale( )","abendec_floating_point_functions.htm","expr",0,"10진 부동 소수점 값을 정한 소수 자리(dec)나 유효 자릿수(prec)로 반올림해요. rescale은 자리를 늘려 0을 붙일 수도 있어요. 결과 타입은 항상 decfloat34예요.","DATA(lv_r1) = round( val = '1234.56789' dec = 2 ).    \" 1234.57\nDATA(lv_r2) = round( val = '1234.56789' dec = -2 ).   \" 1.2E+3\nDATA(lv_r3) = round( val = '2.5' dec = 0\n                     mode = cl_abap_math=>round_half_even ).   \" 2\nDATA(lv_s)  = rescale( val = '1.5' dec = 3 ).          \" 1.500",""],
+["round( ), rescale( )","abendec_floating_point_functions.htm","expr",0,"10진 부동 소수점 값을 정한 소수 자리(dec)나 유효 자릿수(prec)로 반올림해요. rescale은 자리를 늘려 0을 붙일 수도 있어요. 결과 타입은 항상 decfloat34예요.","DATA(gv_r1) = round( val = '1234.56789' dec = 2 ).    \" 1234.57\nDATA(gv_r2) = round( val = '1234.56789' dec = -2 ).   \" 1.2E+3\nDATA(gv_r3) = round( val = '2.5' dec = 0\n                     mode = cl_abap_math=>round_half_even ).   \" 2\nDATA(gv_s)  = rescale( val = '1.5' dec = 3 ).          \" 1.500",""],
 ["CL_ABAP_MATH 등 숫자 시스템 클래스","abencl_abap_math.htm","expr",0,"숫자 타입의 최솟값·최댓값 상수, 반올림 방식 상수, 10진 부동 소수점 도우미, 큰 정수와 유리수 계산 클래스예요.","DATA(lv_max_i) = cl_abap_math=>max_int4.   \" 2147483647\n\n\" 글자 → decfloat34 (반올림 정보까지 받기)\ncl_abap_decfloat=>read_decfloat34(\n  EXPORTING string = `12.3456`\n  IMPORTING value  = DATA(lv_dec) ).",""],
 ["난수 (CL_ABAP_RANDOM)","abenrandom_number_class.htm","expr",0,"의사 난수(Mersenne Twister)를 만드는 시스템 클래스예요. 타입마다 전용 클래스가 있어요.","DATA(lo_rnd) = cl_abap_random_int=>create(\n                 seed = CONV i( sy-uzeit )\n                 min  = 1\n                 max  = 100 ).\nDATA(lv_dice) = lo_rnd->get_next( ).",""]
 );
 
 Object.assign(DETAIL, {
 "abs( ), sign( ), ceil( ), floor( ), trunc( ), frac( )": {
-  g: [["함수", [
-    ["abs( x )", "절댓값이에요.", "abs( -5 )  \" 5"],
-    ["sign( x )", "음수면 -1, 0이면 0, 양수면 1이에요.", "sign( -5 )  \" -1"],
-    ["ceil( x )", "x보다 작지 않은 가장 작은 정수예요(올림).", "ceil( '1.2' )  \" 2"],
-    ["floor( x )", "x보다 크지 않은 가장 큰 정수예요(내림).", "floor( '-1.2' )  \" -2"],
-    ["trunc( x )", "정수 부분이에요. 음수면 결과도 음수예요.", "trunc( '-1.7' )  \" -1"],
-    ["frac( x )", "소수 부분이에요. 음수면 결과도 음수예요.", "frac( '-1.7' )  \" -0.7"]
-  ], ["함수", "결과", "예"]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["함수", [
+      ["abs( x )", "절댓값이에요.", "abs( -5 )  \" 5"],
+      ["sign( x )", "음수면 -1, 0이면 0, 양수면 1이에요.", "sign( -5 )  \" -1"],
+      ["ceil( x )", "x보다 작지 않은 가장 작은 정수예요(올림).", "ceil( '1.2' )  \" 2"],
+      ["floor( x )", "x보다 크지 않은 가장 큰 정수예요(내림).", "floor( '-1.2' )  \" -2"],
+      ["trunc( x )", "정수 부분이에요. 음수면 결과도 음수예요.", "trunc( '-1.7' )  \" -1"],
+      ["frac( x )", "소수 부분이에요. 음수면 결과도 음수예요.", "frac( '-1.7' )  \" -0.7"]
+    ], ["함수", "결과", "예"]]
+  ],
   n: [
     "산술식 밖에서는 인수 타입이 결과 타입이 돼요. 산술식 안에서는 식 전체의 계산 타입으로 계산해요.",
     "인수가 숫자 타입이 아니면 d, t, x는 i로, c, n, string은 p로 바꿔서 계산해요. utclong은 쓸 수 없어요.",
@@ -61,6 +64,7 @@ Object.assign(DETAIL, {
   ]
 },
 "round( ), rescale( )": {
+  lvl: "기본", pre: [],
   g: [
     ["파라미터", [
       ["val = 값", "반올림할 값이에요. 먼저 decfloat34로 바꿔요.", ""],
@@ -74,8 +78,7 @@ Object.assign(DETAIL, {
       ["ROUND_HALF_EVEN", "딱 중간이면 끝자리가 짝수인 쪽으로 반올림해요.", "2.5 → 2, 3.5 → 4"],
       ["ROUND_UP", "항상 0에서 먼 쪽으로 올려요.", "2.1 → 3"],
       ["ROUND_DOWN", "항상 0 쪽으로 버려요.", "2.9 → 2"],
-      ["ROUND_CEILING", "항상 큰 값 쪽(양의 방향)으로 올려요.", "-2.1 → -2"],
-      ["ROUND_FLOOR", "항상 작은 값 쪽(음의 방향)으로 내려요.", "-2.1 → -3"]
+      ["ROUND_CEILING", "항상 큰 값 쪽(양의 방향)으로 올려요.", "-2.1 → -2"]
     ], ["상수", "방식", "예"]],
     ["round와 rescale 차이", [
       ["round", "자리를 줄일 수만 있어요. 이미 원하는 자리보다 짧으면 그대로 둬요.", "round( val = '1.5' dec = 3 )  \" 1.5"],
@@ -84,9 +87,12 @@ Object.assign(DETAIL, {
   ],
   n: [
     "dec와 prec 중 하나만 꼭 써요.",
-    "decfloat 값의 '스케일(scaling)'은 소수 자리 수예요. 1.50과 1.5는 값은 같지만 스케일이 2와 1로 달라요. 끝의 0을 지우려면 CL_ABAP_MATH=>NORMALIZE를 써요."
+    "decfloat 값의 '스케일(scaling)'은 소수 자리 수예요. 1.50과 1.5는 값은 같지만 스케일이 2와 1로 달라요. 끝의 0을 지우려면 CL_ABAP_MATH=>NORMALIZE를 써요.",
+    "나머지 옵션과 주의는 [[round( ), rescale( ), 세부]]에 모아 뒀어요."
   ],
-  chk: ["ROUND_FLOOR는 원문 표의 설명 문장이 ROUND_CEILING과 같게 적혀 있어요. 이름대로 음의 방향(작은 값 쪽) 반올림으로 정리했어요. 서버에서 한 번 확인해 봐요."]
+  chk: [
+    "ROUND_FLOOR는 원문 표의 설명 문장이 ROUND_CEILING과 같게 적혀 있어요. 이름대로 음의 방향(작은 값 쪽) 반올림으로 정리했어요. 서버에서 한 번 확인해 봐요."
+  ]
 },
 "CL_ABAP_MATH 등 숫자 시스템 클래스": {
   src: ["abenfloating_point_class.htm", "abencl_abap_decfloat_doc.htm", "abencl_abap_bigint_doc.htm", "abencl_abap_rational_doc.htm"],

@@ -6,7 +6,7 @@ D.push(
 ["space (공백 상수)","abenspace.htm","d",0,"프로그램 어디서나 쓸 수 있는 내장 상수예요. 타입 c, 길이 1이고 공백 한 글자를 담고 있어요. 이름 space는 다른 용도로 쓸 수 없어요.","DATA gv_flag TYPE c LENGTH 1.\n\nIF gv_flag = space.\n  gv_flag = 'X'.\nENDIF.",""],
 ["me (자기 참조)","abenme.htm","oo",0,"인스턴스 메서드 안에서 자동으로 쓸 수 있는 지역 참조 변수예요. 지금 메서드를 실행 중인 객체 자신을 가리켜요. 값을 바꿀 수 없는 상수처럼 다뤄요.","METHOD set_carrid.\n  me->mv_carrid = iv_carrid.   \" 속성과 파라미터 이름이 비슷할 때\n  lcl_log=>add( me ).          \" 자기 자신을 넘기기\nENDMETHOD.",""],
 ["내장 함수 문법·숨김","abenbuilt_in_functions_syntax.htm","expr",0,"내장 함수를 부르는 두 가지 모양(이름 없는 인수 하나, 이름 붙은 인수 여러 개)과, 같은 이름의 메서드가 있을 때 함수가 가려지는 규칙이에요.","DATA(lv_len) = strlen( lv_text ).                   \" 이름 없는 인수\nDATA(lv_sub) = substring( val = lv_text off = 2 len = 3 ).  \" 이름 있는 인수",""],
-["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA lt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nlt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(lv_s) = CONV string( 42 ).\nDATA(lv_t) = COND #( WHEN lines( lt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
+["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA gt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\ngt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(gv_s) = CONV string( 42 ).\nDATA(gv_t) = COND #( WHEN lines( gt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
 ["피연산자 위치 (읽기·쓰기)","abenoperands_data_objects.htm","asg",0,"문장에서 데이터 객체가 놓이는 자리는 값을 읽는 읽기 위치와 값을 바꾸는 쓰기 위치로 나뉘어요. 읽기 위치에는 리터럴·상수·식도 오지만, 쓰기 위치에는 바꿀 수 있는 데이터 객체만 와요.","DATA lv_text TYPE c LENGTH 10.\n\nlv_text = 'ABAP'.          \" 왼쪽: 쓰기 위치, 오른쪽: 읽기 위치\nlv_text+4(3) = '7.5'.      \" 오프셋/길이도 쓰기 위치에 올 수 있어요\nDATA(lv_up) = to_upper( lv_text ).  \" 함수는 읽기 위치",""],
 ["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","ls_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
 ["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA gv_date TYPE d VALUE '20261204'.\n\nDATA(gv_year)  = gv_date(4).      \" 2026\nDATA(gv_month) = gv_date+4(2).    \" 12\ngv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
@@ -126,21 +126,21 @@ Object.assign(DETAIL, {
   n: ["가려진 내장 함수를 클래스 안에서 쓰고 싶으면 메서드 이름을 바꾸는 수밖에 없어요. 그래서 메서드 이름을 strlen, lines 같은 내장 함수 이름으로 짓지 않아요."]
 },
 "생성자 연산자 개요 (NEW, VALUE, CONV ...)": {
-  g: [["연산자", [
-    ["NEW", "객체·익명 데이터 객체를 만들고 참조를 돌려줘요.", "NEW #( )"],
-    ["VALUE", "구조체·테이블 등의 값을 만들어요.", "VALUE #( )"],
-    ["CONV", "타입 변환", "CONV #( )"],
-    ["CORRESPONDING", "이름이 같은 컴포넌트끼리 옮긴 값", "CORRESPONDING #( )"],
-    ["CAST", "참조 다운캐스트", "CAST #( )"],
-    ["REF", "데이터 참조 얻기", "REF #( )"],
-    ["EXACT", "값 손실 없는 변환", "EXACT #( )"],
-    ["REDUCE", "반복해서 하나의 값으로 줄이기", "REDUCE #( )"],
-    ["FILTER", "테이블 줄 거르기", "FILTER #( )"],
-    ["COND / SWITCH", "조건에 따라 값 고르기", "COND #( )"]
-  ], ["연산자", "만드는 것", "더 보기"]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["연산자", [
+      ["NEW", "객체·익명 데이터 객체를 만들고 참조를 돌려줘요.", "NEW #( )"],
+      ["VALUE", "구조체·테이블 등의 값을 만들어요.", "VALUE #( )"],
+      ["CONV", "타입 변환", "CONV #( )"],
+      ["CORRESPONDING", "이름이 같은 컴포넌트끼리 옮긴 값", "CORRESPONDING #( )"],
+      ["CAST", "참조 다운캐스트", "CAST #( )"],
+      ["REF", "데이터 참조 얻기", "REF #( )"]
+    ], ["연산자", "만드는 것", "더 보기"]]
+  ],
   n: [
     "#로 타입을 추론할 수 없는 자리(예: 제네릭 파라미터)에서는 타입을 직접 적어야 해요.",
-    "생성자 식 안에서 LET으로 보조 변수를 선언할 수 있어요. [[LET ... IN (식 안 지역 선언)]] 참고."
+    "생성자 식 안에서 LET으로 보조 변수를 선언할 수 있어요. [[LET ... IN (식 안 지역 선언)]] 참고.",
+    "나머지 옵션과 주의는 [[생성자 연산자 개요 (NEW, VALUE, CONV ...), 세부]]에 모아 뒀어요."
   ]
 },
 "피연산자 위치 (읽기·쓰기)": {
