@@ -3,18 +3,14 @@
 D.push(
 ["운영체제 명령 실행 (SXPG, SM69)","abenabap_system_commands_appl_sxpg.htm","ext",0,"ABAP에서 AS 인스턴스 호스트(또는 다른 서버)의 운영체제 명령을 실행하는 유일한 권장 방법이에요. 관리자가 SM69에 '논리 명령 이름'으로 허용 명령을 등록해 두고, 함수 그룹 SXPG의 함수 모듈로 그 이름을 불러요.","DATA lt_out TYPE STANDARD TABLE OF btcxpm WITH EMPTY KEY.\n\nCALL FUNCTION 'SXPG_CALL_SYSTEM'\n  EXPORTING  commandname           = 'Z_LIST_EXPORT'\n             additional_parameters = '/usr/sap/trans'\n  TABLES     exec_protocol         = lt_out\n  EXCEPTIONS no_permission         = 1\n             command_not_found     = 2\n             OTHERS                = 3.","OPEN DATASET ... FILTER나 CALL 'SYSTEM'으로 운영체제 명령을 실행하지 않아요."],
 ["CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)","abenfrontend_services.htm","ext",0,"SAP GUI에서 대화로 실행되는 프로그램이 사용자 PC(프레젠테이션 서버)의 파일을 읽고 쓰고, 파일·폴더를 살피고, 운영체제 명령을 실행하게 해 주는 클래스예요.","DATA lv_gui TYPE c LENGTH 1.\nCALL FUNCTION 'GUI_IS_AVAILABLE'\n  IMPORTING return = lv_gui.\nIF lv_gui = abap_true.\n  cl_gui_frontend_services=>gui_download(\n    EXPORTING filename = `C:\\temp\\carriers.txt`\n    CHANGING  data_tab = lt_lines\n    EXCEPTIONS OTHERS  = 1 ).\n  cl_gui_frontend_services=>execute(\n    EXPORTING application = `notepad.exe`\n              parameter   = `C:\\temp\\carriers.txt`\n    EXCEPTIONS OTHERS     = 1 ).\nENDIF.","옛 함수 모듈 WS_UPLOAD, WS_DOWNLOAD, WS_EXECUTE 대신 이 클래스의 메서드를 써요."],
-["CL_SYSTEM_UUID (UUID 만들기·변환)","abencl_system_uuid.htm","ext",0,"16바이트 UUID를 만들고 여러 표기로 바꾸는 시스템 클래스예요. CREATE_... 메서드로 만들고 CONVERT_... 메서드로 표기를 서로 바꿔요. 메서드는 IF_SYSTEM_UUID 같은 인터페이스에 정의돼 있어요.","DATA(lo_uuid) = cl_uuid_factory=>create_system_uuid( ).\nTRY.\n    DATA(lv_x16) = lo_uuid->create_uuid_x16( ).\n    lo_uuid->convert_uuid_x16( EXPORTING uuid     = lv_x16\n                               IMPORTING uuid_c32 = DATA(lv_c32) ).\n  CATCH cx_uuid_error.\nENDTRY.",""],
+["CL_SYSTEM_UUID (UUID 만들기·변환)","abencl_system_uuid.htm","ext",0,"16바이트 UUID를 만들고 여러 표기로 바꾸는 시스템 클래스예요. CREATE_... 메서드로 만들고 CONVERT_... 메서드로 표기를 서로 바꿔요. 메서드는 IF_SYSTEM_UUID 같은 인터페이스에 정의돼 있어요.","DATA(lo_uuid) = cl_uuid_factory=>create_system_uuid( ).\nTRY.\n    DATA(gv_x16) = lo_uuid->create_uuid_x16( ).\n    lo_uuid->convert_uuid_x16( EXPORTING uuid     = gv_x16\n                               IMPORTING uuid_c32 = DATA(gv_c32) ).\n  CATCH cx_uuid_error.\nENDTRY.",""],
 ["CALL (시스템 함수 호출, 내부용)","abapcall-.htm","ext",1,"커널의 C 시스템 함수(sapactab.h에 등록된 것)를 부르는 SAP 내부용 문장이에요. 애플리케이션 프로그램에서는 쓰면 안 돼요.","\" 쓰지 않아요 (내부용)\n\" CALL 'C_SAPGPARAM' ID 'NAME' FIELD 'rdisp/myname' ID 'VALUE' FIELD lv_val.","커널 메서드, 외부 프로그램은 RFC(CALL FUNCTION ... DESTINATION), 운영체제 명령은 SXPG 함수 모듈을 써요."]
 );
 
 Object.assign(DETAIL, {
 "운영체제 명령 실행 (SXPG, SM69)": {
-  src: ["abenabap_system_commands.htm", "abenabap_system_commands_appl.htm", "abenabap_system_commands_appl_depr.htm", "abenabap_system_commands_pres.htm"],
-  p: [
-    "운영체제 명령은 예외적으로만 써요. ABAP 문장으로 할 수 없는 시스템·관리 기능이 필요할 때예요. 밖에서 받은 값을 명령에 넣으면 시스템 명령 주입(System Command Injection) 위험이 있어요.",
-    "SM69에서 플랫폼마다 다른 실제 명령을 논리 명령 이름에 연결해요. 모든 플랫폼 공통이면 운영체제를 ANYOS로 표시해요. 고정 파라미터를 미리 줄 수 있고, 호출할 때 파라미터를 더 줄 수 있어요. 호출하면 암묵적 권한 검사가 일어나고 사용자 정의 검사를 더할 수 있어요. SAP이 준 이름은 유형 SAP, 고객이 만든 이름은 유형 KUNDE예요. SM49에서 목록을 보고 실행해 볼 수 있어요.",
-    "프레젠테이션 서버(사용자 PC)의 명령은 [[CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)]]의 EXECUTE로 실행해요. 대화 처리이고 SAP GUI에서 돌 때만 돼요. 옛 함수 모듈 WS_EXECUTE를 대신해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["운영체제 명령은 예외적으로만 써요. ABAP 문장으로 할 수 없는 시스템·관리 기능이 필요할 때예요. 밖에서 받은 값을 명령에 넣으면 시스템 명령 주입(System Command Injection) 위험이 있어요.", "SM69에서 플랫폼마다 다른 실제 명령을 논리 명령 이름에 연결해요. 모든 플랫폼 공통이면 운영체제를 ANYOS로 표시해요. 고정 파라미터를 미리 줄 수 있고, 호출할 때 파라미터를 더 줄 수 있어요. 호출하면 암묵적 권한 검사가 일어나고 사용자 정의 검사를 더할 수 있어요. SAP이 준 이름은 유형 SAP, 고객이 만든 이름은 유형 KUNDE예요. SM49에서 목록을 보고 실행해 볼 수 있어요.", "프레젠테이션 서버(사용자 PC)의 명령은 [[CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)]]의 EXECUTE로 실행해요. 대화 처리이고 SAP GUI에서 돌 때만 돼요. 옛 함수 모듈 WS_EXECUTE를 대신해요."],
   g: [
     ["SXPG 함수 모듈 (원격 호출도 가능)", [
       ["SXPG_CALL_SYSTEM", "지금 AS 인스턴스 호스트에서 실행해요.", ""],
@@ -31,9 +27,18 @@ Object.assign(DETAIL, {
     "CALL 'SYSTEM'을 끄기 전에 그것을 쓰는 프로그램을 모두 SXPG로 바꿔야 해요. SXPG로 거의 모든 요구를 처리할 수 있어요.",
     "예제의 파라미터 이름(commandname, additional_parameters, exec_protocol)과 예외 이름은 원문 예제를 그대로 옮기지 않고 함수 모듈 인터페이스를 보고 정한 것이에요. 실제 시그니처는 SE37에서 확인해요."
   ],
-  chk: ["SXPG_CALL_SYSTEM의 파라미터·예외 이름을 SE37에서 확인해요."]
+  chk: [
+    "SXPG_CALL_SYSTEM의 파라미터·예외 이름을 SE37에서 확인해요."
+  ],
+  src: [
+    "abenabap_system_commands.htm",
+    "abenabap_system_commands_appl.htm",
+    "abenabap_system_commands_appl_depr.htm",
+    "abenabap_system_commands_pres.htm"
+  ]
 },
 "CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)": {
+  lvl: "심화", pre: ["OPEN DATASET"],
   g: [
     ["주요 메서드", [
       ["GUI_UPLOAD / GUI_DOWNLOAD", "PC 파일을 읽고 써요.", ""],
@@ -49,6 +54,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_SYSTEM_UUID (UUID 만들기·변환)": {
+  lvl: "심화", pre: ["UUID( ) (SQL)"],
   g: [
     ["UUID 표기 (모두 16바이트 UUID)", [
       ["x16", "16바이트 바이트형", "CREATE_UUID_X16"],
@@ -63,7 +69,9 @@ Object.assign(DETAIL, {
     "ABAP SQL에서는 [[UUID( ) (SQL)]]로 UUID를 만들 수 있어요.",
     "CL_DEMO_UUIDS 예제 클래스로 만들고 바꾸는 결과를 볼 수 있어요."
   ],
-  chk: ["CREATE_UUID_C22, CREATE_UUID_C26, CREATE_UUID_C32 메서드 이름은 원문 설명(CREATE_...)으로 미루어 적었어요. IF_SYSTEM_UUID에서 확인해요."]
+  chk: [
+    "CREATE_UUID_C22, CREATE_UUID_C26, CREATE_UUID_C32 메서드 이름은 원문 설명(CREATE_...)으로 미루어 적었어요. IF_SYSTEM_UUID에서 확인해요."
+  ]
 },
 "CALL (시스템 함수 호출, 내부용)": {
   src: ["abendata_communication_internal.htm"],

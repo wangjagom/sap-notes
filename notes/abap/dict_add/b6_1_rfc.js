@@ -7,7 +7,7 @@ D.push(
 ["RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)","abenrfc_exception.htm","ext",0,"원격 함수 모듈의 인터페이스에는 클래식 예외만 쓸 수 있어요. 여기에 RFC 인터페이스가 미리 정한 예외 SYSTEM_FAILURE, COMMUNICATION_FAILURE, (pRFC만) RESOURCE_FAILURE가 더해져요. 모두 처리하는 것이 강력히 권장돼요.","DATA lv_msg TYPE c LENGTH 255.\n\nCALL FUNCTION 'Z_RFC_GET_CARRIER'\n  DESTINATION 'Z_TARGET_SYS'\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING es_carr   = ls_carr\n  EXCEPTIONS not_found             = 1\n             system_failure        = 2 MESSAGE lv_msg\n             communication_failure = 3 MESSAGE lv_msg\n             OTHERS                = 4.\nIF sy-subrc >= 2.\n  \" lv_msg: 덤프 첫 줄이나 메시지 짧은 텍스트\nENDIF.",""],
 ["CALL FUNCTION DESTINATION","abapcall_function_destination.htm","ext",0,"원격 가능(Remote-Enabled) 함수 모듈을 동기 RFC(sRFC)로 불러요. 원격 함수가 끝나야 다음 문장으로 넘어가요.","DATA lv_dest TYPE rfcdest VALUE 'Z_TARGET_SYS'.\nDATA lv_msg  TYPE c LENGTH 200.\n\nCALL FUNCTION 'Z_RFC_GET_FLIGHTS'\n  DESTINATION lv_dest\n  EXPORTING  iv_carrid = 'LH'\n  IMPORTING  ev_count  = DATA(lv_count)\n  TABLES     et_flight = lt_flight\n  EXCEPTIONS system_failure        = 1 MESSAGE lv_msg\n             communication_failure = 2 MESSAGE lv_msg\n             OTHERS                = 3.","인라인 선언 IMPORTING ... = DATA( )은 RFC에서도 쓸 수 있지만, 타입은 원격 함수 정의가 아니라 정적 검사로 정해지니 명시 타입이 안전해요."],
 ["CALL FUNCTION STARTING NEW TASK","abapcall_function_starting.htm","ext",0,"원격 가능 함수 모듈을 비동기 RFC(aRFC)로 불러요. 원격 함수가 시작되기만 하면 바로 다음 문장으로 넘어가고, 결과는 콜백 메서드(또는 서브루틴)에서 RECEIVE로 받아요. IN GROUP을 붙이면 여러 AS 인스턴스로 나눠 돌리는 병렬 RFC(pRFC)가 돼요.","CLASS lcl_par DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_done TYPE i.\n    METHODS on_end IMPORTING p_task TYPE clike.\nENDCLASS.\nCLASS lcl_par IMPLEMENTATION.\n  METHOD on_end.\n    RECEIVE RESULTS FROM FUNCTION 'Z_RFC_GET_FLIGHTS'\n      IMPORTING ev_count = DATA(lv_count)\n      EXCEPTIONS OTHERS = 1.\n    mv_done += 1.\n  ENDMETHOD.\nENDCLASS.\n\nDATA(lo_par) = NEW lcl_par( ).\nCALL FUNCTION 'Z_RFC_GET_FLIGHTS'\n  STARTING NEW TASK 'T1'\n  DESTINATION IN GROUP DEFAULT\n  CALLING lo_par->on_end ON END OF TASK\n  EXPORTING iv_carrid = 'LH'\n  EXCEPTIONS resource_failure = 1\n             OTHERS           = 2.\nWAIT FOR ASYNCHRONOUS TASKS UNTIL lo_par->mv_done >= 1 UP TO 10 SECONDS.",""],
-["WAIT FOR ASYNCHRONOUS TASKS","abapwait_arfc.htm","ext",0,"비동기 RFC를 보낸 뒤, 조건(log_exp)이 참이 될 때까지 콜백 루틴이 실행되기를 기다려요. 기다리는 동안 Work Process가 바뀌고 DB 커밋이 일어나요.","WAIT FOR ASYNCHRONOUS TASKS\n     UNTIL lo_par->mv_done = lines( lt_task )\n     UP TO 30 SECONDS.\nCASE sy-subrc.\n  WHEN 0. \" 조건 참\n  WHEN 4. \" 기다릴 콜백이 없는데 조건 거짓\n  WHEN 8. \" 시간 초과\nENDCASE.","FOR ASYNCHRONOUS TASKS 없이 쓰는 옛 짧은 형태(WAIT UNTIL ...)는 쓰지 않아요."],
+["WAIT FOR ASYNCHRONOUS TASKS","abapwait_arfc.htm","ext",0,"비동기 RFC를 보낸 뒤, 조건(log_exp)이 참이 될 때까지 콜백 루틴이 실행되기를 기다려요. 기다리는 동안 Work Process가 바뀌고 DB 커밋이 일어나요.","WAIT FOR ASYNCHRONOUS TASKS\n     UNTIL lo_par->mv_done = lines( gt_task )\n     UP TO 30 SECONDS.\nCASE sy-subrc.\n  WHEN 0. \" 조건 참\n  WHEN 4. \" 기다릴 콜백이 없는데 조건 거짓\n  WHEN 8. \" 시간 초과\nENDCASE.","FOR ASYNCHRONOUS TASKS 없이 쓰는 옛 짧은 형태(WAIT UNTIL ...)는 쓰지 않아요."],
 ["CALL FUNCTION IN BACKGROUND UNIT","abapcall_function_background_unit.htm","ext",0,"원격 가능 함수 모듈을 bgRFC(Background RFC)로 등록해요. 실행 정보(Destination, 트랜잭션/큐 방식, 큐 이름)는 IF_BGRFC_UNIT을 구현한 unit 객체에 담겨 있고, COMMIT WORK 뒤에 정확히 한 번 실행돼요.","DATA(lo_dest) = cl_bgrfc_destination_outbound=>create( 'Z_BGRFC_DEST' ).\nDATA(lo_unit) = lo_dest->create_trfc_unit( ).\n\nCALL FUNCTION 'Z_RFC_POST_BOOKING'\n  IN BACKGROUND UNIT lo_unit\n  EXPORTING is_book = ls_book.\n\nCOMMIT WORK.   \" 이때 unit이 실행 대기열로 넘어가요","옛 tRFC(CALL FUNCTION ... IN BACKGROUND TASK)를 대신해요."]
 );
 
@@ -103,7 +103,7 @@ Object.assign(DETAIL, {
   ]
 },
 "RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)": {
-  src: ["abenrfc_system_fields.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["미리 정의된 RFC 예외", [
       ["SYSTEM_FAILURE", "원격 함수 실행 중 오류예요. 실행 오류, A·E·X 메시지, 원격 쪽에서 난 클래스 기반 예외(전달되지 않고 이걸로 바뀜)가 원인이에요.", "system_failure = 1 MESSAGE lv_msg"],
@@ -117,15 +117,14 @@ Object.assign(DETAIL, {
     "원격 함수가 클래스 기반 예외(실제로는 CX_NO_CHECK 계열, 특히 CX_SY_NO_HANDLER)를 일으키면 전달되지 않고 SYSTEM_FAILURE가 돼요.",
     "EXCEPTIONS 뒤 error_message는 RFC에서 무시돼요.",
     "미리 정의된 예외를 모두 처리해 두면 앞으로 클래스 기반 예외로 바뀔 때 호환 문제를 줄일 수 있다고 원문이 권장해요."
+  ],
+  src: [
+    "abenrfc_system_fields.htm"
   ]
 },
 "CALL FUNCTION DESTINATION": {
-  src: ["abapcall_function_destination-.htm", "abapcall_function_destination_para.htm", "abapcall_function_destination_int.htm"],
-  p: [
-    "func와 dest는 글자형 데이터 객체예요. 파라미터 목록은 일반 [[CALL FUNCTION]]과 같은 모양(EXPORTING, IMPORTING, TABLES, CHANGING, EXCEPTIONS 또는 PARAMETER-TABLE, EXCEPTION-TABLE)이지만 RFC라서 다른 점이 있어요.",
-    "RFC에서는 형식 파라미터 이름이 틀려도 무시되고, 타이핑을 검사하지 않아요. 실제 파라미터 값은 원격 함수에서 가능하면 형식 파라미터 타입으로 바뀌어요. 모든 형식 파라미터는 선택 파라미터처럼 다뤄져서, 값을 안 넘긴 입력 파라미터는 초기값이나 정의된 기본값을 가져요.",
-    "원격 가능 함수를 RFC 없이 부르면 일반 함수 호출처럼 동작하고, 틀린 파라미터는 예외를 일으켜요. 확장 프로그램 검사(SLIN)가 가능한 한 파라미터 오류를 알려 줘요."
-  ],
+  lvl: "심화", pre: ["RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)", "CALL FUNCTION"],
+  p: ["func와 dest는 글자형 데이터 객체예요. 파라미터 목록은 일반 [[CALL FUNCTION]]과 같은 모양(EXPORTING, IMPORTING, TABLES, CHANGING, EXCEPTIONS 또는 PARAMETER-TABLE, EXCEPTION-TABLE)이지만 RFC라서 다른 점이 있어요.", "RFC에서는 형식 파라미터 이름이 틀려도 무시되고, 타이핑을 검사하지 않아요. 실제 파라미터 값은 원격 함수에서 가능하면 형식 파라미터 타입으로 바뀌어요. 모든 형식 파라미터는 선택 파라미터처럼 다뤄져서, 값을 안 넘긴 입력 파라미터는 초기값이나 정의된 기본값을 가져요.", "원격 가능 함수를 RFC 없이 부르면 일반 함수 호출처럼 동작하고, 틀린 파라미터는 예외를 일으켜요. 확장 프로그램 검사(SLIN)가 가능한 한 파라미터 오류를 알려 줘요."],
   g: [
     ["파라미터 목록 (sRFC)", [
       ["EXPORTING / IMPORTING / CHANGING", "글자형은 실제·형식 파라미터 길이가 달라도 돼요(짧으면 공백 채움, 길면 잘림). 참조 변수는 넘길 수 없지만 deep 줄 타입 테이블, 구조체, string은 돼요. 키가 중복되는 줄의 순서는 유지되지 않아요.", "EXPORTING iv_carrid = 'LH'"],
@@ -141,28 +140,24 @@ Object.assign(DETAIL, {
       ["CALL_FUNCTION_SIGNON_REJECTED", "로그온 실패: 1 비밀번호·사용자 틀림, 2 잠김, 3 시도 초과, 4 권한 버퍼 오류, 5 외부 사용자 검사 없음, 6 잘못된 사용자 유형, 7 유효 기간 지남.", ""],
       ["CALL_FUNCTION_SINGLE_LOGIN_REJ", "신뢰 시스템 로그온 거부: 0 보안 ID 로그온 정보 틀림, 1 신뢰 시스템 아님, 2 S_RFCACL 권한 없음 또는 DDIC·SAP* 사용, 3 로그온 타임스탬프 무효.", ""],
       ["CALL_FUNCTION_NO_AUTH, RFC_NO_AUTHORITY", "RFC 권한이 없어요.", ""],
-      ["CALL_FUNCTION_BACK_REJECTED", "지금 시스템에서 BACK이 허용되지 않아요.", ""],
-      ["CALL_FUNCTION_TASK_IN_USE, CALL_FUNCTION_TASK_YET_OPEN", "(aRFC) 작업 이름이 이미 쓰이고 있거나 열려 있어요.", ""],
-      ["CALL_FUNCTION_ILLEGAL_LEAVE", "RFC 서버에서 허용되지 않는 LEAVE를 실행했어요.", ""],
-      ["CALL_FUNCTION_CONFLICT_TAB_TYP, CALL_FUNCTION_UC_STRUCT", "테이블·구조체 전달 때 타입이 충돌했어요.", ""],
-      ["CALL_FUNCTION_DEST_TYPE, CALL_FUNCTION_DESTINATION_NO_T", "Destination 유형이 허용되지 않거나, aRFC에 연결 유형(I 내부, 3 AS ABAP)이 없어요.", ""]
+      ["CALL_FUNCTION_BACK_REJECTED", "지금 시스템에서 BACK이 허용되지 않아요.", ""]
     ], ["실행 오류", "원인", "예"]]
   ],
   n: [
     "sRFC는 호출 쪽에서 DB 커밋을 일으켜요. 업데이트(UPDATE TASK) 처리 중에는 커밋하지 않고, 업데이트 중 sRFC도 금지되지 않아요.",
     "함수 이름을 밖에서 받아 동적으로 쓰면 보안 위험이에요. CL_ABAP_DYN_PRG 등으로 꼭 검사해요.",
     "TABLES는 지금 basXML이 아닐 때 성능이 좋아서 남아 있어요. 성능이 아주 중요한 RFM이 아니면 basXML과 일반 파라미터를 권장해요.",
-    "클래스 기반 예외 처리는 지금 릴리스의 RFC에서 쓸 수 없어요. 예외는 [[RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)]]를 봐요."
+    "나머지 옵션과 주의는 [[CALL FUNCTION DESTINATION, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapcall_function_destination-.htm",
+    "abapcall_function_destination_para.htm",
+    "abapcall_function_destination_int.htm"
   ]
 },
 "CALL FUNCTION STARTING NEW TASK": {
-  src: ["abapcall_function_starting_para.htm", "abenapp_server_resources.htm"],
-  p: [
-    "task에는 최대 32자리의 작업 ID를 글자로 줘요. 작업 ID는 콜백 루틴에 넘어가서 어느 호출의 결과인지 알려 줘요. 작업 ID 하나가 RFC 연결 하나, RFC 세션 하나예요. 매번 달라야 하는 것은 아니지만 다르게 주면 구별하기 쉬워요.",
-    "Destination을 안 쓰고 콜백의 RECEIVE ... KEEPING TASK로 정해지지도 않았으면 NONE이 쓰여요. aRFC는 외부 시스템이나 다른 언어 프로그램과는 통신할 수 없어요. sRFC와 달리 dest에 빈 값을 줄 수 없어요.",
-    "같은 작업 ID와 Destination으로 다시 부를 때 같은 RFC 세션(같은 함수 그룹 전역 데이터)을 쓰는 것은 콜백을 지정했고 그 안에서 [[RECEIVE]] ... KEEPING TASK를 썼을 때뿐이에요. 그 밖에는 호출 뒤 연결을 바로 닫고, 다음 호출은 새 세션을 열어요. 콜백을 지정했다면 그 콜백이 끝나기 전에 같은 작업 ID·Destination으로 다시 부르면 예외가 나요.",
-    "콜백 루틴은 원격 함수가 끝난 뒤, 호출 프로그램이 아직 그 내부 세션에 있을 때 다음 Work Process 전환(roll-in) 때 실행돼요. 프로그램이 끝났거나 호출 스택 아래에 있으면 실행되지 않아요. 여러 콜백의 실행 순서는 정해져 있지 않아요. 결과가 필요하면 [[WAIT FOR ASYNCHRONOUS TASKS]]로 명시적으로 기다리는 것이 권장돼요."
-  ],
+  lvl: "심화", pre: ["RECEIVE"],
+  p: ["task에는 최대 32자리의 작업 ID를 글자로 줘요. 작업 ID는 콜백 루틴에 넘어가서 어느 호출의 결과인지 알려 줘요. 작업 ID 하나가 RFC 연결 하나, RFC 세션 하나예요. 매번 달라야 하는 것은 아니지만 다르게 주면 구별하기 쉬워요.", "Destination을 안 쓰고 콜백의 RECEIVE ... KEEPING TASK로 정해지지도 않았으면 NONE이 쓰여요. aRFC는 외부 시스템이나 다른 언어 프로그램과는 통신할 수 없어요. sRFC와 달리 dest에 빈 값을 줄 수 없어요.", "같은 작업 ID와 Destination으로 다시 부를 때 같은 RFC 세션(같은 함수 그룹 전역 데이터)을 쓰는 것은 콜백을 지정했고 그 안에서 [[RECEIVE]] ... KEEPING TASK를 썼을 때뿐이에요. 그 밖에는 호출 뒤 연결을 바로 닫고, 다음 호출은 새 세션을 열어요. 콜백을 지정했다면 그 콜백이 끝나기 전에 같은 작업 ID·Destination으로 다시 부르면 예외가 나요.", "콜백 루틴은 원격 함수가 끝난 뒤, 호출 프로그램이 아직 그 내부 세션에 있을 때 다음 Work Process 전환(roll-in) 때 실행돼요. 프로그램이 끝났거나 호출 스택 아래에 있으면 실행되지 않아요. 여러 콜백의 실행 순서는 정해져 있지 않아요. 결과가 필요하면 [[WAIT FOR ASYNCHRONOUS TASKS]]로 명시적으로 기다리는 것이 권장돼요."],
   g: [
     ["추가 문법", [
       ["DESTINATION dest", "Destination 하나로 보내요.", "DESTINATION 'Z_TARGET_SYS'"],
@@ -176,25 +171,21 @@ Object.assign(DETAIL, {
       ["TABLES / CHANGING", "값을 넘기기만 하고 결과는 여기서 받지 않아요.", ""],
       ["IMPORTING", "쓸 수 없어요. 결과는 콜백에서 RECEIVE의 IMPORTING·TABLES·CHANGING으로 받아요.", ""],
       ["EXCEPTIONS ... resource_failure = n", "pRFC에서 자원이 없을 때예요. MESSAGE를 붙일 수 없어요. system_failure, communication_failure도 쓸 수 있어요.", ""]
-    ]],
-    ["pRFC 자원 기준 (만족하지 않으면 RESOURCE_FAILURE)", [
-      ["사용 가능한 Dialog Work Process", "기본 1개. 예약분이 있어서 실제로는 그보다 더 많이 비어 있어야 해요.", ""],
-      ["한 사용자가 쓰는 Dialog WP 비율", "75%. rdisp/rfc_max_own_used_wp", ""],
-      ["Dialog 대기열의 대기 요청 비율", "5%. rdisp/rfc_max_queue", ""],
-      ["시스템 로그온 비율", "90%. rdisp/rfc_max_login", ""],
-      ["자기 로그온 비율", "25%. rdisp/rfc_max_own_login", ""],
-      ["통신 항목 사용 비율", "90%. rdisp/rfc_max_comm_entries", ""]
-    ], ["기준", "기본값·프로필 파라미터", "예"]]
+    ]]
   ],
   n: [
     "콜백 안에서는 루틴을 끊거나 암묵적 DB 커밋을 일으키는 문장을 쓸 수 없고, 리스트 출력 문장은 실행되지 않아요. 클래스 기반 예외는 콜백 안에서만 처리할 수 있어요(RAISING으로 내보내면 문법 경고).",
     "콜백에 RECEIVE가 없으면 KEEPING TASK를 쓴 것처럼 연결이 남아요. 프로그래밍 오류로 봐야 해요.",
     "pRFC 서버 그룹의 인스턴스는 Dialog WP가 최소 3개, 그중 1개는 비어 있어야 해요. DEFAULT보다 명시적인 서버 그룹이 안전해요. 함수 그룹 SPBT에 병렬 처리 도우미 함수가 있어요.",
-    "aRFC는 호출 쪽에서 DB 커밋을 일으켜요(업데이트 중 제외). 여러 번 부른 함수의 실행 순서는 보장되지 않아요.",
-    "Destination 없는 aRFC의 로그온 언어는 텍스트 환경 언어예요([[SET LOCALE LANGUAGE]] 영향)."
+    "나머지 옵션과 주의는 [[CALL FUNCTION STARTING NEW TASK, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapcall_function_starting_para.htm",
+    "abenapp_server_resources.htm"
   ]
 },
 "WAIT FOR ASYNCHRONOUS TASKS": {
+  lvl: "심화", pre: ["WAIT"],
   order: "WAIT FOR ASYNCHRONOUS TASKS [MESSAGING CHANNELS] [PUSH CHANNELS] UNTIL log_exp [UP TO sec SECONDS]",
   g: [
     ["동작", [
@@ -218,17 +209,12 @@ Object.assign(DETAIL, {
     "WAIT가 프로그램을 멈추면 Work Process가 바뀌고 DB 커밋이 일어나요(업데이트 중 제외). 그래서 DB 커서를 여닫는 SQL 문장 사이에서 쓰면 안 돼요.",
     "기다리는 동안 그때까지 등록된 콜백이 모두 실행돼요. 조건 안의 함수형 메서드 호출은 다시 검사할 때마다 다시 실행돼요.",
     "UP TO로 기다림을 끝내도 남은 콜백이 취소되는 것은 아니에요. 나중에 Work Process가 바뀌면 실행될 수 있어요. 프로그램이 끝날 때까지 끝나지 않은 함수의 콜백만 실행되지 않아요.",
-    "sec가 음수면 WAIT_ILLEGAL_TIME_LIMIT 실행 오류가 나요.",
-    "주제가 같은 WAIT UP TO(그냥 시간 기다리기)는 [[WAIT]]를 봐요."
+    "나머지 옵션과 주의는 [[WAIT FOR ASYNCHRONOUS TASKS, 세부]]에 모아 뒀어요."
   ]
 },
 "CALL FUNCTION IN BACKGROUND UNIT": {
-  src: ["abapcall_function_background_para.htm"],
-  p: [
-    "oref는 IF_BGRFC_UNIT을 구현한 클래스의 객체를 가리켜야 해요. 이 객체에 Destination, 트랜잭션(정확히 한 번) 방식인지 큐(정확히 한 번 + 순서) 방식인지, 큐 이름이 들어 있어요.",
-    "같은 unit 객체로 여러 번 부르면 모든 함수가 한 unit으로 함께 실행돼요. 서로 다른 unit 객체를 한 내부 세션에서 여러 개 쓰면 병렬 처리가 돼요. 큐나 Destination 이름이 다르면 병렬, 같으면 같은 큐에서 차례로 실행돼요.",
-    "bgPF(Background Processing Framework)는 bgRFC를 감싸서 오래 걸리는 메서드를 비동기로 돌리게 해 줘요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["oref는 IF_BGRFC_UNIT을 구현한 클래스의 객체를 가리켜야 해요. 이 객체에 Destination, 트랜잭션(정확히 한 번) 방식인지 큐(정확히 한 번 + 순서) 방식인지, 큐 이름이 들어 있어요.", "같은 unit 객체로 여러 번 부르면 모든 함수가 한 unit으로 함께 실행돼요. 서로 다른 unit 객체를 한 내부 세션에서 여러 개 쓰면 병렬 처리가 돼요. 큐나 Destination 이름이 다르면 병렬, 같으면 같은 큐에서 차례로 실행돼요.", "bgPF(Background Processing Framework)는 bgRFC를 감싸서 오래 걸리는 메서드를 비동기로 돌리게 해 줘요."],
   g: [
     ["파라미터 목록", [
       ["EXPORTING", "값을 넘겨요.", "EXPORTING is_book = ls_book"],
@@ -246,6 +232,11 @@ Object.assign(DETAIL, {
     "다이얼로그 모듈 안에서 등록하고 거기서 COMMIT WORK로 시작하지 않은 bgRFC는 호출한 쪽의 COMMIT WORK로도 시작되지 않아요.",
     "bgRFC 이전에는 IN BACKGROUND TASK ... AS SEPARATE UNIT으로만 병렬 처리가 됐어요. 지금은 여러 unit 객체를 쓰면 돼요."
   ],
-  chk: ["예제의 CL_BGRFC_DESTINATION_OUTBOUND=>CREATE, CREATE_TRFC_UNIT 이름은 원문 이 페이지에 없어요. 서버(SE24)에서 확인해요."]
+  chk: [
+    "예제의 CL_BGRFC_DESTINATION_OUTBOUND=>CREATE, CREATE_TRFC_UNIT 이름은 원문 이 페이지에 없어요. 서버(SE24)에서 확인해요."
+  ],
+  src: [
+    "abapcall_function_background_para.htm"
+  ]
 }
 });

@@ -3363,15 +3363,27 @@ Object.assign(DETAIL, {
   ]
 },
 "CONTROLS": {
-  g: [["옵션", [
-    ["CONTROLS 이름 TYPE TABLEVIEW USING SCREEN 번호.", "테이블 컨트롤을 선언해요.", ""],
-    ["CONTROLS 이름 TYPE TABSTRIP.", "탭스트립을 선언해요.", ""]
-  ]]],
-  n: ["이름은 화면 페인터에 만든 컨트롤 이름과 같아야 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CONTROLS 이름 TYPE TABLEVIEW USING SCREEN 번호.", "테이블 컨트롤을 선언해요.", ""],
+      ["CONTROLS 이름 TYPE TABSTRIP.", "탭스트립을 선언해요.", ""]
+    ]]
+  ],
+  n: [
+    "이름은 화면 페인터에 만든 컨트롤 이름과 같아야 해요."
+  ]
 },
 "EXIT FROM STEP-LOOP": {
-  g: [["옵션", [["EXIT FROM STEP-LOOP.", "PBO의 테이블 컨트롤(스텝 루프) 처리를 끝내요.", ""]]]],
-  n: ["남은 줄은 화면에 표시되지 않아요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["EXIT FROM STEP-LOOP.", "PBO의 테이블 컨트롤(스텝 루프) 처리를 끝내요.", ""]
+    ]]
+  ],
+  n: [
+    "남은 줄은 화면에 표시되지 않아요."
+  ]
 },
 "GET CURSOR": {
   lvl: "기본", pre: [],
@@ -3476,8 +3488,15 @@ Object.assign(DETAIL, {
   src: ["abapendmodule.htm"]
 },
 "REFRESH CONTROL": {
-  g: [["옵션", [["REFRESH CONTROL '이름' FROM SCREEN 번호.", "테이블 컨트롤 등의 상태를 초기값으로 되돌려요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["REFRESH CONTROL '이름' FROM SCREEN 번호.", "테이블 컨트롤 등의 상태를 초기값으로 되돌려요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SET CURSOR": {
   lvl: "기본", pre: [],
@@ -3492,8 +3511,15 @@ Object.assign(DETAIL, {
   ]
 },
 "SET HOLD DATA": {
-  g: [["옵션", [["SET HOLD DATA ON|OFF.", "사용자가 입력값을 고정(Hold data)할 수 있게 하거나 막아요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET HOLD DATA ON|OFF.", "사용자가 입력값을 고정(Hold data)할 수 있게 하거나 막아요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SET PF-STATUS": {
   lvl: "기본", pre: ["MODULE"],
@@ -3552,8 +3578,15 @@ Object.assign(DETAIL, {
   src: ["abapset_titlebar_list.htm"]
 },
 "SUPPRESS DIALOG": {
-  g: [["옵션", [["SUPPRESS DIALOG.", "PBO에서 화면을 보여 주지 않고 바로 PAI로 넘어가요.", ""]]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SUPPRESS DIALOG.", "PBO에서 화면을 보여 주지 않고 바로 PAI로 넘어가요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "AT LINE-SELECTION": {
   lvl: "기본", pre: [],
@@ -16376,6 +16409,374 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 17: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["CALL FUNCTION DESTINATION, 세부","abapcall_function_destination.htm","ext",0,"CALL FUNCTION DESTINATION의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CALL FUNCTION STARTING NEW TASK, 세부","abapcall_function_starting.htm","ext",0,"CALL FUNCTION STARTING NEW TASK의 나머지 옵션과 주의를 모아 둬요.","",""],
+["WAIT FOR ASYNCHRONOUS TASKS, 세부","abapwait_arfc.htm","ext",0,"WAIT FOR ASYNCHRONOUS TASKS의 나머지 옵션과 주의를 모아 둬요.","",""],
+["Service Binding (OData, InA, SQL Service), 세부","abencds_service_bindings.htm","ext",0,"Service Binding (OData, InA, SQL Service)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ICF (Internet Communication Framework, HTTP 서버·클라이언트), 세부","abenicf.htm","ext",0,"ICF (Internet Communication Framework, HTTP 서버·클라이언트)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["WAIT FOR MESSAGING CHANNELS, 세부","abapwait_amc.htm","ext",0,"WAIT FOR MESSAGING CHANNELS의 나머지 옵션과 주의를 모아 둬요.","",""],
+["APC (ABAP Push Channels, WebSocket·TCP), 세부","abenapc.htm","ext",0,"APC (ABAP Push Channels, WebSocket·TCP)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE), 세부","abenabap_daemon.htm","ext",0,"ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["iXML Library (DOM 파싱·읽기·쓰기·렌더링), 세부","abenabap_ixml_lib.htm","ext",0,"iXML Library (DOM 파싱·읽기·쓰기·렌더링)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["sXML Library (XML Reader·Writer, JSON), 세부","abenabap_sxml_lib.htm","ext",0,"sXML Library (XML Reader·Writer, JSON)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["sXML Library (XML Reader·Writer, JSON), 세부 2","abenabap_sxml_lib.htm","ext",0,"sXML Library (XML Reader·Writer, JSON)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: Simple Transformation 개요·프로그램 구조, 세부","abenabap_st.htm","ext",0,"ST: Simple Transformation 개요·프로그램 구조의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: tt:root, tt:parameter, tt:variable (데이터 선언), 세부","abenst_data_declarations.htm","ext",0,"ST: tt:root, tt:parameter, tt:variable (데이터 선언)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: tt:value (값 변환, map, length, xsd-type, option), 세부","abenst_tt_value_elementary.htm","ext",0,"ST: tt:value (값 변환, map, length, xsd-type, option)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: tt:value (값 변환, map, length, xsd-type, option), 세부 2","abenst_tt_value_elementary.htm","ext",0,"ST: tt:value (값 변환, map, length, xsd-type, option)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read), 세부","abenst_assignments.htm","ext",0,"ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...), 세부","abenst_flow_control.htm","ext",0,"ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["asXML (정식 XML 표현, ABAP Serialization XML), 세부","abenabap_xslt_asxml.htm","ext",0,"asXML (정식 XML 표현, ABAP Serialization XML)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["asXML (정식 XML 표현, ABAP Serialization XML), 세부 2","abenabap_xslt_asxml.htm","ext",0,"asXML (정식 XML 표현, ABAP Serialization XML)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ABAP과 JSON (JSON-XML, asJSON), 세부","abenabap_json.htm","ext",0,"ABAP과 JSON (JSON-XML, asJSON)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ABAP과 JSON (JSON-XML, asJSON), 세부 2","abenabap_json.htm","ext",0,"ABAP과 JSON (JSON-XML, asJSON)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"CALL FUNCTION DESTINATION, 세부": {
+  lvl: "심화", pre: ["CALL FUNCTION DESTINATION"],
+  g: [
+    ["대표 실행 오류 (잡을 수 없음) (이어서)", [
+      ["CALL_FUNCTION_TASK_IN_USE, CALL_FUNCTION_TASK_YET_OPEN", "(aRFC) 작업 이름이 이미 쓰이고 있거나 열려 있어요.", ""],
+      ["CALL_FUNCTION_ILLEGAL_LEAVE", "RFC 서버에서 허용되지 않는 LEAVE를 실행했어요.", ""],
+      ["CALL_FUNCTION_CONFLICT_TAB_TYP, CALL_FUNCTION_UC_STRUCT", "테이블·구조체 전달 때 타입이 충돌했어요.", ""],
+      ["CALL_FUNCTION_DEST_TYPE, CALL_FUNCTION_DESTINATION_NO_T", "Destination 유형이 허용되지 않거나, aRFC에 연결 유형(I 내부, 3 AS ABAP)이 없어요.", ""]
+    ], ["실행 오류", "원인", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "클래스 기반 예외 처리는 지금 릴리스의 RFC에서 쓸 수 없어요. 예외는 [[RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)]]를 봐요.", ""]
+    ]]
+  ]
+},
+"CALL FUNCTION STARTING NEW TASK, 세부": {
+  lvl: "심화", pre: ["CALL FUNCTION STARTING NEW TASK"],
+  g: [
+    ["pRFC 자원 기준 (만족하지 않으면 RESOURCE_FAILURE)", [
+      ["사용 가능한 Dialog Work Process", "기본 1개. 예약분이 있어서 실제로는 그보다 더 많이 비어 있어야 해요.", ""],
+      ["한 사용자가 쓰는 Dialog WP 비율", "75%. rdisp/rfc_max_own_used_wp", ""],
+      ["Dialog 대기열의 대기 요청 비율", "5%. rdisp/rfc_max_queue", ""],
+      ["시스템 로그온 비율", "90%. rdisp/rfc_max_login", ""],
+      ["자기 로그온 비율", "25%. rdisp/rfc_max_own_login", ""],
+      ["통신 항목 사용 비율", "90%. rdisp/rfc_max_comm_entries", ""]
+    ], ["기준", "기본값·프로필 파라미터", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "aRFC는 호출 쪽에서 DB 커밋을 일으켜요(업데이트 중 제외). 여러 번 부른 함수의 실행 순서는 보장되지 않아요.", ""],
+      ["주의 2", "Destination 없는 aRFC의 로그온 언어는 텍스트 환경 언어예요([[SET LOCALE LANGUAGE]] 영향).", ""]
+    ]]
+  ]
+},
+"WAIT FOR ASYNCHRONOUS TASKS, 세부": {
+  lvl: "심화", pre: ["WAIT FOR ASYNCHRONOUS TASKS"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "sec가 음수면 WAIT_ILLEGAL_TIME_LIMIT 실행 오류가 나요.", ""],
+      ["주의 2", "주제가 같은 WAIT UP TO(그냥 시간 기다리기)는 [[WAIT]]를 봐요.", ""]
+    ]]
+  ]
+},
+"Service Binding (OData, InA, SQL Service), 세부": {
+  lvl: "심화", pre: ["Service Binding (OData, InA, SQL Service)"],
+  g: [
+    ["활성화할 때 검사하는 제약 (이어서)", [
+      ["Provider Contract", "Service Definition에 Provider Contract가 있으면 그것과 맞아야 해요.", ""]
+    ], ["제약", "내용", "예"]]
+  ]
+},
+"ICF (Internet Communication Framework, HTTP 서버·클라이언트), 세부": {
+  lvl: "심화", pre: ["ICF (Internet Communication Framework, HTTP 서버·클라이언트)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "클라이언트: SICF에서 HTTP 클라이언트 프록시 설정이 맞으면, CL_HTTP_CLIENT(IF_HTTP_CLIENT)의 팩토리 메서드로 웹 주소에 묶인 클라이언트 객체를 만들어요. 서버 객체처럼 REQUEST, RESPONSE 속성으로 요청을 보내고 응답을 받아요.", ""],
+      ["주의 2", "보안: ICF API로 VSI 바이러스 검사(검사 프로필 선택)를 할 수 있어요. 직접 HTML을 만들면 Cross Site Scripting을 막아야 하고, 클릭재킹 방지를 위해 server->response->set_header_field( name = 'X-Frame-Options' value = 'SAMEORIGIN' )(또는 DENY)처럼 헤더를 넣어요.", ""]
+    ]]
+  ]
+},
+"WAIT FOR MESSAGING CHANNELS, 세부": {
+  lvl: "심화", pre: ["WAIT FOR MESSAGING CHANNELS"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "UNTIL log_exp는 꼭 있어야 해요. UP TO의 sec는 타입 f의 양수이고 단위는 초, 해상도는 1밀리초예요.", ""],
+      ["주의 2", "receiver가 없으면 UP TO는 무시돼요. RECEIVE 메서드가 도는 시간에는 UP TO가 적용되지 않아서, 지정한 시간보다 오래 걸릴 수 있어요.", ""],
+      ["주의 3", "기다리는 동안 프로그램은 그 상태로 멈춰요. RECEIVE 메서드가 바꾸지 않은 데이터 객체는 마지막으로 조건을 검사했을 때 값 그대로예요.", ""],
+      ["주의 4", "sec에 음수를 주면 잡을 수 없는 예외(런타임 오류 WAIT_ILLEGAL_TIME_LIMIT)가 나요.", ""]
+    ]]
+  ]
+},
+"APC (ABAP Push Channels, WebSocket·TCP), 세부": {
+  lvl: "심화", pre: ["APC (ABAP Push Channels, WebSocket·TCP)"],
+  g: [
+    ["시나리오", [
+      ["APC 서버 (stateless / stateful)", "Push Channel + 핸들러 클래스. stateful이면 핸들러 속성이 접근 사이에 유지돼요.", "DEMO_APC, DEMO_APC_PCP_STATEFUL"],
+      ["APC 클라이언트", "AS ABAP이 다른 WebSocket·TCP 서버에 접속해요.", ""],
+      ["Detached 클라이언트", "연결을 열고 떼어 낸 뒤 attached 클라이언트가 이어 받아요.", ""],
+      ["시스템 전체 접근", "연결 핸들을 아는 프로그램이 ATTACH로 접근 객체를 만들어, 다른 인스턴스에 있는 APC 연결에도 메시지를 보내요.", ""]
+    ], ["시나리오", "설명", "예"]],
+    ["보안·도구", [
+      ["바이러스 검사 프로필", "들어오고 나가는 메시지를 VSI로 검사해요.", ""],
+      ["SAPC_CROSS_ORIGIN (테이블 APC_CROSS_ORIGIN)", "기본은 같은 주소·도메인에서 만든 WebSocket만 받아요. 다른 출처는 여기에 등록하고, 권한 객체 S_APC_ORIG가 필요해요.", ""],
+      ["CX_APC_ERROR", "Push Channel 규칙 위반 등 오류 예외예요.", ""],
+      ["SMWS", "AS ABAP의 모든 APC 연결을 보고 남는 연결을 닫아요.", ""]
+    ], ["이름", "용도", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "TCP 소켓은 AMC와 묶을 수 없어요. 업데이트 중에도 묶을 수 없어요. 한 Push Channel은 한 채널에 한 번만 묶을 수 있고, 다시 묶거나 없는 바인딩을 풀면 예외가 나요.", ""],
+      ["주의 2", "attached 클라이언트로 보내는 메시지는 약 1MB로 제한돼요(rdisp/long_messages/max_length).", ""],
+      ["주의 3", "같은 AS ABAP이 detached와 attached 역할을 함께 하면 자기 메시지에 답하지 않도록 PCP 헤더 필드로 구별하는 것이 좋아요.", ""]
+    ]]
+  ]
+},
+"ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE), 세부": {
+  lvl: "심화", pre: ["ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)"],
+  g: [
+    ["Daemon Manager (CL_ABAP_DAEMON_CLIENT_MANAGER)", [
+      ["START", "I_CLASS_NAME 클래스의 데몬을 I_NAME으로 시작해요(ON_ACCEPT가 허락할 때). I_DESTINATION(기본 NONE)으로 사용자·로그온 언어를 정하고, I_PRIORITY, I_PARAMETER(PCP)를 줄 수 있어요. E_SETUP_MODE, E_INSTANCE_ID를 돌려줘요.", ""],
+      ["ATTACH", "I_INSTANCE_ID 데몬의 핸들(IF_ABAP_DAEMON_HANDLE)을 돌려줘요. 핸들의 SEND로 PCP 메시지를 보내요.", ""],
+      ["STOP", "I_INSTANCE_ID 데몬을 멈춰요. ON_STOP에 I_PARAMETER PCP를 넘겨요.", ""],
+      ["GET_DAEMON_INFO", "I_CLASS_NAME 클래스의 모든 데몬 정보를 표로 돌려줘요.", ""]
+    ], ["메서드", "하는 일", ""]],
+    ["데몬 이벤트 메서드 (IF_ABAP_DAEMON_EXTENSION) (이어서)", [
+      ["ON_SYSTEM_SHUTDOWN", "AS ABAP 전체가 내려갈 때예요. 임시 데이터 정리를 해요.", ""],
+      ["ON_BEFORE_RESTART_BY_SYSTEM", "데몬이 쓰는 프로그램이 바뀌어 다시 올려야 하는 등 일관성이 깨졌을 때예요. 뒤이어 자동 재시작과 ON_RESTART가 일어나요.", ""],
+      ["ON_STOP", "Manager의 STOP이나 문맥 객체의 STOP으로 멈출 때예요. I_MESSAGE로 PCP 메시지를 받을 수 있어요.", ""]
+    ], ["메서드", "언제·하는 일", ""]],
+    ["주의 더 보기", [
+      ["주의 1", "GET_DAEMON_INFO만으로는 시스템 전체 싱글톤을 보장할 수 없어요(동시에 시작될 수도 있어요).", ""],
+      ["주의 2", "데몬 클래스와 거기서 부르는 프로시저는 [[Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)]]에서 돌 수 있어야 해요.", ""],
+      ["주의 3", "문맥 저장은 ON_START, ON_ERROR, ON_RESTART에서 부르는 도우미 메서드 하나로 모으는 것이 좋아요. IF_ABAP_TIMER_HANDLER도 구현하면 타이머 이벤트에 반응할 수 있어요.", ""],
+      ["주의 4", "SMDAEMON에서 지금 인스턴스의 데몬을 보고 재시작·정지해요. 사용자별 브레이크포인트로 디버깅해요.", ""]
+    ]]
+  ]
+},
+"iXML Library (DOM 파싱·읽기·쓰기·렌더링), 세부": {
+  lvl: "심화", pre: ["iXML Library (DOM 파싱·읽기·쓰기·렌더링)"],
+  g: [
+    ["인터페이스 묶음", [
+      ["접근 클래스", "CL_IXML (IF_IXML)", ""],
+      ["스트림", "IF_IXML_STREAM_FACTORY, IF_IXML_STREAM, IF_IXML_ISTREAM, IF_IXML_OSTREAM", ""],
+      ["파서", "IF_IXML_PARSER, IF_IXML_EVENT, IF_IXML_TOKEN_PARSER, IF_IXML_PARSE_ERROR", ""],
+      ["DOM", "IF_IXML_NODE 아래 IF_IXML_DOCUMENT, _ELEMENT, _ATTRIBUTE, _TEXT, _CDATA_SECTION, _COMMENT, _PI, DTD 선언들, 그리고 IF_IXML_NODE_LIST, _NODE_COLLECTION, _NAMED_NODE_MAP, _NODE_ITERATOR, _NODE_FILTER", ""],
+      ["렌더러", "IF_IXML_RENDERER, IF_IXML_TOKEN_RENDERER", ""],
+      ["인코딩", "IF_IXML_ENCODING", ""]
+    ], ["영역", "타입", ""]],
+    ["다운캐스트", [
+      ["?= / CAST", "일반 iXML 인터페이스 참조를 구체 인터페이스로 바꿔요. 실패하면 CX_SY_MOVE_CAST_ERROR예요.", "lo_elem ?= lo_node."],
+      ["QUERY_INTERFACE( type )", "IF_IXML_UNKNOWN의 메서드예요. 타입 그룹 IXML의 ixml_iid... 상수를 주면, 실패해도 예외 없이 초기 참조를 돌려줘요.", "lo_elem ?= lo_node->query_interface( ixml_iid_element )."]
+    ], ["방법", "설명", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "같은 이름 속성이 여러 개면 DOM에는 마지막 값 하나만 들어가요.", ""],
+      ["주의 2", "글자형 XML로 렌더링하면 앞에 BOM이 붙어요. 바이트형 테이블에 출력하면 마지막 줄이 다 차지 않을 수 있어요(GET_NUM_WRITTEN_RAW로 실제 길이 확인).", ""],
+      ["주의 3", "순차 파싱의 '이벤트'는 반복자 개념이에요. ABAP Objects의 EVENTS도, SAX 콜백도 아니에요.", ""]
+    ]]
+  ]
+},
+"sXML Library (XML Reader·Writer, JSON), 세부": {
+  lvl: "심화", pre: ["sXML Library (XML Reader·Writer, JSON)"],
+  g: [
+    ["Reader·Writer 클래스", [
+      ["CL_SXML_STRING_READER / _WRITER", "바이트 문자열(xstring)", ""],
+      ["CL_SXML_TABLE_READER / _WRITER", "flat 바이트형 줄 타입 인터널 테이블", ""],
+      ["CL_SXML_DATASET_READER / _WRITER", "AS 인스턴스 호스트의 파일", ""],
+      ["CL_SXML_HTTP_READER / _WRITER", "ICF HTTP 서비스 데이터 / ICF HTTP 클라이언트", ""],
+      ["CL_SXML_XOP_READER / _WRITER", "XOP 형식만", ""],
+      ["CL_SXML_READER / CL_SXML_WRITER", "추상 상위 클래스(IF_SXML_READER / IF_SXML_WRITER 포함)", ""]
+    ], ["클래스", "대상", ""]],
+    ["Reader 메서드", [
+      ["NEXT_NODE / READ_NEXT_NODE", "다음 노드로 가요(객체 방식은 노드 객체 반환, 끝이면 초기값).", ""],
+      ["CURRENT_NODE / READ_CURRENT_NODE", "지금 노드의 요소 열기 노드로 돌아가요. 속성 목록을 처음부터 다시 읽을 때 써요.", ""],
+      ["PUSH_NODE", "바로 위 부모의 요소 열기 노드로 돌아가요.", ""],
+      ["PUSH_BACK", "한 칸 뒤로 가지만 상태가 완전히 복원되지는 않아요.", ""],
+      ["SKIP_NODE", "요소 열기부터 그 끝까지 건너뛰어요(그래도 모두 파싱). Writer를 주면 그 부분을 복사하고 형식도 바꿀 수 있어서 검증·복사에 써요.", ""],
+      ["NEXT_ATTRIBUTE / NEXT_ATTRIBUTE_VALUE / GET_ATTRIBUTE_VALUE", "속성 목록을 차례로 읽거나 특정 속성 값을 VALUE에 넣어요.", ""]
+    ], ["메서드", "하는 일", ""]],
+    ["예외 클래스", [
+      ["CX_SXML_ERROR (CX_DYNAMIC_CHECK)", "상위 예외. 하위에 CX_SXML_ILLEGAL_ARGUMENT_ERROR, CX_SXML_NAME_ERROR, CX_SXML_PARSE_ERROR, CX_SXML_STATE_ERROR가 있어요.", "CATCH cx_sxml_error."],
+      ["CX_ABAP_XML_NAME_ERROR", "CX_DYNAMIC_CHECK 아래 이름 오류 예외예요.", ""],
+      ["CX_SXML_INTERNAL_ERROR (CX_NO_CHECK)", "라이브러리 내부 오류예요. 보통 앱에서 제대로 처리할 수 없어요.", ""]
+    ], ["예외", "뜻", "예"]]
+  ],
+  n: [
+    "이어지는 내용은 [[sXML Library (XML Reader·Writer, JSON), 세부 2]]에 있어요."
+  ]
+},
+"sXML Library (XML Reader·Writer, JSON), 세부 2": {
+  lvl: "심화", pre: ["sXML Library (XML Reader·Writer, JSON)"],
+  g: [
+    ["Reader 메서드 (이어서)", [
+      ["IF_SXML_NODE=>CO_NT_FINAL", "NODE_TYPE이 이 값이면 데이터 끝이에요.", ""]
+    ], ["메서드", "하는 일", ""]],
+    ["주의 더 보기", [
+      ["주의 1", "토큰 방식에서 Reader 속성은 비어 있지 않은 값으로만 덮어써요. 이름 없는 노드나 값 없는 노드에서는 앞 노드의 NAME, VALUE가 남아 있을 수 있어요.", ""],
+      ["주의 2", "같은 이름 속성이 여러 개면 토큰 방식은 모두 순서대로 읽고, 객체 방식은 마지막 값 하나만 읽어요.", ""],
+      ["주의 3", "sXML 파서는 iXML보다 엄격해요. 네임스페이스 접두사는 같은 요소나 상위 요소에서 선언돼야 해요.", ""],
+      ["주의 4", "Writer는 지금 XML 주석, CDATA 섹션, 처리 명령(PI)을 지원하지 않아요.", ""],
+      ["주의 5", "sXML은 UTF(서로게이트 포함)를 지원하고, Simple Transformation도 내부에서 sXML을 써요.", ""]
+    ]]
+  ]
+},
+"ST: Simple Transformation 개요·프로그램 구조, 세부": {
+  lvl: "심화", pre: ["ST: Simple Transformation 개요·프로그램 구조"],
+  g: [
+    ["ST 문장 한눈에 (이어서)", [
+      ["모듈화·객체", "tt:apply, tt:with-root, tt:with-parameter, tt:call, tt:call-method, tt:create-object", ""]
+    ], ["분류", "문장", ""]]
+  ]
+},
+"ST: tt:root, tt:parameter, tt:variable (데이터 선언), 세부": {
+  lvl: "심화", pre: ["ST: tt:root, tt:parameter, tt:variable (데이터 선언)"],
+  g: [
+    ["ST의 ABAP 값 표기 (이어서)", [
+      ["d / t / utclong", "D('value') / T('value') / UTCLONG('value')", "D('20261205')"]
+    ], ["타입", "표기", "예"]]
+  ]
+},
+"ST: tt:value (값 변환, map, length, xsd-type, option), 세부": {
+  lvl: "심화", pre: ["ST: tt:value (값 변환, map, length, xsd-type, option)"],
+  g: [
+    ["option: 기본 타입 매핑 규칙", [
+      ["format(boolean)", "c 길이 1의 X/공백 ↔ true/false (JSON에서는 진짜 boolean)", "option='format(boolean)'"],
+      ["format(hex)", "x, xstring을 Base64 대신 16진수로 써요.", ""],
+      ["format(duration)", "t 125814 ↔ PT12H58M14S", ""],
+      ["format(dateTime / dateTimeOffset / dateTimeLocal)", "utclong, TIMESTAMP, TIMESTAMPL(그리고 c 18·c 14 모양) ↔ XML Schema 날짜시각 형식이에요. 패킹 숫자 타임스탬프의 오프셋은 0이에요.", ""],
+      ["format(ticks / ticksOffset)", "OData용 JSON의 /Date(밀리초)/ 형식이에요. XML에서는 일반 날짜·시각 형식이에요.", ""],
+      ["format(guid)", "x 16, c 32, c 22 ↔ 8-4-4-4-12 GUID 표기", ""]
+    ], ["옵션", "동작", "예"]],
+    ["option: XML 조각 매핑 (DDIC Domain XSDANY 타입만)", [
+      ["preserveWS", "역직렬화 때 공백·줄바꿈을 모두 남겨요.", ""],
+      ["stripWS", "역직렬화 때 공백·줄바꿈을 모두 지워요.", ""],
+      ["preserveCharRef", "글자 참조(&#...;)를 풀지 않아요.", ""],
+      ["noRootAttr", "루트 요소 이름을 담은 asx:root 속성을 붙이지 않아요. 역직렬화 때는 XML 요소 이름이 루트 이름이 돼요.", ""]
+    ], ["옵션", "동작", ""]],
+    ["option: 기본 타입 매핑 규칙 (이어서)", [
+      ["format(qName)", "string {uri}name ↔ 접두사:이름 (JSON에서는 지원 안 함)", ""],
+      ["format(uri / uriFull / uri1 / uri2)", "URI 특수 문자 이스케이프(escape( )의 E_URI, E_URI_FULL처럼), OData URI 리터럴(binary'..', time'..', datetimeoffset'..', guid'..', datetime'..')이에요.", ""],
+      ["format(language / currCode / unitCode)", "언어 키 E ↔ EN, 통화 코드, 단위 코드(KM ↔ KMT) ISO 변환이에요.", ""],
+      ["format(currency=CURRCODE)", "직렬화 때 TCURX의 통화 소수 자리(없으면 2)로 숫자를 맞춰요. CURRCODE는 길이 5 이하 글자형 데이터 루트예요. 역직렬화에서는 무시돼요.", ""],
+      ["format(unit=UNITCODE)", "직렬화 때 T006의 단위 소수 자리(없으면 0)로 맞추고 뒤 0을 잘라요. 역직렬화에서는 무시돼요.", ""],
+      ["format(alpha)", "문자열 템플릿 ALPHA처럼, 직렬화 때 앞 0 제거(out), 역직렬화 때 앞 0 채움(in)이에요.", ""]
+    ], ["옵션", "동작", "예"]]
+  ],
+  n: [
+    "이어지는 내용은 [[ST: tt:value (값 변환, map, length, xsd-type, option), 세부 2]]에 있어요."
+  ]
+},
+"ST: tt:value (값 변환, map, length, xsd-type, option), 세부 2": {
+  lvl: "심화", pre: ["ST: tt:value (값 변환, map, length, xsd-type, option)"],
+  g: [
+    ["option: 기본 타입 매핑 규칙 (이어서)", [
+      ["decimals(dec)", "직렬화 때 숫자·utclong 소수 자리를 정해요(utclong은 0~7, 넘는 자리는 잘라요). 역직렬화에서는 무시돼요.", "option='decimals(2)'"],
+      ["regime(num)", "숫자로 다뤄요. 숫자 타입은 그대로, 나머지는 직렬화 전에 decfloat34로 바꿔요(n, d, t는 올바른 값이어야 해요). 역직렬화는 decfloat34 값을 손실 없이 대상 타입에 넣어요.", ""],
+      ["regime(char)", "글자로 다뤄요. 숫자·글자 타입은 그대로, 바이트 타입은 format(hex)처럼 16진수, 날짜·시각은 같은 길이 c처럼(잘못된 값도 허용) 다뤄요.", ""],
+      ["regime(bin)", "바이트로 다뤄요. 숫자는 xstring으로, c·string은 손실 없이 xstring으로, n은 검사 후 xstring으로, 날짜·시각은 값 검사 후 xstring으로 바꿔요. regime은 모두 특별 Domain 효과를 끄고 format과 함께 쓸 수 있어요(num은 decimals와도).", ""],
+      ["noError", "직렬화 때 일부 잘못된 값에 예외를 내지 않아요. 예: n의 앞뒤 공백 무시, p 마지막 바이트의 잘못된 부호를 +로, XSDBOOLEAN + boolean에서 X·공백 외 값을 true로, XSDDATE_D의 잘못된 날짜를 날짜로. language·currCode·unitCode 형식에도 쓸 수 있어요.", ""]
+    ], ["옵션", "동작", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "서로 맞지 않는 option을 함께 쓰면 문법 경고가 나요. 데이터 타입·내용이 format과 맞지 않거나 현재 노드가 tt:type으로 타이핑돼 있으면 format이 무시되거나 예외가 나요.", ""],
+      ["주의 2", "XSDANY에 역직렬화할 때 첫 요소 앞 공백은 지우고 첫 요소부터의 공백은 남겨요.", ""]
+    ]]
+  ]
+},
+"ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read), 세부": {
+  lvl: "심화", pre: ["ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read)"],
+  g: [
+    ["문장 (이어서)", [
+      ["tt:read-write var='v' ...", "tt:read와 tt:write를 바로 이어 쓴 것과 같아요. type, length, decimals는 tt:read에만 적용돼요.", ""]
+    ], ["문장", "동작", "예"]]
+  ]
+},
+"ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...), 세부": {
+  lvl: "심화", pre: ["ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...)"],
+  g: [
+    ["경우 나누기", [
+      ["tt:switch", "경우(tt:[s-|d-]cond) 중 하나만 처리해요. 직렬화: 조건이 맞는 첫 경우, 없으면 조건 없는 경우(기본 직렬화, 하나만), 그것도 없으면 CX_ST_SWITCH_NO_CASE. 역직렬화: 패턴이 맞고 조건이 맞는 첫 경우, 없으면 패턴 없는 경우(기본 역직렬화, 하나만), 그것도 없으면 CX_ST_SWITCH_NO_CASE.", ""],
+      ["tt:group", "역직렬화 때 순서가 자유로운 관련 요소 묶음을 처리해요. 경우마다 frq='1'(꼭 한 번), '?'(많아야 한 번), '*'(여러 번)을 줄 수 있어요. 안 주면 data 조건 없는 tt:cond는 1, 있으면 ?. 직렬화 때는 조건이 맞는 경우를 모두 순서대로 처리해요. 맞는 경우가 없고 기본 역직렬화도 없으면 CX_ST_GROUP_MISSING_CASE.", ""],
+      ["tt:empty", "tt:[s-|d-]cond 안의 유일한 요소로만 써요. 역직렬화 때 '빈 패턴'을 나타내요.", ""],
+      ["tt:cond-var check='...'", "변수·파라미터·값만 쓰는 조건(데이터 노드 불가)이에요. 들어온 XML과 상관없이 조건만 봐요.", ""],
+      ["tt:switch-var", "tt:cond-var 경우 중 조건이 맞는 첫 경우, 없으면 조건 없는 경우(하나만)를 처리해요. 그것도 없으면 아무것도 안 해요.", ""]
+    ], ["문장", "동작", ""]],
+    ["using, data, check (이어서)", [
+      ["not( ), and, or, ( )", "부정·결합·괄호예요. and가 or보다 먼저예요.", ""]
+    ], ["모양", "뜻", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "경우 나누기는 가능하면 양방향 tt:cond로 쓰고, 방향별 tt:s-cond·tt:d-cond는 어쩔 수 없을 때만 써요.", ""],
+      ["주의 2", "tt:switch와 tt:group 안에는 tt:[s-|d-]cond 말고 다른 직접 하위 요소를 쓸 수 없어요. tt:group은 tt:[s-|d-]cond 안에 들어갈 수 있어요.", ""]
+    ]]
+  ]
+},
+"asXML (정식 XML 표현, ABAP Serialization XML), 세부": {
+  lvl: "심화", pre: ["asXML (정식 XML 표현, ABAP Serialization XML)"],
+  g: [
+    ["특별 Domain (XSD...)으로 더 매핑하는 타입", [
+      ["XSDBOOLEAN", "xsd:boolean: X/공백 ↔ true/false (asJSON에서는 진짜 boolean)", ""],
+      ["XSDDATE_D / XSDTIME_T", "xsd:date / xsd:time. 값이 올바른지 검사해요.", ""],
+      ["XSDDATETIME_Z, _LONG_Z, _OFFSET, _LOCAL, _LOCAL_DT", "xsd:dateTime", "2006-07-27T17:03:34Z"],
+      ["XSDQNAME", "xsd:QName: {URI}name ↔ prefix:name (JSON에서는 지원 안 함)", ""],
+      ["XSDUUID_RAW, _CHAR, _BASE64", "UUID 8-4-4-4-12 표기", ""],
+      ["XSDLANGUAGE / XSDCURRCODE / XSDUNITCODE", "언어 D ↔ DE, 통화, 단위 KM ↔ KMT ISO 코드", ""]
+    ], ["Domain", "매핑", "예"]],
+    ["직렬화·역직렬화 때 검사", [
+      ["직렬화: n", "숫자만 있어야 해요.", ""],
+      ["직렬화: p", "올바른 팩 숫자여야 해요.", ""],
+      ["직렬화: d, t", "앞뒤 공백과 구분자(-, :)가 함께 있으면 안 돼요.", ""],
+      ["역직렬화: 정밀도", "숫자는 자리를 잃으면 안 되고, c·n·x는 내용 전체가 들어갈 만큼 길어야 해요(c 앞뒤 공백, n 앞 0 제외). 위반하면 CX_SY_CONVERSION_DATA_LOSS 등이에요(옵션 value_handling으로 일부 허용).", ""],
+      ["역직렬화: 요소 없음 / 빈 요소", "기본·구조·테이블 모두 요소가 없으면 값 그대로. 빈 요소면 기본·테이블은 초기값, 구조는 그대로. 늘 초기화하려면 OPTIONS clear = 'all'.", ""]
+    ], ["경우", "규칙", ""]],
+    ["기본 타입 매핑 (이어서)", [
+      ["x / xstring", "xsd:base64Binary (x의 뒤 0x00은 무시)", "q83v"],
+      ["d", "xsd:date", "2002-02-04"],
+      ["t", "xsd:time", "20:15:01"],
+      ["utclong", "xsd:dateTime, 의미 있는 소수 자리만. 초기값은 빈 요소예요.", "2019-04-10T12:37:29.50402Z"]
+    ], ["ABAP 타입", "XML Schema 타입·규칙", "XML 예"]]
+  ],
+  n: [
+    "이어지는 내용은 [[asXML (정식 XML 표현, ABAP Serialization XML), 세부 2]]에 있어요."
+  ]
+},
+"asXML (정식 XML 표현, ABAP Serialization XML), 세부 2": {
+  lvl: "심화", pre: ["asXML (정식 XML 표현, ABAP Serialization XML)"],
+  g: [
+    ["특별 Domain (XSD...)으로 더 매핑하는 타입 (이어서)", [
+      ["XSDANY (xstring)", "XML 조각을 그대로 넣고 빼요. 요소 이름과 조각 루트 이름이 다르면 asx:root 속성이 붙어요. 속성 없는 조각은 역직렬화할 수 없고, 기본 네임스페이스 루트는 다룰 수 없어요. JSON에서는 지원 안 해요.", ""]
+    ], ["Domain", "매핑", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "매핑에서 난 예외는 바로 잡을 수 없고 CX_TRANSFORMATION_ERROR(또는 하위 클래스)로 잡아요. PREVIOUS에 원래 예외가 있어요.", ""],
+      ["주의 2", "참조 변수·객체의 asXML은 XSLT와 ID에서만 의미가 있어요. ST로는 참조를 변환할 수 없어요.", ""],
+      ["주의 3", "IF_SERIALIZABLE_OBJECT 기본 동작은 visibility와 상관없이 모든 인스턴스 속성을 내보내서, XML에서 고쳐질 수 있는 보안 위험이 있어요. 도우미 메서드로 내보낼 값을 고르는 것이 안전해요.", ""],
+      ["주의 4", "Domain 타입에도 OPTIONS initial_components가 똑같이 적용돼서, 예를 들어 XSDBOOLEAN 성분이 abap_false면 아예 안 나올 수 있어요.", ""]
+    ]]
+  ]
+},
+"ABAP과 JSON (JSON-XML, asJSON), 세부": {
+  lvl: "심화", pre: ["ABAP과 JSON (JSON-XML, asJSON)"],
+  g: [
+    ["asJSON (ID가 쓰는 정식 JSON 표현)", [
+      ["전체 모양", "{\"BN1\":...,\"BN2\":...,\"%heap\":{...}}. 이름 규칙은 asXML과 같아요.", ""],
+      ["기본 타입", "숫자 타입(i, p, decfloat, f)은 JSON 숫자, 나머지(c, string, n, d, t, x, xstring)는 따옴표 글자예요. 값 모양은 asXML과 같아요. boolean·null은 쓰지 않아요(XSDBOOLEAN Domain은 진짜 boolean).", ""],
+      ["구조", "JSON 객체. 역직렬화 때 순서 상관없고 남는 성분 무시, 없는 성분은 그대로.", ""],
+      ["인터널 테이블", "JSON 배열(item 같은 줄 이름 없음). 빈 배열이면 테이블을 비워요.", ""],
+      ["열거형", "대문자 상수 이름 글자", ""],
+      ["참조 변수", "\"BN\":{\"%ref\":\"#key\"}, 초기 참조는 빈 객체", ""]
+    ], ["ABAP", "asJSON", ""]],
+    ["JSON-XML (SAP 고유 XML 표현) (이어서)", [
+      ["{\"n\":...} (긴 형태)", "<object><member name=\"n\"><str>...</str></member></object>. Reader에서 SET_OPTION( IF_SXML_READER=>CO_OPT_SEP_MEMBER )로 켜요. 조각 처리나 ST에 유리해요.", ""]
+    ], ["JSON", "JSON-XML", ""]],
+    ["asJSON (ID가 쓰는 정식 JSON 표현) (이어서)", [
+      ["익명 데이터", "\"%heap\":{\"key\":{\"%type\":..,\"%maxLength\":..,\"%totalDigits\":..,\"%fractionDigits\":..,\"%val\":..}}", ""],
+      ["객체", "\"key\":{\"%type\":\"class\",\"%val\":{\"part\":{\"%classVersion\":..,\"ATTR\":..}}}. IF_SERIALIZABLE_OBJECT 구현이 필요해요.", ""]
+    ], ["ABAP", "asJSON", ""]]
+  ],
+  n: [
+    "이어지는 내용은 [[ABAP과 JSON (JSON-XML, asJSON), 세부 2]]에 있어요."
+  ]
+},
+"ABAP과 JSON (JSON-XML, asJSON), 세부 2": {
+  lvl: "심화", pre: ["ABAP과 JSON (JSON-XML, asJSON)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "CL_DEMO_JSON_SYNTAX_CHECK로 JSON 문법을 검사하고, DEMO_JSON_TO_JSON_XML로 JSON-XML 모양을 볼 수 있어요.", ""]
+    ]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -20668,7 +21069,7 @@ D.push(
 ["RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)","abenrfc_exception.htm","ext",0,"원격 함수 모듈의 인터페이스에는 클래식 예외만 쓸 수 있어요. 여기에 RFC 인터페이스가 미리 정한 예외 SYSTEM_FAILURE, COMMUNICATION_FAILURE, (pRFC만) RESOURCE_FAILURE가 더해져요. 모두 처리하는 것이 강력히 권장돼요.","DATA lv_msg TYPE c LENGTH 255.\n\nCALL FUNCTION 'Z_RFC_GET_CARRIER'\n  DESTINATION 'Z_TARGET_SYS'\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING es_carr   = ls_carr\n  EXCEPTIONS not_found             = 1\n             system_failure        = 2 MESSAGE lv_msg\n             communication_failure = 3 MESSAGE lv_msg\n             OTHERS                = 4.\nIF sy-subrc >= 2.\n  \" lv_msg: 덤프 첫 줄이나 메시지 짧은 텍스트\nENDIF.",""],
 ["CALL FUNCTION DESTINATION","abapcall_function_destination.htm","ext",0,"원격 가능(Remote-Enabled) 함수 모듈을 동기 RFC(sRFC)로 불러요. 원격 함수가 끝나야 다음 문장으로 넘어가요.","DATA lv_dest TYPE rfcdest VALUE 'Z_TARGET_SYS'.\nDATA lv_msg  TYPE c LENGTH 200.\n\nCALL FUNCTION 'Z_RFC_GET_FLIGHTS'\n  DESTINATION lv_dest\n  EXPORTING  iv_carrid = 'LH'\n  IMPORTING  ev_count  = DATA(lv_count)\n  TABLES     et_flight = lt_flight\n  EXCEPTIONS system_failure        = 1 MESSAGE lv_msg\n             communication_failure = 2 MESSAGE lv_msg\n             OTHERS                = 3.","인라인 선언 IMPORTING ... = DATA( )은 RFC에서도 쓸 수 있지만, 타입은 원격 함수 정의가 아니라 정적 검사로 정해지니 명시 타입이 안전해요."],
 ["CALL FUNCTION STARTING NEW TASK","abapcall_function_starting.htm","ext",0,"원격 가능 함수 모듈을 비동기 RFC(aRFC)로 불러요. 원격 함수가 시작되기만 하면 바로 다음 문장으로 넘어가고, 결과는 콜백 메서드(또는 서브루틴)에서 RECEIVE로 받아요. IN GROUP을 붙이면 여러 AS 인스턴스로 나눠 돌리는 병렬 RFC(pRFC)가 돼요.","CLASS lcl_par DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_done TYPE i.\n    METHODS on_end IMPORTING p_task TYPE clike.\nENDCLASS.\nCLASS lcl_par IMPLEMENTATION.\n  METHOD on_end.\n    RECEIVE RESULTS FROM FUNCTION 'Z_RFC_GET_FLIGHTS'\n      IMPORTING ev_count = DATA(lv_count)\n      EXCEPTIONS OTHERS = 1.\n    mv_done += 1.\n  ENDMETHOD.\nENDCLASS.\n\nDATA(lo_par) = NEW lcl_par( ).\nCALL FUNCTION 'Z_RFC_GET_FLIGHTS'\n  STARTING NEW TASK 'T1'\n  DESTINATION IN GROUP DEFAULT\n  CALLING lo_par->on_end ON END OF TASK\n  EXPORTING iv_carrid = 'LH'\n  EXCEPTIONS resource_failure = 1\n             OTHERS           = 2.\nWAIT FOR ASYNCHRONOUS TASKS UNTIL lo_par->mv_done >= 1 UP TO 10 SECONDS.",""],
-["WAIT FOR ASYNCHRONOUS TASKS","abapwait_arfc.htm","ext",0,"비동기 RFC를 보낸 뒤, 조건(log_exp)이 참이 될 때까지 콜백 루틴이 실행되기를 기다려요. 기다리는 동안 Work Process가 바뀌고 DB 커밋이 일어나요.","WAIT FOR ASYNCHRONOUS TASKS\n     UNTIL lo_par->mv_done = lines( lt_task )\n     UP TO 30 SECONDS.\nCASE sy-subrc.\n  WHEN 0. \" 조건 참\n  WHEN 4. \" 기다릴 콜백이 없는데 조건 거짓\n  WHEN 8. \" 시간 초과\nENDCASE.","FOR ASYNCHRONOUS TASKS 없이 쓰는 옛 짧은 형태(WAIT UNTIL ...)는 쓰지 않아요."],
+["WAIT FOR ASYNCHRONOUS TASKS","abapwait_arfc.htm","ext",0,"비동기 RFC를 보낸 뒤, 조건(log_exp)이 참이 될 때까지 콜백 루틴이 실행되기를 기다려요. 기다리는 동안 Work Process가 바뀌고 DB 커밋이 일어나요.","WAIT FOR ASYNCHRONOUS TASKS\n     UNTIL lo_par->mv_done = lines( gt_task )\n     UP TO 30 SECONDS.\nCASE sy-subrc.\n  WHEN 0. \" 조건 참\n  WHEN 4. \" 기다릴 콜백이 없는데 조건 거짓\n  WHEN 8. \" 시간 초과\nENDCASE.","FOR ASYNCHRONOUS TASKS 없이 쓰는 옛 짧은 형태(WAIT UNTIL ...)는 쓰지 않아요."],
 ["CALL FUNCTION IN BACKGROUND UNIT","abapcall_function_background_unit.htm","ext",0,"원격 가능 함수 모듈을 bgRFC(Background RFC)로 등록해요. 실행 정보(Destination, 트랜잭션/큐 방식, 큐 이름)는 IF_BGRFC_UNIT을 구현한 unit 객체에 담겨 있고, COMMIT WORK 뒤에 정확히 한 번 실행돼요.","DATA(lo_dest) = cl_bgrfc_destination_outbound=>create( 'Z_BGRFC_DEST' ).\nDATA(lo_unit) = lo_dest->create_trfc_unit( ).\n\nCALL FUNCTION 'Z_RFC_POST_BOOKING'\n  IN BACKGROUND UNIT lo_unit\n  EXPORTING is_book = ls_book.\n\nCOMMIT WORK.   \" 이때 unit이 실행 대기열로 넘어가요","옛 tRFC(CALL FUNCTION ... IN BACKGROUND TASK)를 대신해요."]
 );
 
@@ -20764,7 +21165,7 @@ Object.assign(DETAIL, {
   ]
 },
 "RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)": {
-  src: ["abenrfc_system_fields.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["미리 정의된 RFC 예외", [
       ["SYSTEM_FAILURE", "원격 함수 실행 중 오류예요. 실행 오류, A·E·X 메시지, 원격 쪽에서 난 클래스 기반 예외(전달되지 않고 이걸로 바뀜)가 원인이에요.", "system_failure = 1 MESSAGE lv_msg"],
@@ -20778,15 +21179,14 @@ Object.assign(DETAIL, {
     "원격 함수가 클래스 기반 예외(실제로는 CX_NO_CHECK 계열, 특히 CX_SY_NO_HANDLER)를 일으키면 전달되지 않고 SYSTEM_FAILURE가 돼요.",
     "EXCEPTIONS 뒤 error_message는 RFC에서 무시돼요.",
     "미리 정의된 예외를 모두 처리해 두면 앞으로 클래스 기반 예외로 바뀔 때 호환 문제를 줄일 수 있다고 원문이 권장해요."
+  ],
+  src: [
+    "abenrfc_system_fields.htm"
   ]
 },
 "CALL FUNCTION DESTINATION": {
-  src: ["abapcall_function_destination-.htm", "abapcall_function_destination_para.htm", "abapcall_function_destination_int.htm"],
-  p: [
-    "func와 dest는 글자형 데이터 객체예요. 파라미터 목록은 일반 [[CALL FUNCTION]]과 같은 모양(EXPORTING, IMPORTING, TABLES, CHANGING, EXCEPTIONS 또는 PARAMETER-TABLE, EXCEPTION-TABLE)이지만 RFC라서 다른 점이 있어요.",
-    "RFC에서는 형식 파라미터 이름이 틀려도 무시되고, 타이핑을 검사하지 않아요. 실제 파라미터 값은 원격 함수에서 가능하면 형식 파라미터 타입으로 바뀌어요. 모든 형식 파라미터는 선택 파라미터처럼 다뤄져서, 값을 안 넘긴 입력 파라미터는 초기값이나 정의된 기본값을 가져요.",
-    "원격 가능 함수를 RFC 없이 부르면 일반 함수 호출처럼 동작하고, 틀린 파라미터는 예외를 일으켜요. 확장 프로그램 검사(SLIN)가 가능한 한 파라미터 오류를 알려 줘요."
-  ],
+  lvl: "심화", pre: ["RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)", "CALL FUNCTION"],
+  p: ["func와 dest는 글자형 데이터 객체예요. 파라미터 목록은 일반 [[CALL FUNCTION]]과 같은 모양(EXPORTING, IMPORTING, TABLES, CHANGING, EXCEPTIONS 또는 PARAMETER-TABLE, EXCEPTION-TABLE)이지만 RFC라서 다른 점이 있어요.", "RFC에서는 형식 파라미터 이름이 틀려도 무시되고, 타이핑을 검사하지 않아요. 실제 파라미터 값은 원격 함수에서 가능하면 형식 파라미터 타입으로 바뀌어요. 모든 형식 파라미터는 선택 파라미터처럼 다뤄져서, 값을 안 넘긴 입력 파라미터는 초기값이나 정의된 기본값을 가져요.", "원격 가능 함수를 RFC 없이 부르면 일반 함수 호출처럼 동작하고, 틀린 파라미터는 예외를 일으켜요. 확장 프로그램 검사(SLIN)가 가능한 한 파라미터 오류를 알려 줘요."],
   g: [
     ["파라미터 목록 (sRFC)", [
       ["EXPORTING / IMPORTING / CHANGING", "글자형은 실제·형식 파라미터 길이가 달라도 돼요(짧으면 공백 채움, 길면 잘림). 참조 변수는 넘길 수 없지만 deep 줄 타입 테이블, 구조체, string은 돼요. 키가 중복되는 줄의 순서는 유지되지 않아요.", "EXPORTING iv_carrid = 'LH'"],
@@ -20802,28 +21202,24 @@ Object.assign(DETAIL, {
       ["CALL_FUNCTION_SIGNON_REJECTED", "로그온 실패: 1 비밀번호·사용자 틀림, 2 잠김, 3 시도 초과, 4 권한 버퍼 오류, 5 외부 사용자 검사 없음, 6 잘못된 사용자 유형, 7 유효 기간 지남.", ""],
       ["CALL_FUNCTION_SINGLE_LOGIN_REJ", "신뢰 시스템 로그온 거부: 0 보안 ID 로그온 정보 틀림, 1 신뢰 시스템 아님, 2 S_RFCACL 권한 없음 또는 DDIC·SAP* 사용, 3 로그온 타임스탬프 무효.", ""],
       ["CALL_FUNCTION_NO_AUTH, RFC_NO_AUTHORITY", "RFC 권한이 없어요.", ""],
-      ["CALL_FUNCTION_BACK_REJECTED", "지금 시스템에서 BACK이 허용되지 않아요.", ""],
-      ["CALL_FUNCTION_TASK_IN_USE, CALL_FUNCTION_TASK_YET_OPEN", "(aRFC) 작업 이름이 이미 쓰이고 있거나 열려 있어요.", ""],
-      ["CALL_FUNCTION_ILLEGAL_LEAVE", "RFC 서버에서 허용되지 않는 LEAVE를 실행했어요.", ""],
-      ["CALL_FUNCTION_CONFLICT_TAB_TYP, CALL_FUNCTION_UC_STRUCT", "테이블·구조체 전달 때 타입이 충돌했어요.", ""],
-      ["CALL_FUNCTION_DEST_TYPE, CALL_FUNCTION_DESTINATION_NO_T", "Destination 유형이 허용되지 않거나, aRFC에 연결 유형(I 내부, 3 AS ABAP)이 없어요.", ""]
+      ["CALL_FUNCTION_BACK_REJECTED", "지금 시스템에서 BACK이 허용되지 않아요.", ""]
     ], ["실행 오류", "원인", "예"]]
   ],
   n: [
     "sRFC는 호출 쪽에서 DB 커밋을 일으켜요. 업데이트(UPDATE TASK) 처리 중에는 커밋하지 않고, 업데이트 중 sRFC도 금지되지 않아요.",
     "함수 이름을 밖에서 받아 동적으로 쓰면 보안 위험이에요. CL_ABAP_DYN_PRG 등으로 꼭 검사해요.",
     "TABLES는 지금 basXML이 아닐 때 성능이 좋아서 남아 있어요. 성능이 아주 중요한 RFM이 아니면 basXML과 일반 파라미터를 권장해요.",
-    "클래스 기반 예외 처리는 지금 릴리스의 RFC에서 쓸 수 없어요. 예외는 [[RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)]]를 봐요."
+    "나머지 옵션과 주의는 [[CALL FUNCTION DESTINATION, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapcall_function_destination-.htm",
+    "abapcall_function_destination_para.htm",
+    "abapcall_function_destination_int.htm"
   ]
 },
 "CALL FUNCTION STARTING NEW TASK": {
-  src: ["abapcall_function_starting_para.htm", "abenapp_server_resources.htm"],
-  p: [
-    "task에는 최대 32자리의 작업 ID를 글자로 줘요. 작업 ID는 콜백 루틴에 넘어가서 어느 호출의 결과인지 알려 줘요. 작업 ID 하나가 RFC 연결 하나, RFC 세션 하나예요. 매번 달라야 하는 것은 아니지만 다르게 주면 구별하기 쉬워요.",
-    "Destination을 안 쓰고 콜백의 RECEIVE ... KEEPING TASK로 정해지지도 않았으면 NONE이 쓰여요. aRFC는 외부 시스템이나 다른 언어 프로그램과는 통신할 수 없어요. sRFC와 달리 dest에 빈 값을 줄 수 없어요.",
-    "같은 작업 ID와 Destination으로 다시 부를 때 같은 RFC 세션(같은 함수 그룹 전역 데이터)을 쓰는 것은 콜백을 지정했고 그 안에서 [[RECEIVE]] ... KEEPING TASK를 썼을 때뿐이에요. 그 밖에는 호출 뒤 연결을 바로 닫고, 다음 호출은 새 세션을 열어요. 콜백을 지정했다면 그 콜백이 끝나기 전에 같은 작업 ID·Destination으로 다시 부르면 예외가 나요.",
-    "콜백 루틴은 원격 함수가 끝난 뒤, 호출 프로그램이 아직 그 내부 세션에 있을 때 다음 Work Process 전환(roll-in) 때 실행돼요. 프로그램이 끝났거나 호출 스택 아래에 있으면 실행되지 않아요. 여러 콜백의 실행 순서는 정해져 있지 않아요. 결과가 필요하면 [[WAIT FOR ASYNCHRONOUS TASKS]]로 명시적으로 기다리는 것이 권장돼요."
-  ],
+  lvl: "심화", pre: ["RECEIVE"],
+  p: ["task에는 최대 32자리의 작업 ID를 글자로 줘요. 작업 ID는 콜백 루틴에 넘어가서 어느 호출의 결과인지 알려 줘요. 작업 ID 하나가 RFC 연결 하나, RFC 세션 하나예요. 매번 달라야 하는 것은 아니지만 다르게 주면 구별하기 쉬워요.", "Destination을 안 쓰고 콜백의 RECEIVE ... KEEPING TASK로 정해지지도 않았으면 NONE이 쓰여요. aRFC는 외부 시스템이나 다른 언어 프로그램과는 통신할 수 없어요. sRFC와 달리 dest에 빈 값을 줄 수 없어요.", "같은 작업 ID와 Destination으로 다시 부를 때 같은 RFC 세션(같은 함수 그룹 전역 데이터)을 쓰는 것은 콜백을 지정했고 그 안에서 [[RECEIVE]] ... KEEPING TASK를 썼을 때뿐이에요. 그 밖에는 호출 뒤 연결을 바로 닫고, 다음 호출은 새 세션을 열어요. 콜백을 지정했다면 그 콜백이 끝나기 전에 같은 작업 ID·Destination으로 다시 부르면 예외가 나요.", "콜백 루틴은 원격 함수가 끝난 뒤, 호출 프로그램이 아직 그 내부 세션에 있을 때 다음 Work Process 전환(roll-in) 때 실행돼요. 프로그램이 끝났거나 호출 스택 아래에 있으면 실행되지 않아요. 여러 콜백의 실행 순서는 정해져 있지 않아요. 결과가 필요하면 [[WAIT FOR ASYNCHRONOUS TASKS]]로 명시적으로 기다리는 것이 권장돼요."],
   g: [
     ["추가 문법", [
       ["DESTINATION dest", "Destination 하나로 보내요.", "DESTINATION 'Z_TARGET_SYS'"],
@@ -20837,25 +21233,21 @@ Object.assign(DETAIL, {
       ["TABLES / CHANGING", "값을 넘기기만 하고 결과는 여기서 받지 않아요.", ""],
       ["IMPORTING", "쓸 수 없어요. 결과는 콜백에서 RECEIVE의 IMPORTING·TABLES·CHANGING으로 받아요.", ""],
       ["EXCEPTIONS ... resource_failure = n", "pRFC에서 자원이 없을 때예요. MESSAGE를 붙일 수 없어요. system_failure, communication_failure도 쓸 수 있어요.", ""]
-    ]],
-    ["pRFC 자원 기준 (만족하지 않으면 RESOURCE_FAILURE)", [
-      ["사용 가능한 Dialog Work Process", "기본 1개. 예약분이 있어서 실제로는 그보다 더 많이 비어 있어야 해요.", ""],
-      ["한 사용자가 쓰는 Dialog WP 비율", "75%. rdisp/rfc_max_own_used_wp", ""],
-      ["Dialog 대기열의 대기 요청 비율", "5%. rdisp/rfc_max_queue", ""],
-      ["시스템 로그온 비율", "90%. rdisp/rfc_max_login", ""],
-      ["자기 로그온 비율", "25%. rdisp/rfc_max_own_login", ""],
-      ["통신 항목 사용 비율", "90%. rdisp/rfc_max_comm_entries", ""]
-    ], ["기준", "기본값·프로필 파라미터", "예"]]
+    ]]
   ],
   n: [
     "콜백 안에서는 루틴을 끊거나 암묵적 DB 커밋을 일으키는 문장을 쓸 수 없고, 리스트 출력 문장은 실행되지 않아요. 클래스 기반 예외는 콜백 안에서만 처리할 수 있어요(RAISING으로 내보내면 문법 경고).",
     "콜백에 RECEIVE가 없으면 KEEPING TASK를 쓴 것처럼 연결이 남아요. 프로그래밍 오류로 봐야 해요.",
     "pRFC 서버 그룹의 인스턴스는 Dialog WP가 최소 3개, 그중 1개는 비어 있어야 해요. DEFAULT보다 명시적인 서버 그룹이 안전해요. 함수 그룹 SPBT에 병렬 처리 도우미 함수가 있어요.",
-    "aRFC는 호출 쪽에서 DB 커밋을 일으켜요(업데이트 중 제외). 여러 번 부른 함수의 실행 순서는 보장되지 않아요.",
-    "Destination 없는 aRFC의 로그온 언어는 텍스트 환경 언어예요([[SET LOCALE LANGUAGE]] 영향)."
+    "나머지 옵션과 주의는 [[CALL FUNCTION STARTING NEW TASK, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapcall_function_starting_para.htm",
+    "abenapp_server_resources.htm"
   ]
 },
 "WAIT FOR ASYNCHRONOUS TASKS": {
+  lvl: "심화", pre: ["WAIT"],
   order: "WAIT FOR ASYNCHRONOUS TASKS [MESSAGING CHANNELS] [PUSH CHANNELS] UNTIL log_exp [UP TO sec SECONDS]",
   g: [
     ["동작", [
@@ -20879,17 +21271,12 @@ Object.assign(DETAIL, {
     "WAIT가 프로그램을 멈추면 Work Process가 바뀌고 DB 커밋이 일어나요(업데이트 중 제외). 그래서 DB 커서를 여닫는 SQL 문장 사이에서 쓰면 안 돼요.",
     "기다리는 동안 그때까지 등록된 콜백이 모두 실행돼요. 조건 안의 함수형 메서드 호출은 다시 검사할 때마다 다시 실행돼요.",
     "UP TO로 기다림을 끝내도 남은 콜백이 취소되는 것은 아니에요. 나중에 Work Process가 바뀌면 실행될 수 있어요. 프로그램이 끝날 때까지 끝나지 않은 함수의 콜백만 실행되지 않아요.",
-    "sec가 음수면 WAIT_ILLEGAL_TIME_LIMIT 실행 오류가 나요.",
-    "주제가 같은 WAIT UP TO(그냥 시간 기다리기)는 [[WAIT]]를 봐요."
+    "나머지 옵션과 주의는 [[WAIT FOR ASYNCHRONOUS TASKS, 세부]]에 모아 뒀어요."
   ]
 },
 "CALL FUNCTION IN BACKGROUND UNIT": {
-  src: ["abapcall_function_background_para.htm"],
-  p: [
-    "oref는 IF_BGRFC_UNIT을 구현한 클래스의 객체를 가리켜야 해요. 이 객체에 Destination, 트랜잭션(정확히 한 번) 방식인지 큐(정확히 한 번 + 순서) 방식인지, 큐 이름이 들어 있어요.",
-    "같은 unit 객체로 여러 번 부르면 모든 함수가 한 unit으로 함께 실행돼요. 서로 다른 unit 객체를 한 내부 세션에서 여러 개 쓰면 병렬 처리가 돼요. 큐나 Destination 이름이 다르면 병렬, 같으면 같은 큐에서 차례로 실행돼요.",
-    "bgPF(Background Processing Framework)는 bgRFC를 감싸서 오래 걸리는 메서드를 비동기로 돌리게 해 줘요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["oref는 IF_BGRFC_UNIT을 구현한 클래스의 객체를 가리켜야 해요. 이 객체에 Destination, 트랜잭션(정확히 한 번) 방식인지 큐(정확히 한 번 + 순서) 방식인지, 큐 이름이 들어 있어요.", "같은 unit 객체로 여러 번 부르면 모든 함수가 한 unit으로 함께 실행돼요. 서로 다른 unit 객체를 한 내부 세션에서 여러 개 쓰면 병렬 처리가 돼요. 큐나 Destination 이름이 다르면 병렬, 같으면 같은 큐에서 차례로 실행돼요.", "bgPF(Background Processing Framework)는 bgRFC를 감싸서 오래 걸리는 메서드를 비동기로 돌리게 해 줘요."],
   g: [
     ["파라미터 목록", [
       ["EXPORTING", "값을 넘겨요.", "EXPORTING is_book = ls_book"],
@@ -20907,27 +21294,34 @@ Object.assign(DETAIL, {
     "다이얼로그 모듈 안에서 등록하고 거기서 COMMIT WORK로 시작하지 않은 bgRFC는 호출한 쪽의 COMMIT WORK로도 시작되지 않아요.",
     "bgRFC 이전에는 IN BACKGROUND TASK ... AS SEPARATE UNIT으로만 병렬 처리가 됐어요. 지금은 여러 unit 객체를 쓰면 돼요."
   ],
-  chk: ["예제의 CL_BGRFC_DESTINATION_OUTBOUND=>CREATE, CREATE_TRFC_UNIT 이름은 원문 이 페이지에 없어요. 서버(SE24)에서 확인해요."]
+  chk: [
+    "예제의 CL_BGRFC_DESTINATION_OUTBOUND=>CREATE, CREATE_TRFC_UNIT 이름은 원문 이 페이지에 없어요. 서버(SE24)에서 확인해요."
+  ],
+  src: [
+    "abapcall_function_background_para.htm"
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 6: 데이터·통신 인터페이스 (2) Service Binding, ICF, ABAP Channels, ADF, PCP, EPP =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["Service Binding (OData, InA, SQL Service)","abencds_service_bindings.htm","ext",0,"CDS Service Definition을 OData 같은 RESTful 프로토콜에 묶어서 AS ABAP 밖에서 쓸 수 있는 Business Service로 공개하는 Repository 객체예요. ADT의 폼 편집기로 만들고, 활성화하면 SICF에 ICF 서비스가 생겨요.","\" 활성화 뒤 클라이언트가 부르는 주소 모양 (SB_NAME = Service Binding 이름, 대문자)\n\" .../sap/opu/odata/sap/SB_NAME/$metadata\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Flight\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Flight(p_date='20261205')\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Carrier?$expand=_Flight",""],
+["Service Binding (OData, InA, SQL Service)","abencds_service_bindings.htm","ext",0,"CDS Service Definition을 OData 같은 RESTful 프로토콜에 묶어서 AS ABAP 밖에서 쓸 수 있는 Business Service로 공개하는 Repository 객체예요. ADT의 폼 편집기로 만들고, 활성화하면 SICF에 ICF 서비스가 생겨요.","\" 활성화 뒤 클라이언트가 부르는 주소 모양 (SB_NAME = Service Binding 이름, 대문자)\n\" .../sap/opu/odata/sap/SB_NAME/$metadata\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Flight\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Flight(pa_date='20261205')\n\" .../sap/opu/odata/sap/SB_NAME/ZI_Carrier?$expand=_Flight",""],
 ["ICF (Internet Communication Framework, HTTP 서버·클라이언트)","abenicf.htm","ext",0,"ABAP 프로그램이 HTTP, HTTPS, SMTP로 인터넷과 통신하는 클래스·인터페이스 API예요. AS ABAP이 서버(SICF 서비스 + IF_HTTP_EXTENSION 핸들러)도, 클라이언트도 될 수 있어요. 보통은 직접 쓰지 않고 BSP, Web Dynpro, SAP Gateway, RAP 같은 상위 프레임워크가 감싸서 써요.","CLASS zcl_http_carrier DEFINITION PUBLIC CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_http_extension.\nENDCLASS.\nCLASS zcl_http_carrier IMPLEMENTATION.\n  METHOD if_http_extension~handle_request.\n    DATA(lv_carrid) = server->request->get_form_field( 'carrid' ).\n    SELECT SINGLE carrname FROM scarr\n      WHERE carrid = @lv_carrid\n      INTO @DATA(lv_name).\n    server->response->set_cdata( lv_name ).\n  ENDMETHOD.\nENDCLASS.",""],
 ["AMC (ABAP Messaging Channels)","abenamc.htm","ext",0,"ABAP 프로그램끼리 메시지를 주고받는 발행·구독(publish·subscribe) 방식이에요. 서로 다른 사용자 세션과 AS 인스턴스 사이에서도 돼요. 채널은 Repository 객체(SAMC)로 만들고, CL_AMC_CHANNEL_MANAGER로 보내는 쪽(producer)과 받는 쪽(consumer)을 만들어요.","\" 보내기\nDATA(lo_prod) = CAST if_amc_message_producer_text(\n  cl_amc_channel_manager=>create_message_producer(\n    i_application_id = 'ZAMC_FLIGHT'\n    i_channel_id     = '/seats' ) ).\nlo_prod->send( i_message = `LH 0400 좌석 변경` ).\n\n\" 받기\nDATA(lo_cons) = cl_amc_channel_manager=>create_message_consumer(\n  i_application_id = 'ZAMC_FLIGHT'\n  i_channel_id     = '/seats' ).\nDATA(lo_recv) = NEW lcl_receiver( ).   \" IF_AMC_MESSAGE_RECEIVER_TEXT 구현\nlo_cons->start_message_delivery( i_receiver = lo_recv ).\nWAIT FOR MESSAGING CHANNELS UNTIL lo_recv->mv_got = abap_true UP TO 30 SECONDS.",""],
 ["WAIT FOR MESSAGING CHANNELS","abapwait_amc.htm","ext",0,"AMC 받는 프로그램에서, 조건이 참이 될 때까지 등록한 receiver 객체의 RECEIVE 메서드가 실행되기를 기다려요. 기다리는 동안 Work Process가 바뀌고 DB 커밋이 일어나요.","WAIT FOR MESSAGING CHANNELS\n     UNTIL lo_recv->mv_count >= 3\n     UP TO 60 SECONDS.\nIF sy-subrc = 8.\n  \" 시간 초과\nENDIF.",""],
 ["APC (ABAP Push Channels, WebSocket·TCP)","abenapc.htm","ext",0,"WebSocket이나 TCP 소켓으로 인터넷과 양방향(push) 통신을 하게 해 줘요. AS ABAP이 APC 서버, APC 클라이언트, detached 클라이언트가 될 수 있어요. 서버는 Push Channel Repository 객체(SAPC)와 APC 핸들러 클래스(ON_START, ON_MESSAGE)로 만들어요.","\" APC 핸들러 클래스 (WebSocket, 서브프로토콜 없음, stateless)\nMETHOD if_apc_wsp_extension~on_message.\n  TRY.\n      DATA(lv_text) = i_message->get_text( ).\n      DATA(lo_msg) = i_message_manager->create_message( ).\n      lo_msg->set_text( |받음: { lv_text }| ).\n      i_message_manager->send( lo_msg ).\n    CATCH cx_apc_error.\n  ENDTRY.\nENDMETHOD.",""],
 ["WAIT FOR PUSH CHANNELS","abapwait_apc.htm","ext",0,"APC 클라이언트 프로그램에서, 조건이 참이 될 때까지 서버에서 온 메시지로 핸들러의 ON_MESSAGE가 실행되기를 기다려요.","lo_client->connect( ).\nlo_msg->set_text( `ping` ).\nlo_mgr->send( lo_msg ).\nWAIT FOR PUSH CHANNELS\n     UNTIL lo_handler->mv_reply IS NOT INITIAL\n     UP TO 10 SECONDS.",""],
 ["Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)","abenapc_non_blocking_model.htm","ext",0,"stateful APC 서버·detached 클라이언트와 ABAP Daemon은 들어오는 메시지를 막지 않도록 non-blocking 모드로 돌아요. 이 모드에서는 화면 호출, 프로그램 호출, WAIT 같은 '멈추는' 문장을 쓸 수 없어요. 기다려야 하면 ABAP Timer를 써요.","\" WAIT 대신 ABAP Timer\nDATA(lo_tm) = cl_abap_timer_manager=>get_timer_manager( ).\nlo_tm->start_timer( i_timer_handler = me      \" IF_ABAP_TIMER_HANDLER 구현\n                    i_timeout       = 5000 ). \" 밀리초",""],
-["ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)","abenabap_daemon.htm","ext",0,"AS 인스턴스가 살아 있는 동안 백그라운드에서 계속 살아 있는 ABAP 객체(데몬)를 만드는 프레임워크예요. 이벤트(ON_START, ON_MESSAGE, ON_ERROR ...)에 반응하고, 오류로 죽으면 자동으로 다시 시작돼요. 데몬 클래스는 CL_ABAP_DAEMON_EXT_BASE를 상속하고, 사용하는 쪽은 CL_ABAP_DAEMON_CLIENT_MANAGER로 시작·연결·정지해요.","\" 시작\ncl_abap_daemon_client_manager=>start(\n  EXPORTING i_class_name  = 'ZCL_FLIGHT_DAEMON'\n            i_name        = CONV #( 'FLIGHT_WATCH' )\n  IMPORTING e_instance_id = DATA(lv_id) ).\n\n\" PCP 메시지 보내기\nDATA(lo_pcp) = cl_ac_message_type_pcp=>create( ).\nlo_pcp->set_text( `refresh` ).\ncl_abap_daemon_client_manager=>attach( lv_id )->send( lo_pcp ).",""],
-["PCP (Push Channel Protocol)","abenpcp.htm","ext",0,"SAP이 정한 메시지 형식이에요. HTTP 메시지처럼 '이름:값' 헤더 필드들과 본문으로 되어 있어요. AMC·APC 메시지 형식으로 쓸 수 있고, ABAP Daemon과는 PCP로만 통신해요. ABAP에서는 CL_AC_MESSAGE_TYPE_PCP로 다뤄요.","DATA(lo_pcp) = cl_ac_message_type_pcp=>create( ).\nlo_pcp->set_field( i_name = 'carrid' i_value = 'LH' ).\nlo_pcp->set_text( `seat update` ).\n\nDATA(lv_carr) = lo_pcp->get_field( 'carrid' ).",""],
+["ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)","abenabap_daemon.htm","ext",0,"AS 인스턴스가 살아 있는 동안 백그라운드에서 계속 살아 있는 ABAP 객체(데몬)를 만드는 프레임워크예요. 이벤트(ON_START, ON_MESSAGE, ON_ERROR ...)에 반응하고, 오류로 죽으면 자동으로 다시 시작돼요. 데몬 클래스는 CL_ABAP_DAEMON_EXT_BASE를 상속하고, 사용하는 쪽은 CL_ABAP_DAEMON_CLIENT_MANAGER로 시작·연결·정지해요.","\" 시작\ncl_abap_daemon_client_manager=>start(\n  EXPORTING i_class_name  = 'ZCL_FLIGHT_DAEMON'\n            i_name        = CONV #( 'FLIGHT_WATCH' )\n  IMPORTING e_instance_id = DATA(gv_id) ).\n\n\" PCP 메시지 보내기\nDATA(lo_pcp) = cl_ac_message_type_pcp=>create( ).\nlo_pcp->set_text( `refresh` ).\ncl_abap_daemon_client_manager=>attach( gv_id )->send( lo_pcp ).",""],
+["PCP (Push Channel Protocol)","abenpcp.htm","ext",0,"SAP이 정한 메시지 형식이에요. HTTP 메시지처럼 '이름:값' 헤더 필드들과 본문으로 되어 있어요. AMC·APC 메시지 형식으로 쓸 수 있고, ABAP Daemon과는 PCP로만 통신해요. ABAP에서는 CL_AC_MESSAGE_TYPE_PCP로 다뤄요.","DATA(lo_pcp) = cl_ac_message_type_pcp=>create( ).\nlo_pcp->set_field( i_name = 'carrid' i_value = 'LH' ).\nlo_pcp->set_text( `seat update` ).\n\nDATA(gv_carr) = lo_pcp->get_field( 'carrid' ).",""],
 ["EPP (Extended Passport)","abenepp.htm","ext",0,"클라이언트에서 서버로 같이 넘겨서 시스템 경계를 넘는 호출 흐름을 추적하는 데이터 구조예요. RFC와 HTTP(ICF)에서 지원되고, 덤프(ST22)에도 주요 EPP 값이 나와요. ABAP에서는 CL_EPP_GLOBAL_FACTORY=>GET_SECTION으로 읽어요.","DATA(lo_epp) = cl_epp_global_factory=>get_section( ).\n\" IF_EPP_GLOBAL_SECTION의 메서드로 root context ID, connection ID 등을 읽어요",""]
 );
 
 Object.assign(DETAIL, {
 "Service Binding (OData, InA, SQL Service)": {
+  lvl: "심화", pre: [],
+  p: ["활성화하면 SAP Gateway와 RAP query engine 등을 거쳐 서비스가 공개되고, OData용 ICF 서비스가 생겨요(SICF에서 보여요). ICF 노드는 /sap/opu/odata/sap/SB_NAME이에요.", "루트 엔터티가 RAP Behavior Definition과 Behavior Pool로 정의된 RAP BO면 HTTP POST로 쓰기(트랜잭션) 요청도 할 수 있어요. 내부 프레임워크가 핸들러 메서드를 올바른 순서로 불러요."],
   g: [
     ["Service Binding 유형", [
       ["OData V2 / V4 - UI", "SAPUI5 같은 UI 기술용이에요. 데이터에 UI 제어 요소(프레임워크 Annotation으로 정의)가 들어 있어요.", "Fiori Elements 앱"],
@@ -20941,26 +21335,19 @@ Object.assign(DETAIL, {
       ["Abstract Entity", "CDS Abstract Entity를 공개하는 Service Definition에는 Service Binding을 만들 수 없어요.", ""],
       ["입력 파라미터 타입", "Simple Type이나 Data Element로 타이핑해야 해요. 내장 Dictionary 타입을 직접 쓰면 안 돼요.", ""],
       ["데이터 타입", "OData 버전에 따라 지원하지 않는 타입이 있어요.", ""],
-      ["RAP 액션 이름·파라미터", "이름 충돌이 없고 OData 버전의 길이 제한을 넘지 않아야 해요. 파라미터 구조가 엔터티 키 필드와 겹치면 안 돼요.", ""],
-      ["Provider Contract", "Service Definition에 Provider Contract가 있으면 그것과 맞아야 해요.", ""]
+      ["RAP 액션 이름·파라미터", "이름 충돌이 없고 OData 버전의 길이 제한을 넘지 않아야 해요. 파라미터 구조가 엔터티 키 필드와 겹치면 안 돼요.", ""]
     ], ["제약", "내용", "예"]]
-  ],
-  p: [
-    "활성화하면 SAP Gateway와 RAP query engine 등을 거쳐 서비스가 공개되고, OData용 ICF 서비스가 생겨요(SICF에서 보여요). ICF 노드는 /sap/opu/odata/sap/SB_NAME이에요.",
-    "루트 엔터티가 RAP Behavior Definition과 Behavior Pool로 정의된 RAP BO면 HTTP POST로 쓰기(트랜잭션) 요청도 할 수 있어요. 내부 프레임워크가 핸들러 메서드를 올바른 순서로 불러요."
   ],
   n: [
     "활성화한 뒤 ADT의 폼 편집기에 URL이 보이고 서비스를 바로 테스트할 수 있어요.",
     "SAP Gateway는 AS ABAP의 OData 데이터에 접근하는 OData 클라이언트 프록시도 제공해요.",
-    "생성된 ICF 서비스의 기본 HTTP 요청 핸들러는 SAP Gateway의 /IWFND/CL_SODATA_HTTP_HNDL_OAT예요."
+    "생성된 ICF 서비스의 기본 HTTP 요청 핸들러는 SAP Gateway의 /IWFND/CL_SODATA_HTTP_HNDL_OAT예요.",
+    "나머지 옵션과 주의는 [[Service Binding (OData, InA, SQL Service), 세부]]에 모아 뒀어요."
   ]
 },
 "ICF (Internet Communication Framework, HTTP 서버·클라이언트)": {
-  p: [
-    "실제 인터넷 통신은 AS ABAP의 ICM(Internet Communication Manager)이 맡아요. ICM이 Work Process와 통신하고, 그 Task Handler가 ICF를 제어해요. AS ABAP이 서버인 경우와 클라이언트인 경우는 ICF 안에서 서로 다른 인터페이스·클래스 갈래로 나뉘어요.",
-    "서버: 인터넷에서 부를 서비스는 SICF 서비스 트리에 노드로 만들어요(이동 가능한 Repository 객체). 트리의 첫 노드가 호스트·포트 주소이고, 노드 위치가 URL 경로가 돼요. 서비스에는 IF_HTTP_EXTENSION을 구현한 전역 클래스를 하나 이상 연결해요. 요청이 오면 ICF가 그 클래스의 객체(HTTP 요청 핸들러)를 만들고 HANDLE_REQUEST를 불러요. 파라미터 SERVER(IF_HTTP_SERVER)의 속성 REQUEST(IF_HTTP_REQUEST)와 RESPONSE(IF_HTTP_RESPONSE)로 요청을 읽고 응답을 써요.",
-    "요청은 별도 ICF 세션에서 ICF 처리로 실행돼요. 여기서는 MESSAGE, BREAK-POINT 같은 문장이 대화 처리와 다르게 동작해요. 디버깅은 외부 브레이크포인트(External Breakpoint)로 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["실제 인터넷 통신은 AS ABAP의 ICM(Internet Communication Manager)이 맡아요. ICM이 Work Process와 통신하고, 그 Task Handler가 ICF를 제어해요. AS ABAP이 서버인 경우와 클라이언트인 경우는 ICF 안에서 서로 다른 인터페이스·클래스 갈래로 나뉘어요.", "서버: 인터넷에서 부를 서비스는 SICF 서비스 트리에 노드로 만들어요(이동 가능한 Repository 객체). 트리의 첫 노드가 호스트·포트 주소이고, 노드 위치가 URL 경로가 돼요. 서비스에는 IF_HTTP_EXTENSION을 구현한 전역 클래스를 하나 이상 연결해요. 요청이 오면 ICF가 그 클래스의 객체(HTTP 요청 핸들러)를 만들고 HANDLE_REQUEST를 불러요. 파라미터 SERVER(IF_HTTP_SERVER)의 속성 REQUEST(IF_HTTP_REQUEST)와 RESPONSE(IF_HTTP_RESPONSE)로 요청을 읽고 응답을 써요.", "요청은 별도 ICF 세션에서 ICF 처리로 실행돼요. 여기서는 MESSAGE, BREAK-POINT 같은 문장이 대화 처리와 다르게 동작해요. 디버깅은 외부 브레이크포인트(External Breakpoint)로 해요."],
   g: [
     ["ICF 구성 요소", [
       ["ICM", "인터넷 연결을 실제로 받고 보내는 프로세스예요.", ""],
@@ -20975,19 +21362,15 @@ Object.assign(DETAIL, {
     "ICF 서버·클라이언트로 응답을 보내기 전마다 DB 커밋이 일어나요(업데이트 중 제외).",
     "HTTP/HTTPS는 양방향이 아니에요. 늘 한쪽이 클라이언트, 다른 쪽이 서버예요. 양방향이 필요하면 [[APC (ABAP Push Channels, WebSocket·TCP)]]를 써요.",
     "특수 핸들러 클래스로 MIME Repository 객체를 ICF 서비스로 바로 내보낼 수 있어요.",
-    "클라이언트: SICF에서 HTTP 클라이언트 프록시 설정이 맞으면, CL_HTTP_CLIENT(IF_HTTP_CLIENT)의 팩토리 메서드로 웹 주소에 묶인 클라이언트 객체를 만들어요. 서버 객체처럼 REQUEST, RESPONSE 속성으로 요청을 보내고 응답을 받아요.",
-    "보안: ICF API로 VSI 바이러스 검사(검사 프로필 선택)를 할 수 있어요. 직접 HTML을 만들면 Cross Site Scripting을 막아야 하고, 클릭재킹 방지를 위해 server->response->set_header_field( name = 'X-Frame-Options' value = 'SAMEORIGIN' )(또는 DENY)처럼 헤더를 넣어요."
+    "나머지 옵션과 주의는 [[ICF (Internet Communication Framework, HTTP 서버·클라이언트), 세부]]에 모아 뒀어요."
   ],
-  chk: ["CL_HTTP_CLIENT의 팩토리 메서드 이름(CREATE_BY_URL, CREATE_BY_DESTINATION 등)은 원문에 이름이 나오지 않아요. SE24에서 확인해요."]
+  chk: [
+    "CL_HTTP_CLIENT의 팩토리 메서드 이름(CREATE_BY_URL, CREATE_BY_DESTINATION 등)은 원문에 이름이 나오지 않아요. SE24에서 확인해요."
+  ]
 },
 "AMC (ABAP Messaging Channels)": {
-  src: ["abenabap_channels.htm"],
-  p: [
-    "채널은 애플리케이션과 이름으로 구별해요. 이름은 /로 시작하고 대소문자를 구별하지 않아요. Repository Browser에서 패키지 오른쪽 메뉴 Connectivity, 또는 SAMC로 만들어요. AS 인스턴스 사이 통신은 Message Server를 거쳐요.",
-    "보내기(publish): CL_AMC_CHANNEL_MANAGER=>CREATE_MESSAGE_PRODUCER로 보내는 객체를 만들고, 채널 메시지 유형에 맞는 인터페이스(IF_AMC_MESSAGE_PRODUCER_TEXT / _BINARY / _PCP)로 캐스트해서 SEND를 불러요. 보내는 쪽은 보통 받는 쪽이 있는지 몰라요.",
-    "받기(subscribe): CREATE_MESSAGE_CONSUMER로 consumer(IF_AMC_MESSAGE_CONSUMER)를 만들고, START_MESSAGE_DELIVERY로 receiver 객체를 등록해요. receiver는 IF_AMC_MESSAGE_RECEIVER_TEXT / _BINARY / _PCP 중 하나를 구현하고, 그 RECEIVE 메서드가 콜백이에요. 그 뒤 [[WAIT FOR MESSAGING CHANNELS]]로 기다려요. STOP_MESSAGE_DELIVERY로 등록을 풀고, 프로그램이 끝나면 자동으로 풀려요.",
-    "점대점(point-to-point): 받는 쪽이 GET_CONSUMER_SESSION_ID로 자기 세션 ID를 알려 주면, 보내는 쪽이 CREATE_MESSAGE_PRODUCER_BY_ID(I_CONSUMER_SESSION_ID)로 그 세션에만 보내요. I_COMMUNICATION_TYPE으로 동기(전달 확인을 기다리고 실패하면 예외)·비동기(기본)를 골라요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["채널은 애플리케이션과 이름으로 구별해요. 이름은 /로 시작하고 대소문자를 구별하지 않아요. Repository Browser에서 패키지 오른쪽 메뉴 Connectivity, 또는 SAMC로 만들어요. AS 인스턴스 사이 통신은 Message Server를 거쳐요.", "보내기(publish): CL_AMC_CHANNEL_MANAGER=>CREATE_MESSAGE_PRODUCER로 보내는 객체를 만들고, 채널 메시지 유형에 맞는 인터페이스(IF_AMC_MESSAGE_PRODUCER_TEXT / _BINARY / _PCP)로 캐스트해서 SEND를 불러요. 보내는 쪽은 보통 받는 쪽이 있는지 몰라요.", "받기(subscribe): CREATE_MESSAGE_CONSUMER로 consumer(IF_AMC_MESSAGE_CONSUMER)를 만들고, START_MESSAGE_DELIVERY로 receiver 객체를 등록해요. receiver는 IF_AMC_MESSAGE_RECEIVER_TEXT / _BINARY / _PCP 중 하나를 구현하고, 그 RECEIVE 메서드가 콜백이에요. 그 뒤 [[WAIT FOR MESSAGING CHANNELS]]로 기다려요. STOP_MESSAGE_DELIVERY로 등록을 풀고, 프로그램이 끝나면 자동으로 풀려요.", "점대점(point-to-point): 받는 쪽이 GET_CONSUMER_SESSION_ID로 자기 세션 ID를 알려 주면, 보내는 쪽이 CREATE_MESSAGE_PRODUCER_BY_ID(I_CONSUMER_SESSION_ID)로 그 세션에만 보내요. I_COMMUNICATION_TYPE으로 동기(전달 확인을 기다리고 실패하면 예외)·비동기(기본)를 골라요."],
   g: [
     ["채널 속성", [
       ["메시지 유형 TEXT / BINARY / PCP", "보낼 수 있는 데이터 타입이에요. 글자 문자열, 바이트 문자열, PCP 메시지.", ""],
@@ -21009,9 +21392,15 @@ Object.assign(DETAIL, {
     "CREATE_MESSAGE_PRODUCER의 I_SUPPRESS_ECHO로 지금 ABAP 세션에 자기 메시지가 돌아오지 않게 할 수 있어요. APC와 묶을 때 쓸모 있어요.",
     "START_MESSAGE_DELIVERY, STOP_MESSAGE_DELIVERY는 DB 커밋을 일으켜요. 업데이트 중에는 AMC 메시지를 받을 수 없어요."
   ],
-  chk: ["예제의 CREATE_MESSAGE_PRODUCER 파라미터 이름(i_application_id, i_channel_id)과 START_MESSAGE_DELIVERY의 i_receiver는 원문 설명에 이름이 나오지 않아요. SE24에서 확인해요."]
+  chk: [
+    "예제의 CREATE_MESSAGE_PRODUCER 파라미터 이름(i_application_id, i_channel_id)과 START_MESSAGE_DELIVERY의 i_receiver는 원문 설명에 이름이 나오지 않아요. SE24에서 확인해요."
+  ],
+  src: [
+    "abenabap_channels.htm"
+  ]
 },
 "WAIT FOR MESSAGING CHANNELS": {
+  lvl: "심화", pre: ["WAIT FOR ASYNCHRONOUS TASKS"],
   order: "WAIT FOR MESSAGING CHANNELS [PUSH CHANNELS] [ASYNCHRONOUS TASKS] UNTIL log_exp [UP TO sec SECONDS]",
   g: [
     ["동작", [
@@ -21030,21 +21419,12 @@ Object.assign(DETAIL, {
     "AMC 받는 프로그램에서만 써요.",
     "기다리면 Work Process가 바뀌고 DB 커밋이 일어나요(업데이트 중 제외). DB 커서를 여닫는 SQL 문장 사이에서 쓰면 안 돼요.",
     "조건 안의 메서드 호출은 다시 검사할 때마다 다시 실행돼요. 비슷한 변형: [[WAIT FOR ASYNCHRONOUS TASKS]], [[WAIT FOR PUSH CHANNELS]].",
-    "UNTIL log_exp는 꼭 있어야 해요. UP TO의 sec는 타입 f의 양수이고 단위는 초, 해상도는 1밀리초예요.",
-    "receiver가 없으면 UP TO는 무시돼요. RECEIVE 메서드가 도는 시간에는 UP TO가 적용되지 않아서, 지정한 시간보다 오래 걸릴 수 있어요.",
-    "기다리는 동안 프로그램은 그 상태로 멈춰요. RECEIVE 메서드가 바꾸지 않은 데이터 객체는 마지막으로 조건을 검사했을 때 값 그대로예요.",
-    "sec에 음수를 주면 잡을 수 없는 예외(런타임 오류 WAIT_ILLEGAL_TIME_LIMIT)가 나요."
+    "나머지 옵션과 주의는 [[WAIT FOR MESSAGING CHANNELS, 세부]]에 모아 뒀어요."
   ]
 },
 "APC (ABAP Push Channels, WebSocket·TCP)": {
-  p: [
-    "WebSocket과 TCP 소켓은 둘 다 TCP 위에서 돌아서 push가 가능해요. HTTP처럼 요청이 있어야만 응답하는(pull) 것이 아니라, 연결이 열려 있으면 서버가 정보가 생기는 대로 보낼 수 있어요. WebSocket은 웹 브라우저와, TCP 소켓은 WebSocket을 모르는 임베디드 시스템·PLC(IoT 장치)와 통신할 때 써요.",
-    "서버: Push Channel을 Repository 객체로 만들 때(패키지 메뉴 Connectivity 또는 SAPC) 연결 유형(WebSocket/TCP)과 stateless/stateful을 정해요. 그러면 SICF 노드(Push Channel 주소, 직접 테스트는 안 됨)와 APC 핸들러 클래스가 같이 생겨요. TCP는 ICF alias로 포트를 설정해야 해요. WebSocket에는 서브프로토콜로 PCP를 붙일 수 있어요.",
-    "핸들러 클래스는 ON_START(채널이 열릴 때, AMC 바인딩 등), ON_MESSAGE(메시지가 올 때, 응답 보내기)를 재정의해요. 선택으로 ON_ACCEPT(연결을 열지 결정), ON_CLOSE, ON_ERROR가 있어요. TCP 핸들러는 IF_APC_TCP_SERVER_CONFIG~ON_CONNECTION_SETUP에서 프레임 구조(종료 문자나 길이, IF_APC_TCP_FRAME_TYPES)를 정해야 해요. 메시지는 별도 APC 세션에서 처리되고, stateful이면 [[Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)]]로 돌아요.",
-    "클라이언트: IF_APC_WSP_EVENT_HANDLER(또는 _PCP)를 구현한 핸들러(ON_OPEN, ON_MESSAGE, ON_CLOSE, ON_ERROR)를 만들고, CL_APC_WSP_CLIENT_MANAGER=>CREATE_BY_URL / CREATE_BY_DESTINATION(WebSocket) 또는 CL_APC_TCP_CLIENT_MANAGER=>CREATE(TCP)로 IF_APC_WSP_CLIENT 객체를 받아요. CONNECT로 열고 CLOSE로 닫아요. GET_MESSAGE_MANAGER로 메시지를 만들어 보내고, 응답은 [[WAIT FOR PUSH CHANNELS]]나 화면 단계 끝 같은 Work Process 전환 때 ON_MESSAGE로 받아요.",
-    "Detached 클라이언트: CL_APC_WSP_CLIENT_CONN_MANAGER / CL_APC_TCP_CLIENT_CONN_MANAGER로 연결을 열고 CONNECT_AND_DETACH로 바로 떼어 내요. ON_OPEN에서 IF_APC_WSP_SERVER_CONTEXT~GET_CONNECTION_ATTACH_HANDLE로 연결 핸들을 얻고, 다른(또는 같은) 세션이 ATTACH로 붙어서 메시지를 보내요. AS ABAP이 스스로 APC 연결을 열어 서버 역할을 하고 싶을 때 써요.",
-    "AMC 연결: APC만으로는 WebSocket이 AS 인스턴스 하나와만 통신해요. 핸들러에서 바인딩 매니저의 IF_APC_WSP_BINDING_MANAGER~BIND_AMC_MESSAGE_CONSUMER로 AMC 채널을 묶으면 그 채널 메시지가 자동으로 APC 메시지로 전달돼서 인스턴스에 상관없이 통신할 수 있어요. UNBIND_AMC_MESSAGE_CONSUMER로 풀어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["WebSocket과 TCP 소켓은 둘 다 TCP 위에서 돌아서 push가 가능해요. HTTP처럼 요청이 있어야만 응답하는(pull) 것이 아니라, 연결이 열려 있으면 서버가 정보가 생기는 대로 보낼 수 있어요. WebSocket은 웹 브라우저와, TCP 소켓은 WebSocket을 모르는 임베디드 시스템·PLC(IoT 장치)와 통신할 때 써요.", "서버: Push Channel을 Repository 객체로 만들 때(패키지 메뉴 Connectivity 또는 SAPC) 연결 유형(WebSocket/TCP)과 stateless/stateful을 정해요. 그러면 SICF 노드(Push Channel 주소, 직접 테스트는 안 됨)와 APC 핸들러 클래스가 같이 생겨요. TCP는 ICF alias로 포트를 설정해야 해요. WebSocket에는 서브프로토콜로 PCP를 붙일 수 있어요.", "핸들러 클래스는 ON_START(채널이 열릴 때, AMC 바인딩 등), ON_MESSAGE(메시지가 올 때, 응답 보내기)를 재정의해요. 선택으로 ON_ACCEPT(연결을 열지 결정), ON_CLOSE, ON_ERROR가 있어요. TCP 핸들러는 IF_APC_TCP_SERVER_CONFIG~ON_CONNECTION_SETUP에서 프레임 구조(종료 문자나 길이, IF_APC_TCP_FRAME_TYPES)를 정해야 해요. 메시지는 별도 APC 세션에서 처리되고, stateful이면 [[Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)]]로 돌아요.", "클라이언트: IF_APC_WSP_EVENT_HANDLER(또는 _PCP)를 구현한 핸들러(ON_OPEN, ON_MESSAGE, ON_CLOSE, ON_ERROR)를 만들고, CL_APC_WSP_CLIENT_MANAGER=>CREATE_BY_URL / CREATE_BY_DESTINATION(WebSocket) 또는 CL_APC_TCP_CLIENT_MANAGER=>CREATE(TCP)로 IF_APC_WSP_CLIENT 객체를 받아요. CONNECT로 열고 CLOSE로 닫아요. GET_MESSAGE_MANAGER로 메시지를 만들어 보내고, 응답은 [[WAIT FOR PUSH CHANNELS]]나 화면 단계 끝 같은 Work Process 전환 때 ON_MESSAGE로 받아요.", "Detached 클라이언트: CL_APC_WSP_CLIENT_CONN_MANAGER / CL_APC_TCP_CLIENT_CONN_MANAGER로 연결을 열고 CONNECT_AND_DETACH로 바로 떼어 내요. ON_OPEN에서 IF_APC_WSP_SERVER_CONTEXT~GET_CONNECTION_ATTACH_HANDLE로 연결 핸들을 얻고, 다른(또는 같은) 세션이 ATTACH로 붙어서 메시지를 보내요. AS ABAP이 스스로 APC 연결을 열어 서버 역할을 하고 싶을 때 써요.", "AMC 연결: APC만으로는 WebSocket이 AS 인스턴스 하나와만 통신해요. 핸들러에서 바인딩 매니저의 IF_APC_WSP_BINDING_MANAGER~BIND_AMC_MESSAGE_CONSUMER로 AMC 채널을 묶으면 그 채널 메시지가 자동으로 APC 메시지로 전달돼서 인스턴스에 상관없이 통신할 수 있어요. UNBIND_AMC_MESSAGE_CONSUMER로 풀어요."],
   g: [
     ["APC 핸들러 클래스의 상위 클래스", [
       ["CL_APC_WSP_EXT_STATELESS_BASE", "WebSocket, stateless, 서브프로토콜 없어요.", ""],
@@ -21053,29 +21433,16 @@ Object.assign(DETAIL, {
       ["CL_APC_WSP_EXT_STATEFUL_PCP_B", "WebSocket, stateful, PCP", ""],
       ["CL_APC_TCP_EXT_STATELESS_BASE", "TCP 소켓, stateless", ""],
       ["CL_APC_TCP_EXT_STATEFUL_BASE", "TCP 소켓, stateful", ""]
-    ], ["상위 클래스", "프로토콜·상태", "예"]],
-    ["시나리오", [
-      ["APC 서버 (stateless / stateful)", "Push Channel + 핸들러 클래스. stateful이면 핸들러 속성이 접근 사이에 유지돼요.", "DEMO_APC, DEMO_APC_PCP_STATEFUL"],
-      ["APC 클라이언트", "AS ABAP이 다른 WebSocket·TCP 서버에 접속해요.", ""],
-      ["Detached 클라이언트", "연결을 열고 떼어 낸 뒤 attached 클라이언트가 이어 받아요.", ""],
-      ["시스템 전체 접근", "연결 핸들을 아는 프로그램이 ATTACH로 접근 객체를 만들어, 다른 인스턴스에 있는 APC 연결에도 메시지를 보내요.", ""]
-    ], ["시나리오", "설명", "예"]],
-    ["보안·도구", [
-      ["바이러스 검사 프로필", "들어오고 나가는 메시지를 VSI로 검사해요.", ""],
-      ["SAPC_CROSS_ORIGIN (테이블 APC_CROSS_ORIGIN)", "기본은 같은 주소·도메인에서 만든 WebSocket만 받아요. 다른 출처는 여기에 등록하고, 권한 객체 S_APC_ORIG가 필요해요.", ""],
-      ["CX_APC_ERROR", "Push Channel 규칙 위반 등 오류 예외예요.", ""],
-      ["SMWS", "AS ABAP의 모든 APC 연결을 보고 남는 연결을 닫아요.", ""]
-    ], ["이름", "용도", "예"]]
+    ], ["상위 클래스", "프로토콜·상태", "예"]]
   ],
   n: [
     "메시지를 보낼 때마다, APC 처리를 끝낼 때마다 DB 커밋이 일어나요(업데이트 중 제외). 클라이언트 핸들러 메서드 안에서는 DB 커밋(명시·암묵)을 하면 APC_ILLEGAL_STATEMENT 실행 오류가 나요.",
     "서브프로토콜이 없으면 클라이언트(브라우저)에 특별한 요구가 없어요. PCP를 쓰면 클라이언트도 PCP API를 써야 해요. 브라우저용 JavaScript는 MIME Repository /sap/public/bc/ur/sap-pcp-websocket.js에 있어요.",
-    "TCP 소켓은 AMC와 묶을 수 없어요. 업데이트 중에도 묶을 수 없어요. 한 Push Channel은 한 채널에 한 번만 묶을 수 있고, 다시 묶거나 없는 바인딩을 풀면 예외가 나요.",
-    "attached 클라이언트로 보내는 메시지는 약 1MB로 제한돼요(rdisp/long_messages/max_length).",
-    "같은 AS ABAP이 detached와 attached 역할을 함께 하면 자기 메시지에 답하지 않도록 PCP 헤더 필드로 구별하는 것이 좋아요."
+    "나머지 옵션과 주의는 [[APC (ABAP Push Channels, WebSocket·TCP), 세부]]에 모아 뒀어요."
   ]
 },
 "WAIT FOR PUSH CHANNELS": {
+  lvl: "심화", pre: [],
   order: "WAIT FOR PUSH CHANNELS [MESSAGING CHANNELS] [ASYNCHRONOUS TASKS] UNTIL log_exp [UP TO sec SECONDS]",
   g: [
     ["동작·sy-subrc", [
@@ -21095,7 +21462,7 @@ Object.assign(DETAIL, {
   ]
 },
 "Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)": {
-  src: ["abenadf_non_blocking_model.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["금지 문장", [
       ["호출", "SUBMIT, CALL TRANSACTION, CALL DIALOG, CALL SCREEN, CALL SELECTION-SCREEN, SET SCREEN, 그리고 (APC만) sRFC용 CALL FUNCTION DESTINATION", ""],
@@ -21110,14 +21477,16 @@ Object.assign(DETAIL, {
   n: [
     "WAIT 대신 ABAP Timer를 써요. CL_ABAP_TIMER_MANAGER(IF_ABAP_TIMER_MANAGER)로 타이머를 만들고, IF_ABAP_TIMER_HANDLER를 구현한 객체가 타이머 이벤트를 받아요. ABAP Timer는 non-blocking 모드(APC, ABAP Daemon 세션)에서만 쓸 수 있어요."
   ],
-  chk: ["예제의 GET_TIMER_MANAGER, START_TIMER 메서드·파라미터 이름은 원문에 나오지 않아요. SE24에서 확인해요."]
+  chk: [
+    "예제의 GET_TIMER_MANAGER, START_TIMER 메서드·파라미터 이름은 원문에 나오지 않아요. SE24에서 확인해요."
+  ],
+  src: [
+    "abenadf_non_blocking_model.htm"
+  ]
 },
 "ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE)": {
-  p: [
-    "데몬은 특별한 ABAP Daemon 세션 안에 사는 데몬 클래스의 인스턴스예요. 명시적으로 멈추지 않으면 AS 인스턴스가 살아 있는 동안 계속 살아요. 실행 오류나 E·A·X 메시지로 끝나면 자동으로 다시 만들어져요. 인스턴스가 내려갈 때 같은 문맥 정보로 다른 인스턴스에 새 데몬을 만들어 일을 넘길 수 있어요.",
-    "데몬 클래스는 CL_ABAP_DAEMON_EXT_BASE를 상속하는 전역 클래스이고 public으로 인스턴스를 만들 수 있어야 해요. 상속받은 IF_ABAP_DAEMON_EXTENSION의 메서드를 구현해 데몬 이벤트에 반응해요. ON_ACCEPT를 뺀 모든 메서드는 I_CONTEXT(IF_ABAP_DAEMON_CONTEXT) 문맥 객체를 받아요.",
-    "사용하는 쪽은 CL_ABAP_DAEMON_CLIENT_MANAGER(ABAP Daemon Manager)의 정적 메서드를 써요. 데몬은 만든 프로그램만 Manager로 쓸 수 있고(다른 프로그램은 예외), 같은 AS ABAP과 같은 클라이언트에서만 돌아요. 여러 프로그램이 쓰려면 Manager 호출을 클래스 하나로 감싸는 것이 좋아요. 사용자와 데몬은 PCP 메시지로만 통신해요."
-  ],
+  lvl: "심화", pre: ["Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)"],
+  p: ["데몬은 특별한 ABAP Daemon 세션 안에 사는 데몬 클래스의 인스턴스예요. 명시적으로 멈추지 않으면 AS 인스턴스가 살아 있는 동안 계속 살아요. 실행 오류나 E·A·X 메시지로 끝나면 자동으로 다시 만들어져요. 인스턴스가 내려갈 때 같은 문맥 정보로 다른 인스턴스에 새 데몬을 만들어 일을 넘길 수 있어요.", "데몬 클래스는 CL_ABAP_DAEMON_EXT_BASE를 상속하는 전역 클래스이고 public으로 인스턴스를 만들 수 있어야 해요. 상속받은 IF_ABAP_DAEMON_EXTENSION의 메서드를 구현해 데몬 이벤트에 반응해요. ON_ACCEPT를 뺀 모든 메서드는 I_CONTEXT(IF_ABAP_DAEMON_CONTEXT) 문맥 객체를 받아요.", "사용하는 쪽은 CL_ABAP_DAEMON_CLIENT_MANAGER(ABAP Daemon Manager)의 정적 메서드를 써요. 데몬은 만든 프로그램만 Manager로 쓸 수 있고(다른 프로그램은 예외), 같은 AS ABAP과 같은 클라이언트에서만 돌아요. 여러 프로그램이 쓰려면 Manager 호출을 클래스 하나로 감싸는 것이 좋아요. 사용자와 데몬은 PCP 메시지로만 통신해요."],
   g: [
     ["데몬 이벤트 메서드 (IF_ABAP_DAEMON_EXTENSION)", [
       ["ON_ACCEPT", "시작 전에 불려요. 반환 타입 ABAP_DAEMON_SETUP_MODE에 CO_SETUP_MODE 값을 넣어 시작을 받거나 거절해요. I_CONTEXT_BASE의 GET_START_PARAMETER, GET_START_CALLER_INFO로 판단해요.", ""],
@@ -21125,10 +21494,7 @@ Object.assign(DETAIL, {
       ["ON_MESSAGE", "데몬 핸들(ATTACH)의 SEND로 보낸 PCP 메시지를 I_MESSAGE로 받아요.", ""],
       ["ON_ERROR", "E·A·X 메시지나 실행 오류로 자동 재시작된 뒤예요. 실행 오류는 내부 세션과 ABAP Memory를 지우고 덤프를 남겨요. 문맥을 Daemon Memory 등에서 복구해요. 여기서 또 실행 오류가 나면 다음 메서드 실행이 30초 늦어져요.", ""],
       ["ON_RESTART", "문맥 객체로 재시작하거나 ON_BEFORE_RESTART_BY_SYSTEM 뒤에 불려요.", ""],
-      ["ON_SERVER_SHUTDOWN", "AS 인스턴스가 내려갈 때예요. 다른 인스턴스에 새 데몬을 시작해 옮길 수 있어요. 끝나면 데몬이 자동으로 멈춰요.", ""],
-      ["ON_SYSTEM_SHUTDOWN", "AS ABAP 전체가 내려갈 때예요. 임시 데이터 정리를 해요.", ""],
-      ["ON_BEFORE_RESTART_BY_SYSTEM", "데몬이 쓰는 프로그램이 바뀌어 다시 올려야 하는 등 일관성이 깨졌을 때예요. 뒤이어 자동 재시작과 ON_RESTART가 일어나요.", ""],
-      ["ON_STOP", "Manager의 STOP이나 문맥 객체의 STOP으로 멈출 때예요. I_MESSAGE로 PCP 메시지를 받을 수 있어요.", ""]
+      ["ON_SERVER_SHUTDOWN", "AS 인스턴스가 내려갈 때예요. 다른 인스턴스에 새 데몬을 시작해 옮길 수 있어요. 끝나면 데몬이 자동으로 멈춰요.", ""]
     ], ["메서드", "언제·하는 일", ""]],
     ["문맥 객체 (IF_ABAP_DAEMON_CONTEXT)", [
       ["GET_START_PARAMETER", "시작할 때 넘긴 PCP 메시지를 돌려줘요.", ""],
@@ -21137,26 +21503,20 @@ Object.assign(DETAIL, {
       ["SET_APPLICATION_PARAMETER / GET_APPLICATION_PARAMETER", "ABAP Daemon Memory에 PCP 형식 데이터를 쓰고 읽어요. 재시작해도 데몬 수명 동안 남아요. 다시 쓰면 덮어써요.", ""],
       ["RESTART", "같은 ID로 다시 시작해요. 내부 세션과 메모리를 지우고 ON_RESTART를 일으켜요.", ""],
       ["STOP", "데몬을 멈추고 ON_STOP을 일으켜요.", ""]
-    ], ["메서드", "하는 일", ""]],
-    ["Daemon Manager (CL_ABAP_DAEMON_CLIENT_MANAGER)", [
-      ["START", "I_CLASS_NAME 클래스의 데몬을 I_NAME으로 시작해요(ON_ACCEPT가 허락할 때). I_DESTINATION(기본 NONE)으로 사용자·로그온 언어를 정하고, I_PRIORITY, I_PARAMETER(PCP)를 줄 수 있어요. E_SETUP_MODE, E_INSTANCE_ID를 돌려줘요.", ""],
-      ["ATTACH", "I_INSTANCE_ID 데몬의 핸들(IF_ABAP_DAEMON_HANDLE)을 돌려줘요. 핸들의 SEND로 PCP 메시지를 보내요.", ""],
-      ["STOP", "I_INSTANCE_ID 데몬을 멈춰요. ON_STOP에 I_PARAMETER PCP를 넘겨요.", ""],
-      ["GET_DAEMON_INFO", "I_CLASS_NAME 클래스의 모든 데몬 정보를 표로 돌려줘요.", ""]
     ], ["메서드", "하는 일", ""]]
   ],
   n: [
     "START에 명시하는 RFC Destination은 같은 AS ABAP으로 가는 내부 ABAP 연결이어야 하고, 클라이언트도 지금 세션과 같아야 해요. 데몬 전용 Destination과 사용자(대화 사용자가 아닌, 필요한 권한만 가진)를 두는 것이 좋아요.",
     "데몬은 내부적으로 RFC 인터페이스로 처리돼요. 사용하는 쪽에도 RFC 권한이 필요해요.",
     "데몬이 멈추거나 오류로 재시작하면 문맥이 모두 사라져요. Daemon Memory, 시작한 ABAP Timer, 세션의 비영구 데이터, SAP 잠금까지요. Shared Memory나 DB에 남긴 데몬 데이터는 사용하는 쪽이 지워야 해요.",
-    "GET_DAEMON_INFO만으로는 시스템 전체 싱글톤을 보장할 수 없어요(동시에 시작될 수도 있어요).",
-    "데몬 클래스와 거기서 부르는 프로시저는 [[Non-Blocking 모드 (APC·ABAP Daemon, ABAP Timer)]]에서 돌 수 있어야 해요.",
-    "문맥 저장은 ON_START, ON_ERROR, ON_RESTART에서 부르는 도우미 메서드 하나로 모으는 것이 좋아요. IF_ABAP_TIMER_HANDLER도 구현하면 타이머 이벤트에 반응할 수 있어요.",
-    "SMDAEMON에서 지금 인스턴스의 데몬을 보고 재시작·정지해요. 사용자별 브레이크포인트로 디버깅해요."
+    "나머지 옵션과 주의는 [[ABAP Daemon (ADF, CL_ABAP_DAEMON_EXT_BASE), 세부]]에 모아 뒀어요."
   ],
-  chk: ["예제의 CL_AC_MESSAGE_TYPE_PCP=>CREATE, SET_TEXT, ATTACH( )->SEND 모양은 원문 설명만 보고 만들었어요. 실제 시그니처를 SE24에서 확인해요."]
+  chk: [
+    "예제의 CL_AC_MESSAGE_TYPE_PCP=>CREATE, SET_TEXT, ATTACH( )->SEND 모양은 원문 설명만 보고 만들었어요. 실제 시그니처를 SE24에서 확인해요."
+  ]
 },
 "PCP (Push Channel Protocol)": {
+  lvl: "심화", pre: [],
   g: [
     ["형식", [
       ["헤더 필드", "'이름:값' 다음에 줄바꿈이에요.", "carrid:LH"],
@@ -21177,9 +21537,12 @@ Object.assign(DETAIL, {
     "AMC·APC 메시지에는 PCP가 권장돼요. 형식이 통일되고 헤더로 메타 정보를 함께 보낼 수 있어요.",
     "SAPUI5 API와 sap-pcp-websocket.js는 실제 WebSocket 연결 하나 위에 가상 연결 여러 개를 싣는 멀티플렉싱을 지원해요. 브라우저의 WebSocket 연결 수 제한 때문에 웹 앱에서 권장돼요."
   ],
-  chk: ["예제의 SET_FIELD, GET_FIELD, SET_TEXT 메서드 이름은 원문에 나오지 않아요. IF_AC_MESSAGE_TYPE_PCP를 SE24에서 확인해요."]
+  chk: [
+    "예제의 SET_FIELD, GET_FIELD, SET_TEXT 메서드 이름은 원문에 나오지 않아요. IF_AC_MESSAGE_TYPE_PCP를 SE24에서 확인해요."
+  ]
 },
 "EPP (Extended Passport)": {
+  lvl: "심화", pre: [],
   g: [
     ["주요 EPP 성분", [
       ["Root Context ID", "ABAP 세션이 만들어질 때 받는 UUID예요. 서버로 넘어가도 바뀌지 않아서 처음 세션을 가리켜요.", ""],
@@ -21200,21 +21563,16 @@ Object.assign(DETAIL, {
 // ===== 원본 전체 묶음 6: 데이터·통신 인터페이스 (3) ABAP과 XML, iXML·sXML 라이브러리 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP과 XML 개요 (라이브러리·변환)","abenabap_xml.htm","ext",0,"ABAP에서 XML을 다루는 방법은 두 갈래예요. 일반 XML을 읽고(parse) 쓰는(render) 클래스 라이브러리(iXML, sXML)와, ABAP 데이터를 XML로 직렬화하고 XML을 ABAP 데이터로 역직렬화하는 변환(XSLT, Simple Transformation, CALL TRANSFORMATION)이에요. 라이브러리 객체는 변환의 입력·출력으로도 쓸 수 있어요.","\" 변환: ABAP → XML 한 줄\nCALL TRANSFORMATION id\n     SOURCE carriers = lt_scarr\n     RESULT XML DATA(lv_xml).    \" xstring, UTF-8\n\n\" 라이브러리: XML을 노드 단위로 읽기\nDATA(lo_reader) = cl_sxml_string_reader=>create( lv_xml ).",""],
-["iXML Library (DOM 파싱·읽기·쓰기·렌더링)","abenabap_ixml_lib.htm","ext",0,"XML 1.0 데이터를 메모리 안의 DOM 트리로 파싱하고, 그 트리를 읽고 고치고, 다시 XML로 렌더링하는 클래스 라이브러리예요. CL_IXML=>CREATE( )로 만든 팩토리 하나에서 스트림, 문서, 파서, 렌더러를 만들어요. DTD도 지원해요.","DATA(lo_ixml) = cl_ixml=>create( ).\nDATA(lo_sf)   = lo_ixml->create_stream_factory( ).\nDATA(lo_doc)  = lo_ixml->create_document( ).\nDATA(lo_parser) = lo_ixml->create_parser(\n  istream        = lo_sf->create_istream_string( lv_xml_string )\n  document       = lo_doc\n  stream_factory = lo_sf ).\nIF lo_parser->parse( ) <> ixml_mr_parser_ok.\n  DO lo_parser->num_errors( ) TIMES.\n    DATA(lo_err) = lo_parser->get_error( index = sy-index - 1 ).\n  ENDDO.\nENDIF.\n\nDATA(lo_root) = lo_doc->get_root_element( ).\nDATA(lv_id)   = lo_root->get_attribute_ns( name = 'carrid' ).",""],
-["iXML: DOM 읽기·쓰기 (노드, 반복자, 필터)","abenabap_ixml_lib_dom_access.htm","ext",0,"iXML DOM 문서의 노드를 직접 찾아 읽거나, 반복자(iterator)와 필터로 돌며 읽고, 요소·속성을 만들어 붙여 문서를 고치는 방법이에요.","\" 읽기: 이름이 FLIGHT인 요소만 돌기\nDATA(lo_iter) = lo_doc->create_iterator_filtered(\n  lo_doc->create_filter_name_ns( name = 'FLIGHT' ) ).\nDATA(lo_node) = lo_iter->get_next( ).\nWHILE lo_node IS BOUND.\n  DATA(lv_val) = lo_node->get_value( ).\n  lo_node = lo_iter->get_next( ).\nENDWHILE.\n\n\" 쓰기\nDATA(lo_new) = lo_doc->create_simple_element_ns(\n  name = 'CARRID' value = 'LH' parent = lo_doc ).\nlo_new->set_attribute_ns( name = 'currency' value = 'EUR' ).",""],
-["sXML Library (XML Reader·Writer, JSON)","abenabap_sxml_lib.htm","ext",0,"XML 데이터를 노드 하나씩 앞에서 뒤로 차례대로 읽고(XML Reader) 쓰는(XML Writer) 클래스 라이브러리예요. DOM을 만들지 않아 iXML보다 빠르고, XML 1.0 말고도 XOP, Binary XML, JSON 형식을 다뤄요.","\" 읽기 (토큰 방식)\nDATA(lo_r) = cl_sxml_string_reader=>create( lv_xml ).\nTRY.\n    DO.\n      lo_r->next_node( ).\n      IF lo_r->node_type = if_sxml_node=>co_nt_final.\n        EXIT.\n      ENDIF.\n      IF lo_r->node_type = if_sxml_node=>co_nt_value.\n        DATA(lv_value) = lo_r->value.\n      ENDIF.\n    ENDDO.\n  CATCH cx_sxml_parse_error.\nENDTRY.\n\n\" 쓰기 (토큰 방식)\nDATA(lo_w) = cl_sxml_string_writer=>create( ).\nlo_w->open_element( name = 'carrier' ).\nlo_w->write_attribute( name = 'id' value = 'LH' ).\nlo_w->write_value( `Lufthansa` ).\nlo_w->close_element( ).\nDATA(lv_out) = lo_w->get_output( ).",""]
+["ABAP과 XML 개요 (라이브러리·변환)","abenabap_xml.htm","ext",0,"ABAP에서 XML을 다루는 방법은 두 갈래예요. 일반 XML을 읽고(parse) 쓰는(render) 클래스 라이브러리(iXML, sXML)와, ABAP 데이터를 XML로 직렬화하고 XML을 ABAP 데이터로 역직렬화하는 변환(XSLT, Simple Transformation, CALL TRANSFORMATION)이에요. 라이브러리 객체는 변환의 입력·출력으로도 쓸 수 있어요.","\" 변환: ABAP → XML 한 줄\nCALL TRANSFORMATION id\n     SOURCE carriers = gt_scarr\n     RESULT XML DATA(gv_xml).    \" xstring, UTF-8\n\n\" 라이브러리: XML을 노드 단위로 읽기\nDATA(lo_reader) = cl_sxml_string_reader=>create( gv_xml ).",""],
+["iXML Library (DOM 파싱·읽기·쓰기·렌더링)","abenabap_ixml_lib.htm","ext",0,"XML 1.0 데이터를 메모리 안의 DOM 트리로 파싱하고, 그 트리를 읽고 고치고, 다시 XML로 렌더링하는 클래스 라이브러리예요. CL_IXML=>CREATE( )로 만든 팩토리 하나에서 스트림, 문서, 파서, 렌더러를 만들어요. DTD도 지원해요.","DATA(lo_ixml) = cl_ixml=>create( ).\nDATA(lo_sf)   = lo_ixml->create_stream_factory( ).\nDATA(lo_doc)  = lo_ixml->create_document( ).\nDATA(lo_parser) = lo_ixml->create_parser(\n  istream        = lo_sf->create_istream_string( gv_xml_string )\n  document       = lo_doc\n  stream_factory = lo_sf ).\nIF lo_parser->parse( ) <> ixml_mr_parser_ok.\n  DO lo_parser->num_errors( ) TIMES.\n    DATA(lo_err) = lo_parser->get_error( index = sy-index - 1 ).\n  ENDDO.\nENDIF.\n\nDATA(lo_root) = lo_doc->get_root_element( ).\nDATA(gv_id)   = lo_root->get_attribute_ns( name = 'carrid' ).",""],
+["iXML: DOM 읽기·쓰기 (노드, 반복자, 필터)","abenabap_ixml_lib_dom_access.htm","ext",0,"iXML DOM 문서의 노드를 직접 찾아 읽거나, 반복자(iterator)와 필터로 돌며 읽고, 요소·속성을 만들어 붙여 문서를 고치는 방법이에요.","\" 읽기: 이름이 FLIGHT인 요소만 돌기\nDATA(lo_iter) = lo_doc->create_iterator_filtered(\n  lo_doc->create_filter_name_ns( name = 'FLIGHT' ) ).\nDATA(lo_node) = lo_iter->get_next( ).\nWHILE lo_node IS BOUND.\n  DATA(gv_val) = lo_node->get_value( ).\n  lo_node = lo_iter->get_next( ).\nENDWHILE.\n\n\" 쓰기\nDATA(lo_new) = lo_doc->create_simple_element_ns(\n  name = 'CARRID' value = 'LH' parent = lo_doc ).\nlo_new->set_attribute_ns( name = 'currency' value = 'EUR' ).",""],
+["sXML Library (XML Reader·Writer, JSON)","abenabap_sxml_lib.htm","ext",0,"XML 데이터를 노드 하나씩 앞에서 뒤로 차례대로 읽고(XML Reader) 쓰는(XML Writer) 클래스 라이브러리예요. DOM을 만들지 않아 iXML보다 빠르고, XML 1.0 말고도 XOP, Binary XML, JSON 형식을 다뤄요.","\" 읽기 (토큰 방식)\nDATA(lo_r) = cl_sxml_string_reader=>create( gv_xml ).\nTRY.\n    DO.\n      lo_r->next_node( ).\n      IF lo_r->node_type = if_sxml_node=>co_nt_final.\n        EXIT.\n      ENDIF.\n      IF lo_r->node_type = if_sxml_node=>co_nt_value.\n        DATA(gv_value) = lo_r->value.\n      ENDIF.\n    ENDDO.\n  CATCH cx_sxml_parse_error.\nENDTRY.\n\n\" 쓰기 (토큰 방식)\nDATA(lo_w) = cl_sxml_string_writer=>create( ).\nlo_w->open_element( name = 'carrier' ).\nlo_w->write_attribute( name = 'id' value = 'LH' ).\nlo_w->write_value( `Lufthansa` ).\nlo_w->close_element( ).\nDATA(gv_out) = lo_w->get_output( ).",""]
 );
 
 Object.assign(DETAIL, {
 "ABAP과 XML 개요 (라이브러리·변환)": {
-  src: ["abenxml_oview.htm", "abenabap_xml_libs.htm"],
-  p: [
-    "XML은 태그(markup)와 그 안의 데이터(요소)로 여러 모양의 구조 데이터를 표현해요. 시작 태그 <tag>와 끝 태그 </tag>가 짝을 이루고, 빈 요소는 <tag/>로 줄여 써요. 요소는 얼마든지 중첩할 수 있고, 올바른 XML에는 다른 모든 요소를 품는 루트 요소가 정확히 하나 있어요.",
-    "속성은 시작 태그 안에 이름=\"값\"으로 써요(작은따옴표도 돼요). 한 요소에서 같은 속성은 한 번만 쓰고 순서는 상관없어요. 이름 충돌을 막으려면 xmlns:ns=\"URI\"로 네임스페이스를 선언하고 ns:tag처럼 접두사를 붙여요. 접두사는 쓰기 전에 같은 문서에서 선언돼 있어야 해요.",
-    "XML 규칙을 어기지 않은 데이터를 well-formed라고 하고, 파서는 보통 well-formed 데이터만 처리해요. XML 1.0(꺾쇠 글자) 말고도 정보 집합 트리 모양이면 XML로 봐요. SAP의 Binary XML처럼 다른 표기도 있고, sXML이 이런 형식을 지원해요.",
-    "라이브러리: [[iXML Library (DOM 파싱·읽기·쓰기·렌더링)]]는 XML 1.0을 DOM으로 다루고 DTD를 지원해요. [[sXML Library (XML Reader·Writer, JSON)]]는 여러 형식을 노드 단위로 차례대로 다루고 JSON도 지원해요. 두 라이브러리 객체 모두 [[CALL TRANSFORMATION]]의 입력·출력이 될 수 있어요."
-  ],
+  lvl: "심화", pre: ["CALL TRANSFORMATION"],
+  p: ["XML은 태그(markup)와 그 안의 데이터(요소)로 여러 모양의 구조 데이터를 표현해요. 시작 태그 <tag>와 끝 태그 </tag>가 짝을 이루고, 빈 요소는 <tag/>로 줄여 써요. 요소는 얼마든지 중첩할 수 있고, 올바른 XML에는 다른 모든 요소를 품는 루트 요소가 정확히 하나 있어요.", "속성은 시작 태그 안에 이름=\"값\"으로 써요(작은따옴표도 돼요). 한 요소에서 같은 속성은 한 번만 쓰고 순서는 상관없어요. 이름 충돌을 막으려면 xmlns:ns=\"URI\"로 네임스페이스를 선언하고 ns:tag처럼 접두사를 붙여요. 접두사는 쓰기 전에 같은 문서에서 선언돼 있어야 해요.", "XML 규칙을 어기지 않은 데이터를 well-formed라고 하고, 파서는 보통 well-formed 데이터만 처리해요. XML 1.0(꺾쇠 글자) 말고도 정보 집합 트리 모양이면 XML로 봐요. SAP의 Binary XML처럼 다른 표기도 있고, sXML이 이런 형식을 지원해요.", "라이브러리: [[iXML Library (DOM 파싱·읽기·쓰기·렌더링)]]는 XML 1.0을 DOM으로 다루고 DTD를 지원해요. [[sXML Library (XML Reader·Writer, JSON)]]는 여러 형식을 노드 단위로 차례대로 다루고 JSON도 지원해요. 두 라이브러리 객체 모두 [[CALL TRANSFORMATION]]의 입력·출력이 될 수 있어요."],
   g: [
     ["XML 특수 문자 표기", [
       ["<", "&lt;", ""],
@@ -21224,7 +21582,7 @@ Object.assign(DETAIL, {
       ["' (작은따옴표로 감싼 속성 안)", "&apos;", ""]
     ], ["글자", "XML 표기", ""]],
     ["XML을 담는 방법", [
-      ["xstring (UTF-8)", "가장 권장돼요. sXML은 바이트 저장만 지원해요.", "DATA lv_xml TYPE xstring."],
+      ["xstring (UTF-8)", "가장 권장돼요. sXML은 바이트 저장만 지원해요.", "DATA gv_xml TYPE xstring."],
       ["string, 글자형 인터널 테이블", "iXML과 CALL TRANSFORMATION은 글자 저장도 지원해요.", ""],
       ["UTF-8 이외 형식", "XML 표준에 따라 BOM(byte order mark)을 앞에 붙여야 해요. ABAP 글자 표현(UCS-2)도 해당돼요.", ""]
     ], ["방법", "설명", "예"]]
@@ -21233,50 +21591,50 @@ Object.assign(DETAIL, {
     "이 문서에서 'XML 데이터'는 XML 형식의 글자·바이트 문자열이고, 'XML 문서'는 DOM 모양의 XML이에요.",
     "Unicode 시스템에서 글자로 쓴 XML은 non-Unicode 시스템에서 그대로 다루지 못할 수 있어요.",
     "CL_DEMO_XML_SYNTAX_CHECK로 아무 XML이나 문법 검사를 해 볼 수 있어요."
+  ],
+  src: [
+    "abenxml_oview.htm",
+    "abenabap_xml_libs.htm"
   ]
 },
 "iXML Library (DOM 파싱·읽기·쓰기·렌더링)": {
-  src: ["abenabap_ixml_lib_input_output.htm", "abenabap_ixml_lib_parse.htm", "abenabap_ixml_lib_parse_dom.htm", "abenabap_ixml_lib_parse_event.htm", "abenabap_ixml_lib_parse_token.htm", "abenabap_ixml_lib_parse_error.htm", "abenabap_ixml_lib_render.htm", "abenabap_ixml_lib_object_types.htm", "abenabap_ixml_lib_cl_ixml.htm", "abenabap_ixml_lib_stream.htm", "abenabap_ixml_lib_parser.htm", "abenabap_ixml_lib_dom.htm", "abenabap_ixml_lib_renderer.htm", "abenabap_ixml_lib_encoding.htm", "abenixml_down_casts.htm"],
-  p: [
-    "CL_IXML=>CREATE( )가 돌려주는 팩토리(IF_IXML)는 내부 세션당 하나뿐인 싱글톤이에요. 여기서 스트림 팩토리(IF_IXML_STREAM_FACTORY: CREATE_ISTREAM_..., CREATE_OSTREAM_...), 문서(CREATE_DOCUMENT), 파서(CREATE_PARSER, CREATE_TOKEN_PARSER), 렌더러(CREATE_RENDERER, CREATE_TOKEN_RENDERER)를 만들어요. 스트림은 문자열, 인터널 테이블, URI 파일 등에 묶을 수 있어요.",
-    "파서(IF_IXML_PARSER)는 입력 스트림, 결과 문서, 스트림 팩토리(외부 참조용)를 받아요. 파서 하나는 한 번만 쓸 수 있어요. 파싱 방법은 세 가지예요: 한 번에 DOM 전체 만들기(PARSE), 이벤트 단위로 끊어 가며 처리하기(PARSE_EVENT), DOM 없이 토큰을 ABAP 데이터에 바로 넣기(토큰 파서).",
-    "렌더러(IF_IXML_RENDERER)는 문서 하나당 하나 만들고, 출력 스트림과 문서를 받아 RENDER( )로 문서 전체를 써요. 노드의 RENDER( ostream = ... recursive = ... )로 일부 트리만 쓸 수도 있어요. 이벤트 단위 렌더링은 없어요.",
-    "DOM은 다루기 쉽지만 메모리를 문서 크기의 최대 10배까지 써요. DOM과 DTD가 필요 없으면 [[sXML Library (XML Reader·Writer, JSON)]]가 더 빨라요. 모든 iXML 타입은 IF_IXML_UNKNOWN을 포함하고, 보통 클래스 대신 인터페이스 참조로 다뤄요."
-  ],
+  lvl: "심화", pre: ["CALL TRANSFORMATION"],
+  p: ["CL_IXML=>CREATE( )가 돌려주는 팩토리(IF_IXML)는 내부 세션당 하나뿐인 싱글톤이에요. 여기서 스트림 팩토리(IF_IXML_STREAM_FACTORY: CREATE_ISTREAM_..., CREATE_OSTREAM_...), 문서(CREATE_DOCUMENT), 파서(CREATE_PARSER, CREATE_TOKEN_PARSER), 렌더러(CREATE_RENDERER, CREATE_TOKEN_RENDERER)를 만들어요. 스트림은 문자열, 인터널 테이블, URI 파일 등에 묶을 수 있어요.", "파서(IF_IXML_PARSER)는 입력 스트림, 결과 문서, 스트림 팩토리(외부 참조용)를 받아요. 파서 하나는 한 번만 쓸 수 있어요. 파싱 방법은 세 가지예요: 한 번에 DOM 전체 만들기(PARSE), 이벤트 단위로 끊어 가며 처리하기(PARSE_EVENT), DOM 없이 토큰을 ABAP 데이터에 바로 넣기(토큰 파서).", "렌더러(IF_IXML_RENDERER)는 문서 하나당 하나 만들고, 출력 스트림과 문서를 받아 RENDER( )로 문서 전체를 써요. 노드의 RENDER( ostream = ... recursive = ... )로 일부 트리만 쓸 수도 있어요. 이벤트 단위 렌더링은 없어요.", "DOM은 다루기 쉽지만 메모리를 문서 크기의 최대 10배까지 써요. DOM과 DTD가 필요 없으면 [[sXML Library (XML Reader·Writer, JSON)]]가 더 빨라요. 모든 iXML 타입은 IF_IXML_UNKNOWN을 포함하고, 보통 클래스 대신 인터페이스 참조로 다뤄요."],
   g: [
     ["파싱 방법", [
       ["PARSE (전체 DOM)", "반환값 i: ixml_mr_parser_ok(오류 없음), ixml_mr_parser_error(오류 있음, DOM은 만들어지지만 일부 빠질 수 있음), ixml_mr_parser_fatal_error(파싱 불가, 거의 안 남)", "lo_parser->parse( )"],
       ["PARSE_EVENT (순차)", "SET_EVENT_SUBSCRIPTION으로 등록한 이벤트(IF_IXML_EVENT=>co_event_...)마다 멈추고 IF_IXML_EVENT를 돌려줘요. 끝나거나 오류면 초기값이에요. DOM은 기본으로 조금씩 만들어지고 SET_DOM_GENERATING으로 끌 수 있어요.", "lo_parser->parse_event( )"],
       ["토큰 파서 (데이터 객체로)", "IF_IXML_TOKEN_PARSER. GET_NEXT_TOKEN으로 하나씩, GET_NODE_INFO로 SIXMLNODE 구조에, PARSE_TOKENS로 속성 TOKENS(SIXMLDOM 표)에 한꺼번에 넣어요. TOKEN_MASK, INFO_MASK로 범위를 정해요.", ""],
       ["오류 분석", "NUM_ERRORS로 개수, GET_ERROR( index = n )(0부터)으로 IF_IXML_PARSE_ERROR를 받아요.", "lo_parser->get_error( index = 0 )"]
-    ], ["방법", "설명", "예"]],
-    ["인터페이스 묶음", [
-      ["접근 클래스", "CL_IXML (IF_IXML)", ""],
-      ["스트림", "IF_IXML_STREAM_FACTORY, IF_IXML_STREAM, IF_IXML_ISTREAM, IF_IXML_OSTREAM", ""],
-      ["파서", "IF_IXML_PARSER, IF_IXML_EVENT, IF_IXML_TOKEN_PARSER, IF_IXML_PARSE_ERROR", ""],
-      ["DOM", "IF_IXML_NODE 아래 IF_IXML_DOCUMENT, _ELEMENT, _ATTRIBUTE, _TEXT, _CDATA_SECTION, _COMMENT, _PI, DTD 선언들, 그리고 IF_IXML_NODE_LIST, _NODE_COLLECTION, _NAMED_NODE_MAP, _NODE_ITERATOR, _NODE_FILTER", ""],
-      ["렌더러", "IF_IXML_RENDERER, IF_IXML_TOKEN_RENDERER", ""],
-      ["인코딩", "IF_IXML_ENCODING", ""]
-    ], ["영역", "타입", ""]],
-    ["다운캐스트", [
-      ["?= / CAST", "일반 iXML 인터페이스 참조를 구체 인터페이스로 바꿔요. 실패하면 CX_SY_MOVE_CAST_ERROR예요.", "lo_elem ?= lo_node."],
-      ["QUERY_INTERFACE( type )", "IF_IXML_UNKNOWN의 메서드예요. 타입 그룹 IXML의 ixml_iid... 상수를 주면, 실패해도 예외 없이 초기 참조를 돌려줘요.", "lo_elem ?= lo_node->query_interface( ixml_iid_element )."]
     ], ["방법", "설명", "예"]]
   ],
   n: [
     "iXML은 UCS-2를 지원해요. 서로게이트(surrogate) 영역 글자는 지원하지 않아서 잘못된 글자로 거부될 수 있어요.",
     "iXML은 커널의 C++ 구현을 감싼 것이고(패키지 SIXML), XSLT를 실행하는 [[CALL TRANSFORMATION]]도 내부에서 iXML DOM을 써요. iXML 스트림·문서·노드를 XSLT의 입력·출력으로 줄 수 있어요.",
     "DOM 전체 파싱은 CALL TRANSFORMATION id로도 할 수 있어요. 이때는 스트림과 팩토리를 직접 만들 필요가 없어요.",
-    "같은 이름 속성이 여러 개면 DOM에는 마지막 값 하나만 들어가요.",
-    "글자형 XML로 렌더링하면 앞에 BOM이 붙어요. 바이트형 테이블에 출력하면 마지막 줄이 다 차지 않을 수 있어요(GET_NUM_WRITTEN_RAW로 실제 길이 확인).",
-    "순차 파싱의 '이벤트'는 반복자 개념이에요. ABAP Objects의 EVENTS도, SAX 콜백도 아니에요."
+    "나머지 옵션과 주의는 [[iXML Library (DOM 파싱·읽기·쓰기·렌더링), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_ixml_lib_input_output.htm",
+    "abenabap_ixml_lib_parse.htm",
+    "abenabap_ixml_lib_parse_dom.htm",
+    "abenabap_ixml_lib_parse_event.htm",
+    "abenabap_ixml_lib_parse_token.htm",
+    "abenabap_ixml_lib_parse_error.htm",
+    "abenabap_ixml_lib_render.htm",
+    "abenabap_ixml_lib_object_types.htm",
+    "abenabap_ixml_lib_cl_ixml.htm",
+    "abenabap_ixml_lib_stream.htm",
+    "abenabap_ixml_lib_parser.htm",
+    "abenabap_ixml_lib_dom.htm",
+    "abenabap_ixml_lib_renderer.htm",
+    "abenabap_ixml_lib_encoding.htm",
+    "abenixml_down_casts.htm"
   ]
 },
 "iXML: DOM 읽기·쓰기 (노드, 반복자, 필터)": {
-  src: ["abenabap_ixml_lib_dom_access_read.htm", "abenabap_ixml_lib_dom_direct_read.htm", "abenabap_ixml_lib_dom_iterat_read.htm", "abenabap_ixml_lib_dom_filter_read.htm", "abenabap_ixml_lib_dom_access_write.htm"],
-  p: [
-    "DOM에서는 XML의 각 부분(태그, 내용 등)이 따로 노드 객체예요. 그래서 XML 요소 하나가 DOM에서는 여러 노드로 이루어져요. 반복자는 구조 정보만 담은 노드까지 모두 돌기 때문에 GET_TYPE으로 노드 종류를 보거나 필터·다운캐스트로 골라야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["DOM에서는 XML의 각 부분(태그, 내용 등)이 따로 노드 객체예요. 그래서 XML 요소 하나가 DOM에서는 여러 노드로 이루어져요. 반복자는 구조 정보만 담은 노드까지 모두 돌기 때문에 GET_TYPE으로 노드 종류를 보거나 필터·다운캐스트로 골라야 해요."],
   g: [
     ["직접 읽기", [
       ["GET_ROOT_ELEMENT", "문서의 루트 요소(IF_IXML_ELEMENT)예요.", "lo_doc->get_root_element( )"],
@@ -21305,54 +21663,48 @@ Object.assign(DETAIL, {
     "순차 파싱 중에 DOM에 쓰면 동작이 정의되지 않아요.",
     "노드를 지우는 메서드 등 나머지는 인터페이스 문서(SE24)에 있어요."
   ],
-  chk: ["예제의 GET_VALUE( ) 메서드는 원문 이 페이지 설명에 이름이 나오지 않아요. IF_IXML_NODE에서 확인해요."]
+  chk: [
+    "예제의 GET_VALUE( ) 메서드는 원문 이 페이지 설명에 이름이 나오지 않아요. IF_IXML_NODE에서 확인해요."
+  ],
+  src: [
+    "abenabap_ixml_lib_dom_access_read.htm",
+    "abenabap_ixml_lib_dom_direct_read.htm",
+    "abenabap_ixml_lib_dom_iterat_read.htm",
+    "abenabap_ixml_lib_dom_filter_read.htm",
+    "abenabap_ixml_lib_dom_access_write.htm"
+  ]
 },
 "sXML Library (XML Reader·Writer, JSON)": {
-  src: ["abenabap_sxml_lib_formats.htm", "abenabap_sxml_lib_parse.htm", "abenabap_sxml_lib_parse_iterative.htm", "abenabap_sxml_lib_parse_oo.htm", "abenabap_sxml_lib_render.htm", "abenabap_sxml_lib_render_token.htm", "abenabap_sxml_lib_render_oo.htm", "abenabap_sxml_lib_object_types.htm", "abenabap_sxml_lib_reader_writer.htm", "abenabap_sxml_lib_reader.htm", "abenabap_sxml_lib_writer.htm", "abenabap_sxml_lib_entities.htm", "abenabap_sxml_lib_elements.htm", "abenabap_sxml_lib_values.htm", "abenabap_sxml_lib_exceptions.htm"],
-  p: [
-    "Reader와 Writer는 검증(validating)해요. 잘못된 XML을 읽거나 잘못된 순서로 쓰면(예: 값 노드에 속성 넣기) 예외가 나요. 지금 노드 하나만 볼 수 있고 앞을 미리 볼 수 없어요. Reader·Writer 하나는 한 번만 쓸 수 있고 처음으로 되돌리는 메서드도 없어서, 다시 하려면 새로 만들어요.",
-    "Reader는 XML을 정보 집합 트리로 봐요. 예를 들어 값이 있는 요소는 CO_NT_ELEMENT_OPEN → (자식) CO_NT_VALUE → CO_NT_ELEMENT_CLOSE 노드예요. 속성은 요소 열기 노드에 목록으로 붙어 있어서 그 위치에서만 읽을 수 있어요. 형식과 글자 인코딩은 Reader가 스스로 알아내요.",
-    "토큰 방식은 NEXT_NODE로 한 칸씩 가며 Reader 속성(NODE_TYPE, PREFIX, NAME, NSURI, VALUE_TYPE, VALUE, VALUE_RAW)을 읽어요. 객체 방식은 READ_NEXT_NODE가 노드 객체(IF_IXML이 아니라 IF_SXML_NODE)를 돌려주고, 요소 열기면 CL_SXML_OPEN_ELEMENT(IF_SXML_OPEN_ELEMENT, GET_ATTRIBUTES 등)로 다운캐스트해요. 두 방식은 섞어 쓸 수 있지만 권장하지 않아요. 객체 방식이 편하지만 객체가 많이 생겨 느려질 수 있어요.",
-    "Writer는 토큰 방식(노드 종류마다 메서드: OPEN_ELEMENT, WRITE_ATTRIBUTE, WRITE_VALUE, CLOSE_ELEMENT)이나 객체 방식(WRITE_NODE에 NEW_OPEN_ELEMENT, NEW_VALUE, NEW_CLOSE_ELEMENT로 만든 노드나 Reader가 준 노드를 넘김)으로 써요. 외부 저장소가 아닌 Writer는 GET_OUTPUT으로 결과를 받아요(클래스 메서드라 인터페이스 참조면 다운캐스트).",
-    "Reader는 [[CALL TRANSFORMATION]]의 XML 입력으로, Writer는 알맞은 쓰기 위치에서 XML 출력으로 쓸 수 있어요. 그래서 JSON Reader를 주면 JSON을 바로 ABAP 데이터로, JSON Writer를 주면 ABAP 데이터를 JSON으로 바꿀 수 있어요([[ABAP과 JSON (JSON-XML, asJSON)]])."
-  ],
+  lvl: "심화", pre: ["CALL TRANSFORMATION"],
+  p: ["Reader와 Writer는 검증(validating)해요. 잘못된 XML을 읽거나 잘못된 순서로 쓰면(예: 값 노드에 속성 넣기) 예외가 나요. 지금 노드 하나만 볼 수 있고 앞을 미리 볼 수 없어요. Reader·Writer 하나는 한 번만 쓸 수 있고 처음으로 되돌리는 메서드도 없어서, 다시 하려면 새로 만들어요.", "Reader는 XML을 정보 집합 트리로 봐요. 예를 들어 값이 있는 요소는 CO_NT_ELEMENT_OPEN → (자식) CO_NT_VALUE → CO_NT_ELEMENT_CLOSE 노드예요. 속성은 요소 열기 노드에 목록으로 붙어 있어서 그 위치에서만 읽을 수 있어요. 형식과 글자 인코딩은 Reader가 스스로 알아내요.", "토큰 방식은 NEXT_NODE로 한 칸씩 가며 Reader 속성(NODE_TYPE, PREFIX, NAME, NSURI, VALUE_TYPE, VALUE, VALUE_RAW)을 읽어요. 객체 방식은 READ_NEXT_NODE가 노드 객체(IF_IXML이 아니라 IF_SXML_NODE)를 돌려주고, 요소 열기면 CL_SXML_OPEN_ELEMENT(IF_SXML_OPEN_ELEMENT, GET_ATTRIBUTES 등)로 다운캐스트해요. 두 방식은 섞어 쓸 수 있지만 권장하지 않아요. 객체 방식이 편하지만 객체가 많이 생겨 느려질 수 있어요.", "Writer는 토큰 방식(노드 종류마다 메서드: OPEN_ELEMENT, WRITE_ATTRIBUTE, WRITE_VALUE, CLOSE_ELEMENT)이나 객체 방식(WRITE_NODE에 NEW_OPEN_ELEMENT, NEW_VALUE, NEW_CLOSE_ELEMENT로 만든 노드나 Reader가 준 노드를 넘김)으로 써요. 외부 저장소가 아닌 Writer는 GET_OUTPUT으로 결과를 받아요(클래스 메서드라 인터페이스 참조면 다운캐스트).", "Reader는 [[CALL TRANSFORMATION]]의 XML 입력으로, Writer는 알맞은 쓰기 위치에서 XML 출력으로 쓸 수 있어요. 그래서 JSON Reader를 주면 JSON을 바로 ABAP 데이터로, JSON Writer를 주면 ABAP 데이터를 JSON으로 바꿀 수 있어요([[ABAP과 JSON (JSON-XML, asJSON)]])."],
   g: [
     ["형식 (IF_SXML=>CO_XT_...)", [
       ["CO_XT_XML10", "표준 XML 1.0. 기본 UTF-8. 이진 데이터는 Base64예요.", "cl_sxml_string_writer=>create( )"],
       ["CO_XT_XOP", "이진 데이터를 Base64 대신 xop:Include 참조로 빼서 따로 담아요. 패키지 타입 IF_SXML_XOP=>XOP_PACKAGE(XOP_DOCUMENT string + PARTS 해시 테이블: CONTENT_ID, BINARY_DATA). CL_SXML_XOP_WRITER / CL_SXML_XOP_READER만 써요.", ""],
       ["CO_XT_BINARY", "SAP 고유 Binary XML. 중복 정보를 줄인 이진 형식이고 UTF-8만 돼요.", "create( type = if_sxml=>co_xt_binary )"],
       ["CO_XT_JSON", "JSON. Writer는 올바른 JSON-XML을 JSON으로 쓰고, Reader는 JSON을 JSON-XML처럼 읽어요.", "create( type = if_sxml=>co_xt_json )"]
-    ], ["상수", "설명", "예"]],
-    ["Reader·Writer 클래스", [
-      ["CL_SXML_STRING_READER / _WRITER", "바이트 문자열(xstring)", ""],
-      ["CL_SXML_TABLE_READER / _WRITER", "flat 바이트형 줄 타입 인터널 테이블", ""],
-      ["CL_SXML_DATASET_READER / _WRITER", "AS 인스턴스 호스트의 파일", ""],
-      ["CL_SXML_HTTP_READER / _WRITER", "ICF HTTP 서비스 데이터 / ICF HTTP 클라이언트", ""],
-      ["CL_SXML_XOP_READER / _WRITER", "XOP 형식만", ""],
-      ["CL_SXML_READER / CL_SXML_WRITER", "추상 상위 클래스(IF_SXML_READER / IF_SXML_WRITER 포함)", ""]
-    ], ["클래스", "대상", ""]],
-    ["Reader 메서드", [
-      ["NEXT_NODE / READ_NEXT_NODE", "다음 노드로 가요(객체 방식은 노드 객체 반환, 끝이면 초기값).", ""],
-      ["CURRENT_NODE / READ_CURRENT_NODE", "지금 노드의 요소 열기 노드로 돌아가요. 속성 목록을 처음부터 다시 읽을 때 써요.", ""],
-      ["PUSH_NODE", "바로 위 부모의 요소 열기 노드로 돌아가요.", ""],
-      ["PUSH_BACK", "한 칸 뒤로 가지만 상태가 완전히 복원되지는 않아요.", ""],
-      ["SKIP_NODE", "요소 열기부터 그 끝까지 건너뛰어요(그래도 모두 파싱). Writer를 주면 그 부분을 복사하고 형식도 바꿀 수 있어서 검증·복사에 써요.", ""],
-      ["NEXT_ATTRIBUTE / NEXT_ATTRIBUTE_VALUE / GET_ATTRIBUTE_VALUE", "속성 목록을 차례로 읽거나 특정 속성 값을 VALUE에 넣어요.", ""],
-      ["IF_SXML_NODE=>CO_NT_FINAL", "NODE_TYPE이 이 값이면 데이터 끝이에요.", ""]
-    ], ["메서드", "하는 일", ""]],
-    ["예외 클래스", [
-      ["CX_SXML_ERROR (CX_DYNAMIC_CHECK)", "상위 예외. 하위에 CX_SXML_ILLEGAL_ARGUMENT_ERROR, CX_SXML_NAME_ERROR, CX_SXML_PARSE_ERROR, CX_SXML_STATE_ERROR가 있어요.", "CATCH cx_sxml_error."],
-      ["CX_ABAP_XML_NAME_ERROR", "CX_DYNAMIC_CHECK 아래 이름 오류 예외예요.", ""],
-      ["CX_SXML_INTERNAL_ERROR (CX_NO_CHECK)", "라이브러리 내부 오류예요. 보통 앱에서 제대로 처리할 수 없어요.", ""]
-    ], ["예외", "뜻", "예"]]
+    ], ["상수", "설명", "예"]]
   ],
   n: [
     "Writer CREATE의 TYPE으로 형식(기본 XML 1.0), ENCODING으로 글자 인코딩(기본 UTF-8)을 정해요. Binary XML Writer는 기본값만 받아요. UTF16BE·UTF16LE면 앞에 BOM이 붙어요.",
-    "토큰 방식에서 Reader 속성은 비어 있지 않은 값으로만 덮어써요. 이름 없는 노드나 값 없는 노드에서는 앞 노드의 NAME, VALUE가 남아 있을 수 있어요.",
-    "같은 이름 속성이 여러 개면 토큰 방식은 모두 순서대로 읽고, 객체 방식은 마지막 값 하나만 읽어요.",
-    "sXML 파서는 iXML보다 엄격해요. 네임스페이스 접두사는 같은 요소나 상위 요소에서 선언돼야 해요.",
-    "Writer는 지금 XML 주석, CDATA 섹션, 처리 명령(PI)을 지원하지 않아요.",
-    "sXML은 UTF(서로게이트 포함)를 지원하고, Simple Transformation도 내부에서 sXML을 써요."
+    "나머지 옵션과 주의는 [[sXML Library (XML Reader·Writer, JSON), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_sxml_lib_formats.htm",
+    "abenabap_sxml_lib_parse.htm",
+    "abenabap_sxml_lib_parse_iterative.htm",
+    "abenabap_sxml_lib_parse_oo.htm",
+    "abenabap_sxml_lib_render.htm",
+    "abenabap_sxml_lib_render_token.htm",
+    "abenabap_sxml_lib_render_oo.htm",
+    "abenabap_sxml_lib_object_types.htm",
+    "abenabap_sxml_lib_reader_writer.htm",
+    "abenabap_sxml_lib_reader.htm",
+    "abenabap_sxml_lib_writer.htm",
+    "abenabap_sxml_lib_entities.htm",
+    "abenabap_sxml_lib_elements.htm",
+    "abenabap_sxml_lib_values.htm",
+    "abenabap_sxml_lib_exceptions.htm"
   ]
 }
 });
@@ -21361,10 +21713,10 @@ Object.assign(DETAIL, {
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 // ST 예제는 XML 속성을 작은따옴표로 써요(XML에서 큰따옴표와 똑같이 쓸 수 있어요).
 D.push(
-["XSL Transformation (XSLT, 항등 변환 ID)","abenabap_xslt.htm","ext",0,"XSLT로 쓴 Repository 변환 프로그램이에요. 본래 XML → XML 변환이지만, CALL TRANSFORMATION으로 부르면 asXML을 중간 형식으로 써서 ABAP 데이터를 바로 넣고 받을 수 있어요. SAP이 주는 항등 변환 ID는 ABAP 데이터를 asXML(또는 asJSON)로, 그 반대로 바꿔 줘요.","\" 항등 변환 ID: ABAP → asXML\nCALL TRANSFORMATION id\n     SOURCE flight = ls_sflight\n     RESULT XML DATA(lv_xml).\n\n\" 직접 만든 XSLT (STRANS에서 작성한 ZXSL_FLIGHT)\nCALL TRANSFORMATION zxsl_flight\n     SOURCE XML lv_xml\n     RESULT XML DATA(lv_html).",""],
-["ST: Simple Transformation 개요·프로그램 구조","abenabap_st.htm","ext",0,"Simple Transformation(ST)은 ABAP 데이터 ↔ XML 직렬화·역직렬화만 하는 SAP의 선언형 변환 언어예요. 한 ST 프로그램이 양쪽 방향을 함께 정의하고, XML을 순서대로 한 번만 읽어서 큰 데이터에도 빨라요. STRANS에서 만들고 CALL TRANSFORMATION으로 불러요.","<?sap.transform simple?>\n<tt:transform xmlns:tt='http://www.sap.com/transformation-templates'>\n  <tt:root name='CARRIERS'/>\n  <tt:template>\n    <Carriers>\n      <tt:loop ref='.CARRIERS'>\n        <Carrier>\n          <tt:attribute name='id' value-ref='CARRID'/>\n          <tt:value ref='CARRNAME'/>\n        </Carrier>\n      </tt:loop>\n    </Carriers>\n  </tt:template>\n</tt:transform>\n\n\" ABAP 쪽\nCALL TRANSFORMATION zst_carriers\n     SOURCE carriers = lt_scarr\n     RESULT XML DATA(lv_xml).",""],
+["XSL Transformation (XSLT, 항등 변환 ID)","abenabap_xslt.htm","ext",0,"XSLT로 쓴 Repository 변환 프로그램이에요. 본래 XML → XML 변환이지만, CALL TRANSFORMATION으로 부르면 asXML을 중간 형식으로 써서 ABAP 데이터를 바로 넣고 받을 수 있어요. SAP이 주는 항등 변환 ID는 ABAP 데이터를 asXML(또는 asJSON)로, 그 반대로 바꿔 줘요.","\" 항등 변환 ID: ABAP → asXML\nCALL TRANSFORMATION id\n     SOURCE flight = gs_sflight\n     RESULT XML DATA(gv_xml).\n\n\" 직접 만든 XSLT (STRANS에서 작성한 ZXSL_FLIGHT)\nCALL TRANSFORMATION zxsl_flight\n     SOURCE XML gv_xml\n     RESULT XML DATA(gv_html).",""],
+["ST: Simple Transformation 개요·프로그램 구조","abenabap_st.htm","ext",0,"Simple Transformation(ST)은 ABAP 데이터 ↔ XML 직렬화·역직렬화만 하는 SAP의 선언형 변환 언어예요. 한 ST 프로그램이 양쪽 방향을 함께 정의하고, XML을 순서대로 한 번만 읽어서 큰 데이터에도 빨라요. STRANS에서 만들고 CALL TRANSFORMATION으로 불러요.","<?sap.transform simple?>\n<tt:transform xmlns:tt='http://www.sap.com/transformation-templates'>\n  <tt:root name='CARRIERS'/>\n  <tt:template>\n    <Carriers>\n      <tt:loop ref='.CARRIERS'>\n        <Carrier>\n          <tt:attribute name='id' value-ref='CARRID'/>\n          <tt:value ref='CARRNAME'/>\n        </Carrier>\n      </tt:loop>\n    </Carriers>\n  </tt:template>\n</tt:transform>\n\n\" ABAP 쪽\nCALL TRANSFORMATION zst_carriers\n     SOURCE carriers = gt_scarr\n     RESULT XML DATA(gv_xml).",""],
 ["ST: tt:type (타입 정의)","abenst_tt_type.htm","ext",0,"ST 프로그램 안에서 데이터 루트에 줄 타입을 정의해요. 기본·구조·테이블 타입을 만들 수 있고, 일부나 전부를 제네릭으로 둘 수 있어요. 보통은 ABAP Dictionary나 전역 클래스 타입을 그대로 참조해요.","<tt:type name='T_FLIGHT' line-type='?'>\n  <tt:node name='CARRID' type='C' length='3'/>\n  <tt:node name='CONNID' type='N' length='4'/>\n  <tt:node name='PRICE'  type='P' length='8' decimals='2'/>\n</tt:type>\n<tt:root name='FLIGHTS' type='def:T_FLIGHT'\n         xmlns:def='http://www.sap.com/abapxml/types/defined'/>",""],
-["ST: tt:root, tt:parameter, tt:variable (데이터 선언)","abenst_data_declarations.htm","ext",0,"ST 프로그램의 데이터 세 가지예요. tt:root는 CALL TRANSFORMATION의 SOURCE·RESULT와 묶이는 ABAP 데이터 접점(데이터 루트), tt:parameter는 PARAMETERS로 값을 받는 형식 파라미터, tt:variable은 ST 안에서만 쓰는 지역 변수예요.","<tt:root name='FLIGHT' type='ddic:SFLIGHT'\n         xmlns:ddic='http://www.sap.com/abapxml/types/dictionary'/>\n<tt:parameter name='MODE' kind='in' val='C(\\'S\\')'/>\n<tt:variable name='COUNT' val='I(0)'/>\n\n\" ABAP 쪽\nCALL TRANSFORMATION zst_flight\n     PARAMETERS mode = 'L'\n     SOURCE flight = ls_sflight\n     RESULT XML DATA(lv_xml).",""],
+["ST: tt:root, tt:parameter, tt:variable (데이터 선언)","abenst_data_declarations.htm","ext",0,"ST 프로그램의 데이터 세 가지예요. tt:root는 CALL TRANSFORMATION의 SOURCE·RESULT와 묶이는 ABAP 데이터 접점(데이터 루트), tt:parameter는 PARAMETERS로 값을 받는 형식 파라미터, tt:variable은 ST 안에서만 쓰는 지역 변수예요.","<tt:root name='FLIGHT' type='ddic:SFLIGHT'\n         xmlns:ddic='http://www.sap.com/abapxml/types/dictionary'/>\n<tt:parameter name='MODE' kind='in' val='C(\\'S\\')'/>\n<tt:variable name='COUNT' val='I(0)'/>\n\n\" ABAP 쪽\nCALL TRANSFORMATION zst_flight\n     PARAMETERS mode = 'L'\n     SOURCE flight = gs_sflight\n     RESULT XML DATA(gv_xml).",""],
 ["ST: 데이터 노드 주소 (tt:ref, $ref, .root)","abenst_addressing.htm","ext",0,"ST에서 ABAP 데이터는 데이터 루트에서 뻗는 트리의 노드(데이터 노드)로 다뤄요. 어느 위치에서나 '현재 노드(current node)'를 하나 정할 수 있고, 거기서부터 하위 노드를 이름 사슬(a.b.c)로 가리켜요.","<tt:template>\n  <Flight tt:ref='FLIGHT'>          <!-- 현재 노드 = FLIGHT -->\n    <Carrier tt:value-ref='CARRID'/> <!-- = $ref.CARRID -->\n    <Conn    tt:value-ref='CONNID'/>\n    <Mode><tt:write var='MODE'/></Mode>\n  </Flight>\n  <Again tt:value-ref='.FLIGHT.FLDATE'/> <!-- .으로 루트 직접 -->\n</tt:template>",""],
 ["ST: 리터럴 요소·속성·텍스트·네임스페이스","abenst_xml_literals.htm","ext",0,"ST 템플릿 안에서 tt 네임스페이스가 아닌 XML 요소와 속성, 글자는 '리터럴'이에요. 직렬화 때는 그대로 쓰고, 역직렬화 때는 들어온 XML과 하나씩 비교해 소비해요. tt:lax, tt:extensible로 비교를 느슨하게 하고, tt:attribute로 값이 데이터에서 오는 속성을, tt:namespace로 네임스페이스 선언을 다뤄요.","<Carrier tt:lax='on' tt:extensible='deep-static'>\n  <tt:attribute name='id' value-ref='CARRID'/>\n  <tt:namespace name='x'/>\n  <Name tt:value-ref='CARRNAME'/>\n  <Note><tt:text>fixed</tt:text></Note>\n</Carrier>",""],
 ["ST: tt:value (값 변환, map, length, xsd-type, option)","abenst_tt_value_elementary.htm","ext",0,"현재 노드에 묶인 기본 ABAP 값을 asXML 규칙에 따라 XML 값으로 쓰고(직렬화) 읽어요(역직렬화). map으로 값 바꾸기, length로 길이 제한, xsd-type으로 범위 검증, option으로 형식(날짜, boolean, GUID 등)을 바꿀 수 있어요.","<Price tt:value-ref='PRICE' option='decimals(2)'/>\n<Smoker>\n  <tt:value ref='SMOKER' option='format(boolean)'/>\n</Smoker>\n<Class>\n  <tt:value ref='CLASS'\n            map=\"val('Y') = xml('Economy'), val('C') = xml('Business')\"/>\n</Class>\n<Seats>\n  <tt:value ref='SEATSMAX' xsd-type='int' xsd-minInclusive='0'/>\n</Seats>",""],
@@ -21377,12 +21729,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "XSL Transformation (XSLT, 항등 변환 ID)": {
-  src: ["abenabap_xml_trafos.htm", "abenabap_xslt_id.htm"],
-  p: [
-    "AS ABAP 커널에는 XSLT 프로세서와 ST 프로세서가 있어요. XSLT는 XML → XML, ST는 ABAP ↔ XML이에요. XSLT로 ABAP 데이터를 다루려면 asXML을 중간 형식으로 써요. 변환의 입력·출력은 ABAP 데이터, 문자열·인터널 테이블의 XML, XML 라이브러리 객체가 될 수 있어요. STDEMO 트랜잭션에서 여러 변환 예를 볼 수 있어요.",
-    "XSLT 프로그램은 Transformation Editor(STRANS, 또는 Object Navigator에서 Edit Object → More → Transformation → XSLT Program)로 만들어요. SAP XSLT 프로세서는 거의 모든 XSLT 문을 지원하고, XSLT에서 ABAP 메서드를 부르는 확장 명령도 있어요.",
-    "ABAP 데이터가 입력이면 먼저 항등 변환 ID로 asXML을 만든 뒤 그걸 XSLT에 넣어요. ABAP 데이터가 결과면 XSLT 결과(asXML이어야 함)를 바로 ABAP으로 역직렬화해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["AS ABAP 커널에는 XSLT 프로세서와 ST 프로세서가 있어요. XSLT는 XML → XML, ST는 ABAP ↔ XML이에요. XSLT로 ABAP 데이터를 다루려면 asXML을 중간 형식으로 써요. 변환의 입력·출력은 ABAP 데이터, 문자열·인터널 테이블의 XML, XML 라이브러리 객체가 될 수 있어요. STDEMO 트랜잭션에서 여러 변환 예를 볼 수 있어요.", "XSLT 프로그램은 Transformation Editor(STRANS, 또는 Object Navigator에서 Edit Object → More → Transformation → XSLT Program)로 만들어요. SAP XSLT 프로세서는 거의 모든 XSLT 문을 지원하고, XSLT에서 ABAP 메서드를 부르는 확장 명령도 있어요.", "ABAP 데이터가 입력이면 먼저 항등 변환 ID로 asXML을 만든 뒤 그걸 XSLT에 넣어요. ABAP 데이터가 결과면 XSLT 결과(asXML이어야 함)를 바로 ABAP으로 역직렬화해요."],
   g: [
     ["항등 변환 ID", [
       ["XML → XML", "입력을 정규화해 복사해요. 요소의 속성은 알파벳 순으로 정렬돼요.", ""],
@@ -21396,16 +21744,15 @@ Object.assign(DETAIL, {
     "ID는 완전히 대칭이 아니에요. 공백만 있는 문자열을 직렬화하면 같은 수의 공백 노드가 생기지만, 공백(줄바꿈 포함)만 있는 노드를 역직렬화하면 빈 문자열이 돼요.",
     "ID는 요소·객체 이름을 바꿀 수 없어요. XML·JSON을 ABAP으로 역직렬화하려면 이름이 대문자여야 해요. 아니면 변환을 직접 만들거나 데이터를 미리 고쳐요.",
     "ID는 Repository에 XSLT로 있지만, 실제로는 최적화된 ID 엔진이 돌 수 있어요. ID를 다른 XSLT로 복사하면 특별 처리가 없어져서 JSON은 보통 예외가 나요."
+  ],
+  src: [
+    "abenabap_xml_trafos.htm",
+    "abenabap_xslt_id.htm"
   ]
 },
 "ST: Simple Transformation 개요·프로그램 구조": {
-  src: ["abenst_programs_structure.htm", "abenst_tt_transform.htm", "abenst_tt_template_main.htm", "abenst_serial_deserial.htm", "abenst_symmetry.htm", "abenst_statements.htm"],
-  p: [
-    "ST 프로그램은 올바른 XML이어야 해요. 첫 줄 <?sap.transform simple?>은 문법 검사가 자동으로 넣어요. 네임스페이스 http://www.sap.com/transformation-templates(관례로 접두사 tt)의 요소·속성이 ST 문장이고, 나머지는 의미 없는 리터럴이에요.",
-    "루트 요소 tt:transform 안에 tt:type(타입), tt:root·tt:parameter·tt:variable(데이터), tt:template(템플릿)을 순서 상관없이 둬요. template 속성으로 메인 템플릿 이름을 정하고, 안 정하면 이름 없는 템플릿이 메인이에요. 템플릿은 하나 이상 있어야 하고, 이름 없는 템플릿은 하나만 둘 수 있어요(이름은 대소문자 구별 없음).",
-    "직렬화: 템플릿의 리터럴을 그대로 쓰고 그 사이 ST 문장을 실행해요. 역직렬화: 들어온 XML을 스트림으로 보고, 같은 위치에 같은 이름의 요소(속성, 텍스트)가 있거나 그걸 처리할 문장이 있으면 소비하며 하나씩 비교해요.",
-    "직렬화한 XML을 같은 프로그램으로 역직렬화해 원래 값이 나오면 대칭이에요. 예를 들어 tt:value 두 개를 요소로 감싸지 않으면 값이 한 요소에 붙어서 다시 나눌 수 없는 비대칭 변환이 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ST 프로그램은 올바른 XML이어야 해요. 첫 줄 <?sap.transform simple?>은 문법 검사가 자동으로 넣어요. 네임스페이스 http://www.sap.com/transformation-templates(관례로 접두사 tt)의 요소·속성이 ST 문장이고, 나머지는 의미 없는 리터럴이에요.", "루트 요소 tt:transform 안에 tt:type(타입), tt:root·tt:parameter·tt:variable(데이터), tt:template(템플릿)을 순서 상관없이 둬요. template 속성으로 메인 템플릿 이름을 정하고, 안 정하면 이름 없는 템플릿이 메인이에요. 템플릿은 하나 이상 있어야 하고, 이름 없는 템플릿은 하나만 둘 수 있어요(이름은 대소문자 구별 없음).", "직렬화: 템플릿의 리터럴을 그대로 쓰고 그 사이 ST 문장을 실행해요. 역직렬화: 들어온 XML을 스트림으로 보고, 같은 위치에 같은 이름의 요소(속성, 텍스트)가 있거나 그걸 처리할 문장이 있으면 소비하며 하나씩 비교해요.", "직렬화한 XML을 같은 프로그램으로 역직렬화해 원래 값이 나오면 대칭이에요. 예를 들어 tt:value 두 개를 요소로 감싸지 않으면 값이 한 요소에 붙어서 다시 나눌 수 없는 비대칭 변환이 돼요."],
   g: [
     ["ST와 XSLT 비교", [
       ["방향", "ST: ABAP→XML, XML→ABAP만. XSLT: XML→XML(ABAP은 asXML 경유).", ""],
@@ -21420,20 +21767,27 @@ Object.assign(DETAIL, {
       ["주소", "tt:ref, 속성 ref, $ref, $alias, .root", ""],
       ["값", "tt:value, tt:loop, tt:copy, tt:attribute, tt:text, tt:namespace", ""],
       ["대입·변수", "tt:assign, tt:cast, tt:clear, tt:write, tt:read, tt:read-write", ""],
-      ["흐름", "tt:serialize, tt:deserialize, tt:skip, tt:[s-|d-]cond, tt:empty, tt:switch, tt:group, tt:cond-var, tt:switch-var", ""],
-      ["모듈화·객체", "tt:apply, tt:with-root, tt:with-parameter, tt:call, tt:call-method, tt:create-object", ""]
+      ["흐름", "tt:serialize, tt:deserialize, tt:skip, tt:[s-|d-]cond, tt:empty, tt:switch, tt:group, tt:cond-var, tt:switch-var", ""]
     ], ["분류", "문장", ""]]
   ],
   n: [
     "데이터 루트는 직렬화 때 읽기만, 역직렬화 때 쓰기만 할 수 있어요.",
     "XML 스트림은 Writer·Reader 스트림으로 처리돼서 ST에서 부른 ABAP 메서드가 스트림에 접근할 수 있어요([[ST: ABAP 객체 접근 (tt:call-method, tt:create-object)]]).",
-    "원문 문서는 관례로 바깥 따옴표에 \", 안쪽에 '를 쓰지만 XML에서는 어느 쪽이든 돼요."
+    "원문 문서는 관례로 바깥 따옴표에 \", 안쪽에 '를 쓰지만 XML에서는 어느 쪽이든 돼요.",
+    "나머지 옵션과 주의는 [[ST: Simple Transformation 개요·프로그램 구조, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenst_programs_structure.htm",
+    "abenst_tt_transform.htm",
+    "abenst_tt_template_main.htm",
+    "abenst_serial_deserial.htm",
+    "abenst_symmetry.htm",
+    "abenst_statements.htm"
   ]
 },
 "ST: tt:type (타입 정의)": {
-  p: [
-    "type(또는 line-type)에 들어가는 타입 이름은 p:NAME 모양이에요. 접두사 p는 아래 URI 중 하나에 묶고, NAME은 대문자로 써요: http://www.sap.com/abapxml/types/dictionary(ABAP Dictionary), .../types/type-pool/name(타입 그룹), .../types/class-pool/class(전역 클래스), .../types/defined/name(이 ST 프로그램의 tt:type)."
-  ],
+  lvl: "심화", pre: [],
+  p: ["type(또는 line-type)에 들어가는 타입 이름은 p:NAME 모양이에요. 접두사 p는 아래 URI 중 하나에 묶고, NAME은 대문자로 써요: http://www.sap.com/abapxml/types/dictionary(ABAP Dictionary), .../types/type-pool/name(타입 그룹), .../types/class-pool/class(전역 클래스), .../types/defined/name(이 ST 프로그램의 tt:type)."],
   g: [
     ["정의할 수 있는 타입", [
       ["기본 타입", "C, D, F, I, N, P, STRING, T, X, XSTRING(대문자). C, N, P, X는 length, P는 decimals를 줄 수 있어요. length 없는 C는 csequence, X는 xsequence처럼 제네릭이에요. length 없이 decimals만 주면 무시돼요.", "type='P' length='8' decimals='2'"],
@@ -21456,13 +21810,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ST: tt:root, tt:parameter, tt:variable (데이터 선언)": {
-  src: ["abenst_tt_root.htm", "abenst_tt_parameter.htm", "abenst_tt_variable.htm", "abenst_abap_representation.htm"],
-  p: [
-    "세 가지 모두 템플릿 밖(tt:transform 바로 아래)에 쓰면 메인 템플릿의 데이터예요. 서브템플릿 안에서는 tt:context 안에 써서 지역 데이터로 만들어요. 이름은 대소문자 구별 없이 셋 모두 한 네임스페이스에서 유일해야 해요.",
-    "tt:root: ABAP 데이터를 다루려면 최소 하나 있어야 해요. 이름(name)은 CALL TRANSFORMATION의 SOURCE bn = e, RESULT bn = f의 bn과 묶여요. 여기 선언하지 않은 이름은 CALL TRANSFORMATION에 쓸 수 없어요. 데이터 루트가 없는 ST는 ABAP 데이터를 쓰지 않는 고정 XML 조각이에요(그래도 문법상 SOURCE·RESULT는 써야 하고 무시돼요).",
-    "tt:parameter: 최대 30자 이름의 형식 파라미터예요. ABAP의 CALL TRANSFORMATION ... PARAMETERS, 또는 tt:call·tt:apply의 tt:with-parameter로 값을 받아요. kind로 방향을 정하고, ref-type으로 참조 변수(전역 클래스·인터페이스는 이름 그대로, 데이터 타입은 tt:type처럼 네임스페이스로)로 만들 수 있어요.",
-    "tt:variable: 최대 30자 이름의 지역 변수예요. ABAP 데이터와 묶이지 않아요. tt:assign으로 값을 넣고, 여러 문장의 var 속성으로 가리켜요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["세 가지 모두 템플릿 밖(tt:transform 바로 아래)에 쓰면 메인 템플릿의 데이터예요. 서브템플릿 안에서는 tt:context 안에 써서 지역 데이터로 만들어요. 이름은 대소문자 구별 없이 셋 모두 한 네임스페이스에서 유일해야 해요.", "tt:root: ABAP 데이터를 다루려면 최소 하나 있어야 해요. 이름(name)은 CALL TRANSFORMATION의 SOURCE bn = e, RESULT bn = f의 bn과 묶여요. 여기 선언하지 않은 이름은 CALL TRANSFORMATION에 쓸 수 없어요. 데이터 루트가 없는 ST는 ABAP 데이터를 쓰지 않는 고정 XML 조각이에요(그래도 문법상 SOURCE·RESULT는 써야 하고 무시돼요).", "tt:parameter: 최대 30자 이름의 형식 파라미터예요. ABAP의 CALL TRANSFORMATION ... PARAMETERS, 또는 tt:call·tt:apply의 tt:with-parameter로 값을 받아요. kind로 방향을 정하고, ref-type으로 참조 변수(전역 클래스·인터페이스는 이름 그대로, 데이터 타입은 tt:type처럼 네임스페이스로)로 만들 수 있어요.", "tt:variable: 최대 30자 이름의 지역 변수예요. ABAP 데이터와 묶이지 않아요. tt:assign으로 값을 넣고, 여러 문장의 var 속성으로 가리켜요."],
   g: [
     ["속성", [
       ["name", "기호 이름이에요.", "name='FLIGHT'"],
@@ -21477,22 +21826,24 @@ Object.assign(DETAIL, {
       ["f / decfloat16 / decfloat34", "F('value') / DECFLOAT16('value') / DECFLOAT34('value')", ""],
       ["p / n", "P(value) / N('value')", "P(12.50)"],
       ["c, string", "C('value') 또는 'value'", "C('LH')"],
-      ["x, xstring", "X('value')", "X('0A')"],
-      ["d / t / utclong", "D('value') / T('value') / UTCLONG('value')", "D('20261205')"]
+      ["x, xstring", "X('value')", "X('0A')"]
     ], ["타입", "표기", "예"]]
   ],
   n: [
     "메인 템플릿의 데이터 루트·파라미터·변수는 서브템플릿에서 보이지 않아요. 서브템플릿에는 tt:with-root, tt:with-parameter로 넘겨요.",
-    "직렬화 때 데이터 루트 내용을 바꿀 수 없고, 역직렬화 때는 데이터 루트에 쓰기만 할 수 있어요."
+    "직렬화 때 데이터 루트 내용을 바꿀 수 없고, 역직렬화 때는 데이터 루트에 쓰기만 할 수 있어요.",
+    "나머지 옵션과 주의는 [[ST: tt:root, tt:parameter, tt:variable (데이터 선언), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenst_tt_root.htm",
+    "abenst_tt_parameter.htm",
+    "abenst_tt_variable.htm",
+    "abenst_abap_representation.htm"
   ]
 },
 "ST: 데이터 노드 주소 (tt:ref, $ref, .root)": {
-  src: ["abenst_trees.htm", "abenst_tt_ref.htm", "abenst_addressing_nodes.htm", "abenst_addressing_root_node.htm", "abenst_addressing_current_node.htm", "abenst_addressing_subnodes.htm", "abenst_addressing_nodes_in_cond.htm"],
-  p: [
-    "데이터 루트마다 독립된 트리가 있고, 하위 노드는 묶인 ABAP 데이터의 성분이에요. 메인 템플릿은 tt:transform 수준의 데이터 루트를 쓰고, 서브템플릿은 호출 위치의 데이터 노드에 묶인 자기 트리를 써요.",
-    "현재 노드가 정해지면 데이터 루트 이름이 가려져요. 그때 이름 사슬의 첫 이름은 루트가 아니라 현재 노드의 성분이에요. 가려진 루트는 앞에 점(.)을 붙여 .root로 가리켜요. 현재 노드가 정해지지 않은 곳(최상위의 기본)에서는 첫 이름이 데이터 루트예요.",
-    "tt:ref 요소는 그 안에서만 유효한 현재 노드를 정하고 자체 동작은 없어요(중첩 가능, 밖으로 나가면 바깥 설정). 많은 ST 문장의 ref 속성, 리터럴 요소의 tt:ref 속성도 그 문장·요소 안에서만 현재 노드를 정해요. tt:loop도 현재 노드를 지금 줄로 정해요. 새 현재 노드는 데이터 루트가 아니라면 지금 현재 노드의 하위 노드만 될 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["데이터 루트마다 독립된 트리가 있고, 하위 노드는 묶인 ABAP 데이터의 성분이에요. 메인 템플릿은 tt:transform 수준의 데이터 루트를 쓰고, 서브템플릿은 호출 위치의 데이터 노드에 묶인 자기 트리를 써요.", "현재 노드가 정해지면 데이터 루트 이름이 가려져요. 그때 이름 사슬의 첫 이름은 루트가 아니라 현재 노드의 성분이에요. 가려진 루트는 앞에 점(.)을 붙여 .root로 가리켜요. 현재 노드가 정해지지 않은 곳(최상위의 기본)에서는 첫 이름이 데이터 루트예요.", "tt:ref 요소는 그 안에서만 유효한 현재 노드를 정하고 자체 동작은 없어요(중첩 가능, 밖으로 나가면 바깥 설정). 많은 ST 문장의 ref 속성, 리터럴 요소의 tt:ref 속성도 그 문장·요소 안에서만 현재 노드를 정해요. tt:loop도 현재 노드를 지금 줄로 정해요. 새 현재 노드는 데이터 루트가 아니라면 지금 현재 노드의 하위 노드만 될 수 있어요."],
   g: [
     ["주소 쓰는 법", [
       ["root", "현재 노드가 없을 때 데이터 루트예요.", "ref='FLIGHT'"],
@@ -21509,17 +21860,20 @@ Object.assign(DETAIL, {
   ],
   n: [
     "참조 변수는 지금 ST에서 직렬화·역직렬화할 수 없어요. 데이터 루트에 묶을 수는 있지만 직렬화 문장에 쓸 수 없고, 메서드 호출이나 메서드 파라미터 전달에만 써요."
+  ],
+  src: [
+    "abenst_trees.htm",
+    "abenst_tt_ref.htm",
+    "abenst_addressing_nodes.htm",
+    "abenst_addressing_root_node.htm",
+    "abenst_addressing_current_node.htm",
+    "abenst_addressing_subnodes.htm",
+    "abenst_addressing_nodes_in_cond.htm"
   ]
 },
 "ST: 리터럴 요소·속성·텍스트·네임스페이스": {
-  src: ["abenst_literals.htm", "abenst_tt_lax.htm", "abenst_tt_extensible.htm", "abenst_tt_text.htm", "abenst_tt_attribute.htm", "abenst_tt_namespace.htm"],
-  p: [
-    "리터럴 XML 요소: 직렬화 때 시작 태그와 리터럴 속성을 쓰고, 내용을 직렬화한 뒤 끝 태그를 써요. 역직렬화 때는 같은 이름 요소와 같은 값의 리터럴 속성이 있어야 해요(속성 순서는 상관없고, 남는 속성은 무시). 같은 이름 리터럴 속성이 여럿이면 마지막 것만 써요.",
-    "짧은 형태 <element tt:value-ref='node' .../>는 <element><tt:value ref='node' .../></element>와 같아요. tt:map, tt:length·tt:minLength·tt:maxLength도 함께 쓸 수 있어요. tt:extensible과 tt:value-ref는 같이 쓸 수 없어요.",
-    "리터럴 텍스트: 꺾쇠 밖의 모든 글자예요. 표시 없는 텍스트는 공백·줄바꿈뿐이면 무시되고, tt:text로 표시한 텍스트는 절대 무시되지 않아요. 역직렬화 때는 글자 하나하나(공백·줄바꿈 포함) 똑같아야 해요. 그래서 공백 외의 리터럴 텍스트는 아껴 쓰고, 늘 tt:text로 표시하고, 여러 줄로 쓰지 않는 것이 좋아요.",
-    "tt:attribute: 리터럴 요소 안, 하위 요소 앞에 써서 값이 데이터에서 오는 속성을 만들어요. 직렬화 결과에 하위 요소가 있으면 안 돼요. 역직렬화 때 그 속성이 없거나 내용이 다 소비되지 않으면 실패해요. 짧은 형태 <tt:attribute name='a' value-ref='node' [map=...]/>도 있어요.",
-    "tt:namespace: 기본으로 네임스페이스 선언은 접두사가 실제 이름에 쓰일 때만, 필요한 요소에 써요. 속성 값 안에서만 쓰이는 접두사처럼 선언을 꼭 넣어야 할 때 tt:namespace name='prefix'(또는 name=''로 기본 네임스페이스)를 써요. 역직렬화 때는 무시돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["리터럴 XML 요소: 직렬화 때 시작 태그와 리터럴 속성을 쓰고, 내용을 직렬화한 뒤 끝 태그를 써요. 역직렬화 때는 같은 이름 요소와 같은 값의 리터럴 속성이 있어야 해요(속성 순서는 상관없고, 남는 속성은 무시). 같은 이름 리터럴 속성이 여럿이면 마지막 것만 써요.", "짧은 형태 <element tt:value-ref='node' .../>는 <element><tt:value ref='node' .../></element>와 같아요. tt:map, tt:length·tt:minLength·tt:maxLength도 함께 쓸 수 있어요. tt:extensible과 tt:value-ref는 같이 쓸 수 없어요.", "리터럴 텍스트: 꺾쇠 밖의 모든 글자예요. 표시 없는 텍스트는 공백·줄바꿈뿐이면 무시되고, tt:text로 표시한 텍스트는 절대 무시되지 않아요. 역직렬화 때는 글자 하나하나(공백·줄바꿈 포함) 똑같아야 해요. 그래서 공백 외의 리터럴 텍스트는 아껴 쓰고, 늘 tt:text로 표시하고, 여러 줄로 쓰지 않는 것이 좋아요.", "tt:attribute: 리터럴 요소 안, 하위 요소 앞에 써서 값이 데이터에서 오는 속성을 만들어요. 직렬화 결과에 하위 요소가 있으면 안 돼요. 역직렬화 때 그 속성이 없거나 내용이 다 소비되지 않으면 실패해요. 짧은 형태 <tt:attribute name='a' value-ref='node' [map=...]/>도 있어요.", "tt:namespace: 기본으로 네임스페이스 선언은 접두사가 실제 이름에 쓰일 때만, 필요한 요소에 써요. 속성 값 안에서만 쓰이는 접두사처럼 선언을 꼭 넣어야 할 때 tt:namespace name='prefix'(또는 name=''로 기본 네임스페이스)를 써요. 역직렬화 때는 무시돼요."],
   g: [
     ["tt:lax (역직렬화 때 요소 이름 비교)", [
       ["off", "이름과 리터럴 속성이 모두 같아야 해요.", ""],
@@ -21538,15 +21892,19 @@ Object.assign(DETAIL, {
     "deep 확장 설정은 tt:switch, tt:group에서 어떤 경우에도 맞지 않는 요소를 건너뛸 때도 적용돼요.",
     "tt:attribute로 만든 속성 이름이 중복되는지는 성능 때문에 검사하지 않아요. 직접 주의해야 해요.",
     "리터럴 텍스트 문제는 [[ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...)]]의 tt:skip으로 피할 수 있어요."
+  ],
+  src: [
+    "abenst_literals.htm",
+    "abenst_tt_lax.htm",
+    "abenst_tt_extensible.htm",
+    "abenst_tt_text.htm",
+    "abenst_tt_attribute.htm",
+    "abenst_tt_namespace.htm"
   ]
 },
 "ST: tt:value (값 변환, map, length, xsd-type, option)": {
-  src: ["abenst_abap_values.htm", "abenst_map.htm", "abenst_length.htm", "abenst_xsd_type.htm", "abenst_option.htm", "abenst_option_format.htm", "abenst_option_xsdany.htm", "abenst_tt_value_structure.htm"],
-  p: [
-    "tt:value [ref='node'] [map=...] [length|minLength|maxLength='len'] [xsd-type...] [option='...']: ref가 없으면 둘러싼 요소의 현재 노드를 써요. 값은 asXML 기본 타입 규칙대로 바뀌고, 특별한 Dictionary Domain을 참조하는 타입은 그에 맞는 매핑이 있어요.",
-    "역직렬화 때 XML 값의 끝은 텍스트 노드의 끝(요소 끝)이나, ST 프로그램에서 바로 뒤따르는 리터럴 텍스트의 시작이에요. 값은 asXML(또는 option 형식)에 맞고 범위 안이어야 해요.",
-    "구조는 주소 규칙만으로 트리에 그대로 대응돼요. 현재 노드가 구조의 기본 성분에 묶이면 그 성분을 기본 값처럼 tt:value로 처리하면 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["tt:value [ref='node'] [map=...] [length|minLength|maxLength='len'] [xsd-type...] [option='...']: ref가 없으면 둘러싼 요소의 현재 노드를 써요. 값은 asXML 기본 타입 규칙대로 바뀌고, 특별한 Dictionary Domain을 참조하는 타입은 그에 맞는 매핑이 있어요.", "역직렬화 때 XML 값의 끝은 텍스트 노드의 끝(요소 끝)이나, ST 프로그램에서 바로 뒤따르는 리터럴 텍스트의 시작이에요. 값은 asXML(또는 option 형식)에 맞고 범위 안이어야 해요.", "구조는 주소 규칙만으로 트리에 그대로 대응돼요. 현재 노드가 구조의 기본 성분에 묶이면 그 성분을 기본 값처럼 tt:value로 처리하면 돼요."],
   g: [
     ["map (값 바꾸기 목록, tt:value·tt:write·tt:read)", [
       ["val(a1, a2, ...) > xml(x)", "직렬화 때 값이 a1, a2 ... 중 하나면 x로 써요.", "map=\"val('Y','F') > xml('cheap')\""],
@@ -21563,43 +21921,27 @@ Object.assign(DETAIL, {
       ["xsd-maxInclusive / xsd-maxExclusive", "최댓값 이하 / 미만", ""],
       ["xsd-minInclusive / xsd-minExclusive", "최솟값 이상 / 초과", "xsd-minInclusive='0'"],
       ["xsd-totalDigits / xsd-fractionDigits", "전체 자리 수 / 소수 자리 수 최대", ""]
-    ], ["속성", "뜻", "예"]],
-    ["option: 기본 타입 매핑 규칙", [
-      ["format(boolean)", "c 길이 1의 X/공백 ↔ true/false (JSON에서는 진짜 boolean)", "option='format(boolean)'"],
-      ["format(hex)", "x, xstring을 Base64 대신 16진수로 써요.", ""],
-      ["format(duration)", "t 125814 ↔ PT12H58M14S", ""],
-      ["format(dateTime / dateTimeOffset / dateTimeLocal)", "utclong, TIMESTAMP, TIMESTAMPL(그리고 c 18·c 14 모양) ↔ XML Schema 날짜시각 형식이에요. 패킹 숫자 타임스탬프의 오프셋은 0이에요.", ""],
-      ["format(ticks / ticksOffset)", "OData용 JSON의 /Date(밀리초)/ 형식이에요. XML에서는 일반 날짜·시각 형식이에요.", ""],
-      ["format(guid)", "x 16, c 32, c 22 ↔ 8-4-4-4-12 GUID 표기", ""],
-      ["format(qName)", "string {uri}name ↔ 접두사:이름 (JSON에서는 지원 안 함)", ""],
-      ["format(uri / uriFull / uri1 / uri2)", "URI 특수 문자 이스케이프(escape( )의 E_URI, E_URI_FULL처럼), OData URI 리터럴(binary'..', time'..', datetimeoffset'..', guid'..', datetime'..')이에요.", ""],
-      ["format(language / currCode / unitCode)", "언어 키 E ↔ EN, 통화 코드, 단위 코드(KM ↔ KMT) ISO 변환이에요.", ""],
-      ["format(currency=CURRCODE)", "직렬화 때 TCURX의 통화 소수 자리(없으면 2)로 숫자를 맞춰요. CURRCODE는 길이 5 이하 글자형 데이터 루트예요. 역직렬화에서는 무시돼요.", ""],
-      ["format(unit=UNITCODE)", "직렬화 때 T006의 단위 소수 자리(없으면 0)로 맞추고 뒤 0을 잘라요. 역직렬화에서는 무시돼요.", ""],
-      ["format(alpha)", "문자열 템플릿 ALPHA처럼, 직렬화 때 앞 0 제거(out), 역직렬화 때 앞 0 채움(in)이에요.", ""],
-      ["decimals(dec)", "직렬화 때 숫자·utclong 소수 자리를 정해요(utclong은 0~7, 넘는 자리는 잘라요). 역직렬화에서는 무시돼요.", "option='decimals(2)'"],
-      ["regime(num)", "숫자로 다뤄요. 숫자 타입은 그대로, 나머지는 직렬화 전에 decfloat34로 바꿔요(n, d, t는 올바른 값이어야 해요). 역직렬화는 decfloat34 값을 손실 없이 대상 타입에 넣어요.", ""],
-      ["regime(char)", "글자로 다뤄요. 숫자·글자 타입은 그대로, 바이트 타입은 format(hex)처럼 16진수, 날짜·시각은 같은 길이 c처럼(잘못된 값도 허용) 다뤄요.", ""],
-      ["regime(bin)", "바이트로 다뤄요. 숫자는 xstring으로, c·string은 손실 없이 xstring으로, n은 검사 후 xstring으로, 날짜·시각은 값 검사 후 xstring으로 바꿔요. regime은 모두 특별 Domain 효과를 끄고 format과 함께 쓸 수 있어요(num은 decimals와도).", ""],
-      ["noError", "직렬화 때 일부 잘못된 값에 예외를 내지 않아요. 예: n의 앞뒤 공백 무시, p 마지막 바이트의 잘못된 부호를 +로, XSDBOOLEAN + boolean에서 X·공백 외 값을 true로, XSDDATE_D의 잘못된 날짜를 날짜로. language·currCode·unitCode 형식에도 쓸 수 있어요.", ""]
-    ], ["옵션", "동작", "예"]],
-    ["option: XML 조각 매핑 (DDIC Domain XSDANY 타입만)", [
-      ["preserveWS", "역직렬화 때 공백·줄바꿈을 모두 남겨요.", ""],
-      ["stripWS", "역직렬화 때 공백·줄바꿈을 모두 지워요.", ""],
-      ["preserveCharRef", "글자 참조(&#...;)를 풀지 않아요.", ""],
-      ["noRootAttr", "루트 요소 이름을 담은 asx:root 속성을 붙이지 않아요. 역직렬화 때는 XML 요소 이름이 루트 이름이 돼요.", ""]
-    ], ["옵션", "동작", ""]]
+    ], ["속성", "뜻", "예"]]
   ],
   n: [
     "인자가 둘 이상인 map 규칙을 쓰면 변환이 보통 대칭이 아니게 돼요.",
     "CX_ST_CONSTRAINT_ERROR, CX_ST_VALIDATION_ERROR는 CALL TRANSFORMATION에서 바로 잡히지 않고 CX_ST_SERIALIZATION_ERROR나 CX_ST_DESERIALIZATION_ERROR로 감싸져서 와요.",
     "xsd-type 검증은 직렬화는 변환 뒤, 역직렬화는 변환 앞에서 하고, 묶인 ABAP 데이터 타입은 보지 않아요.",
-    "서로 맞지 않는 option을 함께 쓰면 문법 경고가 나요. 데이터 타입·내용이 format과 맞지 않거나 현재 노드가 tt:type으로 타이핑돼 있으면 format이 무시되거나 예외가 나요.",
-    "XSDANY에 역직렬화할 때 첫 요소 앞 공백은 지우고 첫 요소부터의 공백은 남겨요."
+    "나머지 옵션과 주의는 [[ST: tt:value (값 변환, map, length, xsd-type, option), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenst_abap_values.htm",
+    "abenst_map.htm",
+    "abenst_length.htm",
+    "abenst_xsd_type.htm",
+    "abenst_option.htm",
+    "abenst_option_format.htm",
+    "abenst_option_xsdany.htm",
+    "abenst_tt_value_structure.htm"
   ]
 },
 "ST: tt:loop, tt:copy (인터널 테이블·asXML)": {
-  src: ["abenst_tt_copy.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["tt:loop [ref='node'] [name='alias']", [
       ["직렬화", "테이블 전체를 돌며 줄마다 현재 노드를 그 줄로 정하고 안쪽 템플릿을 처리해요. 빈 테이블이면 건너뛰어요.", ""],
@@ -21616,10 +21958,13 @@ Object.assign(DETAIL, {
     "역직렬화할 수 있으려면 루프가 제대로 끝날 수 있어야 해요(특히 중첩 루프). 루프 안 XML 요소만으로 부족하면 루프 본문을 리터럴 요소로 감싸서 구분할 수 있는 단계를 만들어요.",
     "한 데이터 노드는 늘 인터널 테이블로 다루거나, 전혀 테이블로 다루지 않아야 해요. 방향별로 템플릿을 나눌 때도 마찬가지예요.",
     "tt:copy는 asXML 결과를 감싸는 노드를 자동으로 만들지 않아요. 템플릿에서 요소로 감싸지 않으면 올바른 XML이 안 되고 역직렬화도 실패해요."
+  ],
+  src: [
+    "abenst_tt_copy.htm"
   ]
 },
 "ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read)": {
-  src: ["abenst_tt_assign.htm", "abenst_tt_cast.htm", "abenst_tt_clear.htm", "abenst_variable_transformations.htm", "abenst_tt_write.htm", "abenst_tt_read.htm", "abenst_tt_read_write.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["문장", [
       ["tt:assign [to-ref|to-var] [ref|val|var]", "데이터 루트·변수·파라미터에 값을 넣어요. 대상·원본을 안 쓰면 현재 노드예요. 직렬화 때는 변수·파라미터만 대상이 되고(노드 대상은 무시), 역직렬화 때는 변수·파라미터·값만 원본이 돼요(노드 원본은 무시). 참조끼리는 업캐스트만 돼요.", "<tt:assign to-var='N' val='I(1)'/>"],
@@ -21627,21 +21972,26 @@ Object.assign(DETAIL, {
       ["tt:cast [to-ref|to-var] [ref|var]", "참조 변수 다운캐스트예요. 실패하면 CX_ST_RUNTIME_ERROR로 끝나요.", ""],
       ["tt:clear [ref|var]", "초기화해요. 직렬화 때는 변수·파라미터만, 역직렬화 때는 노드도 초기화해요.", "<tt:clear var='N'/>"],
       ["tt:write var='v' [map] [length|minLength] [xsd-type]", "변수·파라미터의 기본 값을 asXML 규칙으로 XML에 써요. 역직렬화에서는 무시돼요.", "<V><tt:write var='VERSION'/></V>"],
-      ["tt:read var='v' [type length decimals] [map] [maxLength] [xsd-type]", "XML 값을 변수·파라미터로 읽어요. type으로 기대 타입(기본 타입, 일부 제네릭 가능)을 정하고, 맞지 않거나 범위를 넘으면 예외예요. 직렬화에서는 무시돼요. minLength는 늘 무시돼요.", "<tt:read var='LANG' type='C' length='2'/>"],
-      ["tt:read-write var='v' ...", "tt:read와 tt:write를 바로 이어 쓴 것과 같아요. type, length, decimals는 tt:read에만 적용돼요.", ""]
+      ["tt:read var='v' [type length decimals] [map] [maxLength] [xsd-type]", "XML 값을 변수·파라미터로 읽어요. type으로 기대 타입(기본 타입, 일부 제네릭 가능)을 정하고, 맞지 않거나 범위를 넘으면 예외예요. 직렬화에서는 무시돼요. minLength는 늘 무시돼요.", "<tt:read var='LANG' type='C' length='2'/>"]
     ], ["문장", "동작", "예"]]
   ],
   n: [
-    "데이터 루트에 값을 넣을 때는 늘 '직렬화는 읽기만, 역직렬화는 쓰기만' 규칙을 따라요."
+    "데이터 루트에 값을 넣을 때는 늘 '직렬화는 읽기만, 역직렬화는 쓰기만' 규칙을 따라요.",
+    "나머지 옵션과 주의는 [[ST: 대입·변수 (tt:assign, tt:cast, tt:clear, tt:write, tt:read), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenst_tt_assign.htm",
+    "abenst_tt_cast.htm",
+    "abenst_tt_clear.htm",
+    "abenst_variable_transformations.htm",
+    "abenst_tt_write.htm",
+    "abenst_tt_read.htm",
+    "abenst_tt_read_write.htm"
   ]
 },
 "ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...)": {
-  src: ["abenst_tt_serialize_deserialize.htm", "abenst_tt_skip.htm", "abenst_tt_cond.htm", "abenst_using.htm", "abenst_data.htm", "abenst_check.htm", "abenst_pattern.htm", "abenst_tt_empty.htm", "abenst_tt_switch.htm", "abenst_tt_group.htm", "abenst_cond_switch_var.htm", "abenst_tt_cond-var.htm", "abenst_tt_switch-var.htm"],
-  p: [
-    "tt:[s-|d-]cond는 using(전제), data(단정), [s-|d-]check(조건)를 모두 만족할 때만 내용을 처리해요. tt:cond는 양방향, tt:s-cond는 직렬화만, tt:d-cond는 역직렬화만이에요. 내용이 패턴이 아니면 세 속성 중 하나는 꼭 있어야 해요(tt:switch·tt:group 안은 예외).",
-    "역직렬화 순서: ① 내용이 패턴이면 들어온 요소와 비교해서 안 맞으면 요소를 소비하지 않고 건너뛰어요. ② using을 검사해요(패턴이면 거짓일 때 요소를 소비만 하고 건너뛰고, 패턴이 아니면 CX_ST_REF_ACCESS). ③ 본문을 역직렬화해요. ④ data의 값을 노드에 넣고, 역직렬화가 다른 값을 넣었으면 CX_ST_COND_CHECK_FAIL. ⑤ check가 거짓이면 CX_ST_COND_CHECK_FAIL.",
-    "패턴은 리터럴 XML 요소, 내용 있는 비리터럴 속성, 비어 있지 않은 리터럴 텍스트, 명시적 빈 내용(tt:empty) 같은 '표지'를 가진 템플릿 내용이에요. 들어온 XML에서 이 표지가 보이는지로 경우를 골라요. 조건 없는 tt:d-cond로 패턴을 감싸면 '있어도 되고 없어도 되는' 선택 내용이 돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["tt:[s-|d-]cond는 using(전제), data(단정), [s-|d-]check(조건)를 모두 만족할 때만 내용을 처리해요. tt:cond는 양방향, tt:s-cond는 직렬화만, tt:d-cond는 역직렬화만이에요. 내용이 패턴이 아니면 세 속성 중 하나는 꼭 있어야 해요(tt:switch·tt:group 안은 예외).", "역직렬화 순서: ① 내용이 패턴이면 들어온 요소와 비교해서 안 맞으면 요소를 소비하지 않고 건너뛰어요. ② using을 검사해요(패턴이면 거짓일 때 요소를 소비만 하고 건너뛰고, 패턴이 아니면 CX_ST_REF_ACCESS). ③ 본문을 역직렬화해요. ④ data의 값을 노드에 넣고, 역직렬화가 다른 값을 넣었으면 CX_ST_COND_CHECK_FAIL. ⑤ check가 거짓이면 CX_ST_COND_CHECK_FAIL.", "패턴은 리터럴 XML 요소, 내용 있는 비리터럴 속성, 비어 있지 않은 리터럴 텍스트, 명시적 빈 내용(tt:empty) 같은 '표지'를 가진 템플릿 내용이에요. 들어온 XML에서 이 표지가 보이는지로 경우를 골라요. 조건 없는 tt:d-cond로 패턴을 감싸면 '있어도 되고 없어도 되는' 선택 내용이 돼요."],
   g: [
     ["방향·건너뛰기", [
       ["tt:serialize / tt:deserialize", "안의 내용을 직렬화 때만 / 역직렬화 때만 처리해요.", ""],
@@ -21653,33 +22003,34 @@ Object.assign(DETAIL, {
       ["data='initial(node)' / 'initial(var(v))'", "초기값이면 참이에요.", ""],
       ["data='node = value'", "값이 같으면 참이에요. 역직렬화 때는 이 값을 노드에 넣어요.", "data='CLASS = C(\\'Y\\')'"],
       ["check='[not-]initial(...)', 'exist(...)'", "상태 검사예요.", "check='not-initial(PRICE)'"],
-      ["check='a = b', '!=', '&gt;', '&gt;=', '&lt;', '&lt;='", "비교예요. XML에서 <는 반드시 &lt;로 써요.", ""],
-      ["not( ), and, or, ( )", "부정·결합·괄호예요. and가 or보다 먼저예요.", ""]
-    ], ["모양", "뜻", "예"]],
-    ["경우 나누기", [
-      ["tt:switch", "경우(tt:[s-|d-]cond) 중 하나만 처리해요. 직렬화: 조건이 맞는 첫 경우, 없으면 조건 없는 경우(기본 직렬화, 하나만), 그것도 없으면 CX_ST_SWITCH_NO_CASE. 역직렬화: 패턴이 맞고 조건이 맞는 첫 경우, 없으면 패턴 없는 경우(기본 역직렬화, 하나만), 그것도 없으면 CX_ST_SWITCH_NO_CASE.", ""],
-      ["tt:group", "역직렬화 때 순서가 자유로운 관련 요소 묶음을 처리해요. 경우마다 frq='1'(꼭 한 번), '?'(많아야 한 번), '*'(여러 번)을 줄 수 있어요. 안 주면 data 조건 없는 tt:cond는 1, 있으면 ?. 직렬화 때는 조건이 맞는 경우를 모두 순서대로 처리해요. 맞는 경우가 없고 기본 역직렬화도 없으면 CX_ST_GROUP_MISSING_CASE.", ""],
-      ["tt:empty", "tt:[s-|d-]cond 안의 유일한 요소로만 써요. 역직렬화 때 '빈 패턴'을 나타내요.", ""],
-      ["tt:cond-var check='...'", "변수·파라미터·값만 쓰는 조건(데이터 노드 불가)이에요. 들어온 XML과 상관없이 조건만 봐요.", ""],
-      ["tt:switch-var", "tt:cond-var 경우 중 조건이 맞는 첫 경우, 없으면 조건 없는 경우(하나만)를 처리해요. 그것도 없으면 아무것도 안 해요.", ""]
-    ], ["문장", "동작", ""]]
+      ["check='a = b', '!=', '&gt;', '&gt;=', '&lt;', '&lt;='", "비교예요. XML에서 <는 반드시 &lt;로 써요.", ""]
+    ], ["모양", "뜻", "예"]]
   ],
   n: [
     "s-check는 tt:d-cond 안에, d-check는 tt:s-cond 안에 쓰면 의미가 없어요.",
     "직렬화 때 조건이 없는 tt:[s-]cond는 늘 참이고, 내용이 비면 무시돼요.",
     "값만 넣고 싶으면 빈 tt:d-cond의 data 대신 tt:assign을 써요. 빈 tt:d-cond는 역직렬화 때 노드 값 검사에 쓸 수 있어요.",
-    "경우 나누기는 가능하면 양방향 tt:cond로 쓰고, 방향별 tt:s-cond·tt:d-cond는 어쩔 수 없을 때만 써요.",
-    "tt:switch와 tt:group 안에는 tt:[s-|d-]cond 말고 다른 직접 하위 요소를 쓸 수 없어요. tt:group은 tt:[s-|d-]cond 안에 들어갈 수 있어요."
+    "나머지 옵션과 주의는 [[ST: 흐름 제어 (tt:cond, tt:switch, tt:group, tt:skip ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenst_tt_serialize_deserialize.htm",
+    "abenst_tt_skip.htm",
+    "abenst_tt_cond.htm",
+    "abenst_using.htm",
+    "abenst_data.htm",
+    "abenst_check.htm",
+    "abenst_pattern.htm",
+    "abenst_tt_empty.htm",
+    "abenst_tt_switch.htm",
+    "abenst_tt_group.htm",
+    "abenst_cond_switch_var.htm",
+    "abenst_tt_cond-var.htm",
+    "abenst_tt_switch-var.htm"
   ]
 },
 "ST: 서브템플릿·재사용 (tt:apply, tt:call, tt:include)": {
-  src: ["abenst_tt_template_sub.htm", "abenst_tt_apply.htm", "abenst_reuse.htm", "abenst_tt_call.htm", "abenst_tt_include.htm"],
-  p: [
-    "서브템플릿은 name이 꼭 있는 tt:template이에요. tt:context 안에 tt:root, tt:parameter, tt:variable로 지역 데이터를 둘 수 있어요(tt:context는 서브템플릿에만, 세 문장은 템플릿 안에서는 tt:context 안에만).",
-    "지역 데이터 루트가 없는 서브템플릿: 호출 위치의 현재 노드가 트리의 루트이자 처음 현재 노드예요(호출 위치에 현재 노드가 꼭 있어야 해요). 현재 노드가 정해지지 않는 일이 없고, 그 트리 밖(메인 템플릿 루트 .name 등)은 가리킬 수 없어요.",
-    "지역 데이터 루트가 있는 서브템플릿: 메인 템플릿처럼 주소를 쓰고, 처음에는 현재 노드가 정해지지 않아요. 호출자가 tt:with-root로 묶어 주지 않은 루트는 정해지지 않은 채 남아요.",
-    "파라미터 전달은 tt:assign의 특별한 경우예요. 데이터 노드가 대상인 전달은 역직렬화 때만, 데이터 노드가 원본인 전달은 직렬화 때만 돼요. 입력 파라미터 값을 서브템플릿 안에서 바꿔도 실제 파라미터로 돌아가지 않아요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["서브템플릿은 name이 꼭 있는 tt:template이에요. tt:context 안에 tt:root, tt:parameter, tt:variable로 지역 데이터를 둘 수 있어요(tt:context는 서브템플릿에만, 세 문장은 템플릿 안에서는 tt:context 안에만).", "지역 데이터 루트가 없는 서브템플릿: 호출 위치의 현재 노드가 트리의 루트이자 처음 현재 노드예요(호출 위치에 현재 노드가 꼭 있어야 해요). 현재 노드가 정해지지 않는 일이 없고, 그 트리 밖(메인 템플릿 루트 .name 등)은 가리킬 수 없어요.", "지역 데이터 루트가 있는 서브템플릿: 메인 템플릿처럼 주소를 쓰고, 처음에는 현재 노드가 정해지지 않아요. 호출자가 tt:with-root로 묶어 주지 않은 루트는 정해지지 않은 채 남아요.", "파라미터 전달은 tt:assign의 특별한 경우예요. 데이터 노드가 대상인 전달은 역직렬화 때만, 데이터 노드가 원본인 전달은 직렬화 때만 돼요. 입력 파라미터 값을 서브템플릿 안에서 바꿔도 실제 파라미터로 돌아가지 않아요."],
   g: [
     ["문장", [
       ["tt:apply name='tmpl' [ref='node']", "서브템플릿을 그 자리에서 처리해요. 지역 루트가 없으면 ref(또는 현재 노드)가 서브템플릿 트리의 루트예요. 지역 루트가 있으면 ref를 쓸 수 없어요.", "<tt:apply name='T_CONN'/>"],
@@ -21691,15 +22042,18 @@ Object.assign(DETAIL, {
   ],
   n: [
     "tt:include로 가져올 템플릿 이름이 지금 프로그램의 이름 있는 템플릿과 겹치면 안 돼요. 자기 자신을 포함할 수도 없어요."
+  ],
+  src: [
+    "abenst_tt_template_sub.htm",
+    "abenst_tt_apply.htm",
+    "abenst_reuse.htm",
+    "abenst_tt_call.htm",
+    "abenst_tt_include.htm"
   ]
 },
 "ST: ABAP 객체 접근 (tt:call-method, tt:create-object)": {
-  src: ["abenst_tt_call-method_static.htm", "abenst_tt_call-method_instance.htm", "abenst_tt_create.htm", "abenst_tt_call-method_writerreader.htm"],
-  p: [
-    "정적 메서드: <tt:call-method class='class' [s-|d-]name='meth' [writer='p'] [reader='p']>. name이면 양방향, s-name이면 직렬화 때만, d-name이면 역직렬화 때만 불러요. 인스턴스 메서드: class 대신 var='v'(ref-type으로 만든 객체 참조 변수·파라미터)를 써요.",
-    "메서드 안에서는 어떤 ABAP 문장도 쓸 수 있어요. ENDMETHOD·RETURN으로 끝나면 ST가 이어서 돌아요. LEAVE PROGRAM, RETURN 없는 SUBMIT, LEAVE TO TRANSACTION으로 나가면 내부 세션과 함께 ST도 끝나요. 클래스 기반 예외로 나가면 CALL TRANSFORMATION이 잡을 수 있는 CX_ST_CALL_METHOD_ERROR로 끝나고 EXCEPTION_NAME에 원래 예외 이름이 들어가요. 클래식 예외로 끝나면 늘 실행 오류예요.",
-    "tt:create-object var='v' [class='class']: 호출한 ABAP 프로그램의 내부 세션에 객체를 만들어요. class를 안 쓰면 var의 클래스, 쓰면 그 하위 클래스(인터페이스 참조면 구현 클래스)예요. 생성자 파라미터는 tt:with-parameter로 넘기고 예외는 메서드 호출과 같아요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["정적 메서드: <tt:call-method class='class' [s-|d-]name='meth' [writer='p'] [reader='p']>. name이면 양방향, s-name이면 직렬화 때만, d-name이면 역직렬화 때만 불러요. 인스턴스 메서드: class 대신 var='v'(ref-type으로 만든 객체 참조 변수·파라미터)를 써요.", "메서드 안에서는 어떤 ABAP 문장도 쓸 수 있어요. ENDMETHOD·RETURN으로 끝나면 ST가 이어서 돌아요. LEAVE PROGRAM, RETURN 없는 SUBMIT, LEAVE TO TRANSACTION으로 나가면 내부 세션과 함께 ST도 끝나요. 클래스 기반 예외로 나가면 CALL TRANSFORMATION이 잡을 수 있는 CX_ST_CALL_METHOD_ERROR로 끝나고 EXCEPTION_NAME에 원래 예외 이름이 들어가요. 클래식 예외로 끝나면 늘 실행 오류예요.", "tt:create-object var='v' [class='class']: 호출한 ABAP 프로그램의 내부 세션에 객체를 만들어요. class를 안 쓰면 var의 클래스, 쓰면 그 하위 클래스(인터페이스 참조면 구현 클래스)예요. 생성자 파라미터는 tt:with-parameter로 넘기고 예외는 메서드 호출과 같아요."],
   g: [
     ["파라미터 묶기 (tt:with-parameter [s-|d-]name='p' ref|val|var)", [
       ["s-name / d-name", "직렬화 때만 / 역직렬화 때만 실제 파라미터를 묶어요. 한 메서드를 두 방향에 쓸 때 유용해요.", ""],
@@ -21711,6 +22065,12 @@ Object.assign(DETAIL, {
   n: [
     "메서드 안에서 데이터 루트에 묶인 ABAP 데이터를 바꾸면 ST에 바로 반영돼요. 단, tt:loop 안에서 부른 메서드는 직렬화 때 지금 테이블(과 성분)을 읽기만, 역직렬화 때는 전혀 접근하면 안 돼요(어기면 실행 오류).",
     "파라미터·속성은 기본 값이 아니면 직렬화·역직렬화할 수 없어서, ST에서 부르는 메서드는 주로 기본 값 변환에 맞아요. 메서드에서 데이터 루트에 묶인 ABAP 데이터에 직접 접근하면 이 제약을 돌아갈 수 있어요."
+  ],
+  src: [
+    "abenst_tt_call-method_static.htm",
+    "abenst_tt_call-method_instance.htm",
+    "abenst_tt_create.htm",
+    "abenst_tt_call-method_writerreader.htm"
   ]
 }
 });
@@ -21718,21 +22078,14 @@ Object.assign(DETAIL, {
 // ===== 원본 전체 묶음 6: 데이터·통신 인터페이스 (5) asXML, JSON, asJSON, CALL TRANSFORMATION 옵션 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["asXML (정식 XML 표현, ABAP Serialization XML)","abenabap_xslt_asxml.htm","ext",0,"항등 변환 ID나 XSLT로 ABAP 데이터를 직렬화할 때 나오는, 그리고 역직렬화할 때 필요한 XML 모양이에요. 모든 ABAP 타입을 표현하고, 기본 타입은 XML Schema 타입으로 바꿔요. 외부 XML을 ABAP으로 읽으려면 먼저 이 모양으로 바꿔야 해요.","CALL TRANSFORMATION id\n     SOURCE carrid = 'LH' fldate = sy-datum\n     RESULT XML DATA(lv_xml).\n\" <asx:abap xmlns:asx=\"http://www.sap.com/abapxml\" version=\"1.0\">\n\"  <asx:values>\n\"   <CARRID>LH</CARRID>\n\"   <FLDATE>2026-12-05</FLDATE>\n\"  </asx:values>\n\" </asx:abap>",""],
-["ABAP과 JSON (JSON-XML, asJSON)","abenabap_json.htm","ext",0,"ABAP은 JSON을 JSON-XML이라는 XML 모양으로 바꿔 다뤄요. sXML의 JSON Reader·Writer가 파서·렌더러 역할을 하고, CALL TRANSFORMATION에 JSON Writer나 JSON 데이터를 주면 ABAP ↔ JSON을 바로 바꿀 수 있어요. 항등 변환 ID는 asJSON 형식을 써요.","\" ABAP → JSON\nDATA(lo_json) = cl_sxml_string_writer=>create( type = if_sxml=>co_xt_json ).\nCALL TRANSFORMATION id\n     SOURCE carriers = lt_scarr\n     RESULT XML lo_json.\nDATA(lv_json) = lo_json->get_output( ).   \" xstring, UTF-8\n\" {\"CARRIERS\":[{\"MANDT\":\"001\",\"CARRID\":\"AA\",...}]}\n\n\" JSON → ABAP\nCALL TRANSFORMATION id\n     SOURCE XML lv_json\n     RESULT carriers = lt_scarr.","ID로 역직렬화하려면 JSON 이름이 대문자여야 해요. 소문자 이름이면 직접 만든 변환(XSLT·ST)으로 바꿔요."]
+["asXML (정식 XML 표현, ABAP Serialization XML)","abenabap_xslt_asxml.htm","ext",0,"항등 변환 ID나 XSLT로 ABAP 데이터를 직렬화할 때 나오는, 그리고 역직렬화할 때 필요한 XML 모양이에요. 모든 ABAP 타입을 표현하고, 기본 타입은 XML Schema 타입으로 바꿔요. 외부 XML을 ABAP으로 읽으려면 먼저 이 모양으로 바꿔야 해요.","CALL TRANSFORMATION id\n     SOURCE carrid = 'LH' fldate = sy-datum\n     RESULT XML DATA(gv_xml).\n\" <asx:abap xmlns:asx=\"http://www.sap.com/abapxml\" version=\"1.0\">\n\"  <asx:values>\n\"   <CARRID>LH</CARRID>\n\"   <FLDATE>2026-12-05</FLDATE>\n\"  </asx:values>\n\" </asx:abap>",""],
+["ABAP과 JSON (JSON-XML, asJSON)","abenabap_json.htm","ext",0,"ABAP은 JSON을 JSON-XML이라는 XML 모양으로 바꿔 다뤄요. sXML의 JSON Reader·Writer가 파서·렌더러 역할을 하고, CALL TRANSFORMATION에 JSON Writer나 JSON 데이터를 주면 ABAP ↔ JSON을 바로 바꿀 수 있어요. 항등 변환 ID는 asJSON 형식을 써요.","\" ABAP → JSON\nDATA(lo_json) = cl_sxml_string_writer=>create( type = if_sxml=>co_xt_json ).\nCALL TRANSFORMATION id\n     SOURCE carriers = gt_scarr\n     RESULT XML lo_json.\nDATA(gv_json) = lo_json->get_output( ).   \" xstring, UTF-8\n\" {\"CARRIERS\":[{\"MANDT\":\"001\",\"CARRID\":\"AA\",...}]}\n\n\" JSON → ABAP\nCALL TRANSFORMATION id\n     SOURCE XML gv_json\n     RESULT carriers = gt_scarr.","ID로 역직렬화하려면 JSON 이름이 대문자여야 해요. 소문자 이름이면 직접 만든 변환(XSLT·ST)으로 바꿔요."]
 );
 
 Object.assign(DETAIL, {
 "asXML (정식 XML 표현, ABAP Serialization XML)": {
-  src: ["abenabap_xslt_asxml_general.htm", "abenabap_xslt_asxml_named.htm", "abenabap_xslt_asxml_elementary.htm", "abenabap_xslt_asxml_structure.htm", "abenabap_xslt_asxml_table.htm", "abenabap_xslt_asxml_enum.htm", "abenabap_xslt_asxml_references.htm", "abenasxml_reference_variable.htm", "abenasxml_anonymous_data_object.htm", "abenasxml_class_instances.htm", "abenabap_xslt_asxml_schema.htm", "abenabap_xslt_asxml_fragment.htm"],
-  p: [
-    "모양: 루트 요소 asx:abap(네임스페이스 http://www.sap.com/abapxml, version 1.0) 안에 asx:values가 꼭 있고, 그 하위 요소 <BN1>, <BN2> ...가 CALL TRANSFORMATION의 SOURCE·RESULT에 쓴 이름(정적으로 쓰면 대문자)이에요. 참조 변수는 내용 없는 요소 + href 속성이고, 참조된 익명 데이터와 객체는 선택 요소 asx:heap에 들어가요.",
-    "이름에 a~z, A~Z, 0~9, _ 외의 글자가 있거나 숫자로 시작하면 _--hex(c)로, /는 _-로, 맨 앞 세 글자 XML(대소문자 무관)은 X-ML로 바꿔요.",
-    "구조: 성분이 하위 요소로 순서대로 나와요. 역직렬화 때는 순서 상관없고, 남는 요소는 무시하고, 없는 성분은 값이 그대로예요. 인터널 테이블: 줄이 하위 요소로 나와요(이름은 Dictionary 줄 타입 이름, 없으면 item, 역직렬화 때 이름은 상관없음). 테이블 종류 정보는 안 나오고, Sorted Table로 받으면 정렬돼요. 열거형: 상수 이름(최대 30자) 글자로 써요. 역직렬화 때 대문자 이름이어야 하고, 아니면 CX_SY_CONVERSION_NO_ENUM_VALUE(보통 CX_TRANSFORMATION_ERROR로 감싸짐)예요.",
-    "참조: 이름 있는 참조 변수는 <bn href=\"#key\"/>이고 key는 heap 안 객체의 키예요(초기 참조는 href 없음). 익명 데이터는 heap 안에 <타입이름 id=\"key\" 속성...>값</...>으로, 타입 이름은 Dictionary 이름, 내장 타입 이름(abap:string maxLength 등), 클래스.타입, refData/refObject, TYPES 이름 순서로 정하고 정의 위치를 네임스페이스로 나타내요. 이름 없는(기술 이름만 있는) 타입은 예외예요(옵션 technical_types).",
-    "객체: 클래스가 IF_SERIALIZABLE_OBJECT(태그 인터페이스)를 구현해야 해요. heap 안 <클래스 id=\"key\"><part classVersion=\"..\"><ATTR>..</ATTR></part>...</클래스>로, part는 이 인터페이스를 구현한 클래스부터 아래 상속 경로의 클래스마다 하나예요. 정적 속성은 무시해요(SERIALIZABLE_CLASS_VERSION 상수 제외). 역직렬화 때 객체는 생성자 없이 만들어지고 속성은 초기값이나 VALUE 시작값에서 채워져요.",
-    "SERIALIZE_HELPER(출력 파라미터만)와 DESERIALIZE_HELPER(제네릭 입력 파라미터만)를 private 인스턴스 메서드로 선언하면 그 part는 속성 대신 이 메서드의 파라미터를 써요. 이름이 같은 파라미터가 짝을 이뤄야 하고, DESERIALIZE_HELPER의 남는 입력은 선택이어야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["모양: 루트 요소 asx:abap(네임스페이스 http://www.sap.com/abapxml, version 1.0) 안에 asx:values가 꼭 있고, 그 하위 요소 <BN1>, <BN2> ...가 CALL TRANSFORMATION의 SOURCE·RESULT에 쓴 이름(정적으로 쓰면 대문자)이에요. 참조 변수는 내용 없는 요소 + href 속성이고, 참조된 익명 데이터와 객체는 선택 요소 asx:heap에 들어가요.", "이름에 a~z, A~Z, 0~9, _ 외의 글자가 있거나 숫자로 시작하면 _--hex(c)로, /는 _-로, 맨 앞 세 글자 XML(대소문자 무관)은 X-ML로 바꿔요.", "구조: 성분이 하위 요소로 순서대로 나와요. 역직렬화 때는 순서 상관없고, 남는 요소는 무시하고, 없는 성분은 값이 그대로예요. 인터널 테이블: 줄이 하위 요소로 나와요(이름은 Dictionary 줄 타입 이름, 없으면 item, 역직렬화 때 이름은 상관없음). 테이블 종류 정보는 안 나오고, Sorted Table로 받으면 정렬돼요. 열거형: 상수 이름(최대 30자) 글자로 써요. 역직렬화 때 대문자 이름이어야 하고, 아니면 CX_SY_CONVERSION_NO_ENUM_VALUE(보통 CX_TRANSFORMATION_ERROR로 감싸짐)예요.", "참조: 이름 있는 참조 변수는 <bn href=\"#key\"/>이고 key는 heap 안 객체의 키예요(초기 참조는 href 없음). 익명 데이터는 heap 안에 <타입이름 id=\"key\" 속성...>값</...>으로, 타입 이름은 Dictionary 이름, 내장 타입 이름(abap:string maxLength 등), 클래스.타입, refData/refObject, TYPES 이름 순서로 정하고 정의 위치를 네임스페이스로 나타내요. 이름 없는(기술 이름만 있는) 타입은 예외예요(옵션 technical_types).", "객체: 클래스가 IF_SERIALIZABLE_OBJECT(태그 인터페이스)를 구현해야 해요. heap 안 <클래스 id=\"key\"><part classVersion=\"..\"><ATTR>..</ATTR></part>...</클래스>로, part는 이 인터페이스를 구현한 클래스부터 아래 상속 경로의 클래스마다 하나예요. 정적 속성은 무시해요(SERIALIZABLE_CLASS_VERSION 상수 제외). 역직렬화 때 객체는 생성자 없이 만들어지고 속성은 초기값이나 VALUE 시작값에서 채워져요.", "SERIALIZE_HELPER(출력 파라미터만)와 DESERIALIZE_HELPER(제네릭 입력 파라미터만)를 private 인스턴스 메서드로 선언하면 그 part는 속성 대신 이 메서드의 파라미터를 써요. 이름이 같은 파라미터가 짝을 이뤄야 하고, DESERIALIZE_HELPER의 남는 입력은 선택이어야 해요."],
   g: [
     ["기본 타입 매핑", [
       ["b / s / i / int8", "xsd:unsignedByte / xsd:short / xsd:int / xsd:long", "-123"],
@@ -21740,45 +22093,31 @@ Object.assign(DETAIL, {
       ["decfloat16 / decfloat34", "precisionDecimal(totalDigits 16 / 34). string 변환과 같은 형식이에요.", "1.23E+3"],
       ["f", "xsd:double", "-3.14E2"],
       ["c / string", "xsd:string (c의 뒤 공백은 빠져요)", ""],
-      ["n", "xsd:string (pattern [0-9]+), 숫자만 있어야 해요.", "001234"],
-      ["x / xstring", "xsd:base64Binary (x의 뒤 0x00은 무시)", "q83v"],
-      ["d", "xsd:date", "2002-02-04"],
-      ["t", "xsd:time", "20:15:01"],
-      ["utclong", "xsd:dateTime, 의미 있는 소수 자리만. 초기값은 빈 요소예요.", "2019-04-10T12:37:29.50402Z"]
-    ], ["ABAP 타입", "XML Schema 타입·규칙", "XML 예"]],
-    ["특별 Domain (XSD...)으로 더 매핑하는 타입", [
-      ["XSDBOOLEAN", "xsd:boolean: X/공백 ↔ true/false (asJSON에서는 진짜 boolean)", ""],
-      ["XSDDATE_D / XSDTIME_T", "xsd:date / xsd:time. 값이 올바른지 검사해요.", ""],
-      ["XSDDATETIME_Z, _LONG_Z, _OFFSET, _LOCAL, _LOCAL_DT", "xsd:dateTime", "2006-07-27T17:03:34Z"],
-      ["XSDQNAME", "xsd:QName: {URI}name ↔ prefix:name (JSON에서는 지원 안 함)", ""],
-      ["XSDUUID_RAW, _CHAR, _BASE64", "UUID 8-4-4-4-12 표기", ""],
-      ["XSDLANGUAGE / XSDCURRCODE / XSDUNITCODE", "언어 D ↔ DE, 통화, 단위 KM ↔ KMT ISO 코드", ""],
-      ["XSDANY (xstring)", "XML 조각을 그대로 넣고 빼요. 요소 이름과 조각 루트 이름이 다르면 asx:root 속성이 붙어요. 속성 없는 조각은 역직렬화할 수 없고, 기본 네임스페이스 루트는 다룰 수 없어요. JSON에서는 지원 안 해요.", ""]
-    ], ["Domain", "매핑", "예"]],
-    ["직렬화·역직렬화 때 검사", [
-      ["직렬화: n", "숫자만 있어야 해요.", ""],
-      ["직렬화: p", "올바른 팩 숫자여야 해요.", ""],
-      ["직렬화: d, t", "앞뒤 공백과 구분자(-, :)가 함께 있으면 안 돼요.", ""],
-      ["역직렬화: 정밀도", "숫자는 자리를 잃으면 안 되고, c·n·x는 내용 전체가 들어갈 만큼 길어야 해요(c 앞뒤 공백, n 앞 0 제외). 위반하면 CX_SY_CONVERSION_DATA_LOSS 등이에요(옵션 value_handling으로 일부 허용).", ""],
-      ["역직렬화: 요소 없음 / 빈 요소", "기본·구조·테이블 모두 요소가 없으면 값 그대로. 빈 요소면 기본·테이블은 초기값, 구조는 그대로. 늘 초기화하려면 OPTIONS clear = 'all'.", ""]
-    ], ["경우", "규칙", ""]]
+      ["n", "xsd:string (pattern [0-9]+), 숫자만 있어야 해요.", "001234"]
+    ], ["ABAP 타입", "XML Schema 타입·규칙", "XML 예"]]
   ],
   n: [
     "asXML은 ID로 만들어 확인할 수 있어요. 단 ID는 공백만 있는 문자열에서 대칭이 아니에요. 대칭인 asXML이 필요하면(참조 제외) ST의 tt:copy를 써요.",
-    "매핑에서 난 예외는 바로 잡을 수 없고 CX_TRANSFORMATION_ERROR(또는 하위 클래스)로 잡아요. PREVIOUS에 원래 예외가 있어요.",
-    "참조 변수·객체의 asXML은 XSLT와 ID에서만 의미가 있어요. ST로는 참조를 변환할 수 없어요.",
-    "IF_SERIALIZABLE_OBJECT 기본 동작은 visibility와 상관없이 모든 인스턴스 속성을 내보내서, XML에서 고쳐질 수 있는 보안 위험이 있어요. 도우미 메서드로 내보낼 값을 고르는 것이 안전해요.",
-    "Domain 타입에도 OPTIONS initial_components가 똑같이 적용돼서, 예를 들어 XSDBOOLEAN 성분이 abap_false면 아예 안 나올 수 있어요."
+    "나머지 옵션과 주의는 [[asXML (정식 XML 표현, ABAP Serialization XML), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_xslt_asxml_general.htm",
+    "abenabap_xslt_asxml_named.htm",
+    "abenabap_xslt_asxml_elementary.htm",
+    "abenabap_xslt_asxml_structure.htm",
+    "abenabap_xslt_asxml_table.htm",
+    "abenabap_xslt_asxml_enum.htm",
+    "abenabap_xslt_asxml_references.htm",
+    "abenasxml_reference_variable.htm",
+    "abenasxml_anonymous_data_object.htm",
+    "abenasxml_class_instances.htm",
+    "abenabap_xslt_asxml_schema.htm",
+    "abenabap_xslt_asxml_fragment.htm"
   ]
 },
 "ABAP과 JSON (JSON-XML, asJSON)": {
-  src: ["abenjson_oview.htm", "abenabap_json_xml.htm", "abenabap_json_sxml.htm", "abenabap_json_trafos.htm", "abenabap_json_trafos_self.htm", "abenabap_json_trafo_id.htm", "abenabap_asjson.htm", "abenabap_asjson_general.htm", "abenabap_asjson_abap_types.htm", "abenabap_asjson_abap_types_elem.htm", "abenabap_asjson_abap_types_struc.htm", "abenabap_asjson_abap_types_table.htm", "abenabap_asjson_abap_types_enum.htm", "abenabap_asxml_references.htm", "abenabap_asjson_reference_var.htm", "abenabap_asjson_anonym_do.htm", "abenabap_asjson_class_instances.htm", "abenabap_asjson_schema.htm"],
-  p: [
-    "JSON 기본: { }는 객체, [ ]는 배열, :는 이름과 값 구분, ,는 성분 구분이에요. 글자 값은 \"...\"(이스케이프 \\), 숫자는 수학·과학 표기, true/false, null이 있어요. 최상위는 값 하나, 배열, 객체 중 하나예요. 객체 성분 이름은 유일한 것이 권장되지만 필수는 아니에요.",
-    "파싱: sXML Reader(XOP 제외)의 CREATE에 JSON을 주면 스스로 알아보고 JSON Reader가 돼요. JSON을 JSON-XML인 것처럼 읽어요. 잘못된 JSON은 CX_SXML_PARSE_ERROR예요. 렌더링: Writer를 CREATE( type = if_sxml=>co_xt_json )로 만들고 올바른 JSON-XML을 쓰면 JSON으로 나와요. 잘못 쓰면 CX_SXML_STATE_ERROR예요. 특수 문자 앞 \\는 읽을 때 자동으로 빠지고 쓸 때 자동으로 붙어요.",
-    "변환: CALL TRANSFORMATION의 XML 입력에 JSON 문자열·테이블이나 JSON Reader를 주면 JSON-XML로 들어가고, 출력에 JSON Writer를 주면 JSON-XML을 받아 JSON으로 써요. 직접 만든 XSLT는 asXML ↔ JSON-XML을 바꿔야 하고, ST는 JSON-XML을 직접 만들고 읽어야 해요. JSON-XML ↔ 아무 XML 사이 변환도 돼요.",
-    "항등 변환 ID: ABAP → JSON Writer는 asJSON으로 바로 써요(개념상 asXML → asJSON-XML). JSON·JSON Reader → ABAP은 asJSON이 ABAP 데이터와 맞아야 해요. XML(JSON-XML) ↔ JSON Writer, JSON ↔ XML 출력은 JSON-XML을 그대로 넘겨요. ID를 다른 XSLT로 복사하면 JSON을 이렇게 다루지 못해요."
-  ],
+  lvl: "심화", pre: ["ST: tt:value (값 변환, map, length, xsd-type, option)"],
+  p: ["JSON 기본: { }는 객체, [ ]는 배열, :는 이름과 값 구분, ,는 성분 구분이에요. 글자 값은 \"...\"(이스케이프 \\), 숫자는 수학·과학 표기, true/false, null이 있어요. 최상위는 값 하나, 배열, 객체 중 하나예요. 객체 성분 이름은 유일한 것이 권장되지만 필수는 아니에요.", "파싱: sXML Reader(XOP 제외)의 CREATE에 JSON을 주면 스스로 알아보고 JSON Reader가 돼요. JSON을 JSON-XML인 것처럼 읽어요. 잘못된 JSON은 CX_SXML_PARSE_ERROR예요. 렌더링: Writer를 CREATE( type = if_sxml=>co_xt_json )로 만들고 올바른 JSON-XML을 쓰면 JSON으로 나와요. 잘못 쓰면 CX_SXML_STATE_ERROR예요. 특수 문자 앞 \\는 읽을 때 자동으로 빠지고 쓸 때 자동으로 붙어요.", "변환: CALL TRANSFORMATION의 XML 입력에 JSON 문자열·테이블이나 JSON Reader를 주면 JSON-XML로 들어가고, 출력에 JSON Writer를 주면 JSON-XML을 받아 JSON으로 써요. 직접 만든 XSLT는 asXML ↔ JSON-XML을 바꿔야 하고, ST는 JSON-XML을 직접 만들고 읽어야 해요. JSON-XML ↔ 아무 XML 사이 변환도 돼요.", "항등 변환 ID: ABAP → JSON Writer는 asJSON으로 바로 써요(개념상 asXML → asJSON-XML). JSON·JSON Reader → ABAP은 asJSON이 ABAP 데이터와 맞아야 해요. XML(JSON-XML) ↔ JSON Writer, JSON ↔ XML 출력은 JSON-XML을 그대로 넘겨요. ID를 다른 XSLT로 복사하면 JSON을 이렇게 다루지 못해요."],
   g: [
     ["JSON-XML (SAP 고유 XML 표현)", [
       ["\"...\"", "<str>...</str>", ""],
@@ -21786,25 +22125,34 @@ Object.assign(DETAIL, {
       ["true / false", "<bool>true</bool> / <bool>false</bool>", ""],
       ["null", "<null/>", ""],
       ["[...]", "<array>...</array> (성분은 이름 없는 하위 요소)", ""],
-      ["{\"n\":...} (짧은 형태, 기본)", "<object><str name=\"n\">...</str></object>", ""],
-      ["{\"n\":...} (긴 형태)", "<object><member name=\"n\"><str>...</str></member></object>. Reader에서 SET_OPTION( IF_SXML_READER=>CO_OPT_SEP_MEMBER )로 켜요. 조각 처리나 ST에 유리해요.", ""]
-    ], ["JSON", "JSON-XML", ""]],
-    ["asJSON (ID가 쓰는 정식 JSON 표현)", [
-      ["전체 모양", "{\"BN1\":...,\"BN2\":...,\"%heap\":{...}}. 이름 규칙은 asXML과 같아요.", ""],
-      ["기본 타입", "숫자 타입(i, p, decfloat, f)은 JSON 숫자, 나머지(c, string, n, d, t, x, xstring)는 따옴표 글자예요. 값 모양은 asXML과 같아요. boolean·null은 쓰지 않아요(XSDBOOLEAN Domain은 진짜 boolean).", ""],
-      ["구조", "JSON 객체. 역직렬화 때 순서 상관없고 남는 성분 무시, 없는 성분은 그대로.", ""],
-      ["인터널 테이블", "JSON 배열(item 같은 줄 이름 없음). 빈 배열이면 테이블을 비워요.", ""],
-      ["열거형", "대문자 상수 이름 글자", ""],
-      ["참조 변수", "\"BN\":{\"%ref\":\"#key\"}, 초기 참조는 빈 객체", ""],
-      ["익명 데이터", "\"%heap\":{\"key\":{\"%type\":..,\"%maxLength\":..,\"%totalDigits\":..,\"%fractionDigits\":..,\"%val\":..}}", ""],
-      ["객체", "\"key\":{\"%type\":\"class\",\"%val\":{\"part\":{\"%classVersion\":..,\"ATTR\":..}}}. IF_SERIALIZABLE_OBJECT 구현이 필요해요.", ""]
-    ], ["ABAP", "asJSON", ""]]
+      ["{\"n\":...} (짧은 형태, 기본)", "<object><str name=\"n\">...</str></object>", ""]
+    ], ["JSON", "JSON-XML", ""]]
   ],
   n: [
     "asJSON은 ID에서만 나와요. 직접 만든 JSON 변환은 asJSON이 아니라 JSON-XML을 직접 다뤄요. asJSON-XML은 분석·비교용이지 변환 중간 형식이 아니에요.",
     "역직렬화 때 JSON 객체 성분 이름은 ABAP 이름과 대소문자가 정확히 맞아야 해요(정적으로 쓴 이름은 대문자).",
     "XSDQNAME, XSDANY 조각은 JSON에서 지원되지 않아요. ST의 option format(ticks 등)으로 OData용 UNIX 타임스탬프를 만들 수 있어요([[ST: tt:value (값 변환, map, length, xsd-type, option)]]).",
-    "CL_DEMO_JSON_SYNTAX_CHECK로 JSON 문법을 검사하고, DEMO_JSON_TO_JSON_XML로 JSON-XML 모양을 볼 수 있어요."
+    "나머지 옵션과 주의는 [[ABAP과 JSON (JSON-XML, asJSON), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenjson_oview.htm",
+    "abenabap_json_xml.htm",
+    "abenabap_json_sxml.htm",
+    "abenabap_json_trafos.htm",
+    "abenabap_json_trafos_self.htm",
+    "abenabap_json_trafo_id.htm",
+    "abenabap_asjson.htm",
+    "abenabap_asjson_general.htm",
+    "abenabap_asjson_abap_types.htm",
+    "abenabap_asjson_abap_types_elem.htm",
+    "abenabap_asjson_abap_types_struc.htm",
+    "abenabap_asjson_abap_types_table.htm",
+    "abenabap_asjson_abap_types_enum.htm",
+    "abenabap_asxml_references.htm",
+    "abenabap_asjson_reference_var.htm",
+    "abenabap_asjson_anonym_do.htm",
+    "abenabap_asjson_class_instances.htm",
+    "abenabap_asjson_schema.htm"
   ]
 }
 });
@@ -21814,18 +22162,14 @@ Object.assign(DETAIL, {
 D.push(
 ["운영체제 명령 실행 (SXPG, SM69)","abenabap_system_commands_appl_sxpg.htm","ext",0,"ABAP에서 AS 인스턴스 호스트(또는 다른 서버)의 운영체제 명령을 실행하는 유일한 권장 방법이에요. 관리자가 SM69에 '논리 명령 이름'으로 허용 명령을 등록해 두고, 함수 그룹 SXPG의 함수 모듈로 그 이름을 불러요.","DATA lt_out TYPE STANDARD TABLE OF btcxpm WITH EMPTY KEY.\n\nCALL FUNCTION 'SXPG_CALL_SYSTEM'\n  EXPORTING  commandname           = 'Z_LIST_EXPORT'\n             additional_parameters = '/usr/sap/trans'\n  TABLES     exec_protocol         = lt_out\n  EXCEPTIONS no_permission         = 1\n             command_not_found     = 2\n             OTHERS                = 3.","OPEN DATASET ... FILTER나 CALL 'SYSTEM'으로 운영체제 명령을 실행하지 않아요."],
 ["CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)","abenfrontend_services.htm","ext",0,"SAP GUI에서 대화로 실행되는 프로그램이 사용자 PC(프레젠테이션 서버)의 파일을 읽고 쓰고, 파일·폴더를 살피고, 운영체제 명령을 실행하게 해 주는 클래스예요.","DATA lv_gui TYPE c LENGTH 1.\nCALL FUNCTION 'GUI_IS_AVAILABLE'\n  IMPORTING return = lv_gui.\nIF lv_gui = abap_true.\n  cl_gui_frontend_services=>gui_download(\n    EXPORTING filename = `C:\\temp\\carriers.txt`\n    CHANGING  data_tab = lt_lines\n    EXCEPTIONS OTHERS  = 1 ).\n  cl_gui_frontend_services=>execute(\n    EXPORTING application = `notepad.exe`\n              parameter   = `C:\\temp\\carriers.txt`\n    EXCEPTIONS OTHERS     = 1 ).\nENDIF.","옛 함수 모듈 WS_UPLOAD, WS_DOWNLOAD, WS_EXECUTE 대신 이 클래스의 메서드를 써요."],
-["CL_SYSTEM_UUID (UUID 만들기·변환)","abencl_system_uuid.htm","ext",0,"16바이트 UUID를 만들고 여러 표기로 바꾸는 시스템 클래스예요. CREATE_... 메서드로 만들고 CONVERT_... 메서드로 표기를 서로 바꿔요. 메서드는 IF_SYSTEM_UUID 같은 인터페이스에 정의돼 있어요.","DATA(lo_uuid) = cl_uuid_factory=>create_system_uuid( ).\nTRY.\n    DATA(lv_x16) = lo_uuid->create_uuid_x16( ).\n    lo_uuid->convert_uuid_x16( EXPORTING uuid     = lv_x16\n                               IMPORTING uuid_c32 = DATA(lv_c32) ).\n  CATCH cx_uuid_error.\nENDTRY.",""],
+["CL_SYSTEM_UUID (UUID 만들기·변환)","abencl_system_uuid.htm","ext",0,"16바이트 UUID를 만들고 여러 표기로 바꾸는 시스템 클래스예요. CREATE_... 메서드로 만들고 CONVERT_... 메서드로 표기를 서로 바꿔요. 메서드는 IF_SYSTEM_UUID 같은 인터페이스에 정의돼 있어요.","DATA(lo_uuid) = cl_uuid_factory=>create_system_uuid( ).\nTRY.\n    DATA(gv_x16) = lo_uuid->create_uuid_x16( ).\n    lo_uuid->convert_uuid_x16( EXPORTING uuid     = gv_x16\n                               IMPORTING uuid_c32 = DATA(gv_c32) ).\n  CATCH cx_uuid_error.\nENDTRY.",""],
 ["CALL (시스템 함수 호출, 내부용)","abapcall-.htm","ext",1,"커널의 C 시스템 함수(sapactab.h에 등록된 것)를 부르는 SAP 내부용 문장이에요. 애플리케이션 프로그램에서는 쓰면 안 돼요.","\" 쓰지 않아요 (내부용)\n\" CALL 'C_SAPGPARAM' ID 'NAME' FIELD 'rdisp/myname' ID 'VALUE' FIELD lv_val.","커널 메서드, 외부 프로그램은 RFC(CALL FUNCTION ... DESTINATION), 운영체제 명령은 SXPG 함수 모듈을 써요."]
 );
 
 Object.assign(DETAIL, {
 "운영체제 명령 실행 (SXPG, SM69)": {
-  src: ["abenabap_system_commands.htm", "abenabap_system_commands_appl.htm", "abenabap_system_commands_appl_depr.htm", "abenabap_system_commands_pres.htm"],
-  p: [
-    "운영체제 명령은 예외적으로만 써요. ABAP 문장으로 할 수 없는 시스템·관리 기능이 필요할 때예요. 밖에서 받은 값을 명령에 넣으면 시스템 명령 주입(System Command Injection) 위험이 있어요.",
-    "SM69에서 플랫폼마다 다른 실제 명령을 논리 명령 이름에 연결해요. 모든 플랫폼 공통이면 운영체제를 ANYOS로 표시해요. 고정 파라미터를 미리 줄 수 있고, 호출할 때 파라미터를 더 줄 수 있어요. 호출하면 암묵적 권한 검사가 일어나고 사용자 정의 검사를 더할 수 있어요. SAP이 준 이름은 유형 SAP, 고객이 만든 이름은 유형 KUNDE예요. SM49에서 목록을 보고 실행해 볼 수 있어요.",
-    "프레젠테이션 서버(사용자 PC)의 명령은 [[CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)]]의 EXECUTE로 실행해요. 대화 처리이고 SAP GUI에서 돌 때만 돼요. 옛 함수 모듈 WS_EXECUTE를 대신해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["운영체제 명령은 예외적으로만 써요. ABAP 문장으로 할 수 없는 시스템·관리 기능이 필요할 때예요. 밖에서 받은 값을 명령에 넣으면 시스템 명령 주입(System Command Injection) 위험이 있어요.", "SM69에서 플랫폼마다 다른 실제 명령을 논리 명령 이름에 연결해요. 모든 플랫폼 공통이면 운영체제를 ANYOS로 표시해요. 고정 파라미터를 미리 줄 수 있고, 호출할 때 파라미터를 더 줄 수 있어요. 호출하면 암묵적 권한 검사가 일어나고 사용자 정의 검사를 더할 수 있어요. SAP이 준 이름은 유형 SAP, 고객이 만든 이름은 유형 KUNDE예요. SM49에서 목록을 보고 실행해 볼 수 있어요.", "프레젠테이션 서버(사용자 PC)의 명령은 [[CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)]]의 EXECUTE로 실행해요. 대화 처리이고 SAP GUI에서 돌 때만 돼요. 옛 함수 모듈 WS_EXECUTE를 대신해요."],
   g: [
     ["SXPG 함수 모듈 (원격 호출도 가능)", [
       ["SXPG_CALL_SYSTEM", "지금 AS 인스턴스 호스트에서 실행해요.", ""],
@@ -21842,9 +22186,18 @@ Object.assign(DETAIL, {
     "CALL 'SYSTEM'을 끄기 전에 그것을 쓰는 프로그램을 모두 SXPG로 바꿔야 해요. SXPG로 거의 모든 요구를 처리할 수 있어요.",
     "예제의 파라미터 이름(commandname, additional_parameters, exec_protocol)과 예외 이름은 원문 예제를 그대로 옮기지 않고 함수 모듈 인터페이스를 보고 정한 것이에요. 실제 시그니처는 SE37에서 확인해요."
   ],
-  chk: ["SXPG_CALL_SYSTEM의 파라미터·예외 이름을 SE37에서 확인해요."]
+  chk: [
+    "SXPG_CALL_SYSTEM의 파라미터·예외 이름을 SE37에서 확인해요."
+  ],
+  src: [
+    "abenabap_system_commands.htm",
+    "abenabap_system_commands_appl.htm",
+    "abenabap_system_commands_appl_depr.htm",
+    "abenabap_system_commands_pres.htm"
+  ]
 },
 "CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)": {
+  lvl: "심화", pre: ["OPEN DATASET"],
   g: [
     ["주요 메서드", [
       ["GUI_UPLOAD / GUI_DOWNLOAD", "PC 파일을 읽고 써요.", ""],
@@ -21860,6 +22213,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_SYSTEM_UUID (UUID 만들기·변환)": {
+  lvl: "심화", pre: ["UUID( ) (SQL)"],
   g: [
     ["UUID 표기 (모두 16바이트 UUID)", [
       ["x16", "16바이트 바이트형", "CREATE_UUID_X16"],
@@ -21874,7 +22228,9 @@ Object.assign(DETAIL, {
     "ABAP SQL에서는 [[UUID( ) (SQL)]]로 UUID를 만들 수 있어요.",
     "CL_DEMO_UUIDS 예제 클래스로 만들고 바꾸는 결과를 볼 수 있어요."
   ],
-  chk: ["CREATE_UUID_C22, CREATE_UUID_C26, CREATE_UUID_C32 메서드 이름은 원문 설명(CREATE_...)으로 미루어 적었어요. IF_SYSTEM_UUID에서 확인해요."]
+  chk: [
+    "CREATE_UUID_C22, CREATE_UUID_C26, CREATE_UUID_C32 메서드 이름은 원문 설명(CREATE_...)으로 미루어 적었어요. IF_SYSTEM_UUID에서 확인해요."
+  ]
 },
 "CALL (시스템 함수 호출, 내부용)": {
   src: ["abendata_communication_internal.htm"],
