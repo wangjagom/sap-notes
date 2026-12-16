@@ -1,95 +1,40 @@
 // ===== 원본 전체 묶음 10: 텍스트 저장소·메시지·언어 환경 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["텍스트 풀 (텍스트 요소)", "abentext_pool.htm", "txt", 0, "프로그램의 텍스트 요소(텍스트 심볼, 리스트 머리글, 셀렉션 텍스트)를 담는 저장소예요. 원래 언어용 하나와 번역 언어마다 하나씩 있어요. 프로그램이 올라갈 때 로그온 언어의 텍스트 풀을 불러와요.", "PARAMETERS p_carr TYPE s_carr_id.     \" 셀렉션 텍스트: '항공사'\nSTART-OF-SELECTION.\n  WRITE / TEXT-t01.                    \" 텍스트 심볼 t01\n  MESSAGE TEXT-m01 TYPE 'S'.\n  SET LANGUAGE 'E'.                    \" 영어 텍스트 풀로 바꾸기", ""],
+["텍스트 풀 (텍스트 요소)","abentext_pool.htm","txt",0,"프로그램의 텍스트 요소(텍스트 심볼, 리스트 머리글, 셀렉션 텍스트)를 담는 저장소예요. 원래 언어용 하나와 번역 언어마다 하나씩 있어요. 프로그램이 올라갈 때 로그온 언어의 텍스트 풀을 불러와요.","PARAMETERS pa_carr TYPE s_carr_id.     \" 셀렉션 텍스트: '항공사'\nSTART-OF-SELECTION.\n  WRITE / TEXT-t01.                    \" 텍스트 심볼 t01\n  MESSAGE TEXT-m01 TYPE 'S'.\n  SET LANGUAGE 'E'.                    \" 영어 텍스트 풀로 바꾸기",""],
 ["메시지 저장 (T100, 메시지 클래스, 자리 표시자)", "abenabap_messages_storing.htm", "txt", 0, "메시지는 메시지 클래스(최대 20자)와 번호(3자리)로 구별하는 저장소 객체예요. SE91이나 ADT에서 만들고, 짧은 글은 언어별로 DB 테이블 T100에 저장돼요. 자리 표시자 &1~&4에 MESSAGE ... WITH로 값을 넣어요.", "\" 메시지 클래스 ZFLIGHT, 번호 001: '&1 &2 항공편이 없어요'\nMESSAGE e001(zflight) WITH ls_f-carrid ls_f-connid.\n\n\" 시스템 필드에 메시지 정보가 남아요\nDATA ls_msg TYPE symsg.\nls_msg = CORRESPONDING #( sy ).", ""],
 ["메시지 동작 (처리 환경별)", "abenabap_messages_types.htm", "txt", 0, "MESSAGE 기본형(RAISING, INTO 없이)으로 보낸 메시지가 어떻게 보이고 흐름이 어떻게 바뀌는지는 어디서 보냈는지에 따라 달라요. 다이얼로그(화면·셀렉션 화면·리스트), 배치 인풋, 백그라운드, 업데이트, RFC, ICF, APC, 데몬마다 규칙이 있어요.", "AT SELECTION-SCREEN.\n  IF p_carr IS INITIAL.\n    MESSAGE e010(zflight).   \" 셀렉션 화면으로 돌아가 다시 입력 (8번)\n  ENDIF.\n\nSTART-OF-SELECTION.\n  IF lt_flight IS INITIAL.\n    MESSAGE s011(zflight) DISPLAY LIKE 'E'.  \" 알리고 끝내기\n    RETURN.\n  ENDIF.", ""],
-["언어 설정 (로그온 언어, 텍스트 환경 언어)", "abenlanguage_settings.htm", "txt", 0, "프로그램의 언어 동작은 두 언어로 정해져요. 로그온 언어는 사용자 세션 동안 바뀌지 않고 화면·메시지·텍스트 풀의 언어예요. 텍스트 환경 언어는 내부 세션마다 있고 정렬 같은 언어 의존 동작을 정해요. 기본은 로그온 언어예요.", "FINAL(lv_logon) = cl_abap_syst=>get_logon_language( ).\nFINAL(lv_text)  = cl_abap_syst=>get_language( ).   \" = sy-langu\nASSERT sy-langu = lv_text.                         \" sy-langu를 덮어쓰지 않았는지\n\nSET LOCALE LANGUAGE 'D'.        \" 독일어 기준으로 정렬\nSORT lt_names AS TEXT.\nSET LOCALE LANGUAGE space.      \" 로그온 언어로 되돌리기", ""],
+["언어 설정 (로그온 언어, 텍스트 환경 언어)","abenlanguage_settings.htm","txt",0,"프로그램의 언어 동작은 두 언어로 정해져요. 로그온 언어는 사용자 세션 동안 바뀌지 않고 화면·메시지·텍스트 풀의 언어예요. 텍스트 환경 언어는 내부 세션마다 있고 정렬 같은 언어 의존 동작을 정해요. 기본은 로그온 언어예요.","FINAL(gv_logon) = cl_abap_syst=>get_logon_language( ).\nFINAL(gv_text)  = cl_abap_syst=>get_language( ).   \" = sy-langu\nASSERT sy-langu = gv_text.                         \" sy-langu를 덮어쓰지 않았는지\n\nSET LOCALE LANGUAGE 'D'.        \" 독일어 기준으로 정렬\nSORT gt_names AS TEXT.\nSET LOCALE LANGUAGE space.      \" 로그온 언어로 되돌리기",""],
 ["서식 설정 (숫자·날짜·시간 형식, T005X)", "abencountry.htm", "txt", 0, "숫자(소수점·천 단위 구분자), 날짜(구분자·순서), 시간(24시간·12시간) 출력 형식이에요. 내부 세션이 시작할 때 사용자 마스터 레코드(SU01 기본값)에서 정해지고, SET COUNTRY로 나라별 형식(T005X)으로 바꿀 수 있어요.", "DATA lv_amt TYPE p LENGTH 8 DECIMALS 2 VALUE '1234.56'.\ncl_demo_output=>display(\n  |{ lv_amt NUMBER = ENVIRONMENT }\\n| &&\n  |{ sy-datlo COUNTRY = 'DE ' }\\n| &&      \" 04.12.2026\n  |{ sy-datlo COUNTRY = 'US ' }| ).        \" 12/04/2026", ""]
 );
 
 Object.assign(DETAIL, {
 "텍스트 풀 (텍스트 요소)": {
- "src": [
-  "abenabap_texts.htm"
- ],
- "g": [
-  [
-   "텍스트 요소",
-   [
-    [
-     "텍스트 심볼",
-     "TEXT-xxx로 쓰는 번역 가능한 글이에요.",
-     "TEXT-t01, 'Flights'(t01)"
-    ],
-    [
-     "리스트 머리글",
-     "표준 페이지 머리글(제목, 열 머리글)이에요.",
-     ""
-    ],
-    [
-     "셀렉션 텍스트",
-     "PARAMETERS, SELECT-OPTIONS 앞에 보일 글이에요.",
-     ""
-    ]
-   ],
-   [
-    "요소",
-    "설명",
-    "예"
-   ]
+  lvl: "기본", pre: ["텍스트 심볼 (text-xxx)", "SET LANGUAGE", "READ TEXTPOOL"],
+  g: [
+    ["텍스트 요소", [
+      ["텍스트 심볼", "TEXT-xxx로 쓰는 번역 가능한 글이에요.", "TEXT-t01, 'Flights'(t01)"],
+      ["리스트 머리글", "표준 페이지 머리글(제목, 열 머리글)이에요.", ""],
+      ["셀렉션 텍스트", "PARAMETERS, SELECT-OPTIONS 앞에 보일 글이에요.", ""]
+    ], ["요소", "설명", "예"]],
+    ["어느 언어를 불러오나", [
+      ["기본", "내부 세션에 올라갈 때 로그온 언어의 텍스트 풀을 불러요.", ""],
+      ["로그온 언어 풀이 없으면", "AS ABAP의 보조 언어(secondary language) 풀을 불러요. 그것도 없으면 빈 풀이에요.", ""],
+      ["실행 중 바꾸기", "SET LANGUAGE로 다른 언어 풀을 불러요.", "SET LANGUAGE 'E'."]
+    ], ["경우", "동작", "예"]],
+    ["텍스트 풀이 있는 프로그램 유형", [
+      ["있음", "실행 프로그램, 클래스 풀, 함수 그룹, 모듈 풀, 서브루틴 풀", ""],
+      ["없음", "인터페이스 풀, 타입 그룹", ""]
+    ], ["구분", "유형", "참고"]]
   ],
-  [
-   "어느 언어를 불러오나",
-   [
-    [
-     "기본",
-     "내부 세션에 올라갈 때 로그온 언어의 텍스트 풀을 불러요.",
-     ""
-    ],
-    [
-     "로그온 언어 풀이 없으면",
-     "AS ABAP의 보조 언어(secondary language) 풀을 불러요. 그것도 없으면 빈 풀이에요.",
-     ""
-    ],
-    [
-     "실행 중 바꾸기",
-     "SET LANGUAGE로 다른 언어 풀을 불러요.",
-     "SET LANGUAGE 'E'."
-    ]
-   ],
-   [
-    "경우",
-    "동작",
-    "예"
-   ]
+  n: [
+    "전역 클래스와 함수 그룹의 텍스트 풀은 마스터 프로그램에 붙어 있어요. 저장소에서는 클래스·함수 그룹과 다른 이름이에요.",
+    "텍스트 풀과 메시지 말고 OTR(Online Text Repository, SOTR_EDIT)도 있어요. 주로 예외 텍스트에 써요.",
+    "사용법은 [[텍스트 심볼 (text-xxx)]], [[SET LANGUAGE]], 프로그램으로 읽고 쓰기는 [[READ TEXTPOOL]], [[INSERT TEXTPOOL]]을 봐요."
   ],
-  [
-   "텍스트 풀이 있는 프로그램 유형",
-   [
-    [
-     "있음",
-     "실행 프로그램, 클래스 풀, 함수 그룹, 모듈 풀, 서브루틴 풀",
-     ""
-    ],
-    [
-     "없음",
-     "인터페이스 풀, 타입 그룹",
-     ""
-    ]
-   ],
-   [
-    "구분",
-    "유형",
-    "참고"
-   ]
+  src: [
+    "abenabap_texts.htm"
   ]
- ],
- "n": [
-  "전역 클래스와 함수 그룹의 텍스트 풀은 마스터 프로그램에 붙어 있어요. 저장소에서는 클래스·함수 그룹과 다른 이름이에요.",
-  "텍스트 풀과 메시지 말고 OTR(Online Text Repository, SOTR_EDIT)도 있어요. 주로 예외 텍스트에 써요.",
-  "사용법은 [[텍스트 심볼 (text-xxx)]], [[SET LANGUAGE]], 프로그램으로 읽고 쓰기는 [[READ TEXTPOOL]], [[INSERT TEXTPOOL]]을 봐요."
- ]
 },
 "메시지 저장 (T100, 메시지 클래스, 자리 표시자)": {
  "src": [
@@ -423,69 +368,30 @@ Object.assign(DETAIL, {
  ]
 },
 "언어 설정 (로그온 언어, 텍스트 환경 언어)": {
- "src": [
-  "abenlanguage.htm",
-  "abenlogon_language.htm",
-  "abentext_environment.htm"
- ],
- "g": [
-  [
-   "두 언어",
-   [
-    [
-     "로그온 언어",
-     "로그온할 때 정해져 사용자 세션 동안 안 바뀌어요. 일반 화면 글, 메시지 글, 텍스트 풀 글을 고르는 데 써요. SET LOCALE LANGUAGE의 영향을 받지 않아요.",
-     "cl_abap_syst=>get_logon_language( )"
-    ],
-    [
-     "텍스트 환경 언어",
-     "내부 세션이 시작할 때 로그온 언어로 정해지고 SET LOCALE LANGUAGE로 바꿀 수 있어요. sy-langu에 들어 있어요.",
-     "GET LOCALE LANGUAGE, cl_abap_syst=>get_language( )"
-    ]
-   ],
-   [
-    "언어",
-    "특징",
-    "읽는 법"
-   ]
+  lvl: "기본", pre: ["SET LANGUAGE"],
+  g: [
+    ["두 언어", [
+      ["로그온 언어", "로그온할 때 정해져 사용자 세션 동안 안 바뀌어요. 일반 화면 글, 메시지 글, 텍스트 풀 글을 고르는 데 써요. SET LOCALE LANGUAGE의 영향을 받지 않아요.", "cl_abap_syst=>get_logon_language( )"],
+      ["텍스트 환경 언어", "내부 세션이 시작할 때 로그온 언어로 정해지고 SET LOCALE LANGUAGE로 바꿀 수 있어요. sy-langu에 들어 있어요.", "GET LOCALE LANGUAGE, cl_abap_syst=>get_language( )"]
+    ], ["언어", "특징", "읽는 법"]],
+    ["텍스트 환경이 정하는 것", [
+      ["코드 페이지", "Unicode 시스템에서는 항상 UTF-16이에요. 글자형을 바이트형으로 캐스팅, 외부 저장소와 주고받기, 데이터·통신 인터페이스에 영향을 줘요.", ""],
+      ["로캘 (ICU)", "언어·국가별 정렬 규칙이에요. 운영체제와 상관없이 AS ABAP에 들어 있는 ICU 라이브러리를 써요.", "SORT ... AS TEXT, CONVERT TEXT INTO SORTABLE CODE"],
+      ["세션 변수", "HANA의 LOCALE_SAP, CDS의 system_language에 텍스트 환경 언어가 들어가요.", ""],
+      ["RFC", "RFC 목적지에 로그온 언어가 없으면 텍스트 환경 언어를 써요.", ""]
+    ], ["요소", "영향", "예"]]
   ],
-  [
-   "텍스트 환경이 정하는 것",
-   [
-    [
-     "코드 페이지",
-     "Unicode 시스템에서는 항상 UTF-16이에요. 글자형을 바이트형으로 캐스팅, 외부 저장소와 주고받기, 데이터·통신 인터페이스에 영향을 줘요.",
-     ""
-    ],
-    [
-     "로캘 (ICU)",
-     "언어·국가별 정렬 규칙이에요. 운영체제와 상관없이 AS ABAP에 들어 있는 ICU 라이브러리를 써요.",
-     "SORT ... AS TEXT, CONVERT TEXT INTO SORTABLE CODE"
-    ],
-    [
-     "세션 변수",
-     "HANA의 LOCALE_SAP, CDS의 system_language에 텍스트 환경 언어가 들어가요.",
-     ""
-    ],
-    [
-     "RFC",
-     "RFC 목적지에 로그온 언어가 없으면 텍스트 환경 언어를 써요.",
-     ""
-    ]
-   ],
-   [
-    "요소",
-    "영향",
-    "예"
-   ]
+  n: [
+    "sy-langu는 텍스트 환경 언어예요. 텍스트 환경 언어를 바꾸지 않았을 때만 로그온 언어와 같아요.",
+    "텍스트 환경은 잠깐만 바꾸고 곧 되돌려요([[가이드라인: 국제화 (텍스트, 메시지, 문자 집합, 코드 페이지)]]).",
+    "언어 키 한 글자 목록은 T002의 SPRAS 열에 있어요.",
+    "텍스트 풀 언어를 바꾸려면 [[SET LANGUAGE]], 텍스트 환경을 바꾸려면 [[SET LOCALE LANGUAGE]]를 써요."
+  ],
+  src: [
+    "abenlanguage.htm",
+    "abenlogon_language.htm",
+    "abentext_environment.htm"
   ]
- ],
- "n": [
-  "sy-langu는 텍스트 환경 언어예요. 텍스트 환경 언어를 바꾸지 않았을 때만 로그온 언어와 같아요.",
-  "텍스트 환경은 잠깐만 바꾸고 곧 되돌려요([[가이드라인: 국제화 (텍스트, 메시지, 문자 집합, 코드 페이지)]]).",
-  "언어 키 한 글자 목록은 T002의 SPRAS 열에 있어요.",
-  "텍스트 풀 언어를 바꾸려면 [[SET LANGUAGE]], 텍스트 환경을 바꾸려면 [[SET LOCALE LANGUAGE]]를 써요."
- ]
 },
 "서식 설정 (숫자·날짜·시간 형식, T005X)": {
  "src": [

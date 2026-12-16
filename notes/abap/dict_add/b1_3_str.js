@@ -1,15 +1,15 @@
 // ===== 원본 전체 묶음 1: 내부 데이터 처리 (3) 문자열·바이트 처리 =====
 D.push(
-["문자열 템플릿 서식 옵션","abapcompute_string_format_options.htm","str",0,"문자열 템플릿 | | 안의 { 값 } 뒤에 붙여서 폭, 정렬, 대소문자, 부호, 소수 자리, 날짜·시각 모양 등을 정하는 옵션 18가지예요.","DATA(lv_line) = |{ lv_carrid WIDTH = 5 }{ lv_price DECIMALS = 2 NUMBER = USER }|.\nDATA(lv_date) = |{ sy-datum DATE = ISO }|.          \" 2026-12-04\nDATA(lv_no)   = |{ lv_matnr ALPHA = OUT }|.         \" 앞의 0 지우기\nDATA(lv_code) = |{ lv_id WIDTH = 8 ALIGN = RIGHT PAD = '0' }|.",""],
+["문자열 템플릿 서식 옵션","abapcompute_string_format_options.htm","str",0,"문자열 템플릿 | | 안의 { 값 } 뒤에 붙여서 폭, 정렬, 대소문자, 부호, 소수 자리, 날짜·시각 모양 등을 정하는 옵션 18가지예요.","DATA(gv_line) = |{ gv_carrid WIDTH = 5 }{ gv_price DECIMALS = 2 NUMBER = USER }|.\nDATA(gv_date) = |{ sy-datum DATE = ISO }|.          \" 2026-12-04\nDATA(gv_no)   = |{ gv_matnr ALPHA = OUT }|.         \" 앞의 0 지우기\nDATA(gv_code) = |{ gv_id WIDTH = 8 ALIGN = RIGHT PAD = '0' }|.",""],
 ["문자열 처리 기본 (뒤 공백, 글자·바이트)","abenstring_processing_trail_blanks.htm","str",0,"c처럼 길이가 정해진 글자 타입은 대부분의 처리에서 뒤 공백이 지워지고, string은 공백을 그대로 지켜요. 글자 처리와 바이트 처리에 쓸 수 있는 타입도 정해져 있어요.","DATA gv_c TYPE c LENGTH 10 VALUE 'AB'.\nDATA gv_s TYPE string.\nDATA gv_t TYPE string.\n\ngv_s = gv_c && `|`.      \" `AB|` (c의 뒤 공백은 사라져요)\ngv_t = `AB   ` && `|`.   \" `AB   |` (string은 그대로)",""],
 ["줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)","abenline_feed.htm","str",0,"줄바꿈(LF), 캐리지 리턴(CR), 탭 같은 제어 문자를 다루는 방법이에요. 문자열 템플릿의 \\n, \\r, \\t로 바로 만들 수 있어서 CL_ABAP_CHAR_UTILITIES 상수는 이제 거의 필요 없어요.","DATA(lv_text) = |1번 줄\\n2번 줄|.\nDATA(lv_csv)  = |LH\\t0400\\r\\n|.\n\n\" 줄바꿈을 공백으로 바꾸기\nlv_text = replace( val = lv_text sub = |\\n| with = ` ` occ = 0 ).",""],
-["&&= (연결 대입)","abencalculation_assignment_string.htm","str",0,"lhs = lhs && rhs를 줄여 쓴 거예요. 문자열 뒤에 이어 붙여요.","DATA lv_list TYPE string.\nDO 3 TIMES.\n  lv_list &&= |{ sy-index }, |.\nENDDO.\n\" lv_list = `1, 2, 3, `",""],
+["&&= (연결 대입)","abencalculation_assignment_string.htm","str",0,"lhs = lhs && rhs를 줄여 쓴 거예요. 문자열 뒤에 이어 붙여요.","DATA gv_list TYPE string.\nDO 3 TIMES.\n  gv_list &&= |{ sy-index }, |.\nENDDO.\n\" gv_list = `1, 2, 3, `",""],
 ["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)","abenstring_functions_common_paras.htm","str",0,"여러 문자열 함수가 같은 이름의 파라미터를 같은 뜻으로 써요. 한 번 알아 두면 find, replace, substring, count 같은 함수에 그대로 적용돼요.","DATA(lv_pos) = find( val = `aAbBcC` sub = `B` case = abap_false ).   \" 2\nDATA(lv_new) = replace( val = `XX` sub = `X` with = `U` occ = -1 ).   \" `XU`\nDATA(lv_cut) = substring( val = `ABCDEF` off = 2 len = 3 ).          \" `CDE`",""],
 ["char_off( )","abenlength_functions_args.htm","str",0,"정한 위치(off)에서 add 글자만큼 떨어진 글자의 위치를 돌려줘요. 범위 밖이면 -1이에요.","DATA(lv_off) = char_off( val = `12345678` add = 4 off = 3 ).   \" 7",""],
 ["distance( )","abendistance_functions.htm","str",0,"두 문자열이 얼마나 다른지(레벤슈타인 거리)를 돌려줘요. 한쪽을 다른 쪽으로 바꾸는 데 필요한 삽입·삭제·교체 횟수의 최솟값이에요.","DATA(lv_d1) = distance( val1 = `abcdefg` val2 = `abcXefg` ).   \" 1\nDATA(lv_d2) = distance( val1 = `abcdefg` val2 = `aXcdXXg` ).   \" 3",""],
 ["cmax( ), cmin( )","abencmax_cmin_functions.htm","str",0,"글자 2~9개 중에서 코드 페이지 순서로 가장 큰 값 또는 가장 작은 값을 돌려줘요. 결과는 string이에요.","DATA(lv_max) = cmax( val1 = `LH` val2 = `AA` val3 = `UA` ).   \" `UA`",""],
 ["insert( )","abeninsert_functions.htm","str",0,"문자열의 정한 위치(off)에 다른 문자열을 끼워 넣은 결과를 돌려줘요. off가 없으면 맨 앞에 넣어요.","DATA(lv_s) = insert( val = `0400` sub = `LH-` ).          \" `LH-0400`\nDATA(lv_t) = insert( val = `20261204` sub = `-` off = 4 ).   \" `2026-1204`",""],
-["match( )","abenmatch_functions.htm","str",0,"정규식에 맞는 부분 문자열을 찾아서 돌려줘요. occ로 몇 번째 것을 가져올지 정해요.","DATA(lv_m) = match( val = `x1 x2 x3` pcre = `x.` occ = 2 ).   \" `x2`",""],
+["match( )","abenmatch_functions.htm","str",0,"정규식에 맞는 부분 문자열을 찾아서 돌려줘요. occ로 몇 번째 것을 가져올지 정해요.","DATA(gv_m) = match( val = `x1 x2 x3` pcre = `x.` occ = 2 ).   \" `x2`",""],
 ["repeat( )","abenrepeat_functions.htm","str",0,"문자열을 정한 횟수만큼 반복한 결과를 돌려줘요.","DATA(lv_line)  = repeat( val = `-` occ = 20 ).\nDATA(lv_blank) = repeat( val = ` ` occ = 10 ).",""],
 ["reverse( )","abenreverse_functions.htm","str",0,"글자 순서를 거꾸로 뒤집은 결과를 돌려줘요.","DATA(lv_r) = reverse( `ABAP` ).   \" `PABA`",""],
 ["정규식 (PCRE)","abenregular_expressions.htm","str",0,"글자 패턴으로 찾고, 바꾸고, 형식이 맞는지 검사하는 정규식이에요. 7.58에서는 PCRE 문법을 써요. 옛 POSIX 문법은 쓰지 말 것으로 바뀌었어요.","\" 찾기\nFIND PCRE `\\d{4}` IN lv_text MATCH OFFSET DATA(lv_off).\n\" 바꾸기\nREPLACE ALL OCCURRENCES OF PCRE `\\s+` IN lv_text WITH ` `.\n\" 형식 검사\nIF matches( val = lv_mail pcre = `[\\w.]+@[\\w.]+` ).\nENDIF.",""],
@@ -24,49 +24,40 @@ D.push(
 
 Object.assign(DETAIL, {
 "문자열 템플릿 서식 옵션": {
-  src: ["abenstring_templates_expressions.htm", "abenstring_templates_predef_format.htm", "abenstring_templates_literals.htm", "abenstring_templates_separators.htm"],
+  lvl: "기본", pre: [],
   order: "옵션은 { 값 옵션1 = 값 옵션2 = 값 } 처럼 값 뒤에 공백으로 나눠 적어요. 순서는 상관없어요.",
-  p: [
-    "옵션을 하나도 안 쓰면 미리 정한 형식(predefined format)으로 찍혀요. 폭은 값을 다 보여 줄 만큼의 최소 길이, 정렬은 왼쪽이에요. d, t 타입은 WRITE와 달리 구분 기호 없이 20261204, 103000처럼 그대로 찍혀요.",
-    "옵션 값은 키워드(UPPER)로 적거나, 괄호 안 변수 (lv_case)나 식으로 줄 수도 있어요. 이때 값은 CL_ABAP_FORMAT 클래스의 상수(예: cl_abap_format=>c_upper)를 써요.",
-    "NUMBER, DATE, TIME, TIMESTAMP, COUNTRY는 함께 쓸 수 없어요. 하나만 골라요."
-  ],
+  p: ["옵션을 하나도 안 쓰면 미리 정한 형식(predefined format)으로 찍혀요. 폭은 값을 다 보여 줄 만큼의 최소 길이, 정렬은 왼쪽이에요. d, t 타입은 WRITE와 달리 구분 기호 없이 20261204, 103000처럼 그대로 찍혀요.", "옵션 값은 키워드(UPPER)로 적거나, 괄호 안 변수 (lv_case)나 식으로 줄 수도 있어요. 이때 값은 CL_ABAP_FORMAT 클래스의 상수(예: cl_abap_format=>c_upper)를 써요.", "NUMBER, DATE, TIME, TIMESTAMP, COUNTRY는 함께 쓸 수 없어요. 하나만 골라요."],
   g: [
     ["모양(폭·정렬·대소문자)", [
-      ["WIDTH = n", "결과 길이를 n으로 해요. 원래 길이보다 짧게는 못 줄여요.", "{ lv_carrid WIDTH = 5 }"],
-      ["ALIGN = LEFT | RIGHT | CENTER", "WIDTH로 늘어난 칸 안에서 정렬해요. 기본은 LEFT예요.", "{ lv_no WIDTH = 6 ALIGN = RIGHT }"],
-      ["PAD = c", "남는 칸을 채울 문자예요. 기본은 공백이에요.", "{ lv_no WIDTH = 6 ALIGN = RIGHT PAD = '0' }"],
-      ["CASE = RAW | UPPER | LOWER", "대소문자를 바꿔요. 기본은 RAW(그대로)예요.", "{ lv_name CASE = UPPER }"]
+      ["WIDTH = n", "결과 길이를 n으로 해요. 원래 길이보다 짧게는 못 줄여요.", "{ gv_carrid WIDTH = 5 }"],
+      ["ALIGN = LEFT | RIGHT | CENTER", "WIDTH로 늘어난 칸 안에서 정렬해요. 기본은 LEFT예요.", "{ gv_no WIDTH = 6 ALIGN = RIGHT }"],
+      ["PAD = c", "남는 칸을 채울 문자예요. 기본은 공백이에요.", "{ gv_no WIDTH = 6 ALIGN = RIGHT PAD = '0' }"],
+      ["CASE = RAW | UPPER | LOWER", "대소문자를 바꿔요. 기본은 RAW(그대로)예요.", "{ gv_name CASE = UPPER }"]
     ]],
     ["숫자", [
-      ["SIGN = LEFT | LEFTPLUS | LEFTSPACE | RIGHT | RIGHTPLUS | RIGHTSPACE", "부호 위치와 + 표시 여부예요. 기본 LEFT는 왼쪽에 -만 붙여요.", "{ lv_amt SIGN = RIGHT }  \" 12-"],
-      ["DECIMALS = n", "소수 자리 수예요. i는 0을 붙이고, p는 반올림해요. CURRENCY와 함께 못 써요.", "{ lv_price DECIMALS = 2 }"],
-      ["NUMBER = RAW | USER | ENVIRONMENT", "소수점·천 단위 기호예요. RAW는 점(.)에 천 단위 없음, USER는 사용자 설정, ENVIRONMENT는 SET COUNTRY 설정이에요.", "{ lv_amt NUMBER = USER }"],
-      ["CURRENCY = 통화 키", "통화에 맞는 소수 자리로 찍어요. p 값의 원래 소수 자리는 무시하고 통화 기준으로 소수점을 넣어요.", "{ lv_amt CURRENCY = lv_waers }"],
-      ["ZERO = YES | NO", "NO면 값이 0일 때 빈 문자열이 돼요.", "{ lv_qty ZERO = NO }"],
-      ["EXPONENT = n", "f 타입(또는 STYLE = SCIENTIFIC)의 지수를 정해요.", ""],
-      ["STYLE = SIMPLE | SIGN_AS_POSTFIX | SCALE_PRESERVING | SCIENTIFIC | SCIENTIFIC_WITH_LEADING_ZERO | SCALE_PRESERVING_SCIENTIFIC | ENGINEERING", "decfloat34로 바꿔서 정한 모양으로 찍어요. CURRENCY, SIGN과 함께 못 써요.", "{ lv_rate STYLE = SCIENTIFIC }"]
+      ["SIGN = LEFT | LEFTPLUS | LEFTSPACE | RIGHT | RIGHTPLUS | RIGHTSPACE", "부호 위치와 + 표시 여부예요. 기본 LEFT는 왼쪽에 -만 붙여요.", "{ gv_amt SIGN = RIGHT }  \" 12-"],
+      ["DECIMALS = n", "소수 자리 수예요. i는 0을 붙이고, p는 반올림해요. CURRENCY와 함께 못 써요.", "{ gv_price DECIMALS = 2 }"],
+      ["NUMBER = RAW | USER | ENVIRONMENT", "소수점·천 단위 기호예요. RAW는 점(.)에 천 단위 없음, USER는 사용자 설정, ENVIRONMENT는 SET COUNTRY 설정이에요.", "{ gv_amt NUMBER = USER }"],
+      ["CURRENCY = 통화 키", "통화에 맞는 소수 자리로 찍어요. p 값의 원래 소수 자리는 무시하고 통화 기준으로 소수점을 넣어요.", "{ gv_amt CURRENCY = gv_waers }"],
+      ["ZERO = YES | NO", "NO면 값이 0일 때 빈 문자열이 돼요.", "{ gv_qty ZERO = NO }"],
+      ["EXPONENT = n", "f 타입(또는 STYLE = SCIENTIFIC)의 지수를 정해요.", ""]
     ]],
     ["글자", [
-      ["ALPHA = IN | OUT | RAW", "숫자로만 된 글자의 앞 0을 채우거나(IN) 지워요(OUT). c, n, string에만 써요. WIDTH, CASE 말고는 다른 옵션과 함께 못 써요.", "{ lv_kunnr ALPHA = OUT }"],
-      ["XSD = YES | NO", "타입에 맞는 asXML(XML 스키마) 형식으로 찍어요.", "{ lv_date XSD = YES }  \" 2026-12-04"]
-    ]],
-    ["날짜·시각", [
-      ["DATE = RAW | ISO | USER | ENVIRONMENT", "d 타입의 모양이에요. ISO는 yyyy-mm-dd, USER는 사용자 설정이에요. 기본은 RAW(yyyymmdd 그대로)예요.", "{ sy-datum DATE = USER }"],
-      ["TIME = RAW | ISO | USER | ENVIRONMENT", "t 타입의 모양이에요. ISO는 hh:mm:ss예요.", "{ sy-uzeit TIME = ISO }"],
-      ["TIMESTAMP = SPACE | ISO | USER | ENVIRONMENT", "utclong이나 p 타임스탬프(TIMESTAMP, TIMESTAMPL)의 모양이에요. SPACE는 yyyy-mm-dd hh:mm:ss.fffffff, ISO는 날짜와 시각 사이에 T가 들어가요.", "{ lv_ts TIMESTAMP = ISO }"],
-      ["TIMEZONE = tz", "타임스탬프를 그 시간대의 현지 날짜·시각으로 바꿔서 찍어요. tz는 TTZZ 테이블의 시간대예요.", "{ lv_ts TIMEZONE = 'KOREA' }"],
-      ["COUNTRY = 나라 키", "이 값 하나만 그 나라 형식으로 찍어요. SET COUNTRY와 달리 다른 문장에 영향을 주지 않아요.", "{ lv_amt COUNTRY = 'DE' }"]
-    ]],
-    ["템플릿 안의 특수 문자", [
-      ["\\n, \\r, \\t", "줄바꿈, 캐리지 리턴, 탭이에요.", "|A\\nB|"],
-      ["\\|, \\{, \\}, \\\\", "그 문자 자체를 넣을 때 앞에 \\를 붙여요.", "|\\{ 괄호 \\}|"]
+      ["ALPHA = IN | OUT | RAW", "숫자로만 된 글자의 앞 0을 채우거나(IN) 지워요(OUT). c, n, string에만 써요. WIDTH, CASE 말고는 다른 옵션과 함께 못 써요.", "{ gv_kunnr ALPHA = OUT }"],
+      ["XSD = YES | NO", "타입에 맞는 asXML(XML 스키마) 형식으로 찍어요.", "{ gv_date XSD = YES }  \" 2026-12-04"]
     ]]
   ],
   n: [
-    "{ } 안쪽 앞뒤에 공백이 꼭 있어야 해요. |{lv_a}|는 문법 오류예요.",
+    "{ } 안쪽 앞뒤에 공백이 꼭 있어야 해요. |{gv_a}|는 문법 오류예요.",
     "{ } 안에는 변수뿐 아니라 계산식, 함수, 메서드 호출, 테이블 식도 쓸 수 있어요. 결과는 기본 타입이어야 해요.",
-    "고정 글자만 있는 템플릿 |abc|도 실행할 때마다 계산돼요. 고정 문자열은 `abc`(백쿼트)가 더 빨라요."
+    "고정 글자만 있는 템플릿 |abc|도 실행할 때마다 계산돼요. 고정 문자열은 `abc`(백쿼트)가 더 빨라요.",
+    "나머지 옵션과 주의는 [[문자열 템플릿 서식 옵션, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenstring_templates_expressions.htm",
+    "abenstring_templates_predef_format.htm",
+    "abenstring_templates_literals.htm",
+    "abenstring_templates_separators.htm"
   ]
 },
 "문자열 처리 기본 (뒤 공백, 글자·바이트)": {
@@ -118,7 +109,12 @@ Object.assign(DETAIL, {
   ]
 },
 "&&= (연결 대입)": {
-  g: [["모양", [["lhs &&= rhs.", "lhs = lhs && rhs와 같아요.", "lv_text &&= `!`."]]]],
+  lvl: "기본", pre: ["+=, -=, *=, /= (계산 대입)"],
+  g: [
+    ["모양", [
+      ["lhs &&= rhs.", "lhs = lhs && rhs와 같아요.", "gv_text &&= `!`."]
+    ]]
+  ],
   n: [
     "왼쪽에는 글자형 변수만 돼요. 인라인 선언 DATA( )는 못 써요.",
     "따로 떨어진 문장이나 REDUCE의 NEXT 뒤에서만 쓸 수 있어요.",
@@ -167,13 +163,19 @@ Object.assign(DETAIL, {
   n: ["off가 범위를 벗어나면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요."]
 },
 "match( )": {
-  g: [["파라미터", [
-    ["val", "찾을 대상 문자열이에요.", ""],
-    ["pcre | xpath", "정규식이에요.", ""],
-    ["occ = n", "몇 번째로 맞는 것을 가져올지예요.", ""],
-    ["case", "대소문자 구분 여부예요. 기본은 구분해요.", ""]
-  ], ["파라미터", "뜻", "예"]]],
-  n: ["찾은 문자열이 아니라 위치가 필요하면 find( ... pcre = ... )를 써요.", "문자열 전체가 맞는지 검사하려면 matches( )를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "찾을 대상 문자열이에요.", ""],
+      ["pcre | xpath", "정규식이에요.", ""],
+      ["occ = n", "몇 번째로 맞는 것을 가져올지예요.", ""],
+      ["case", "대소문자 구분 여부예요. 기본은 구분해요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "찾은 문자열이 아니라 위치가 필요하면 find( ... pcre = ... )를 써요.",
+    "문자열 전체가 맞는지 검사하려면 matches( )를 써요."
+  ]
 },
 "repeat( )": {
   g: [["파라미터", [["val", "반복할 문자열이에요.", ""], ["occ = n", "반복 횟수예요. 0이면 빈 문자열이고, 음수면 예외(CX_SY_STRG_PAR_VAL)예요.", ""]], ["파라미터", "뜻", "예"]]],

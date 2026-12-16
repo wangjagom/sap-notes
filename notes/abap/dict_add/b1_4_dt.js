@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 1: 내부 데이터 처리 (4) 날짜·시간·타임스탬프, 열거형 =====
 D.push(
-["날짜·시간·시간대 기본","abendate_time_oview.htm","dt",0,"ABAP에서 날짜(d)와 시각(t)은 그 지역의 현지 날짜·시각이고, 타임스탬프는 세계 표준시(UTC) 기준이에요. 둘 사이는 시간대 규칙(서머타임 포함)으로 바꿔요.","\" UTC 타임스탬프 → 사용자 시간대의 날짜·시각\nCONVERT UTCLONG utclong_current( )\n        TIME ZONE sy-zonlo\n        INTO DATE DATA(lv_date)\n             TIME DATA(lv_time).",""],
-["날짜·시각 필드 계산 (d, t)","abenchar_date_time_fields_numlike.htm","dt",0,"d 필드는 숫자 자리에서 0001-01-01부터의 날짜 수, t 필드는 자정부터의 초 수로 바뀌어요. 그래서 더하기·빼기로 며칠 뒤, 몇 초 뒤, 두 날짜 사이 일수를 바로 계산할 수 있어요.","DATA(lv_date) = sy-datum.\nlv_date = lv_date + 30.                  \" 30일 뒤\nDATA(lv_days) = lv_date - sy-datum.      \" 30\n\n\" 지난달 마지막 날\nlv_date = sy-datum.\nlv_date+6(2) = '01'.\nlv_date = lv_date - 1.",""],
+["날짜·시간·시간대 기본","abendate_time_oview.htm","dt",0,"ABAP에서 날짜(d)와 시각(t)은 그 지역의 현지 날짜·시각이고, 타임스탬프는 세계 표준시(UTC) 기준이에요. 둘 사이는 시간대 규칙(서머타임 포함)으로 바꿔요.","\" UTC 타임스탬프 → 사용자 시간대의 날짜·시각\nCONVERT UTCLONG utclong_current( )\n        TIME ZONE sy-zonlo\n        INTO DATE DATA(gv_date)\n             TIME DATA(gv_time).",""],
+["날짜·시각 필드 계산 (d, t)","abenchar_date_time_fields_numlike.htm","dt",0,"d 필드는 숫자 자리에서 0001-01-01부터의 날짜 수, t 필드는 자정부터의 초 수로 바뀌어요. 그래서 더하기·빼기로 며칠 뒤, 몇 초 뒤, 두 날짜 사이 일수를 바로 계산할 수 있어요.","DATA(gv_date) = sy-datum.\ngv_date = gv_date + 30.                  \" 30일 뒤\nDATA(gv_days) = gv_date - sy-datum.      \" 30\n\n\" 지난달 마지막 날\ngv_date = sy-datum.\ngv_date+6(2) = '01'.\ngv_date = gv_date - 1.",""],
 ["날짜·시각 시스템 필드 (sy-datum, sy-uzeit, sy-datlo ...)","abentime_system_fields.htm","dt",0,"오늘 날짜, 지금 시각, 사용자 시간대 같은 값이 들어 있는 시스템 필드예요. 시스템 기준(sy-datum, sy-uzeit)과 사용자 기준(sy-datlo, sy-timlo)이 따로 있어요.","WRITE: / sy-datum, sy-uzeit.   \" 시스템 날짜·시각\nWRITE: / sy-datlo, sy-timlo,   \" 사용자 날짜·시각\n         sy-zonlo.             \" 사용자 시간대",""],
 ["utclong (타임스탬프 타입)","abenutclong.htm","dt",0,"100나노초까지 담는 내장 타임스탬프 타입이에요. 값은 항상 UTC 기준이고, 7.54부터 쓸 수 있어요. 새 코드에서는 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL) 대신 이 타입을 권장해요.","DATA(lv_now) = utclong_current( ).\nDATA(lv_later) = utclong_add( val = lv_now hours = 2 ).\nIF lv_later > lv_now.\n  WRITE / |{ lv_later TIMEZONE = sy-zonlo }|.\nENDIF.",""],
 ["utclong_add( )","abenutclong_add.htm","dt",0,"utclong 타임스탬프에 일, 시, 분, 초를 더하거나 빼요. 빼려면 음수를 넣어요.","DATA(lv_ts) = utclong_add( val = utclong_current( )\n                           days = 1\n                           hours = -3 ).",""],
@@ -9,44 +9,47 @@ D.push(
 ["CONVERT INTO UTCLONG","abapconvert_date_utclong.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 utclong 타임스탬프로 바꿔요. CONVERT UTCLONG의 반대 방향이에요.","CONVERT DATE sy-datlo\n        TIME sy-timlo\n        TIME ZONE sy-zonlo\n        INTO UTCLONG DATA(lv_ts).",""],
 ["CL_ABAP_UTCLONG","abentimestamp_system_class.htm","dt",0,"utclong 타임스탬프를 다루는 시스템 클래스예요. 차이를 일·시·분·초로 나눠 받거나(DIFF), 글자에서 타임스탬프를 읽어요(READ).","cl_abap_utclong=>diff( EXPORTING high = lv_end\n                                 low  = lv_start\n                       IMPORTING days    = DATA(lv_d)\n                                 hours   = DATA(lv_h)\n                                 minutes = DATA(lv_m)\n                                 seconds = DATA(lv_s) ).",""],
 ["p 타입 타임스탬프 (TIMESTAMP, TIMESTAMPL)","abentime_stamps_packed.htm","dt",0,"예전부터 쓰던 타임스탬프 형식이에요. p 숫자 안에 yyyymmddhhmmss(짧은 형식)나 yyyymmddhhmmss.sssssss(긴 형식)로 들어 있어요. 숫자처럼 더하면 안 되고 전용 문장과 CL_ABAP_TSTMP로 다뤄요.","DATA lv_ts TYPE timestampl.\nGET TIME STAMP FIELD lv_ts.\n\n\" 1시간 전 (직접 빼지 말고 클래스로)\nDATA(lv_before) = cl_abap_tstmp=>subtractsecs( tstmp = lv_ts\n                                               secs  = 3600 ).",""],
-["CONVERT INTO TIME STAMP","abapconvert_date_time-stamp.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL)로 바꿔요. CONVERT TIME STAMP의 반대 방향이에요.","DATA lv_ts TYPE timestamp.\nCONVERT DATE sy-datlo TIME sy-timlo\n        INTO TIME STAMP lv_ts TIME ZONE sy-zonlo.\nIF sy-subrc <> 0.\n  \" 4, 8, 12 처리\nENDIF.",""],
+["CONVERT INTO TIME STAMP","abapconvert_date_time-stamp.htm","dt",0,"현지 날짜·시각을 시간대 규칙에 따라 p 타입 타임스탬프(TIMESTAMP, TIMESTAMPL)로 바꿔요. CONVERT TIME STAMP의 반대 방향이에요.","DATA gv_ts TYPE timestamp.\nCONVERT DATE sy-datlo TIME sy-timlo\n        INTO TIME STAMP gv_ts TIME ZONE sy-zonlo.\nIF sy-subrc <> 0.\n  \" 4, 8, 12 처리\nENDIF.",""],
 ["CL_ABAP_TSTMP","abencl_abap_tstmp.htm","dt",0,"p 타입 타임스탬프에 초를 더하고 빼고, 차이를 구하고, 짧은·긴 형식이나 utclong과 서로 바꾸는 시스템 클래스예요.","DATA(lv_diff) = cl_abap_tstmp=>subtract( tstmp1 = lv_end\n                                         tstmp2 = lv_start ).   \" 초\nDATA(lv_utc)  = cl_abap_tstmp=>tstmp2utclong( lv_ts ).",""],
-["열거형 사용 (enum)","abenenumerated_types_usage.htm","d",0,"정해진 값만 담을 수 있는 열거형 타입과 그 변수·상수를 쓰는 규칙이에요. 메서드 파라미터에 허용된 값만 넘기게 할 때 많이 써요.","TYPES: BEGIN OF ENUM ty_size,\n         size_s,\n         size_m,\n         size_l,\n       END OF ENUM ty_size.\n\nDATA lv_size TYPE ty_size VALUE size_m.\nIF lv_size = size_l.\nENDIF.\nDATA(lv_num) = CONV i( lv_size ).   \" 1 (기본 타입 값)",""]
+["열거형 사용 (enum)","abenenumerated_types_usage.htm","d",0,"정해진 값만 담을 수 있는 열거형 타입과 그 변수·상수를 쓰는 규칙이에요. 메서드 파라미터에 허용된 값만 넘기게 할 때 많이 써요.","TYPES: BEGIN OF ENUM ty_size,\n         size_s,\n         size_m,\n         size_l,\n       END OF ENUM ty_size.\n\nDATA gv_size TYPE ty_size VALUE size_m.\nIF gv_size = size_l.\nENDIF.\nDATA(gv_num) = CONV i( gv_size ).   \" 1 (기본 타입 값)",""]
 );
 
 Object.assign(DETAIL, {
 "날짜·시간·시간대 기본": {
-  src: ["abentime_zone_rules.htm", "abensystem_user_time_zones.htm", "abendate_time_processing.htm"],
-  p: [
-    "날짜는 그레고리력 기준이고 '현재 시간대의 현지 날짜'로 봐요. 시각은 24시간제로 저장하고, 역시 현지 시각으로 봐요. 타임스탬프는 날짜와 시각을 합친 값이고 UTC 기준이에요.",
-    "시스템에는 시간대가 두 개 있어요. 시스템 시간대는 클라이언트마다 정해져 있고(TTZCU 테이블의 TZONESYS), 실행 중에는 못 바꿔요. 사용자 시간대는 SU01의 기본값(Defaults) 탭에서 사용자마다 정하고, sy-zonlo에 들어 있어요. 바꾸면 다시 로그온해야 적용돼요.",
-    "시간대와 서머타임 규칙은 TTZ로 시작하는 테이블(TTZZ, TTZR, TTZD, TTZDF, TTZDV)에 있고 트랜잭션 STZBD로 관리해요."
+  lvl: "기본", pre: [],
+  p: ["날짜는 그레고리력 기준이고 '현재 시간대의 현지 날짜'로 봐요. 시각은 24시간제로 저장하고, 역시 현지 시각으로 봐요. 타임스탬프는 날짜와 시각을 합친 값이고 UTC 기준이에요.", "시스템에는 시간대가 두 개 있어요. 시스템 시간대는 클라이언트마다 정해져 있고(TTZCU 테이블의 TZONESYS), 실행 중에는 못 바꿔요. 사용자 시간대는 SU01의 기본값(Defaults) 탭에서 사용자마다 정하고, sy-zonlo에 들어 있어요. 바꾸면 다시 로그온해야 적용돼요.", "시간대와 서머타임 규칙은 TTZ로 시작하는 테이블(TTZZ, TTZR, TTZD, TTZDF, TTZDV)에 있고 트랜잭션 STZBD로 관리해요."],
+  g: [
+    ["현지 시각 ↔ UTC를 바꾸는 곳", [
+      ["CONVERT UTCLONG / CONVERT INTO UTCLONG", "utclong 타임스탬프 ↔ 현지 날짜·시각이에요.", ""],
+      ["CONVERT TIME STAMP / CONVERT INTO TIME STAMP", "p 타임스탬프 ↔ 현지 날짜·시각이에요.", ""],
+      ["문자열 템플릿 TIMEZONE = tz", "출력할 때만 현지 시각으로 바꿔 보여 줘요.", "|{ gv_ts TIMEZONE = sy-zonlo }|"],
+      ["WRITE ... TIME ZONE tz", "클래식 리스트 출력에서 바꿔 보여 줘요.", ""]
+    ], ["문장", "하는 일", "예"]]
   ],
-  g: [["현지 시각 ↔ UTC를 바꾸는 곳", [
-    ["CONVERT UTCLONG / CONVERT INTO UTCLONG", "utclong 타임스탬프 ↔ 현지 날짜·시각이에요.", ""],
-    ["CONVERT TIME STAMP / CONVERT INTO TIME STAMP", "p 타임스탬프 ↔ 현지 날짜·시각이에요.", ""],
-    ["문자열 템플릿 TIMEZONE = tz", "출력할 때만 현지 시각으로 바꿔 보여 줘요.", "|{ lv_ts TIMEZONE = sy-zonlo }|"],
-    ["WRITE ... TIME ZONE tz", "클래식 리스트 출력에서 바꿔 보여 줘요.", ""]
-  ], ["문장", "하는 일", "예"]]],
   n: [
     "서머타임이 시작될 때는 존재하지 않는 현지 시각 구간이 생겨요. 이 시각을 타임스탬프로 바꾸려 하면 잘못된 값으로 처리돼요.",
     "서머타임이 끝날 때는 같은 현지 시각이 두 번 지나가요. 따로 정하지 않으면 서머타임 쪽 시각으로 봐요.",
     "CONVERT TIME STAMP에 시간대를 빈 값으로 주면 시스템 시간대가 아니라 UTC로 바꿔요.",
     "시스템 시간대는 함수 모듈 GET_SYSTEM_TIMEZONE으로 읽어요."
+  ],
+  src: [
+    "abentime_zone_rules.htm",
+    "abensystem_user_time_zones.htm",
+    "abendate_time_processing.htm"
   ]
 },
 "날짜·시각 필드 계산 (d, t)": {
-  src: ["abencharacter_date_time.htm", "abenchar_date_time_fields_access.htm", "abenchar_date_time_fields_charlike.htm", "abenchar_date_time_fields_validity.htm"],
+  lvl: "기본", pre: [],
   g: [
     ["숫자로 다루기", [
-      ["d → 숫자", "0001-01-01부터 며칠째인지예요.", "lv_d + 7  \" 일주일 뒤"],
-      ["d - d", "두 날짜 사이 일수예요.", "lv_end - lv_start"],
-      ["t → 숫자", "자정부터 몇 초째인지예요.", "lv_t + 3600  \" 1시간 뒤"],
-      ["숫자 → t", "86400으로 나눈 나머지만 써요. 그래서 항상 올바른 시각이 돼요(자정을 넘기면 다시 0시부터).", "lv_t = 90000.  \" 010000"],
+      ["d → 숫자", "0001-01-01부터 며칠째인지예요.", "gv_d + 7  \" 일주일 뒤"],
+      ["d - d", "두 날짜 사이 일수예요.", "gv_end - gv_start"],
+      ["t → 숫자", "자정부터 몇 초째인지예요.", "gv_t + 3600  \" 1시간 뒤"],
+      ["숫자 → t", "86400으로 나눈 나머지만 써요. 그래서 항상 올바른 시각이 돼요(자정을 넘기면 다시 0시부터).", "gv_t = 90000.  \" 010000"],
       ["요일 구하기", "( 5 + 날짜 MOD 7 ) MOD 7 + 1 이면 1=월요일 ~ 7=일요일이에요.", ""]
     ], ["다루는 법", "결과", "예"]],
     ["글자로 다루기", [
-      ["lv_d+0(4) / lv_d+4(2) / lv_d+6(2)", "연 / 월 / 일이에요.", "lv_d+6(2) = '01'.  \" 그달 1일"],
+      ["lv_d+0(4) / lv_d+4(2) / lv_d+6(2)", "연 / 월 / 일이에요.", "gv_d+6(2) = '01'.  \" 그달 1일"],
       ["substring( val = lv_d off = 4 len = 2 )", "함수로 잘라도 돼요.", ""],
       ["lv_t+0(2) / +2(2) / +4(2)", "시 / 분 / 초예요.", ""]
     ], ["다루는 법", "결과", "예"]],
@@ -59,26 +62,32 @@ Object.assign(DETAIL, {
     "d, t 필드에는 아무 글자나 들어갈 수 있고 대부분의 대입에서 검사하지 않아요. 계산 전에 올바른 값인지 확인해요. 예: 숫자로 바꿀 때 잘못된 날짜는 0이 돼요.",
     "검사가 일어나는 곳은 EXACT( 손실 없는 대입 ), CONVERT INTO UTCLONG / TIME STAMP, 출력 서식(문자열 템플릿, WRITE), asXML·JSON 변환이에요.",
     "숫자를 d에 넣을 때 날짜로 되돌릴 수 없는 값이면 d가 초기값이 돼요.",
-    "1582-10-05 ~ 1582-10-14는 율리우스력 → 그레고리력 전환으로 없는 날짜예요.",
-    "d와 t를 서로 대입하거나 비교할 수 없어요.",
-    "요일, 주차 같은 달력 정보는 함수 그룹 SCAL의 함수 모듈로도 구할 수 있어요."
+    "나머지 옵션과 주의는 [[날짜·시각 필드 계산 (d, t), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencharacter_date_time.htm",
+    "abenchar_date_time_fields_access.htm",
+    "abenchar_date_time_fields_charlike.htm",
+    "abenchar_date_time_fields_validity.htm"
   ]
 },
 "날짜·시각 시스템 필드 (sy-datum, sy-uzeit, sy-datlo ...)": {
-  g: [["시스템 필드", [
-    ["sy-datum (d)", "시스템 날짜예요. GET TIME으로 새로 받을 수 있어요.", ""],
-    ["sy-uzeit (t)", "시스템 시각이에요. GET TIME으로 새로 받을 수 있어요.", ""],
-    ["sy-datlo (d)", "사용자 시간대의 날짜예요. GET TIME으로 새로 받을 수 있어요.", ""],
-    ["sy-timlo (t)", "사용자 시간대의 시각이에요. GET TIME으로 새로 받을 수 있어요.", ""],
-    ["sy-zonlo (c 6)", "사용자 시간대예요.", ""],
-    ["sy-dayst (c 1)", "시스템 시간대가 지금 서머타임이면 X예요.", ""],
-    ["sy-fdayw (b)", "공장 달력 기준 요일이에요. 1=월 ~ 5=금이에요.", ""],
-    ["sy-tzone (i)", "시스템 시각과 UTC의 차이(초)예요. 서머타임은 빼고 계산해요.", ""]
-  ], ["필드", "내용", "예"]]],
+  lvl: "기본", pre: ["GET TIME"],
+  g: [
+    ["시스템 필드", [
+      ["sy-datum (d)", "시스템 날짜예요. GET TIME으로 새로 받을 수 있어요.", ""],
+      ["sy-uzeit (t)", "시스템 시각이에요. GET TIME으로 새로 받을 수 있어요.", ""],
+      ["sy-datlo (d)", "사용자 시간대의 날짜예요. GET TIME으로 새로 받을 수 있어요.", ""],
+      ["sy-timlo (t)", "사용자 시간대의 시각이에요. GET TIME으로 새로 받을 수 있어요.", ""],
+      ["sy-zonlo (c 6)", "사용자 시간대예요.", ""],
+      ["sy-dayst (c 1)", "시스템 시간대가 지금 서머타임이면 X예요.", ""]
+    ], ["필드", "내용", "예"]]
+  ],
   n: [
     "이 값들은 프로그램 시작 때, 화면(다이나프로)이 뜰 때, 내부 세션이 바뀔 때 채워져요. 오래 도는 프로그램에서 지금 시각이 필요하면 [[GET TIME]]으로 다시 받아요.",
     "sy-zonlo가 비어 있으면 sy-datlo, sy-timlo는 sy-datum, sy-uzeit와 같아요.",
-    "정확한 현재 시각이 필요하면 utclong_current( )나 GET TIME STAMP를 써요."
+    "정확한 현재 시각이 필요하면 utclong_current( )나 GET TIME STAMP를 써요.",
+    "나머지 옵션과 주의는 [[날짜·시각 시스템 필드 (sy-datum, sy-uzeit, sy-datlo ...), 세부]]에 모아 뒀어요."
   ]
 },
 "utclong (타임스탬프 타입)": {
@@ -177,6 +186,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CONVERT INTO TIME STAMP": {
+  lvl: "기본", pre: [],
   g: [
     ["옵션", [
       ["DATE dat", "현지 날짜(d)예요.", ""],
@@ -212,11 +222,8 @@ Object.assign(DETAIL, {
   chk: ["SUBTRACT 메서드의 파라미터 이름(tstmp1, tstmp2)은 클래스 문서 기준이에요. SE24나 ADT에서 확인해요."]
 },
 "열거형 사용 (enum)": {
-  src: ["abenconversion_enumerated.htm", "abenconv_constructor_enum.htm", "abenexact_constructor_enum.htm"],
-  p: [
-    "열거형은 TYPES BEGIN OF ENUM ... END OF ENUM으로 정의해요. 정의하면 열거형 상수(값 이름)도 함께 생겨요. CDS에서는 DEFINE TYPE ... ENUM으로 정의하고, ABAP에서는 같은 이름의 구조체 성분으로 상수를 써요.",
-    "내부 값의 타입(기본 타입)은 기본이 i이고, 값은 0, 1, 2 ... 순서로 자동으로 정해져요. 다른 기본 타입이나 값을 직접 줄 수도 있어요. 값 하나는 꼭 초기값이어야 해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["열거형은 TYPES BEGIN OF ENUM ... END OF ENUM으로 정의해요. 정의하면 열거형 상수(값 이름)도 함께 생겨요. CDS에서는 DEFINE TYPE ... ENUM으로 정의하고, ABAP에서는 같은 이름의 구조체 성분으로 상수를 써요.", "내부 값의 타입(기본 타입)은 기본이 i이고, 값은 0, 1, 2 ... 순서로 자동으로 정해져요. 다른 기본 타입이나 값을 직접 줄 수도 있어요. 값 하나는 꼭 초기값이어야 해요."],
   g: [
     ["정의", [
       ["TYPES BEGIN OF ENUM t.", "열거형 정의를 시작해요.", ""],
@@ -225,20 +232,24 @@ Object.assign(DETAIL, {
       ["TYPES 값 [VALUE IS INITIAL | VALUE v].", "열거형 상수를 정해요.", ""]
     ], ["모양", "뜻", "예"]],
     ["쓰는 규칙", [
-      ["대입", "같은 열거형 타입의 변수·상수끼리만 대입해요.", "lv_size = size_l."],
+      ["대입", "같은 열거형 타입의 변수·상수끼리만 대입해요.", "gv_size = size_l."],
       ["비교", "같은 열거형 타입끼리 비교해요. 순서 비교(<, >)는 내부 값 순서예요.", ""],
-      ["CONV 기본타입( 열거형 )", "내부 값을 꺼내요.", "CONV i( lv_size )"],
+      ["CONV 기본타입( 열거형 )", "내부 값을 꺼내요.", "CONV i( gv_size )"],
       ["CONV 열거형( 값 )", "내부 값으로 열거형 값을 만들어요. 없는 값이면 예외예요.", "CONV ty_size( 2 )"],
-      ["c, string에 대입", "내부 값이 아니라 상수 이름이 들어가요. 확장 검사가 메시지를 내요(프라그마 ##types로 숨김).", "lv_text = lv_size.  \" SIZE_M"],
-      ["CLEAR / IS INITIAL", "기본 타입의 초기값이 항상 올바른 열거형 값이라 CLEAR와 IS INITIAL을 쓸 수 있어요.", ""],
-      ["메서드 파라미터 타입", "그 열거형 값만 넘길 수 있어서 잘못된 값을 막아요.", ""]
+      ["c, string에 대입", "내부 값이 아니라 상수 이름이 들어가요. 확장 검사가 메시지를 내요(프라그마 ##types로 숨김).", "gv_text = gv_size.  \" SIZE_M"],
+      ["CLEAR / IS INITIAL", "기본 타입의 초기값이 항상 올바른 열거형 값이라 CLEAR와 IS INITIAL을 쓸 수 있어요.", ""]
     ], ["쓰는 곳", "규칙", "예"]]
   ],
   n: [
     "열거형 변수는 기본 타입이 숫자여도 숫자 변수에 대입하거나 숫자와 비교할 수 없어요. 필요하면 CONV로 기본 타입 값을 꺼내요.",
     "비교할 때는 c, string으로 자동 변환되지 않아요. 글자와 비교하려면 CONV string( )으로 직접 바꿔요.",
     "열거형 변수에는 그 타입의 값만 들어가요. 시스템이 다른 값이 들어가지 않게 막아요.",
-    "실행 중에 타입 정보를 보려면 RTTI 클래스 CL_ABAP_ENUMDESCR를 써요."
+    "나머지 옵션과 주의는 [[열거형 사용 (enum), 세부]]에 모아 뒀어요."
   ],
+  src: [
+    "abenconversion_enumerated.htm",
+    "abenconv_constructor_enum.htm",
+    "abenexact_constructor_enum.htm"
+  ]
 }
 });

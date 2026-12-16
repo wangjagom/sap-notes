@@ -8,7 +8,7 @@ D.push(
 ["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"화면에 보일 글자를 프로그램의 텍스트 요소로 따로 관리해요. text-001처럼 읽고, 번역할 수 있어요.","DATA gv_title TYPE string.\n\nWRITE / text-001.                 \" 텍스트 심볼 001\ngv_title = text-t01.\nMESSAGE 'No data found'(e01) TYPE 'S'.",""],
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
 ["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(gv_count) = lines( gt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\n\nLOOP AT gt_carr INTO DATA(gs_carr).\nENDLOOP.\n\nREAD TABLE gt_carr INTO DATA(gs_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(gv_value) ).",""],
-["FINAL( ) 인라인 불변 변수","abenfinal_inline.htm","d",0,"FINAL(var)로 불변 변수를 인라인 선언해요. DATA( )와 같은 자리에 쓰지만, 선언한 그 자리 말고는 어디서도 값을 바꿀 수 없어요. 한 번 정하고 읽기만 하는 값에 써요.","FINAL(lv_today) = cl_abap_context_info=>get_system_date( ).\n\nSELECT * FROM sflight INTO TABLE @FINAL(lt_flights).\n\nLOOP AT lt_flights INTO FINAL(ls_f).\n  \" ls_f = ... 처럼 다시 쓰면 문법 오류예요\nENDLOOP.",""],
+["FINAL( ) 인라인 불변 변수","abenfinal_inline.htm","d",0,"FINAL(var)로 불변 변수를 인라인 선언해요. DATA( )와 같은 자리에 쓰지만, 선언한 그 자리 말고는 어디서도 값을 바꿀 수 없어요. 한 번 정하고 읽기만 하는 값에 써요.","FINAL(gv_today) = cl_abap_context_info=>get_system_date( ).\n\nSELECT * FROM sflight INTO TABLE @FINAL(gt_flights).\n\nLOOP AT gt_flights INTO FINAL(gs_f).\n  \" gs_f = ... 처럼 다시 쓰면 문법 오류예요\nENDLOOP.",""],
 ["LET ... IN (식 안 지역 선언)","abaplet.htm","expr",0,"생성자 식 안에서 LET으로 보조 변수나 필드 심볼을 만들고 값을 넣어요. 보조 필드는 그 식 안에서만 쓸 수 있어요. 같은 값을 여러 번 쓰거나 식을 읽기 쉽게 나눌 때 써요.","DATA(lv_text) = CONV string(\n  LET lv_rate = '1.1'\n      lv_base = 100\n  IN lv_base * lv_rate ).\n\nDATA(lt_out) = VALUE ty_texts(\n  FOR ls IN lt_flights\n  LET lv_free = ls-seatsmax - ls-seatsocc\n  IN ( |{ ls-carrid } { ls-connid }: { lv_free }| ) ).",""],
 ["타이핑 (TYPE any, TYPE data ...)","abentyping.htm","d",0,"형식 파라미터와 필드 심볼에 타입을 지정하는 것을 타이핑이라고 해요. 완전한 타입으로 지정하면 기술 속성이 정확히 맞아야 하고, 제네릭 타입으로 지정하면 그 범위 안의 어떤 타입이든 받아요.","METHODS write_any IMPORTING iv_val TYPE any.        \" 제네릭\nMETHODS write_tab IMPORTING it_tab TYPE INDEX TABLE. \" 제네릭 테이블\nMETHODS write_one IMPORTING is_row TYPE sflight.     \" 완전한 타입\n\nFIELD-SYMBOLS <ls_row> TYPE LINE OF ty_flights.\nFIELD-SYMBOLS <lv_num> TYPE numeric.",""],
 ["타이핑 검사 규칙","abentyping_check.htm","d",0,"실제 파라미터를 형식 파라미터에 넘기거나 메모리를 필드 심볼에 연결할 때 타입이 맞는지 검사하는 규칙이에요. 리터럴, 함수형 메서드 반환값, 함수·식을 실제 파라미터로 넘길 때는 특별 규칙이 있어요.","METHODS show IMPORTING iv_len TYPE i\n                       iv_txt TYPE c.     \" c는 길이가 제네릭\n\nshow( iv_len = 10 iv_txt = 'Hello' ).     \" 리터럴: 값 전달, 길이 5\nshow( iv_len = strlen( lv_s ) * 2\n      iv_txt = to_upper( lv_c ) ).        \" 식·함수도 넘길 수 있어요",""]
@@ -109,11 +109,14 @@ Object.assign(DETAIL, {
   ]
 },
 "DATA, VALUE·READ-ONLY (data_options)": {
-  g: [["추가 문법", [
-    ["VALUE val", "처음 값. 리터럴이나 상수만 돼요. LOAD-OF-PROGRAM 전에 들어가요.", "VALUE 'X'"],
-    ["VALUE IS INITIAL", "타입의 초기값(안 적은 것과 같아요)", ""],
-    ["READ-ONLY", "클래스의 PUBLIC SECTION이나 인터페이스의 속성을 밖에서는 읽기만 하게 해요. 클래스 안 메서드(하위 클래스 포함)와 친구는 바꿀 수 있어요.", "DATA mv TYPE i READ-ONLY."]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["추가 문법", [
+      ["VALUE val", "처음 값. 리터럴이나 상수만 돼요. LOAD-OF-PROGRAM 전에 들어가요.", "VALUE 'X'"],
+      ["VALUE IS INITIAL", "타입의 초기값(안 적은 것과 같아요)", ""],
+      ["READ-ONLY", "클래스의 PUBLIC SECTION이나 인터페이스의 속성을 밖에서는 읽기만 하게 해요. 클래스 안 메서드(하위 클래스 포함)와 친구는 바꿀 수 있어요.", "DATA mv TYPE i READ-ONLY."]
+    ]]
+  ],
   n: [
     "인터페이스의 DATA에는 VALUE를 못 써요. 구현 클래스에서 INTERFACES ... DATA VALUES로 정해요.",
     "VALUE 값의 타입이 다르면 프로그램을 생성할 때 변환해요. 변환할 수 없어도 문법 오류가 아니라 생성 시 예외가 나요. utclong은 올바른 타임스탬프 글자여야 해요.",
@@ -144,12 +147,17 @@ Object.assign(DETAIL, {
   ]
 },
 "FINAL( ) 인라인 불변 변수": {
-  g: [["DATA( )와 비교", [
-    ["선언 위치", "DATA( )와 같아요. 단 OPEN CURSOR 뒤에는 못 써요(CLOSE CURSOR에서 다시 쓰기 때문이에요).", ""],
-    ["다시 쓰기", "다른 쓰기 위치에서 바꾸면 문법 오류나 잡을 수 없는 실행 오류 MOVE_TO_LIT_NOTALLOWED_NODATA가 나요.", ""],
-    ["반복", "LOOP ... INTO FINAL(wa)처럼 루프 안에 있으면 실행 중 여러 번 값이 들어가요. 그래도 다른 자리에서는 못 바꿔요.", ""]
-  ], ["항목", "설명", "비고"]]],
-  n: ["final이라는 이름의 데이터 객체가 있으면 FINAL(var)는 오프셋/길이 접근으로 읽혀요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["DATA( )와 비교", [
+      ["선언 위치", "DATA( )와 같아요. 단 OPEN CURSOR 뒤에는 못 써요(CLOSE CURSOR에서 다시 쓰기 때문이에요).", ""],
+      ["다시 쓰기", "다른 쓰기 위치에서 바꾸면 문법 오류나 잡을 수 없는 실행 오류 MOVE_TO_LIT_NOTALLOWED_NODATA가 나요.", ""],
+      ["반복", "LOOP ... INTO FINAL(wa)처럼 루프 안에 있으면 실행 중 여러 번 값이 들어가요. 그래도 다른 자리에서는 못 바꿔요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ],
+  n: [
+    "final이라는 이름의 데이터 객체가 있으면 FINAL(var)는 오프셋/길이 접근으로 읽혀요."
+  ]
 },
 "LET ... IN (식 안 지역 선언)": {
   src: ["abenlocal_expr_declarations.htm"],
@@ -168,23 +176,26 @@ Object.assign(DETAIL, {
   ], ["모양", "설명", "예"]]]
 },
 "타이핑 (TYPE any, TYPE data ...)": {
-  src: ["abentyping_syntax.htm", "abentyping_generic.htm", "abentyping_complete.htm"],
-  p: [
-    "타이핑이 정하는 것: ① 실제 파라미터·메모리를 넘길 때 검사할 타입 ② 형식 파라미터·필드 심볼을 쓸 수 있는 피연산자 위치 ③ 정적 접근에 쓸 타입 속성이에요.",
-    "제네릭 타이핑: TYPE 뒤에 제네릭 타입(object 제외)이나, LIKE 뒤에 제네릭으로 타입 지정된 필드 심볼·파라미터를 적어요. 실제 타입이 제네릭 타입의 부분 집합인지 검사하고, 나머지 속성은 실제 파라미터에서 받아요. 메서드 파라미터는 모든 제네릭 타입이 되지만, 서브루틴 파라미터와 필드 심볼은 '아무것도 안 적는' 완전 제네릭 타이핑을 못 써요.",
-    "완전한 타이핑: TYPE 뒤에 제네릭이 아닌 타입(DDIC, CDS, 전역 클래스 공개 타입, 지역 TYPES, 내장 타입), LIKE 뒤에 데이터 객체를 적어요. 실제 파라미터의 기술 속성이 정확히 같아야 해요(리터럴은 예외). TYPE REF TO data/object도 완전한 타이핑으로 쳐요."
+  lvl: "기본", pre: [],
+  p: ["타이핑이 정하는 것: ① 실제 파라미터·메모리를 넘길 때 검사할 타입 ② 형식 파라미터·필드 심볼을 쓸 수 있는 피연산자 위치 ③ 정적 접근에 쓸 타입 속성이에요.", "제네릭 타이핑: TYPE 뒤에 제네릭 타입(object 제외)이나, LIKE 뒤에 제네릭으로 타입 지정된 필드 심볼·파라미터를 적어요. 실제 타입이 제네릭 타입의 부분 집합인지 검사하고, 나머지 속성은 실제 파라미터에서 받아요. 메서드 파라미터는 모든 제네릭 타입이 되지만, 서브루틴 파라미터와 필드 심볼은 '아무것도 안 적는' 완전 제네릭 타이핑을 못 써요.", "완전한 타이핑: TYPE 뒤에 제네릭이 아닌 타입(DDIC, CDS, 전역 클래스 공개 타입, 지역 TYPES, 내장 타입), LIKE 뒤에 데이터 객체를 적어요. 실제 파라미터의 기술 속성이 정확히 같아야 해요(리터럴은 예외). TYPE REF TO data/object도 완전한 타이핑으로 쳐요."],
+  g: [
+    ["모양", [
+      ["TYPE generic_type", "제네릭 타이핑", "TYPE any, TYPE csequence, TYPE ANY TABLE"],
+      ["LIKE <generic_fs> | generic_para", "다른 제네릭 필드 심볼·파라미터의 타이핑을 따라요.", ""],
+      ["TYPE complete_type", "완전한 타이핑", "TYPE sflight"],
+      ["TYPE LINE OF table_type", "테이블 타입의 줄 타입", "TYPE LINE OF ty_flights"],
+      ["TYPE REF TO type", "참조 변수 타이핑", "TYPE REF TO lcl_a"],
+      ["LIKE dobj / LIKE LINE OF itab / LIKE REF TO dobj", "데이터 객체 기준", ""]
+    ]]
   ],
-  g: [["모양", [
-    ["TYPE generic_type", "제네릭 타이핑", "TYPE any, TYPE csequence, TYPE ANY TABLE"],
-    ["LIKE <generic_fs> | generic_para", "다른 제네릭 필드 심볼·파라미터의 타이핑을 따라요.", ""],
-    ["TYPE complete_type", "완전한 타이핑", "TYPE sflight"],
-    ["TYPE LINE OF table_type", "테이블 타입의 줄 타입", "TYPE LINE OF ty_flights"],
-    ["TYPE REF TO type", "참조 변수 타이핑", "TYPE REF TO lcl_a"],
-    ["LIKE dobj / LIKE LINE OF itab / LIKE REF TO dobj", "데이터 객체 기준", ""]
-  ]]],
   n: [
     "제네릭으로 받은 파라미터를 인터널 테이블 위치(LOOP AT 등)에 쓰려면 알맞은 테이블 종류 제네릭 타입(ANY TABLE, INDEX TABLE ...)으로 타이핑해야 해요.",
     "열거형을 기대하는 읽기 위치에는 같은 열거형 타입의 피연산자만 와요. 제네릭 파라미터는 쓰기 위치에서는 돼요."
+  ],
+  src: [
+    "abentyping_syntax.htm",
+    "abentyping_generic.htm",
+    "abentyping_complete.htm"
   ]
 },
 "타이핑 검사 규칙": {

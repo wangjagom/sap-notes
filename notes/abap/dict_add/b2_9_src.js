@@ -95,18 +95,6 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 const G = (k, g) => { if (DETAIL[k]) { DETAIL[k].g = DETAIL[k].g || []; DETAIL[k].g.push(g); } };
 const N = (k, ...t) => { if (DETAIL[k]) { DETAIL[k].n = DETAIL[k].n || []; DETAIL[k].n.push(...t); } };
 
-G("CREATE DATA", ["더 많은 모양 (묶음 2 보충)", [
-  ["CREATE DATA dref.", "TYPE 없이 쓰면 dref의 정적 타입(완전한 타입)으로 만들어요.", "DATA lr TYPE REF TO sflight. CREATE DATA lr."],
-  ["... TYPE abap_type [LENGTH len] [DECIMALS dec]", "내장 타입. 길이·소수 자리는 실행 중 값으로 줄 수 있어요.", "CREATE DATA lr TYPE c LENGTH lv_len."],
-  ["... TYPE|LIKE [LINE OF] dtype|dobj", "기존 타입·데이터 객체 기준", ""],
-  ["... TYPE HANDLE handle", "RTTS 타입 설명 객체(CL_ABAP_DATADESCR)로 만들어요. 동적 타입 생성(RTTC)과 함께 써요.", "CREATE DATA lr TYPE HANDLE lo_struct."],
-  ["... TYPE REF TO type", "참조 변수를 만들어요.", ""],
-  ["... TYPE {STANDARD|SORTED|HASHED} TABLE OF type [WITH key]", "테이블을 만들어요. 키도 동적으로 줄 수 있어요.", "WITH UNIQUE KEY (lt_keys)"],
-  ["... AREA HANDLE handle", "Shared Objects 영역 인스턴스 버전 안에 만들어요.", ""]
-]]);
-N("CREATE DATA",
-  "메모리가 부족하거나 동적 타입 이름이 틀리면 CX_SY_CREATE_DATA_ERROR 예외가 나요.",
-  "새 코드에서 타입이 정적으로 정해져 있으면 NEW #( )가 더 짧아요. CREATE DATA는 타입을 실행 중에 정할 때 써요.");
 
 
 G("NEW #( )", ["파라미터 모양 (묶음 2 보충)", [

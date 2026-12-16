@@ -9,8 +9,8 @@ D.push(
 ["O, Z, M (비트 패턴 비교)","abenlogexp_bitmasks.htm","flow",0,"바이트형 왼쪽 피연산자의 비트를 오른쪽 비트 마스크와 비교해요. O는 마스크의 1 비트가 모두 1인지, Z는 모두 0인지, M은 1과 0이 섞였는지 확인해요.","CONSTANTS lc_read  TYPE x LENGTH 1 VALUE '01'.\nCONSTANTS lc_write TYPE x LENGTH 1 VALUE '02'.\nDATA lv_flags TYPE x LENGTH 1 VALUE '03'.\n\nIF lv_flags O lc_read.     \" 읽기 비트가 켜져 있음\nENDIF.\nIF lv_flags Z lc_write.    \" 쓰기 비트가 꺼져 있음 → 거짓\nENDIF.",""],
 ["IS INSTANCE OF","abenlogexp_instance_of.htm","flow",0,"객체 참조 변수가 가리키는 객체가 어떤 클래스(또는 그 하위 클래스)의 인스턴스이거나 어떤 인터페이스를 구현했는지 확인해요. 다운캐스트 전에 검사하는 데 써요.","DATA lo_any TYPE REF TO object.\nlo_any = NEW lcl_car( ).\n\nIF lo_any IS INSTANCE OF lcl_vehicle.\n  DATA(lo_v) = CAST lcl_vehicle( lo_any ).\nENDIF.\nIF lo_any IS NOT INSTANCE OF lif_printable.\nENDIF.",""],
 ["IS SUPPLIED","abenlogexp_supplied.htm","flow",0,"메서드나 함수 모듈 안에서, 선택 파라미터에 호출하는 쪽이 실제 파라미터를 넘겼는지 확인해요. 출력 파라미터라면 호출자가 값을 받아 가겠다고 했는지를 알 수 있어요.","METHOD get_flights.\n  IF iv_connid IS SUPPLIED.\n    SELECT * FROM sflight WHERE carrid = @iv_carrid AND connid = @iv_connid\n      INTO TABLE @rt_flights.\n  ELSE.\n    SELECT * FROM sflight WHERE carrid = @iv_carrid INTO TABLE @rt_flights.\n  ENDIF.\n  IF ev_count IS SUPPLIED.\n    ev_count = lines( rt_flights ).\n  ENDIF.\nENDMETHOD.",""],
-["contains( ), contains_any_of( ), contains_any_not_of( )","abencontains_functions.htm","str",0,"문자열 안에 어떤 부분 문자열·글자·정규식이 들어 있는지 참/거짓으로 돌려주는 술어 함수예요. 시작(start)·끝(end)·아무 곳(sub) 위치와 최소 횟수(occ)를 정할 수 있어요.","IF contains( val = lv_name sub = `air` case = abap_false ).\nENDIF.\nIF contains( val = lv_file end = `.csv` ).\nENDIF.\nIF contains( val = lv_mail pcre = `@.+\\.` ).\nENDIF.\nIF contains_any_of( val = lv_pw sub = `0123456789` ).\nENDIF.",""],
-["matches( )","abenmatches_functions.htm","str",0,"문자열의 검색 범위 전체가 정규식(PCRE 또는 XPath)과 맞는지 참/거짓으로 돌려주는 술어 함수예요. 일부만 맞으면 거짓이에요.","IF matches( val = lv_connid pcre = `\\d{4}` ).\n  \" 숫자 4자리\nENDIF.\nIF NOT matches( val = lv_email pcre = `[^@\\s]+@[^@\\s]+` ).\n  MESSAGE 'Invalid e-mail' TYPE 'E'.\nENDIF.",""],
+["contains( ), contains_any_of( ), contains_any_not_of( )","abencontains_functions.htm","str",0,"문자열 안에 어떤 부분 문자열·글자·정규식이 들어 있는지 참/거짓으로 돌려주는 술어 함수예요. 시작(start)·끝(end)·아무 곳(sub) 위치와 최소 횟수(occ)를 정할 수 있어요.","IF contains( val = gv_name sub = `air` case = abap_false ).\nENDIF.\nIF contains( val = gv_file end = `.csv` ).\nENDIF.\nIF contains( val = gv_mail pcre = `@.+\\.` ).\nENDIF.\nIF contains_any_of( val = gv_pw sub = `0123456789` ).\nENDIF.",""],
+["matches( )","abenmatches_functions.htm","str",0,"문자열의 검색 범위 전체가 정규식(PCRE 또는 XPath)과 맞는지 참/거짓으로 돌려주는 술어 함수예요. 일부만 맞으면 거짓이에요.","IF matches( val = gv_connid pcre = `\\d{4}` ).\n  \" 숫자 4자리\nENDIF.\nIF NOT matches( val = gv_email pcre = `[^@\\s]+@[^@\\s]+` ).\n  MESSAGE 'Invalid e-mail' TYPE 'E'.\nENDIF.",""],
 ["술어 메서드 호출 (if lo->is_ok( ))","abenpredicative_method_calls.htm","flow",0,"함수형 메서드 호출 하나만으로 된 관계식이에요. 반환값이 초기값이 아니면 참, 초기값이면 거짓이에요. meth( ) IS NOT INITIAL의 줄임이에요.","IF lo_flight->is_full( ).\n  MESSAGE 'Flight is full' TYPE 'I'.\nENDIF.\n\nWHILE lo_reader->has_next( ).\n  lo_reader->next( ).\nENDWHILE.",""]
 );
 
@@ -166,32 +166,43 @@ Object.assign(DETAIL, {
   ]
 },
 "contains( ), contains_any_of( ), contains_any_not_of( )": {
-  src: ["abenpredicate_functions.htm", "abenpredicate_functions_strgs.htm", "abenchar_comp_op_vs_funct.htm"],
-  g: [["모양", [
-    ["contains( val = t sub = s )", "t 안 어디에든 s가 있으면 참", ""],
-    ["contains( val = t start = s ) / end = s", "검색 범위의 시작 / 끝에 s가 있으면 참", ""],
-    ["contains( val = t pcre = re ) / xpath = re", "정규식과 맞는 부분이 있으면 참", ""],
-    ["contains_any_of( val = t sub = s )", "s의 글자 중 하나라도 t에 있으면 참", ""],
-    ["contains_any_not_of( val = t sub = s )", "s에 없는 글자가 t에 하나라도 있으면 참", ""],
-    ["case = abap_false", "대소문자 구분 안 함(contains만)", ""],
-    ["off, len", "검색 범위", ""],
-    ["occ = n", "최소 n번 나와야 참", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["contains( val = t sub = s )", "t 안 어디에든 s가 있으면 참", ""],
+      ["contains( val = t start = s ) / end = s", "검색 범위의 시작 / 끝에 s가 있으면 참", ""],
+      ["contains( val = t pcre = re ) / xpath = re", "정규식과 맞는 부분이 있으면 참", ""],
+      ["contains_any_of( val = t sub = s )", "s의 글자 중 하나라도 t에 있으면 참", ""],
+      ["contains_any_not_of( val = t sub = s )", "s에 없는 글자가 t에 하나라도 있으면 참", ""],
+      ["case = abap_false", "대소문자 구분 안 함(contains만)", ""]
+    ]]
+  ],
   n: [
     "sub·start·end에 빈 문자열을 주면 CX_SY_STRG_PAR_VAL 예외가 나요.",
     "PCRE·XPath 정규식은 확장 모드로 컴파일돼요. 패턴 안 공백과 #는 무시되니, 넣으려면 이스케이프하거나 (?-x)로 확장 모드를 꺼요.",
-    "비교 연산자 대신 쓸 수 있어요. CO는 NOT contains_any_not_of( ), CA는 contains_any_of( ), CS는 대소문자를 맞춘 contains( )예요. 술어 함수는 고정 길이 인수의 뒤 공백을 항상 무시해요."
+    "비교 연산자 대신 쓸 수 있어요. CO는 NOT contains_any_not_of( ), CA는 contains_any_of( ), CS는 대소문자를 맞춘 contains( )예요. 술어 함수는 고정 길이 인수의 뒤 공백을 항상 무시해요.",
+    "나머지 옵션과 주의는 [[contains( ), contains_any_of( ), contains_any_not_of( ), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenpredicate_functions.htm",
+    "abenpredicate_functions_strgs.htm",
+    "abenchar_comp_op_vs_funct.htm"
   ]
 },
 "matches( )": {
-  g: [["모양", [
-    ["matches( val = t pcre = re )", "범위 전체가 PCRE와 맞으면 참", ""],
-    ["matches( val = t xpath = re )", "XPath 정규식", ""],
-    ["case = abap_false", "대소문자 무시", ""],
-    ["off, len", "검사 범위", ""],
-    ["regex = re", "옛 POSIX 정규식", "쓰지 말 것"]
-  ]]],
-  n: ["맞는 부분을 꺼내려면 match( ) 함수나 FIND ... PCRE를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["matches( val = t pcre = re )", "범위 전체가 PCRE와 맞으면 참", ""],
+      ["matches( val = t xpath = re )", "XPath 정규식", ""],
+      ["case = abap_false", "대소문자 무시", ""],
+      ["off, len", "검사 범위", ""],
+      ["regex = re", "옛 POSIX 정규식", "쓰지 말 것"]
+    ]]
+  ],
+  n: [
+    "맞는 부분을 꺼내려면 match( ) 함수나 FIND ... PCRE를 써요."
+  ]
 },
 "술어 메서드 호출 (if lo->is_ok( ))": {
   lvl: "기본", pre: [],

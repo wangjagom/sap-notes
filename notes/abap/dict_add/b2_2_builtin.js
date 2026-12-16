@@ -9,7 +9,7 @@ D.push(
 ["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA lt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nlt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(lv_s) = CONV string( 42 ).\nDATA(lv_t) = COND #( WHEN lines( lt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
 ["피연산자 위치 (읽기·쓰기)","abenoperands_data_objects.htm","asg",0,"문장에서 데이터 객체가 놓이는 자리는 값을 읽는 읽기 위치와 값을 바꾸는 쓰기 위치로 나뉘어요. 읽기 위치에는 리터럴·상수·식도 오지만, 쓰기 위치에는 바꿀 수 있는 데이터 객체만 와요.","DATA lv_text TYPE c LENGTH 10.\n\nlv_text = 'ABAP'.          \" 왼쪽: 쓰기 위치, 오른쪽: 읽기 위치\nlv_text+4(3) = '7.5'.      \" 오프셋/길이도 쓰기 위치에 올 수 있어요\nDATA(lv_up) = to_upper( lv_text ).  \" 함수는 읽기 위치",""],
 ["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","ls_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
-["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA lv_date TYPE d VALUE '20261204'.\n\nDATA(lv_year)  = lv_date(4).      \" 2026\nDATA(lv_month) = lv_date+4(2).    \" 12\nlv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
+["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA gv_date TYPE d VALUE '20261204'.\n\nDATA(gv_year)  = gv_date(4).      \" 2026\nDATA(gv_month) = gv_date+4(2).    \" 12\ngv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
 ["! (이름 이스케이프)","abennames_escaping.htm","asg",0,"이름 앞에 !를 붙이면 그 단어를 ABAP 예약어가 아니라 피연산자 이름으로 읽어요. 예약어와 같은 이름의 파라미터·변수를 구별할 때 써요.","METHODS set\n  IMPORTING !value TYPE i\n            !data  TYPE string.",""],
 ["피연산자 지정 방법 (정적·괄호 동적)","abenoperands_specifying.htm","test",0,"피연산자 이름을 적는 방법은 세 가지예요. 이름을 직접 적는 정적 지정, 괄호 안 데이터 객체의 내용을 이름으로 쓰는 동적 지정 (name), 그리고 문장마다 정한 특별한 동적 지정이에요.","DATA lv_tab TYPE string VALUE `SCARR`.\nDATA lt_rows TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nSELECT * FROM (lv_tab) INTO TABLE @lt_rows.     \" 동적 테이블 이름\nSORT lt_rows BY ('CARRNAME').                   \" 동적 컴포넌트 이름",""],
 ["연산자와 식 개요","abenoperators_expressions.htm","expr",0,"ABAP의 연산자와 식 종류를 정리한 항목이에요. 선언 연산자, 생성자 연산자, 대입·산술·문자열·비트·비교·논리 연산자가 있고, 이들로 논리식, 생성자 식, 테이블 식, 산술식, 문자열 식, 비트 식을 만들어요.","DATA(gv_sum)  = gv_a + gv_b * 2.                 \" 산술식\nDATA(gv_text) = |{ gv_sum } 건|.                 \" 문자열 식\nDATA(gs_row)  = gt_tab[ 1 ].                     \" 테이블 식\nIF gv_sum > 10 AND gv_text IS NOT INITIAL.       \" 논리식\nENDIF.",""]
@@ -177,18 +177,17 @@ Object.assign(DETAIL, {
   ]
 },
 "오프셋/길이 (dobj+off(len))": {
-  p: [
-    "오프셋 off와 길이 len은 i 타입 양의 정수예요. 오프셋만 적으면 거기서 끝까지, 길이만 적으면 처음부터 len만큼이에요. len 자리에 *를 쓰면 데이터 객체 끝까지예요.",
-    "쓸 수 있는 대상은 기본 글자형·바이트형과, 글자형 컴포넌트만 있는(또는 첫 조각이 글자형인) flat 구조체예요. 글자형은 글자 단위, 나머지는 바이트 단위로 세요.",
-    "범위를 벗어나면 정적으로 알 수 있을 때는 문법 오류, 아니면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요. ASSIGN만 예외적으로 필드 경계 밖을 가리킬 수 있어요."
+  lvl: "기본", pre: ["substring( )"],
+  p: ["오프셋 off와 길이 len은 i 타입 양의 정수예요. 오프셋만 적으면 거기서 끝까지, 길이만 적으면 처음부터 len만큼이에요. len 자리에 *를 쓰면 데이터 객체 끝까지예요.", "쓸 수 있는 대상은 기본 글자형·바이트형과, 글자형 컴포넌트만 있는(또는 첫 조각이 글자형인) flat 구조체예요. 글자형은 글자 단위, 나머지는 바이트 단위로 세요.", "범위를 벗어나면 정적으로 알 수 있을 때는 문법 오류, 아니면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요. ASSIGN만 예외적으로 필드 경계 밖을 가리킬 수 있어요."],
+  g: [
+    ["부분의 타입", [
+      ["c → c, n → n", "같은 타입", ""],
+      ["d, t → n", "날짜·시각의 부분은 n이에요.", "gv_date(4) → n 길이 4"],
+      ["string → string, xstring → xstring", "같은 타입. string에는 길이 0도 돼요.", ""],
+      ["x → x", "같은 타입", ""],
+      ["구조체 → c", "구조체 길이와 정확히 같으면 구조체 자체로 다뤄요.", ""]
+    ], ["원래 타입", "부분 타입", "예"]]
   ],
-  g: [["부분의 타입", [
-    ["c → c, n → n", "같은 타입", ""],
-    ["d, t → n", "날짜·시각의 부분은 n이에요.", "lv_date(4) → n 길이 4"],
-    ["string → string, xstring → xstring", "같은 타입. string에는 길이 0도 돼요.", ""],
-    ["x → x", "같은 타입", ""],
-    ["구조체 → c", "구조체 길이와 정확히 같으면 구조체 자체로 다뤄요.", ""]
-  ], ["원래 타입", "부분 타입", "예"]]],
   n: [
     "오프셋을 숫자 리터럴로 적을 때 앞에 +/- 부호를 붙일 수 없어요.",
     "string은 쓰기 위치에서 오프셋/길이를 쓸 수 없어요. 읽기 위치나 substring( )을 써요.",

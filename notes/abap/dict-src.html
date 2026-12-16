@@ -344,7 +344,7 @@ const D = [
 ["CONTROLS","abapcontrols.htm","dyn",0,"화면의 테이블 컨트롤이나 탭스트립을 프로그램에서 쓸 수 있게 선언해요.","CONTROLS tc_flight TYPE TABLEVIEW USING SCREEN 100.",""],
 ["CONVERT DATE","abapconvert_date.htm","dt",1,"날짜를 역순 숫자로 바꾸던 옛 명령이에요.","",""],
 ["CONVERT TEXT","abapconvert_text.htm","str",0,"글자를 현재 언어 기준으로 정렬할 수 있는 형태로 바꿔요.","",""],
-["CONVERT TIME STAMP","abapconvert_time-stamp.htm","dt",0,"숫자형 타임스탬프와 날짜·시각을 시간대 기준으로 서로 바꿔요.","CONVERT TIME STAMP lv_ts TIME ZONE sy-zonlo\n  INTO DATE lv_date TIME lv_time.",""],
+["CONVERT TIME STAMP","abapconvert_time-stamp.htm","dt",0,"숫자형 타임스탬프와 날짜·시각을 시간대 기준으로 서로 바꿔요.","CONVERT TIME STAMP gv_ts TIME ZONE sy-zonlo\n  INTO DATE gv_date TIME gv_time.",""],
 ["CONVERT UTCLONG","abapconvert_utclong.htm","dt",0,"utclong 타입 타임스탬프와 날짜·시각을 시간대 기준으로 서로 바꿔요.","",""],
 ["CREATE DATA","abapcreate_data.htm","d",0,"실행 중에 데이터 객체를 새로 만들고 데이터 참조 변수에 연결해요.","DATA lr_flight TYPE REF TO sflight.\nCREATE DATA lr_flight.","lr_flight = NEW #( )."],
 ["CREATE OBJECT","abapcreate_object.htm","oo",0,"클래스로 객체(인스턴스)를 만들어요.","CREATE OBJECT lo_flight EXPORTING iv_carrid = 'LH'.","lo_flight = NEW #( iv_carrid = 'LH' )."],
@@ -361,7 +361,7 @@ const D = [
 ["DELETE ADJACENT DUPLICATES","abapdelete_duplicates.htm","it",0,"바로 붙어 있는 중복 줄을 지워요. 먼저 같은 기준으로 SORT해야 모든 중복이 지워져요.","SORT gt_flight BY carrid connid.\nDELETE ADJACENT DUPLICATES FROM gt_flight COMPARING carrid connid.",""],
 ["DEMAND","abapdemand.htm","d",1,"컨텍스트에서 값을 가져오던 옛 명령이에요.","",""],
 ["DESCRIBE DISTANCE","abapdescribe_distance.htm","d",0,"두 필드 사이의 메모리 거리를 구해요.","",""],
-["DESCRIBE FIELD","abapdescribe_field.htm","d",0,"변수의 타입, 길이, 소수 자리 같은 속성을 알아내요.","DESCRIBE FIELD lv_price TYPE DATA(lv_type) DECIMALS DATA(lv_dec).",""],
+["DESCRIBE FIELD","abapdescribe_field.htm","d",0,"변수의 타입, 길이, 소수 자리 같은 속성을 알아내요.","DESCRIBE FIELD gv_price TYPE DATA(gv_type) DECIMALS DATA(gv_dec).",""],
 ["DESCRIBE LIST","abapdescribe_list.htm","list",0,"만든 리스트의 줄 수, 페이지 수 같은 속성을 알아내요.","",""],
 ["DESCRIBE TABLE","abapdescribe_table.htm","it",0,"인터널 테이블의 줄 수 같은 속성을 알아내요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gv_lines  TYPE i.\n\nDESCRIBE TABLE gt_flight LINES gv_lines.","LINES DATA(gv_lines)처럼 그 자리에서 선언하는 형태도 많이 써요. 줄 수만 필요하면 lines( gt_flight )가 더 짧아요. [[DATA( ) 인라인 선언]], [[lines( )]]를 봐요."],
 ["DETAIL","abapdetail.htm","list",1,"리스트 출력 형식 옛 명령이에요.","","FORMAT"],
@@ -408,7 +408,7 @@ const D = [
 ["GET REFERENCE","abapget_reference.htm","asg",0,"변수의 데이터 참조를 얻어요.","GET REFERENCE OF gs_flight INTO lr_flight.","lr_flight = REF #( gs_flight )."],
 ["GET RUN TIME","abapget_run_time.htm","test",0,"실행 시간을 마이크로초 단위로 재요. 두 번 불러 차이를 계산해요.","GET RUN TIME FIELD DATA(gv_t1).\n...\nGET RUN TIME FIELD DATA(gv_t2).",""],
 ["GET TIME","abapget_time.htm","dt",0,"시스템 날짜·시각 필드(sy-datum, sy-uzeit 등)를 지금 값으로 새로 고쳐요.","GET TIME.",""],
-["GET TIME STAMP","abapget_time-stamp.htm","dt",0,"현재 UTC 타임스탬프를 숫자형으로 얻어요.","GET TIME STAMP FIELD DATA(lv_ts).","utclong_current( )"],
+["GET TIME STAMP","abapget_time-stamp.htm","dt",0,"현재 UTC 타임스탬프를 숫자형으로 얻어요.","GET TIME STAMP FIELD DATA(gv_ts).","utclong_current( )"],
 ["HIDE","abaphide.htm","list",0,"리스트 줄을 출력할 때 값을 숨겨서 저장해 둬요. 그 줄을 선택하면 값이 다시 채워져요.","LOOP AT gt_flight INTO gs_flight.\n  WRITE / gs_flight-connid.\n  HIDE gs_flight-connid.\nENDLOOP.",""],
 ["IF","abapif.htm","flow",0,"조건이 참일 때만 실행해요. ELSEIF와 ELSE로 다른 경우를 이어 붙여요.","DATA gv_seats_free TYPE i VALUE 5.\n\nIF gv_seats_free = 0.\n  WRITE 'Full'.\nELSEIF gv_seats_free < 10.\n  WRITE 'Few seats left'.\nELSE.\n  WRITE 'Seats available'.\nENDIF.",""],
 ["IMPORT","abapimport_data_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 읽어 와요. 이름을 맞춰 받아요.","IMPORT flights = lt_flight FROM MEMORY ID 'ZFLIGHT'.",""],
@@ -615,7 +615,7 @@ const D = [
 ["line_exists( )","abenline_exists_function.htm","it",0,"인터널 테이블에 조건에 맞는 줄이 있는지 참·거짓으로 알려 줘요.","IF line_exists( gt_flight[ carrid = 'LH' ] ).\nENDIF.",""],
 ["lines( )","abendescriptive_functions_table.htm","it",0,"인터널 테이블의 줄 수를 돌려줘요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gv_count  TYPE i.\n\ngv_count = lines( gt_flight ).","DATA(gv_count) = lines( gt_flight ).처럼 그 자리에서 선언해 받는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["LOOP AT ... GROUP BY","abaploop_at_itab_group_by.htm","it",0,"인터널 테이블 줄을 필드 값으로 묶어 그룹 단위로 처리해요.","",""],
-["FIELD-SYMBOL( ) 인라인","abenfield-symbol_inline.htm","d",0,"필드 심볼을 쓰는 자리에서 바로 선언해요.","LOOP AT lt_flight ASSIGNING FIELD-SYMBOL(<ls_flight>).\nENDLOOP.",""],
+["FIELD-SYMBOL( ) 인라인","abenfield-symbol_inline.htm","d",0,"필드 심볼을 쓰는 자리에서 바로 선언해요.","LOOP AT gt_flight ASSIGNING FIELD-SYMBOL(<gs_flight>).\nENDLOOP.",""],
 ["IS INITIAL","abenlogexp_initial.htm","flow",0,"변수가 초기값(빈칸, 0, 빈 테이블)인지 확인해요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nIF gt_flight IS INITIAL.\n  WRITE 'No data'.\nENDIF.",""],
 ["IS BOUND","abenlogexp_bound.htm","flow",0,"참조 변수가 실제 객체(데이터)를 가리키는지 확인해요.","IF lo_alv IS BOUND.\nENDIF.",""],
 ["IS ASSIGNED","abenlogexp_assigned.htm","flow",0,"필드 심볼이 데이터에 연결되어 있는지 확인해요.","IF <gs_flight> IS ASSIGNED.\nENDIF.",""],
@@ -625,10 +625,10 @@ const D = [
 ["CO CN CA NA CS NS CP NP","abenlogexp_strings.htm","flow",0,"글자 내용을 비교해요. 예를 들어 CS는 포함 여부(대소문자 무시), CP는 * 패턴 일치예요.","IF gv_city CP 'FRANK*'.\nENDIF.",""],
 ["AND OR NOT","abenlogexp_and.htm","flow",0,"조건을 이어 붙이거나 뒤집어요. 괄호로 우선순위를 정해요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_class  TYPE s_class   VALUE 'C'.\n\nIF gv_carrid = 'LH' AND ( gv_class = 'C' OR gv_class = 'F' ).\n  WRITE 'LH business or first'.\nENDIF.",""],
 ["xsdbool( ), boolc( )","abenboole_functions.htm","expr",0,"조건 결과를 참('X')·거짓(' ') 값으로 바꿔 변수에 넣어요.","DATA(lv_full) = xsdbool( lv_free = 0 ).",""],
-["문자열 함수 모음","abenstring_functions.htm","str",0,"strlen, to_upper, to_lower, condense, substring, replace, find, segment, shift_left 같은 문자열 함수 목록이에요.","DATA(lv_len)   = strlen( lv_text ).\nDATA(lv_upper) = to_upper( lv_text ).",""],
-["substring( )","abensubstring_functions.htm","str",0,"글자의 일부를 위치와 길이로 잘라 돌려줘요.","DATA(lv_year) = substring( val = lv_date off = 0 len = 4 ).",""],
+["문자열 함수 모음","abenstring_functions.htm","str",0,"strlen, to_upper, to_lower, condense, substring, replace, find, segment, shift_left 같은 문자열 함수 목록이에요.","DATA(gv_len)   = strlen( gv_text ).\nDATA(gv_upper) = to_upper( gv_text ).",""],
+["substring( )","abensubstring_functions.htm","str",0,"글자의 일부를 위치와 길이로 잘라 돌려줘요.","DATA(gv_year) = substring( val = gv_date off = 0 len = 4 ).",""],
 ["condense( )","abencondense_functions.htm","str",0,"공백을 정리한 글자를 돌려줘요. CONDENSE 명령의 함수형이에요.","",""],
-["replace( )","abenreplace_functions.htm","str",0,"문자열을 바꾼 결과를 돌려줘요. REPLACE 명령의 함수형이에요.","DATA(lv_new) = replace( val = lv_text sub = '-' with = ` ` occ = 0 ).",""],
+["replace( )","abenreplace_functions.htm","str",0,"문자열을 바꾼 결과를 돌려줘요. REPLACE 명령의 함수형이에요.","DATA(gv_new) = replace( val = gv_text sub = '-' with = ` ` occ = 0 ).",""],
 ["find( ), count( ) 등 검색 함수","abensearch_functions.htm","str",0,"문자열 위치나 개수를 돌려주는 함수예요.","",""],
 ["to_upper( ), to_lower( )","abencase_functions.htm","str",0,"대문자나 소문자로 바꾼 글자를 돌려줘요.","DATA gv_text TYPE string VALUE `lufthansa`.\nDATA gv_up   TYPE string.\n\ngv_up = to_upper( gv_text ).",""],
 ["strlen( ) 등 길이 함수","abenlength_functions.htm","str",0,"글자 길이를 돌려줘요. strlen은 뒤쪽 공백을 세지 않아요.","DATA gv_text TYPE string VALUE `Lufthansa`.\nDATA gv_len  TYPE i.\n\ngv_len = strlen( gv_text ).",""],
@@ -636,7 +636,7 @@ const D = [
 ["shift_left( ), shift_right( )","abenshift_functions.htm","str",0,"글자를 밀거나 앞뒤 문자를 지운 결과를 돌려줘요.","",""],
 ["translate( )","abentranslate_functions.htm","str",0,"문자를 정한 규칙대로 바꾼 결과를 돌려줘요.","",""],
 ["escape( )","abenescape_functions.htm","str",0,"URL, JSON, HTML 등에 맞게 특수 문자를 바꿔요.","",""],
-["concat_lines_of( )","abenconcatenation_functions.htm","str",0,"인터널 테이블의 줄들을 이어 붙여 하나의 글자로 만들어요.","DATA(lv_all) = concat_lines_of( table = lt_parts sep = `, ` ).",""],
+["concat_lines_of( )","abenconcatenation_functions.htm","str",0,"인터널 테이블의 줄들을 이어 붙여 하나의 글자로 만들어요.","DATA(gv_all) = concat_lines_of( table = gt_parts sep = `, ` ).",""],
 ["utclong_current( )","abenutclong_current.htm","dt",0,"현재 시각을 utclong 타임스탬프로 돌려줘요.","DATA(lv_now) = utclong_current( ).",""],
 ["CATCH","abapcatch_try.htm","exc",0,"TRY 블록에서 발생한 예외 클래스를 받아 처리해요. INTO로 예외 객체를 받을 수 있어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\nDATA gx_error  TYPE REF TO cx_sy_itab_line_not_found.\n\nTRY.\n    gs_flight = gt_flight[ 1 ].\n  CATCH cx_sy_itab_line_not_found INTO gx_error.\n    WRITE / gx_error->get_text( ).\nENDTRY.","INTO DATA(gx_error)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["CLEANUP","abapcleanup.htm","exc",0,"예외가 TRY 밖으로 나갈 때 정리 작업을 해요.","",""],
@@ -1979,13 +1979,39 @@ Object.assign(DETAIL, {
   ]
 },
 "CREATE DATA": {
-  g: [["옵션", [
-    ["CREATE DATA dref", "참조 변수의 타입대로 데이터를 만들어요.", "CREATE DATA lr_flight."],
-    ["CREATE DATA dref TYPE 타입", "정한 타입으로 만들어요.", "CREATE DATA lr_any TYPE sflight."],
-    ["CREATE DATA dref TYPE (이름)", "타입 이름을 실행 중에 정해요.", "CREATE DATA lr_any TYPE (lv_tabname)."],
-    ["CREATE DATA dref TYPE TABLE OF (이름)", "실행 중에 정한 테이블의 인터널 테이블을 만들어요.", ""]
-  ]]],
-  n: ["만든 데이터는 dref->*나 ASSIGN dref->* TO <fs>로 다뤄요.", "정적 타입이면 NEW #( )가 더 짧아요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CREATE DATA dref", "참조 변수의 타입대로 데이터를 만들어요.", "CREATE DATA lr_flight."],
+      ["CREATE DATA dref TYPE 타입", "정한 타입으로 만들어요.", "CREATE DATA lr_any TYPE sflight."],
+      ["CREATE DATA dref TYPE (이름)", "타입 이름을 실행 중에 정해요.", "CREATE DATA lr_any TYPE (gv_tabname)."],
+      ["CREATE DATA dref TYPE TABLE OF (이름)", "실행 중에 정한 테이블의 인터널 테이블을 만들어요.", ""]
+    ]],
+    ["더 많은 모양 (묶음 2 보충)", [
+      ["CREATE DATA dref.", "TYPE 없이 쓰면 dref의 정적 타입(완전한 타입)으로 만들어요.", "DATA lr TYPE REF TO sflight. CREATE DATA lr."],
+      ["... TYPE abap_type [LENGTH len] [DECIMALS dec]", "내장 타입. 길이·소수 자리는 실행 중 값으로 줄 수 있어요.", "CREATE DATA lr TYPE c LENGTH gv_len."],
+      ["... TYPE|LIKE [LINE OF] dtype|dobj", "기존 타입·데이터 객체 기준", ""],
+      ["... TYPE HANDLE handle", "RTTS 타입 설명 객체(CL_ABAP_DATADESCR)로 만들어요. 동적 타입 생성(RTTC)과 함께 써요.", "CREATE DATA lr TYPE HANDLE lo_struct."],
+      ["... TYPE REF TO type", "참조 변수를 만들어요.", ""],
+      ["... TYPE {STANDARD|SORTED|HASHED} TABLE OF type [WITH key]", "테이블을 만들어요. 키도 동적으로 줄 수 있어요.", "WITH UNIQUE KEY (gt_keys)"]
+    ]]
+  ],
+  n: [
+    "만든 데이터는 dref->*나 ASSIGN dref->* TO <fs>로 다뤄요.",
+    "정적 타입이면 NEW #( )가 더 짧아요.",
+    "메모리가 부족하거나 동적 타입 이름이 틀리면 CX_SY_CREATE_DATA_ERROR 예외가 나요.",
+    "나머지 옵션과 주의는 [[CREATE DATA, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencreate_objects.htm",
+    "abapcreate_data_implicit.htm",
+    "abapcreate_data_built_in.htm",
+    "abapcreate_data_existing.htm",
+    "abapcreate_data_handle.htm",
+    "abapcreate_data_reference.htm",
+    "abapcreate_data_itab.htm",
+    "abapcreate_data_area_handle.htm"
+  ]
 },
 "DATA BEGIN OF": {
   lvl: "입문", pre: ["DATA"],
@@ -2010,14 +2036,25 @@ Object.assign(DETAIL, {
   n: ["거의 쓰지 않아요."]
 },
 "DESCRIBE FIELD": {
-  g: [["받는 것", [
-    ["TYPE 변수", "타입 문자(C, N, P, I, D, T 등)를 받아요.", ""],
-    ["LENGTH 변수 IN CHARACTER|BYTE MODE", "길이를 받아요.", ""],
-    ["DECIMALS 변수", "소수 자리 수를 받아요.", ""],
-    ["OUTPUT-LENGTH 변수", "출력 길이를 받아요.", ""],
-    ["EDIT MASK 변수", "변환 루틴 이름을 받아요.", ""]
-  ]]],
-  n: ["더 자세한 타입 정보는 RTTI 클래스 CL_ABAP_TYPEDESCR로 얻어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["받는 것", [
+      ["TYPE 변수", "타입 문자(C, N, P, I, D, T 등)를 받아요.", ""],
+      ["LENGTH 변수 IN CHARACTER|BYTE MODE", "길이를 받아요.", ""],
+      ["DECIMALS 변수", "소수 자리 수를 받아요.", ""],
+      ["OUTPUT-LENGTH 변수", "출력 길이를 받아요.", ""],
+      ["EDIT MASK 변수", "변환 루틴 이름을 받아요.", ""]
+    ]]
+  ],
+  n: [
+    "더 자세한 타입 정보는 RTTI 클래스 CL_ABAP_TYPEDESCR로 얻어요."
+  ],
+  src: [
+    "abendescribe_field.htm",
+    "abapdescribe.htm",
+    "abendescribe_internal.htm",
+    "abapdescribe_field_into.htm"
+  ]
 },
 "FIELD-SYMBOLS": {
   lvl: "기본", pre: ["DATA", "TYPES, 테이블 타입", "LOOP AT itab"],
@@ -2036,21 +2073,43 @@ Object.assign(DETAIL, {
   ]
 },
 "INCLUDE, TYPE, STRUCTURE": {
-  g: [["옵션", [
-    ["INCLUDE TYPE 구조체타입", "구조 타입의 필드를 그 자리에 넣어요.", ""],
-    ["INCLUDE STRUCTURE 구조체변수", "구조체 변수와 같은 필드를 넣어요.", ""],
-    ["... AS 이름", "넣은 필드 묶음을 이름으로도 부를 수 있게 해요.", "INCLUDE TYPE sflight AS flight."],
-    ["... RENAMING WITH SUFFIX 접미사", "필드 이름 뒤에 글자를 붙여 이름 충돌을 피해요.", ""]
-  ]]],
-  n: ["TYPES BEGIN OF 안에서 쓸 때는 앞뒤를 끊어 써요: TYPES BEGIN OF ty. INCLUDE TYPE sflight. TYPES x TYPE i, END OF ty."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["INCLUDE TYPE 구조체타입", "구조 타입의 필드를 그 자리에 넣어요.", ""],
+      ["INCLUDE STRUCTURE 구조체변수", "구조체 변수와 같은 필드를 넣어요.", ""],
+      ["... AS 이름", "넣은 필드 묶음을 이름으로도 부를 수 있게 해요.", "INCLUDE TYPE sflight AS flight."],
+      ["... RENAMING WITH SUFFIX 접미사", "필드 이름 뒤에 글자를 붙여 이름 충돌을 피해요.", ""]
+    ]]
+  ],
+  n: [
+    "TYPES BEGIN OF 안에서 쓸 때는 앞뒤를 끊어 써요: TYPES BEGIN OF ty. INCLUDE TYPE sflight. TYPES x TYPE i, END OF ty."
+  ]
 },
 "INFOTYPES": {
-  g: [["옵션", [["INFOTYPES nnnn [NAME 이름] [OCCURS n] [MODE N]", "HR 인포타입용 인터널 테이블을 선언해요.", "INFOTYPES 0001."]]]],
-  n: ["HR 모듈 전용이에요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["INFOTYPES nnnn [NAME 이름] [OCCURS n] [MODE N]", "HR 인포타입용 인터널 테이블을 선언해요.", "INFOTYPES 0001."]
+    ]]
+  ],
+  n: [
+    "HR 모듈 전용이에요."
+  ],
+  src: [
+    "abendeclarations_spcl.htm"
+  ]
 },
 "STATICS": {
-  g: [["옵션", [["STATICS 이름 TYPE 타입 [VALUE 값]", "메서드·함수가 끝나도 값이 남는 지역 변수예요.", "STATICS sv_calls TYPE i."]]]],
-  n: ["클래스에서는 STATICS 대신 CLASS-DATA 속성을 쓰는 편이 명확해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["STATICS 이름 TYPE 타입 [VALUE 값]", "메서드·함수가 끝나도 값이 남는 지역 변수예요.", "STATICS sv_calls TYPE i."]
+    ]]
+  ],
+  n: [
+    "클래스에서는 STATICS 대신 CLASS-DATA 속성을 쓰는 편이 명확해요."
+  ]
 },
 "TABLES": {
   lvl: "기본", pre: ["DATA"],
@@ -2119,40 +2178,61 @@ Object.assign(DETAIL, {
   ]
 },
 "TYPES BEGIN OF ENUM": {
-  g: [["옵션", [
-    ["BEGIN OF ENUM 이름, 값1, 값2, ..., END OF ENUM 이름", "정해진 값만 가질 수 있는 열거 타입을 만들어요.", ""],
-    ["... STRUCTURE 구조이름", "값을 구조이름-값 형태로 부르게 해요.", ""],
-    ["... BASE TYPE 타입", "내부 값의 타입을 정해요.", ""]
-  ]]],
-  n: ["열거 변수에는 정의한 값만 넣을 수 있어서 오타를 막아 줘요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF ENUM 이름, 값1, 값2, ..., END OF ENUM 이름", "정해진 값만 가질 수 있는 열거 타입을 만들어요.", ""],
+      ["... STRUCTURE 구조이름", "값을 구조이름-값 형태로 부르게 해요.", ""],
+      ["... BASE TYPE 타입", "내부 값의 타입을 정해요.", ""]
+    ]]
+  ],
+  n: [
+    "열거 변수에는 정의한 값만 넣을 수 있어서 오타를 막아 줘요."
+  ]
 },
 "TYPES BEGIN OF MESH": {
   g: [["옵션", [["BEGIN OF MESH 이름, 노드 TYPE 테이블타입 ASSOCIATION 이름 TO 노드 ON ..., END OF MESH 이름", "인터널 테이블들을 연결 관계로 묶어요.", ""]]]],
   n: ["고급 기능이에요. 수업 범위 밖이에요."]
 },
 "TYPES, RANGE OF": {
-  g: [["옵션", [
-    ["TYPES 이름 TYPE RANGE OF 타입", "범위 테이블 타입을 만들어요.", ""],
-    ["DATA 이름 TYPE RANGE OF 타입", "바로 범위 테이블 변수를 만들어요.", "DATA lr_carr TYPE RANGE OF s_carr_id."]
-  ]]],
-  n: ["줄 구조는 SIGN(I 포함, E 제외), OPTION(EQ, NE, BT, CP 등), LOW, HIGH예요.", "WHERE 필드 IN @lr_carr로 써요. 범위 테이블이 비어 있으면 모든 값에 참이에요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["TYPES 이름 TYPE RANGE OF 타입", "범위 테이블 타입을 만들어요.", ""],
+      ["DATA 이름 TYPE RANGE OF 타입", "바로 범위 테이블 변수를 만들어요.", "DATA lr_carr TYPE RANGE OF s_carr_id."]
+    ]]
+  ],
+  n: [
+    "줄 구조는 SIGN(I 포함, E 제외), OPTION(EQ, NE, BT, CP 등), LOW, HIGH예요.",
+    "WHERE 필드 IN @lr_carr로 써요. 범위 테이블이 비어 있으면 모든 값에 참이에요."
+  ]
 },
 "FIELD-SYMBOL( ) 인라인": {
-  g: [["쓰는 자리", [
-    ["LOOP AT itab ASSIGNING FIELD-SYMBOL(<fs>)", "LOOP에서 바로 선언해요.", ""],
-    ["READ TABLE ... ASSIGNING FIELD-SYMBOL(<fs>)", "READ TABLE에서 바로 선언해요.", ""],
-    ["ASSIGN ... TO FIELD-SYMBOL(<fs>)", "ASSIGN에서 바로 선언해요.", ""],
-    ["APPEND|INSERT ... ASSIGNING FIELD-SYMBOL(<fs>)", "추가한 줄에 바로 연결해요.", ""]
-  ]]],
-  n: ["같은 이름으로 두 번 선언하면 오류예요. 두 번째부터는 ASSIGNING <fs>로 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["쓰는 자리", [
+      ["LOOP AT itab ASSIGNING FIELD-SYMBOL(<fs>)", "LOOP에서 바로 선언해요.", ""],
+      ["READ TABLE ... ASSIGNING FIELD-SYMBOL(<fs>)", "READ TABLE에서 바로 선언해요.", ""],
+      ["ASSIGN ... TO FIELD-SYMBOL(<fs>)", "ASSIGN에서 바로 선언해요.", ""],
+      ["APPEND|INSERT ... ASSIGNING FIELD-SYMBOL(<fs>)", "추가한 줄에 바로 연결해요.", ""]
+    ]]
+  ],
+  n: [
+    "같은 이름으로 두 번 선언하면 오류예요. 두 번째부터는 ASSIGNING <fs>로 써요."
+  ]
 },
 "CONVERT TIME STAMP": {
-  g: [["방향", [
-    ["CONVERT TIME STAMP ts TIME ZONE tz INTO DATE d TIME t", "타임스탬프를 그 시간대의 날짜·시각으로 바꿔요.", ""],
-    ["CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz", "날짜·시각을 타임스탬프로 바꿔요.", ""],
-    ["... DAYLIGHT SAVING TIME 변수", "서머타임 여부를 받아요.", ""]
-  ]]],
-  n: ["타임스탬프는 UTC 기준이에요. 시간대(sy-zonlo 등)를 꼭 정해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["방향", [
+      ["CONVERT TIME STAMP ts TIME ZONE tz INTO DATE d TIME t", "타임스탬프를 그 시간대의 날짜·시각으로 바꿔요.", ""],
+      ["CONVERT DATE d TIME t INTO TIME STAMP ts TIME ZONE tz", "날짜·시각을 타임스탬프로 바꿔요.", ""],
+      ["... DAYLIGHT SAVING TIME 변수", "서머타임 여부를 받아요.", ""]
+    ]]
+  ],
+  n: [
+    "타임스탬프는 UTC 기준이에요. 시간대(sy-zonlo 등)를 꼭 정해요."
+  ]
 },
 "CONVERT UTCLONG": {
   g: [["방향", [
@@ -2162,15 +2242,27 @@ Object.assign(DETAIL, {
   n: ["utclong은 7.54에 들어온 타임스탬프 전용 타입이에요."]
 },
 "GET TIME": {
-  g: [["옵션", [
-    ["GET TIME.", "sy-datum, sy-uzeit 등을 지금 값으로 새로 고쳐요.", ""],
-    ["GET TIME FIELD 변수", "시스템 필드는 그대로 두고 현재 시각만 변수에 받아요.", "GET TIME FIELD DATA(lv_now)."]
-  ]]],
-  n: ["sy-datum, sy-uzeit는 프로그램 시작 때 값이라, 오래 도는 프로그램에서는 GET TIME으로 새로 고쳐요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["GET TIME.", "sy-datum, sy-uzeit 등을 지금 값으로 새로 고쳐요.", ""],
+      ["GET TIME FIELD 변수", "시스템 필드는 그대로 두고 현재 시각만 변수에 받아요.", "GET TIME FIELD DATA(gv_now)."]
+    ]]
+  ],
+  n: [
+    "sy-datum, sy-uzeit는 프로그램 시작 때 값이라, 오래 도는 프로그램에서는 GET TIME으로 새로 고쳐요."
+  ]
 },
 "GET TIME STAMP": {
-  g: [["옵션", [["GET TIME STAMP FIELD 변수", "현재 UTC 타임스탬프를 받아요. 변수 타입(짧은 형, 긴 형)에 따라 정밀도가 달라요.", "DATA lv_ts TYPE timestampl.\nGET TIME STAMP FIELD lv_ts."]]]],
-  n: ["timestamp(초 단위)와 timestampl(1천만분의 1초 단위) 타입을 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["GET TIME STAMP FIELD 변수", "현재 UTC 타임스탬프를 받아요. 변수 타입(짧은 형, 긴 형)에 따라 정밀도가 달라요.", "DATA gv_ts TYPE timestampl.\nGET TIME STAMP FIELD gv_ts."]
+    ]]
+  ],
+  n: [
+    "timestamp(초 단위)와 timestampl(1천만분의 1초 단위) 타입을 써요."
+  ]
 },
 "utclong_current( )": {
   g: [["옵션", [["utclong_current( )", "현재 시각을 utclong으로 돌려줘요.", ""]]]],
@@ -4086,24 +4178,86 @@ Object.assign(DETAIL, {
   ]
 },
 "문자열 함수 모음": {
-  g: [["자주 쓰는 함수", [
-    ["strlen( s )", "글자 길이(뒤 공백 제외)예요.", ""],
-    ["to_upper( s ) / to_lower( s )", "대문자 / 소문자로 바꿔요.", ""],
-    ["condense( val = s )", "공백을 정리해요.", ""],
-    ["substring( val = s off = n len = m )", "일부를 잘라요.", ""],
-    ["replace( val = s sub = x with = y occ = 0 )", "바꿔요. occ = 0이면 모두 바꿔요.", ""],
-    ["find( val = s sub = x )", "위치를 찾아요. 없으면 -1이에요.", ""],
-    ["segment( val = s index = n sep = c )", "구분자로 나눈 n번째 조각이에요.", ""],
-    ["concat_lines_of( table = t sep = c )", "테이블 줄을 이어 붙여요.", ""],
-    ["repeat( val = s occ = n )", "n번 반복해요.", ""],
-    ["reverse( s )", "글자 순서를 뒤집어요.", ""]
-  ]]],
-  n: ["함수 파라미터는 이름 = 값으로 적어요. val 하나만 쓰는 함수는 이름을 생략할 수 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["자주 쓰는 함수", [
+      ["strlen( s )", "글자 길이(뒤 공백 제외)예요.", ""],
+      ["to_upper( s ) / to_lower( s )", "대문자 / 소문자로 바꿔요.", ""],
+      ["condense( val = s )", "공백을 정리해요.", ""],
+      ["substring( val = s off = n len = m )", "일부를 잘라요.", ""],
+      ["replace( val = s sub = x with = y occ = 0 )", "바꿔요. occ = 0이면 모두 바꿔요.", ""],
+      ["find( val = s sub = x )", "위치를 찾아요. 없으면 -1이에요.", ""]
+    ]]
+  ],
+  n: [
+    "함수 파라미터는 이름 = 값으로 적어요. val 하나만 쓰는 함수는 이름을 생략할 수 있어요.",
+    "나머지 옵션과 주의는 [[문자열 함수 모음, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abendescriptive_functions.htm",
+    "abencount_functions.htm",
+    "abenprocess_functions.htm"
+  ]
 },
-"substring( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["off", "시작 위치(0부터)예요.", ""], ["len", "길이예요.", ""]]], ["비슷한 함수", [["substring_after( ) / substring_before( )", "정한 글자 뒤 / 앞을 잘라요.", ""], ["substring_from( ) / substring_to( )", "정한 글자부터 / 까지 잘라요.", ""]]]], n: ["범위를 넘으면 예외(CX_SY_RANGE_OUT_OF_BOUNDS)가 나요."] },
-"condense( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["del", "앞뒤에서 지울 문자예요(기본 공백).", ""], ["from / to", "from 문자들을 to 문자로 바꾸며 압축해요.", "condense( val = s from = ` ` to = `` )"]]]], n: [] },
-"replace( )": { g: [["파라미터", [["val / sub / with", "원래 글자 / 찾을 글자 / 새 글자예요.", ""], ["pcre", "sub 대신 정규식으로 찾아요.", ""], ["occ", "몇 번째를 바꿀지예요. 0이면 모두예요.", ""], ["case", "abap_false면 대소문자를 구분하지 않아요.", ""], ["off / len", "sub 없이 위치로 바꿔요.", ""]]]], n: [] },
-"find( ), count( ) 등 검색 함수": { g: [["함수", [["find( val = s sub|pcre = x [occ = n] [case = ...] )", "위치를 돌려줘요. 없으면 -1이에요.", ""], ["count( val = s sub|pcre = x )", "나온 횟수예요.", ""], ["contains( val = s sub|pcre|start|end = x )", "포함 여부(참·거짓)예요.", ""], ["matches( val = s pcre = x )", "전체가 정규식에 맞는지예요.", ""]]]], n: [] },
+"substring( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["off", "시작 위치(0부터)예요.", ""],
+      ["len", "길이예요.", ""]
+    ]],
+    ["비슷한 함수", [
+      ["substring_after( ) / substring_before( )", "정한 글자 뒤 / 앞을 잘라요.", ""],
+      ["substring_from( ) / substring_to( )", "정한 글자부터 / 까지 잘라요.", ""]
+    ]]
+  ],
+  n: [
+    "범위를 넘으면 예외(CX_SY_RANGE_OUT_OF_BOUNDS)가 나요."
+  ]
+},
+"condense( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["del", "앞뒤에서 지울 문자예요(기본 공백).", ""],
+      ["from / to", "from 문자들을 to 문자로 바꾸며 압축해요.", "condense( val = s from = ` ` to = `` )"]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"replace( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val / sub / with", "원래 글자 / 찾을 글자 / 새 글자예요.", ""],
+      ["pcre", "sub 대신 정규식으로 찾아요.", ""],
+      ["occ", "몇 번째를 바꿀지예요. 0이면 모두예요.", ""],
+      ["case", "abap_false면 대소문자를 구분하지 않아요.", ""],
+      ["off / len", "sub 없이 위치로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"find( ), count( ) 등 검색 함수": {
+  lvl: "기본", pre: [],
+  g: [
+    ["함수", [
+      ["find( val = s sub|pcre = x [occ = n] [case = ...] )", "위치를 돌려줘요. 없으면 -1이에요.", ""],
+      ["count( val = s sub|pcre = x )", "나온 횟수예요.", ""],
+      ["contains( val = s sub|pcre|start|end = x )", "포함 여부(참·거짓)예요.", ""],
+      ["matches( val = s pcre = x )", "전체가 정규식에 맞는지예요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "to_upper( ), to_lower( )": {
   lvl: "입문", pre: [],
   g: [
@@ -4133,10 +4287,44 @@ Object.assign(DETAIL, {
   ]
 },
 "segment( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""], ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]]]], n: ["조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."] },
-"shift_left( ), shift_right( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["places", "밀 자리 수예요.", ""], ["circular", "돌려서 밀 자리 수예요.", ""], ["sub", "앞(뒤)에서 지울 글자예요.", "shift_left( val = lv sub = `0` )"]]]], n: [] },
-"translate( )": { g: [["파라미터", [["val / from / to", "from의 n번째 문자를 to의 n번째 문자로 바꿔요.", "translate( val = s from = `-` to = `/` )"]]]], n: [] },
+"shift_left( ), shift_right( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["places", "밀 자리 수예요.", ""],
+      ["circular", "돌려서 밀 자리 수예요.", ""],
+      ["sub", "앞(뒤)에서 지울 글자예요.", "shift_left( val = lv sub = `0` )"]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"translate( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["val / from / to", "from의 n번째 문자를 to의 n번째 문자로 바꿔요.", "translate( val = s from = `-` to = `/` )"]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "escape( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["format", "cl_abap_format=>e_url, e_json_string, e_xss_html 등 규칙이에요.", "escape( val = s format = cl_abap_format=>e_url )"]]]], n: ["사용자 입력을 HTML·URL에 넣을 때 보안을 위해 꼭 써요."] },
-"concat_lines_of( )": { g: [["파라미터", [["table", "이어 붙일 인터널 테이블이에요(글자형 줄).", ""], ["sep", "사이에 넣을 구분자예요.", ""]]]], n: [] },
+"concat_lines_of( )": {
+  lvl: "기본", pre: [],
+  g: [
+    ["파라미터", [
+      ["table", "이어 붙일 인터널 테이블이에요(글자형 줄).", ""],
+      ["sep", "사이에 넣을 구분자예요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "NEW #( )": { g: [["모양", [["NEW 클래스( 파라미터 )", "객체를 만들고 참조를 돌려줘요. 생성자 파라미터를 넘겨요.", "DATA(lo) = NEW lcl_flight( iv_carrid = 'LH' )."], ["NEW #( ... )", "왼쪽 참조 변수의 타입으로 만들어요.", "lo_flight = NEW #( 'LH' )."], ["NEW 데이터타입( 값 )", "데이터를 만들고 데이터 참조를 돌려줘요.", "DATA(lr) = NEW i( 10 )."]]]], n: ["# 는 왼쪽 타입을 알 수 있을 때만 써요."] },
 "CONV #( )": { g: [["모양", [["CONV 타입( 값 )", "값을 그 타입으로 바꿔요.", "CONV string( lv_num )"], ["CONV #( 값 )", "받는 자리(파라미터 등)의 타입으로 바꿔요.", "lo->set( CONV #( lv_text ) )."]]]], n: ["메서드 파라미터 타입이 맞지 않을 때 임시 변수 없이 쓰기 좋아요."] },
 "COND #( )": { g: [["구성", [["WHEN 조건 THEN 값", "조건이 참이면 그 값이에요. 여러 번 쓸 수 있어요.", ""], ["ELSE 값", "모두 거짓일 때 값이에요.", ""], ["THEN THROW 예외( )", "값 대신 예외를 내요.", ""], ["LET x = ... IN", "식 안의 임시 변수예요.", ""]]]], n: ["ELSE가 없고 모두 거짓이면 초기값이 돼요."] },
@@ -4150,9 +4338,32 @@ Object.assign(DETAIL, {
 "xsdbool( ), boolc( )": { g: [["함수", [["xsdbool( 조건 )", "참이면 'X', 거짓이면 ' '(abap_bool과 호환)이에요.", ""], ["boolc( 조건 )", "참이면 'X', 거짓이면 ` `(string)이에요.", ""], ["boolx( bool = 조건 bit = n )", "비트 값으로 돌려줘요.", ""]]]], n: ["abap_bool 변수에 넣을 때는 xsdbool을 써요."] },
 "GET LOCALE LANGUAGE": { g: [["옵션", [["GET LOCALE LANGUAGE 언어 COUNTRY 나라 MODIFIER 변형.", "현재 텍스트 환경 설정을 받아요.", ""]]]], n: [] },
 "INSERT TEXTPOOL": { g: [["옵션", [["INSERT TEXTPOOL 프로그램 FROM itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 저장해요.", ""]]]], n: ["보통은 텍스트 요소 화면에서 직접 고쳐요."] },
-"READ TEXTPOOL": { g: [["옵션", [["READ TEXTPOOL 프로그램 INTO itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 읽어요.", ""]]]], n: [] },
+"READ TEXTPOOL": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["READ TEXTPOOL 프로그램 INTO itab LANGUAGE 언어.", "프로그램의 텍스트 요소를 읽어요.", ""]
+    ]]
+  ],
+  n: [
+    "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요."
+  ],
+  src: [
+    "abapread_textpool_internal.htm"
+  ]
+},
 "SET COUNTRY": { g: [["옵션", [["SET COUNTRY 나라키.", "이후 WRITE의 숫자·날짜 모양을 그 나라 형식으로 바꿔요. 공백이면 사용자 설정으로 돌아가요.", ""]]]], n: [] },
-"SET LANGUAGE": { g: [["옵션", [["SET LANGUAGE 언어.", "텍스트 심볼과 메시지를 읽을 언어를 바꿔요.", ""]]]], n: [] },
+"SET LANGUAGE": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["SET LANGUAGE 언어.", "텍스트 심볼과 메시지를 읽을 언어를 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "SET LOCALE LANGUAGE": { g: [["옵션", [["SET LOCALE LANGUAGE 언어 [COUNTRY c] [MODIFIER m].", "정렬·대소문자 규칙의 언어 환경을 바꿔요.", ""]]]], n: [] },
 "ASSERT": {
   lvl: "기본", pre: [],
@@ -5201,8 +5412,8 @@ WRITE gs_flight-fldate TO gv_date_c.`,
 V("substring( )",
 `gv_year = gv_date(4).
 gv_part = gv_text+2(3).`,
-`lv_year = substring( val = lv_date len = 4 ).
-lv_part = substring( val = lv_text off = 2 len = 3 ).`,
+`gv_year = substring( val = gv_date len = 4 ).
+gv_part = substring( val = gv_text off = 2 len = 3 ).`,
 ["변수+오프셋(길이) 형태는 지금도 쓸 수 있어요. 옛 문법이 아니에요."],
 ["substring( )은 식이라 다른 함수나 템플릿 안에 넣을 수 있어요. 범위를 넘으면 예외가 나요."],
 "7.02부터");
@@ -5215,7 +5426,7 @@ V("concat_lines_of( )",
     CONCATENATE gv_text gv_city INTO gv_text SEPARATED BY ', '.
   ENDIF.
 ENDLOOP.`,
-`DATA(lv_text) = concat_lines_of( table = lt_city sep = \`, \` ).`,
+`DATA(gv_text) = concat_lines_of( table = gt_city sep = \`, \` ).`,
 ["LOOP를 돌며 한 줄씩 이어 붙여요."],
 ["테이블의 모든 줄을 한 번에 이어요. 구분자의 공백을 살리려면 \` \` 문자열 리터럴을 써요."],
 "7.02부터");
@@ -5372,7 +5583,7 @@ ENDIF.`,
 V(["GET TIME STAMP", "utclong_current( )"],
 `DATA gv_ts TYPE timestamp.
 GET TIME STAMP FIELD gv_ts.`,
-`DATA(lv_now) = utclong_current( ).`,
+`DATA(gv_now) = utclong_current( ).`,
 ["TIMESTAMP(숫자 15자리) 타입 변수에 UTC 시각을 받아요. 지금도 많이 쓰는 형태예요."],
 ["utclong 타입은 7.54부터 있어요. 계산은 utclong_add( ), utclong_diff( )로 해요."],
 "7.54부터");
