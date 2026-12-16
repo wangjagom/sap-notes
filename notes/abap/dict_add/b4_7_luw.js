@@ -2,7 +2,7 @@
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["Database LUW (DB 커밋·롤백)","abendb_transaction.htm","sql",0,"DB가 '전부 되거나 전부 안 되게' 처리하는 작업 묶음이에요. DB 커밋으로 끝나고, 오류가 나면 DB 롤백으로 시작 전 상태로 돌아가요. AS ABAP에서는 work process가 바뀔 때마다(화면 하나 끝날 때 등) 몰래 DB 커밋이 일어나요.","INSERT zlog FROM @gs_log.\n\" 지금 DB LUW에서만 보이는 변경\n\nCOMMIT CONNECTION default.     \" 표준 연결만 DB 커밋\n\" 또는 ROLLBACK CONNECTION default.",""],
-["격리 수준 (Isolation Level)","abendb_isolation.htm","sql",0,"다른 DB LUW가 아직 커밋하지 않은 변경을 읽을 수 있는지 정하는 수준이에요. Uncommitted read(커밋 전 데이터도 읽음)와 Committed read(커밋된 것만 읽음)가 있어요. SAP HANA와 Oracle은 공유 잠금 없이 마지막 커밋 상태를 읽어요.","\" 세션 A\nUPDATE sflight SET seatsocc = 10\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @lv_date.\n\" 아직 커밋 안 함\n\n\" 세션 B (SAP HANA)\nSELECT SINGLE seatsocc FROM sflight\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @lv_date\n  INTO @DATA(lv_occ).   \" A가 커밋하기 전의 값",""],
+["격리 수준 (Isolation Level)","abendb_isolation.htm","sql",0,"다른 DB LUW가 아직 커밋하지 않은 변경을 읽을 수 있는지 정하는 수준이에요. Uncommitted read(커밋 전 데이터도 읽음)와 Committed read(커밋된 것만 읽음)가 있어요. SAP HANA와 Oracle은 공유 잠금 없이 마지막 커밋 상태를 읽어요.","\" 세션 A\nUPDATE sflight SET seatsocc = 10\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @gv_date.\n\" 아직 커밋 안 함\n\n\" 세션 B (SAP HANA)\nSELECT SINGLE seatsocc FROM sflight\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @gv_date\n  INTO @DATA(gv_occ).   \" A가 커밋하기 전의 값",""],
 ["SAP LUW","abensap_luw.htm","sql",0,"여러 화면(여러 work process, 여러 DB LUW)에 걸친 변경을 하나의 DB LUW로 모아서 한 번에 반영하는 ABAP의 방법이에요. 변경을 바로 하지 않고 업데이트 함수 모듈이나 서브루틴으로 등록해 두었다가 COMMIT WORK 때 한꺼번에 실행해요.","\" 화면 1, 2 ...: 변경을 등록만 해요\nCALL FUNCTION 'Z_UPDATE_BOOKING' IN UPDATE TASK\n  EXPORTING is_booking = ls_booking.\nPERFORM write_log ON COMMIT.\n\n\" 마지막에 한 번에 반영\nCOMMIT WORK AND WAIT.\nIF sy-subrc <> 0.\n  \" 업데이트 실패\nENDIF.",""],
 ["CALL FUNCTION ... IN UPDATE TASK","abapcall_function_update.htm","sql",0,"업데이트 함수 모듈을 바로 실행하지 않고 등록해요. 이름과 파라미터는 VB 테이블(VBHDR, VBMOD, VBDATA)에 저장되고, COMMIT WORK 때 업데이트 work process(로컬 업데이트면 지금 work process)에서 실행돼요.","CALL FUNCTION 'Z_UPDATE_FLIGHT' IN UPDATE TASK\n  EXPORTING\n    is_flight = ls_flight\n  TABLES\n    it_book   = lt_book.\n\nCOMMIT WORK.          \" 여기서 실행돼요",""],
 ["PERFORM ... ON COMMIT / ON ROLLBACK","abapperform_on_commit.htm","sql",0,"지금 프로그램의 서브루틴을 등록해 두었다가 COMMIT WORK(ON COMMIT) 또는 ROLLBACK WORK(ON ROLLBACK) 때 지금 work process에서 실행해요. 업데이트 함수 모듈보다 먼저 실행돼요.","PERFORM save_log ON COMMIT LEVEL 10.\nPERFORM cleanup  ON ROLLBACK.\n...\nCOMMIT WORK.\n\nFORM save_log.\n  INSERT zlog FROM TABLE @gt_log.\nENDFORM.\nFORM cleanup.\n  CLEAR gt_log.\nENDFORM.","새 코드에서는 클래스 메서드 + 업데이트 함수 모듈이나 RAP 저장 순서를 써요"],
@@ -10,7 +10,7 @@ D.push(
 ["Controlled SAP LUW (CL_ABAP_TX)","abencontrolling_sap_luw.htm","sql",0,"SAP LUW를 modify 단계와 save 단계로 나눠, 각 단계에서 허용되지 않은 동작(예: modify 단계의 DB 변경)을 런타임이 찾아내는 구조예요. CL_ABAP_TX=>MODIFY( ), SAVE( )로 단계를 직접 켜고, API에 트랜잭션 분류(IF_ABAP_TX_*)를 붙여요.","cl_abap_tx=>modify( ).\n\" 여기서는 읽기·계산만. DB 변경, IN UPDATE TASK 금지\n\ncl_abap_tx=>save( ).\n\" 여기서 DB 변경, CALL FUNCTION ... IN UPDATE TASK",""],
 ["DB 잠금 (Database Lock)","abendb_lock.htm","sql",0,"DB가 데이터에 접근할 때 스스로 거는 잠금이에요. 읽기는 공유 잠금, SELECT SINGLE FOR UPDATE·INSERT·UPDATE·MODIFY·DELETE는 배타 잠금을 걸어요. 다음 DB 커밋·롤백 때 모두 풀려서 여러 화면에 걸친 잠금에는 SAP 잠금을 써요.","SELECT SINGLE seatsocc\n  FROM sflight\n  WHERE carrid = @gv_carr AND connid = @gv_conn AND fldate = @gv_date\n  INTO @DATA(gv_occ)\n  FOR UPDATE.          \" 이 줄에 배타 잠금\n\nUPDATE sflight SET seatsocc = @gv_occ + 1\n  WHERE carrid = @gv_carr AND connid = @gv_conn AND fldate = @gv_date.\nCOMMIT WORK.           \" 잠금 해제",""],
 ["SAP 잠금 (ENQUEUE / DEQUEUE)","abensap_lock.htm","sql",0,"SAP LUW 동안 유지되는 논리 잠금이에요. ABAP Dictionary에서 잠금 객체(Lock Object)를 만들면 ENQUEUE_이름, DEQUEUE_이름 함수 모듈이 생겨요. 잠금은 중앙 잠금 테이블(SM12)에 기록돼요.","CALL FUNCTION 'ENQUEUE_EZ_SFLIGHT'\n  EXPORTING\n    mode_sflight = 'E'\n    carrid       = ls_flight-carrid\n    connid       = ls_flight-connid\n    fldate       = ls_flight-fldate\n    _scope       = '2'\n  EXCEPTIONS\n    foreign_lock   = 1\n    system_failure = 2\n    OTHERS         = 3.\nIF sy-subrc <> 0.\n  MESSAGE ID sy-msgid TYPE 'E' NUMBER sy-msgno\n          WITH sy-msgv1 sy-msgv2 sy-msgv3 sy-msgv4.\nENDIF.",""],
-["DB 연결 (Database Connections)","abendb_connections.htm","sql",0,"ABAP SQL, Native SQL, AMDP가 DB에 접근할 때 쓰는 연결이에요. 표준 연결(표준 DB), 보조 연결(DBCON에 등록한 다른 DB·스키마), 서비스 연결(표준 DB에 대한 별도 연결 R/3*)이 있고, 연결마다 DB LUW가 따로예요.","\" 로그는 서비스 연결로 따로 커밋해요 (본 작업이 롤백돼도 남아요)\nINSERT zlog FROM @ls_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').\n\n\" 본 작업\nUPDATE sflight FROM @ls_flight.\nROLLBACK WORK.",""]
+["DB 연결 (Database Connections)","abendb_connections.htm","sql",0,"ABAP SQL, Native SQL, AMDP가 DB에 접근할 때 쓰는 연결이에요. 표준 연결(표준 DB), 보조 연결(DBCON에 등록한 다른 DB·스키마), 서비스 연결(표준 DB에 대한 별도 연결 R/3*)이 있고, 연결마다 DB LUW가 따로예요.","\" 로그는 서비스 연결로 따로 커밋해요 (본 작업이 롤백돼도 남아요)\nINSERT zlog FROM @gs_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').\n\n\" 본 작업\nUPDATE sflight FROM @gs_flight.\nROLLBACK WORK.",""]
 );
 
 Object.assign(DETAIL, {
@@ -49,12 +49,18 @@ Object.assign(DETAIL, {
   ]
 },
 "격리 수준 (Isolation Level)": {
-  g: [["수준", [
-    ["Uncommitted read", "공유 잠금 없이 읽어요. 다른 LUW의 커밋 전 데이터(dirty read)도 보여요", "HANA·Oracle 외 DB의 기본"],
-    ["Committed read", "공유 잠금을 걸고 읽어서 커밋된 데이터만 봐요. 배타 잠금이 있으면 기다려요", "SET_ISOLATION_LEVEL, DB_SET_ISOLATION_LEVEL"],
-    ["SAP HANA, Oracle", "공유 잠금은 안 걸고(uncommitted처럼), 데이터는 마지막 커밋 상태를 읽어요(committed처럼). 바꿀 수 없어요", ""]
-  ], ["수준", "동작", "비고"]]],
-  n: ["committed read로 바꾸면 다음 DB 커밋·롤백까지 유지되고 그 뒤 기본값으로 돌아가요.", "SELECT가 커밋된 데이터만 보는지는 지금 격리 수준이 정해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["수준", [
+      ["Uncommitted read", "공유 잠금 없이 읽어요. 다른 LUW의 커밋 전 데이터(dirty read)도 보여요", "HANA·Oracle 외 DB의 기본"],
+      ["Committed read", "공유 잠금을 걸고 읽어서 커밋된 데이터만 봐요. 배타 잠금이 있으면 기다려요", "SET_ISOLATION_LEVEL, DB_SET_ISOLATION_LEVEL"],
+      ["SAP HANA, Oracle", "공유 잠금은 안 걸고(uncommitted처럼), 데이터는 마지막 커밋 상태를 읽어요(committed처럼). 바꿀 수 없어요", ""]
+    ], ["수준", "동작", "비고"]]
+  ],
+  n: [
+    "committed read로 바꾸면 다음 DB 커밋·롤백까지 유지되고 그 뒤 기본값으로 돌아가요.",
+    "SELECT가 커밋된 데이터만 보는지는 지금 격리 수준이 정해요."
+  ]
 },
 "SAP LUW": {
   lvl: "기본", pre: ["COMMIT WORK", "ROLLBACK WORK"],
@@ -78,6 +84,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CALL FUNCTION ... IN UPDATE TASK": {
+  lvl: "심화", pre: [],
   g: [
     ["옵션", [
       ["EXPORTING p1 = a1 ...", "업데이트 함수 모듈의 입력 파라미터에 값 넘기기 (등록할 때 값이 저장돼요)", ""],
@@ -101,12 +108,15 @@ Object.assign(DETAIL, {
   ]
 },
 "PERFORM ... ON COMMIT / ON ROLLBACK": {
-  g: [["옵션과 규칙", [
-    ["ON COMMIT [LEVEL idx]", "COMMIT WORK 때 실행. idx(i) 오름차순, 같으면 등록 순서. 기본 0", "PERFORM f ON COMMIT LEVEL 10."],
-    ["ON ROLLBACK", "ROLLBACK WORK 때 실행", ""],
-    ["여러 번 등록", "한 번만 실행돼요", ""],
-    ["업데이트 함수 모듈 안에서 등록", "그 업데이트가 끝날 때 실행 (서브루틴은 그 함수 그룹에 있어야 해요)", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션과 규칙", [
+      ["ON COMMIT [LEVEL idx]", "COMMIT WORK 때 실행. idx(i) 오름차순, 같으면 등록 순서. 기본 0", "PERFORM f ON COMMIT LEVEL 10."],
+      ["ON ROLLBACK", "ROLLBACK WORK 때 실행", ""],
+      ["여러 번 등록", "한 번만 실행돼요", ""],
+      ["업데이트 함수 모듈 안에서 등록", "그 업데이트가 끝날 때 실행 (서브루틴은 그 함수 그룹에 있어야 해요)", ""]
+    ]]
+  ],
   n: [
     "실행 중인 서브루틴 안에서는 PERFORM ... ON COMMIT/ROLLBACK, COMMIT WORK, ROLLBACK WORK를 쓸 수 없어요(error_message로 잡는 A 메시지도 금지). 명시적 DB 커밋·롤백은 돼요.",
     "실행 중에 IN UPDATE TASK로 등록하면 지금 SAP LUW에 들어가요.",
@@ -115,19 +125,28 @@ Object.assign(DETAIL, {
   ]
 },
 "업데이트 중 금지 문장과 권한 검사": {
-  src: ["abenauthority_during_update.htm"],
-  g: [["금지 문장과 오류", [
-    ["COMMIT WORK, ROLLBACK WORK, COMMIT|ROLLBACK CONNECTION (표준 DB)", "COMMIT_IN_POSTING / ROLLBACK_IN_POSTING", ""],
-    ["CALL DIALOG, CALL SCREEN, CALL SELECTION-SCREEN, CALL TRANSACTION, SUBMIT", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["LEAVE LIST-PROCESSING, LEAVE PROGRAM, LEAVE SCREEN, LEAVE TO LIST-PROCESSING, LEAVE TO TRANSACTION, SET SCREEN", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["Native SQL COMMIT WORK, ROLLBACK WORK", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["error_message로 잡은 A 메시지", "MESSAGE_ROLLBACK_IN_POSTING", ""],
-    ["접근 제어가 켜진 CDS 엔티티 SELECT", "SYSTEM_UPDATE_TASK_ILL_STMT (WITH PRIVILEGED ACCESS로 피해요)", ""]
-  ], ["문장", "런타임 오류", "비고"]]],
-  n: ["I, W, E, A 메시지는 암묵적 롤백을 일으키지만 호환성 때문에 바로 오류가 나지는 않아요(업데이트의 메시지 규칙을 따라요).", "업데이트 중 sRFC·aRFC는 DB 커밋을 일으키지 않아서 쓸 수 있어요.", "AUTHORITY-CHECK는 업데이트 중 늘 sy-subrc = 0이에요. 권한 검사는 등록하기 전에 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["금지 문장과 오류", [
+      ["COMMIT WORK, ROLLBACK WORK, COMMIT|ROLLBACK CONNECTION (표준 DB)", "COMMIT_IN_POSTING / ROLLBACK_IN_POSTING", ""],
+      ["CALL DIALOG, CALL SCREEN, CALL SELECTION-SCREEN, CALL TRANSACTION, SUBMIT", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["LEAVE LIST-PROCESSING, LEAVE PROGRAM, LEAVE SCREEN, LEAVE TO LIST-PROCESSING, LEAVE TO TRANSACTION, SET SCREEN", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["Native SQL COMMIT WORK, ROLLBACK WORK", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["error_message로 잡은 A 메시지", "MESSAGE_ROLLBACK_IN_POSTING", ""],
+      ["접근 제어가 켜진 CDS 엔티티 SELECT", "SYSTEM_UPDATE_TASK_ILL_STMT (WITH PRIVILEGED ACCESS로 피해요)", ""]
+    ], ["문장", "런타임 오류", "비고"]]
+  ],
+  n: [
+    "I, W, E, A 메시지는 암묵적 롤백을 일으키지만 호환성 때문에 바로 오류가 나지는 않아요(업데이트의 메시지 규칙을 따라요).",
+    "업데이트 중 sRFC·aRFC는 DB 커밋을 일으키지 않아서 쓸 수 있어요.",
+    "AUTHORITY-CHECK는 업데이트 중 늘 sy-subrc = 0이에요. 권한 검사는 등록하기 전에 해요."
+  ],
+  src: [
+    "abenauthority_during_update.htm"
+  ]
 },
 "Controlled SAP LUW (CL_ABAP_TX)": {
-  src: ["abaprap_cl_abap_tx.htm", "abapapi_classification.htm", "abapinvalid_stmts_in_tx.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["CL_ABAP_TX 메서드", [
       ["MODIFY( )", "modify 단계 켜기. 이후 SAVE로 바꿀 수 있어요", ""],
@@ -139,8 +158,7 @@ Object.assign(DETAIL, {
       ["표준 연결 DB 커밋", "modify: 허용 / save: 금지예요.", ""],
       ["보조 연결 DB 커밋 (로그 등)", "둘 다 허용", ""],
       ["sRFC, aRFC", "modify: 허용 / save: 금지예요.", ""],
-      ["PERFORM ON COMMIT/ROLLBACK", "가능하지만 save 단계에서만 쓰는 게 좋아요", ""],
-      ["tRFC, qRFC (IN BACKGROUND TASK)", "둘 다 금지 (Obsolete)", ""]
+      ["PERFORM ON COMMIT/ROLLBACK", "가능하지만 save 단계에서만 쓰는 게 좋아요", ""]
     ], ["동작", "허용", "비고"]],
     ["API 분류 (TYPES tx_contract의 성분 타입)", [
       ["IF_ABAP_TX_FUNCTIONAL", "순수 함수. SELECT만, 변경·잠금·권한 검사·커밋 금지예요.", ""],
@@ -150,8 +168,19 @@ Object.assign(DETAIL, {
       ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE", "바깥쪽(UI 등) 호출용, 전체 트랜잭션용", ""]
     ]]
   ],
-  n: ["RAP의 saver·handler 메서드에는 트랜잭션 계약이 이미 붙어 있어서 보통 직접 단계를 켤 필요가 없어요. RAP 이벤트 핸들러에서 DB를 바꾸려면 SAVE( )를 직접 켜요.", "위반은 기록되거나 런타임 오류가 돼요."],
-  chk: ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE의 정확한 허용 범위는 원문 표에서 확인해요."]
+  n: [
+    "RAP의 saver·handler 메서드에는 트랜잭션 계약이 이미 붙어 있어서 보통 직접 단계를 켤 필요가 없어요. RAP 이벤트 핸들러에서 DB를 바꾸려면 SAVE( )를 직접 켜요.",
+    "위반은 기록되거나 런타임 오류가 돼요.",
+    "나머지 옵션과 주의는 [[Controlled SAP LUW (CL_ABAP_TX), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE의 정확한 허용 범위는 원문 표에서 확인해요."
+  ],
+  src: [
+    "abaprap_cl_abap_tx.htm",
+    "abapapi_classification.htm",
+    "abapinvalid_stmts_in_tx.htm"
+  ]
 },
 "DB 잠금 (Database Lock)": {
   lvl: "기본", pre: [],
@@ -191,7 +220,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DB 연결 (Database Connections)": {
-  src: ["abendb_connections_types.htm", "abendb_connections_mngmnt.htm", "abendb_connections_using.htm", "abendb_connections_trans.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["연결 종류", [
       ["표준 연결 (DEFAULT)", "work process마다 하나. 닫을 수 없고 모든 내부 세션이 같이 써요. ABAP DB 스키마", "CONNECTION default"],
@@ -212,6 +241,16 @@ Object.assign(DETAIL, {
       ["COMMIT WORK, ROLLBACK WORK, 암묵적 커밋·롤백", "모든 활성 연결", ""]
     ]]
   ],
-  n: ["ABAP SQL이 쓰는 연결 이름에는 소문자가 없어야 해요.", "보조 연결로도 ABAP SQL은 지금 시스템 Dictionary에 정의된 테이블만 읽어요.", "로그·번호 범위처럼 본 작업과 따로 커밋해야 하는 데이터는 서비스 연결이나 보조 연결로 써요."]
+  n: [
+    "ABAP SQL이 쓰는 연결 이름에는 소문자가 없어야 해요.",
+    "보조 연결로도 ABAP SQL은 지금 시스템 Dictionary에 정의된 테이블만 읽어요.",
+    "로그·번호 범위처럼 본 작업과 따로 커밋해야 하는 데이터는 서비스 연결이나 보조 연결로 써요."
+  ],
+  src: [
+    "abendb_connections_types.htm",
+    "abendb_connections_mngmnt.htm",
+    "abendb_connections_using.htm",
+    "abendb_connections_trans.htm"
+  ]
 }
 });

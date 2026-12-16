@@ -13,24 +13,27 @@ D.push(
 
 Object.assign(DETAIL, {
 "AMDP (ABAP Managed Database Procedures)": {
-  src: ["abenamdp_classes.htm", "abenamdp_methods.htm", "abenamdp_inheritance.htm", "abenamdp_calls.htm", "abenamdp_badis.htm"],
-  p: [
-    "AMDP 클래스는 태그 인터페이스 IF_AMDP_MARKER_HDB를 구현한 전역 클래스예요. 일반 메서드와 AMDP 메서드를 같이 가질 수 있어요. 편집은 ADT(Eclipse)에서만 돼요.",
-    "AMDP 메서드는 두 종류예요. RETURNING이 없으면 [[AMDP 프로시저 구현 (procedure)]], 있으면 [[AMDP 함수 구현 (테이블 함수, 스칼라 함수)]]이에요. 구현할 때 [[METHOD ... BY DATABASE PROCEDURE / FUNCTION]]으로 표시해요. 생성자는 AMDP 메서드가 될 수 없어요.",
-    "처음 호출할 때 ABAP 런타임이 DB에 프로시저·함수를 만들거나 고쳐요. 실행은 DB에서 하고, 파라미터는 Native SQL 인터페이스로 넘어가요. 지금 시스템의 표준 DB가 그 DB 종류가 아니면 런타임 오류예요.",
-    "상속: 인터페이스 메서드나 재정의한 메서드도 AMDP 메서드로 구현할 수 있어요. 상위 클래스나 인터페이스에 태그 인터페이스가 있으면 하위 클래스에도 적용돼요.",
-    "AMDP BAdI: 필터가 없고 대체(fallback) 구현 클래스가 꼭 있는 BAdI예요. 모든 메서드가 AMDP 프로시저이고 GET BADI, CALL BADI로 불러요. 다른 AMDP 메서드에서는 BAdI 구현 클래스 이름으로 USING에 적고 불러요."
+  lvl: "심화", pre: ["METHOD ... BY DATABASE PROCEDURE / FUNCTION"],
+  p: ["AMDP 클래스는 태그 인터페이스 IF_AMDP_MARKER_HDB를 구현한 전역 클래스예요. 일반 메서드와 AMDP 메서드를 같이 가질 수 있어요. 편집은 ADT(Eclipse)에서만 돼요.", "AMDP 메서드는 두 종류예요. RETURNING이 없으면 [[AMDP 프로시저 구현 (procedure)]], 있으면 [[AMDP 함수 구현 (테이블 함수, 스칼라 함수)]]이에요. 구현할 때 [[METHOD ... BY DATABASE PROCEDURE / FUNCTION]]으로 표시해요. 생성자는 AMDP 메서드가 될 수 없어요.", "처음 호출할 때 ABAP 런타임이 DB에 프로시저·함수를 만들거나 고쳐요. 실행은 DB에서 하고, 파라미터는 Native SQL 인터페이스로 넘어가요. 지금 시스템의 표준 DB가 그 DB 종류가 아니면 런타임 오류예요.", "상속: 인터페이스 메서드나 재정의한 메서드도 AMDP 메서드로 구현할 수 있어요. 상위 클래스나 인터페이스에 태그 인터페이스가 있으면 하위 클래스에도 적용돼요.", "AMDP BAdI: 필터가 없고 대체(fallback) 구현 클래스가 꼭 있는 BAdI예요. 모든 메서드가 AMDP 프로시저이고 GET BADI, CALL BADI로 불러요. 다른 AMDP 메서드에서는 BAdI 구현 클래스 이름으로 USING에 적고 불러요."],
+  g: [
+    ["호출 방법", [
+      ["AMDP 프로시저", "일반 메서드처럼 호출", "lo->get_carr( ... )"],
+      ["AMDP 스칼라 함수", "함수형 메서드처럼 호출", "DATA(v) = lcl=>f( ... )"],
+      ["AMDP 테이블 함수 (CDS 테이블 함수)", "CDS 테이블 함수를 ABAP SQL로 SELECT", "SELECT * FROM demo_cds_tabfunc( ... )"],
+      ["다른 AMDP 메서드에서", "USING에 적고 SQLScript로 호출", "CALL \"ZCL_FLIGHT_AMDP=>GET_CARR\"( ... );"]
+    ]]
   ],
-  g: [["호출 방법", [
-    ["AMDP 프로시저", "일반 메서드처럼 호출", "lo->get_carr( ... )"],
-    ["AMDP 스칼라 함수", "함수형 메서드처럼 호출", "DATA(v) = lcl=>f( ... )"],
-    ["AMDP 테이블 함수 (CDS 테이블 함수)", "CDS 테이블 함수를 ABAP SQL로 SELECT", "SELECT * FROM demo_cds_tabfunc( ... )"],
-    ["다른 AMDP 메서드에서", "USING에 적고 SQLScript로 호출", "CALL \"ZCL_FLIGHT_AMDP=>GET_CARR\"( ... );"]
-  ]]],
   n: [
     "AMDP는 ABAP SQL로 할 수 없는 HANA 기능이 필요할 때 써요. 먼저 ABAP SQL과 CDS로 해결할 수 있는지 봐요.",
     "지금 DB가 AMDP를 지원하는지는 CL_ABAP_DBFEATURES의 CALL_AMDP_METHOD로 확인해요.",
     "옛 DB 프로시저 프록시와 CALL DATABASE PROCEDURE를 대신하는 기술이에요."
+  ],
+  src: [
+    "abenamdp_classes.htm",
+    "abenamdp_methods.htm",
+    "abenamdp_inheritance.htm",
+    "abenamdp_calls.htm",
+    "abenamdp_badis.htm"
   ]
 },
 "METHOD ... BY DATABASE PROCEDURE / FUNCTION": {
@@ -67,19 +70,25 @@ Object.assign(DETAIL, {
   ]
 },
 "AMDP 프로시저 구현 (procedure)": {
-  g: [["파라미터 규칙", [
-    ["타입", "제네릭 금지. 기본 타입이나 구조 줄(평평한)의 테이블 타입만", ""],
-    ["열거형, DF16_SCL·DF34_SCL", "쓸 수 없어요", ""],
-    ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지예요.", "IMPORTING VALUE(iv_x)"],
-    ["RETURNING", "없어야 해요 (있으면 함수 구현)", ""],
-    ["예약 이름", "connection(DBCON_NAME 입력만), client(예약), endmethod(금지)", ""],
-    ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지예요.", ""],
-    ["call_hints", "TT_HINT 타입(CL_AMDP_CALL_HINT) 참조 입력 파라미터로 DB 힌트(route_to, workload_class) 전달", ""]
-  ]]],
-  n: ["AMDP 프로시저 구현은 선언부에서는 일반 메서드와 같아요(정적·인스턴스, 아무 가시성). 구현의 BY DATABASE PROCEDURE로만 구별돼요.", "힌트 파라미터 이름이 틀리면 AMDP_CALL_HINT_ILL_PARAM 예외예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터 규칙", [
+      ["타입", "제네릭 금지. 기본 타입이나 구조 줄(평평한)의 테이블 타입만", ""],
+      ["열거형, DF16_SCL·DF34_SCL", "쓸 수 없어요", ""],
+      ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지예요.", "IMPORTING VALUE(iv_x)"],
+      ["RETURNING", "없어야 해요 (있으면 함수 구현)", ""],
+      ["예약 이름", "connection(DBCON_NAME 입력만), client(예약), endmethod(금지)", ""],
+      ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지예요.", ""]
+    ]]
+  ],
+  n: [
+    "AMDP 프로시저 구현은 선언부에서는 일반 메서드와 같아요(정적·인스턴스, 아무 가시성). 구현의 BY DATABASE PROCEDURE로만 구별돼요.",
+    "힌트 파라미터 이름이 틀리면 AMDP_CALL_HINT_ILL_PARAM 예외예요.",
+    "나머지 옵션과 주의는 [[AMDP 프로시저 구현 (procedure), 세부]]에 모아 뒀어요."
+  ]
 },
 "AMDP 함수 구현 (테이블 함수, 스칼라 함수)": {
-  src: ["abapclass-methods_for_tabfunc.htm", "abapclass-methods_for_scalfunc.htm", "abapclass-methods_for_ddl_object.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["종류", [
       ["AMDP 테이블 함수 (AMDP 메서드용)", "RETURNING이 평평한 구조 줄의 테이블. 입력 파라미터만, connection 금지, RAISING 금지. 다른 AMDP 메서드에서만 써요", ""],
@@ -93,15 +102,23 @@ Object.assign(DETAIL, {
     "FOR TABLE FUNCTION: CDS 테이블 함수의 입력 파라미터가 메서드의 필수 입력 파라미터가 되고, 요소들이 result라는 표준 테이블(빈 키) 반환값이 돼요. CDS 쪽에는 IMPLEMENTED BY METHOD로 이 메서드를 적어요.",
     "FOR SCALAR FUNCTION: CDS 스칼라 함수 구현 참조(타입 SQL)의 AMDP Reference에 클래스와 메서드를 적어요. 지금은 클라이언트 처리가 없어서 클라이언트 무관 객체만 읽을 수 있어요.",
     "함수 구현은 OPTIONS READ-ONLY가 꼭 있어야 해요."
+  ],
+  src: [
+    "abapclass-methods_for_tabfunc.htm",
+    "abapclass-methods_for_scalfunc.htm",
+    "abapclass-methods_for_ddl_object.htm"
   ]
 },
 "AMDP OPTIONS (READ-ONLY, CDS SESSION CLIENT)": {
-  g: [["옵션", [
-    ["READ-ONLY", "본문에서 읽기만 돼요. READ-ONLY인 다른 AMDP 메서드만 부를 수 있어요", ""],
-    ["CDS SESSION CLIENT clnt", "ABAP에서 부를 때 세션 변수 CDS_CLIENT($session.client)를 입력 파라미터 clnt 값으로 설정", "CDS SESSION CLIENT iv_client"],
-    ["CDS SESSION CLIENT CURRENT", "CDS_CLIENT를 sy-mandt(로그온 클라이언트)로", ""],
-    ["CLIENT INDEPENDENT", "클라이언트 무관 구현. USING에 클라이언트 무관 객체만", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["READ-ONLY", "본문에서 읽기만 돼요. READ-ONLY인 다른 AMDP 메서드만 부를 수 있어요", ""],
+      ["CDS SESSION CLIENT clnt", "ABAP에서 부를 때 세션 변수 CDS_CLIENT($session.client)를 입력 파라미터 clnt 값으로 설정", "CDS SESSION CLIENT iv_client"],
+      ["CDS SESSION CLIENT CURRENT", "CDS_CLIENT를 sy-mandt(로그온 클라이언트)로", ""],
+      ["CLIENT INDEPENDENT", "클라이언트 무관 구현. USING에 클라이언트 무관 객체만", ""]
+    ]]
+  ],
   n: [
     "태그 인터페이스가 있는 전역 클래스·인터페이스에서만 써요. 로컬 클래스, 생성자, 이벤트 핸들러, REDEFINITION, FOR TABLE/SCALAR FUNCTION 메서드에는 못 써요.",
     "AMDP OPTIONS를 썼는데 일반 ABAP으로 구현하면 옵션은 무시되지만 파라미터 제한은 그대로예요.",
@@ -109,15 +126,25 @@ Object.assign(DETAIL, {
   ]
 },
 "AMDP 매크로 ($ABAP.type, $ABAP.schema)": {
-  src: ["abenamdp_abap_types.htm", "abenamdp_logical_db_schemas.htm"],
-  g: [["매크로", [
-    ["\"$ABAP.type( [name =] abap_type )\"", "ABAP 기본·TYPES·Dictionary 기본 타입을 HANA 타입으로 바꿔요", "\"$ABAP.type( int8 )\" → BIGINT"],
-    ["\"$ABAP.schema( [name =] s [quote = SINGLE|DOUBLE] )\"", "논리 스키마를 실제 스키마 이름으로. :abap_db_schema에 매핑되면 스키마 부분을 지워요", ""]
-  ]]],
-  n: ["매크로는 큰따옴표 안에 써요. $ABAP은 대소문자를 구분하고 매크로 이름은 구분하지 않아요.", "이 두 개 말고 다른 매크로는 없고, 직접 만들 수도 없어요.", "$ABAP.schema를 쓰면 메서드에 USING SCHEMA ... OBJECTS ...를 꼭 적어요. 논리 스키마 설명은 [[SAP HANA 논리 스키마 (Logical Schema)]]를 봐요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["매크로", [
+      ["\"$ABAP.type( [name =] abap_type )\"", "ABAP 기본·TYPES·Dictionary 기본 타입을 HANA 타입으로 바꿔요", "\"$ABAP.type( int8 )\" → BIGINT"],
+      ["\"$ABAP.schema( [name =] s [quote = SINGLE|DOUBLE] )\"", "논리 스키마를 실제 스키마 이름으로. :abap_db_schema에 매핑되면 스키마 부분을 지워요", ""]
+    ]]
+  ],
+  n: [
+    "매크로는 큰따옴표 안에 써요. $ABAP은 대소문자를 구분하고 매크로 이름은 구분하지 않아요.",
+    "이 두 개 말고 다른 매크로는 없고, 직접 만들 수도 없어요.",
+    "$ABAP.schema를 쓰면 메서드에 USING SCHEMA ... OBJECTS ...를 꼭 적어요. 논리 스키마 설명은 [[SAP HANA 논리 스키마 (Logical Schema)]]를 봐요."
+  ],
+  src: [
+    "abenamdp_abap_types.htm",
+    "abenamdp_logical_db_schemas.htm"
+  ]
 },
 "AMDP: 클라이언트 처리와 DB 연결": {
-  src: ["abenamdp_db_connections.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["클라이언트", [
       ["입력 파라미터로 받기", "권장. WHERE mandt = :iv_client", ""],
@@ -131,15 +158,27 @@ Object.assign(DETAIL, {
       ["다른 이름", "예외", ""]
     ]]
   ],
-  n: ["세션 변수로 클라이언트를 읽는 방법은 ABAP에서만 부르고 그 클라이언트 데이터만 읽는다는 보장이 있을 때만 써요.", "AMDP는 늘 표준 DB에서 실행돼요. 다른 DB의 프로시저는 ADBC나 CALL DATABASE PROCEDURE로 불러요.", "connection 파라미터는 프로시저 구현에만 있어요(테이블 함수는 안 돼요)."]
+  n: [
+    "세션 변수로 클라이언트를 읽는 방법은 ABAP에서만 부르고 그 클라이언트 데이터만 읽는다는 보장이 있을 때만 써요.",
+    "AMDP는 늘 표준 DB에서 실행돼요. 다른 DB의 프로시저는 ADBC나 CALL DATABASE PROCEDURE로 불러요.",
+    "connection 파라미터는 프로시저 구현에만 있어요(테이블 함수는 안 돼요)."
+  ],
+  src: [
+    "abenamdp_db_connections.htm"
+  ]
 },
 "AMDP 예외 클래스 (CX_AMDP_...)": {
-  g: [["계층 (CX_AMDP_ERROR 아래)", [
-    ["CX_AMDP_VERSION_ERROR", "버전 불일치 (CX_AMDP_VERSION_MISMATCH)", ""],
-    ["CX_AMDP_CREATION_ERROR", "DB 프로시저 생성 실패 (..._GENERATE_FAILED, ..._CREATE_FAILED, CX_AMDP_NATIVE_DBCALL_FAILED, CX_AMDP_WRONG_DBSYS)", ""],
-    ["CX_AMDP_EXECUTION_ERROR", "실행 실패 (CX_AMDP_EXECUTION_FAILED, CX_AMDP_IMPORT_TABLE_ERROR, CX_AMDP_RESULT_TABLE_ERROR)", ""],
-    ["CX_AMDP_CONNECTION_ERROR", "연결 오류 (CX_AMDP_NO_CONNECTION, ..._NO_CONNECTION_FOR_CALL, CX_AMDP_WRONG_CONNECTION)", ""]
-  ], ["클래스", "뜻", "예"]]],
-  n: ["RAISING에 적지 않은 AMDP 예외는 잡을 수 없어요(런타임 오류)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["계층 (CX_AMDP_ERROR 아래)", [
+      ["CX_AMDP_VERSION_ERROR", "버전 불일치 (CX_AMDP_VERSION_MISMATCH)", ""],
+      ["CX_AMDP_CREATION_ERROR", "DB 프로시저 생성 실패 (..._GENERATE_FAILED, ..._CREATE_FAILED, CX_AMDP_NATIVE_DBCALL_FAILED, CX_AMDP_WRONG_DBSYS)", ""],
+      ["CX_AMDP_EXECUTION_ERROR", "실행 실패 (CX_AMDP_EXECUTION_FAILED, CX_AMDP_IMPORT_TABLE_ERROR, CX_AMDP_RESULT_TABLE_ERROR)", ""],
+      ["CX_AMDP_CONNECTION_ERROR", "연결 오류 (CX_AMDP_NO_CONNECTION, ..._NO_CONNECTION_FOR_CALL, CX_AMDP_WRONG_CONNECTION)", ""]
+    ], ["클래스", "뜻", "예"]]
+  ],
+  n: [
+    "RAISING에 적지 않은 AMDP 예외는 잡을 수 없어요(런타임 오류)."
+  ]
 }
 });

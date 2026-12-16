@@ -5080,7 +5080,29 @@ Object.assign(DETAIL, {
     "단일 사용 BAdI에 구현이 없으면 CX_BADI_NOT_IMPLEMENTED 예외가 나요."
   ]
 },
-"CALL METHOD, OLE": { g: [["옵션", [["CALL METHOD OF 객체 '메서드' [= 결과] [EXPORTING #1 = a ...].", "OLE 메서드를 불러요.", ""]]]], n: ["새 코드에서 엑셀은 ABAP2XLSX 같은 방식이나 CSV 다운로드를 더 많이 써요."] },
+"CALL METHOD, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CALL METHOD OF 객체 '메서드' [= 결과] [EXPORTING #1 = a ...].", "OLE 메서드를 불러요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["= rc", "반환값을 받아요. 메서드에 따라 길이 8 글자형이나 ole2_object(객체를 받을 때)예요.", "CALL METHOD OF lo_app 'Workbooks' = lo_wbs."],
+      ["EXPORTING p1 = f1 ...", "자동화 메서드의 입력 파라미터에 값을 줘요. 값의 타입은 메서드가 요구하는 대로예요.", "EXPORTING #1 = gv_file"],
+      ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+    "새 코드에서 엑셀은 ABAP2XLSX 같은 방식이나 CSV 다운로드를 더 많이 써요."
+  ]
+},
 "CALL TRANSFORMATION": {
   lvl: "기본", pre: [],
   g: [
@@ -5109,11 +5131,118 @@ Object.assign(DETAIL, {
     "abapcall_transformation_options.htm"
   ]
 },
-"CREATE OBJECT, OLE": { g: [["옵션", [["CREATE OBJECT 객체 '응용프로그램.클래스'.", "OLE 객체를 만들어요.", ""]]]], n: ["SAP GUI for Windows에서만 동작해요."] },
-"FREE OBJECT, OLE": { g: [["옵션", [["FREE OBJECT 객체.", "OLE 객체를 해제해요.", ""]]]], n: [] },
-"GET PROPERTY": { g: [["옵션", [["GET PROPERTY OF 객체 '속성' = 변수.", "OLE 속성 값을 읽어요.", ""]]]], n: [] },
-"RECEIVE": { g: [["옵션", [["RECEIVE RESULTS FROM FUNCTION '함수' IMPORTING ... TABLES ... EXCEPTIONS ...", "비동기 RFC 콜백 안에서 결과를 받아요.", ""]]]], n: [] },
-"SET PROPERTY, OLE": { g: [["옵션", [["SET PROPERTY OF 객체 '속성' = 값.", "OLE 속성 값을 바꿔요.", ""]]]], n: [] },
+"CREATE OBJECT, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CREATE OBJECT 객체 '응용프로그램.클래스'.", "OLE 객체를 만들어요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["NO FLUSH", "요청을 자동화 버퍼에 모아 두었다가 함수 모듈 FLUSH, FREE OBJECT, 또는 화면 바뀜 때 한꺼번에 프레젠테이션 쪽으로 보내요(비동기 실행). 없으면 자동화 명령이 아닌 다음 ABAP 문장에서 바로 보내요.", "CREATE OBJECT lo_app 'Excel.Application' NO FLUSH."],
+      ["QUEUE-ONLY", "flush 때 CALL METHOD의 반환값을 rc에 쓰지 않아요. 이때 버퍼에는 QUEUE-ONLY를 붙인 CREATE OBJECT, CALL METHOD, GET PROPERTY만 있을 수 있어요.", ""],
+      ["ole 타입", "정확히 타입 그룹 OLE2의 ole2_object여야 해요. 그걸 참조해 만든 다른 타입은 안 돼요.", "DATA lo_app TYPE ole2_object."]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+    "SAP GUI for Windows에서만 동작해요.",
+    "ABAP OLE 자동화 명령 묶음은 CREATE OBJECT, CALL METHOD, GET PROPERTY, SET PROPERTY, FREE OBJECT예요(ABAP Objects의 같은 이름 문장과 다른 것). Windows 자동화 객체만 지원하고, 쓸 수 있는 클래스는 SOLE로 관리하는 테이블 TOLE에 있어요.",
+    "명령은 바로 가지 않고 자동화 큐에 모였다가 flush 때 SAP GUI로 넘어가요. 디버거에서는 넘어간 뒤에야 각 명령의 결과를 볼 수 있어요.",
+    "나머지 옵션과 주의는 [[CREATE OBJECT, OLE, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenole2.htm"
+  ]
+},
+"FREE OBJECT, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["FREE OBJECT 객체.", "OLE 객체를 해제해요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["FREE OBJECT ole [NO FLUSH]", "AS 인스턴스 쪽 객체 메모리를 풀어요. 객체는 자동화 서버에 남지만 ABAP에서는 더 못 써요. FREE OBJECT가 넘어갈 때 NO FLUSH로 모은 큐 전체가 함께 넘어가요.", "FREE OBJECT lo_app."],
+      ["sy-subrc", "0 성공, 1 SAP GUI 통신 오류, 2 SAP GUI 함수 호출 오류", ""]
+    ], ["옵션", "하는 일", "예"]]
+  ],
+  n: [
+
+  ]
+},
+"GET PROPERTY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET PROPERTY OF 객체 '속성' = 변수.", "OLE 속성 값을 읽어요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["GET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop 값을 dobj에 넣어요. dobj 타입은 속성에 맞춰요(예: Excel Visible은 i).", "GET PROPERTY OF lo_app 'Visible' = gv_vis."],
+      ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
+      ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+
+  ]
+},
+"RECEIVE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RECEIVE RESULTS FROM FUNCTION '함수' IMPORTING ... TABLES ... EXCEPTIONS ...", "비동기 RFC 콜백 안에서 결과를 받아요.", ""]
+    ]],
+    ["추가 문법·파라미터 (묶음 6 보충)", [
+      ["KEEPING TASK", "aRFC 연결과 RFC 세션을 남겨요. 같은 작업 ID로 다시 부르면 같은 함수 그룹 전역 데이터를 써요. DESTINATION은 다시 써도 되고 안 써도 되지만, DESTINATION IN GROUP은 다시 쓸 수 없어요.", "RECEIVE RESULTS FROM FUNCTION 'Z_F' KEEPING TASK ..."],
+      ["IMPORTING / TABLES / CHANGING", "원격 함수의 결과를 콜백의 실제 파라미터로 받아요. CHANGING·TABLES도 여기서는 받기만 해요.", ""],
+      ["EXCEPTIONS ... system_failure [MESSAGE m], communication_failure [MESSAGE m], OTHERS", "원격 함수의 클래식 예외와 RFC 예외를 받아요. 예외가 없으면 sy-subrc = 0이에요.", ""]
+    ], ["옵션", "하는 일", "예"]]
+  ],
+  n: [
+    "RECEIVE는 [[CALL FUNCTION STARTING NEW TASK]]의 콜백(CALLING meth / PERFORMING subr ON END OF TASK) 안에서 써요. 콜백에 RECEIVE가 없으면 KEEPING TASK를 쓴 것처럼 연결이 남아요. 프로그래밍 오류로 봐요.",
+    "RECEIVE를 실행하기 전에 데이터를 받으려고 Work Process가 바뀌어요. 그래서 업데이트 중이 아니면 DB 커밋이 일어나요.",
+    "KEEPING TASK는 그 RFC 세션이 다음 호출에 꼭 필요할 때만 써요.",
+    "CALL FUNCTION과 RECEIVE의 EXCEPTIONS는 지금 따로 동작하지만, 앞으로 클래스 기반 예외가 들어오면 바뀌어요. 두 곳에서 똑같이 쓰는 것이 좋아요."
+  ],
+  src: [
+    "abapreceive_para.htm"
+  ]
+},
+"SET PROPERTY, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET PROPERTY OF 객체 '속성' = 값.", "OLE 속성 값을 바꿔요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["SET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop을 dobj 값으로 바꿔요.", "SET PROPERTY OF lo_app 'Visible' = 1."],
+      ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
+      ["NO FLUSH", "CREATE OBJECT, OLE와 같아요. QUEUE-ONLY는 없어요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+
+  ]
+},
 "AUTHORITY-CHECK": {
   lvl: "기본", pre: [],
   g: [
@@ -12992,7 +13121,7 @@ Object.assign(DETAIL, {
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (6) 프로그램·프로시저 호출과 빠져나가기 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["실행 프로그램 흐름 (SUBMIT 뒤)","abenreporting_process.htm","call",0,"SUBMIT으로 실행 프로그램을 부르면 새 내부 세션에 프로그램을 올리고, 정해진 순서대로 이벤트를 일으켜요. LOAD-OF-PROGRAM → 기본값 → INITIALIZATION → 셀렉션 화면 → START-OF-SELECTION → (GET) → END-OF-SELECTION → 기본 리스트 순서예요.","REPORT zflight_list.\nPARAMETERS p_carr TYPE s_carr_id DEFAULT 'LH'.\n\nINITIALIZATION.\n  \" 셀렉션 화면 전에 한 번\nSTART-OF-SELECTION.\n  SELECT * FROM sflight WHERE carrid = @p_carr INTO TABLE @DATA(lt).\nEND-OF-SELECTION.\n  cl_demo_output=>display( lt ).",""],
+["실행 프로그램 흐름 (SUBMIT 뒤)","abenreporting_process.htm","call",0,"SUBMIT으로 실행 프로그램을 부르면 새 내부 세션에 프로그램을 올리고, 정해진 순서대로 이벤트를 일으켜요. LOAD-OF-PROGRAM → 기본값 → INITIALIZATION → 셀렉션 화면 → START-OF-SELECTION → (GET) → END-OF-SELECTION → 기본 리스트 순서예요.","REPORT zflight_list.\nPARAMETERS pa_carr TYPE s_carr_id DEFAULT 'LH'.\n\nINITIALIZATION.\n  \" 셀렉션 화면 전에 한 번\nSTART-OF-SELECTION.\n  SELECT * FROM sflight WHERE carrid = @pa_carr INTO TABLE @DATA(lt).\nEND-OF-SELECTION.\n  cl_demo_output=>display( lt ).",""],
 ["SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)","abapsubmit_interface.htm","call",0,"SUBMIT으로 부르는 프로그램의 셀렉션 화면에 값을 넣는 추가 문법이에요. 변형(variant), 셀렉션 테이블(rspar), 개별 WITH, 동적 선택(FREE SELECTIONS)으로 넣고, 어느 화면을 쓸지·보여 줄지도 정해요.","DATA lr_carr TYPE RANGE OF s_carr_id.\nlr_carr = VALUE #( ( sign = 'I' option = 'EQ' low = 'LH' )\n                   ( sign = 'I' option = 'EQ' low = 'AA' ) ).\n\nSUBMIT zflight_list\n  WITH pa_date = sy-datum\n  WITH so_carr IN lr_carr\n  VIA SELECTION-SCREEN\n  AND RETURN.",""],
 ["SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)","abapsubmit_list_options.htm","call",0,"불린 프로그램의 기본 리스트를 화면 대신 ABAP 메모리에 저장하거나(EXPORTING LIST TO MEMORY) 스풀로 보내요(TO SAP-SPOOL). 리스트 폭·페이지 길이도 정할 수 있어요.","SUBMIT zflight_list\n  WITH p_carr = 'LH'\n  EXPORTING LIST TO MEMORY\n  AND RETURN.\n\nDATA lt_list TYPE STANDARD TABLE OF abaplist WITH EMPTY KEY.\nCALL FUNCTION 'LIST_FROM_MEMORY'\n  TABLES    listobject = lt_list\n  EXCEPTIONS not_found = 1 OTHERS = 2.",""],
 ["SUBMIT, VIA JOB (백그라운드 잡)","abapsubmit_via_job.htm","call",0,"불린 프로그램을 바로 실행하지 않고 백그라운드 잡의 한 단계로 예약해요. 잡 번호는 JOB_OPEN으로 받고, 다 넣은 뒤 JOB_CLOSE로 잡을 닫아 시작해요. AND RETURN과 같이 써야 해요.","DATA lv_jobcount TYPE tbtcjob-jobcount.\nCALL FUNCTION 'JOB_OPEN'\n  EXPORTING jobname  = 'ZFLIGHT_JOB'\n  IMPORTING jobcount = lv_jobcount.\n\nSUBMIT zflight_list WITH p_carr = 'LH'\n  VIA JOB 'ZFLIGHT_JOB' NUMBER lv_jobcount\n  AND RETURN.\n\nCALL FUNCTION 'JOB_CLOSE'\n  EXPORTING jobname   = 'ZFLIGHT_JOB'\n            jobcount  = lv_jobcount\n            strtimmed = abap_true.",""],
@@ -13008,24 +13137,28 @@ D.push(
 
 Object.assign(DETAIL, {
 "실행 프로그램 흐름 (SUBMIT 뒤)": {
-  src: ["abenabap_execution.htm", "abenabap_program_call.htm", "abenabap_submit_report.htm", "abencall_event_blocks.htm"],
+  lvl: "심화", pre: ["SUBMIT", "CALL TRANSACTION", "LEAVE TO TRANSACTION"],
   order: "LOAD-OF-PROGRAM → PARAMETERS·SELECT-OPTIONS 기본값 → INITIALIZATION → 셀렉션 화면(AT SELECTION-SCREEN ...) → START-OF-SELECTION → GET(논리 DB) → END-OF-SELECTION → 기본 리스트",
-  p: [
-    "프로그램을 부르는 방법은 두 가지예요. 실행 프로그램은 [[SUBMIT]]으로, 트랜잭션 코드는 [[CALL TRANSACTION]]이나 [[LEAVE TO TRANSACTION]]으로 불러요. 둘 다 새 내부 세션에서 실행돼요.",
-    "셀렉션 화면에 입력 필드나 버튼이 하나라도 있으면 화면 처리를 끝까지 해요. SUBMIT의 selscreen_options 값은 INITIALIZATION과 AT SELECTION-SCREEN OUTPUT 사이에 들어가요.",
-    "기본 리스트가 비어 있으면 그대로 끝나고, 스풀 리스트면 스풀로 보내고 끝나요. EXPORTING LIST TO MEMORY면 ABAP 메모리에 저장하고 끝나요. 그 밖에는 화면 리스트로 보여 주고, 사용자가 리스트를 닫으면 끝나요.",
-    "셀렉션 화면을 보여 줬다면 기본 리스트를 닫은 뒤 프로그램을 다시 불러요. 그래서 사용자는 다시 셀렉션 화면을 보게 돼요.",
-    "이벤트 블록을 프로그램에서 직접 일으키는 방법은 SET USER-COMMAND(클래식 리스트)와 PUT(논리 DB)뿐이고, 둘 다 사실상 옛 문법이에요."
+  p: ["프로그램을 부르는 방법은 두 가지예요. 실행 프로그램은 [[SUBMIT]]으로, 트랜잭션 코드는 [[CALL TRANSACTION]]이나 [[LEAVE TO TRANSACTION]]으로 불러요. 둘 다 새 내부 세션에서 실행돼요.", "셀렉션 화면에 입력 필드나 버튼이 하나라도 있으면 화면 처리를 끝까지 해요. SUBMIT의 selscreen_options 값은 INITIALIZATION과 AT SELECTION-SCREEN OUTPUT 사이에 들어가요.", "기본 리스트가 비어 있으면 그대로 끝나고, 스풀 리스트면 스풀로 보내고 끝나요. EXPORTING LIST TO MEMORY면 ABAP 메모리에 저장하고 끝나요. 그 밖에는 화면 리스트로 보여 주고, 사용자가 리스트를 닫으면 끝나요.", "셀렉션 화면을 보여 줬다면 기본 리스트를 닫은 뒤 프로그램을 다시 불러요. 그래서 사용자는 다시 셀렉션 화면을 보게 돼요.", "이벤트 블록을 프로그램에서 직접 일으키는 방법은 SET USER-COMMAND(클래식 리스트)와 PUT(논리 DB)뿐이고, 둘 다 사실상 옛 문법이에요."],
+  g: [
+    ["이벤트 순서", [
+      ["LOAD-OF-PROGRAM", "프로그램 생성자", "LOAD-OF-PROGRAM"],
+      ["INITIALIZATION", "셀렉션 화면 전에 한 번. 기본값을 바꿀 때 써요.", ""],
+      ["AT SELECTION-SCREEN ...", "셀렉션 화면 처리 이벤트", ""],
+      ["START-OF-SELECTION", "주 처리. 실행 프로그램의 기본 이벤트예요.", ""],
+      ["GET node", "논리 DB와 연결된 경우", ""],
+      ["END-OF-SELECTION", "마지막 처리", ""]
+    ], ["단계", "설명", "비고"]]
   ],
-  g: [["이벤트 순서", [
-    ["LOAD-OF-PROGRAM", "프로그램 생성자", "LOAD-OF-PROGRAM"],
-    ["INITIALIZATION", "셀렉션 화면 전에 한 번. 기본값을 바꿀 때 써요.", ""],
-    ["AT SELECTION-SCREEN ...", "셀렉션 화면 처리 이벤트", ""],
-    ["START-OF-SELECTION", "주 처리. 실행 프로그램의 기본 이벤트예요.", ""],
-    ["GET node", "논리 DB와 연결된 경우", ""],
-    ["END-OF-SELECTION", "마지막 처리", ""],
-    ["기본 리스트 표시", "WRITE로 만든 리스트를 보여 줘요.", ""]
-  ], ["단계", "설명", "비고"]]]
+  n: [
+    "나머지 옵션과 주의는 [[실행 프로그램 흐름 (SUBMIT 뒤), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_execution.htm",
+    "abenabap_program_call.htm",
+    "abenabap_submit_report.htm",
+    "abencall_event_blocks.htm"
+  ]
 },
 "SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)": {
   lvl: "기본", pre: [],
@@ -13055,36 +13188,41 @@ Object.assign(DETAIL, {
   ]
 },
 "SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)": {
-  src: ["abapsubmit_print_parameters.htm"],
-  g: [["list_options", [
-    ["LINE-SIZE width", "기본 리스트 폭. 불린 프로그램의 REPORT 문에 같은 옵션이 있으면 그쪽이 이겨요.", ""],
-    ["LINE-COUNT page_lines", "페이지 길이", ""],
-    ["EXPORTING LIST TO MEMORY", "리스트를 ABAP 메모리에 저장해요. AND RETURN과 같이 써요. LIST_FROM_MEMORY, WRITE_LIST, LIST_TO_ASCI 함수 모듈로 다뤄요.", ""],
-    ["TO SAP-SPOOL spool_options", "스풀 리스트로 만들어 스풀로 보내요.", ""]
-  ], ["추가 문법", "하는 일", "비고"]],
-  ["spool_options", [
-    ["SPOOL PARAMETERS pri_params", "PRI_PARAMS 타입 스풀 파라미터", ""],
-    ["ARCHIVE PARAMETERS arc_params", "ArchiveLink 보관 파라미터(ARC_PARAMS)", ""],
-    ["WITHOUT SPOOL DYNPRO", "기본 스풀 대화 상자를 띄우지 않아요.", "항상 붙여요"]
-  ], ["추가 문법", "하는 일", "비고"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["list_options", [
+      ["LINE-SIZE width", "기본 리스트 폭. 불린 프로그램의 REPORT 문에 같은 옵션이 있으면 그쪽이 이겨요.", ""],
+      ["LINE-COUNT page_lines", "페이지 길이", ""],
+      ["EXPORTING LIST TO MEMORY", "리스트를 ABAP 메모리에 저장해요. AND RETURN과 같이 써요. LIST_FROM_MEMORY, WRITE_LIST, LIST_TO_ASCI 함수 모듈로 다뤄요.", ""],
+      ["TO SAP-SPOOL spool_options", "스풀 리스트로 만들어 스풀로 보내요.", ""]
+    ], ["추가 문법", "하는 일", "비고"]],
+    ["spool_options", [
+      ["SPOOL PARAMETERS pri_params", "PRI_PARAMS 타입 스풀 파라미터", ""],
+      ["ARCHIVE PARAMETERS arc_params", "ArchiveLink 보관 파라미터(ARC_PARAMS)", ""],
+      ["WITHOUT SPOOL DYNPRO", "기본 스풀 대화 상자를 띄우지 않아요.", "항상 붙여요"]
+    ], ["추가 문법", "하는 일", "비고"]]
+  ],
   n: [
     "list_options는 처음 실행에만 효과가 있어요. 셀렉션 화면을 보여 주면 프로그램을 다시 부를 때 무시돼서 스풀 대신 화면 리스트가 나와요. 그래서 VIA SELECTION-SCREEN과 같이 쓰지 않아요.",
     "PRI_PARAMS·ARC_PARAMS는 함수 모듈 GET_PRINT_PARAMETERS로 채워요. 출력 파라미터 VALID로 일관성을 확인해요.",
     "스풀 파라미터 없이 WITHOUT SPOOL DYNPRO만 쓰는 것은 ABAP Objects 밖에서만 돼요."
+  ],
+  src: [
+    "abapsubmit_print_parameters.htm"
   ]
 },
 "SUBMIT, VIA JOB (백그라운드 잡)": {
-  p: [
-    "실행은 세 단계예요. ① SUBMIT 때 프로그램을 내부 세션에 올리고 START-OF-SELECTION 전까지(LOAD-OF-PROGRAM, INITIALIZATION, 셀렉션 화면) 실행해요. VIA SELECTION-SCREEN이면 사용자가 화면을 편집하고 '잡에 넣기'를 눌러요. ② 입력값을 내부 변형에 저장해 잡 단계로 예약해요. ③ 잡이 시작되면 백그라운드 세션에서 프로그램 전체를 실행해요.",
-    "백그라운드 세션의 사용자·클라이언트는 현재 세션과 같아요. USER로 사용자를, LANGUAGE로 언어를 바꿀 수 있어요."
+  lvl: "심화", pre: [],
+  p: ["실행은 세 단계예요. ① SUBMIT 때 프로그램을 내부 세션에 올리고 START-OF-SELECTION 전까지(LOAD-OF-PROGRAM, INITIALIZATION, 셀렉션 화면) 실행해요. VIA SELECTION-SCREEN이면 사용자가 화면을 편집하고 '잡에 넣기'를 눌러요. ② 입력값을 내부 변형에 저장해 잡 단계로 예약해요. ③ 잡이 시작되면 백그라운드 세션에서 프로그램 전체를 실행해요.", "백그라운드 세션의 사용자·클라이언트는 현재 세션과 같아요. USER로 사용자를, LANGUAGE로 언어를 바꿀 수 있어요."],
+  g: [
+    ["모양", [
+      ["VIA JOB job NUMBER n", "잡 이름과 JOB_OPEN이 준 잡 번호", ""],
+      ["USER user", "잡 단계를 실행할 사용자. 권한 검사 대상이에요.", ""],
+      ["LANGUAGE lang", "백그라운드 세션 언어", ""],
+      ["AND RETURN", "VIA JOB에는 꼭 같이 써요.", ""],
+      ["sy-subrc", "0 예약 성공, 4 사용자가 셀렉션 화면에서 취소, 8 예약 중 오류(내부 JOB_SUBMIT 호출), 12 내부 번호 할당 오류", ""]
+    ]]
   ],
-  g: [["모양", [
-    ["VIA JOB job NUMBER n", "잡 이름과 JOB_OPEN이 준 잡 번호", ""],
-    ["USER user", "잡 단계를 실행할 사용자. 권한 검사 대상이에요.", ""],
-    ["LANGUAGE lang", "백그라운드 세션 언어", ""],
-    ["AND RETURN", "VIA JOB에는 꼭 같이 써요.", ""],
-    ["sy-subrc", "0 예약 성공, 4 사용자가 셀렉션 화면에서 취소, 8 예약 중 오류(내부 JOB_SUBMIT 호출), 12 내부 번호 할당 오류", ""]
-  ]]],
   n: [
     "스풀 파라미터를 함께 주려면 TO SAP-SPOOL SPOOL PARAMETERS ... WITHOUT SPOOL DYNPRO를 같이 써요.",
     "잡을 닫고 시작하는 것은 JOB_CLOSE 함수 모듈의 몫이에요(STRTIMMED, SDLSTRTDT 등)."
@@ -16155,6 +16293,89 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 16: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["ABAP SQL: LOB 핸들 (스트리밍·로케이터), 세부","abenstreams_locators.htm","sql",0,"ABAP SQL: LOB 핸들 (스트리밍·로케이터)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["AMDP 프로시저 구현 (procedure), 세부","abenamdp_procedure_methods.htm","sql",0,"AMDP 프로시저 구현 (procedure)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["Native SQL 개요, 세부","abennative_sql.htm","sql",0,"Native SQL 개요의 나머지 옵션과 주의를 모아 둬요.","",""],
+["OS: Transaction Service, 세부","abenabap_object_services_transact.htm","sql",0,"OS: Transaction Service의 나머지 옵션과 주의를 모아 둬요.","",""],
+["Controlled SAP LUW (CL_ABAP_TX), 세부","abencontrolling_sap_luw.htm","sql",0,"Controlled SAP LUW (CL_ABAP_TX)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["실행 프로그램 흐름 (SUBMIT 뒤), 세부","abenreporting_process.htm","call",0,"실행 프로그램 흐름 (SUBMIT 뒤)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CREATE OBJECT, OLE, 세부","abapcreate_object_ole2.htm","ext",0,"CREATE OBJECT, OLE의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RFC 세션·제약·대화 화면, 세부","abenrfc_limitations.htm","ext",0,"RFC 세션·제약·대화 화면의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"ABAP SQL: LOB 핸들 (스트리밍·로케이터), 세부": {
+  lvl: "심화", pre: ["ABAP SQL: LOB 핸들 (스트리밍·로케이터)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "로케이터는 만든 뒤 LOB 컬럼이 바뀌어도 처음 데이터를 계속 봐요(DB가 내부 복사본을 만들어요).", ""],
+      ["주의 2", "TYPES ... READER|LOCATOR|LOB HANDLE FOR ...로 LOB 핸들 구조를 만들 수 있어요.", ""]
+    ]]
+  ]
+},
+"AMDP 프로시저 구현 (procedure), 세부": {
+  lvl: "심화", pre: ["AMDP 프로시저 구현 (procedure)"],
+  g: [
+    ["파라미터 규칙 (이어서)", [
+      ["call_hints", "TT_HINT 타입(CL_AMDP_CALL_HINT) 참조 입력 파라미터로 DB 힌트(route_to, workload_class) 전달", ""]
+    ]]
+  ]
+},
+"Native SQL 개요, 세부": {
+  lvl: "심화", pre: ["Native SQL 개요"],
+  g: [
+    ["ABAP 타입 → HANA 타입 (Native SQL) (이어서)", [
+      ["d / t / utclong", "DATE 또는 NVARCHAR( 8 ) / TIME 또는 NVARCHAR( 6 ) / TIMESTAMP", ""]
+    ], ["ABAP", "HANA", "비고"]]
+  ]
+},
+"OS: Transaction Service, 세부": {
+  lvl: "심화", pre: ["OS: Transaction Service"],
+  g: [
+    ["주요 메서드 (이어서)", [
+      ["GET_STATUS", "OSCON_TSTATUS_NEW, RUNNING, END_REQ, FIN_SUCCESS, FIN_UNDO, FIN_ABORT", ""]
+    ]]
+  ]
+},
+"Controlled SAP LUW (CL_ABAP_TX), 세부": {
+  lvl: "심화", pre: ["Controlled SAP LUW (CL_ABAP_TX)"],
+  g: [
+    ["단계별 허용 (X = 허용) (이어서)", [
+      ["tRFC, qRFC (IN BACKGROUND TASK)", "둘 다 금지 (Obsolete)", ""]
+    ], ["동작", "허용", "비고"]]
+  ]
+},
+"실행 프로그램 흐름 (SUBMIT 뒤), 세부": {
+  lvl: "심화", pre: ["실행 프로그램 흐름 (SUBMIT 뒤)"],
+  g: [
+    ["이벤트 순서 (이어서)", [
+      ["기본 리스트 표시", "WRITE로 만든 리스트를 보여 줘요.", ""]
+    ], ["단계", "설명", "비고"]]
+  ]
+},
+"CREATE OBJECT, OLE, 세부": {
+  lvl: "심화", pre: ["CREATE OBJECT, OLE"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "TOLE의 AUTH_CHK가 X인 클래스는 자동으로 권한 검사를 해요(함수 모듈 AUTHORITY_CHECK_OLE로 확인).", ""],
+      ["주의 2", "만든 객체는 꼭 [[FREE OBJECT, OLE]]로 풀어야 메모리 부족이나 대상 앱 비정상 종료를 막을 수 있어요.", ""],
+      ["주의 3", "SAP Desktop Office Integration(DOI)이나 Control Framework(CFW)가 감싸는 앱이면 그쪽을 쓰고, 이 명령은 그런 감싸기가 없는 앱에만 써요.", ""]
+    ]]
+  ]
+},
+"RFC 세션·제약·대화 화면, 세부": {
+  lvl: "심화", pre: ["RFC 세션·제약·대화 화면"],
+  g: [
+    ["RFC 제약 (일반 함수 호출과 다른 점) (이어서)", [
+      ["코드 페이지", "글자 데이터는 코드 페이지 변환이 일어나요. MDMP와 Unicode 시스템 사이에서는 변환이 하나로 정해지지 않을 수 있어요.", ""],
+      ["I·W 메시지", "정보·경고 메시지는 상태 메시지처럼 처리돼요.", ""],
+      ["bgRFC·tRFC·qRFC 안", "Unit/LUW 안에서 COMMIT WORK, ROLLBACK WORK를 쓰거나 암묵적 DB 커밋을 일으키면 안 돼요.", ""]
+    ], ["제약", "내용", "예"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -18114,7 +18335,7 @@ D.push(
 ["UPDATE dbtab, SET 식 (col = f, col = col + f)","abapupdate_set_expression.htm","sql",0,"UPDATE ... SET 뒤에 쓰는 변경 식이에요. 값을 넣거나(col = f), 지금 값에 더하거나 빼요(col = col + f, col = col - f). 쉼표로 여러 개를 쓰고, 컬럼 하나는 한 번만 써요.","UPDATE sflight\n  SET seatsocc = seatsocc + @gv_booked,\n      price    = @gv_new_price\n  WHERE carrid = @gv_carrid\n    AND connid = @gv_connid\n    AND fldate = @gv_date.",""],
 ["UPDATE dbtab, SET INDICATORS","abapupdate_set_indicator.htm","sql",0,"UPDATE FROM wa/itab로 고칠 때 모든 필드를 덮어쓰지 않고, 표시(X)한 필드만 바꿔요. 원본 구조의 마지막 성분에 컬럼마다 표시용 성분을 가진 하위 구조(set_ind)를 둬요. 7.55부터예요.","TYPES ty_upd TYPE sflight WITH INDICATORS set_ind TYPE abap_bool.\nDATA gs_upd TYPE ty_upd.\n\ngs_upd = CORRESPONDING #( gs_flight ).\ngs_upd-price = '999.00'.\ngs_upd-set_ind-price = abap_true.        \" price만 바꿔요\n\nUPDATE sflight FROM @gs_upd INDICATORS SET STRUCTURE set_ind.",""],
 ["INSERT, MODIFY dbtab FROM ( SELECT ... )","abapinsert_from_select.htm","sql",0,"서브쿼리 결과를 바로 DB 테이블에 넣거나(INSERT) 넣고 고쳐요(MODIFY). 데이터를 ABAP으로 가져오지 않아서 빨라요.","INSERT zsflight_copy FROM (\n  SELECT FROM sflight\n    FIELDS carrid, connid, fldate, seatsocc\n    WHERE fldate < @gv_limit ).\n\nMODIFY zcarr_sum FROM (\n  SELECT FROM sflight\n    FIELDS carrid, SUM( seatsocc ) AS occ\n    GROUP BY carrid ).",""],
-["ABAP SQL: LOB 핸들 (스트리밍·로케이터)","abenstreams_locators.htm","sql",0,"STRING, RAWSTRING 같은 큰 값(LOB)을 통째로 옮기지 않고 조금씩 읽고 쓰는 방법이에요. 리더·라이터 스트림은 조각 단위로 처리하고, 로케이터는 DB에 있는 LOB의 일부나 길이를 바로 알아내요.","DATA lo_reader TYPE REF TO cl_abap_db_x_reader.\n\nSELECT SINGLE picture\n  FROM demo_blob_table\n  WHERE name = @lv_name\n  INTO @lo_reader.\n\nWHILE lo_reader->data_available( ).\n  DATA(lv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""],
+["ABAP SQL: LOB 핸들 (스트리밍·로케이터)","abenstreams_locators.htm","sql",0,"STRING, RAWSTRING 같은 큰 값(LOB)을 통째로 옮기지 않고 조금씩 읽고 쓰는 방법이에요. 리더·라이터 스트림은 조각 단위로 처리하고, 로케이터는 DB에 있는 LOB의 일부나 길이를 바로 알아내요.","DATA lo_reader TYPE REF TO cl_abap_db_x_reader.\n\nSELECT SINGLE picture\n  FROM demo_blob_table\n  WHERE name = @gv_name\n  INTO @lo_reader.\n\nWHILE lo_reader->data_available( ).\n  DATA(gv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""],
 ["INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)","abenium_lob.htm","sql",0,"INSERT, UPDATE, MODIFY에서 LOB 컬럼을 라이터 스트림으로 조금씩 쓰거나, 로케이터로 다른 LOB를 DB 안에서 복사해요.","DATA lo_writer TYPE REF TO cl_abap_db_c_writer.\n\nUPDATE demo_lob_table SET clob1 = @lo_writer WHERE key1 = 'A'.\nlo_writer->write( `첫 조각` ).\nlo_writer->write( `둘째 조각` ).\nlo_writer->close( ).",""]
 );
 
@@ -18195,13 +18416,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: LOB 핸들 (스트리밍·로케이터)": {
-  src: ["abenabap_sql_streaming.htm", "abenlocators.htm", "abenlob_interfaces.htm", "abenselect_into_lob_handles.htm", "abapselect_creating.htm"],
-  p: [
-    "LOB는 STRING(CLOB)·RAWSTRING(BLOB) 타입 컬럼이나 그런 값을 돌려주는 SQL 식이에요. 보통은 string, xstring 변수로 통째로 옮기지만, LOB 핸들을 쓰면 필요한 만큼만 옮겨요.",
-    "리더 스트림(CL_ABAP_DB_C_READER, CL_ABAP_DB_X_READER)은 SELECT의 INTO에서 LOB 컬럼을 그 타입 참조 변수에 넣을 때만 만들어져요. 라이터 스트림(CL_ABAP_DB_C_WRITER, CL_ABAP_DB_X_WRITER)은 INSERT, UPDATE, MODIFY의 원본으로 참조 변수를 줄 때만 만들어져요.",
-    "로케이터(CL_ABAP_DB_C_LOCATOR, CL_ABAP_DB_X_LOCATOR)도 SELECT의 INTO에서 만들어져요. GET_LENGTH, FIND, GET_SUBSTRING(CLOB), GET_BYTES(BLOB)로 LOB를 다 가져오지 않고 일부만 봐요. 다른 LOB에 로케이터를 넣어 DB 안에서 복사할 수도 있어요.",
-    "참조 변수를 인터페이스(IF_ABAP_DB_LOB_HANDLE, IF_ABAP_DB_CLOB_HANDLE, IF_ABAP_DB_BLOB_HANDLE)로 선언했으면 어떤 클래스로 만들지 SELECT의 CREATING READER|LOCATOR FOR COLUMNS ...로 정해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["LOB는 STRING(CLOB)·RAWSTRING(BLOB) 타입 컬럼이나 그런 값을 돌려주는 SQL 식이에요. 보통은 string, xstring 변수로 통째로 옮기지만, LOB 핸들을 쓰면 필요한 만큼만 옮겨요.", "리더 스트림(CL_ABAP_DB_C_READER, CL_ABAP_DB_X_READER)은 SELECT의 INTO에서 LOB 컬럼을 그 타입 참조 변수에 넣을 때만 만들어져요. 라이터 스트림(CL_ABAP_DB_C_WRITER, CL_ABAP_DB_X_WRITER)은 INSERT, UPDATE, MODIFY의 원본으로 참조 변수를 줄 때만 만들어져요.", "로케이터(CL_ABAP_DB_C_LOCATOR, CL_ABAP_DB_X_LOCATOR)도 SELECT의 INTO에서 만들어져요. GET_LENGTH, FIND, GET_SUBSTRING(CLOB), GET_BYTES(BLOB)로 LOB를 다 가져오지 않고 일부만 봐요. 다른 LOB에 로케이터를 넣어 DB 안에서 복사할 수도 있어요.", "참조 변수를 인터페이스(IF_ABAP_DB_LOB_HANDLE, IF_ABAP_DB_CLOB_HANDLE, IF_ABAP_DB_BLOB_HANDLE)로 선언했으면 어떤 클래스로 만들지 SELECT의 CREATING READER|LOCATOR FOR COLUMNS ...로 정해요."],
   g: [
     ["클래스·인터페이스", [
       ["CL_ABAP_DB_C_READER / CL_ABAP_DB_X_READER", "CLOB / BLOB 리더 스트림", "SELECT ... INTO @lo_reader"],
@@ -18226,18 +18442,32 @@ Object.assign(DETAIL, {
     "로케이터는 DB 자원을 많이 써요. 다 쓰면 바로 CLOSE해요. 로케이터를 지원하지 않는 DB에서는 DB 인터페이스가 흉내 내요.",
     "스트림은 DB 자원을 덜 쓰지만, 인터널 테이블을 쓰는 문장(INTO TABLE 등)에서는 못 써요.",
     "열린 스트림은 16개까지예요. SELECT SINGLE로 연 리더 스트림이 열려 있으면 그 문장도 열린 채로 있어요(GET_STATEMENT_HANDLE로 상태 확인).",
-    "로케이터는 만든 뒤 LOB 컬럼이 바뀌어도 처음 데이터를 계속 봐요(DB가 내부 복사본을 만들어요).",
-    "TYPES ... READER|LOCATOR|LOB HANDLE FOR ...로 LOB 핸들 구조를 만들 수 있어요."
+    "나머지 옵션과 주의는 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_sql_streaming.htm",
+    "abenlocators.htm",
+    "abenlob_interfaces.htm",
+    "abenselect_into_lob_handles.htm",
+    "abapselect_creating.htm"
   ]
 },
 "INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)": {
-  g: [["방법", [
-    ["라이터 스트림", "LOB 핸들 구조의 writer 성분 또는 SET col = @writer. 문장 실행 뒤 write( )로 조각을 쓰고 close( )", ""],
-    ["로케이터", "SELECT로 얻은 로케이터를 원본으로 주면 그 LOB를 DB 안에서 복사해요", ""],
-    ["sy-subrc = 2", "라이터 스트림이 있으면 LOB 아닌 성분이 아직 안 쓰였을 수 있어요. 스트림을 닫을 때 쓰여요 (DB에 따라)", ""]
-  ]]],
-  n: ["라이터 스트림은 꼭 닫아요. 닫기 전에 DB 커밋이 일어나면 오류가 나요.", "INSERT ... FROM TABLE처럼 인터널 테이블을 쓰는 문장에는 라이터 스트림을 못 써요."],
-  chk: ["라이터 스트림과 MODIFY의 조합 제한 등 세부 규칙은 원문 Restriction 부분에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["방법", [
+      ["라이터 스트림", "LOB 핸들 구조의 writer 성분 또는 SET col = @writer. 문장 실행 뒤 write( )로 조각을 쓰고 close( )", ""],
+      ["로케이터", "SELECT로 얻은 로케이터를 원본으로 주면 그 LOB를 DB 안에서 복사해요", ""],
+      ["sy-subrc = 2", "라이터 스트림이 있으면 LOB 아닌 성분이 아직 안 쓰였을 수 있어요. 스트림을 닫을 때 쓰여요 (DB에 따라)", ""]
+    ]]
+  ],
+  n: [
+    "라이터 스트림은 꼭 닫아요. 닫기 전에 DB 커밋이 일어나면 오류가 나요.",
+    "INSERT ... FROM TABLE처럼 인터널 테이블을 쓰는 문장에는 라이터 스트림을 못 써요."
+  ],
+  chk: [
+    "라이터 스트림과 MODIFY의 조합 제한 등 세부 규칙은 원문 Restriction 부분에서 확인해요."
+  ]
 }
 });
 
@@ -18256,24 +18486,27 @@ D.push(
 
 Object.assign(DETAIL, {
 "AMDP (ABAP Managed Database Procedures)": {
-  src: ["abenamdp_classes.htm", "abenamdp_methods.htm", "abenamdp_inheritance.htm", "abenamdp_calls.htm", "abenamdp_badis.htm"],
-  p: [
-    "AMDP 클래스는 태그 인터페이스 IF_AMDP_MARKER_HDB를 구현한 전역 클래스예요. 일반 메서드와 AMDP 메서드를 같이 가질 수 있어요. 편집은 ADT(Eclipse)에서만 돼요.",
-    "AMDP 메서드는 두 종류예요. RETURNING이 없으면 [[AMDP 프로시저 구현 (procedure)]], 있으면 [[AMDP 함수 구현 (테이블 함수, 스칼라 함수)]]이에요. 구현할 때 [[METHOD ... BY DATABASE PROCEDURE / FUNCTION]]으로 표시해요. 생성자는 AMDP 메서드가 될 수 없어요.",
-    "처음 호출할 때 ABAP 런타임이 DB에 프로시저·함수를 만들거나 고쳐요. 실행은 DB에서 하고, 파라미터는 Native SQL 인터페이스로 넘어가요. 지금 시스템의 표준 DB가 그 DB 종류가 아니면 런타임 오류예요.",
-    "상속: 인터페이스 메서드나 재정의한 메서드도 AMDP 메서드로 구현할 수 있어요. 상위 클래스나 인터페이스에 태그 인터페이스가 있으면 하위 클래스에도 적용돼요.",
-    "AMDP BAdI: 필터가 없고 대체(fallback) 구현 클래스가 꼭 있는 BAdI예요. 모든 메서드가 AMDP 프로시저이고 GET BADI, CALL BADI로 불러요. 다른 AMDP 메서드에서는 BAdI 구현 클래스 이름으로 USING에 적고 불러요."
+  lvl: "심화", pre: ["METHOD ... BY DATABASE PROCEDURE / FUNCTION"],
+  p: ["AMDP 클래스는 태그 인터페이스 IF_AMDP_MARKER_HDB를 구현한 전역 클래스예요. 일반 메서드와 AMDP 메서드를 같이 가질 수 있어요. 편집은 ADT(Eclipse)에서만 돼요.", "AMDP 메서드는 두 종류예요. RETURNING이 없으면 [[AMDP 프로시저 구현 (procedure)]], 있으면 [[AMDP 함수 구현 (테이블 함수, 스칼라 함수)]]이에요. 구현할 때 [[METHOD ... BY DATABASE PROCEDURE / FUNCTION]]으로 표시해요. 생성자는 AMDP 메서드가 될 수 없어요.", "처음 호출할 때 ABAP 런타임이 DB에 프로시저·함수를 만들거나 고쳐요. 실행은 DB에서 하고, 파라미터는 Native SQL 인터페이스로 넘어가요. 지금 시스템의 표준 DB가 그 DB 종류가 아니면 런타임 오류예요.", "상속: 인터페이스 메서드나 재정의한 메서드도 AMDP 메서드로 구현할 수 있어요. 상위 클래스나 인터페이스에 태그 인터페이스가 있으면 하위 클래스에도 적용돼요.", "AMDP BAdI: 필터가 없고 대체(fallback) 구현 클래스가 꼭 있는 BAdI예요. 모든 메서드가 AMDP 프로시저이고 GET BADI, CALL BADI로 불러요. 다른 AMDP 메서드에서는 BAdI 구현 클래스 이름으로 USING에 적고 불러요."],
+  g: [
+    ["호출 방법", [
+      ["AMDP 프로시저", "일반 메서드처럼 호출", "lo->get_carr( ... )"],
+      ["AMDP 스칼라 함수", "함수형 메서드처럼 호출", "DATA(v) = lcl=>f( ... )"],
+      ["AMDP 테이블 함수 (CDS 테이블 함수)", "CDS 테이블 함수를 ABAP SQL로 SELECT", "SELECT * FROM demo_cds_tabfunc( ... )"],
+      ["다른 AMDP 메서드에서", "USING에 적고 SQLScript로 호출", "CALL \"ZCL_FLIGHT_AMDP=>GET_CARR\"( ... );"]
+    ]]
   ],
-  g: [["호출 방법", [
-    ["AMDP 프로시저", "일반 메서드처럼 호출", "lo->get_carr( ... )"],
-    ["AMDP 스칼라 함수", "함수형 메서드처럼 호출", "DATA(v) = lcl=>f( ... )"],
-    ["AMDP 테이블 함수 (CDS 테이블 함수)", "CDS 테이블 함수를 ABAP SQL로 SELECT", "SELECT * FROM demo_cds_tabfunc( ... )"],
-    ["다른 AMDP 메서드에서", "USING에 적고 SQLScript로 호출", "CALL \"ZCL_FLIGHT_AMDP=>GET_CARR\"( ... );"]
-  ]]],
   n: [
     "AMDP는 ABAP SQL로 할 수 없는 HANA 기능이 필요할 때 써요. 먼저 ABAP SQL과 CDS로 해결할 수 있는지 봐요.",
     "지금 DB가 AMDP를 지원하는지는 CL_ABAP_DBFEATURES의 CALL_AMDP_METHOD로 확인해요.",
     "옛 DB 프로시저 프록시와 CALL DATABASE PROCEDURE를 대신하는 기술이에요."
+  ],
+  src: [
+    "abenamdp_classes.htm",
+    "abenamdp_methods.htm",
+    "abenamdp_inheritance.htm",
+    "abenamdp_calls.htm",
+    "abenamdp_badis.htm"
   ]
 },
 "METHOD ... BY DATABASE PROCEDURE / FUNCTION": {
@@ -18310,19 +18543,25 @@ Object.assign(DETAIL, {
   ]
 },
 "AMDP 프로시저 구현 (procedure)": {
-  g: [["파라미터 규칙", [
-    ["타입", "제네릭 금지. 기본 타입이나 구조 줄(평평한)의 테이블 타입만", ""],
-    ["열거형, DF16_SCL·DF34_SCL", "쓸 수 없어요", ""],
-    ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지예요.", "IMPORTING VALUE(iv_x)"],
-    ["RETURNING", "없어야 해요 (있으면 함수 구현)", ""],
-    ["예약 이름", "connection(DBCON_NAME 입력만), client(예약), endmethod(금지)", ""],
-    ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지예요.", ""],
-    ["call_hints", "TT_HINT 타입(CL_AMDP_CALL_HINT) 참조 입력 파라미터로 DB 힌트(route_to, workload_class) 전달", ""]
-  ]]],
-  n: ["AMDP 프로시저 구현은 선언부에서는 일반 메서드와 같아요(정적·인스턴스, 아무 가시성). 구현의 BY DATABASE PROCEDURE로만 구별돼요.", "힌트 파라미터 이름이 틀리면 AMDP_CALL_HINT_ILL_PARAM 예외예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터 규칙", [
+      ["타입", "제네릭 금지. 기본 타입이나 구조 줄(평평한)의 테이블 타입만", ""],
+      ["열거형, DF16_SCL·DF34_SCL", "쓸 수 없어요", ""],
+      ["전달 방식", "모두 VALUE( ) 값 전달. 참조 전달 금지예요.", "IMPORTING VALUE(iv_x)"],
+      ["RETURNING", "없어야 해요 (있으면 함수 구현)", ""],
+      ["예약 이름", "connection(DBCON_NAME 입력만), client(예약), endmethod(금지)", ""],
+      ["RAISING", "CX_AMDP_... 예외만 선언해서 잡을 수 있어요. EXCEPTIONS 금지예요.", ""]
+    ]]
+  ],
+  n: [
+    "AMDP 프로시저 구현은 선언부에서는 일반 메서드와 같아요(정적·인스턴스, 아무 가시성). 구현의 BY DATABASE PROCEDURE로만 구별돼요.",
+    "힌트 파라미터 이름이 틀리면 AMDP_CALL_HINT_ILL_PARAM 예외예요.",
+    "나머지 옵션과 주의는 [[AMDP 프로시저 구현 (procedure), 세부]]에 모아 뒀어요."
+  ]
 },
 "AMDP 함수 구현 (테이블 함수, 스칼라 함수)": {
-  src: ["abapclass-methods_for_tabfunc.htm", "abapclass-methods_for_scalfunc.htm", "abapclass-methods_for_ddl_object.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["종류", [
       ["AMDP 테이블 함수 (AMDP 메서드용)", "RETURNING이 평평한 구조 줄의 테이블. 입력 파라미터만, connection 금지, RAISING 금지. 다른 AMDP 메서드에서만 써요", ""],
@@ -18336,15 +18575,23 @@ Object.assign(DETAIL, {
     "FOR TABLE FUNCTION: CDS 테이블 함수의 입력 파라미터가 메서드의 필수 입력 파라미터가 되고, 요소들이 result라는 표준 테이블(빈 키) 반환값이 돼요. CDS 쪽에는 IMPLEMENTED BY METHOD로 이 메서드를 적어요.",
     "FOR SCALAR FUNCTION: CDS 스칼라 함수 구현 참조(타입 SQL)의 AMDP Reference에 클래스와 메서드를 적어요. 지금은 클라이언트 처리가 없어서 클라이언트 무관 객체만 읽을 수 있어요.",
     "함수 구현은 OPTIONS READ-ONLY가 꼭 있어야 해요."
+  ],
+  src: [
+    "abapclass-methods_for_tabfunc.htm",
+    "abapclass-methods_for_scalfunc.htm",
+    "abapclass-methods_for_ddl_object.htm"
   ]
 },
 "AMDP OPTIONS (READ-ONLY, CDS SESSION CLIENT)": {
-  g: [["옵션", [
-    ["READ-ONLY", "본문에서 읽기만 돼요. READ-ONLY인 다른 AMDP 메서드만 부를 수 있어요", ""],
-    ["CDS SESSION CLIENT clnt", "ABAP에서 부를 때 세션 변수 CDS_CLIENT($session.client)를 입력 파라미터 clnt 값으로 설정", "CDS SESSION CLIENT iv_client"],
-    ["CDS SESSION CLIENT CURRENT", "CDS_CLIENT를 sy-mandt(로그온 클라이언트)로", ""],
-    ["CLIENT INDEPENDENT", "클라이언트 무관 구현. USING에 클라이언트 무관 객체만", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["READ-ONLY", "본문에서 읽기만 돼요. READ-ONLY인 다른 AMDP 메서드만 부를 수 있어요", ""],
+      ["CDS SESSION CLIENT clnt", "ABAP에서 부를 때 세션 변수 CDS_CLIENT($session.client)를 입력 파라미터 clnt 값으로 설정", "CDS SESSION CLIENT iv_client"],
+      ["CDS SESSION CLIENT CURRENT", "CDS_CLIENT를 sy-mandt(로그온 클라이언트)로", ""],
+      ["CLIENT INDEPENDENT", "클라이언트 무관 구현. USING에 클라이언트 무관 객체만", ""]
+    ]]
+  ],
   n: [
     "태그 인터페이스가 있는 전역 클래스·인터페이스에서만 써요. 로컬 클래스, 생성자, 이벤트 핸들러, REDEFINITION, FOR TABLE/SCALAR FUNCTION 메서드에는 못 써요.",
     "AMDP OPTIONS를 썼는데 일반 ABAP으로 구현하면 옵션은 무시되지만 파라미터 제한은 그대로예요.",
@@ -18352,15 +18599,25 @@ Object.assign(DETAIL, {
   ]
 },
 "AMDP 매크로 ($ABAP.type, $ABAP.schema)": {
-  src: ["abenamdp_abap_types.htm", "abenamdp_logical_db_schemas.htm"],
-  g: [["매크로", [
-    ["\"$ABAP.type( [name =] abap_type )\"", "ABAP 기본·TYPES·Dictionary 기본 타입을 HANA 타입으로 바꿔요", "\"$ABAP.type( int8 )\" → BIGINT"],
-    ["\"$ABAP.schema( [name =] s [quote = SINGLE|DOUBLE] )\"", "논리 스키마를 실제 스키마 이름으로. :abap_db_schema에 매핑되면 스키마 부분을 지워요", ""]
-  ]]],
-  n: ["매크로는 큰따옴표 안에 써요. $ABAP은 대소문자를 구분하고 매크로 이름은 구분하지 않아요.", "이 두 개 말고 다른 매크로는 없고, 직접 만들 수도 없어요.", "$ABAP.schema를 쓰면 메서드에 USING SCHEMA ... OBJECTS ...를 꼭 적어요. 논리 스키마 설명은 [[SAP HANA 논리 스키마 (Logical Schema)]]를 봐요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["매크로", [
+      ["\"$ABAP.type( [name =] abap_type )\"", "ABAP 기본·TYPES·Dictionary 기본 타입을 HANA 타입으로 바꿔요", "\"$ABAP.type( int8 )\" → BIGINT"],
+      ["\"$ABAP.schema( [name =] s [quote = SINGLE|DOUBLE] )\"", "논리 스키마를 실제 스키마 이름으로. :abap_db_schema에 매핑되면 스키마 부분을 지워요", ""]
+    ]]
+  ],
+  n: [
+    "매크로는 큰따옴표 안에 써요. $ABAP은 대소문자를 구분하고 매크로 이름은 구분하지 않아요.",
+    "이 두 개 말고 다른 매크로는 없고, 직접 만들 수도 없어요.",
+    "$ABAP.schema를 쓰면 메서드에 USING SCHEMA ... OBJECTS ...를 꼭 적어요. 논리 스키마 설명은 [[SAP HANA 논리 스키마 (Logical Schema)]]를 봐요."
+  ],
+  src: [
+    "abenamdp_abap_types.htm",
+    "abenamdp_logical_db_schemas.htm"
+  ]
 },
 "AMDP: 클라이언트 처리와 DB 연결": {
-  src: ["abenamdp_db_connections.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["클라이언트", [
       ["입력 파라미터로 받기", "권장. WHERE mandt = :iv_client", ""],
@@ -18374,16 +18631,28 @@ Object.assign(DETAIL, {
       ["다른 이름", "예외", ""]
     ]]
   ],
-  n: ["세션 변수로 클라이언트를 읽는 방법은 ABAP에서만 부르고 그 클라이언트 데이터만 읽는다는 보장이 있을 때만 써요.", "AMDP는 늘 표준 DB에서 실행돼요. 다른 DB의 프로시저는 ADBC나 CALL DATABASE PROCEDURE로 불러요.", "connection 파라미터는 프로시저 구현에만 있어요(테이블 함수는 안 돼요)."]
+  n: [
+    "세션 변수로 클라이언트를 읽는 방법은 ABAP에서만 부르고 그 클라이언트 데이터만 읽는다는 보장이 있을 때만 써요.",
+    "AMDP는 늘 표준 DB에서 실행돼요. 다른 DB의 프로시저는 ADBC나 CALL DATABASE PROCEDURE로 불러요.",
+    "connection 파라미터는 프로시저 구현에만 있어요(테이블 함수는 안 돼요)."
+  ],
+  src: [
+    "abenamdp_db_connections.htm"
+  ]
 },
 "AMDP 예외 클래스 (CX_AMDP_...)": {
-  g: [["계층 (CX_AMDP_ERROR 아래)", [
-    ["CX_AMDP_VERSION_ERROR", "버전 불일치 (CX_AMDP_VERSION_MISMATCH)", ""],
-    ["CX_AMDP_CREATION_ERROR", "DB 프로시저 생성 실패 (..._GENERATE_FAILED, ..._CREATE_FAILED, CX_AMDP_NATIVE_DBCALL_FAILED, CX_AMDP_WRONG_DBSYS)", ""],
-    ["CX_AMDP_EXECUTION_ERROR", "실행 실패 (CX_AMDP_EXECUTION_FAILED, CX_AMDP_IMPORT_TABLE_ERROR, CX_AMDP_RESULT_TABLE_ERROR)", ""],
-    ["CX_AMDP_CONNECTION_ERROR", "연결 오류 (CX_AMDP_NO_CONNECTION, ..._NO_CONNECTION_FOR_CALL, CX_AMDP_WRONG_CONNECTION)", ""]
-  ], ["클래스", "뜻", "예"]]],
-  n: ["RAISING에 적지 않은 AMDP 예외는 잡을 수 없어요(런타임 오류)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["계층 (CX_AMDP_ERROR 아래)", [
+      ["CX_AMDP_VERSION_ERROR", "버전 불일치 (CX_AMDP_VERSION_MISMATCH)", ""],
+      ["CX_AMDP_CREATION_ERROR", "DB 프로시저 생성 실패 (..._GENERATE_FAILED, ..._CREATE_FAILED, CX_AMDP_NATIVE_DBCALL_FAILED, CX_AMDP_WRONG_DBSYS)", ""],
+      ["CX_AMDP_EXECUTION_ERROR", "실행 실패 (CX_AMDP_EXECUTION_FAILED, CX_AMDP_IMPORT_TABLE_ERROR, CX_AMDP_RESULT_TABLE_ERROR)", ""],
+      ["CX_AMDP_CONNECTION_ERROR", "연결 오류 (CX_AMDP_NO_CONNECTION, ..._NO_CONNECTION_FOR_CALL, CX_AMDP_WRONG_CONNECTION)", ""]
+    ], ["클래스", "뜻", "예"]]
+  ],
+  n: [
+    "RAISING에 적지 않은 AMDP 예외는 잡을 수 없어요(런타임 오류)."
+  ]
 }
 });
 
@@ -18391,46 +18660,51 @@ Object.assign(DETAIL, {
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["Native SQL 개요","abennative_sql.htm","sql",0,"DB 고유 SQL을 거의 그대로 DB에 넘기는 방법이에요. 클래스 API인 ADBC와, 코드 안에 박아 넣는 EXEC SQL ... ENDEXEC가 있어요. 새 개발에는 ADBC를 써요. 버퍼와 클라이언트 처리가 없어서 꼭 필요할 때만 써요.","\" ADBC (권장)\nDATA(lo_result) = NEW cl_sql_statement( )->execute_query(\n  |SELECT carrid, carrname FROM scarr WHERE mandt = '{ sy-mandt }'| ).",""],
-["ADBC: CL_SQL_STATEMENT","abenadbc.htm","sql",0,"Native SQL 문장을 문자열로 만들어 실행하는 ADBC의 핵심 클래스예요. DDL(EXECUTE_DDL), DML(EXECUTE_UPDATE), 조회(EXECUTE_QUERY), 저장 프로시저(EXECUTE_PROCEDURE), 아무 문장(EXECUTE)을 실행해요.","TRY.\n    DATA(lo_stmt) = NEW cl_sql_statement( ).\n    DATA(lv_rows) = lo_stmt->execute_update(\n      |UPDATE zlog SET status = 'X' WHERE mandt = '{ sy-mandt }'| ).\n\n    DATA lt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n    DATA(lo_res) = lo_stmt->execute_query(\n      |SELECT * FROM scarr WHERE mandt = '{ sy-mandt }'| ).\n    lo_res->set_param_table( REF #( lt_carr ) ).\n    lo_res->next_package( ).\n    lo_res->close( ).\n  CATCH cx_sql_exception INTO DATA(lx_sql).\n    MESSAGE lx_sql->get_text( ) TYPE 'I'.\nENDTRY.",""],
-["ADBC: CL_SQL_PREPARED_STATEMENT","abencl_sql_prepared_statement.htm","sql",0,"자리표시자 ?가 있는 SQL 문장을 한 번 준비해 두고, 값만 바꿔 여러 번 실행해요. CL_SQL_STATEMENT의 하위 클래스예요.","DATA lv_carr TYPE s_carr_id.\nDATA(lo_prep) = NEW cl_sql_prepared_statement(\n  |DELETE FROM zlog WHERE mandt = '{ sy-mandt }' AND carrid = ?| ).\nlo_prep->set_param( REF #( lv_carr ) ).\n\nLOOP AT lt_carr_ids INTO lv_carr.\n  lo_prep->execute_update( ).\nENDLOOP.\nlo_prep->close( ).",""],
+["ADBC: CL_SQL_STATEMENT","abenadbc.htm","sql",0,"Native SQL 문장을 문자열로 만들어 실행하는 ADBC의 핵심 클래스예요. DDL(EXECUTE_DDL), DML(EXECUTE_UPDATE), 조회(EXECUTE_QUERY), 저장 프로시저(EXECUTE_PROCEDURE), 아무 문장(EXECUTE)을 실행해요.","TRY.\n    DATA(lo_stmt) = NEW cl_sql_statement( ).\n    DATA(gv_rows) = lo_stmt->execute_update(\n      |UPDATE zlog SET status = 'X' WHERE mandt = '{ sy-mandt }'| ).\n\n    DATA gt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n    DATA(lo_res) = lo_stmt->execute_query(\n      |SELECT * FROM scarr WHERE mandt = '{ sy-mandt }'| ).\n    lo_res->set_param_table( REF #( gt_carr ) ).\n    lo_res->next_package( ).\n    lo_res->close( ).\n  CATCH cx_sql_exception INTO DATA(gx_sql).\n    MESSAGE gx_sql->get_text( ) TYPE 'I'.\nENDTRY.",""],
+["ADBC: CL_SQL_PREPARED_STATEMENT","abencl_sql_prepared_statement.htm","sql",0,"자리표시자 ?가 있는 SQL 문장을 한 번 준비해 두고, 값만 바꿔 여러 번 실행해요. CL_SQL_STATEMENT의 하위 클래스예요.","DATA gv_carr TYPE s_carr_id.\nDATA(lo_prep) = NEW cl_sql_prepared_statement(\n  |DELETE FROM zlog WHERE mandt = '{ sy-mandt }' AND carrid = ?| ).\nlo_prep->set_param( REF #( gv_carr ) ).\n\nLOOP AT gt_carr_ids INTO gv_carr.\n  lo_prep->execute_update( ).\nENDLOOP.\nlo_prep->close( ).",""],
 ["ADBC: CL_SQL_CONNECTION","abencl_sql_connection.htm","sql",0,"ADBC 문장이 쓸 DB 연결을 열고 관리해요. 표준 연결, 보조 연결(DBCON), 서비스 연결(R/3*)을 고르고, 연결마다 COMMIT, ROLLBACK으로 DB LUW를 끝내요.","DATA(lo_con) = cl_sql_connection=>get_abap_connection( 'ZSEC_DB' ).\nDATA(lo_stmt) = NEW cl_sql_statement( con_ref = lo_con ).\nlo_stmt->execute_update( |INSERT INTO zlog VALUES( ... )| ).\nlo_con->commit( ).",""],
-["CX_SQL_EXCEPTION","abencx_sql_exception.htm","sql",0,"ADBC에서 나는 모든 오류의 예외 클래스예요. DB 오류인지, 이미 있는 객체·없는 객체인지, 중복 키인지를 속성으로 알려 줘요.","TRY.\n    NEW cl_sql_statement( )->execute_update( lv_sql ).\n  CATCH cx_sql_exception INTO DATA(lx).\n    IF lx->duplicate_key = abap_true.\n      \" 중복 키\n    ELSEIF lx->db_error = abap_true.\n      DATA(lv_code) = lx->sql_code.\n      DATA(lv_msg)  = lx->sql_message.\n    ENDIF.\nENDTRY.",""],
-["EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)","abapexec_cursor.htm","sql",0,"EXEC SQL 안에서 쓰는 SAP 전용 문법이에요. ABAP 변수는 앞에 콜론(:)을 붙이고, SELECT ... INTO :변수로 받고, OPEN·FETCH NEXT·CLOSE로 커서를 다뤄요. 새 코드에는 ADBC를 써요.","DATA lv_carr TYPE spfli-carrid VALUE 'LH'.\nDATA lv_conn TYPE spfli-connid.\nDATA lv_cur  TYPE c LENGTH 20 VALUE 'C1'.\n\nEXEC SQL.\n  OPEN :lv_cur FOR SELECT connid FROM spfli\n    WHERE mandt = :sy-mandt AND carrid = :lv_carr\nENDEXEC.\nDO.\n  EXEC SQL.\n    FETCH NEXT :lv_cur INTO :lv_conn\n  ENDEXEC.\n  IF sy-subrc <> 0. EXIT. ENDIF.\nENDDO.\nEXEC SQL.\n  CLOSE :lv_cur\nENDEXEC.","ADBC (CL_SQL_STATEMENT)"],
-["EXEC SQL: EXECUTE PROCEDURE, CONNECT","abapexec_procedure.htm","sql",0,"EXEC SQL 안에서 DB 저장 프로시저를 IN/OUT/INOUT 파라미터로 부르고(EXECUTE PROCEDURE), 다른 DB 연결을 열고 고르는(CONNECT TO, SET CONNECTION, DISCONNECT) SAP 전용 문장이에요.","EXEC SQL.\n  CONNECT TO 'ZSEC_DB' AS 'SEC'\nENDEXEC.\nEXEC SQL.\n  EXECUTE PROCEDURE zinc_price ( IN :lv_pct, OUT :lv_cnt )\nENDEXEC.\nEXEC SQL.\n  SET CONNECTION DEFAULT\nENDEXEC.","ADBC (CL_SQL_STATEMENT->execute_procedure, CL_SQL_CONNECTION)"],
-["ABAP과 SAP HANA","abenabap_hana.htm","sql",0,"SAP HANA를 AS ABAP의 표준 DB로 쓸 때 알아 둘 것들이에요. 계산을 DB로 내려 보내는(code pushdown) 방법(ABAP SQL 식, CDS, AMDP)과 HANA 전용 기능(세션 변수, Cached View, 논리 스키마, Data Aging, XSA 객체 접근)을 다뤄요.","\" HANA Cached View 사용: 힌트 + 집계 + GROUP BY\nSELECT carrid, SUM( seatsocc ) AS occ\n  FROM demo_cds_cached_view\n  GROUP BY carrid\n  INTO TABLE @DATA(lt_occ)\n  %_HINTS HDB 'RESULT_CACHE'.",""],
+["CX_SQL_EXCEPTION","abencx_sql_exception.htm","sql",0,"ADBC에서 나는 모든 오류의 예외 클래스예요. DB 오류인지, 이미 있는 객체·없는 객체인지, 중복 키인지를 속성으로 알려 줘요.","TRY.\n    NEW cl_sql_statement( )->execute_update( gv_sql ).\n  CATCH cx_sql_exception INTO DATA(lx).\n    IF lx->duplicate_key = abap_true.\n      \" 중복 키\n    ELSEIF lx->db_error = abap_true.\n      DATA(gv_code) = lx->sql_code.\n      DATA(gv_msg)  = lx->sql_message.\n    ENDIF.\nENDTRY.",""],
+["EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)","abapexec_cursor.htm","sql",0,"EXEC SQL 안에서 쓰는 SAP 전용 문법이에요. ABAP 변수는 앞에 콜론(:)을 붙이고, SELECT ... INTO :변수로 받고, OPEN·FETCH NEXT·CLOSE로 커서를 다뤄요. 새 코드에는 ADBC를 써요.","DATA gv_carr TYPE spfli-carrid VALUE 'LH'.\nDATA gv_conn TYPE spfli-connid.\nDATA gv_cur  TYPE c LENGTH 20 VALUE 'C1'.\n\nEXEC SQL.\n  OPEN :gv_cur FOR SELECT connid FROM spfli\n    WHERE mandt = :sy-mandt AND carrid = :gv_carr\nENDEXEC.\nDO.\n  EXEC SQL.\n    FETCH NEXT :gv_cur INTO :gv_conn\n  ENDEXEC.\n  IF sy-subrc <> 0. EXIT. ENDIF.\nENDDO.\nEXEC SQL.\n  CLOSE :gv_cur\nENDEXEC.","ADBC (CL_SQL_STATEMENT)"],
+["EXEC SQL: EXECUTE PROCEDURE, CONNECT","abapexec_procedure.htm","sql",0,"EXEC SQL 안에서 DB 저장 프로시저를 IN/OUT/INOUT 파라미터로 부르고(EXECUTE PROCEDURE), 다른 DB 연결을 열고 고르는(CONNECT TO, SET CONNECTION, DISCONNECT) SAP 전용 문장이에요.","EXEC SQL.\n  CONNECT TO 'ZSEC_DB' AS 'SEC'\nENDEXEC.\nEXEC SQL.\n  EXECUTE PROCEDURE zinc_price ( IN :gv_pct, OUT :gv_cnt )\nENDEXEC.\nEXEC SQL.\n  SET CONNECTION DEFAULT\nENDEXEC.","ADBC (CL_SQL_STATEMENT->execute_procedure, CL_SQL_CONNECTION)"],
+["ABAP과 SAP HANA","abenabap_hana.htm","sql",0,"SAP HANA를 AS ABAP의 표준 DB로 쓸 때 알아 둘 것들이에요. 계산을 DB로 내려 보내는(code pushdown) 방법(ABAP SQL 식, CDS, AMDP)과 HANA 전용 기능(세션 변수, Cached View, 논리 스키마, Data Aging, XSA 객체 접근)을 다뤄요.","\" HANA Cached View 사용: 힌트 + 집계 + GROUP BY\nSELECT carrid, SUM( seatsocc ) AS occ\n  FROM demo_cds_cached_view\n  GROUP BY carrid\n  INTO TABLE @DATA(gt_occ)\n  %_HINTS HDB 'RESULT_CACHE'.",""],
 ["SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)","abenhana_session_variables.htm","sql",0,"HANA DB의 전역 변수로, ABAP에서 읽기를 할 때 클라이언트, 사용자, 언어, 날짜 같은 ABAP 값이 채워져요. SQLScript에서 SESSION_CONTEXT( '이름' )으로, CDS에서 $session.이름으로 읽어요.","\" ADBC로 읽기\nDATA(lo_res) = NEW cl_sql_statement( )->execute_query(\n  `SELECT SESSION_CONTEXT( 'APPLICATIONUSER' ) FROM dummy` ).",""],
 ["SAP HANA 논리 스키마 (Logical Schema)","abenlogical_database_schemas.htm","sql",0,"AMDP 매크로 $ABAP.schema에서 쓰는, HANA DB 스키마의 별명이에요. 논리 DB 스키마는 ADT에서 만드는 저장소 객체이고, 실제 스키마와의 연결은 DB_SCHEMA_MAP 트랜잭션(테이블 AMDP_SCHEMA_MAP)에서 해요. ABAP이 관리하는 HDI 컨테이너(AMHC)의 논리 HDI 컨테이너도 있어요.","METHOD read_ext BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT\n                USING SCHEMA zext_schema OBJECTS ext_table.\n  et_rows = SELECT * FROM \"$ABAP.schema( zext_schema )\".ext_table;\nENDMETHOD.",""],
-["Data Aging (SAP HANA)","abenhana_data_aging.htm","sql",0,"HANA 테이블의 데이터를 현재(HOT)와 오래된(COLD) 것으로 나눠, 오래된 데이터는 메모리 밖 파티션에 두는 개념이에요. 온도 컬럼 _DATAAGING으로 구분하고, ABAP DB 인터페이스는 기본으로 현재 데이터만 읽어요.","TRY.\n    \" 1년 전 데이터까지 읽도록 세션 온도 바꾸기\n    cl_abap_session_temperature=>get_session_control(\n      )->set_temperature( im_temperature = CONV d( sy-datlo - 365 ) ).\n  CATCH cx_abap_session_temperature.\nENDTRY.\nSELECT * FROM zaged_table INTO TABLE @DATA(lt_all).",""],
+["Data Aging (SAP HANA)","abenhana_data_aging.htm","sql",0,"HANA 테이블의 데이터를 현재(HOT)와 오래된(COLD) 것으로 나눠, 오래된 데이터는 메모리 밖 파티션에 두는 개념이에요. 온도 컬럼 _DATAAGING으로 구분하고, ABAP DB 인터페이스는 기본으로 현재 데이터만 읽어요.","TRY.\n    \" 1년 전 데이터까지 읽도록 세션 온도 바꾸기\n    cl_abap_session_temperature=>get_session_control(\n      )->set_temperature( im_temperature = CONV d( sy-datlo - 365 ) ).\n  CATCH cx_abap_session_temperature.\nENDTRY.\nSELECT * FROM zaged_table INTO TABLE @DATA(gt_all).",""],
 ["Object Services (OS)","abenabap_object_services.htm","sql",0,"DB 테이블을 영속 객체(persistent object)로 다루는 옛 객체지향 프레임워크예요. Persistence Service(객체 ↔ 테이블), Transaction Service(객체지향 트랜잭션), Query Service(조건으로 객체 찾기)로 되어 있어요. Mapping Assistant 지원이 끝나서 새로 쓰지 않아요.","\" 클래스 에이전트로 영속 객체 읽고 바꾸기 (OS를 쓰던 옛 코드)\nDATA(lo_agent) = ca_flight=>agent.\nDATA(lo_flight) = lo_agent->get_persistent( i_carrid = 'LH' i_connid = '0400' ).\nlo_flight->set_seatsocc( 100 ).\nCOMMIT WORK.","ABAP SQL, RAP (EML)"],
 ["OS: Transaction Service","abenabap_object_services_transact.htm","sql",0,"Object Services의 객체지향 트랜잭션이에요. 트랜잭션 관리자에서 트랜잭션 객체를 만들고 START, END(커밋), UNDO(되돌리기)로 다뤄요. 안에서는 여전히 업데이트 함수 모듈과 COMMIT WORK를 써요.","cl_os_system=>init_and_set_modes( i_external_commit = oscon_false\n                                  i_update_mode     = oscon_dmode_default ).\nDATA(lo_tm) = cl_os_system=>get_transaction_manager( ).\nDATA(lo_tx) = lo_tm->create_transaction( ).\nlo_tx->start( ).\n\" 영속 객체 바꾸기\nlo_tx->end( ).          \" 최상위 트랜잭션이면 COMMIT WORK","ABAP SQL + COMMIT WORK, RAP"],
-["OS: Query Service","abenabap_object_services_query.htm","sql",0,"조건식(쿼리 조건)과 정렬 조건으로 영속 객체를 찾아 불러와요. 쿼리 관리자로 쿼리 객체를 만들고, 클래스 에이전트의 GET_PERSISTENT_BY_QUERY로 실행해요.","DATA(lo_qm) = cl_os_system=>get_query_manager( ).\nDATA(lo_q)  = lo_qm->create_query(\n  i_filter  = `CARRID = PAR1 AND SEATSOCC > PAR2`\n  i_ordering = `FLDATE DESCENDING` ).\nDATA(lt_obj) = ca_flight=>agent->if_os_ca_persistency~get_persistent_by_query(\n  i_query = lo_q i_par1 = 'LH' i_par2 = 100 ).","ABAP SQL"]
+["OS: Query Service","abenabap_object_services_query.htm","sql",0,"조건식(쿼리 조건)과 정렬 조건으로 영속 객체를 찾아 불러와요. 쿼리 관리자로 쿼리 객체를 만들고, 클래스 에이전트의 GET_PERSISTENT_BY_QUERY로 실행해요.","DATA(lo_qm) = cl_os_system=>get_query_manager( ).\nDATA(lo_q)  = lo_qm->create_query(\n  i_filter  = `CARRID = PAR1 AND SEATSOCC > PAR2`\n  i_ordering = `FLDATE DESCENDING` ).\nDATA(gt_obj) = ca_flight=>agent->if_os_ca_persistency~get_persistent_by_query(\n  i_query = lo_q i_par1 = 'LH' i_par2 = 100 ).","ABAP SQL"]
 );
 
 Object.assign(DETAIL, {
 "Native SQL 개요": {
-  src: ["abennative_sql_type_mapping.htm", "abennativesql.htm"],
-  p: [
-    "Native SQL은 DB 인터페이스의 Native SQL 인터페이스로 넘어가요. 기본으로 표준 연결과 ABAP DB 스키마를 써요. 새 기능(새 SQL 문장, 인터널 테이블 묶음 처리 등)은 ADBC에만 추가돼요.",
-    "Native SQL은 DB 종류에 따라 달라요. Dictionary 필드 순서를 지켜 주지 않아서 DB의 실제 컬럼 순서를 직접 맞춰야 하고, 클라이언트 컬럼도 직접 조건에 넣어야 해요. 테이블 버퍼도 쓰지 않아요.",
-    "ABAP 변수와 DB 컬럼 사이에는 타입 매핑이 일어나요. 타입이 맞으면 그대로 넘어가고, 다르면 Native SQL 인터페이스가 DB마다 다른 방식으로 바꿔요(예외가 날 수 있어요)."
+  lvl: "심화", pre: ["EXEC SQL"],
+  p: ["Native SQL은 DB 인터페이스의 Native SQL 인터페이스로 넘어가요. 기본으로 표준 연결과 ABAP DB 스키마를 써요. 새 기능(새 SQL 문장, 인터널 테이블 묶음 처리 등)은 ADBC에만 추가돼요.", "Native SQL은 DB 종류에 따라 달라요. Dictionary 필드 순서를 지켜 주지 않아서 DB의 실제 컬럼 순서를 직접 맞춰야 하고, 클라이언트 컬럼도 직접 조건에 넣어야 해요. 테이블 버퍼도 쓰지 않아요.", "ABAP 변수와 DB 컬럼 사이에는 타입 매핑이 일어나요. 타입이 맞으면 그대로 넘어가고, 다르면 Native SQL 인터페이스가 DB마다 다른 방식으로 바꿔요(예외가 날 수 있어요)."],
+  g: [
+    ["ABAP 타입 → HANA 타입 (Native SQL)", [
+      ["b, s / i / int8", "SMALLINT / INTEGER / BIGINT", ""],
+      ["p( len ) DECIMALS dec", "DECIMAL( 2len-1, dec )", ""],
+      ["decfloat16 / decfloat34", "SMALLDECIMAL / DECIMAL( 34 )", ""],
+      ["f", "DOUBLE", ""],
+      ["c( len ), n( len ) / string", "NVARCHAR( len ) / NCLOB", ""],
+      ["x( len ) / xstring", "VARBINARY( len ) / BLOB", ""]
+    ], ["ABAP", "HANA", "비고"]]
   ],
-  g: [["ABAP 타입 → HANA 타입 (Native SQL)", [
-    ["b, s / i / int8", "SMALLINT / INTEGER / BIGINT", ""],
-    ["p( len ) DECIMALS dec", "DECIMAL( 2len-1, dec )", ""],
-    ["decfloat16 / decfloat34", "SMALLDECIMAL / DECIMAL( 34 )", ""],
-    ["f", "DOUBLE", ""],
-    ["c( len ), n( len ) / string", "NVARCHAR( len ) / NCLOB", ""],
-    ["x( len ) / xstring", "VARBINARY( len ) / BLOB", ""],
-    ["d / t / utclong", "DATE 또는 NVARCHAR( 8 ) / TIME 또는 NVARCHAR( 6 ) / TIMESTAMP", ""]
-  ], ["ABAP", "HANA", "비고"]]],
-  n: ["가능하면 ABAP SQL을 써요(프로그래밍 가이드라인). Native SQL은 DDL이나 ABAP SQL에 없는 DB 기능이 꼭 필요할 때만 써요.", "EXEC SQL은 아직 지원되지만 새 프로그램에서는 쓰지 말아요. 기본 형태는 [[EXEC SQL]]을 봐요."]
+  n: [
+    "가능하면 ABAP SQL을 써요(프로그래밍 가이드라인). Native SQL은 DDL이나 ABAP SQL에 없는 DB 기능이 꼭 필요할 때만 써요.",
+    "EXEC SQL은 아직 지원되지만 새 프로그램에서는 쓰지 말아요. 기본 형태는 [[EXEC SQL]]을 봐요.",
+    "나머지 옵션과 주의는 [[Native SQL 개요, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abennative_sql_type_mapping.htm",
+    "abennativesql.htm"
+  ]
 },
 "ADBC: CL_SQL_STATEMENT": {
-  src: ["abencl_sql_statement.htm", "abenadbc_ddl_dml.htm", "abenadbc_query.htm", "abenadbc_procedure.htm", "abenadbc_execute.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["실행 메서드", [
       ["EXECUTE_DDL( statement )", "CREATE, DROP, ALTER 같은 DDL", ""],
-      ["EXECUTE_UPDATE( statement )", "INSERT, UPDATE, DELETE. 반환값 ROWS_PROCESSED", "DATA(n) = lo->execute_update( lv_sql )"],
+      ["EXECUTE_UPDATE( statement )", "INSERT, UPDATE, DELETE. 반환값 ROWS_PROCESSED", "DATA(n) = lo->execute_update( gv_sql )"],
       ["EXECUTE_QUERY( statement [hold_cursor] )", "SELECT. CL_SQL_RESULT_SET 반환. HOLD_CURSOR = X면 DB LUW 뒤에도 유지", ""],
       ["EXECUTE_PROCEDURE( proc_name )", "저장 프로시저 호출 (반환값 있는 함수는 안 돼요)", ""],
       ["EXECUTE( statement )", "위 문장 모두", ""]
@@ -18452,19 +18726,31 @@ Object.assign(DETAIL, {
     "값은 문자열에 이어 붙이지 말고 ?와 SET_PARAM으로 넘겨요(SQL 주입 방지, 타입 매핑).",
     "클라이언트 컬럼을 꼭 조건에 넣어요. HANA에서 SESSION_VARIABLE 방식 CDS View를 읽으면 세션 변수 CDS_CLIENT가 쓰여요.",
     "COMMIT, ROLLBACK을 SQL 문장으로 보내지 말고 CL_SQL_CONNECTION의 메서드를 써요."
+  ],
+  src: [
+    "abencl_sql_statement.htm",
+    "abenadbc_ddl_dml.htm",
+    "abenadbc_query.htm",
+    "abenadbc_procedure.htm",
+    "abenadbc_execute.htm"
   ]
 },
 "ADBC: CL_SQL_PREPARED_STATEMENT": {
-  g: [["사용 순서", [
-    ["NEW cl_sql_prepared_statement( statement [con_ref] )", "?가 있는 문장을 준비해요", ""],
-    ["SET_PARAM / SET_PARAM_STRUCT / SET_PARAM_TABLE", "?에 변수 바인딩", ""],
-    ["EXECUTE_UPDATE( ) / EXECUTE_QUERY( ) ...", "문장 없이 실행. 변수 값을 바꿔 다시 실행", ""],
-    ["CLOSE( )", "DB 자원 해제", ""]
-  ]]],
-  n: ["work process가 바뀌면(암묵적 DB 커밋) 준비한 문장을 더 쓸 수 없어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["사용 순서", [
+      ["NEW cl_sql_prepared_statement( statement [con_ref] )", "?가 있는 문장을 준비해요", ""],
+      ["SET_PARAM / SET_PARAM_STRUCT / SET_PARAM_TABLE", "?에 변수 바인딩", ""],
+      ["EXECUTE_UPDATE( ) / EXECUTE_QUERY( ) ...", "문장 없이 실행. 변수 값을 바꿔 다시 실행", ""],
+      ["CLOSE( )", "DB 자원 해제", ""]
+    ]]
+  ],
+  n: [
+    "work process가 바뀌면(암묵적 DB 커밋) 준비한 문장을 더 쓸 수 없어요."
+  ]
 },
 "ADBC: CL_SQL_CONNECTION": {
-  src: ["abenadbc_transaction.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["연결 얻기", [
       ["GET_ABAP_CONNECTION( con_name )", "DEFAULT, DBCON의 보조 연결 이름, R/3*서비스 연결을 공유 ABAP 연결로 (대소문자 구분)", ""],
@@ -18477,100 +18763,141 @@ Object.assign(DETAIL, {
       ["SET_ISOLATION_LEVEL, SET_LOCK_WAIT_TIMEOUT, AUTOCOMMIT_DDL", "HANA의 SET TRANSACTION 대신 써요. DB LUW 끝에 기본값으로 돌아가요", ""]
     ]]
   ],
-  n: ["연결마다 DB LUW가 따로예요. work process가 바뀌면 열린 모든 연결에 암묵적 커밋이 일어나고 표준 연결이 마지막이에요.", "자세한 연결 종류는 [[DB 연결 (Database Connections)]]을 봐요."]
+  n: [
+    "연결마다 DB LUW가 따로예요. work process가 바뀌면 열린 모든 연결에 암묵적 커밋이 일어나고 표준 연결이 마지막이에요.",
+    "자세한 연결 종류는 [[DB 연결 (Database Connections)]]을 봐요."
+  ],
+  src: [
+    "abenadbc_transaction.htm"
+  ]
 },
 "CX_SQL_EXCEPTION": {
-  g: [["속성", [
-    ["DB_ERROR", "DB가 문장을 실행하지 못했으면 X. SQL_CODE, SQL_MESSAGE에 자세한 정보", ""],
-    ["DBOBJECT_EXISTS / DBOBJECT_NOT_EXISTS", "이미 있는 객체를 만들려 함 / 없는 객체에 접근", ""],
-    ["DUPLICATE_KEY", "DML이 고유 키를 어겼어요", ""],
-    ["INTERNAL_ERROR", "DBMS 내부 오류 코드", ""],
-    ["INVALID_CURSOR", "잘못되거나 닫힌 커서 사용", ""],
-    ["SQL_CODE / SQL_MESSAGE", "DB 고유 오류 코드 / 메시지", ""]
-  ], ["속성", "뜻", "예"]]]
+  lvl: "심화", pre: [],
+  g: [
+    ["속성", [
+      ["DB_ERROR", "DB가 문장을 실행하지 못했으면 X. SQL_CODE, SQL_MESSAGE에 자세한 정보", ""],
+      ["DBOBJECT_EXISTS / DBOBJECT_NOT_EXISTS", "이미 있는 객체를 만들려 함 / 없는 객체에 접근", ""],
+      ["DUPLICATE_KEY", "DML이 고유 키를 어겼어요", ""],
+      ["INTERNAL_ERROR", "DBMS 내부 오류 코드", ""],
+      ["INVALID_CURSOR", "잘못되거나 닫힌 커서 사용", ""],
+      ["SQL_CODE / SQL_MESSAGE", "DB 고유 오류 코드 / 메시지", ""]
+    ], ["속성", "뜻", "예"]]
+  ]
 },
 "EXEC SQL: 호스트 변수, INTO, 커서 (OPEN, FETCH, CLOSE)": {
-  src: ["abapexec_literal.htm", "abapexec_host.htm", "abapexec_into.htm", "abapendexec.htm"],
-  g: [["SAP 전용 요소", [
-    ["리터럴", "ABAP 문법의 숫자·글자 리터럴. 리터럴 연산자 & 는 못 써요", "'LH'"],
-    [":dobj", "호스트 변수 (평평한 기본 필드, 평평한 구조). 필드 심볼 가능, 역참조 안 돼요.", ":lv_carr"],
-    ["INTO [STRUCTURE] :h1 [, :h2]", "SELECT·FETCH 결과를 받기. 구조는 성분을 쉼표로 쓴 것처럼 다뤄요. 여러 줄이면 아무 한 줄", ""],
-    ["OPEN dbcur FOR SELECT ...", "커서 열기 (dbcur는 평평한 글자형 호스트 변수)", ""],
-    ["FETCH NEXT dbcur INTO ...", "한 줄 읽기. 없으면 sy-subrc = 4, sy-dbcnt는 지금까지 읽은 수", ""],
-    ["CLOSE dbcur", "커서 닫기", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["SAP 전용 요소", [
+      ["리터럴", "ABAP 문법의 숫자·글자 리터럴. 리터럴 연산자 & 는 못 써요", "'LH'"],
+      [":dobj", "호스트 변수 (평평한 기본 필드, 평평한 구조). 필드 심볼 가능, 역참조 안 돼요.", ":gv_carr"],
+      ["INTO [STRUCTURE] :h1 [, :h2]", "SELECT·FETCH 결과를 받기. 구조는 성분을 쉼표로 쓴 것처럼 다뤄요. 여러 줄이면 아무 한 줄", ""],
+      ["OPEN dbcur FOR SELECT ...", "커서 열기 (dbcur는 평평한 글자형 호스트 변수)", ""],
+      ["FETCH NEXT dbcur INTO ...", "한 줄 읽기. 없으면 sy-subrc = 4, sy-dbcnt는 지금까지 읽은 수", ""],
+      ["CLOSE dbcur", "커서 닫기", ""]
+    ]]
+  ],
   n: [
     "ENDEXEC가 sy-subrc(0 성공, 4 실패)와 sy-dbcnt(마지막 문장이 처리한 줄 수)를 정해요. INSERT·UPDATE가 중복 키를 만들면 예외 없이 sy-subrc = 4예요.",
     "글자 호스트 변수의 뒤 공백은 잘려요. 열거형 변수는 못 써요.",
     "WITH로 시작하는 문장처럼 INTO를 못 쓰는 곳에서는 OPEN 커서나 ADBC를 써요.",
     "옛 PERFORMING 옵션(줄마다 서브루틴 호출)은 Obsolete예요."
+  ],
+  src: [
+    "abapexec_literal.htm",
+    "abapexec_host.htm",
+    "abapexec_into.htm",
+    "abapendexec.htm"
   ]
 },
 "EXEC SQL: EXECUTE PROCEDURE, CONNECT": {
-  src: ["abapexec_connection.htm"],
-  g: [["문장", [
-    ["EXECUTE PROCEDURE proc ( IN a, OUT b, INOUT c )", "저장 프로시저 호출. 모든 파라미터에 IN/OUT/INOUT를 붙여요 (함수는 안 돼요)", ""],
-    ["CONNECT TO conn [AS name]", "연결을 열거나 다시 쓰고 지금 연결로 정해요. conn은 DBCON 이름이나 R/3*이름", "CONNECT TO 'ZSEC_DB'"],
-    ["SET CONNECTION { conn | DEFAULT }", "지금 연결을 바꿔요", ""],
-    ["GET CONNECTION :conn", "지금 연결 이름을 읽어요", ""],
-    ["DISCONNECT conn", "그 연결을 닫아요. 커밋하지 않은 변경은 버려져요", ""]
-  ]]],
-  n: ["CONNECT TO ... AS로 붙인 이름은 ABAP SQL의 CONNECTION 옵션에서도 쓸 수 있어요.", "HANA의 SQLScript 프로시저는 AMDP나 CALL DATABASE PROCEDURE로 부르는 게 좋아요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["문장", [
+      ["EXECUTE PROCEDURE proc ( IN a, OUT b, INOUT c )", "저장 프로시저 호출. 모든 파라미터에 IN/OUT/INOUT를 붙여요 (함수는 안 돼요)", ""],
+      ["CONNECT TO conn [AS name]", "연결을 열거나 다시 쓰고 지금 연결로 정해요. conn은 DBCON 이름이나 R/3*이름", "CONNECT TO 'ZSEC_DB'"],
+      ["SET CONNECTION { conn | DEFAULT }", "지금 연결을 바꿔요", ""],
+      ["GET CONNECTION :conn", "지금 연결 이름을 읽어요", ""],
+      ["DISCONNECT conn", "그 연결을 닫아요. 커밋하지 않은 변경은 버려져요", ""]
+    ]]
+  ],
+  n: [
+    "CONNECT TO ... AS로 붙인 이름은 ABAP SQL의 CONNECTION 옵션에서도 쓸 수 있어요.",
+    "HANA의 SQLScript 프로시저는 AMDP나 CALL DATABASE PROCEDURE로 부르는 게 좋아요."
+  ],
+  src: [
+    "abapexec_connection.htm"
+  ]
 },
 "ABAP과 SAP HANA": {
-  src: ["abenhana_cached_views.htm", "abenhana_set_transaction.htm", "abensap_hana_access.htm", "abensap_hana_access_xsa.htm"],
-  p: [
-    "AS ABAP은 HANA를 두 가지로 써요. ① 독립 HANA 장비에 보조 연결(ADBC 등)로 접근, ② HANA를 표준 DB로 쓰기. ②에서는 HANA도 일반 관계형 DB처럼 보이고 ABAP SQL, Native SQL, AMDP로 접근해요.",
-    "HANA의 인메모리 성능을 살리려면 계산을 DB로 내려 보내요: ABAP SQL의 조인·SQL 식·집계, ABAP CDS, 그래도 안 되면 AMDP.",
-    "Cached View: View 결과를 캐시해서 반복 집계를 줄여요. 조건은 ① View에 캐시가 정의돼 있고(ALTER ... ADD CACHE, Dictionary의 동적 캐시), ② %_HINTS HDB 'RESULT_CACHE'를 쓰고, ③ 쿼리에 집계 식과 GROUP BY가 있는 것이에요. 캐시 사용 여부는 [[SELECT, EXTENDED RESULT]]로 확인해요(CVIEW_ 메서드).",
-    "트랜잭션 동작(SET TRANSACTION ...)은 Native SQL로 바꾸지 말고 CL_SQL_CONNECTION의 SET_ISOLATION_LEVEL, SET_LOCK_WAIT_TIMEOUT, AUTOCOMMIT_DDL을 써요. 설정이 DB LUW를 넘어 남아 다른 ABAP 접근에 영향을 줄 수 있어서예요.",
-    "HANA XS 객체: XSA(현재)의 HDI 객체는 ABAP이 관리하는 HDI 컨테이너(AMHC)를 만들어 논리 HDI 컨테이너로 AMDP에서 읽거나 ADBC로 읽어요. 옛 XSC 전용 방법은 Obsolete이고 HANA Cloud에서는 지원하지 않아요."
+  lvl: "심화", pre: ["SELECT, EXTENDED RESULT"],
+  p: ["AS ABAP은 HANA를 두 가지로 써요. ① 독립 HANA 장비에 보조 연결(ADBC 등)로 접근, ② HANA를 표준 DB로 쓰기. ②에서는 HANA도 일반 관계형 DB처럼 보이고 ABAP SQL, Native SQL, AMDP로 접근해요.", "HANA의 인메모리 성능을 살리려면 계산을 DB로 내려 보내요: ABAP SQL의 조인·SQL 식·집계, ABAP CDS, 그래도 안 되면 AMDP.", "Cached View: View 결과를 캐시해서 반복 집계를 줄여요. 조건은 ① View에 캐시가 정의돼 있고(ALTER ... ADD CACHE, Dictionary의 동적 캐시), ② %_HINTS HDB 'RESULT_CACHE'를 쓰고, ③ 쿼리에 집계 식과 GROUP BY가 있는 것이에요. 캐시 사용 여부는 [[SELECT, EXTENDED RESULT]]로 확인해요(CVIEW_ 메서드).", "트랜잭션 동작(SET TRANSACTION ...)은 Native SQL로 바꾸지 말고 CL_SQL_CONNECTION의 SET_ISOLATION_LEVEL, SET_LOCK_WAIT_TIMEOUT, AUTOCOMMIT_DDL을 써요. 설정이 DB LUW를 넘어 남아 다른 ABAP 접근에 영향을 줄 수 있어서예요.", "HANA XS 객체: XSA(현재)의 HDI 객체는 ABAP이 관리하는 HDI 컨테이너(AMHC)를 만들어 논리 HDI 컨테이너로 AMDP에서 읽거나 ADBC로 읽어요. 옛 XSC 전용 방법은 Obsolete이고 HANA Cloud에서는 지원하지 않아요."],
+  g: [
+    ["관련 항목", [
+      ["세션 변수", "CLIENT, CDS_CLIENT, APPLICATIONUSER, LOCALE_SAP, SAP_SYSTEM_DATE ...", "SAP HANA 세션 변수"],
+      ["논리 스키마", "$ABAP.schema로 쓰는 스키마 별명", "SAP HANA 논리 스키마"],
+      ["Data Aging", "HOT/COLD 데이터 분리", "Data Aging (SAP HANA)"],
+      ["AMDP", "SQLScript로 DB 프로시저·함수", "AMDP"],
+      ["Cached View", "%_HINTS HDB 'RESULT_CACHE' + 집계 + GROUP BY", ""]
+    ], ["주제", "내용", "항목"]]
   ],
-  g: [["관련 항목", [
-    ["세션 변수", "CLIENT, CDS_CLIENT, APPLICATIONUSER, LOCALE_SAP, SAP_SYSTEM_DATE ...", "SAP HANA 세션 변수"],
-    ["논리 스키마", "$ABAP.schema로 쓰는 스키마 별명", "SAP HANA 논리 스키마"],
-    ["Data Aging", "HOT/COLD 데이터 분리", "Data Aging (SAP HANA)"],
-    ["AMDP", "SQLScript로 DB 프로시저·함수", "AMDP"],
-    ["Cached View", "%_HINTS HDB 'RESULT_CACHE' + 집계 + GROUP BY", ""]
-  ], ["주제", "내용", "항목"]]]
+  src: [
+    "abenhana_cached_views.htm",
+    "abenhana_set_transaction.htm",
+    "abensap_hana_access.htm",
+    "abensap_hana_access_xsa.htm"
+  ]
 },
 "SAP HANA 세션 변수 (CLIENT, CDS_CLIENT ...)": {
-  g: [["ABAP 값이 채워지는 세션 변수", [
-    ["CLIENT", "sy-mandt (지금 클라이언트)", ""],
-    ["CDS_CLIENT", "보통 CLIENT와 같고, USING CLIENT나 AMDP OPTIONS CDS SESSION CLIENT로 바뀌어요. CDS의 $session.client", ""],
-    ["APPLICATIONUSER", "sy-uname", ""],
-    ["LOCALE_SAP", "sy-langu (SET LOCALE LANGUAGE로 바꾼 값 포함)", ""],
-    ["SAP_SYSTEM_DATE", "sy-datum", ""]
-  ], ["변수", "값", "비고"]]],
-  n: ["AMDP 메서드에서 읽으면 파라미터가 필요 없어지지만 ABAP에서 부를 때만 값이 맞아요. AMDP에서 SET으로 세션 변수를 쓰는 것은 금지예요.", "CDS의 $session 변수는 ABAP SQL로 읽을 때 모든 DB에서 돼요(HANA만이 아니에요)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["ABAP 값이 채워지는 세션 변수", [
+      ["CLIENT", "sy-mandt (지금 클라이언트)", ""],
+      ["CDS_CLIENT", "보통 CLIENT와 같고, USING CLIENT나 AMDP OPTIONS CDS SESSION CLIENT로 바뀌어요. CDS의 $session.client", ""],
+      ["APPLICATIONUSER", "sy-uname", ""],
+      ["LOCALE_SAP", "sy-langu (SET LOCALE LANGUAGE로 바꾼 값 포함)", ""],
+      ["SAP_SYSTEM_DATE", "sy-datum", ""]
+    ], ["변수", "값", "비고"]]
+  ],
+  n: [
+    "AMDP 메서드에서 읽으면 파라미터가 필요 없어지지만 ABAP에서 부를 때만 값이 맞아요. AMDP에서 SET으로 세션 변수를 쓰는 것은 금지예요.",
+    "CDS의 $session 변수는 ABAP SQL로 읽을 때 모든 DB에서 돼요(HANA만이 아니에요)."
+  ]
 },
 "SAP HANA 논리 스키마 (Logical Schema)": {
-  g: [["종류와 매핑", [
-    ["논리 DB 스키마", "ADT에서 만드는 운반 가능한 저장소 객체. 이름과 'ABAP DB 스키마 매핑 허용' 플래그", ""],
-    ["매핑 (논리 DB 스키마)", "트랜잭션 DB_SCHEMA_MAP, 테이블 AMDP_SCHEMA_MAP (클라이언트 무관). SAP가 만든 매핑은 고객에게 운반되지 않아요", ""],
-    [":abap_db_schema", "지금 ABAP DB 스키마에 매핑하는 예약 이름", ""],
-    ["논리 HDI 컨테이너", "AMHC 정의의 일부 (저장소 객체 없음). 매핑은 SCTS_AMHC", ""]
-  ]]],
-  n: ["사용은 AMDP 매크로 \"$ABAP.schema( ... )\"와 METHOD의 USING SCHEMA ... OBJECTS ...로 해요. [[AMDP 매크로 ($ABAP.type, $ABAP.schema)]]를 봐요."]
+  lvl: "심화", pre: ["AMDP 매크로 ($ABAP.type, $ABAP.schema)"],
+  g: [
+    ["종류와 매핑", [
+      ["논리 DB 스키마", "ADT에서 만드는 운반 가능한 저장소 객체. 이름과 'ABAP DB 스키마 매핑 허용' 플래그", ""],
+      ["매핑 (논리 DB 스키마)", "트랜잭션 DB_SCHEMA_MAP, 테이블 AMDP_SCHEMA_MAP (클라이언트 무관). SAP가 만든 매핑은 고객에게 운반되지 않아요", ""],
+      [":abap_db_schema", "지금 ABAP DB 스키마에 매핑하는 예약 이름", ""],
+      ["논리 HDI 컨테이너", "AMHC 정의의 일부 (저장소 객체 없음). 매핑은 SCTS_AMHC", ""]
+    ]]
+  ],
+  n: [
+    "사용은 AMDP 매크로 \"$ABAP.schema( ... )\"와 METHOD의 USING SCHEMA ... OBJECTS ...로 해요. [[AMDP 매크로 ($ABAP.type, $ABAP.schema)]]를 봐요."
+  ]
 },
 "Data Aging (SAP HANA)": {
-  src: ["abenhana_data_aging_druls.htm"],
-  g: [["오래된 데이터 다루기", [
-    ["프로필 파라미터 abap/data_aging", "Data Aging 켜기·끄기", ""],
-    ["@DataAging.noAgingRestriction:true", "그 CDS View·테이블 함수를 ABAP SQL로 읽으면 모든 데이터를 읽어요", ""],
-    ["CL_ABAP_SESSION_TEMPERATURE, CL_ABAP_STACK_TEMPERATURE", "지금 문맥의 온도(읽을 범위)를 바꿔요", ""],
-    ["의존 규칙 (Dependency Rule)", "온도 컬럼과 날짜 컬럼의 관계를 HANA에 알려 오래된 데이터 접근을 최적화 (필터·조인 규칙)", ""]
-  ]]],
-  n: ["온도 컬럼 이름은 _DATAAGING으로 정해져 있어요. 파티션 나누기는 data aging run이 해요.", "AMDP 접근도 기본으로 현재 데이터만 읽어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["오래된 데이터 다루기", [
+      ["프로필 파라미터 abap/data_aging", "Data Aging 켜기·끄기", ""],
+      ["@DataAging.noAgingRestriction:true", "그 CDS View·테이블 함수를 ABAP SQL로 읽으면 모든 데이터를 읽어요", ""],
+      ["CL_ABAP_SESSION_TEMPERATURE, CL_ABAP_STACK_TEMPERATURE", "지금 문맥의 온도(읽을 범위)를 바꿔요", ""],
+      ["의존 규칙 (Dependency Rule)", "온도 컬럼과 날짜 컬럼의 관계를 HANA에 알려 오래된 데이터 접근을 최적화 (필터·조인 규칙)", ""]
+    ]]
+  ],
+  n: [
+    "온도 컬럼 이름은 _DATAAGING으로 정해져 있어요. 파티션 나누기는 data aging run이 해요.",
+    "AMDP 접근도 기본으로 현재 데이터만 읽어요."
+  ],
+  src: [
+    "abenhana_data_aging_druls.htm"
+  ]
 },
 "Object Services (OS)": {
-  src: ["abenabap_object_services_persist.htm", "abenos_persistence_terms.htm", "abenos_persistence_comps.htm", "abenos_persistence_state.htm", "abenos_persistence_mapping.htm", "abenos_persistence_inheritance.htm", "abenos_persistence_refs.htm", "abenos_persistence_commit.htm", "abenos_exceptions.htm"],
-  p: [
-    "영속 클래스(CL_persistent)는 Class Builder에서 DB 테이블과 객체-관계 매핑으로 만들어요. 클래스마다 클래스 에이전트(CA_persistent, 그 상위 CB_persistent)가 생성되고, 정적 속성 AGENT로 그 유일한 인스턴스를 얻어요.",
-    "매핑 방식: 업무 키(business key)로 매핑하면 테이블 PK 필드가 키 속성이 돼요. GUID(OS_GUID)로 매핑하면 클래스 GUID + 인스턴스 GUID로 된 OID로 객체를 구별하고, 이 OID로 영속 객체 참조를 DB에 저장할 수 있어요.",
-    "상속: 하위 영속 클래스는 상위의 매핑을 물려받아요. 추가 속성을 따로 테이블에 매핑하는 수직 매핑과, 같은 테이블에 넣는 수평 매핑이 있어요.",
-    "저장: 영속 객체의 변경은 COMMIT WORK 때 DB에 반영돼요. COMMIT WORK가 Persistence Service 메서드를 불러 변경을 모은 뒤 특별한 업데이트 함수 모듈을 IN UPDATE TASK로 등록하고 업데이트를 시작해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["영속 클래스(CL_persistent)는 Class Builder에서 DB 테이블과 객체-관계 매핑으로 만들어요. 클래스마다 클래스 에이전트(CA_persistent, 그 상위 CB_persistent)가 생성되고, 정적 속성 AGENT로 그 유일한 인스턴스를 얻어요.", "매핑 방식: 업무 키(business key)로 매핑하면 테이블 PK 필드가 키 속성이 돼요. GUID(OS_GUID)로 매핑하면 클래스 GUID + 인스턴스 GUID로 된 OID로 객체를 구별하고, 이 OID로 영속 객체 참조를 DB에 저장할 수 있어요.", "상속: 하위 영속 클래스는 상위의 매핑을 물려받아요. 추가 속성을 따로 테이블에 매핑하는 수직 매핑과, 같은 테이블에 넣는 수평 매핑이 있어요.", "저장: 영속 객체의 변경은 COMMIT WORK 때 DB에 반영돼요. COMMIT WORK가 Persistence Service 메서드를 불러 변경을 모은 뒤 특별한 업데이트 함수 모듈을 IN UPDATE TASK로 등록하고 업데이트를 시작해요."],
   g: [
     ["클래스 에이전트 주요 메서드", [
       ["CREATE_PERSISTENT( 키 )", "새 영속 객체 만들기 (COMMIT WORK 때 INSERT)", ""],
@@ -18593,11 +18920,26 @@ Object.assign(DETAIL, {
       ["CX_OS_TRANSACTION", "트랜잭션 오류", ""]
     ]]
   ],
-  n: ["Mapping Assistant 지원이 끝나서 새 매핑은 만들지 않아요. 지금은 ABAP SQL이나 RAP을 써요."],
-  chk: ["CX_OS_TRANSACTION 등 하위 예외 클래스 이름 전체는 원문 계층도에서 확인해요."]
+  n: [
+    "Mapping Assistant 지원이 끝나서 새 매핑은 만들지 않아요. 지금은 ABAP SQL이나 RAP을 써요."
+  ],
+  chk: [
+    "CX_OS_TRANSACTION 등 하위 예외 클래스 이름 전체는 원문 계층도에서 확인해요."
+  ],
+  src: [
+    "abenabap_object_services_persist.htm",
+    "abenos_persistence_terms.htm",
+    "abenos_persistence_comps.htm",
+    "abenos_persistence_state.htm",
+    "abenos_persistence_mapping.htm",
+    "abenos_persistence_inheritance.htm",
+    "abenos_persistence_refs.htm",
+    "abenos_persistence_commit.htm",
+    "abenos_exceptions.htm"
+  ]
 },
 "OS: Transaction Service": {
-  src: ["abenos_transaction_terms.htm", "abenos_transaction_comps.htm", "abenos_transaction_mode.htm", "abenos_transaction_nesting.htm", "abenos_transaction_luw.htm", "abenos_transaction_check.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["주요 메서드", [
       ["CL_OS_SYSTEM=>INIT_AND_SET_MODES", "트랜잭션 모드 설정 (프로그램당 한 번, OS 사용 전)", ""],
@@ -18605,18 +18947,30 @@ Object.assign(DETAIL, {
       ["CREATE_TRANSACTION, GET_CURRENT_TRANSACTION, GET_TOP_TRANSACTION", "트랜잭션 만들기·얻기", ""],
       ["START / END / UNDO", "시작 / 끝내기(최상위면 COMMIT WORK) / 되돌리기", ""],
       ["END_AND_CHAIN / UNDO_AND_CHAIN", "끝내거나 되돌리고 바로 새 트랜잭션 시작", ""],
-      ["REGISTER_CHECK_AGENT", "저장 전에 IF_OS_CHECK~IS_CONSISTENT를 부를 검사 에이전트 등록", ""],
-      ["GET_STATUS", "OSCON_TSTATUS_NEW, RUNNING, END_REQ, FIN_SUCCESS, FIN_UNDO, FIN_ABORT", ""]
+      ["REGISTER_CHECK_AGENT", "저장 전에 IF_OS_CHECK~IS_CONSISTENT를 부를 검사 에이전트 등록", ""]
     ]],
     ["트랜잭션 모드", [
       ["호환 모드 (E_EXTERNAL_COMMIT = OSCON_TRUE)", "옛 SAP LUW 안에서 써요. COMMIT WORK를 직접 써야 반영돼요. 최상위 트랜잭션은 자동으로 생겨요", ""],
       ["객체지향 모드 (OSCON_FALSE)", "최상위 트랜잭션의 END가 COMMIT WORK를 일으켜요. 트랜잭션 안에서 COMMIT WORK 금지예요.", ""]
     ]]
   ],
-  n: ["하위 트랜잭션은 감싼 트랜잭션 안에서 끝내야 하고, 끝나도 COMMIT WORK가 일어나지 않아요.", "옛 프로그램에서 OS를 처음 쓰면 호환 모드의 최상위 트랜잭션이 자동으로 시작돼요.", "검사 에이전트가 OSCON_FALSE를 돌려주면 예외가 나요."]
+  n: [
+    "하위 트랜잭션은 감싼 트랜잭션 안에서 끝내야 하고, 끝나도 COMMIT WORK가 일어나지 않아요.",
+    "옛 프로그램에서 OS를 처음 쓰면 호환 모드의 최상위 트랜잭션이 자동으로 시작돼요.",
+    "검사 에이전트가 OSCON_FALSE를 돌려주면 예외가 나요.",
+    "나머지 옵션과 주의는 [[OS: Transaction Service, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenos_transaction_terms.htm",
+    "abenos_transaction_comps.htm",
+    "abenos_transaction_mode.htm",
+    "abenos_transaction_nesting.htm",
+    "abenos_transaction_luw.htm",
+    "abenos_transaction_check.htm"
+  ]
 },
 "OS: Query Service": {
-  src: ["abenos_query_terms.htm", "abenos_query_comps.htm", "abenos_query_filter_cond.htm", "abenos_query_sort_cond.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["주요 메서드", [
       ["CL_OS_SYSTEM=>GET_QUERY_MANAGER", "쿼리 관리자 (IF_OS_QUERY_MANAGER)", ""],
@@ -18633,7 +18987,15 @@ Object.assign(DETAIL, {
       ["정렬 조건", "속성 ASCENDING | DESCENDING ...", "FLDATE DESCENDING"]
     ]]
   ],
-  n: ["실행할 때 안에서 WHERE 조건이 있는 SELECT가 만들어져요. 조건의 속성은 그 영속 클래스의 공개 영속 속성이어야 해요(아니면 예외)."]
+  n: [
+    "실행할 때 안에서 WHERE 조건이 있는 SELECT가 만들어져요. 조건의 속성은 그 영속 클래스의 공개 영속 속성이어야 해요(아니면 예외)."
+  ],
+  src: [
+    "abenos_query_terms.htm",
+    "abenos_query_comps.htm",
+    "abenos_query_filter_cond.htm",
+    "abenos_query_sort_cond.htm"
+  ]
 }
 });
 
@@ -18641,7 +19003,7 @@ Object.assign(DETAIL, {
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["Database LUW (DB 커밋·롤백)","abendb_transaction.htm","sql",0,"DB가 '전부 되거나 전부 안 되게' 처리하는 작업 묶음이에요. DB 커밋으로 끝나고, 오류가 나면 DB 롤백으로 시작 전 상태로 돌아가요. AS ABAP에서는 work process가 바뀔 때마다(화면 하나 끝날 때 등) 몰래 DB 커밋이 일어나요.","INSERT zlog FROM @gs_log.\n\" 지금 DB LUW에서만 보이는 변경\n\nCOMMIT CONNECTION default.     \" 표준 연결만 DB 커밋\n\" 또는 ROLLBACK CONNECTION default.",""],
-["격리 수준 (Isolation Level)","abendb_isolation.htm","sql",0,"다른 DB LUW가 아직 커밋하지 않은 변경을 읽을 수 있는지 정하는 수준이에요. Uncommitted read(커밋 전 데이터도 읽음)와 Committed read(커밋된 것만 읽음)가 있어요. SAP HANA와 Oracle은 공유 잠금 없이 마지막 커밋 상태를 읽어요.","\" 세션 A\nUPDATE sflight SET seatsocc = 10\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @lv_date.\n\" 아직 커밋 안 함\n\n\" 세션 B (SAP HANA)\nSELECT SINGLE seatsocc FROM sflight\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @lv_date\n  INTO @DATA(lv_occ).   \" A가 커밋하기 전의 값",""],
+["격리 수준 (Isolation Level)","abendb_isolation.htm","sql",0,"다른 DB LUW가 아직 커밋하지 않은 변경을 읽을 수 있는지 정하는 수준이에요. Uncommitted read(커밋 전 데이터도 읽음)와 Committed read(커밋된 것만 읽음)가 있어요. SAP HANA와 Oracle은 공유 잠금 없이 마지막 커밋 상태를 읽어요.","\" 세션 A\nUPDATE sflight SET seatsocc = 10\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @gv_date.\n\" 아직 커밋 안 함\n\n\" 세션 B (SAP HANA)\nSELECT SINGLE seatsocc FROM sflight\n  WHERE carrid = 'LH' AND connid = '0400' AND fldate = @gv_date\n  INTO @DATA(gv_occ).   \" A가 커밋하기 전의 값",""],
 ["SAP LUW","abensap_luw.htm","sql",0,"여러 화면(여러 work process, 여러 DB LUW)에 걸친 변경을 하나의 DB LUW로 모아서 한 번에 반영하는 ABAP의 방법이에요. 변경을 바로 하지 않고 업데이트 함수 모듈이나 서브루틴으로 등록해 두었다가 COMMIT WORK 때 한꺼번에 실행해요.","\" 화면 1, 2 ...: 변경을 등록만 해요\nCALL FUNCTION 'Z_UPDATE_BOOKING' IN UPDATE TASK\n  EXPORTING is_booking = ls_booking.\nPERFORM write_log ON COMMIT.\n\n\" 마지막에 한 번에 반영\nCOMMIT WORK AND WAIT.\nIF sy-subrc <> 0.\n  \" 업데이트 실패\nENDIF.",""],
 ["CALL FUNCTION ... IN UPDATE TASK","abapcall_function_update.htm","sql",0,"업데이트 함수 모듈을 바로 실행하지 않고 등록해요. 이름과 파라미터는 VB 테이블(VBHDR, VBMOD, VBDATA)에 저장되고, COMMIT WORK 때 업데이트 work process(로컬 업데이트면 지금 work process)에서 실행돼요.","CALL FUNCTION 'Z_UPDATE_FLIGHT' IN UPDATE TASK\n  EXPORTING\n    is_flight = ls_flight\n  TABLES\n    it_book   = lt_book.\n\nCOMMIT WORK.          \" 여기서 실행돼요",""],
 ["PERFORM ... ON COMMIT / ON ROLLBACK","abapperform_on_commit.htm","sql",0,"지금 프로그램의 서브루틴을 등록해 두었다가 COMMIT WORK(ON COMMIT) 또는 ROLLBACK WORK(ON ROLLBACK) 때 지금 work process에서 실행해요. 업데이트 함수 모듈보다 먼저 실행돼요.","PERFORM save_log ON COMMIT LEVEL 10.\nPERFORM cleanup  ON ROLLBACK.\n...\nCOMMIT WORK.\n\nFORM save_log.\n  INSERT zlog FROM TABLE @gt_log.\nENDFORM.\nFORM cleanup.\n  CLEAR gt_log.\nENDFORM.","새 코드에서는 클래스 메서드 + 업데이트 함수 모듈이나 RAP 저장 순서를 써요"],
@@ -18649,7 +19011,7 @@ D.push(
 ["Controlled SAP LUW (CL_ABAP_TX)","abencontrolling_sap_luw.htm","sql",0,"SAP LUW를 modify 단계와 save 단계로 나눠, 각 단계에서 허용되지 않은 동작(예: modify 단계의 DB 변경)을 런타임이 찾아내는 구조예요. CL_ABAP_TX=>MODIFY( ), SAVE( )로 단계를 직접 켜고, API에 트랜잭션 분류(IF_ABAP_TX_*)를 붙여요.","cl_abap_tx=>modify( ).\n\" 여기서는 읽기·계산만. DB 변경, IN UPDATE TASK 금지\n\ncl_abap_tx=>save( ).\n\" 여기서 DB 변경, CALL FUNCTION ... IN UPDATE TASK",""],
 ["DB 잠금 (Database Lock)","abendb_lock.htm","sql",0,"DB가 데이터에 접근할 때 스스로 거는 잠금이에요. 읽기는 공유 잠금, SELECT SINGLE FOR UPDATE·INSERT·UPDATE·MODIFY·DELETE는 배타 잠금을 걸어요. 다음 DB 커밋·롤백 때 모두 풀려서 여러 화면에 걸친 잠금에는 SAP 잠금을 써요.","SELECT SINGLE seatsocc\n  FROM sflight\n  WHERE carrid = @gv_carr AND connid = @gv_conn AND fldate = @gv_date\n  INTO @DATA(gv_occ)\n  FOR UPDATE.          \" 이 줄에 배타 잠금\n\nUPDATE sflight SET seatsocc = @gv_occ + 1\n  WHERE carrid = @gv_carr AND connid = @gv_conn AND fldate = @gv_date.\nCOMMIT WORK.           \" 잠금 해제",""],
 ["SAP 잠금 (ENQUEUE / DEQUEUE)","abensap_lock.htm","sql",0,"SAP LUW 동안 유지되는 논리 잠금이에요. ABAP Dictionary에서 잠금 객체(Lock Object)를 만들면 ENQUEUE_이름, DEQUEUE_이름 함수 모듈이 생겨요. 잠금은 중앙 잠금 테이블(SM12)에 기록돼요.","CALL FUNCTION 'ENQUEUE_EZ_SFLIGHT'\n  EXPORTING\n    mode_sflight = 'E'\n    carrid       = ls_flight-carrid\n    connid       = ls_flight-connid\n    fldate       = ls_flight-fldate\n    _scope       = '2'\n  EXCEPTIONS\n    foreign_lock   = 1\n    system_failure = 2\n    OTHERS         = 3.\nIF sy-subrc <> 0.\n  MESSAGE ID sy-msgid TYPE 'E' NUMBER sy-msgno\n          WITH sy-msgv1 sy-msgv2 sy-msgv3 sy-msgv4.\nENDIF.",""],
-["DB 연결 (Database Connections)","abendb_connections.htm","sql",0,"ABAP SQL, Native SQL, AMDP가 DB에 접근할 때 쓰는 연결이에요. 표준 연결(표준 DB), 보조 연결(DBCON에 등록한 다른 DB·스키마), 서비스 연결(표준 DB에 대한 별도 연결 R/3*)이 있고, 연결마다 DB LUW가 따로예요.","\" 로그는 서비스 연결로 따로 커밋해요 (본 작업이 롤백돼도 남아요)\nINSERT zlog FROM @ls_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').\n\n\" 본 작업\nUPDATE sflight FROM @ls_flight.\nROLLBACK WORK.",""]
+["DB 연결 (Database Connections)","abendb_connections.htm","sql",0,"ABAP SQL, Native SQL, AMDP가 DB에 접근할 때 쓰는 연결이에요. 표준 연결(표준 DB), 보조 연결(DBCON에 등록한 다른 DB·스키마), 서비스 연결(표준 DB에 대한 별도 연결 R/3*)이 있고, 연결마다 DB LUW가 따로예요.","\" 로그는 서비스 연결로 따로 커밋해요 (본 작업이 롤백돼도 남아요)\nINSERT zlog FROM @gs_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').\n\n\" 본 작업\nUPDATE sflight FROM @gs_flight.\nROLLBACK WORK.",""]
 );
 
 Object.assign(DETAIL, {
@@ -18688,12 +19050,18 @@ Object.assign(DETAIL, {
   ]
 },
 "격리 수준 (Isolation Level)": {
-  g: [["수준", [
-    ["Uncommitted read", "공유 잠금 없이 읽어요. 다른 LUW의 커밋 전 데이터(dirty read)도 보여요", "HANA·Oracle 외 DB의 기본"],
-    ["Committed read", "공유 잠금을 걸고 읽어서 커밋된 데이터만 봐요. 배타 잠금이 있으면 기다려요", "SET_ISOLATION_LEVEL, DB_SET_ISOLATION_LEVEL"],
-    ["SAP HANA, Oracle", "공유 잠금은 안 걸고(uncommitted처럼), 데이터는 마지막 커밋 상태를 읽어요(committed처럼). 바꿀 수 없어요", ""]
-  ], ["수준", "동작", "비고"]]],
-  n: ["committed read로 바꾸면 다음 DB 커밋·롤백까지 유지되고 그 뒤 기본값으로 돌아가요.", "SELECT가 커밋된 데이터만 보는지는 지금 격리 수준이 정해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["수준", [
+      ["Uncommitted read", "공유 잠금 없이 읽어요. 다른 LUW의 커밋 전 데이터(dirty read)도 보여요", "HANA·Oracle 외 DB의 기본"],
+      ["Committed read", "공유 잠금을 걸고 읽어서 커밋된 데이터만 봐요. 배타 잠금이 있으면 기다려요", "SET_ISOLATION_LEVEL, DB_SET_ISOLATION_LEVEL"],
+      ["SAP HANA, Oracle", "공유 잠금은 안 걸고(uncommitted처럼), 데이터는 마지막 커밋 상태를 읽어요(committed처럼). 바꿀 수 없어요", ""]
+    ], ["수준", "동작", "비고"]]
+  ],
+  n: [
+    "committed read로 바꾸면 다음 DB 커밋·롤백까지 유지되고 그 뒤 기본값으로 돌아가요.",
+    "SELECT가 커밋된 데이터만 보는지는 지금 격리 수준이 정해요."
+  ]
 },
 "SAP LUW": {
   lvl: "기본", pre: ["COMMIT WORK", "ROLLBACK WORK"],
@@ -18717,6 +19085,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CALL FUNCTION ... IN UPDATE TASK": {
+  lvl: "심화", pre: [],
   g: [
     ["옵션", [
       ["EXPORTING p1 = a1 ...", "업데이트 함수 모듈의 입력 파라미터에 값 넘기기 (등록할 때 값이 저장돼요)", ""],
@@ -18740,12 +19109,15 @@ Object.assign(DETAIL, {
   ]
 },
 "PERFORM ... ON COMMIT / ON ROLLBACK": {
-  g: [["옵션과 규칙", [
-    ["ON COMMIT [LEVEL idx]", "COMMIT WORK 때 실행. idx(i) 오름차순, 같으면 등록 순서. 기본 0", "PERFORM f ON COMMIT LEVEL 10."],
-    ["ON ROLLBACK", "ROLLBACK WORK 때 실행", ""],
-    ["여러 번 등록", "한 번만 실행돼요", ""],
-    ["업데이트 함수 모듈 안에서 등록", "그 업데이트가 끝날 때 실행 (서브루틴은 그 함수 그룹에 있어야 해요)", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션과 규칙", [
+      ["ON COMMIT [LEVEL idx]", "COMMIT WORK 때 실행. idx(i) 오름차순, 같으면 등록 순서. 기본 0", "PERFORM f ON COMMIT LEVEL 10."],
+      ["ON ROLLBACK", "ROLLBACK WORK 때 실행", ""],
+      ["여러 번 등록", "한 번만 실행돼요", ""],
+      ["업데이트 함수 모듈 안에서 등록", "그 업데이트가 끝날 때 실행 (서브루틴은 그 함수 그룹에 있어야 해요)", ""]
+    ]]
+  ],
   n: [
     "실행 중인 서브루틴 안에서는 PERFORM ... ON COMMIT/ROLLBACK, COMMIT WORK, ROLLBACK WORK를 쓸 수 없어요(error_message로 잡는 A 메시지도 금지). 명시적 DB 커밋·롤백은 돼요.",
     "실행 중에 IN UPDATE TASK로 등록하면 지금 SAP LUW에 들어가요.",
@@ -18754,19 +19126,28 @@ Object.assign(DETAIL, {
   ]
 },
 "업데이트 중 금지 문장과 권한 검사": {
-  src: ["abenauthority_during_update.htm"],
-  g: [["금지 문장과 오류", [
-    ["COMMIT WORK, ROLLBACK WORK, COMMIT|ROLLBACK CONNECTION (표준 DB)", "COMMIT_IN_POSTING / ROLLBACK_IN_POSTING", ""],
-    ["CALL DIALOG, CALL SCREEN, CALL SELECTION-SCREEN, CALL TRANSACTION, SUBMIT", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["LEAVE LIST-PROCESSING, LEAVE PROGRAM, LEAVE SCREEN, LEAVE TO LIST-PROCESSING, LEAVE TO TRANSACTION, SET SCREEN", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["Native SQL COMMIT WORK, ROLLBACK WORK", "POSTING_ILLEGAL_STATEMENT", ""],
-    ["error_message로 잡은 A 메시지", "MESSAGE_ROLLBACK_IN_POSTING", ""],
-    ["접근 제어가 켜진 CDS 엔티티 SELECT", "SYSTEM_UPDATE_TASK_ILL_STMT (WITH PRIVILEGED ACCESS로 피해요)", ""]
-  ], ["문장", "런타임 오류", "비고"]]],
-  n: ["I, W, E, A 메시지는 암묵적 롤백을 일으키지만 호환성 때문에 바로 오류가 나지는 않아요(업데이트의 메시지 규칙을 따라요).", "업데이트 중 sRFC·aRFC는 DB 커밋을 일으키지 않아서 쓸 수 있어요.", "AUTHORITY-CHECK는 업데이트 중 늘 sy-subrc = 0이에요. 권한 검사는 등록하기 전에 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["금지 문장과 오류", [
+      ["COMMIT WORK, ROLLBACK WORK, COMMIT|ROLLBACK CONNECTION (표준 DB)", "COMMIT_IN_POSTING / ROLLBACK_IN_POSTING", ""],
+      ["CALL DIALOG, CALL SCREEN, CALL SELECTION-SCREEN, CALL TRANSACTION, SUBMIT", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["LEAVE LIST-PROCESSING, LEAVE PROGRAM, LEAVE SCREEN, LEAVE TO LIST-PROCESSING, LEAVE TO TRANSACTION, SET SCREEN", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["Native SQL COMMIT WORK, ROLLBACK WORK", "POSTING_ILLEGAL_STATEMENT", ""],
+      ["error_message로 잡은 A 메시지", "MESSAGE_ROLLBACK_IN_POSTING", ""],
+      ["접근 제어가 켜진 CDS 엔티티 SELECT", "SYSTEM_UPDATE_TASK_ILL_STMT (WITH PRIVILEGED ACCESS로 피해요)", ""]
+    ], ["문장", "런타임 오류", "비고"]]
+  ],
+  n: [
+    "I, W, E, A 메시지는 암묵적 롤백을 일으키지만 호환성 때문에 바로 오류가 나지는 않아요(업데이트의 메시지 규칙을 따라요).",
+    "업데이트 중 sRFC·aRFC는 DB 커밋을 일으키지 않아서 쓸 수 있어요.",
+    "AUTHORITY-CHECK는 업데이트 중 늘 sy-subrc = 0이에요. 권한 검사는 등록하기 전에 해요."
+  ],
+  src: [
+    "abenauthority_during_update.htm"
+  ]
 },
 "Controlled SAP LUW (CL_ABAP_TX)": {
-  src: ["abaprap_cl_abap_tx.htm", "abapapi_classification.htm", "abapinvalid_stmts_in_tx.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["CL_ABAP_TX 메서드", [
       ["MODIFY( )", "modify 단계 켜기. 이후 SAVE로 바꿀 수 있어요", ""],
@@ -18778,8 +19159,7 @@ Object.assign(DETAIL, {
       ["표준 연결 DB 커밋", "modify: 허용 / save: 금지예요.", ""],
       ["보조 연결 DB 커밋 (로그 등)", "둘 다 허용", ""],
       ["sRFC, aRFC", "modify: 허용 / save: 금지예요.", ""],
-      ["PERFORM ON COMMIT/ROLLBACK", "가능하지만 save 단계에서만 쓰는 게 좋아요", ""],
-      ["tRFC, qRFC (IN BACKGROUND TASK)", "둘 다 금지 (Obsolete)", ""]
+      ["PERFORM ON COMMIT/ROLLBACK", "가능하지만 save 단계에서만 쓰는 게 좋아요", ""]
     ], ["동작", "허용", "비고"]],
     ["API 분류 (TYPES tx_contract의 성분 타입)", [
       ["IF_ABAP_TX_FUNCTIONAL", "순수 함수. SELECT만, 변경·잠금·권한 검사·커밋 금지예요.", ""],
@@ -18789,8 +19169,19 @@ Object.assign(DETAIL, {
       ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE", "바깥쪽(UI 등) 호출용, 전체 트랜잭션용", ""]
     ]]
   ],
-  n: ["RAP의 saver·handler 메서드에는 트랜잭션 계약이 이미 붙어 있어서 보통 직접 단계를 켤 필요가 없어요. RAP 이벤트 핸들러에서 DB를 바꾸려면 SAVE( )를 직접 켜요.", "위반은 기록되거나 런타임 오류가 돼요."],
-  chk: ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE의 정확한 허용 범위는 원문 표에서 확인해요."]
+  n: [
+    "RAP의 saver·handler 메서드에는 트랜잭션 계약이 이미 붙어 있어서 보통 직접 단계를 켤 필요가 없어요. RAP 이벤트 핸들러에서 DB를 바꾸려면 SAVE( )를 직접 켜요.",
+    "위반은 기록되거나 런타임 오류가 돼요.",
+    "나머지 옵션과 주의는 [[Controlled SAP LUW (CL_ABAP_TX), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "IF_ABAP_TX_SURFACE, IF_ABAP_TX_COMPLETE의 정확한 허용 범위는 원문 표에서 확인해요."
+  ],
+  src: [
+    "abaprap_cl_abap_tx.htm",
+    "abapapi_classification.htm",
+    "abapinvalid_stmts_in_tx.htm"
+  ]
 },
 "DB 잠금 (Database Lock)": {
   lvl: "기본", pre: [],
@@ -18830,7 +19221,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DB 연결 (Database Connections)": {
-  src: ["abendb_connections_types.htm", "abendb_connections_mngmnt.htm", "abendb_connections_using.htm", "abendb_connections_trans.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["연결 종류", [
       ["표준 연결 (DEFAULT)", "work process마다 하나. 닫을 수 없고 모든 내부 세션이 같이 써요. ABAP DB 스키마", "CONNECTION default"],
@@ -18851,7 +19242,17 @@ Object.assign(DETAIL, {
       ["COMMIT WORK, ROLLBACK WORK, 암묵적 커밋·롤백", "모든 활성 연결", ""]
     ]]
   ],
-  n: ["ABAP SQL이 쓰는 연결 이름에는 소문자가 없어야 해요.", "보조 연결로도 ABAP SQL은 지금 시스템 Dictionary에 정의된 테이블만 읽어요.", "로그·번호 범위처럼 본 작업과 따로 커밋해야 하는 데이터는 서비스 연결이나 보조 연결로 써요."]
+  n: [
+    "ABAP SQL이 쓰는 연결 이름에는 소문자가 없어야 해요.",
+    "보조 연결로도 ABAP SQL은 지금 시스템 Dictionary에 정의된 테이블만 읽어요.",
+    "로그·번호 범위처럼 본 작업과 따로 커밋해야 하는 데이터는 서비스 연결이나 보조 연결로 써요."
+  ],
+  src: [
+    "abendb_connections_types.htm",
+    "abendb_connections_mngmnt.htm",
+    "abendb_connections_using.htm",
+    "abendb_connections_trans.htm"
+  ]
 }
 });
 
@@ -20273,14 +20674,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RFC 개요 (sRFC, aRFC, pRFC, bgRFC)": {
-  src: ["abenabap_data_communication.htm", "abenrfc.htm", "abenrfc_intro_oview.htm", "abenrfc_interface.htm", "abenrfc_statements.htm", "abenrfc_protocol.htm", "abenrfc_authority.htm", "abensmt1_2.htm"],
-  p: [
-    "RFC는 원격 가능(Remote-Enabled)으로 표시한 함수 모듈(RFM)을 RFC 인터페이스를 거쳐 부르는 방법이에요. 상대는 다른 AS ABAP, 외부 프로그램(C, C++, Java, .NET), SAP Java 등일 수 있어요. 외부 언어용으로 JCo(Java), .NET Connector, RFC SDK(C/C++) 라이브러리가 있어요.",
-    "RFC 인터페이스가 하는 일: 통신 루틴 호출, 대상 시스템 로그온·로그오프와 함수 그룹 권한 검사, 파라미터를 상대 형식으로 바꾸기(코드 페이지, 바이트 순서), 통신 오류를 호출자에게 알리기.",
-    "어느 RFC를 쓸지는 CALL FUNCTION의 추가 문법으로 정해요. DESTINATION만 쓰면 동기 [[CALL FUNCTION DESTINATION]], STARTING NEW TASK를 쓰면 비동기 [[CALL FUNCTION STARTING NEW TASK]], IN BACKGROUND UNIT을 쓰면 [[CALL FUNCTION IN BACKGROUND UNIT]]이에요.",
-    "RFC 프로토콜: basXML은 모든 파라미터에 쓰는 통일 형식이라 권장돼요. SM59의 Destination 설정과 RFM 정의 양쪽에서 basXML을 켜야 쓰여요. 그렇지 않으면 flat 파라미터와 TABLES는 내부 이진 형식, deep 파라미터는 xRFC라는 XML 형식이 자동으로 쓰여요. 속도는 이진 > basXML > xRFC 순이에요. fast serialization(SELF가 씀)은 이름으로 값을 넘기고, 맞지 않는 타입은 손실 없는 대입 규칙으로 처리해요.",
-    "프로필 파라미터 auth/rfc_authority_check가 1이면 원격 호출 때 자동으로 권한 검사(S_RFC)를 해요. SMT1에서 신뢰 관계(Trusted/Trusting System)를 맺으면 비밀번호 없이 로그온해서 시스템 사이 SSO를 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["RFC는 원격 가능(Remote-Enabled)으로 표시한 함수 모듈(RFM)을 RFC 인터페이스를 거쳐 부르는 방법이에요. 상대는 다른 AS ABAP, 외부 프로그램(C, C++, Java, .NET), SAP Java 등일 수 있어요. 외부 언어용으로 JCo(Java), .NET Connector, RFC SDK(C/C++) 라이브러리가 있어요.", "RFC 인터페이스가 하는 일: 통신 루틴 호출, 대상 시스템 로그온·로그오프와 함수 그룹 권한 검사, 파라미터를 상대 형식으로 바꾸기(코드 페이지, 바이트 순서), 통신 오류를 호출자에게 알리기.", "어느 RFC를 쓸지는 CALL FUNCTION의 추가 문법으로 정해요. DESTINATION만 쓰면 동기 [[CALL FUNCTION DESTINATION]], STARTING NEW TASK를 쓰면 비동기 [[CALL FUNCTION STARTING NEW TASK]], IN BACKGROUND UNIT을 쓰면 [[CALL FUNCTION IN BACKGROUND UNIT]]이에요.", "RFC 프로토콜: basXML은 모든 파라미터에 쓰는 통일 형식이라 권장돼요. SM59의 Destination 설정과 RFM 정의 양쪽에서 basXML을 켜야 쓰여요. 그렇지 않으면 flat 파라미터와 TABLES는 내부 이진 형식, deep 파라미터는 xRFC라는 XML 형식이 자동으로 쓰여요. 속도는 이진 > basXML > xRFC 순이에요. fast serialization(SELF가 씀)은 이름으로 값을 넘기고, 맞지 않는 타입은 손실 없는 대입 규칙으로 처리해요.", "프로필 파라미터 auth/rfc_authority_check가 1이면 원격 호출 때 자동으로 권한 검사(S_RFC)를 해요. SMT1에서 신뢰 관계(Trusted/Trusting System)를 맺으면 비밀번호 없이 로그온해서 시스템 사이 SSO를 쓸 수 있어요."],
   g: [
     ["RFC 종류", [
       ["sRFC (동기)", "CALL FUNCTION ... DESTINATION. 원격 함수가 끝날 때까지 기다리고 결과를 바로 받아요.", "조회, 즉시 결과가 필요한 처리"],
@@ -20302,14 +20697,21 @@ Object.assign(DETAIL, {
   n: [
     "RFC는 원격 가능 표시(SE37 속성 Remote-Enabled Module)가 있는 함수 모듈만 부를 수 있어요. 없으면 CALL_FUNCTION_NOT_REMOTE 실행 오류가 나요.",
     "RFC 한 번은 대상 쪽에 별도 사용자 세션을 열어요. 로그온 정보는 보통 Destination에 저장돼 있어요. 자세한 것은 [[RFC Destination (SM59, NONE, SELF, BACK)]]과 [[RFC 세션·제약·대화 화면]]을 봐요."
+  ],
+  src: [
+    "abenabap_data_communication.htm",
+    "abenrfc.htm",
+    "abenrfc_intro_oview.htm",
+    "abenrfc_interface.htm",
+    "abenrfc_statements.htm",
+    "abenrfc_protocol.htm",
+    "abenrfc_authority.htm",
+    "abensmt1_2.htm"
   ]
 },
 "RFC Destination (SM59, NONE, SELF, BACK)": {
-  p: [
-    "정적 Destination은 SM59에서 관리해요. 이름마다 연결 유형, 상대 프로그램, 대상 시스템, 로그온 정보와 연결 옵션을 정해 두고, DESTINATION 뒤에 그 이름을 써요. 문서화된 함수 모듈 RFC_MODIFY_R3_DESTINATION으로 SM59 항목을 다룰 수 있어요.",
-    "동적 Destination은 CL_DYNAMIC_DESTINATION=>CREATE_RFC_DESTINATION으로 만들어요. 돌려받은 글자(앞에 %%가 붙음)를 지금 내부 세션 안에서 DESTINATION 뒤에 쓰면 돼요. SM59 항목을 틀로 삼아 고칠 수도 있어요. 유효한지는 실제로 RFC를 할 때 검사해요.",
-    "AS 인스턴스 이름(hostname_sysid_instnr, CL_ABAP_SYST=>GET_INSTANCE_NAME이 돌려주는 모양)도 Destination으로 쓸 수 있어요. 지금 시스템이나 신뢰 관계로 연결된 시스템만 갈 수 있어요. 지금 시스템이면 현재 사용자 로그온 정보를 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["정적 Destination은 SM59에서 관리해요. 이름마다 연결 유형, 상대 프로그램, 대상 시스템, 로그온 정보와 연결 옵션을 정해 두고, DESTINATION 뒤에 그 이름을 써요. 문서화된 함수 모듈 RFC_MODIFY_R3_DESTINATION으로 SM59 항목을 다룰 수 있어요.", "동적 Destination은 CL_DYNAMIC_DESTINATION=>CREATE_RFC_DESTINATION으로 만들어요. 돌려받은 글자(앞에 %%가 붙음)를 지금 내부 세션 안에서 DESTINATION 뒤에 쓰면 돼요. SM59 항목을 틀로 삼아 고칠 수도 있어요. 유효한지는 실제로 RFC를 할 때 검사해요.", "AS 인스턴스 이름(hostname_sysid_instnr, CL_ABAP_SYST=>GET_INSTANCE_NAME이 돌려주는 모양)도 Destination으로 쓸 수 있어요. 지금 시스템이나 신뢰 관계로 연결된 시스템만 갈 수 있어요. 지금 시스템이면 현재 사용자 로그온 정보를 써요."],
   g: [
     ["Destination 종류", [
       ["SM59 이름 (정적)", "SM59에 저장된 속성대로 연결해요.", "DESTINATION 'Z_TARGET_SYS'"],
@@ -20332,12 +20734,8 @@ Object.assign(DETAIL, {
   ]
 },
 "RFC 세션·제약·대화 화면": {
-  src: ["abenrfc_context.htm", "abenrfc_dialog.htm"],
-  p: [
-    "RFC 세션: 원격 호출 하나는 대상 시스템에 전용 사용자 세션을 만들어요. SM59 Destination에 사용자·클라이언트·로그온 언어가 비어 있으면 처음 연결할 때 호출 쪽 sy-uname, sy-mandt, 텍스트 환경 언어(sy-langu)로 채워요.",
-    "함수 그룹은 RFC 세션의 내부 세션에 올라가서 그대로 남아요. 그래서 같은 Destination으로 같은 함수 그룹의 함수를 여러 번 부르면 함수 그룹의 전역 데이터를 함께 써요. 연결은 명시적으로 닫거나(RFC_CONNECTION_CLOSE, 외부는 RfcAbort·RfcClose) 호출 프로그램이 끝날 때까지 유지돼요.",
-    "대화 화면: sRFC와 aRFC로 부른 RFM은 SAP GUI 화면이나 다이나프로를 띄울 수 있어요(bgRFC, tRFC, qRFC는 안 되고 pRFC는 되지만 권장하지 않아요). 이때 RFC 클라이언트는 Dialog Work Process에서 포그라운드로 돌아야 하고, Destination 사용자에게 Dialog 권한이 있어야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["RFC 세션: 원격 호출 하나는 대상 시스템에 전용 사용자 세션을 만들어요. SM59 Destination에 사용자·클라이언트·로그온 언어가 비어 있으면 처음 연결할 때 호출 쪽 sy-uname, sy-mandt, 텍스트 환경 언어(sy-langu)로 채워요.", "함수 그룹은 RFC 세션의 내부 세션에 올라가서 그대로 남아요. 그래서 같은 Destination으로 같은 함수 그룹의 함수를 여러 번 부르면 함수 그룹의 전역 데이터를 함께 써요. 연결은 명시적으로 닫거나(RFC_CONNECTION_CLOSE, 외부는 RfcAbort·RfcClose) 호출 프로그램이 끝날 때까지 유지돼요.", "대화 화면: sRFC와 aRFC로 부른 RFM은 SAP GUI 화면이나 다이나프로를 띄울 수 있어요(bgRFC, tRFC, qRFC는 안 되고 pRFC는 되지만 권장하지 않아요). 이때 RFC 클라이언트는 Dialog Work Process에서 포그라운드로 돌아야 하고, Destination 사용자에게 Dialog 권한이 있어야 해요."],
   g: [
     ["RFC 제약 (일반 함수 호출과 다른 점)", [
       ["값 전달만", "IMPORTING·EXPORTING·CHANGING은 값 전달이어야 해요. TABLES도 RFC에서는 암묵적으로 값 전달이에요.", ""],
@@ -20345,10 +20743,7 @@ Object.assign(DETAIL, {
       ["참조 변수 불가", "참조 변수는 넘길 수 없어서 참조 타입으로 타이핑할 수 없어요.", ""],
       ["DB 커밋", "sRFC·aRFC는 호출 때마다 DB 커밋을 일으켜요. 그래서 DB 커서를 여닫는 ABAP SQL 문장 사이(예: SELECT 루프 안)에서 쓰면 안 돼요. 업데이트 중에는 커밋·Work Process 전환이 없고, 백그라운드 처리에서는 커밋은 되지만 커서는 열린 채 남아요.", ""],
       ["세션을 닫는 문장 금지", "원격 함수 안에서 LEAVE PROGRAM, RETURN 없는 SUBMIT처럼 RFC 세션을 끝내는 문장은 쓸 수 없어요.", ""],
-      ["예외 때 중간 결과 없음", "값 전달이라 예외가 나면 중간 결과를 받을 수 없어요. 단, SYSTEM_FAILURE 때 TABLES 파라미터는 참조 전달처럼 그때까지의 내용이 넘어와요.", ""],
-      ["코드 페이지", "글자 데이터는 코드 페이지 변환이 일어나요. MDMP와 Unicode 시스템 사이에서는 변환이 하나로 정해지지 않을 수 있어요.", ""],
-      ["I·W 메시지", "정보·경고 메시지는 상태 메시지처럼 처리돼요.", ""],
-      ["bgRFC·tRFC·qRFC 안", "Unit/LUW 안에서 COMMIT WORK, ROLLBACK WORK를 쓰거나 암묵적 DB 커밋을 일으키면 안 돼요.", ""]
+      ["예외 때 중간 결과 없음", "값 전달이라 예외가 나면 중간 결과를 받을 수 없어요. 단, SYSTEM_FAILURE 때 TABLES 파라미터는 참조 전달처럼 그때까지의 내용이 넘어와요.", ""]
     ], ["제약", "내용", "예"]],
     ["대화 화면이 보이는 곳", [
       ["sRFC", "호출한 쪽의 지금 GUI 창을 잠깐 원격 함수 화면으로 바꿔요. 명령 필드에 /n... 을 넣으면 원격 연결이 끝나고 호출 프로그램이 RFC 다음부터 계속돼요(서버 쪽 동작은 정의되지 않아요).", ""],
@@ -20360,7 +20755,12 @@ Object.assign(DETAIL, {
   n: [
     "외부에서 대화 화면이 있는 RFM을 부를 때는 명령 필드가 없는 대화 상자만 띄우는 것이 좋아요.",
     "다른 시스템의 로그온 창이 뜨는 것도 이미 대화 화면에 해당해요.",
-    "aRFC에서 화면을 띄우면 ABAP 세션이 늘어나요. 최대 수는 프로필 파라미터 rdisp/max_alt_modes(16 이하)예요."
+    "aRFC에서 화면을 띄우면 ABAP 세션이 늘어나요. 최대 수는 프로필 파라미터 rdisp/max_alt_modes(16 이하)예요.",
+    "나머지 옵션과 주의는 [[RFC 세션·제약·대화 화면, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenrfc_context.htm",
+    "abenrfc_dialog.htm"
   ]
 },
 "RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)": {
@@ -21516,17 +21916,6 @@ const addG = (k, g) => { if (DETAIL[k]) { DETAIL[k].g = DETAIL[k].g || []; DETAI
 const addN = (k, list) => { if (DETAIL[k]) { DETAIL[k].n = DETAIL[k].n || []; list.forEach(t => DETAIL[k].n.push(t)); } };
 
 // ----- RECEIVE -----
-addG("RECEIVE", ["추가 문법·파라미터 (묶음 6 보충)", [
-  ["KEEPING TASK", "aRFC 연결과 RFC 세션을 남겨요. 같은 작업 ID로 다시 부르면 같은 함수 그룹 전역 데이터를 써요. DESTINATION은 다시 써도 되고 안 써도 되지만, DESTINATION IN GROUP은 다시 쓸 수 없어요.", "RECEIVE RESULTS FROM FUNCTION 'Z_F' KEEPING TASK ..."],
-  ["IMPORTING / TABLES / CHANGING", "원격 함수의 결과를 콜백의 실제 파라미터로 받아요. CHANGING·TABLES도 여기서는 받기만 해요.", ""],
-  ["EXCEPTIONS ... system_failure [MESSAGE m], communication_failure [MESSAGE m], OTHERS", "원격 함수의 클래식 예외와 RFC 예외를 받아요. 예외가 없으면 sy-subrc = 0이에요.", ""]
-], ["옵션", "하는 일", "예"]]);
-addN("RECEIVE", [
-  "RECEIVE는 [[CALL FUNCTION STARTING NEW TASK]]의 콜백(CALLING meth / PERFORMING subr ON END OF TASK) 안에서 써요. 콜백에 RECEIVE가 없으면 KEEPING TASK를 쓴 것처럼 연결이 남아요. 프로그래밍 오류로 봐요.",
-  "RECEIVE를 실행하기 전에 데이터를 받으려고 Work Process가 바뀌어요. 그래서 업데이트 중이 아니면 DB 커밋이 일어나요.",
-  "KEEPING TASK는 그 RFC 세션이 다음 호출에 꼭 필요할 때만 써요.",
-  "CALL FUNCTION과 RECEIVE의 EXCEPTIONS는 지금 따로 동작하지만, 앞으로 클래스 기반 예외가 들어오면 바뀌어요. 두 곳에서 똑같이 쓰는 것이 좋아요."
-]);
 
 // ----- CALL TRANSFORMATION -----
 
@@ -21538,41 +21927,6 @@ const OLE_RC = ["sy-subrc (OLE 공통)", [
   ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
   ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
 ], ["값", "뜻", ""]];
-addG("CREATE OBJECT, OLE", ["추가 문법 (묶음 6 보충)", [
-  ["NO FLUSH", "요청을 자동화 버퍼에 모아 두었다가 함수 모듈 FLUSH, FREE OBJECT, 또는 화면 바뀜 때 한꺼번에 프레젠테이션 쪽으로 보내요(비동기 실행). 없으면 자동화 명령이 아닌 다음 ABAP 문장에서 바로 보내요.", "CREATE OBJECT lo_app 'Excel.Application' NO FLUSH."],
-  ["QUEUE-ONLY", "flush 때 CALL METHOD의 반환값을 rc에 쓰지 않아요. 이때 버퍼에는 QUEUE-ONLY를 붙인 CREATE OBJECT, CALL METHOD, GET PROPERTY만 있을 수 있어요.", ""],
-  ["ole 타입", "정확히 타입 그룹 OLE2의 ole2_object여야 해요. 그걸 참조해 만든 다른 타입은 안 돼요.", "DATA lo_app TYPE ole2_object."]
-], ["옵션", "하는 일", "예"]]);
-addG("CREATE OBJECT, OLE", OLE_RC);
-addN("CREATE OBJECT, OLE", [
-  "ABAP OLE 자동화 명령 묶음은 CREATE OBJECT, CALL METHOD, GET PROPERTY, SET PROPERTY, FREE OBJECT예요(ABAP Objects의 같은 이름 문장과 다른 것). Windows 자동화 객체만 지원하고, 쓸 수 있는 클래스는 SOLE로 관리하는 테이블 TOLE에 있어요.",
-  "명령은 바로 가지 않고 자동화 큐에 모였다가 flush 때 SAP GUI로 넘어가요. 디버거에서는 넘어간 뒤에야 각 명령의 결과를 볼 수 있어요.",
-  "TOLE의 AUTH_CHK가 X인 클래스는 자동으로 권한 검사를 해요(함수 모듈 AUTHORITY_CHECK_OLE로 확인).",
-  "만든 객체는 꼭 [[FREE OBJECT, OLE]]로 풀어야 메모리 부족이나 대상 앱 비정상 종료를 막을 수 있어요.",
-  "SAP Desktop Office Integration(DOI)이나 Control Framework(CFW)가 감싸는 앱이면 그쪽을 쓰고, 이 명령은 그런 감싸기가 없는 앱에만 써요."
-]);
-addG("CALL METHOD, OLE", ["추가 문법 (묶음 6 보충)", [
-  ["= rc", "반환값을 받아요. 메서드에 따라 길이 8 글자형이나 ole2_object(객체를 받을 때)예요.", "CALL METHOD OF lo_app 'Workbooks' = lo_wbs."],
-  ["EXPORTING p1 = f1 ...", "자동화 메서드의 입력 파라미터에 값을 줘요. 값의 타입은 메서드가 요구하는 대로예요.", "EXPORTING #1 = lv_file"],
-  ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
-], ["옵션", "하는 일", "예"]]);
-addG("CALL METHOD, OLE", OLE_RC);
-addG("GET PROPERTY", ["추가 문법 (묶음 6 보충)", [
-  ["GET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop 값을 dobj에 넣어요. dobj 타입은 속성에 맞춰요(예: Excel Visible은 i).", "GET PROPERTY OF lo_app 'Visible' = lv_vis."],
-  ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
-  ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
-], ["옵션", "하는 일", "예"]]);
-addG("GET PROPERTY", OLE_RC);
-addG("SET PROPERTY, OLE", ["추가 문법 (묶음 6 보충)", [
-  ["SET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop을 dobj 값으로 바꿔요.", "SET PROPERTY OF lo_app 'Visible' = 1."],
-  ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
-  ["NO FLUSH", "CREATE OBJECT, OLE와 같아요. QUEUE-ONLY는 없어요.", ""]
-], ["옵션", "하는 일", "예"]]);
-addG("SET PROPERTY, OLE", OLE_RC);
-addG("FREE OBJECT, OLE", ["추가 문법 (묶음 6 보충)", [
-  ["FREE OBJECT ole [NO FLUSH]", "AS 인스턴스 쪽 객체 메모리를 풀어요. 객체는 자동화 서버에 남지만 ABAP에서는 더 못 써요. FREE OBJECT가 넘어갈 때 NO FLUSH로 모은 큐 전체가 함께 넘어가요.", "FREE OBJECT lo_app."],
-  ["sy-subrc", "0 성공, 1 SAP GUI 통신 오류, 2 SAP GUI 함수 호출 오류", ""]
-], ["옵션", "하는 일", "예"]]);
 })();
 
 // ===== 원본 전체 묶음 7: ABAP CDS (1) 개요·문법·타입·함수 정의 =====

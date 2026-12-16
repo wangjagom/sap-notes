@@ -13,14 +13,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RFC 개요 (sRFC, aRFC, pRFC, bgRFC)": {
-  src: ["abenabap_data_communication.htm", "abenrfc.htm", "abenrfc_intro_oview.htm", "abenrfc_interface.htm", "abenrfc_statements.htm", "abenrfc_protocol.htm", "abenrfc_authority.htm", "abensmt1_2.htm"],
-  p: [
-    "RFC는 원격 가능(Remote-Enabled)으로 표시한 함수 모듈(RFM)을 RFC 인터페이스를 거쳐 부르는 방법이에요. 상대는 다른 AS ABAP, 외부 프로그램(C, C++, Java, .NET), SAP Java 등일 수 있어요. 외부 언어용으로 JCo(Java), .NET Connector, RFC SDK(C/C++) 라이브러리가 있어요.",
-    "RFC 인터페이스가 하는 일: 통신 루틴 호출, 대상 시스템 로그온·로그오프와 함수 그룹 권한 검사, 파라미터를 상대 형식으로 바꾸기(코드 페이지, 바이트 순서), 통신 오류를 호출자에게 알리기.",
-    "어느 RFC를 쓸지는 CALL FUNCTION의 추가 문법으로 정해요. DESTINATION만 쓰면 동기 [[CALL FUNCTION DESTINATION]], STARTING NEW TASK를 쓰면 비동기 [[CALL FUNCTION STARTING NEW TASK]], IN BACKGROUND UNIT을 쓰면 [[CALL FUNCTION IN BACKGROUND UNIT]]이에요.",
-    "RFC 프로토콜: basXML은 모든 파라미터에 쓰는 통일 형식이라 권장돼요. SM59의 Destination 설정과 RFM 정의 양쪽에서 basXML을 켜야 쓰여요. 그렇지 않으면 flat 파라미터와 TABLES는 내부 이진 형식, deep 파라미터는 xRFC라는 XML 형식이 자동으로 쓰여요. 속도는 이진 > basXML > xRFC 순이에요. fast serialization(SELF가 씀)은 이름으로 값을 넘기고, 맞지 않는 타입은 손실 없는 대입 규칙으로 처리해요.",
-    "프로필 파라미터 auth/rfc_authority_check가 1이면 원격 호출 때 자동으로 권한 검사(S_RFC)를 해요. SMT1에서 신뢰 관계(Trusted/Trusting System)를 맺으면 비밀번호 없이 로그온해서 시스템 사이 SSO를 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["RFC는 원격 가능(Remote-Enabled)으로 표시한 함수 모듈(RFM)을 RFC 인터페이스를 거쳐 부르는 방법이에요. 상대는 다른 AS ABAP, 외부 프로그램(C, C++, Java, .NET), SAP Java 등일 수 있어요. 외부 언어용으로 JCo(Java), .NET Connector, RFC SDK(C/C++) 라이브러리가 있어요.", "RFC 인터페이스가 하는 일: 통신 루틴 호출, 대상 시스템 로그온·로그오프와 함수 그룹 권한 검사, 파라미터를 상대 형식으로 바꾸기(코드 페이지, 바이트 순서), 통신 오류를 호출자에게 알리기.", "어느 RFC를 쓸지는 CALL FUNCTION의 추가 문법으로 정해요. DESTINATION만 쓰면 동기 [[CALL FUNCTION DESTINATION]], STARTING NEW TASK를 쓰면 비동기 [[CALL FUNCTION STARTING NEW TASK]], IN BACKGROUND UNIT을 쓰면 [[CALL FUNCTION IN BACKGROUND UNIT]]이에요.", "RFC 프로토콜: basXML은 모든 파라미터에 쓰는 통일 형식이라 권장돼요. SM59의 Destination 설정과 RFM 정의 양쪽에서 basXML을 켜야 쓰여요. 그렇지 않으면 flat 파라미터와 TABLES는 내부 이진 형식, deep 파라미터는 xRFC라는 XML 형식이 자동으로 쓰여요. 속도는 이진 > basXML > xRFC 순이에요. fast serialization(SELF가 씀)은 이름으로 값을 넘기고, 맞지 않는 타입은 손실 없는 대입 규칙으로 처리해요.", "프로필 파라미터 auth/rfc_authority_check가 1이면 원격 호출 때 자동으로 권한 검사(S_RFC)를 해요. SMT1에서 신뢰 관계(Trusted/Trusting System)를 맺으면 비밀번호 없이 로그온해서 시스템 사이 SSO를 쓸 수 있어요."],
   g: [
     ["RFC 종류", [
       ["sRFC (동기)", "CALL FUNCTION ... DESTINATION. 원격 함수가 끝날 때까지 기다리고 결과를 바로 받아요.", "조회, 즉시 결과가 필요한 처리"],
@@ -42,14 +36,21 @@ Object.assign(DETAIL, {
   n: [
     "RFC는 원격 가능 표시(SE37 속성 Remote-Enabled Module)가 있는 함수 모듈만 부를 수 있어요. 없으면 CALL_FUNCTION_NOT_REMOTE 실행 오류가 나요.",
     "RFC 한 번은 대상 쪽에 별도 사용자 세션을 열어요. 로그온 정보는 보통 Destination에 저장돼 있어요. 자세한 것은 [[RFC Destination (SM59, NONE, SELF, BACK)]]과 [[RFC 세션·제약·대화 화면]]을 봐요."
+  ],
+  src: [
+    "abenabap_data_communication.htm",
+    "abenrfc.htm",
+    "abenrfc_intro_oview.htm",
+    "abenrfc_interface.htm",
+    "abenrfc_statements.htm",
+    "abenrfc_protocol.htm",
+    "abenrfc_authority.htm",
+    "abensmt1_2.htm"
   ]
 },
 "RFC Destination (SM59, NONE, SELF, BACK)": {
-  p: [
-    "정적 Destination은 SM59에서 관리해요. 이름마다 연결 유형, 상대 프로그램, 대상 시스템, 로그온 정보와 연결 옵션을 정해 두고, DESTINATION 뒤에 그 이름을 써요. 문서화된 함수 모듈 RFC_MODIFY_R3_DESTINATION으로 SM59 항목을 다룰 수 있어요.",
-    "동적 Destination은 CL_DYNAMIC_DESTINATION=>CREATE_RFC_DESTINATION으로 만들어요. 돌려받은 글자(앞에 %%가 붙음)를 지금 내부 세션 안에서 DESTINATION 뒤에 쓰면 돼요. SM59 항목을 틀로 삼아 고칠 수도 있어요. 유효한지는 실제로 RFC를 할 때 검사해요.",
-    "AS 인스턴스 이름(hostname_sysid_instnr, CL_ABAP_SYST=>GET_INSTANCE_NAME이 돌려주는 모양)도 Destination으로 쓸 수 있어요. 지금 시스템이나 신뢰 관계로 연결된 시스템만 갈 수 있어요. 지금 시스템이면 현재 사용자 로그온 정보를 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["정적 Destination은 SM59에서 관리해요. 이름마다 연결 유형, 상대 프로그램, 대상 시스템, 로그온 정보와 연결 옵션을 정해 두고, DESTINATION 뒤에 그 이름을 써요. 문서화된 함수 모듈 RFC_MODIFY_R3_DESTINATION으로 SM59 항목을 다룰 수 있어요.", "동적 Destination은 CL_DYNAMIC_DESTINATION=>CREATE_RFC_DESTINATION으로 만들어요. 돌려받은 글자(앞에 %%가 붙음)를 지금 내부 세션 안에서 DESTINATION 뒤에 쓰면 돼요. SM59 항목을 틀로 삼아 고칠 수도 있어요. 유효한지는 실제로 RFC를 할 때 검사해요.", "AS 인스턴스 이름(hostname_sysid_instnr, CL_ABAP_SYST=>GET_INSTANCE_NAME이 돌려주는 모양)도 Destination으로 쓸 수 있어요. 지금 시스템이나 신뢰 관계로 연결된 시스템만 갈 수 있어요. 지금 시스템이면 현재 사용자 로그온 정보를 써요."],
   g: [
     ["Destination 종류", [
       ["SM59 이름 (정적)", "SM59에 저장된 속성대로 연결해요.", "DESTINATION 'Z_TARGET_SYS'"],
@@ -72,12 +73,8 @@ Object.assign(DETAIL, {
   ]
 },
 "RFC 세션·제약·대화 화면": {
-  src: ["abenrfc_context.htm", "abenrfc_dialog.htm"],
-  p: [
-    "RFC 세션: 원격 호출 하나는 대상 시스템에 전용 사용자 세션을 만들어요. SM59 Destination에 사용자·클라이언트·로그온 언어가 비어 있으면 처음 연결할 때 호출 쪽 sy-uname, sy-mandt, 텍스트 환경 언어(sy-langu)로 채워요.",
-    "함수 그룹은 RFC 세션의 내부 세션에 올라가서 그대로 남아요. 그래서 같은 Destination으로 같은 함수 그룹의 함수를 여러 번 부르면 함수 그룹의 전역 데이터를 함께 써요. 연결은 명시적으로 닫거나(RFC_CONNECTION_CLOSE, 외부는 RfcAbort·RfcClose) 호출 프로그램이 끝날 때까지 유지돼요.",
-    "대화 화면: sRFC와 aRFC로 부른 RFM은 SAP GUI 화면이나 다이나프로를 띄울 수 있어요(bgRFC, tRFC, qRFC는 안 되고 pRFC는 되지만 권장하지 않아요). 이때 RFC 클라이언트는 Dialog Work Process에서 포그라운드로 돌아야 하고, Destination 사용자에게 Dialog 권한이 있어야 해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["RFC 세션: 원격 호출 하나는 대상 시스템에 전용 사용자 세션을 만들어요. SM59 Destination에 사용자·클라이언트·로그온 언어가 비어 있으면 처음 연결할 때 호출 쪽 sy-uname, sy-mandt, 텍스트 환경 언어(sy-langu)로 채워요.", "함수 그룹은 RFC 세션의 내부 세션에 올라가서 그대로 남아요. 그래서 같은 Destination으로 같은 함수 그룹의 함수를 여러 번 부르면 함수 그룹의 전역 데이터를 함께 써요. 연결은 명시적으로 닫거나(RFC_CONNECTION_CLOSE, 외부는 RfcAbort·RfcClose) 호출 프로그램이 끝날 때까지 유지돼요.", "대화 화면: sRFC와 aRFC로 부른 RFM은 SAP GUI 화면이나 다이나프로를 띄울 수 있어요(bgRFC, tRFC, qRFC는 안 되고 pRFC는 되지만 권장하지 않아요). 이때 RFC 클라이언트는 Dialog Work Process에서 포그라운드로 돌아야 하고, Destination 사용자에게 Dialog 권한이 있어야 해요."],
   g: [
     ["RFC 제약 (일반 함수 호출과 다른 점)", [
       ["값 전달만", "IMPORTING·EXPORTING·CHANGING은 값 전달이어야 해요. TABLES도 RFC에서는 암묵적으로 값 전달이에요.", ""],
@@ -85,10 +82,7 @@ Object.assign(DETAIL, {
       ["참조 변수 불가", "참조 변수는 넘길 수 없어서 참조 타입으로 타이핑할 수 없어요.", ""],
       ["DB 커밋", "sRFC·aRFC는 호출 때마다 DB 커밋을 일으켜요. 그래서 DB 커서를 여닫는 ABAP SQL 문장 사이(예: SELECT 루프 안)에서 쓰면 안 돼요. 업데이트 중에는 커밋·Work Process 전환이 없고, 백그라운드 처리에서는 커밋은 되지만 커서는 열린 채 남아요.", ""],
       ["세션을 닫는 문장 금지", "원격 함수 안에서 LEAVE PROGRAM, RETURN 없는 SUBMIT처럼 RFC 세션을 끝내는 문장은 쓸 수 없어요.", ""],
-      ["예외 때 중간 결과 없음", "값 전달이라 예외가 나면 중간 결과를 받을 수 없어요. 단, SYSTEM_FAILURE 때 TABLES 파라미터는 참조 전달처럼 그때까지의 내용이 넘어와요.", ""],
-      ["코드 페이지", "글자 데이터는 코드 페이지 변환이 일어나요. MDMP와 Unicode 시스템 사이에서는 변환이 하나로 정해지지 않을 수 있어요.", ""],
-      ["I·W 메시지", "정보·경고 메시지는 상태 메시지처럼 처리돼요.", ""],
-      ["bgRFC·tRFC·qRFC 안", "Unit/LUW 안에서 COMMIT WORK, ROLLBACK WORK를 쓰거나 암묵적 DB 커밋을 일으키면 안 돼요.", ""]
+      ["예외 때 중간 결과 없음", "값 전달이라 예외가 나면 중간 결과를 받을 수 없어요. 단, SYSTEM_FAILURE 때 TABLES 파라미터는 참조 전달처럼 그때까지의 내용이 넘어와요.", ""]
     ], ["제약", "내용", "예"]],
     ["대화 화면이 보이는 곳", [
       ["sRFC", "호출한 쪽의 지금 GUI 창을 잠깐 원격 함수 화면으로 바꿔요. 명령 필드에 /n... 을 넣으면 원격 연결이 끝나고 호출 프로그램이 RFC 다음부터 계속돼요(서버 쪽 동작은 정의되지 않아요).", ""],
@@ -100,7 +94,12 @@ Object.assign(DETAIL, {
   n: [
     "외부에서 대화 화면이 있는 RFM을 부를 때는 명령 필드가 없는 대화 상자만 띄우는 것이 좋아요.",
     "다른 시스템의 로그온 창이 뜨는 것도 이미 대화 화면에 해당해요.",
-    "aRFC에서 화면을 띄우면 ABAP 세션이 늘어나요. 최대 수는 프로필 파라미터 rdisp/max_alt_modes(16 이하)예요."
+    "aRFC에서 화면을 띄우면 ABAP 세션이 늘어나요. 최대 수는 프로필 파라미터 rdisp/max_alt_modes(16 이하)예요.",
+    "나머지 옵션과 주의는 [[RFC 세션·제약·대화 화면, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenrfc_context.htm",
+    "abenrfc_dialog.htm"
   ]
 },
 "RFC 예외 (SYSTEM_FAILURE, COMMUNICATION_FAILURE, RESOURCE_FAILURE)": {

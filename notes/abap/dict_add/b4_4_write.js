@@ -5,7 +5,7 @@ D.push(
 ["UPDATE dbtab, SET 식 (col = f, col = col + f)","abapupdate_set_expression.htm","sql",0,"UPDATE ... SET 뒤에 쓰는 변경 식이에요. 값을 넣거나(col = f), 지금 값에 더하거나 빼요(col = col + f, col = col - f). 쉼표로 여러 개를 쓰고, 컬럼 하나는 한 번만 써요.","UPDATE sflight\n  SET seatsocc = seatsocc + @gv_booked,\n      price    = @gv_new_price\n  WHERE carrid = @gv_carrid\n    AND connid = @gv_connid\n    AND fldate = @gv_date.",""],
 ["UPDATE dbtab, SET INDICATORS","abapupdate_set_indicator.htm","sql",0,"UPDATE FROM wa/itab로 고칠 때 모든 필드를 덮어쓰지 않고, 표시(X)한 필드만 바꿔요. 원본 구조의 마지막 성분에 컬럼마다 표시용 성분을 가진 하위 구조(set_ind)를 둬요. 7.55부터예요.","TYPES ty_upd TYPE sflight WITH INDICATORS set_ind TYPE abap_bool.\nDATA gs_upd TYPE ty_upd.\n\ngs_upd = CORRESPONDING #( gs_flight ).\ngs_upd-price = '999.00'.\ngs_upd-set_ind-price = abap_true.        \" price만 바꿔요\n\nUPDATE sflight FROM @gs_upd INDICATORS SET STRUCTURE set_ind.",""],
 ["INSERT, MODIFY dbtab FROM ( SELECT ... )","abapinsert_from_select.htm","sql",0,"서브쿼리 결과를 바로 DB 테이블에 넣거나(INSERT) 넣고 고쳐요(MODIFY). 데이터를 ABAP으로 가져오지 않아서 빨라요.","INSERT zsflight_copy FROM (\n  SELECT FROM sflight\n    FIELDS carrid, connid, fldate, seatsocc\n    WHERE fldate < @gv_limit ).\n\nMODIFY zcarr_sum FROM (\n  SELECT FROM sflight\n    FIELDS carrid, SUM( seatsocc ) AS occ\n    GROUP BY carrid ).",""],
-["ABAP SQL: LOB 핸들 (스트리밍·로케이터)","abenstreams_locators.htm","sql",0,"STRING, RAWSTRING 같은 큰 값(LOB)을 통째로 옮기지 않고 조금씩 읽고 쓰는 방법이에요. 리더·라이터 스트림은 조각 단위로 처리하고, 로케이터는 DB에 있는 LOB의 일부나 길이를 바로 알아내요.","DATA lo_reader TYPE REF TO cl_abap_db_x_reader.\n\nSELECT SINGLE picture\n  FROM demo_blob_table\n  WHERE name = @lv_name\n  INTO @lo_reader.\n\nWHILE lo_reader->data_available( ).\n  DATA(lv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""],
+["ABAP SQL: LOB 핸들 (스트리밍·로케이터)","abenstreams_locators.htm","sql",0,"STRING, RAWSTRING 같은 큰 값(LOB)을 통째로 옮기지 않고 조금씩 읽고 쓰는 방법이에요. 리더·라이터 스트림은 조각 단위로 처리하고, 로케이터는 DB에 있는 LOB의 일부나 길이를 바로 알아내요.","DATA lo_reader TYPE REF TO cl_abap_db_x_reader.\n\nSELECT SINGLE picture\n  FROM demo_blob_table\n  WHERE name = @gv_name\n  INTO @lo_reader.\n\nWHILE lo_reader->data_available( ).\n  DATA(gv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""],
 ["INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)","abenium_lob.htm","sql",0,"INSERT, UPDATE, MODIFY에서 LOB 컬럼을 라이터 스트림으로 조금씩 쓰거나, 로케이터로 다른 LOB를 DB 안에서 복사해요.","DATA lo_writer TYPE REF TO cl_abap_db_c_writer.\n\nUPDATE demo_lob_table SET clob1 = @lo_writer WHERE key1 = 'A'.\nlo_writer->write( `첫 조각` ).\nlo_writer->write( `둘째 조각` ).\nlo_writer->close( ).",""]
 );
 
@@ -86,13 +86,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: LOB 핸들 (스트리밍·로케이터)": {
-  src: ["abenabap_sql_streaming.htm", "abenlocators.htm", "abenlob_interfaces.htm", "abenselect_into_lob_handles.htm", "abapselect_creating.htm"],
-  p: [
-    "LOB는 STRING(CLOB)·RAWSTRING(BLOB) 타입 컬럼이나 그런 값을 돌려주는 SQL 식이에요. 보통은 string, xstring 변수로 통째로 옮기지만, LOB 핸들을 쓰면 필요한 만큼만 옮겨요.",
-    "리더 스트림(CL_ABAP_DB_C_READER, CL_ABAP_DB_X_READER)은 SELECT의 INTO에서 LOB 컬럼을 그 타입 참조 변수에 넣을 때만 만들어져요. 라이터 스트림(CL_ABAP_DB_C_WRITER, CL_ABAP_DB_X_WRITER)은 INSERT, UPDATE, MODIFY의 원본으로 참조 변수를 줄 때만 만들어져요.",
-    "로케이터(CL_ABAP_DB_C_LOCATOR, CL_ABAP_DB_X_LOCATOR)도 SELECT의 INTO에서 만들어져요. GET_LENGTH, FIND, GET_SUBSTRING(CLOB), GET_BYTES(BLOB)로 LOB를 다 가져오지 않고 일부만 봐요. 다른 LOB에 로케이터를 넣어 DB 안에서 복사할 수도 있어요.",
-    "참조 변수를 인터페이스(IF_ABAP_DB_LOB_HANDLE, IF_ABAP_DB_CLOB_HANDLE, IF_ABAP_DB_BLOB_HANDLE)로 선언했으면 어떤 클래스로 만들지 SELECT의 CREATING READER|LOCATOR FOR COLUMNS ...로 정해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["LOB는 STRING(CLOB)·RAWSTRING(BLOB) 타입 컬럼이나 그런 값을 돌려주는 SQL 식이에요. 보통은 string, xstring 변수로 통째로 옮기지만, LOB 핸들을 쓰면 필요한 만큼만 옮겨요.", "리더 스트림(CL_ABAP_DB_C_READER, CL_ABAP_DB_X_READER)은 SELECT의 INTO에서 LOB 컬럼을 그 타입 참조 변수에 넣을 때만 만들어져요. 라이터 스트림(CL_ABAP_DB_C_WRITER, CL_ABAP_DB_X_WRITER)은 INSERT, UPDATE, MODIFY의 원본으로 참조 변수를 줄 때만 만들어져요.", "로케이터(CL_ABAP_DB_C_LOCATOR, CL_ABAP_DB_X_LOCATOR)도 SELECT의 INTO에서 만들어져요. GET_LENGTH, FIND, GET_SUBSTRING(CLOB), GET_BYTES(BLOB)로 LOB를 다 가져오지 않고 일부만 봐요. 다른 LOB에 로케이터를 넣어 DB 안에서 복사할 수도 있어요.", "참조 변수를 인터페이스(IF_ABAP_DB_LOB_HANDLE, IF_ABAP_DB_CLOB_HANDLE, IF_ABAP_DB_BLOB_HANDLE)로 선언했으면 어떤 클래스로 만들지 SELECT의 CREATING READER|LOCATOR FOR COLUMNS ...로 정해요."],
   g: [
     ["클래스·인터페이스", [
       ["CL_ABAP_DB_C_READER / CL_ABAP_DB_X_READER", "CLOB / BLOB 리더 스트림", "SELECT ... INTO @lo_reader"],
@@ -117,17 +112,31 @@ Object.assign(DETAIL, {
     "로케이터는 DB 자원을 많이 써요. 다 쓰면 바로 CLOSE해요. 로케이터를 지원하지 않는 DB에서는 DB 인터페이스가 흉내 내요.",
     "스트림은 DB 자원을 덜 쓰지만, 인터널 테이블을 쓰는 문장(INTO TABLE 등)에서는 못 써요.",
     "열린 스트림은 16개까지예요. SELECT SINGLE로 연 리더 스트림이 열려 있으면 그 문장도 열린 채로 있어요(GET_STATEMENT_HANDLE로 상태 확인).",
-    "로케이터는 만든 뒤 LOB 컬럼이 바뀌어도 처음 데이터를 계속 봐요(DB가 내부 복사본을 만들어요).",
-    "TYPES ... READER|LOCATOR|LOB HANDLE FOR ...로 LOB 핸들 구조를 만들 수 있어요."
+    "나머지 옵션과 주의는 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_sql_streaming.htm",
+    "abenlocators.htm",
+    "abenlob_interfaces.htm",
+    "abenselect_into_lob_handles.htm",
+    "abapselect_creating.htm"
   ]
 },
 "INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)": {
-  g: [["방법", [
-    ["라이터 스트림", "LOB 핸들 구조의 writer 성분 또는 SET col = @writer. 문장 실행 뒤 write( )로 조각을 쓰고 close( )", ""],
-    ["로케이터", "SELECT로 얻은 로케이터를 원본으로 주면 그 LOB를 DB 안에서 복사해요", ""],
-    ["sy-subrc = 2", "라이터 스트림이 있으면 LOB 아닌 성분이 아직 안 쓰였을 수 있어요. 스트림을 닫을 때 쓰여요 (DB에 따라)", ""]
-  ]]],
-  n: ["라이터 스트림은 꼭 닫아요. 닫기 전에 DB 커밋이 일어나면 오류가 나요.", "INSERT ... FROM TABLE처럼 인터널 테이블을 쓰는 문장에는 라이터 스트림을 못 써요."],
-  chk: ["라이터 스트림과 MODIFY의 조합 제한 등 세부 규칙은 원문 Restriction 부분에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["방법", [
+      ["라이터 스트림", "LOB 핸들 구조의 writer 성분 또는 SET col = @writer. 문장 실행 뒤 write( )로 조각을 쓰고 close( )", ""],
+      ["로케이터", "SELECT로 얻은 로케이터를 원본으로 주면 그 LOB를 DB 안에서 복사해요", ""],
+      ["sy-subrc = 2", "라이터 스트림이 있으면 LOB 아닌 성분이 아직 안 쓰였을 수 있어요. 스트림을 닫을 때 쓰여요 (DB에 따라)", ""]
+    ]]
+  ],
+  n: [
+    "라이터 스트림은 꼭 닫아요. 닫기 전에 DB 커밋이 일어나면 오류가 나요.",
+    "INSERT ... FROM TABLE처럼 인터널 테이블을 쓰는 문장에는 라이터 스트림을 못 써요."
+  ],
+  chk: [
+    "라이터 스트림과 MODIFY의 조합 제한 등 세부 규칙은 원문 Restriction 부분에서 확인해요."
+  ]
 }
 });

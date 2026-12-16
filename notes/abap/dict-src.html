@@ -4914,7 +4914,29 @@ Object.assign(DETAIL, {
     "단일 사용 BAdI에 구현이 없으면 CX_BADI_NOT_IMPLEMENTED 예외가 나요."
   ]
 },
-"CALL METHOD, OLE": { g: [["옵션", [["CALL METHOD OF 객체 '메서드' [= 결과] [EXPORTING #1 = a ...].", "OLE 메서드를 불러요.", ""]]]], n: ["새 코드에서 엑셀은 ABAP2XLSX 같은 방식이나 CSV 다운로드를 더 많이 써요."] },
+"CALL METHOD, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CALL METHOD OF 객체 '메서드' [= 결과] [EXPORTING #1 = a ...].", "OLE 메서드를 불러요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["= rc", "반환값을 받아요. 메서드에 따라 길이 8 글자형이나 ole2_object(객체를 받을 때)예요.", "CALL METHOD OF lo_app 'Workbooks' = lo_wbs."],
+      ["EXPORTING p1 = f1 ...", "자동화 메서드의 입력 파라미터에 값을 줘요. 값의 타입은 메서드가 요구하는 대로예요.", "EXPORTING #1 = gv_file"],
+      ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+    "새 코드에서 엑셀은 ABAP2XLSX 같은 방식이나 CSV 다운로드를 더 많이 써요."
+  ]
+},
 "CALL TRANSFORMATION": {
   lvl: "기본", pre: [],
   g: [
@@ -4943,11 +4965,118 @@ Object.assign(DETAIL, {
     "abapcall_transformation_options.htm"
   ]
 },
-"CREATE OBJECT, OLE": { g: [["옵션", [["CREATE OBJECT 객체 '응용프로그램.클래스'.", "OLE 객체를 만들어요.", ""]]]], n: ["SAP GUI for Windows에서만 동작해요."] },
-"FREE OBJECT, OLE": { g: [["옵션", [["FREE OBJECT 객체.", "OLE 객체를 해제해요.", ""]]]], n: [] },
-"GET PROPERTY": { g: [["옵션", [["GET PROPERTY OF 객체 '속성' = 변수.", "OLE 속성 값을 읽어요.", ""]]]], n: [] },
-"RECEIVE": { g: [["옵션", [["RECEIVE RESULTS FROM FUNCTION '함수' IMPORTING ... TABLES ... EXCEPTIONS ...", "비동기 RFC 콜백 안에서 결과를 받아요.", ""]]]], n: [] },
-"SET PROPERTY, OLE": { g: [["옵션", [["SET PROPERTY OF 객체 '속성' = 값.", "OLE 속성 값을 바꿔요.", ""]]]], n: [] },
+"CREATE OBJECT, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CREATE OBJECT 객체 '응용프로그램.클래스'.", "OLE 객체를 만들어요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["NO FLUSH", "요청을 자동화 버퍼에 모아 두었다가 함수 모듈 FLUSH, FREE OBJECT, 또는 화면 바뀜 때 한꺼번에 프레젠테이션 쪽으로 보내요(비동기 실행). 없으면 자동화 명령이 아닌 다음 ABAP 문장에서 바로 보내요.", "CREATE OBJECT lo_app 'Excel.Application' NO FLUSH."],
+      ["QUEUE-ONLY", "flush 때 CALL METHOD의 반환값을 rc에 쓰지 않아요. 이때 버퍼에는 QUEUE-ONLY를 붙인 CREATE OBJECT, CALL METHOD, GET PROPERTY만 있을 수 있어요.", ""],
+      ["ole 타입", "정확히 타입 그룹 OLE2의 ole2_object여야 해요. 그걸 참조해 만든 다른 타입은 안 돼요.", "DATA lo_app TYPE ole2_object."]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+    "SAP GUI for Windows에서만 동작해요.",
+    "ABAP OLE 자동화 명령 묶음은 CREATE OBJECT, CALL METHOD, GET PROPERTY, SET PROPERTY, FREE OBJECT예요(ABAP Objects의 같은 이름 문장과 다른 것). Windows 자동화 객체만 지원하고, 쓸 수 있는 클래스는 SOLE로 관리하는 테이블 TOLE에 있어요.",
+    "명령은 바로 가지 않고 자동화 큐에 모였다가 flush 때 SAP GUI로 넘어가요. 디버거에서는 넘어간 뒤에야 각 명령의 결과를 볼 수 있어요.",
+    "나머지 옵션과 주의는 [[CREATE OBJECT, OLE, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenole2.htm"
+  ]
+},
+"FREE OBJECT, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["FREE OBJECT 객체.", "OLE 객체를 해제해요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["FREE OBJECT ole [NO FLUSH]", "AS 인스턴스 쪽 객체 메모리를 풀어요. 객체는 자동화 서버에 남지만 ABAP에서는 더 못 써요. FREE OBJECT가 넘어갈 때 NO FLUSH로 모은 큐 전체가 함께 넘어가요.", "FREE OBJECT lo_app."],
+      ["sy-subrc", "0 성공, 1 SAP GUI 통신 오류, 2 SAP GUI 함수 호출 오류", ""]
+    ], ["옵션", "하는 일", "예"]]
+  ],
+  n: [
+
+  ]
+},
+"GET PROPERTY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET PROPERTY OF 객체 '속성' = 변수.", "OLE 속성 값을 읽어요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["GET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop 값을 dobj에 넣어요. dobj 타입은 속성에 맞춰요(예: Excel Visible은 i).", "GET PROPERTY OF lo_app 'Visible' = gv_vis."],
+      ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
+      ["NO FLUSH / QUEUE-ONLY", "CREATE OBJECT, OLE와 같아요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+
+  ]
+},
+"RECEIVE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["RECEIVE RESULTS FROM FUNCTION '함수' IMPORTING ... TABLES ... EXCEPTIONS ...", "비동기 RFC 콜백 안에서 결과를 받아요.", ""]
+    ]],
+    ["추가 문법·파라미터 (묶음 6 보충)", [
+      ["KEEPING TASK", "aRFC 연결과 RFC 세션을 남겨요. 같은 작업 ID로 다시 부르면 같은 함수 그룹 전역 데이터를 써요. DESTINATION은 다시 써도 되고 안 써도 되지만, DESTINATION IN GROUP은 다시 쓸 수 없어요.", "RECEIVE RESULTS FROM FUNCTION 'Z_F' KEEPING TASK ..."],
+      ["IMPORTING / TABLES / CHANGING", "원격 함수의 결과를 콜백의 실제 파라미터로 받아요. CHANGING·TABLES도 여기서는 받기만 해요.", ""],
+      ["EXCEPTIONS ... system_failure [MESSAGE m], communication_failure [MESSAGE m], OTHERS", "원격 함수의 클래식 예외와 RFC 예외를 받아요. 예외가 없으면 sy-subrc = 0이에요.", ""]
+    ], ["옵션", "하는 일", "예"]]
+  ],
+  n: [
+    "RECEIVE는 [[CALL FUNCTION STARTING NEW TASK]]의 콜백(CALLING meth / PERFORMING subr ON END OF TASK) 안에서 써요. 콜백에 RECEIVE가 없으면 KEEPING TASK를 쓴 것처럼 연결이 남아요. 프로그래밍 오류로 봐요.",
+    "RECEIVE를 실행하기 전에 데이터를 받으려고 Work Process가 바뀌어요. 그래서 업데이트 중이 아니면 DB 커밋이 일어나요.",
+    "KEEPING TASK는 그 RFC 세션이 다음 호출에 꼭 필요할 때만 써요.",
+    "CALL FUNCTION과 RECEIVE의 EXCEPTIONS는 지금 따로 동작하지만, 앞으로 클래스 기반 예외가 들어오면 바뀌어요. 두 곳에서 똑같이 쓰는 것이 좋아요."
+  ],
+  src: [
+    "abapreceive_para.htm"
+  ]
+},
+"SET PROPERTY, OLE": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET PROPERTY OF 객체 '속성' = 값.", "OLE 속성 값을 바꿔요.", ""]
+    ]],
+    ["추가 문법 (묶음 6 보충)", [
+      ["SET PROPERTY OF ole prop = dobj", "자동화 객체 속성 prop을 dobj 값으로 바꿔요.", "SET PROPERTY OF lo_app 'Visible' = 1."],
+      ["EXPORTING p1 = f1 ...", "속성에 필요한 파라미터를 줘요.", ""],
+      ["NO FLUSH", "CREATE OBJECT, OLE와 같아요. QUEUE-ONLY는 없어요.", ""]
+    ], ["옵션", "하는 일", "예"]],
+    ["sy-subrc (OLE 공통)", [
+      ["0", "성공했어요.", ""],
+      ["1", "SAP GUI와 통신 오류예요.", ""],
+      ["2", "SAP GUI에서 함수 호출 오류예요(CALL METHOD는 메서드 호출 오류).", ""],
+      ["3", "CREATE OBJECT: 프레젠테이션 쪽 메모리 문제 / 그 밖: 속성 설정 오류예요.", ""],
+      ["4", "속성 읽기 오류예요(CALL METHOD, GET·SET PROPERTY).", ""]
+    ], ["값", "뜻", ""]]
+  ],
+  n: [
+
+  ]
+},
 "AUTHORITY-CHECK": {
   lvl: "기본", pre: [],
   g: [

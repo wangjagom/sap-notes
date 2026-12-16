@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (6) 프로그램·프로시저 호출과 빠져나가기 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["실행 프로그램 흐름 (SUBMIT 뒤)","abenreporting_process.htm","call",0,"SUBMIT으로 실행 프로그램을 부르면 새 내부 세션에 프로그램을 올리고, 정해진 순서대로 이벤트를 일으켜요. LOAD-OF-PROGRAM → 기본값 → INITIALIZATION → 셀렉션 화면 → START-OF-SELECTION → (GET) → END-OF-SELECTION → 기본 리스트 순서예요.","REPORT zflight_list.\nPARAMETERS p_carr TYPE s_carr_id DEFAULT 'LH'.\n\nINITIALIZATION.\n  \" 셀렉션 화면 전에 한 번\nSTART-OF-SELECTION.\n  SELECT * FROM sflight WHERE carrid = @p_carr INTO TABLE @DATA(lt).\nEND-OF-SELECTION.\n  cl_demo_output=>display( lt ).",""],
+["실행 프로그램 흐름 (SUBMIT 뒤)","abenreporting_process.htm","call",0,"SUBMIT으로 실행 프로그램을 부르면 새 내부 세션에 프로그램을 올리고, 정해진 순서대로 이벤트를 일으켜요. LOAD-OF-PROGRAM → 기본값 → INITIALIZATION → 셀렉션 화면 → START-OF-SELECTION → (GET) → END-OF-SELECTION → 기본 리스트 순서예요.","REPORT zflight_list.\nPARAMETERS pa_carr TYPE s_carr_id DEFAULT 'LH'.\n\nINITIALIZATION.\n  \" 셀렉션 화면 전에 한 번\nSTART-OF-SELECTION.\n  SELECT * FROM sflight WHERE carrid = @pa_carr INTO TABLE @DATA(lt).\nEND-OF-SELECTION.\n  cl_demo_output=>display( lt ).",""],
 ["SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)","abapsubmit_interface.htm","call",0,"SUBMIT으로 부르는 프로그램의 셀렉션 화면에 값을 넣는 추가 문법이에요. 변형(variant), 셀렉션 테이블(rspar), 개별 WITH, 동적 선택(FREE SELECTIONS)으로 넣고, 어느 화면을 쓸지·보여 줄지도 정해요.","DATA lr_carr TYPE RANGE OF s_carr_id.\nlr_carr = VALUE #( ( sign = 'I' option = 'EQ' low = 'LH' )\n                   ( sign = 'I' option = 'EQ' low = 'AA' ) ).\n\nSUBMIT zflight_list\n  WITH pa_date = sy-datum\n  WITH so_carr IN lr_carr\n  VIA SELECTION-SCREEN\n  AND RETURN.",""],
 ["SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)","abapsubmit_list_options.htm","call",0,"불린 프로그램의 기본 리스트를 화면 대신 ABAP 메모리에 저장하거나(EXPORTING LIST TO MEMORY) 스풀로 보내요(TO SAP-SPOOL). 리스트 폭·페이지 길이도 정할 수 있어요.","SUBMIT zflight_list\n  WITH p_carr = 'LH'\n  EXPORTING LIST TO MEMORY\n  AND RETURN.\n\nDATA lt_list TYPE STANDARD TABLE OF abaplist WITH EMPTY KEY.\nCALL FUNCTION 'LIST_FROM_MEMORY'\n  TABLES    listobject = lt_list\n  EXCEPTIONS not_found = 1 OTHERS = 2.",""],
 ["SUBMIT, VIA JOB (백그라운드 잡)","abapsubmit_via_job.htm","call",0,"불린 프로그램을 바로 실행하지 않고 백그라운드 잡의 한 단계로 예약해요. 잡 번호는 JOB_OPEN으로 받고, 다 넣은 뒤 JOB_CLOSE로 잡을 닫아 시작해요. AND RETURN과 같이 써야 해요.","DATA lv_jobcount TYPE tbtcjob-jobcount.\nCALL FUNCTION 'JOB_OPEN'\n  EXPORTING jobname  = 'ZFLIGHT_JOB'\n  IMPORTING jobcount = lv_jobcount.\n\nSUBMIT zflight_list WITH p_carr = 'LH'\n  VIA JOB 'ZFLIGHT_JOB' NUMBER lv_jobcount\n  AND RETURN.\n\nCALL FUNCTION 'JOB_CLOSE'\n  EXPORTING jobname   = 'ZFLIGHT_JOB'\n            jobcount  = lv_jobcount\n            strtimmed = abap_true.",""],
@@ -17,24 +17,28 @@ D.push(
 
 Object.assign(DETAIL, {
 "실행 프로그램 흐름 (SUBMIT 뒤)": {
-  src: ["abenabap_execution.htm", "abenabap_program_call.htm", "abenabap_submit_report.htm", "abencall_event_blocks.htm"],
+  lvl: "심화", pre: ["SUBMIT", "CALL TRANSACTION", "LEAVE TO TRANSACTION"],
   order: "LOAD-OF-PROGRAM → PARAMETERS·SELECT-OPTIONS 기본값 → INITIALIZATION → 셀렉션 화면(AT SELECTION-SCREEN ...) → START-OF-SELECTION → GET(논리 DB) → END-OF-SELECTION → 기본 리스트",
-  p: [
-    "프로그램을 부르는 방법은 두 가지예요. 실행 프로그램은 [[SUBMIT]]으로, 트랜잭션 코드는 [[CALL TRANSACTION]]이나 [[LEAVE TO TRANSACTION]]으로 불러요. 둘 다 새 내부 세션에서 실행돼요.",
-    "셀렉션 화면에 입력 필드나 버튼이 하나라도 있으면 화면 처리를 끝까지 해요. SUBMIT의 selscreen_options 값은 INITIALIZATION과 AT SELECTION-SCREEN OUTPUT 사이에 들어가요.",
-    "기본 리스트가 비어 있으면 그대로 끝나고, 스풀 리스트면 스풀로 보내고 끝나요. EXPORTING LIST TO MEMORY면 ABAP 메모리에 저장하고 끝나요. 그 밖에는 화면 리스트로 보여 주고, 사용자가 리스트를 닫으면 끝나요.",
-    "셀렉션 화면을 보여 줬다면 기본 리스트를 닫은 뒤 프로그램을 다시 불러요. 그래서 사용자는 다시 셀렉션 화면을 보게 돼요.",
-    "이벤트 블록을 프로그램에서 직접 일으키는 방법은 SET USER-COMMAND(클래식 리스트)와 PUT(논리 DB)뿐이고, 둘 다 사실상 옛 문법이에요."
+  p: ["프로그램을 부르는 방법은 두 가지예요. 실행 프로그램은 [[SUBMIT]]으로, 트랜잭션 코드는 [[CALL TRANSACTION]]이나 [[LEAVE TO TRANSACTION]]으로 불러요. 둘 다 새 내부 세션에서 실행돼요.", "셀렉션 화면에 입력 필드나 버튼이 하나라도 있으면 화면 처리를 끝까지 해요. SUBMIT의 selscreen_options 값은 INITIALIZATION과 AT SELECTION-SCREEN OUTPUT 사이에 들어가요.", "기본 리스트가 비어 있으면 그대로 끝나고, 스풀 리스트면 스풀로 보내고 끝나요. EXPORTING LIST TO MEMORY면 ABAP 메모리에 저장하고 끝나요. 그 밖에는 화면 리스트로 보여 주고, 사용자가 리스트를 닫으면 끝나요.", "셀렉션 화면을 보여 줬다면 기본 리스트를 닫은 뒤 프로그램을 다시 불러요. 그래서 사용자는 다시 셀렉션 화면을 보게 돼요.", "이벤트 블록을 프로그램에서 직접 일으키는 방법은 SET USER-COMMAND(클래식 리스트)와 PUT(논리 DB)뿐이고, 둘 다 사실상 옛 문법이에요."],
+  g: [
+    ["이벤트 순서", [
+      ["LOAD-OF-PROGRAM", "프로그램 생성자", "LOAD-OF-PROGRAM"],
+      ["INITIALIZATION", "셀렉션 화면 전에 한 번. 기본값을 바꿀 때 써요.", ""],
+      ["AT SELECTION-SCREEN ...", "셀렉션 화면 처리 이벤트", ""],
+      ["START-OF-SELECTION", "주 처리. 실행 프로그램의 기본 이벤트예요.", ""],
+      ["GET node", "논리 DB와 연결된 경우", ""],
+      ["END-OF-SELECTION", "마지막 처리", ""]
+    ], ["단계", "설명", "비고"]]
   ],
-  g: [["이벤트 순서", [
-    ["LOAD-OF-PROGRAM", "프로그램 생성자", "LOAD-OF-PROGRAM"],
-    ["INITIALIZATION", "셀렉션 화면 전에 한 번. 기본값을 바꿀 때 써요.", ""],
-    ["AT SELECTION-SCREEN ...", "셀렉션 화면 처리 이벤트", ""],
-    ["START-OF-SELECTION", "주 처리. 실행 프로그램의 기본 이벤트예요.", ""],
-    ["GET node", "논리 DB와 연결된 경우", ""],
-    ["END-OF-SELECTION", "마지막 처리", ""],
-    ["기본 리스트 표시", "WRITE로 만든 리스트를 보여 줘요.", ""]
-  ], ["단계", "설명", "비고"]]]
+  n: [
+    "나머지 옵션과 주의는 [[실행 프로그램 흐름 (SUBMIT 뒤), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_execution.htm",
+    "abenabap_program_call.htm",
+    "abenabap_submit_report.htm",
+    "abencall_event_blocks.htm"
+  ]
 },
 "SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)": {
   lvl: "기본", pre: [],
@@ -64,36 +68,41 @@ Object.assign(DETAIL, {
   ]
 },
 "SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)": {
-  src: ["abapsubmit_print_parameters.htm"],
-  g: [["list_options", [
-    ["LINE-SIZE width", "기본 리스트 폭. 불린 프로그램의 REPORT 문에 같은 옵션이 있으면 그쪽이 이겨요.", ""],
-    ["LINE-COUNT page_lines", "페이지 길이", ""],
-    ["EXPORTING LIST TO MEMORY", "리스트를 ABAP 메모리에 저장해요. AND RETURN과 같이 써요. LIST_FROM_MEMORY, WRITE_LIST, LIST_TO_ASCI 함수 모듈로 다뤄요.", ""],
-    ["TO SAP-SPOOL spool_options", "스풀 리스트로 만들어 스풀로 보내요.", ""]
-  ], ["추가 문법", "하는 일", "비고"]],
-  ["spool_options", [
-    ["SPOOL PARAMETERS pri_params", "PRI_PARAMS 타입 스풀 파라미터", ""],
-    ["ARCHIVE PARAMETERS arc_params", "ArchiveLink 보관 파라미터(ARC_PARAMS)", ""],
-    ["WITHOUT SPOOL DYNPRO", "기본 스풀 대화 상자를 띄우지 않아요.", "항상 붙여요"]
-  ], ["추가 문법", "하는 일", "비고"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["list_options", [
+      ["LINE-SIZE width", "기본 리스트 폭. 불린 프로그램의 REPORT 문에 같은 옵션이 있으면 그쪽이 이겨요.", ""],
+      ["LINE-COUNT page_lines", "페이지 길이", ""],
+      ["EXPORTING LIST TO MEMORY", "리스트를 ABAP 메모리에 저장해요. AND RETURN과 같이 써요. LIST_FROM_MEMORY, WRITE_LIST, LIST_TO_ASCI 함수 모듈로 다뤄요.", ""],
+      ["TO SAP-SPOOL spool_options", "스풀 리스트로 만들어 스풀로 보내요.", ""]
+    ], ["추가 문법", "하는 일", "비고"]],
+    ["spool_options", [
+      ["SPOOL PARAMETERS pri_params", "PRI_PARAMS 타입 스풀 파라미터", ""],
+      ["ARCHIVE PARAMETERS arc_params", "ArchiveLink 보관 파라미터(ARC_PARAMS)", ""],
+      ["WITHOUT SPOOL DYNPRO", "기본 스풀 대화 상자를 띄우지 않아요.", "항상 붙여요"]
+    ], ["추가 문법", "하는 일", "비고"]]
+  ],
   n: [
     "list_options는 처음 실행에만 효과가 있어요. 셀렉션 화면을 보여 주면 프로그램을 다시 부를 때 무시돼서 스풀 대신 화면 리스트가 나와요. 그래서 VIA SELECTION-SCREEN과 같이 쓰지 않아요.",
     "PRI_PARAMS·ARC_PARAMS는 함수 모듈 GET_PRINT_PARAMETERS로 채워요. 출력 파라미터 VALID로 일관성을 확인해요.",
     "스풀 파라미터 없이 WITHOUT SPOOL DYNPRO만 쓰는 것은 ABAP Objects 밖에서만 돼요."
+  ],
+  src: [
+    "abapsubmit_print_parameters.htm"
   ]
 },
 "SUBMIT, VIA JOB (백그라운드 잡)": {
-  p: [
-    "실행은 세 단계예요. ① SUBMIT 때 프로그램을 내부 세션에 올리고 START-OF-SELECTION 전까지(LOAD-OF-PROGRAM, INITIALIZATION, 셀렉션 화면) 실행해요. VIA SELECTION-SCREEN이면 사용자가 화면을 편집하고 '잡에 넣기'를 눌러요. ② 입력값을 내부 변형에 저장해 잡 단계로 예약해요. ③ 잡이 시작되면 백그라운드 세션에서 프로그램 전체를 실행해요.",
-    "백그라운드 세션의 사용자·클라이언트는 현재 세션과 같아요. USER로 사용자를, LANGUAGE로 언어를 바꿀 수 있어요."
+  lvl: "심화", pre: [],
+  p: ["실행은 세 단계예요. ① SUBMIT 때 프로그램을 내부 세션에 올리고 START-OF-SELECTION 전까지(LOAD-OF-PROGRAM, INITIALIZATION, 셀렉션 화면) 실행해요. VIA SELECTION-SCREEN이면 사용자가 화면을 편집하고 '잡에 넣기'를 눌러요. ② 입력값을 내부 변형에 저장해 잡 단계로 예약해요. ③ 잡이 시작되면 백그라운드 세션에서 프로그램 전체를 실행해요.", "백그라운드 세션의 사용자·클라이언트는 현재 세션과 같아요. USER로 사용자를, LANGUAGE로 언어를 바꿀 수 있어요."],
+  g: [
+    ["모양", [
+      ["VIA JOB job NUMBER n", "잡 이름과 JOB_OPEN이 준 잡 번호", ""],
+      ["USER user", "잡 단계를 실행할 사용자. 권한 검사 대상이에요.", ""],
+      ["LANGUAGE lang", "백그라운드 세션 언어", ""],
+      ["AND RETURN", "VIA JOB에는 꼭 같이 써요.", ""],
+      ["sy-subrc", "0 예약 성공, 4 사용자가 셀렉션 화면에서 취소, 8 예약 중 오류(내부 JOB_SUBMIT 호출), 12 내부 번호 할당 오류", ""]
+    ]]
   ],
-  g: [["모양", [
-    ["VIA JOB job NUMBER n", "잡 이름과 JOB_OPEN이 준 잡 번호", ""],
-    ["USER user", "잡 단계를 실행할 사용자. 권한 검사 대상이에요.", ""],
-    ["LANGUAGE lang", "백그라운드 세션 언어", ""],
-    ["AND RETURN", "VIA JOB에는 꼭 같이 써요.", ""],
-    ["sy-subrc", "0 예약 성공, 4 사용자가 셀렉션 화면에서 취소, 8 예약 중 오류(내부 JOB_SUBMIT 호출), 12 내부 번호 할당 오류", ""]
-  ]]],
   n: [
     "스풀 파라미터를 함께 주려면 TO SAP-SPOOL SPOOL PARAMETERS ... WITHOUT SPOOL DYNPRO를 같이 써요.",
     "잡을 닫고 시작하는 것은 JOB_CLOSE 함수 모듈의 몫이에요(STRTIMMED, SDLSTRTDT 등)."
