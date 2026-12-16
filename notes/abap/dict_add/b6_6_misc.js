@@ -4,7 +4,7 @@ D.push(
 ["운영체제 명령 실행 (SXPG, SM69)","abenabap_system_commands_appl_sxpg.htm","ext",0,"ABAP에서 AS 인스턴스 호스트(또는 다른 서버)의 운영체제 명령을 실행하는 유일한 권장 방법이에요. 관리자가 SM69에 '논리 명령 이름'으로 허용 명령을 등록해 두고, 함수 그룹 SXPG의 함수 모듈로 그 이름을 불러요.","DATA lt_out TYPE STANDARD TABLE OF btcxpm WITH EMPTY KEY.\n\nCALL FUNCTION 'SXPG_CALL_SYSTEM'\n  EXPORTING  commandname           = 'Z_LIST_EXPORT'\n             additional_parameters = '/usr/sap/trans'\n  TABLES     exec_protocol         = lt_out\n  EXCEPTIONS no_permission         = 1\n             command_not_found     = 2\n             OTHERS                = 3.","OPEN DATASET ... FILTER나 CALL 'SYSTEM'으로 운영체제 명령을 실행하지 않아요."],
 ["CL_GUI_FRONTEND_SERVICES (프레젠테이션 서버 접근)","abenfrontend_services.htm","ext",0,"SAP GUI에서 대화로 실행되는 프로그램이 사용자 PC(프레젠테이션 서버)의 파일을 읽고 쓰고, 파일·폴더를 살피고, 운영체제 명령을 실행하게 해 주는 클래스예요.","DATA lv_gui TYPE c LENGTH 1.\nCALL FUNCTION 'GUI_IS_AVAILABLE'\n  IMPORTING return = lv_gui.\nIF lv_gui = abap_true.\n  cl_gui_frontend_services=>gui_download(\n    EXPORTING filename = `C:\\temp\\carriers.txt`\n    CHANGING  data_tab = lt_lines\n    EXCEPTIONS OTHERS  = 1 ).\n  cl_gui_frontend_services=>execute(\n    EXPORTING application = `notepad.exe`\n              parameter   = `C:\\temp\\carriers.txt`\n    EXCEPTIONS OTHERS     = 1 ).\nENDIF.","옛 함수 모듈 WS_UPLOAD, WS_DOWNLOAD, WS_EXECUTE 대신 이 클래스의 메서드를 써요."],
 ["CL_SYSTEM_UUID (UUID 만들기·변환)","abencl_system_uuid.htm","ext",0,"16바이트 UUID를 만들고 여러 표기로 바꾸는 시스템 클래스예요. CREATE_... 메서드로 만들고 CONVERT_... 메서드로 표기를 서로 바꿔요. 메서드는 IF_SYSTEM_UUID 같은 인터페이스에 정의돼 있어요.","DATA(lo_uuid) = cl_uuid_factory=>create_system_uuid( ).\nTRY.\n    DATA(gv_x16) = lo_uuid->create_uuid_x16( ).\n    lo_uuid->convert_uuid_x16( EXPORTING uuid     = gv_x16\n                               IMPORTING uuid_c32 = DATA(gv_c32) ).\n  CATCH cx_uuid_error.\nENDTRY.",""],
-["CALL (시스템 함수 호출, 내부용)","abapcall-.htm","ext",1,"커널의 C 시스템 함수(sapactab.h에 등록된 것)를 부르는 SAP 내부용 문장이에요. 애플리케이션 프로그램에서는 쓰면 안 돼요.","\" 쓰지 않아요 (내부용)\n\" CALL 'C_SAPGPARAM' ID 'NAME' FIELD 'rdisp/myname' ID 'VALUE' FIELD lv_val.","커널 메서드, 외부 프로그램은 RFC(CALL FUNCTION ... DESTINATION), 운영체제 명령은 SXPG 함수 모듈을 써요."]
+["CALL (시스템 함수 호출, 내부용)","abapcall-.htm","ext",1,"커널의 C 시스템 함수(sapactab.h에 등록된 것)를 부르는 SAP 내부용 문장이에요. 애플리케이션 프로그램에서는 쓰면 안 돼요.","\" 쓰지 않아요 (내부용)\n\" CALL 'C_SAPGPARAM' ID 'NAME' FIELD 'rdisp/myname' ID 'VALUE' FIELD gv_val.","커널 메서드, 외부 프로그램은 RFC(CALL FUNCTION ... DESTINATION), 운영체제 명령은 SXPG 함수 모듈을 써요."]
 );
 
 Object.assign(DETAIL, {
@@ -74,7 +74,7 @@ Object.assign(DETAIL, {
   ]
 },
 "CALL (시스템 함수 호출, 내부용)": {
-  src: ["abendata_communication_internal.htm"],
+  lvl: "심화", pre: ["운영체제 명령 실행 (SXPG, SM69)"],
   g: [
     ["문법", [
       ["CALL cfunc", "cfunc는 함수 이름을 담은 flat 글자형 데이터예요. 함수는 sapactab.h에 있어야 하고, 고치거나 새로 만들려면 커널을 다시 컴파일·링크해야 해요.", ""],
@@ -90,6 +90,9 @@ Object.assign(DETAIL, {
   n: [
     "함수 이름이나 파라미터를 밖에서 받아 쓰면 심각한 보안 위험이에요.",
     "운영체제 명령은 [[운영체제 명령 실행 (SXPG, SM69)]]을 봐요."
+  ],
+  src: [
+    "abendata_communication_internal.htm"
   ]
 }
 });

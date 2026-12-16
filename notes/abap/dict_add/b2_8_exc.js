@@ -108,16 +108,21 @@ Object.assign(DETAIL, {
   ]
 },
 "MESSAGE ... RAISING (옛 예외 + 메시지)": {
-  src: ["abenexceptions_non_class.htm"],
-  g: [["동작", [
-    ["호출자가 EXCEPTIONS로 그 예외에 값을 줌", "RAISE와 같아요. 프로시저를 끝내고 sy-subrc를 그 값으로 해요. 메시지는 보내지 않지만 sy-msgid, sy-msgno, sy-msgv1~4는 채워져요.", ""],
-    ["호출자가 값을 안 줌", "RAISING을 무시하고 메시지 유형대로 MESSAGE를 보내요.", "E면 오류 메시지"],
-    ["DISPLAY LIKE dtype", "보낼 때 보이는 아이콘 모양을 바꿔요.", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["동작", [
+      ["호출자가 EXCEPTIONS로 그 예외에 값을 줌", "RAISE와 같아요. 프로시저를 끝내고 sy-subrc를 그 값으로 해요. 메시지는 보내지 않지만 sy-msgid, sy-msgno, sy-msgv1~4는 채워져요.", ""],
+      ["호출자가 값을 안 줌", "RAISING을 무시하고 메시지 유형대로 MESSAGE를 보내요.", "E면 오류 메시지"],
+      ["DISPLAY LIKE dtype", "보낼 때 보이는 아이콘 모양을 바꿔요.", ""]
+    ]]
+  ],
   n: [
     "같은 처리 블록에서 RAISE EXCEPTION이나 THROW(클래스 기반 예외)와 함께 쓸 수 없어요.",
     "비클래스 예외는 EXCEPTIONS로 선언한 메서드·함수 모듈 안에서만 의미가 있어요. 호출자는 CALL FUNCTION ... EXCEPTIONS ... 뒤에 sy-subrc를 확인하고 MESSAGE ID sy-msgid TYPE ... NUMBER sy-msgno로 다시 보낼 수 있어요.",
     "RFC로 불린 함수 모듈에서도 메시지 필드가 호출 쪽에 전달돼요."
+  ],
+  src: [
+    "abenexceptions_non_class.htm"
   ]
 },
 "ABAP 문장 예외 클래스 (CX_SY_...)": {

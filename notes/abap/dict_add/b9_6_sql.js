@@ -14,7 +14,7 @@ D.push(
 ["EXEC SQL ... PERFORMING","abapexec_implicit.htm","sql",1,"Native SQL에서 EXEC SQL PERFORMING subr. 로 SELECT를 쓰는 암묵적 커서 처리 방식이에요. 줄을 하나 읽을 때마다 같은 프로그램의 서브루틴 subr이 불려요. subr에는 매개변수가 없고 INTO의 호스트 변수는 전역이어야 평가할 수 있어요. 클래스 안에서는 금지예요.","EXEC SQL PERFORMING evaluate.\n  SELECT carrid FROM spfli INTO :wa WHERE mandt = :sy-mandt\nENDEXEC.\nFORM evaluate.\n  WRITE / wa.\nENDFORM.","명시적 커서 처리: EXEC SQL. OPEN cur FOR SELECT ... ENDEXEC. 후 EXEC SQL. FETCH NEXT cur INTO :wa ENDEXEC.를 DO 루프에서 반복해요. 새 코드는 ABAP SQL이나 AMDP를 써요."],
 ["MODIFY·DELETE dbtab, VERSION","abapmodify_dbtab_obsolete.htm","sql",1,"처리할 테이블을 dbtab 대신 T + vers 내용 이름의 테이블로 바꾸는 옛 접근 문장이에요. 이름이 T로 시작하고 최대 다섯 글자인 DDIC 테이블이나 뷰에만 쓸 수 있어요. vers는 최대 네 글자 c 타입이에요. 데이터는 여전히 테이블 작업 영역 dbtab에서 가져와요.","TABLES t100.\nDATA vers TYPE c LENGTH 4.\nvers = '100'.\nMODIFY t100 VERSION vers.\nDELETE t100 VERSION vers.","테이블 이름을 동적으로 지정하는 ABAP SQL: MODIFY (gv_dbname) FROM @gs_row. DELETE FROM (gv_dbname) WHERE ..."],
 ["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(lt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
-["데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)","abendatabase_procedure_proxy.htm","call",1,"SAP HANA의 단독 SQLScript 프로시저마다 ABAP Dictionary에 만들어 CALL DATABASE PROCEDURE로 부르게 해 주는 저장소 오브젝트예요. 프로시저의 DB 타입을 ABAP 타입으로 맞추고, 프록시마다 데이터베이스 프로시저 인터페이스가 생성돼요. XSA에서는 만들 수 없어서 AMDP나 ADBC를 써요.","CALL DATABASE PROCEDURE zproc_proxy\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING et_result = lt_result.","CLASS ... INTERFACES if_amdp_marker_hdb. + METHODS ... BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT"],
+["데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)","abendatabase_procedure_proxy.htm","call",1,"SAP HANA의 단독 SQLScript 프로시저마다 ABAP Dictionary에 만들어 CALL DATABASE PROCEDURE로 부르게 해 주는 저장소 오브젝트예요. 프로시저의 DB 타입을 ABAP 타입으로 맞추고, 프록시마다 데이터베이스 프로시저 인터페이스가 생성돼요. XSA에서는 만들 수 없어서 AMDP나 ADBC를 써요.","CALL DATABASE PROCEDURE zproc_proxy\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING et_result = gt_result.","CLASS ... INTERFACES if_amdp_marker_hdb. + METHODS ... BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT"],
 ["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT lv_carrid lv_connid TO MEMORY.\nIMPORT lv_carrid lv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = lv_carrid connid = lv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = lv_carrid connid = lv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
 ["Context (옛)","abencontext.htm","d",1,"Context Builder(SE33)에서 정의하는 저장소 오브젝트예요. 키 필드로 파생 필드 값을 만들어 주는 모듈 묶음이에요. ABAP 프로그램은 Context 인스턴스를 만들어 키를 채우고 파생 필드를 물어봐요. 트랜잭션을 넘나드는 AS 인스턴스 버퍼가 있어요. 문장은 CONTEXTS, SUPPLY, DEMAND예요. 더 이상 개발하지 않고 공유 오브젝트로 바꿀 수 있어요.","CONTEXTS zctx_vendor.\nSUPPLY lifnr = lv_lifnr TO CONTEXT zctx_vendor.\nDEMAND name1 = lv_name FROM CONTEXT zctx_vendor.","공유 오브젝트(Shared Objects)나 클래스로 구현한 캐시를 써요."]
 );
@@ -223,27 +223,38 @@ Object.assign(DETAIL, {
   n: ["ABAP SQL은 ABAP Dictionary에 구조가 정의된 모든 DB 테이블과 뷰에 접근할 수 있어요. 하지만 SAP HANA 뷰(속성·분석·계산 뷰)는 HANA 전용 타입과 다른 이름 규칙을 써서 ABAP SQL로 직접 읽을 수 없어요. 그래서 DDIC 외부 뷰가 프록시 역할을 했어요.", "XSC 대신 XSA를 쓰면서 XSC 전용 접근 방식이 옛 방식이 되었어요."]
 },
 "데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)": {
-  src: ["abensql_script.htm", "abapcall_db_proc_parameters.htm", "abapcall_db_proc_parameter_tables.htm"],
-  h: H9,
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
   p: ["SQLScript 프로시저를 부르는 방법은 Native SQL, AMDP, 그리고 CALL DATABASE PROCEDURE와 프록시가 있어요. 프록시는 프로시저 매개변수의 DB 타입을 ABAP 타입으로 맞추고, 전역 인터페이스를 만들어서 호출 프로그램이 그 타입을 참조해요. 현재 AS ABAP의 표준 DB가 SAP HANA이고 다른 HANA에 보조 연결이 필요 없다면 AMDP가 훨씬 편해요. 프록시는 보조 연결로 다른 HANA를 쓰는 side-by-side 시나리오에서만 필요해요."],
-  g: [["프록시 생성 방법", [
-    ["ADT(ABAP development tools for Eclipse)", "ABAP 퍼스펙티브의 도구로 만들어요. SQLScript 프로시저가 SAP HANA 저장소에 있어야 해요.", ""],
-    ["API 라이브러리", "클래스 CL_DBPROC_PROXY, 인터페이스 IF_DBPROC_PROXY_PUBLIC_API를 써요. 팩토리 클래스 CL_DBPROC_PROXY_FACTORY의 GET_PROXY_PUBLIC_API로 만들고, GET_PROXY_QUERY_API로 프로시저와 프록시 정보를 조회해요.", ""]
-  ], H9], ["기본 타입 대응 (HANA → DDIC)", [
-    ["SMALLINT", "2바이트 정수", "INT2"],
-    ["INTEGER", "4바이트 정수", "INT4"],
-    ["BIGINT", "8바이트 정수", "INT8"],
-    ["DECIMAL, SMALLDECIMAL", "packed 수", "DEC"],
-    ["FLOAT", "이진 부동소수점", "FLTP"],
-    ["NVARCHAR", "유니코드 문자열", "CHAR"],
-    ["VARBINARY", "바이트열", "RAW"],
-    ["BLOB", "바이트열", "RAWSTRING"],
-    ["NCLOB", "유니코드 문자열", "STRING"]
-  ], ["HANA 타입", "뜻", "DDIC 타입"]], ["CALL DATABASE PROCEDURE 매개변수 전달", [
-    ["EXPORTING p1 = a1 ... IMPORTING p1 = a1 ...", "프록시 매개변수 p에 실제 매개변수 a를 대응시켜요. 정적 호출과 동적 호출 모두 가능해요. 읽는 위치는 일반 식 위치예요. 실제 매개변수의 타입은 데이터베이스 프로시저 인터페이스의 타입 선언을 참조해서 정해요.", ""],
-    ["PARAMETER-TABLE ptab", "동적 호출에서만 써요. ptab은 타입 풀 ABAP의 abap_parmbind_tab 타입 해시 테이블이에요. NAME 열에 프록시 매개변수 이름을 넣고, KIND 열은 CL_ABAP_OBJECTDESCR의 상수 EXPORTING과 IMPORTING 값만 가능해요. 전달 규칙은 동적 메서드 호출과 같아요.", ""]
-  ], ["옵션", "설명", "비고"]]],
-  n: ["HANA 타입 DATE, TIME, TIMESTAMP를 DDIC 타입 DATN, TIMN, UTCLONG으로 맞추는 건 지원하지 않아요. 기본 대응을 바꿀 수 있지만 매개변수 이름이 바뀔 수 있어요.", "프록시가 참조하는 DDIC 타입을 나중에 바꾸면 프록시가 자동 생성되지 않아서 DB가 맞지 않게 될 수 있어요. 그때는 프록시를 직접 다시 생성해요.", "AMDP로 관리하는 프로시저에도 프록시를 만들 수 있지만 좋은 방법이 아니에요.", "XSC 프로시저에는 프록시를 만들 수 있고 XSA 프로시저에는 못 만들어요. SAP HANA Cloud에서도 못 써요. SAP Note 3116165를 참고해요."]
+  g: [
+    ["프록시 생성 방법", [
+      ["ADT(ABAP development tools for Eclipse)", "ABAP 퍼스펙티브의 도구로 만들어요. SQLScript 프로시저가 SAP HANA 저장소에 있어야 해요.", ""],
+      ["API 라이브러리", "클래스 CL_DBPROC_PROXY, 인터페이스 IF_DBPROC_PROXY_PUBLIC_API를 써요. 팩토리 클래스 CL_DBPROC_PROXY_FACTORY의 GET_PROXY_PUBLIC_API로 만들고, GET_PROXY_QUERY_API로 프로시저와 프록시 정보를 조회해요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["기본 타입 대응 (HANA → DDIC)", [
+      ["SMALLINT", "2바이트 정수", "INT2"],
+      ["INTEGER", "4바이트 정수", "INT4"],
+      ["BIGINT", "8바이트 정수", "INT8"],
+      ["DECIMAL, SMALLDECIMAL", "packed 수", "DEC"],
+      ["FLOAT", "이진 부동소수점", "FLTP"],
+      ["NVARCHAR", "유니코드 문자열", "CHAR"]
+    ], ["HANA 타입", "뜻", "DDIC 타입"]],
+    ["CALL DATABASE PROCEDURE 매개변수 전달", [
+      ["EXPORTING p1 = a1 ... IMPORTING p1 = a1 ...", "프록시 매개변수 p에 실제 매개변수 a를 대응시켜요. 정적 호출과 동적 호출 모두 가능해요. 읽는 위치는 일반 식 위치예요. 실제 매개변수의 타입은 데이터베이스 프로시저 인터페이스의 타입 선언을 참조해서 정해요.", ""],
+      ["PARAMETER-TABLE ptab", "동적 호출에서만 써요. ptab은 타입 풀 ABAP의 abap_parmbind_tab 타입 해시 테이블이에요. NAME 열에 프록시 매개변수 이름을 넣고, KIND 열은 CL_ABAP_OBJECTDESCR의 상수 EXPORTING과 IMPORTING 값만 가능해요. 전달 규칙은 동적 메서드 호출과 같아요.", ""]
+    ], ["옵션", "설명", "비고"]]
+  ],
+  n: [
+    "HANA 타입 DATE, TIME, TIMESTAMP를 DDIC 타입 DATN, TIMN, UTCLONG으로 맞추는 건 지원하지 않아요. 기본 대응을 바꿀 수 있지만 매개변수 이름이 바뀔 수 있어요.",
+    "프록시가 참조하는 DDIC 타입을 나중에 바꾸면 프록시가 자동 생성되지 않아서 DB가 맞지 않게 될 수 있어요. 그때는 프록시를 직접 다시 생성해요.",
+    "AMDP로 관리하는 프로시저에도 프록시를 만들 수 있지만 좋은 방법이 아니에요.",
+    "나머지 옵션과 주의는 [[데이터베이스 프로시저 프록시 (옛, SAP HANA XSC), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abensql_script.htm",
+    "abapcall_db_proc_parameters.htm",
+    "abapcall_db_proc_parameter_tables.htm"
+  ]
 },
 "EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)": {
   src: ["abapexport_import_obsolete.htm", "abapexport_import_mem_id_obsolete.htm", "abapfree_mem_id_obsolete.htm", "abapexport_import_tables_area.htm", "abapimport_obsolete_id.htm"],
