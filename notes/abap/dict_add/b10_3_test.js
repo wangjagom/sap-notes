@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 10: 테스트·검사·동적 프로그램 개발 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["체크포인트 (ASSERT, BREAK-POINT, LOG-POINT, SAAB)", "abencheckpoints.htm", "test", 0, "실행 중 프로그램 상태를 확인하는 지점이에요. 조건이 있는 체크포인트는 ASSERT, 조건 없는 것은 BREAK-POINT와 LOG-POINT예요. ID를 붙여 체크포인트 그룹(SAAB)에 넣으면 시스템·사용자별로 켜고 끌 수 있어요.", "ASSERT ID zflight_check CONDITION lines( lt_flight ) > 0.\nBREAK-POINT ID zflight_check.\nLOG-POINT ID zflight_check FIELDS ls_flight-carrid ls_flight-connid.", ""],
+["체크포인트 (ASSERT, BREAK-POINT, LOG-POINT, SAAB)","abencheckpoints.htm","test",0,"실행 중 프로그램 상태를 확인하는 지점이에요. 조건이 있는 체크포인트는 ASSERT, 조건 없는 것은 BREAK-POINT와 LOG-POINT예요. ID를 붙여 체크포인트 그룹(SAAB)에 넣으면 시스템·사용자별로 켜고 끌 수 있어요.","ASSERT ID zflight_check CONDITION lines( gt_flight ) > 0.\nBREAK-POINT ID zflight_check.\nLOG-POINT ID zflight_check FIELDS gs_flight-carrid gs_flight-connid.",""],
 ["CL_ABAP_RUNTIME (실행 시간 측정 객체)", "abencl_abap_runtime.htm", "test", 0, "GET RUN TIME과 같은 측정을 객체로 해요. CREATE_HR_TIMER(정밀), CREATE_LR_TIMER(덜 정밀)로 타이머를 만들고 GET_RUNTIME을 불러요. 여러 측정을 동시에, 정밀도를 달리해서 할 수 있어요.", "FINAL(lo_timer) = cl_abap_runtime=>create_hr_timer( ).\nFINAL(lv_t1) = lo_timer->get_runtime( ).\nSELECT * FROM sflight INTO TABLE @DATA(lt_flight).\nFINAL(lv_t2) = lo_timer->get_runtime( ).\nFINAL(lv_microsec) = lv_t2 - lv_t1.", ""],
 ["ABAP Unit (단위 테스트)", "abenabap_unit.htm", "test", 0, "ABAP에 들어 있는 단위 테스트 프레임워크예요. 지역 테스트 클래스(FOR TESTING)의 테스트 메서드가 운영 코드를 부르고 CL_ABAP_UNIT_ASSERT로 결과를 검사해요. 테스트 코드는 운영 시스템에서 생성되지 않아요.", "CLASS ltc_calc DEFINITION FOR TESTING\n  RISK LEVEL HARMLESS DURATION SHORT.\n  PRIVATE SECTION.\n    DATA mo_cut TYPE REF TO lcl_calc.   \" 테스트 대상(code under test)\n    METHODS setup.\n    METHODS add_two_numbers FOR TESTING.\nENDCLASS.\n\nCLASS ltc_calc IMPLEMENTATION.\n  METHOD setup.\n    mo_cut = NEW #( ).\n  ENDMETHOD.\n  METHOD add_two_numbers.\n    cl_abap_unit_assert=>assert_equals( act = mo_cut->add( iv_a = 2 iv_b = 3 )\n                                        exp = 5 ).\n  ENDMETHOD.\nENDCLASS.", ""],
 ["CLASS ... FOR TESTING (테스트 클래스)", "abapclass_for_testing.htm", "test", 0, "ABAP Unit용 클래스를 정의해요. 테스트 메서드를 담는 테스트 클래스, 테스트 더블, 테스트 도우미로 써요. 운영 코드에서는 부를 수 없고 운영 시스템에서 생성되지 않으며 코드 커버리지에도 세지 않아요.", "CLASS ltc_flight DEFINITION FOR TESTING\n  RISK LEVEL HARMLESS\n  DURATION SHORT.\n  PRIVATE SECTION.\n    CLASS-METHODS class_setup.\n    METHODS setup.\n    METHODS teardown.\n    METHODS read_lh FOR TESTING.\nENDCLASS.", ""],
@@ -19,66 +19,27 @@ D.push(
 
 Object.assign(DETAIL, {
 "체크포인트 (ASSERT, BREAK-POINT, LOG-POINT, SAAB)": {
- "src": [
-  "abenabap_tests.htm",
-  "abenprogram_editing.htm"
- ],
- "g": [
-  [
-   "체크포인트",
-   [
-    [
-     "ASSERT",
-     "조건이 거짓이면 반응해요(그룹 없으면 실행 오류).",
-     "ASSERT lv_count >= 0."
-    ],
-    [
-     "BREAK-POINT",
-     "디버거를 띄워요.",
-     "BREAK-POINT ID zgrp."
-    ],
-    [
-     "LOG-POINT",
-     "로그를 남겨요(그룹 필요).",
-     "LOG-POINT ID zgrp SUBKEY lv_key."
-    ]
-   ],
-   [
-    "문장",
-    "하는 일",
-    "예"
-   ]
+  lvl: "기본", pre: ["ASSERT", "BREAK-POINT", "LOG-POINT"],
+  g: [
+    ["체크포인트", [
+      ["ASSERT", "조건이 거짓이면 반응해요(그룹 없으면 실행 오류).", "ASSERT gv_count >= 0."],
+      ["BREAK-POINT", "디버거를 띄워요.", "BREAK-POINT ID zgrp."],
+      ["LOG-POINT", "로그를 남겨요(그룹 필요).", "LOG-POINT ID zgrp SUBKEY gv_key."]
+    ], ["문장", "하는 일", "예"]],
+    ["운영 프로그램에 남겨도 되는 것", [
+      ["ASSERT", "흐름을 막지 않으니 남겨도 돼요.", ""],
+      ["BREAK-POINT ID ...", "그룹으로 꺼 둘 수 있어서 남겨도 돼요.", ""],
+      ["BREAK-POINT (ID 없음)", "운영에 남기면 안 돼요.", ""]
+    ], ["문장", "운영 프로그램", "참고"]]
   ],
-  [
-   "운영 프로그램에 남겨도 되는 것",
-   [
-    [
-     "ASSERT",
-     "흐름을 막지 않으니 남겨도 돼요.",
-     ""
-    ],
-    [
-     "BREAK-POINT ID ...",
-     "그룹으로 꺼 둘 수 있어서 남겨도 돼요.",
-     ""
-    ],
-    [
-     "BREAK-POINT (ID 없음)",
-     "운영에 남기면 안 돼요.",
-     ""
-    ]
-   ],
-   [
-    "문장",
-    "운영 프로그램",
-    "참고"
-   ]
+  n: [
+    "체크포인트 그룹은 SAAB에서 만들고 켜요. 바깥에서 건 브레이크포인트도 그룹에 넣어 관리할 수 있어요.",
+    "각 문장은 [[ASSERT]], [[BREAK-POINT]], [[LOG-POINT]]를 봐요."
+  ],
+  src: [
+    "abenabap_tests.htm",
+    "abenprogram_editing.htm"
   ]
- ],
- "n": [
-  "체크포인트 그룹은 SAAB에서 만들고 켜요. 바깥에서 건 브레이크포인트도 그룹에 넣어 관리할 수 있어요.",
-  "각 문장은 [[ASSERT]], [[BREAK-POINT]], [[LOG-POINT]]를 봐요."
- ]
 },
 "CL_ABAP_RUNTIME (실행 시간 측정 객체)": {
  "src": [
@@ -112,175 +73,58 @@ Object.assign(DETAIL, {
  ]
 },
 "ABAP Unit (단위 테스트)": {
- "p": [
-  "단일 테스트는 해당 도구(편집기)에서 바로 실행해요: ADT에서 Ctrl+Shift+F10, SE80에서 '테스트 > 단위 테스트(Ctrl+Shift+F10)'. 여러 프로그램을 한꺼번에 돌릴 때는 ABAP Unit Browser나 ABAP Test Cockpit(ATC)을 써요. Coverage Analyzer와 연결돼 테스트 커버리지도 재요.",
-  "테스트 클래스는 클래스 풀·함수 그룹에서는 전용 테스트 인클루드(클래스 풀의 Local Test Classes, CCAU)에 두고, 다른 프로그램에서는 맨 끝에 둬요.",
-  "실행 순서: class_setup(한 번) → [setup → 테스트 메서드 → teardown]을 테스트 메서드마다 → class_teardown(한 번)이에요."
- ],
- "g": [
-  [
-   "언어 요소",
-   [
-    [
-     "CLASS ... FOR TESTING",
-     "테스트 클래스를 정의해요. RISK LEVEL, DURATION으로 속성을 줘요.",
-     "CLASS ltc DEFINITION FOR TESTING."
-    ],
-    [
-     "METHODS ... FOR TESTING",
-     "테스트 메서드를 정의해요. 파라미터가 없어요.",
-     "METHODS t1 FOR TESTING."
-    ],
-    [
-     "INTERFACES ... PARTIALLY IMPLEMENTED",
-     "테스트 더블에서 인터페이스 메서드 일부만 구현해요.",
-     ""
-    ],
-    [
-     "TEST-SEAM / TEST-INJECTION",
-     "운영 코드 일부를 테스트 때만 다른 코드로 바꿔요.",
-     ""
-    ],
-    [
-     "\"! @testing",
-     "테스트 클래스를 다른 저장소 객체와 연결해요(테스트 관계).",
-     "\"! @testing cl_flight"
-    ]
-   ],
-   [
-    "요소",
-    "하는 일",
-    "예"
-   ]
+  lvl: "기본", pre: ["METHODS, FOR TESTING"],
+  p: ["단일 테스트는 해당 도구(편집기)에서 바로 실행해요: ADT에서 Ctrl+Shift+F10, SE80에서 '테스트 > 단위 테스트(Ctrl+Shift+F10)'. 여러 프로그램을 한꺼번에 돌릴 때는 ABAP Unit Browser나 ABAP Test Cockpit(ATC)을 써요. Coverage Analyzer와 연결돼 테스트 커버리지도 재요.", "테스트 클래스는 클래스 풀·함수 그룹에서는 전용 테스트 인클루드(클래스 풀의 Local Test Classes, CCAU)에 두고, 다른 프로그램에서는 맨 끝에 둬요.", "실행 순서: class_setup(한 번) → [setup → 테스트 메서드 → teardown]을 테스트 메서드마다 → class_teardown(한 번)이에요."],
+  g: [
+    ["언어 요소", [
+      ["CLASS ... FOR TESTING", "테스트 클래스를 정의해요. RISK LEVEL, DURATION으로 속성을 줘요.", "CLASS ltc DEFINITION FOR TESTING."],
+      ["METHODS ... FOR TESTING", "테스트 메서드를 정의해요. 파라미터가 없어요.", "METHODS t1 FOR TESTING."],
+      ["INTERFACES ... PARTIALLY IMPLEMENTED", "테스트 더블에서 인터페이스 메서드 일부만 구현해요.", ""],
+      ["TEST-SEAM / TEST-INJECTION", "운영 코드 일부를 테스트 때만 다른 코드로 바꿔요.", ""],
+      ["\"! @testing", "테스트 클래스를 다른 저장소 객체와 연결해요(테스트 관계).", "\"! @testing cl_flight"]
+    ], ["요소", "하는 일", "예"]],
+    ["CL_ABAP_UNIT_ASSERT 대표 메서드", [
+      ["assert_equals", "act와 exp가 같은지 봐요.", "assert_equals( act = lv exp = 5 )"],
+      ["assert_true / assert_false", "abap_bool 값을 확인해요.", ""],
+      ["assert_initial / assert_not_initial", "초기값인지 봐요.", ""],
+      ["assert_bound / assert_not_bound", "참조가 연결됐는지 봐요.", ""],
+      ["fail", "조건 없이 실패로 기록해요.", "cl_abap_unit_assert=>fail( msg = 'no exception' )."]
+    ], ["메서드", "하는 일", "예"]]
   ],
-  [
-   "CL_ABAP_UNIT_ASSERT 대표 메서드",
-   [
-    [
-     "assert_equals",
-     "act와 exp가 같은지 봐요.",
-     "assert_equals( act = lv exp = 5 )"
-    ],
-    [
-     "assert_true / assert_false",
-     "abap_bool 값을 확인해요.",
-     ""
-    ],
-    [
-     "assert_initial / assert_not_initial",
-     "초기값인지 봐요.",
-     ""
-    ],
-    [
-     "assert_bound / assert_not_bound",
-     "참조가 연결됐는지 봐요.",
-     ""
-    ],
-    [
-     "fail",
-     "조건 없이 실패로 기록해요.",
-     "cl_abap_unit_assert=>fail( msg = 'no exception' )."
-    ]
-   ],
-   [
-    "메서드",
-    "하는 일",
-    "예"
-   ]
+  n: [
+    "테스트에 필요한 것(테스트 더블, 도우미 클래스)은 모두 테스트 클래스로 만들어요. 그래야 운영 시스템에 생성되지 않고 운영 코드가 부를 수 없어요.",
+    "테스트 메서드에서 부른 운영 코드가 LEAVE PROGRAM, LEAVE TO TRANSACTION, AND RETURN 없는 SUBMIT으로 빠져나가면 안 돼요.",
+    "CL_ABAP_TESTDOUBLE(ABAP Test Double Framework)로 테스트 더블을 쉽게 만들고, 테스트 클래스 안에서는 ABAP SQL 대체 서비스로 DB 접근을 다른 테이블로 돌릴 수 있어요.",
+    "나머지 옵션과 주의는 [[ABAP Unit (단위 테스트), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "CL_ABAP_UNIT_ASSERT 메서드 이름과 파라미터(msg, level, quit)는 이 묶음 원문에 없어요. 서버의 클래스(SE24)에서 확인해요."
   ]
- ],
- "n": [
-  "테스트에 필요한 것(테스트 더블, 도우미 클래스)은 모두 테스트 클래스로 만들어요. 그래야 운영 시스템에 생성되지 않고 운영 코드가 부를 수 없어요.",
-  "테스트 메서드에서 부른 운영 코드가 LEAVE PROGRAM, LEAVE TO TRANSACTION, AND RETURN 없는 SUBMIT으로 빠져나가면 안 돼요.",
-  "CL_ABAP_TESTDOUBLE(ABAP Test Double Framework)로 테스트 더블을 쉽게 만들고, 테스트 클래스 안에서는 ABAP SQL 대체 서비스로 DB 접근을 다른 테이블로 돌릴 수 있어요.",
-  "CL_ABAP_UNIT_ASSERT의 메서드 목록은 원문 밖(SAP Help의 ABAP Unit)에 있어요.",
-  "자세한 문법은 [[CLASS ... FOR TESTING (테스트 클래스)]], [[METHODS, FOR TESTING]], [[테스트 심 (TEST-SEAM 활용 예)]]을 봐요."
- ],
- "chk": [
-  "CL_ABAP_UNIT_ASSERT 메서드 이름과 파라미터(msg, level, quit)는 이 묶음 원문에 없어요. 서버의 클래스(SE24)에서 확인해요."
- ]
 },
 "CLASS ... FOR TESTING (테스트 클래스)": {
- "g": [
-  [
-   "추가어",
-   [
-    [
-     "RISK LEVEL CRITICAL",
-     "시스템 설정이나 Customizing을 바꿔요. 기본값이에요.",
-     ""
-    ],
-    [
-     "RISK LEVEL DANGEROUS",
-     "영구 데이터(DB)를 바꿔요.",
-     ""
-    ],
-    [
-     "RISK LEVEL HARMLESS",
-     "시스템 설정도 영구 데이터도 바꾸지 않아요.",
-     ""
-    ],
-    [
-     "DURATION SHORT",
-     "몇 초 안의 짧은 실행을 예상해요.",
-     ""
-    ],
-    [
-     "DURATION MEDIUM",
-     "1분 정도를 예상해요.",
-     ""
-    ],
-    [
-     "DURATION LONG",
-     "1분이 넘는 실행을 예상해요.",
-     ""
-    ]
-   ],
-   [
-    "추가어",
-    "뜻",
-    "참고"
-   ]
+  lvl: "기본", pre: [],
+  g: [
+    ["추가어", [
+      ["RISK LEVEL CRITICAL", "시스템 설정이나 Customizing을 바꿔요. 기본값이에요.", ""],
+      ["RISK LEVEL DANGEROUS", "영구 데이터(DB)를 바꿔요.", ""],
+      ["RISK LEVEL HARMLESS", "시스템 설정도 영구 데이터도 바꾸지 않아요.", ""],
+      ["DURATION SHORT", "몇 초 안의 짧은 실행을 예상해요.", ""],
+      ["DURATION MEDIUM", "1분 정도를 예상해요.", ""],
+      ["DURATION LONG", "1분이 넘는 실행을 예상해요.", ""]
+    ], ["추가어", "뜻", "참고"]],
+    ["fixture 메서드 (private, 이름 고정)", [
+      ["class_setup (정적)", "클래스의 모든 테스트 전에 한 번 실행해요.", ""],
+      ["setup (인스턴스)", "테스트 메서드 하나하나 전에 실행해요.", ""],
+      ["teardown (인스턴스)", "테스트 메서드 하나하나 뒤에 실행해요.", ""],
+      ["class_teardown (정적)", "모든 테스트 뒤에 한 번 실행해요.", ""]
+    ], ["메서드", "실행 시점", "참고"]]
   ],
-  [
-   "fixture 메서드 (private, 이름 고정)",
-   [
-    [
-     "class_setup (정적)",
-     "클래스의 모든 테스트 전에 한 번 실행해요.",
-     ""
-    ],
-    [
-     "setup (인스턴스)",
-     "테스트 메서드 하나하나 전에 실행해요.",
-     ""
-    ],
-    [
-     "teardown (인스턴스)",
-     "테스트 메서드 하나하나 뒤에 실행해요.",
-     ""
-    ],
-    [
-     "class_teardown (정적)",
-     "모든 테스트 뒤에 한 번 실행해요.",
-     ""
-    ]
-   ],
-   [
-    "메서드",
-    "실행 시점",
-    "참고"
-   ]
+  n: [
+    "테스트 클래스의 하위 클래스도 FOR TESTING이어야 해요. 유일한 예외는 운영 클래스가 테스트 클래스를 friend로 지정하는 것이에요(private 성분 테스트용).",
+    "SAUNIT_CLIENT_SETUP에 정한 위험 수준보다 높은 테스트는 실행되지 않아요. DURATION마다 상한 시간도 거기서 정해요. 상한을 넘을 때의 동작은 실행 모드와 런타임 감시 설정에 따라 달라요.",
+    "DURATION은 상한이 아니라 실제 예상 시간으로 정해요.",
+    "나머지 옵션과 주의는 [[CLASS ... FOR TESTING (테스트 클래스), 세부]]에 모아 뒀어요."
   ]
- ],
- "n": [
-  "테스트 클래스의 하위 클래스도 FOR TESTING이어야 해요. 유일한 예외는 운영 클래스가 테스트 클래스를 friend로 지정하는 것이에요(private 성분 테스트용).",
-  "SAUNIT_CLIENT_SETUP에 정한 위험 수준보다 높은 테스트는 실행되지 않아요. DURATION마다 상한 시간도 거기서 정해요. 상한을 넘을 때의 동작은 실행 모드와 런타임 감시 설정에 따라 달라요.",
-  "DURATION은 상한이 아니라 실제 예상 시간으로 정해요.",
-  "운영 시스템에서 생성 여부는 프로필 파라미터 abap/test_generation이 정해요.",
-  "fixture 메서드에는 FOR TESTING을 붙이지 않아요. 전역 테스트 클래스는 테스트 관계로 대상 코드를 꼭 정해야 해요.",
-  "RISK LEVEL, DURATION은 옛 테스트 클래스 의사 주석을 대신해요."
- ]
 },
 "INTERFACES ... PARTIALLY IMPLEMENTED": {
  "g": [

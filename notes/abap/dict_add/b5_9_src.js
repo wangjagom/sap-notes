@@ -46,15 +46,6 @@ G("SELECTION-SCREEN INCLUDE", ["하위 형태 (원본 전체)", [
   ["... ID id", "논리 DB 셀렉션 include에서만 써요.", ""]
 ], ["모양", "하는 일", "참고"]]);
 
-G("NEW-PAGE", ["page_options 자세히", [
-  ["WITH-TITLE | NO-TITLE", "표준 제목을 켜고 꺼요. 기본: 기본 리스트 켬, 세부 리스트 끔.", ""],
-  ["WITH-HEADING | NO-HEADING", "열 머리글을 켜고 꺼요. 기본은 위와 같아요.", ""],
-  ["LINE-COUNT n", "이후 쪽의 줄 수를 정하고 sy-linct에 넣어요. 0 이하나 60000 초과면 60000이에요.", ""],
-  ["LINE-SIZE n", "줄 폭을 정하고 sy-linsz에 넣어요. 0이나 1023 초과면 창 폭 기준 기본값이에요. 아직 출력이 없는 단계에서만 효과가 있어요.", ""],
-  ["NO-TOPOFPAGE", "다음 NEW-PAGE까지 TOP-OF-PAGE를 일으키지 않아요.", ""],
-  ["PRINT ON ... / PRINT OFF", "스풀 리스트를 열고 닫아요.", "NEW-PAGE PRINT ON (스풀 리스트) 항목"]
-], ["옵션", "하는 일", "참고"]]);
-N("NEW-PAGE", "화면 리스트와 스풀 리스트에서는 LINE-COUNT를 정하지 않는 것이 좋아요. 고정 쪽 길이는 양식 같은 리스트에서만 써요.");
 
 G("READ LINE", ["result 자세히", [
   ["LINE VALUE INTO wa", "리스트 버퍼 줄 전체의 서식된 내용을 wa에 넣어요.", ""],
@@ -90,11 +81,4 @@ G("GET CURSOR", ["field_properties (일반 화면)", [
   ["AREA area", "테이블 컨트롤 안이면 그 컨트롤 이름을 받아요.", ""]
 ], ["옵션", "받는 값", "참고"]]);
 
-G("AT LINE-SELECTION", ["리스트 이벤트 공통 (AT list_event)", [
-  ["sy-lsind", "이벤트마다 1씩 늘어요.", ""],
-  ["HIDE 값", "커서가 놓인 줄의 HIDE 값이 되살아나요.", ""],
-  ["채워지는 시스템 필드", "sy-cpage, sy-cucol, sy-curow, sy-lilli, sy-lisel, sy-listi, sy-staco, sy-staro, sy-ucomm", ""],
-  ["끝난 뒤", "NEW-PAGE PRINT OFF가 자동으로 실행돼요.", ""]
-], ["항목", "내용", "참고"]]);
-N("AT LINE-SELECTION", "시스템 필드 뜻은 [[리스트 시스템 필드 (sy-lsind, sy-lisel ...)]]를 봐요.");
 })();

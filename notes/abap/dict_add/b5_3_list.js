@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 5: 화면·리스트 (3) 클래식 리스트, 스풀, 변환 루틴 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["클래식 리스트 (개요, 리스트 버퍼)","abenlist_overview.htm","list",0,"WRITE 같은 문장으로 만드는 글자 출력 화면이에요. 출력은 리스트 버퍼에 쌓였다가 리스트 다이나프로로 보여요(화면 리스트). 기본 리스트(sy-lsind 0) 위에 사용자 동작마다 세부 리스트가 20단계까지 쌓여요.","START-OF-SELECTION.\n  SELECT carrid, connid FROM spfli INTO TABLE @DATA(lt_spfli).\n  LOOP AT lt_spfli INTO DATA(ls_spfli).\n    WRITE / ls_spfli-carrid HOTSPOT.\n    HIDE ls_spfli-carrid.\n  ENDLOOP.\n\nAT LINE-SELECTION.          \" 세부 리스트 sy-lsind = 1, 2, ...\n  WRITE: / 'Level', sy-lsind, ls_spfli-carrid.",""],
+["클래식 리스트 (개요, 리스트 버퍼)","abenlist_overview.htm","list",0,"WRITE 같은 문장으로 만드는 글자 출력 화면이에요. 출력은 리스트 버퍼에 쌓였다가 리스트 다이나프로로 보여요(화면 리스트). 기본 리스트(sy-lsind 0) 위에 사용자 동작마다 세부 리스트가 20단계까지 쌓여요.","START-OF-SELECTION.\n  SELECT carrid, connid FROM spfli INTO TABLE @DATA(gt_spfli).\n  LOOP AT gt_spfli INTO DATA(gs_spfli).\n    WRITE / gs_spfli-carrid HOTSPOT.\n    HIDE gs_spfli-carrid.\n  ENDLOOP.\n\nAT LINE-SELECTION.          \" 세부 리스트 sy-lsind = 1, 2, ...\n  WRITE: / 'Level', sy-lsind, gs_spfli-carrid.",""],
 ["리스트 시스템 필드 (sy-lsind, sy-lisel ...)","abenlist_systemfields.htm","list",0,"리스트를 만들 때와 리스트 이벤트 뒤에 채워지는 시스템 필드예요. 지금 만드는 리스트 단계(sy-lsind), 사용자가 고른 줄 내용(sy-lisel), 줄 번호(sy-lilli) 등이 있어요.","AT LINE-SELECTION.\n  WRITE: / 'From level', sy-listi,\n         / 'Line',       sy-lilli,\n         / 'Text',       sy-lisel.\n  IF sy-lsind > 3.\n    sy-lsind = 1.    \" 1단계 리스트를 이 리스트로 바꿔요\n  ENDIF.",""],
 ["WRITE 출력 길이","abenwrite_output_length.htm","list",0,"WRITE로 값을 쓸 때 차지하는 칸 수(출력 길이)예요. 직접 주지 않으면 타입마다 정해진 길이를 써요. 리스트 버퍼에 쓰는 자리 수와 화면에 보이는 열 수를 함께 정해요.","DATA lv_i TYPE i VALUE 1234.\nDATA lv_d TYPE d VALUE '20261204'.\n\nWRITE / lv_i.          \" 길이 11, 오른쪽 맞춤\nWRITE / lv_d.          \" 길이 8 → 구분자가 들어가면 10이 필요해요\nWRITE /(10) lv_d.      \" 길이를 직접 줘요\nWRITE /(*) lv_i.       \" 값에 꼭 맞는 길이",""],
 ["WRITE 서식 옵션 (리스트)","abapwrite_int_options.htm","list",0,"WRITE 리스트 출력의 형식을 바꾸는 옵션이에요. 값 모양을 바꾸는 내부 서식(정렬, 소수, 통화, 날짜 모양, EDIT MASK)과 색·강조처럼 보이는 모양을 바꾸는 외부 서식(COLOR, HOTSPOT, INPUT ...)이 있어요.","WRITE: / ls_flight-price CURRENCY ls_flight-currency RIGHT-JUSTIFIED,\n         ls_flight-fldate DD/MM/YYYY,\n         ls_flight-seatsocc NO-ZERO COLOR COL_POSITIVE,\n         ls_flight-carrid USING NO EDIT MASK.",""],
@@ -17,13 +17,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "클래식 리스트 (개요, 리스트 버퍼)": {
-  src: ["abenabap_dynpro_list.htm", "abenabap_lists.htm", "abenlists_displayed.htm", "abenabap_lists_complex.htm", "abenabap_lists_interactive.htm"],
-  p: [
-    "리스트 출력은 리스트 버퍼에 쓰여 리스트 다이나프로로 보이거나(화면 리스트), 페이지 단위로 SAP 스풀 시스템으로 가요(스풀 리스트, [[NEW-PAGE PRINT ON (스풀 리스트)]]).",
-    "화면 순서를 부를 때마다 새 리스트 버퍼가 열려요. 버퍼 하나에는 기본 리스트(0)와 세부 리스트(1~20)까지 21개가 들어가요. 출력 문장은 sy-lsind 단계의 '지금 리스트'에 써요. 기본 리스트를 보여 주지 않으면 다른 단계도 만들 수 없어요.",
-    "기본 리스트는 실행 프로그램에서 END-OF-SELECTION 뒤 자동으로 보이거나, 화면 처리 중 [[LEAVE TO LIST-PROCESSING]]으로 보여요. 한 번 보인 리스트는 닫혀서 더 쓸 수 없고, 읽거나([[READ LINE]]) 고칠([[MODIFY LINE]]) 수만 있어요.",
-    "보인 리스트에서 [[AT LINE-SELECTION]], [[AT USER-COMMAND]] 같은 리스트 이벤트가 일어나면 이벤트 블록의 출력이 새 세부 리스트(한 단계 위)가 되고, 블록이 끝나면 자동으로 보여요. 아무것도 쓰지 않으면 이전 단계가 다시 보여요."
-  ],
+  lvl: "기본", pre: ["LEAVE TO LIST-PROCESSING", "AT LINE-SELECTION", "AT USER-COMMAND"],
+  p: ["리스트 출력은 리스트 버퍼에 쓰여 리스트 다이나프로로 보이거나(화면 리스트), 페이지 단위로 SAP 스풀 시스템으로 가요(스풀 리스트, [[NEW-PAGE PRINT ON (스풀 리스트)]]).", "화면 순서를 부를 때마다 새 리스트 버퍼가 열려요. 버퍼 하나에는 기본 리스트(0)와 세부 리스트(1~20)까지 21개가 들어가요. 출력 문장은 sy-lsind 단계의 '지금 리스트'에 써요. 기본 리스트를 보여 주지 않으면 다른 단계도 만들 수 없어요.", "기본 리스트는 실행 프로그램에서 END-OF-SELECTION 뒤 자동으로 보이거나, 화면 처리 중 [[LEAVE TO LIST-PROCESSING]]으로 보여요. 한 번 보인 리스트는 닫혀서 더 쓸 수 없고, 읽거나([[READ LINE]]) 고칠([[MODIFY LINE]]) 수만 있어요.", "보인 리스트에서 [[AT LINE-SELECTION]], [[AT USER-COMMAND]] 같은 리스트 이벤트가 일어나면 이벤트 블록의 출력이 새 세부 리스트(한 단계 위)가 되고, 블록이 끝나면 자동으로 보여요. 아무것도 쓰지 않으면 이전 단계가 다시 보여요."],
   g: [
     ["리스트 문장 묶음", [
       ["만들기", "WRITE, ULINE, FORMAT, SET BLANK LINES, SKIP, NEW-LINE, BACK, POSITION, SET LEFT SCROLL-BOUNDARY, NEW-PAGE, RESERVE, HIDE, SET MARGIN, PRINT-CONTROL", ""],
@@ -46,6 +41,13 @@ Object.assign(DETAIL, {
     "원문은 운영 프로그램에서 클래식 리스트를 직접 쓰지 말라고 해요. 표 출력은 ALV(CL_SALV_TABLE 등), 간단한 글 출력은 텍스트 편집기·브라우저 컨트롤, 콘솔 출력은 출력 스트림(CL_DEMO_OUTPUT_STREAM)을 써요.",
     "리스트 이벤트 블록이 끝날 때마다 NEW-LINE이 자동으로 실행돼요. 리스트 이벤트 뒤에는 NEW-PAGE PRINT OFF도 자동으로 실행돼요.",
     "SET USER-COMMAND로 사용자 동작 없이 리스트 이벤트를 일으킬 수 있어요."
+  ],
+  src: [
+    "abenabap_dynpro_list.htm",
+    "abenabap_lists.htm",
+    "abenlists_displayed.htm",
+    "abenabap_lists_complex.htm",
+    "abenabap_lists_interactive.htm"
   ]
 },
 "리스트 시스템 필드 (sy-lsind, sy-lisel ...)": {

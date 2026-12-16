@@ -296,10 +296,10 @@ const D = [
 ["ADD, THEN, UNTIL","abapadd_sequences.htm","asg",1,"메모리에 나란히 놓인 필드들을 차례로 더하는 옛 명령이에요.","","인터널 테이블과 LOOP, 또는 REDUCE를 써요."],
 ["ALIASES","abapaliases.htm","oo",0,"인터페이스의 구성 요소에 클래스 안에서 쓸 짧은 별명을 붙여요.","ALIASES get_price FOR lif_flight~get_price.",""],
 ["APPEND","abapappend.htm","it",0,"인터널 테이블 맨 끝에 줄을 추가해요. 다른 테이블의 줄을 한꺼번에 붙일 수도 있어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\n\ngs_flight-carrid = 'LH'.\ngs_flight-connid = '0400'.\nAPPEND gs_flight TO gt_flight.","APPEND VALUE #( carrid = 'LH' connid = '0400' ) TO gt_flight.처럼 줄을 그 자리에서 만들어 붙이는 형태도 많이 써요. [[VALUE #( )]]를 봐요."],
-["ASSERT","abapassert.htm","test",0,"조건이 거짓이면 그 자리에서 프로그램을 멈추는 확인 지점이에요. 개발 중 가정이 맞는지 확인할 때 써요.","ASSERT lv_count > 0.",""],
+["ASSERT","abapassert.htm","test",0,"조건이 거짓이면 그 자리에서 프로그램을 멈추는 확인 지점이에요. 개발 중 가정이 맞는지 확인할 때 써요.","ASSERT gv_count > 0.",""],
 ["ASSIGN","abapassign.htm","asg",0,"필드 심볼이 어떤 데이터를 가리키게 연결해요. 구조체 필드를 이름으로 찾아 연결할 수도 있어요.","ASSIGN gs_flight TO <gs_any>.\nASSIGN COMPONENT 'PRICE' OF STRUCTURE gs_flight TO <gv_value>.\nIF sy-subrc = 0. ... ENDIF.",""],
 ["ASSIGN, LOCAL COPY","abapassign_local_copy.htm","asg",1,"서브루틴 안에서 필드 심볼용 지역 복사본을 만드는 옛 형태예요.","","지역 변수를 DATA로 선언해요."],
-["AT (LOOP 그룹 처리)","abapat_itab.htm","it",0,"LOOP AT 안에서 첫 줄, 마지막 줄, 특정 필드 값이 바뀌는 지점마다 따로 처리해요. 합계 출력에 자주 써요.","SORT lt_flight BY carrid.\nLOOP AT lt_flight INTO DATA(ls_flight).\n  AT NEW carrid.  ...  ENDAT.\n  AT END OF carrid.  ...  ENDAT.\nENDLOOP.",""],
+["AT (LOOP 그룹 처리)","abapat_itab.htm","it",0,"LOOP AT 안에서 첫 줄, 마지막 줄, 특정 필드 값이 바뀌는 지점마다 따로 처리해요. 합계 출력에 자주 써요.","SORT gt_flight BY carrid.\nLOOP AT gt_flight INTO DATA(gs_flight).\n  AT NEW carrid.  ...  ENDAT.\n  AT END OF carrid.  ...  ENDAT.\nENDLOOP.",""],
 ["AT LINE-SELECTION","abapat_line-selection.htm","list",0,"WRITE로 만든 리스트에서 줄을 더블클릭(F2)했을 때 실행되는 이벤트 블록이에요.","AT LINE-SELECTION.\n  WRITE / sy-lisel.",""],
 ["AT PF","abapat_pfnn.htm","list",1,"리스트에서 기능 키(PF01~PF24)를 눌렀을 때 실행되던 옛 이벤트예요.","","AT USER-COMMAND"],
 ["AT SELECTION-SCREEN","abapat_selection-screen.htm","sel",0,"셀렉션 스크린에서 사용자가 입력한 뒤 실행되는 이벤트 블록이에요. 입력값 검사, F4 도움말, 화면 속성 변경을 여기서 해요.","PARAMETERS pa_carr TYPE s_carr_id.\n\nAT SELECTION-SCREEN ON pa_carr.\n  \" 한 필드 검사\nAT SELECTION-SCREEN ON VALUE-REQUEST FOR pa_carr.\n  \" F4 도움말\nAT SELECTION-SCREEN OUTPUT.\n  \" 화면이 뜨기 직전 속성 변경",""],
@@ -331,7 +331,7 @@ const D = [
 ["CLEAR","abapclear.htm","asg",0,"변수를 타입의 초기값으로 되돌려요. 인터널 테이블에 쓰면 모든 줄이 지워져요.","DATA gv_count  TYPE i VALUE 5.\nDATA gs_flight TYPE sflight.\nDATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nCLEAR gv_count.\nCLEAR gs_flight.\nCLEAR gt_flight.",""],
 ["CLOSE CURSOR","abapclose_cursor.htm","sql",0,"OPEN CURSOR로 연 DB 커서를 닫아요.","CLOSE CURSOR @lv_cursor.",""],
 ["CLOSE DATASET","abapclose_dataset.htm","file",0,"애플리케이션 서버의 파일을 닫아요.","CLOSE DATASET lv_file.",""],
-["COLLECT","abapcollect.htm","it",0,"키 값이 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 추가해요. 항목별 합계를 만들 때 써요.","COLLECT ls_sum INTO lt_sum.",""],
+["COLLECT","abapcollect.htm","it",0,"키 값이 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 추가해요. 항목별 합계를 만들 때 써요.","COLLECT gs_sum INTO gt_sum.",""],
 ["COMMIT CONNECTION","abapcommit_rollback_connection.htm","sql",0,"지정한 DB 연결 하나에 대해서만 변경을 확정해요.","",""],
 ["COMMIT WORK","abapcommit.htm","sql",0,"지금까지 한 DB 변경을 확정해요. AND WAIT를 붙이면 업데이트 작업이 끝날 때까지 기다려요.","\" INSERT, UPDATE 같은 DB 변경 문장 뒤에 써요\nCOMMIT WORK.\nCOMMIT WORK AND WAIT.",""],
 ["COMMUNICATION","abapcommunication.htm","ext",1,"CPI-C로 다른 시스템과 통신하던 옛 명령이에요.","","RFC"],
@@ -358,7 +358,7 @@ const D = [
 ["DELETE DATASET","abapdelete_dataset.htm","file",0,"애플리케이션 서버의 파일을 지워요.","DELETE DATASET lv_file.",""],
 ["DELETE FROM (데이터 클러스터)","abapdelete_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 지워요.","DELETE FROM MEMORY ID 'ZFLIGHT'.",""],
 ["DELETE itab","abapdelete_itab.htm","it",0,"인터널 테이블에서 줄을 지워요. 순번, 키, 조건으로 고를 수 있어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nDELETE gt_flight INDEX 1.\nDELETE gt_flight WHERE seatsocc = 0.",""],
-["DELETE ADJACENT DUPLICATES","abapdelete_duplicates.htm","it",0,"바로 붙어 있는 중복 줄을 지워요. 먼저 같은 기준으로 SORT해야 모든 중복이 지워져요.","SORT lt_flight BY carrid connid.\nDELETE ADJACENT DUPLICATES FROM lt_flight COMPARING carrid connid.",""],
+["DELETE ADJACENT DUPLICATES","abapdelete_duplicates.htm","it",0,"바로 붙어 있는 중복 줄을 지워요. 먼저 같은 기준으로 SORT해야 모든 중복이 지워져요.","SORT gt_flight BY carrid connid.\nDELETE ADJACENT DUPLICATES FROM gt_flight COMPARING carrid connid.",""],
 ["DEMAND","abapdemand.htm","d",1,"컨텍스트에서 값을 가져오던 옛 명령이에요.","",""],
 ["DESCRIBE DISTANCE","abapdescribe_distance.htm","d",0,"두 필드 사이의 메모리 거리를 구해요.","",""],
 ["DESCRIBE FIELD","abapdescribe_field.htm","d",0,"변수의 타입, 길이, 소수 자리 같은 속성을 알아내요.","DESCRIBE FIELD lv_price TYPE DATA(lv_type) DECIMALS DATA(lv_dec).",""],
@@ -406,10 +406,10 @@ const D = [
 ["GET PF-STATUS","abapget_pf.htm","dyn",0,"현재 GUI 상태 이름을 알아내요.","",""],
 ["GET PROPERTY","abapget_property.htm","ext",0,"OLE 객체의 속성 값을 읽어요.","",""],
 ["GET REFERENCE","abapget_reference.htm","asg",0,"변수의 데이터 참조를 얻어요.","GET REFERENCE OF gs_flight INTO lr_flight.","lr_flight = REF #( gs_flight )."],
-["GET RUN TIME","abapget_run_time.htm","test",0,"실행 시간을 마이크로초 단위로 재요. 두 번 불러 차이를 계산해요.","GET RUN TIME FIELD DATA(lv_t1).\n...\nGET RUN TIME FIELD DATA(lv_t2).",""],
+["GET RUN TIME","abapget_run_time.htm","test",0,"실행 시간을 마이크로초 단위로 재요. 두 번 불러 차이를 계산해요.","GET RUN TIME FIELD DATA(gv_t1).\n...\nGET RUN TIME FIELD DATA(gv_t2).",""],
 ["GET TIME","abapget_time.htm","dt",0,"시스템 날짜·시각 필드(sy-datum, sy-uzeit 등)를 지금 값으로 새로 고쳐요.","GET TIME.",""],
 ["GET TIME STAMP","abapget_time-stamp.htm","dt",0,"현재 UTC 타임스탬프를 숫자형으로 얻어요.","GET TIME STAMP FIELD DATA(lv_ts).","utclong_current( )"],
-["HIDE","abaphide.htm","list",0,"리스트 줄을 출력할 때 값을 숨겨서 저장해 둬요. 그 줄을 선택하면 값이 다시 채워져요.","LOOP AT lt_flight INTO ls_flight.\n  WRITE / ls_flight-connid.\n  HIDE ls_flight-connid.\nENDLOOP.",""],
+["HIDE","abaphide.htm","list",0,"리스트 줄을 출력할 때 값을 숨겨서 저장해 둬요. 그 줄을 선택하면 값이 다시 채워져요.","LOOP AT gt_flight INTO gs_flight.\n  WRITE / gs_flight-connid.\n  HIDE gs_flight-connid.\nENDLOOP.",""],
 ["IF","abapif.htm","flow",0,"조건이 참일 때만 실행해요. ELSEIF와 ELSE로 다른 경우를 이어 붙여요.","DATA gv_seats_free TYPE i VALUE 5.\n\nIF gv_seats_free = 0.\n  WRITE 'Full'.\nELSEIF gv_seats_free < 10.\n  WRITE 'Few seats left'.\nELSE.\n  WRITE 'Seats available'.\nENDIF.",""],
 ["IMPORT","abapimport_data_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 읽어 와요. 이름을 맞춰 받아요.","IMPORT flights = lt_flight FROM MEMORY ID 'ZFLIGHT'.",""],
 ["IMPORT DIRECTORY","abapimport_directory.htm","file",0,"DB에 저장된 데이터 클러스터의 목록을 읽어요.","",""],
@@ -558,7 +558,7 @@ const D = [
 ["SUBMIT","abapsubmit.htm","call",0,"다른 실행 프로그램을 실행해요. 셀렉션 값을 넘기고, AND RETURN을 붙이면 끝난 뒤 돌아와요.","SUBMIT zflight_list WITH p_carr = 'LH' AND RETURN.",""],
 ["SUBTRACT","abapsubtract_multiply_divide.htm","asg",1,"변수에서 값을 빼는 옛 명령이에요.","SUBTRACT 1 FROM lv_count.","lv_count -= 1."],
 ["SUBTRACT-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 빼는 옛 명령이에요.","","필드마다 - 연산"],
-["SUM","abapsum.htm","it",0,"LOOP 안의 AT 블록에서 숫자 필드의 합계를 구해요.","AT END OF carrid.\n  SUM.\n  WRITE: / ls_flight-carrid, ls_flight-paymentsum.\nENDAT.",""],
+["SUM","abapsum.htm","it",0,"LOOP 안의 AT 블록에서 숫자 필드의 합계를 구해요.","AT END OF carrid.\n  SUM.\n  WRITE: / gs_flight-carrid, gs_flight-paymentsum.\nENDAT.",""],
 ["SUMMARY","abapsummary.htm","list",1,"리스트 출력 형식 옛 명령이에요.","","FORMAT"],
 ["SUMMING","abapsumming.htm","list",1,"리스트 출력용 합계 옛 명령이에요.","","인터널 테이블에서 계산"],
 ["SUPPLY","abapsupply.htm","d",1,"컨텍스트에 값을 넣던 옛 명령이에요.","",""],
@@ -611,8 +611,8 @@ const D = [
 ["REF #( )","abenconstructor_expression_ref.htm","expr",0,"변수의 데이터 참조를 만들어요.","DATA(lr_flight) = REF #( ls_flight ).",""],
 ["CAST #( )","abenconstructor_expression_cast.htm","expr",0,"참조 변수를 다른 타입의 참조로 바꿔요(다운캐스트).","",""],
 ["EXACT #( )","abenconstructor_expression_exact.htm","expr",0,"값을 바꿀 때 잘림이나 반올림이 생기면 예외를 내요.","",""],
-["테이블 식 itab[ ]","abentable_expressions.htm","it",0,"인터널 테이블의 줄 하나를 식으로 바로 읽어요. 못 찾으면 예외(CX_SY_ITAB_LINE_NOT_FOUND)가 나요.","DATA(ls_flight) = lt_flight[ carrid = 'LH' connid = '0400' ].\nDATA(ls_first)  = lt_flight[ 1 ].\nDATA(ls_safe)   = VALUE #( lt_flight[ carrid = 'XX' ] OPTIONAL ).",""],
-["line_exists( )","abenline_exists_function.htm","it",0,"인터널 테이블에 조건에 맞는 줄이 있는지 참·거짓으로 알려 줘요.","IF line_exists( lt_flight[ carrid = 'LH' ] ).\nENDIF.",""],
+["테이블 식 itab[ ]","abentable_expressions.htm","it",0,"인터널 테이블의 줄 하나를 식으로 바로 읽어요. 못 찾으면 예외(CX_SY_ITAB_LINE_NOT_FOUND)가 나요.","DATA(gs_flight) = gt_flight[ carrid = 'LH' connid = '0400' ].\nDATA(gs_first)  = gt_flight[ 1 ].\nDATA(gs_safe)   = VALUE #( gt_flight[ carrid = 'XX' ] OPTIONAL ).",""],
+["line_exists( )","abenline_exists_function.htm","it",0,"인터널 테이블에 조건에 맞는 줄이 있는지 참·거짓으로 알려 줘요.","IF line_exists( gt_flight[ carrid = 'LH' ] ).\nENDIF.",""],
 ["lines( )","abendescriptive_functions_table.htm","it",0,"인터널 테이블의 줄 수를 돌려줘요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gv_count  TYPE i.\n\ngv_count = lines( gt_flight ).","DATA(gv_count) = lines( gt_flight ).처럼 그 자리에서 선언해 받는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["LOOP AT ... GROUP BY","abaploop_at_itab_group_by.htm","it",0,"인터널 테이블 줄을 필드 값으로 묶어 그룹 단위로 처리해요.","",""],
 ["FIELD-SYMBOL( ) 인라인","abenfield-symbol_inline.htm","d",0,"필드 심볼을 쓰는 자리에서 바로 선언해요.","LOOP AT lt_flight ASSIGNING FIELD-SYMBOL(<ls_flight>).\nENDLOOP.",""],
@@ -891,6 +891,7 @@ const DETAIL = {
   src: ["abapdelete_itab_line.htm", "abapdelete_itab_key.htm", "abapdelete_itab_index.htm", "abapdelete_itab_lines.htm"]
 },
 "DELETE ADJACENT DUPLICATES": {
+  lvl: "기본", pre: [],
   g: [
     ["어느 필드?", [
       ["COMPARING 필드 ...", "정한 필드 값이 같으면 중복으로 봐요.", "COMPARING carrid connid"],
@@ -923,14 +924,18 @@ const DETAIL = {
   ]
 },
 "COLLECT": {
+  lvl: "기본", pre: [],
   g: [
     ["어디서 어디로?", [
-      ["wa INTO itab", "키가 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 넣어요.", "COLLECT ls_sum INTO lt_sum."]
+      ["wa INTO itab", "키가 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 넣어요.", "COLLECT gs_sum INTO gt_sum."]
     ]]
   ],
   n: [
     "키가 아닌 필드는 모두 숫자 타입(i, p, f 등)이어야 해요.",
     "키는 테이블의 기본 키예요. 표준 테이블에 쓰면 느릴 수 있어서 정렬·해시 테이블이 좋아요."
+  ],
+  src: [
+    "abapcollect_itab_result.htm"
   ]
 },
 "DATA": {
@@ -1555,14 +1560,15 @@ const DETAIL = {
   ]
 },
 "테이블 식 itab[ ]": {
+  lvl: "기본", pre: [],
   g: [
     ["어떤 줄?", [
-      ["itab[ n ]", "n번째 줄이에요.", "DATA(ls_first) = lt_flight[ 1 ]."],
-      ["itab[ 필드 = 값 ... ]", "필드 값으로 찾은 첫 줄이에요.", "lt_flight[ carrid = 'LH' connid = '0400' ]"],
+      ["itab[ n ]", "n번째 줄이에요.", "DATA(gs_first) = gt_flight[ 1 ]."],
+      ["itab[ 필드 = 값 ... ]", "필드 값으로 찾은 첫 줄이에요.", "gt_flight[ carrid = 'LH' connid = '0400' ]"],
       ["itab[ KEY 키이름 필드 = 값 ]", "정한 키(보조 키 등)로 찾아요.", ""]
     ]],
     ["결과 쓰기", [
-      ["itab[ ... ]-필드", "찾은 줄의 필드 하나를 바로 써요.", "DATA(lv_price) = lt_flight[ 1 ]-price."],
+      ["itab[ ... ]-필드", "찾은 줄의 필드 하나를 바로 써요.", "DATA(gv_price) = gt_flight[ 1 ]-price."],
       ["VALUE #( itab[ ... ] OPTIONAL )", "못 찾으면 예외 대신 초기값을 받아요.", ""],
       ["VALUE #( itab[ ... ] DEFAULT 값 )", "못 찾으면 정한 기본값을 받아요.", ""],
       ["line_exists( itab[ ... ] )", "있는지 참·거짓으로 확인해요.", ""],
@@ -1571,7 +1577,16 @@ const DETAIL = {
   ],
   n: [
     "못 찾으면 sy-subrc가 아니라 예외 CX_SY_ITAB_LINE_NOT_FOUND가 나요. TRY로 감싸거나 OPTIONAL·DEFAULT, line_exists를 써요.",
-    "왼쪽에 쓰면 그 줄의 값을 바로 바꿀 수 있어요: lt_flight[ 1 ]-price = 0."
+    "왼쪽에 쓰면 그 줄의 값을 바로 바꿀 수 있어요: gt_flight[ 1 ]-price = 0."
+  ],
+  src: [
+    "abentable_exp_itab_line.htm",
+    "abentable_exp_result.htm",
+    "abentable_exp_chaining.htm",
+    "abentable_exp_optional_default.htm",
+    "abentable_exp_lhs.htm",
+    "abentable_processing_expr_func.htm",
+    "abentable_functions.htm"
   ]
 },
 "| | (문자열 템플릿)": {
@@ -1828,17 +1843,23 @@ Object.assign(DETAIL, {
   ]
 },
 "AT (LOOP 그룹 처리)": {
-  g: [["어떤 줄?", [
-    ["AT FIRST ... ENDAT", "첫 줄을 처리하기 전에 한 번 실행해요.", ""],
-    ["AT NEW 필드 ... ENDAT", "그 필드(와 왼쪽 필드들)의 값이 새로 바뀌는 줄에서 실행해요.", "AT NEW carrid."],
-    ["AT END OF 필드 ... ENDAT", "그 필드 값이 끝나는 마지막 줄에서 실행해요. SUM과 함께 써요.", "AT END OF carrid."],
-    ["AT LAST ... ENDAT", "마지막 줄을 처리한 뒤 한 번 실행해요.", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["어떤 줄?", [
+      ["AT FIRST ... ENDAT", "첫 줄을 처리하기 전에 한 번 실행해요.", ""],
+      ["AT NEW 필드 ... ENDAT", "그 필드(와 왼쪽 필드들)의 값이 새로 바뀌는 줄에서 실행해요.", "AT NEW carrid."],
+      ["AT END OF 필드 ... ENDAT", "그 필드 값이 끝나는 마지막 줄에서 실행해요. SUM과 함께 써요.", "AT END OF carrid."],
+      ["AT LAST ... ENDAT", "마지막 줄을 처리한 뒤 한 번 실행해요.", ""]
+    ]]
+  ],
   n: [
     "먼저 같은 필드 순서로 SORT해야 해요.",
     "AT NEW, AT END OF는 그 필드보다 왼쪽에 있는 필드까지 함께 비교해요. 구조체 필드 순서가 중요해요.",
     "AT 블록 안에서 INTO wa의 기준 필드보다 오른쪽 필드는 글자형이면 *, 나머지는 초기값으로 바뀌어 보여요. 원래 값이 필요하면 블록 밖에서 보관해요. (출처: abapat_itab.htm)",
     "WHERE나 FROM 같은 조건을 함께 쓰면 그룹 경계 줄이 빠져서 AT 블록이 실행되지 않을 수 있어요. 문서도 조건을 함께 쓰지 말라고 권해요. 7.40 이후에는 GROUP BY가 더 명확해요."
+  ],
+  src: [
+    "abapendat.htm"
   ]
 },
 "DESCRIBE TABLE": {
@@ -1865,10 +1886,19 @@ Object.assign(DETAIL, {
   n: ["바깥 LOOP AT ... GROUP BY ... INTO 그룹 안에서만 써요."]
 },
 "PROVIDE": {
-  g: [["옵션", [
-    ["PROVIDE FIELDS ... FROM itab1 INTO wa1 VALID flag BOUNDS 시작 AND 끝 ... BETWEEN a AND b", "기간 필드를 가진 여러 테이블을 기간 기준으로 맞춰서 구간마다 처리해요.", ""]
-  ]]],
-  n: ["주로 HR처럼 유효 기간이 있는 데이터에서 써요. 일반 실습에서는 거의 쓰지 않아요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["PROVIDE FIELDS ... FROM itab1 INTO wa1 VALID flag BOUNDS 시작 AND 끝 ... BETWEEN a AND b", "기간 필드를 가진 여러 테이블을 기간 기준으로 맞춰서 구간마다 처리해요.", ""]
+    ]]
+  ],
+  n: [
+    "주로 HR처럼 유효 기간이 있는 데이터에서 써요. 일반 실습에서는 거의 쓰지 않아요."
+  ],
+  src: [
+    "abapendprovide.htm",
+    "abeninternal_table_interval_spcl.htm"
+  ]
 },
 "SET ASSOCIATION": {
   g: [["옵션", [["SET ASSOCIATION 메시경로 ...", "메시 노드 사이의 연결을 설정해요.", ""]]]],
@@ -1876,15 +1906,32 @@ Object.assign(DETAIL, {
   chk: ["이 키워드는 원문 파일을 찾지 못했어요. abenabap_meshes.htm에서 메시 관련 문서를 확인해요."]
 },
 "SUM": {
-  g: [["옵션", [["SUM.", "AT END OF, AT LAST 블록 안에서 숫자 필드의 그룹 합계를 wa에 채워요.", "AT END OF carrid.\n  SUM.\nENDAT."]]]],
-  n: ["LOOP의 INTO wa에 합계가 들어가요. 숫자가 아닌 필드는 바뀌지 않아요.", "GROUP BY와 REDUCE로도 합계를 낼 수 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["SUM.", "AT END OF, AT LAST 블록 안에서 숫자 필드의 그룹 합계를 wa에 채워요.", "AT END OF carrid.\n  SUM.\nENDAT."]
+    ]]
+  ],
+  n: [
+    "LOOP의 INTO wa에 합계가 들어가요. 숫자가 아닌 필드는 바뀌지 않아요.",
+    "GROUP BY와 REDUCE로도 합계를 낼 수 있어요."
+  ]
 },
 "line_exists( )": {
-  g: [["옵션", [
-    ["line_exists( itab[ 조건 ] )", "조건에 맞는 줄이 있으면 참이에요.", "IF line_exists( lt_flight[ carrid = 'LH' ] )."],
-    ["line_exists( itab[ n ] )", "n번째 줄이 있으면 참이에요.", ""]
-  ]]],
-  n: ["예외가 나지 않아요. 테이블 식 전에 확인용으로 써요.", "sy-subrc, sy-tabix는 바뀌지 않아요. 줄 번호가 필요하면 line_index( )를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["line_exists( itab[ 조건 ] )", "조건에 맞는 줄이 있으면 참이에요.", "IF line_exists( gt_flight[ carrid = 'LH' ] )."],
+      ["line_exists( itab[ n ] )", "n번째 줄이 있으면 참이에요.", ""]
+    ]]
+  ],
+  n: [
+    "예외가 나지 않아요. 테이블 식 전에 확인용으로 써요.",
+    "sy-subrc, sy-tabix는 바뀌지 않아요. 줄 번호가 필요하면 line_index( )를 써요."
+  ],
+  src: [
+    "abenpredicate_functions_tabs.htm"
+  ]
 },
 "lines( )": {
   lvl: "입문", pre: ["DATA", "TYPES, 테이블 타입"],
@@ -2995,16 +3042,51 @@ Object.assign(DETAIL, {
   n: []
 },
 "AT LINE-SELECTION": {
-  g: [["옵션", [["AT LINE-SELECTION.", "리스트 줄을 더블클릭(F2)하거나 HOTSPOT을 클릭하면 실행돼요.", ""]]]],
-  n: ["HIDE로 저장한 값이 자동으로 되살아나요.", "여기서 WRITE하면 세부 리스트(sy-lsind 1, 2, ...)가 만들어져요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["AT LINE-SELECTION.", "리스트 줄을 더블클릭(F2)하거나 HOTSPOT을 클릭하면 실행돼요.", ""]
+    ]],
+    ["리스트 이벤트 공통 (AT list_event)", [
+      ["sy-lsind", "이벤트마다 1씩 늘어요.", ""],
+      ["HIDE 값", "커서가 놓인 줄의 HIDE 값이 되살아나요.", ""],
+      ["채워지는 시스템 필드", "sy-cpage, sy-cucol, sy-curow, sy-lilli, sy-lisel, sy-listi, sy-staco, sy-staro, sy-ucomm", ""],
+      ["끝난 뒤", "NEW-PAGE PRINT OFF가 자동으로 실행돼요.", ""]
+    ], ["항목", "내용", "참고"]]
+  ],
+  n: [
+    "HIDE로 저장한 값이 자동으로 되살아나요.",
+    "여기서 WRITE하면 세부 리스트(sy-lsind 1, 2, ...)가 만들어져요.",
+    "시스템 필드 뜻은 [[리스트 시스템 필드 (sy-lsind, sy-lisel ...)]]를 봐요."
+  ],
+  src: [
+    "abapat_list_event.htm"
+  ]
 },
 "AT USER-COMMAND": {
-  g: [["옵션", [["AT USER-COMMAND.", "리스트에서 기능 코드(버튼, 메뉴)가 실행되면 실행돼요. sy-ucomm으로 구분해요.", ""]]]],
-  n: ["PICK, BACK 같은 시스템 기능 코드는 여기로 오지 않아요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["AT USER-COMMAND.", "리스트에서 기능 코드(버튼, 메뉴)가 실행되면 실행돼요. sy-ucomm으로 구분해요.", ""]
+    ]]
+  ],
+  n: [
+    "PICK, BACK 같은 시스템 기능 코드는 여기로 오지 않아요."
+  ],
+  src: [
+    "abapat_list_event.htm"
+  ]
 },
 "BACK": {
-  g: [["옵션", [["BACK.", "출력 위치를 현재 페이지(또는 RESERVE 블록)의 첫 줄로 되돌려요.", ""]]]],
-  n: []
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BACK.", "출력 위치를 현재 페이지(또는 RESERVE 블록)의 첫 줄로 되돌려요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "DESCRIBE LIST": {
   g: [["옵션", [
@@ -3015,23 +3097,42 @@ Object.assign(DETAIL, {
   n: []
 },
 "END-OF-PAGE": {
-  g: [["옵션", [["END-OF-PAGE.", "페이지 끝(바닥글 자리)에 도달하면 실행돼요.", ""]]]],
-  n: ["REPORT의 LINE-COUNT n(m)에서 바닥글 줄 수 m을 정해야 실행돼요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["END-OF-PAGE.", "페이지 끝(바닥글 자리)에 도달하면 실행돼요.", ""]
+    ]]
+  ],
+  n: [
+    "REPORT의 LINE-COUNT n(m)에서 바닥글 줄 수 m을 정해야 실행돼요."
+  ]
 },
 "FORMAT": {
-  g: [["옵션", [
-    ["COLOR 색 [ON|OFF]", "배경색을 정해요. COL_HEADING, COL_NORMAL, COL_TOTAL, COL_KEY, COL_POSITIVE, COL_NEGATIVE, COL_GROUP 등이 있어요.", "FORMAT COLOR COL_HEADING."],
-    ["INTENSIFIED [ON|OFF]", "강조해서 보여 줘요.", ""],
-    ["INVERSE [ON|OFF]", "글자색과 배경색을 바꿔요.", ""],
-    ["HOTSPOT [ON|OFF]", "한 번 클릭으로 줄 선택이 되게 해요.", ""],
-    ["INPUT [ON|OFF]", "입력할 수 있는 칸으로 만들어요.", ""],
-    ["RESET", "모든 서식을 처음으로 되돌려요.", "FORMAT RESET."]
-  ]]],
-  n: ["이후 WRITE 모두에 적용돼요. 한 번만 쓰려면 WRITE ... COLOR처럼 WRITE 옵션으로 줘요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["COLOR 색 [ON|OFF]", "배경색을 정해요. COL_HEADING, COL_NORMAL, COL_TOTAL, COL_KEY, COL_POSITIVE, COL_NEGATIVE, COL_GROUP 등이 있어요.", "FORMAT COLOR COL_HEADING."],
+      ["INTENSIFIED [ON|OFF]", "강조해서 보여 줘요.", ""],
+      ["INVERSE [ON|OFF]", "글자색과 배경색을 바꿔요.", ""],
+      ["HOTSPOT [ON|OFF]", "한 번 클릭으로 줄 선택이 되게 해요.", ""],
+      ["INPUT [ON|OFF]", "입력할 수 있는 칸으로 만들어요.", ""],
+      ["RESET", "모든 서식을 처음으로 되돌려요.", "FORMAT RESET."]
+    ]]
+  ],
+  n: [
+    "이후 WRITE 모두에 적용돼요. 한 번만 쓰려면 WRITE ... COLOR처럼 WRITE 옵션으로 줘요."
+  ]
 },
 "HIDE": {
-  g: [["옵션", [["HIDE 변수.", "방금 출력한 줄에 변수 값을 숨겨 저장해요. 줄을 선택하면 값이 되살아나요.", ""]]]],
-  n: ["WRITE 바로 뒤, 같은 줄을 출력하는 동안 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["HIDE 변수.", "방금 출력한 줄에 변수 값을 숨겨 저장해요. 줄을 선택하면 값이 되살아나요.", ""]
+    ]]
+  ],
+  n: [
+    "WRITE 바로 뒤, 같은 줄을 출력하는 동안 써요."
+  ]
 },
 "LEAVE LIST-PROCESSING": {
   lvl: "기본", pre: ["MESSAGE", "시스템 필드 sy-"],
@@ -3048,8 +3149,15 @@ Object.assign(DETAIL, {
   ]
 },
 "LEAVE TO LIST-PROCESSING": {
-  g: [["옵션", [["LEAVE TO LIST-PROCESSING [AND RETURN TO SCREEN n].", "화면 처리 중 리스트 출력으로 넘어가요.", ""]]]],
-  n: []
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["LEAVE TO LIST-PROCESSING [AND RETURN TO SCREEN n].", "화면 처리 중 리스트 출력으로 넘어가요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "MODIFY LINE": {
   g: [["옵션", [
@@ -3072,13 +3180,29 @@ Object.assign(DETAIL, {
   ]
 },
 "NEW-PAGE": {
-  g: [["옵션", [
-    ["NEW-PAGE.", "새 페이지를 시작해요.", ""],
-    ["... NO-TITLE / WITH-TITLE, NO-HEADING / WITH-HEADING", "제목·머리글 표시를 정해요.", ""],
-    ["... LINE-COUNT n / LINE-SIZE n", "페이지 크기를 바꿔요.", ""],
-    ["... PRINT ON [...]", "인쇄(스풀)로 출력해요.", ""]
-  ]]],
-  n: []
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["NEW-PAGE.", "새 페이지를 시작해요.", ""],
+      ["... NO-TITLE / WITH-TITLE, NO-HEADING / WITH-HEADING", "제목·머리글 표시를 정해요.", ""],
+      ["... LINE-COUNT n / LINE-SIZE n", "페이지 크기를 바꿔요.", ""],
+      ["... PRINT ON [...]", "인쇄(스풀)로 출력해요.", ""]
+    ]],
+    ["page_options 자세히", [
+      ["WITH-TITLE | NO-TITLE", "표준 제목을 켜고 꺼요. 기본: 기본 리스트 켬, 세부 리스트 끔.", ""],
+      ["WITH-HEADING | NO-HEADING", "열 머리글을 켜고 꺼요. 기본은 위와 같아요.", ""],
+      ["LINE-COUNT n", "이후 쪽의 줄 수를 정하고 sy-linct에 넣어요. 0 이하나 60000 초과면 60000이에요.", ""],
+      ["LINE-SIZE n", "줄 폭을 정하고 sy-linsz에 넣어요. 0이나 1023 초과면 창 폭 기준 기본값이에요. 아직 출력이 없는 단계에서만 효과가 있어요.", ""],
+      ["NO-TOPOFPAGE", "다음 NEW-PAGE까지 TOP-OF-PAGE를 일으키지 않아요.", ""],
+      ["PRINT ON ... / PRINT OFF", "스풀 리스트를 열고 닫아요.", "NEW-PAGE PRINT ON (스풀 리스트) 항목"]
+    ], ["옵션", "하는 일", "참고"]]
+  ],
+  n: [
+    "화면 리스트와 스풀 리스트에서는 LINE-COUNT를 정하지 않는 것이 좋아요. 고정 쪽 길이는 양식 같은 리스트에서만 써요."
+  ],
+  src: [
+    "abapnew-page_options.htm"
+  ]
 },
 "POSITION": {
   g: [["옵션", [["POSITION n.", "다음 출력 위치를 n번째 칸으로 정해요.", ""]]]],
@@ -3118,8 +3242,15 @@ Object.assign(DETAIL, {
   n: []
 },
 "SET USER-COMMAND": {
-  g: [["옵션", [["SET USER-COMMAND '코드'.", "리스트가 표시된 뒤 그 기능 코드가 실행된 것처럼 처리해요.", ""]]]],
-  n: []
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["SET USER-COMMAND '코드'.", "리스트가 표시된 뒤 그 기능 코드가 실행된 것처럼 처리해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
 },
 "SKIP": {
   lvl: "입문", pre: ["WRITE"],
@@ -3133,11 +3264,16 @@ Object.assign(DETAIL, {
   ]
 },
 "TOP-OF-PAGE": {
-  g: [["옵션", [
-    ["TOP-OF-PAGE.", "기본 리스트의 새 페이지가 시작될 때 실행돼요.", ""],
-    ["TOP-OF-PAGE DURING LINE-SELECTION.", "세부 리스트의 새 페이지가 시작될 때 실행돼요.", ""]
-  ]]],
-  n: ["NO STANDARD PAGE HEADING과 함께 써서 직접 머리글을 만들어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["TOP-OF-PAGE.", "기본 리스트의 새 페이지가 시작될 때 실행돼요.", ""],
+      ["TOP-OF-PAGE DURING LINE-SELECTION.", "세부 리스트의 새 페이지가 시작될 때 실행돼요.", ""]
+    ]]
+  ],
+  n: [
+    "NO STANDARD PAGE HEADING과 함께 써서 직접 머리글을 만들어요."
+  ]
 },
 "ULINE": {
   lvl: "입문", pre: ["WRITE"],
@@ -3619,13 +3755,77 @@ Object.assign(DETAIL, {
 "SET COUNTRY": { g: [["옵션", [["SET COUNTRY 나라키.", "이후 WRITE의 숫자·날짜 모양을 그 나라 형식으로 바꿔요. 공백이면 사용자 설정으로 돌아가요.", ""]]]], n: [] },
 "SET LANGUAGE": { g: [["옵션", [["SET LANGUAGE 언어.", "텍스트 심볼과 메시지를 읽을 언어를 바꿔요.", ""]]]], n: [] },
 "SET LOCALE LANGUAGE": { g: [["옵션", [["SET LOCALE LANGUAGE 언어 [COUNTRY c] [MODIFIER m].", "정렬·대소문자 규칙의 언어 환경을 바꿔요.", ""]]]], n: [] },
-"ASSERT": { g: [["옵션", [["ASSERT 조건.", "조건이 거짓이면 실행 오류로 멈춰요.", ""], ["ASSERT ID 그룹 [SUBKEY s] [FIELDS ...] CONDITION 조건.", "SAAB 체크포인트 그룹으로 켜고 끌 수 있게 해요.", ""]]]], n: ["ID 없는 ASSERT는 항상 동작해요."] },
-"BREAK-POINT": { g: [["옵션", [["BREAK-POINT.", "항상 멈춰요.", ""], ["BREAK-POINT ID 그룹.", "SAAB에서 켰을 때만 멈춰요.", ""], ["BREAK 사용자.", "그 사용자로 실행할 때만 멈춰요(매크로).", ""]]]], n: ["운영 반영 전 지워요. 편집기의 중단점(Ctrl+Shift+F12)은 코드에 남지 않아서 더 안전해요."], chk: ["세션 중단점 단축키는 GUI 편집기 설정에 따라 다를 수 있어요."] },
+"ASSERT": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["ASSERT 조건.", "조건이 거짓이면 실행 오류로 멈춰요.", ""],
+      ["ASSERT ID 그룹 [SUBKEY s] [FIELDS ...] CONDITION 조건.", "SAAB 체크포인트 그룹으로 켜고 끌 수 있게 해요.", ""]
+    ]]
+  ],
+  n: [
+    "ID 없는 ASSERT는 항상 동작해요."
+  ]
+},
+"BREAK-POINT": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BREAK-POINT.", "항상 멈춰요.", ""],
+      ["BREAK-POINT ID 그룹.", "SAAB에서 켰을 때만 멈춰요.", ""],
+      ["BREAK 사용자.", "그 사용자로 실행할 때만 멈춰요(매크로).", ""]
+    ]]
+  ],
+  n: [
+    "운영 반영 전 지워요. 편집기의 중단점(Ctrl+Shift+F12)은 코드에 남지 않아서 더 안전해요.",
+    "내부용 추가 AT NEXT APPLICATION STATEMENT는 log_text 뒤에 쓸 수 있고 ID와는 같이 못 써요. 이름이 %_로 시작하는 시스템 프로그램·모듈·서브루틴·함수 모듈에서만 쓸모가 있어요. 시스템 디버깅이 꺼져 있으면 그 컨텍스트 밖의 다음 문장에서 멈추고, 켜져 있으면 BREAK-POINT에서 멈춰요. 이 추가 없이 시스템 디버깅이 꺼져 있으면 그 컨텍스트의 BREAK-POINT는 무시돼요. 애플리케이션 프로그램에서 쓰지 않아요."
+  ],
+  chk: [
+    "세션 중단점 단축키는 GUI 편집기 설정에 따라 다를 수 있어요."
+  ],
+  src: [
+    "abapbreak-point_internal.htm"
+  ]
+},
 "GENERATE SUBROUTINE POOL": { g: [["옵션", [["GENERATE SUBROUTINE POOL itab NAME 변수 [MESSAGE m] [LINE l].", "소스 테이블로 임시 프로그램을 만들어요.", ""]]]], n: ["사용자 입력이 소스에 들어가면 코드 주입 위험이 있어요."] },
-"GET RUN TIME": { g: [["옵션", [["GET RUN TIME FIELD 변수.", "첫 호출 이후 지난 시간을 마이크로초로 받아요.", ""]]]], n: ["두 번 재서 빼면 구간 실행 시간이에요. 정밀 분석은 SAT를 써요."] },
+"GET RUN TIME": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["GET RUN TIME FIELD 변수.", "첫 호출 이후 지난 시간을 마이크로초로 받아요.", ""]
+    ]]
+  ],
+  n: [
+    "두 번 재서 빼면 구간 실행 시간이에요. 정밀 분석은 SAT를 써요."
+  ]
+},
 "INSERT REPORT": { g: [["옵션", [["INSERT REPORT 프로그램 FROM itab [STATE 'A'|'I'] ...", "소스를 프로그램으로 저장해요.", ""]]]], n: ["시스템 변경 권한이 필요해요."] },
-"LOG-POINT": { g: [["옵션", [["LOG-POINT ID 그룹 [SUBKEY s] [FIELDS f ...].", "SAAB에서 켜면 실행 기록을 남겨요.", ""]]]], n: [] },
-"METHODS, FOR TESTING": { g: [["옵션", [["METHODS 이름 FOR TESTING [RAISING cx].", "ABAP Unit 테스트 메서드예요.", ""], ["setup / teardown", "테스트마다 앞·뒤에 자동으로 실행되는 메서드예요.", ""]]]], n: ["테스트 클래스는 CLASS ... DEFINITION FOR TESTING RISK LEVEL ... DURATION ...으로 선언해요. 실행은 Ctrl+Shift+F10이에요."], chk: ["ABAP Unit 실행 단축키는 SE80/ADT 환경에 따라 다를 수 있어요."] },
+"LOG-POINT": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["LOG-POINT ID 그룹 [SUBKEY s] [FIELDS f ...].", "SAAB에서 켜면 실행 기록을 남겨요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"METHODS, FOR TESTING": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["METHODS 이름 FOR TESTING [RAISING cx].", "ABAP Unit 테스트 메서드예요.", ""],
+      ["setup / teardown", "테스트마다 앞·뒤에 자동으로 실행되는 메서드예요.", ""]
+    ]]
+  ],
+  n: [
+    "테스트 클래스는 CLASS ... DEFINITION FOR TESTING RISK LEVEL ... DURATION ...으로 선언해요. 실행은 Ctrl+Shift+F10이에요."
+  ],
+  chk: [
+    "ABAP Unit 실행 단축키는 SE80/ADT 환경에 따라 다를 수 있어요."
+  ]
+},
 "READ REPORT": { g: [["옵션", [["READ REPORT 프로그램 INTO itab [STATE 'A'|'I'].", "프로그램 소스를 읽어요.", ""]]]], n: [] },
 "SET RUN TIME ANALYZER": { g: [["옵션", [["SET RUN TIME ANALYZER ON|OFF.", "런타임 분석(SAT) 측정 구간을 정해요.", ""]]]], n: [] },
 "SET RUN TIME CLOCK": { g: [["옵션", [["SET RUN TIME CLOCK RESOLUTION HIGH|LOW.", "GET RUN TIME 정밀도를 정해요.", ""]]]], n: [] },
@@ -3974,7 +4174,7 @@ V("line_exists( )",
 IF sy-subrc = 0.
   WRITE 'LH 항공편 있음'.
 ENDIF.`,
-`IF line_exists( lt_flight[ carrid = 'LH' ] ).
+`IF line_exists( gt_flight[ carrid = 'LH' ] ).
   WRITE 'LH 항공편 있음'.
 ENDIF.`,
 ["줄을 꺼내지 않고 있는지만 볼 때 TRANSPORTING NO FIELDS를 붙여요."],
@@ -4042,13 +4242,13 @@ LOOP AT gt_flight INTO gs_flight.
     WRITE: / '좌석 합계', gs_flight-seatsocc.
   ENDAT.
 ENDLOOP.`,
-`LOOP AT lt_flight INTO DATA(ls_flight)
-     GROUP BY ls_flight-carrid INTO DATA(lv_carrid).
-  WRITE: / lv_carrid.
-  DATA(lv_occ) = REDUCE i( INIT s = 0
-                           FOR ls IN GROUP lv_carrid
+`LOOP AT gt_flight INTO DATA(gs_flight)
+     GROUP BY gs_flight-carrid INTO DATA(gv_carrid).
+  WRITE: / gv_carrid.
+  DATA(gv_occ) = REDUCE i( INIT s = 0
+                           FOR ls IN GROUP gv_carrid
                            NEXT s = s + ls-seatsocc ).
-  WRITE: / '좌석 합계', lv_occ.
+  WRITE: / '좌석 합계', gv_occ.
 ENDLOOP.`,
 ["AT NEW / AT END OF는 먼저 그 필드로 SORT해야 맞게 동작해요.", "AT 블록 안에서는 기준 필드 오른쪽의 문자 필드가 *로 바뀌어 보여요.", "SUM은 AT END OF 안에서 숫자 필드를 더해 작업 영역에 넣어요."],
 ["GROUP BY는 SORT 없이도 같은 값끼리 묶어요. 묶음 안의 줄은 LOOP AT GROUP이나 FOR ... IN GROUP으로 돌아요.", "합계는 REDUCE로 직접 계산해요. 어떤 필드를 더하는지 코드에 드러나요."],

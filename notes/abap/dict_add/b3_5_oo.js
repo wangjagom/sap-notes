@@ -9,7 +9,7 @@ D.push(
 ["ABAP Objects: 상속","abeninheritance.htm","oo",0,"INHERITING FROM으로 기존 클래스(상위 클래스)의 구성 요소를 모두 물려받은 새 클래스(하위 클래스)를 만들어요. 상위 클래스는 하나만 가질 수 있어요(단일 상속). 모든 클래스의 뿌리는 빈 클래스 object예요. 하위 클래스는 구성 요소를 더하거나 메서드를 재정의해요.","CLASS lcl_vehicle DEFINITION.\n  PUBLIC SECTION.\n    METHODS describe RETURNING VALUE(rv) TYPE string.\n  PROTECTED SECTION.\n    DATA mv_wheels TYPE i VALUE 4.\nENDCLASS.\n\nCLASS lcl_truck DEFINITION INHERITING FROM lcl_vehicle.\n  PUBLIC SECTION.\n    METHODS load IMPORTING iv_kg TYPE i.   \" 더한 구성 요소\nENDCLASS.",""],
 ["ABAP Objects: 재정의 (Redefinition)","abeninheritance_redefinition.htm","oo",0,"하위 클래스에서 상위 클래스의 PUBLIC·PROTECTED 인스턴스 메서드를 METHODS ... REDEFINITION으로 다시 구현하는 것이에요. 파라미터 모양은 바꿀 수 없어요. 재정의한 메서드 안에서 super->메서드( )로 원래 구현을 부를 수 있어요.","CLASS lcl_truck DEFINITION INHERITING FROM lcl_vehicle.\n  PUBLIC SECTION.\n    METHODS describe REDEFINITION.\nENDCLASS.\n\nCLASS lcl_truck IMPLEMENTATION.\n  METHOD describe.\n    rv = super->describe( ) && ` (truck)`.\n  ENDMETHOD.\nENDCLASS.",""],
 ["ABAP Objects: ABSTRACT와 FINAL","abeninheritance_abstract_final.htm","oo",0,"ABSTRACT 클래스는 객체를 만들 수 없고, ABSTRACT 메서드는 구현 없이 선언만 해서 하위 클래스가 구현해요. FINAL 클래스는 하위 클래스를 가질 수 없고, FINAL 메서드는 더 이상 재정의할 수 없어요.","CLASS lcl_shape DEFINITION ABSTRACT.\n  PUBLIC SECTION.\n    METHODS area ABSTRACT RETURNING VALUE(rv) TYPE f.\nENDCLASS.\n\nCLASS lcl_square DEFINITION INHERITING FROM lcl_shape FINAL.\n  PUBLIC SECTION.\n    METHODS area REDEFINITION.\n    DATA mv_side TYPE f VALUE 2.\nENDCLASS.\n\nCLASS lcl_square IMPLEMENTATION.\n  METHOD area.\n    rv = mv_side ** 2.\n  ENDMETHOD.\nENDCLASS.",""],
-["ABAP Objects: 다형성","abeninheritance_references.htm","oo",0,"상위 클래스나 인터페이스 타입의 참조 변수 하나로 여러 하위 클래스 객체를 가리키고, 같은 메서드를 불러도 실제 객체의 클래스에 따라 다른 구현이 실행되는 성질이에요. 상속(재정의)과 인터페이스로 만들어요.","DATA lt_shapes TYPE STANDARD TABLE OF REF TO lcl_shape WITH EMPTY KEY.\n\nlt_shapes = VALUE #( ( NEW lcl_square( ) )\n                     ( NEW lcl_circle( ) ) ).    \" 업캐스트\n\nLOOP AT lt_shapes INTO DATA(lo_shape).\n  DATA(lv_area) = lo_shape->area( ).   \" 객체마다 다른 구현\nENDLOOP.",""],
+["ABAP Objects: 다형성","abeninheritance_references.htm","oo",0,"상위 클래스나 인터페이스 타입의 참조 변수 하나로 여러 하위 클래스 객체를 가리키고, 같은 메서드를 불러도 실제 객체의 클래스에 따라 다른 구현이 실행되는 성질이에요. 상속(재정의)과 인터페이스로 만들어요.","DATA gt_shapes TYPE STANDARD TABLE OF REF TO lcl_shape WITH EMPTY KEY.\n\ngt_shapes = VALUE #( ( NEW lcl_square( ) )\n                     ( NEW lcl_circle( ) ) ).    \" 업캐스트\n\nLOOP AT gt_shapes INTO DATA(lo_shape).\n  DATA(gv_area) = lo_shape->area( ).   \" 객체마다 다른 구현\nENDLOOP.",""],
 ["ABAP Objects: 인터페이스","abeninterfac.htm","oo",0,"클래스가 구현해야 할 구성 요소(메서드, 속성, 이벤트)의 목록이에요. 객체를 만들 수 없고, 클래스가 PUBLIC SECTION에서 INTERFACES로 구현해요. 구현된 구성 요소 이름은 intf~comp이고, 인터페이스 참조 변수로 여러 클래스를 같은 방법으로 다뤄요.","INTERFACE lif_printable.\n  METHODS print RETURNING VALUE(rv) TYPE string.\nENDINTERFACE.\n\nCLASS lcl_ticket DEFINITION.\n  PUBLIC SECTION.\n    INTERFACES lif_printable.\nENDCLASS.\n\nCLASS lcl_ticket IMPLEMENTATION.\n  METHOD lif_printable~print.\n    rv = `Ticket LH 0400`.\n  ENDMETHOD.\nENDCLASS.\n\nSTART-OF-SELECTION.\n  DATA lo_print TYPE REF TO lif_printable.\n  lo_print = NEW lcl_ticket( ).\n  DATA(lv_text) = lo_print->print( ).",""],
 ["ABAP Objects: 이벤트","abenevents_overview.htm","oo",0,"객체 상태가 바뀌었음을 알리는 장치예요. 클래스가 EVENTS로 선언하고 RAISE EVENT로 발생시키면, METHODS ... FOR EVENT로 만든 핸들러 메서드 중 SET HANDLER로 등록된 것들이 실행돼요. 발생시키는 쪽은 누가 받는지 몰라도 돼요.","CLASS lcl_booking DEFINITION.\n  PUBLIC SECTION.\n    EVENTS cancelled EXPORTING VALUE(ev_id) TYPE s_book_id.\n    METHODS cancel IMPORTING iv_id TYPE s_book_id.\nENDCLASS.\n\nCLASS lcl_log DEFINITION.\n  PUBLIC SECTION.\n    METHODS on_cancel FOR EVENT cancelled OF lcl_booking\n      IMPORTING ev_id sender.\nENDCLASS.\n\nCLASS lcl_booking IMPLEMENTATION.\n  METHOD cancel.\n    RAISE EVENT cancelled EXPORTING ev_id = iv_id.\n  ENDMETHOD.\nENDCLASS.\n\nCLASS lcl_log IMPLEMENTATION.\n  METHOD on_cancel.\n    MESSAGE |Booking { ev_id } cancelled| TYPE 'S'.\n  ENDMETHOD.\nENDCLASS.\n\nSTART-OF-SELECTION.\n  DATA(lo_book) = NEW lcl_booking( ).\n  DATA(lo_log)  = NEW lcl_log( ).\n  SET HANDLER lo_log->on_cancel FOR lo_book.\n  lo_book->cancel( '00000001' ).",""],
 ["ABAP Objects: Friends","abenfriends.htm","oo",0,"클래스가 FRIENDS로 지정한 다른 클래스·인터페이스에게 PROTECTED·PRIVATE 구성 요소까지 모두 열어 주는 것이에요. 친구는 CREATE 옵션과 상관없이 객체도 만들 수 있어요. 우정은 한쪽 방향이에요.","CLASS lcl_test DEFINITION DEFERRED.\n\nCLASS lcl_wallet DEFINITION FRIENDS lcl_test.\n  PRIVATE SECTION.\n    DATA mv_cash TYPE i.\nENDCLASS.\n\nCLASS lcl_test DEFINITION.\n  PUBLIC SECTION.\n    METHODS check.\nENDCLASS.\n\nCLASS lcl_test IMPLEMENTATION.\n  METHOD check.\n    DATA(lo_w) = NEW lcl_wallet( ).\n    lo_w->mv_cash = 100.    \" 친구라서 PRIVATE에 접근해요\n  ENDMETHOD.\nENDCLASS.",""],
@@ -161,13 +161,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP Objects: 상속": {
-  src: ["abeninheritance_name_space.htm", "abeninheritance_statical.htm", "abeninheritance_instantiation.htm"],
-  p: [
-    "하위 클래스는 상위 클래스의 모든 구성 요소를 가지지만, PRIVATE 구성 요소는 보이지 않아요. 하위 클래스에 같은 이름의 PRIVATE 구성 요소를 따로 둘 수 있고, 재정의하지 않은 상속 메서드는 상위 클래스의 PRIVATE 속성을 써요.",
-    "상속 트리의 한 경로에 있는 PUBLIC·PROTECTED 구성 요소는 한 이름 공간이라 이름이 달라야 해요. PRIVATE은 클래스 안에서만 유일하면 돼요.",
-    "정적 구성 요소는 상속 트리에 하나만 있어요. 하위 클래스 이름으로 불러도 실제로는 선언한 클래스의 구성 요소예요. 그래서 하위 클래스 이름으로 상위 클래스의 정적 메서드를 부르면 상위 클래스의 정적 생성자만 불려요. 정적 속성 값 변경은 모든 하위 클래스에 보여요.",
-    "깊은 상속 계층은 피해요(프로그래밍 가이드라인)."
-  ],
+  lvl: "기본", pre: ["CLASS DEFINITION 옵션 (PUBLIC, INHERITING FROM, CREATE ...)"],
+  p: ["하위 클래스는 상위 클래스의 모든 구성 요소를 가지지만, PRIVATE 구성 요소는 보이지 않아요. 하위 클래스에 같은 이름의 PRIVATE 구성 요소를 따로 둘 수 있고, 재정의하지 않은 상속 메서드는 상위 클래스의 PRIVATE 속성을 써요.", "상속 트리의 한 경로에 있는 PUBLIC·PROTECTED 구성 요소는 한 이름 공간이라 이름이 달라야 해요. PRIVATE은 클래스 안에서만 유일하면 돼요.", "정적 구성 요소는 상속 트리에 하나만 있어요. 하위 클래스 이름으로 불러도 실제로는 선언한 클래스의 구성 요소예요. 그래서 하위 클래스 이름으로 상위 클래스의 정적 메서드를 부르면 상위 클래스의 정적 생성자만 불려요. 정적 속성 값 변경은 모든 하위 클래스에 보여요.", "깊은 상속 계층은 피해요(프로그래밍 가이드라인)."],
   g: [
     ["CREATE 옵션과 상속", [
       ["상위 CREATE PUBLIC(또는 없음)", "하위는 아무 CREATE나 가능. 없으면 CREATE PUBLIC", ""],
@@ -185,14 +180,16 @@ Object.assign(DETAIL, {
     "CREATE PRIVATE 클래스에는 FINAL도 주는 것이 좋아요. 하위 클래스를 만들어도 객체를 만들 수 없으니까요.",
     "상위 클래스의 정적 이벤트를 상위 클래스의 정적 메서드에서 발생시키면, 하위 클래스용으로 등록한 핸들러는 받지 못해요.",
     "선언 문법은 [[CLASS DEFINITION 옵션 (PUBLIC, INHERITING FROM, CREATE ...)]]을 봐요."
+  ],
+  src: [
+    "abeninheritance_name_space.htm",
+    "abeninheritance_statical.htm",
+    "abeninheritance_instantiation.htm"
   ]
 },
 "ABAP Objects: 재정의 (Redefinition)": {
-  src: [],
-  p: [
-    "메서드 선언과 원래 구현은 상위 클래스에 남고, 하위 클래스에 새 구현이 생겨 원래 구현을 가려요. 재정의한 메서드는 하위 클래스의 PRIVATE 속성을 써요.",
-    "하위 클래스 객체를 가리키는 참조라면, 참조 변수가 상위 클래스 타입이어도 재정의된 메서드가 실행돼요. me도 마찬가지예요. 상위 메서드 m1이 me->m2( )를 부르고 하위가 m2를 재정의했다면, 하위 객체에서 m1을 부를 때 재정의된 m2가 실행돼요."
-  ],
+  lvl: "기본", pre: ["METHODS, REDEFINITION"],
+  p: ["메서드 선언과 원래 구현은 상위 클래스에 남고, 하위 클래스에 새 구현이 생겨 원래 구현을 가려요. 재정의한 메서드는 하위 클래스의 PRIVATE 속성을 써요.", "하위 클래스 객체를 가리키는 참조라면, 참조 변수가 상위 클래스 타입이어도 재정의된 메서드가 실행돼요. me도 마찬가지예요. 상위 메서드 m1이 me->m2( )를 부르고 하위가 m2를 재정의했다면, 하위 객체에서 m1을 부를 때 재정의된 m2가 실행돼요."],
   g: [
     ["규칙", [
       ["대상", "상위 클래스의 PUBLIC·PROTECTED 인스턴스 메서드", ""],
@@ -205,10 +202,13 @@ Object.assign(DETAIL, {
   n: [
     "커널 메서드를 ABAP 메서드로, ABAP 메서드를 커널 메서드로 재정의할 수도 있어요(SAP 내부).",
     "문법은 [[METHODS, REDEFINITION]]을 봐요."
+  ],
+  src: [
+
   ]
 },
 "ABAP Objects: ABSTRACT와 FINAL": {
-  src: [],
+  lvl: "기본", pre: ["METHODS, ABSTRACT·FINAL"],
   g: [
     ["조합", [
       ["CLASS ... ABSTRACT", "객체를 만들 수 없어요. 추상 메서드를 가질 수 있어요", ""],
@@ -222,15 +222,14 @@ Object.assign(DETAIL, {
     "구체(concrete) 인스턴스 메서드는 같은 클래스의 추상 메서드를 부를 수 있어요(인스턴스 생성자는 제외).",
     "PRIVATE 메서드는 재정의할 수 없어서 추상 메서드가 될 수 없어요.",
     "문법은 [[METHODS, ABSTRACT·FINAL]]을 봐요."
+  ],
+  src: [
+
   ]
 },
 "ABAP Objects: 다형성": {
-  src: ["abeninheritance_interfaces.htm"],
-  p: [
-    "하위 클래스 참조는 항상 상위 클래스(또는 그 인터페이스) 타입 변수에 넣을 수 있어요(업캐스트). 대상 변수는 언제나 TYPE REF TO object가 될 수 있어요([[업캐스트·다운캐스트 (=, ?=)]]).",
-    "정적으로는 참조 변수 타입(정적 타입)에 있는 구성 요소만 부를 수 있어요. 하위 클래스에서 더한 구성 요소는 다운캐스트하거나 동적 접근으로만 써요.",
-    "인터페이스는 상속과 별개로 다형성을 줘요. 상속 트리의 클래스들은 인터페이스를 몇 개든 구현할 수 있지만, 한 인터페이스는 한 상속 트리에서 한 번만 구현돼요. 그래서 intf~comp 이름이 트리 전체에서 유일해요."
-  ],
+  lvl: "기본", pre: ["업캐스트·다운캐스트 (=, ?=)"],
+  p: ["하위 클래스 참조는 항상 상위 클래스(또는 그 인터페이스) 타입 변수에 넣을 수 있어요(업캐스트). 대상 변수는 언제나 TYPE REF TO object가 될 수 있어요([[업캐스트·다운캐스트 (=, ?=)]]).", "정적으로는 참조 변수 타입(정적 타입)에 있는 구성 요소만 부를 수 있어요. 하위 클래스에서 더한 구성 요소는 다운캐스트하거나 동적 접근으로만 써요.", "인터페이스는 상속과 별개로 다형성을 줘요. 상속 트리의 클래스들은 인터페이스를 몇 개든 구현할 수 있지만, 한 인터페이스는 한 상속 트리에서 한 번만 구현돼요. 그래서 intf~comp 이름이 트리 전체에서 유일해요."],
   g: [
     ["다형성을 만드는 방법", [
       ["상속 + 재정의", "상위 클래스 참조로 하위 객체의 재정의 메서드 실행", "DATA lo TYPE REF TO lcl_shape."],
@@ -238,15 +237,16 @@ Object.assign(DETAIL, {
       ["선택 인터페이스 메서드", "구현이 없으면 상속 경로를 따라 재정의가 나올 때까지 기본 동작", ""]
     ], ["방법", "내용", "예"]]
   ],
-  n: ["다운캐스트 전에 IS INSTANCE OF나 CASE TYPE OF로 확인할 수 있어요."]
+  n: [
+    "다운캐스트 전에 IS INSTANCE OF나 CASE TYPE OF로 확인할 수 있어요."
+  ],
+  src: [
+    "abeninheritance_interfaces.htm"
+  ]
 },
 "ABAP Objects: 인터페이스": {
-  src: ["abeninterface_composition.htm"],
-  p: [
-    "INTERFACES는 클래스의 PUBLIC SECTION에만 써요. 구현하면 인터페이스 구성 요소가 PUBLIC 구역에 더해지고, intf~comp로 불러요. ALIASES로 짧은 별명을 줄 수 있어요. 구현할 때 메서드를 ABSTRACT·FINAL로 표시하거나 속성 초기값을 줄 수 있어요.",
-    "클래스는 추상·선택 메서드가 아닌 모든 인터페이스 메서드를 METHOD intf~meth.로 구현해야 해요.",
-    "인터페이스는 중첩할 수 있어요. 인터페이스 안에서 INTERFACES로 다른 인터페이스(Component Interface)를 넣어요. 모든 구성 요소는 같은 단계에 있고, 여러 경로로 들어와도 한 번만 있어요. 클래스가 중첩 인터페이스를 구현하면 관련 인터페이스가 모두 같은 단계로 구현되고 각 메서드는 한 번만 구현해요."
-  ],
+  lvl: "기본", pre: ["INTERFACE", "INTERFACES"],
+  p: ["INTERFACES는 클래스의 PUBLIC SECTION에만 써요. 구현하면 인터페이스 구성 요소가 PUBLIC 구역에 더해지고, intf~comp로 불러요. ALIASES로 짧은 별명을 줄 수 있어요. 구현할 때 메서드를 ABSTRACT·FINAL로 표시하거나 속성 초기값을 줄 수 있어요.", "클래스는 추상·선택 메서드가 아닌 모든 인터페이스 메서드를 METHOD intf~meth.로 구현해야 해요.", "인터페이스는 중첩할 수 있어요. 인터페이스 안에서 INTERFACES로 다른 인터페이스(Component Interface)를 넣어요. 모든 구성 요소는 같은 단계에 있고, 여러 경로로 들어와도 한 번만 있어요. 클래스가 중첩 인터페이스를 구현하면 관련 인터페이스가 모두 같은 단계로 구현되고 각 메서드는 한 번만 구현해요."],
   g: [
     ["접근 방법", [
       ["iref->attr, iref->meth( )", "인터페이스 참조로 (권장)", "lo_print->print( )"],
@@ -265,16 +265,14 @@ Object.assign(DETAIL, {
   n: [
     "인터페이스에는 가시성 구역이 없어요. 구성 요소는 항상 구현 클래스의 PUBLIC을 넓혀요. 구현부도 없어요.",
     "문장은 [[INTERFACE]], [[INTERFACES]], [[ALIASES]]를 봐요."
+  ],
+  src: [
+    "abeninterface_composition.htm"
   ]
 },
 "ABAP Objects: 이벤트": {
-  src: ["abenclass_events.htm", "abeninheritance_events.htm"],
-  p: [
-    "일반 메서드 호출은 부르는 쪽이 대상을 정하지만, 이벤트는 받는 쪽(핸들러)이 어떤 이벤트에 반응할지 정해요. 발생시키는 쪽과 받는 쪽이 실행 중에 연결돼서 서로 느슨하게 묶여요. 핸들러가 하나도 없어도 돼요.",
-    "등록된 핸들러는 동기적으로 실행돼요. RAISE EVENT 뒤, 다음 문장 전에 모두 실행돼요. 핸들러가 여럿이면 순서는 정해져 있지 않아요.",
-    "이벤트는 출력 파라미터(EXPORTING, 값 전달)를 가지고, 핸들러는 그것을 입력으로 받아요. 항상 암시적 파라미터 sender(발생시킨 객체 참조)가 있어요.",
-    "핸들러 메서드를 직접 부를 수도 있어요(등록 없이 처리하거나 이벤트를 흉내 낼 때)."
-  ],
+  lvl: "기본", pre: ["EVENTS", "CLASS-EVENTS", "RAISE EVENT"],
+  p: ["일반 메서드 호출은 부르는 쪽이 대상을 정하지만, 이벤트는 받는 쪽(핸들러)이 어떤 이벤트에 반응할지 정해요. 발생시키는 쪽과 받는 쪽이 실행 중에 연결돼서 서로 느슨하게 묶여요. 핸들러가 하나도 없어도 돼요.", "등록된 핸들러는 동기적으로 실행돼요. RAISE EVENT 뒤, 다음 문장 전에 모두 실행돼요. 핸들러가 여럿이면 순서는 정해져 있지 않아요.", "이벤트는 출력 파라미터(EXPORTING, 값 전달)를 가지고, 핸들러는 그것을 입력으로 받아요. 항상 암시적 파라미터 sender(발생시킨 객체 참조)가 있어요.", "핸들러 메서드를 직접 부를 수도 있어요(등록 없이 처리하거나 이벤트를 흉내 낼 때)."],
   g: [
     ["이벤트 문장", [
       ["EVENTS / CLASS-EVENTS", "인스턴스 이벤트 / 정적 이벤트 선언", ""],
@@ -291,6 +289,10 @@ Object.assign(DETAIL, {
   n: [
     "핸들러로 등록된 객체는 다른 참조가 없어도 Garbage Collector가 지우지 않아요.",
     "문장은 [[EVENTS]], [[CLASS-EVENTS]], [[RAISE EVENT]], [[SET HANDLER]], [[METHODS, FOR EVENT (이벤트 핸들러)]]를 봐요."
+  ],
+  src: [
+    "abenclass_events.htm",
+    "abeninheritance_events.htm"
   ]
 },
 "ABAP Objects: Friends": {
@@ -315,13 +317,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP Objects: 객체와 객체 참조": {
-  src: ["abenreferences.htm", "abenclass_attributes_as_key.htm"],
-  p: [
-    "객체는 기본으로 내부 세션의 데이터 영역(heap)에 살아요. 여러 트랜잭션에서 같이 쓰려면 Shared Objects, DB와 연결된 영속 객체는 Object Services를 써요.",
-    "객체 참조 변수는 초기값(아무것도 안 가리킴)이거나 객체를 가리켜요. 가리키면 IS BOUND가 참이에요. 참조 변수는 깊은(deep) 타입이에요. 참조로 속성과 메서드에 접근하고, 이벤트에는 접근하지 않아요.",
-    "정적 타입은 참조 변수를 선언한 타입(클래스·인터페이스)이고, 동적 타입은 실제로 가리키는 객체의 클래스예요. 대입할 때 대상의 정적 타입이 원본의 동적 타입보다 일반적이어야 해요.",
-    "인터널 테이블 줄에 참조 변수가 있으면 객체 속성을 키처럼 쓸 수 있어요(LOOP WHERE, READ TABLE KEY, 테이블 식, SORT BY, DELETE·MODIFY WHERE). 줄이 참조 변수 하나면 table_line->attr로 써요."
-  ],
+  lvl: "기본", pre: ["업캐스트·다운캐스트 (=, ?=)", "CREATE OBJECT"],
+  p: ["객체는 기본으로 내부 세션의 데이터 영역(heap)에 살아요. 여러 트랜잭션에서 같이 쓰려면 Shared Objects, DB와 연결된 영속 객체는 Object Services를 써요.", "객체 참조 변수는 초기값(아무것도 안 가리킴)이거나 객체를 가리켜요. 가리키면 IS BOUND가 참이에요. 참조 변수는 깊은(deep) 타입이에요. 참조로 속성과 메서드에 접근하고, 이벤트에는 접근하지 않아요.", "정적 타입은 참조 변수를 선언한 타입(클래스·인터페이스)이고, 동적 타입은 실제로 가리키는 객체의 클래스예요. 대입할 때 대상의 정적 타입이 원본의 동적 타입보다 일반적이어야 해요.", "인터널 테이블 줄에 참조 변수가 있으면 객체 속성을 키처럼 쓸 수 있어요(LOOP WHERE, READ TABLE KEY, 테이블 식, SORT BY, DELETE·MODIFY WHERE). 줄이 참조 변수 하나면 table_line->attr로 써요."],
   g: [
     ["대입 (업캐스트, 정적 검사)", [
       ["cref1 = cref2", "같은 클래스이거나 cref1이 상위 클래스. cref1은 언제나 object 가능해요.", ""],
@@ -345,16 +342,15 @@ Object.assign(DETAIL, {
     "CLEAR oref는 참조만 초기화해요. 객체는 다른 참조가 없을 때 Garbage Collector가 지워요.",
     "TYPE REF TO object 변수는 참조를 담아 넘기는 그릇으로 쓰고, 정적 접근은 못 하고 동적 접근만 돼요.",
     "관련 항목: [[업캐스트·다운캐스트 (=, ?=)]], [[CAST #( )]], [[NEW #( )]], [[CREATE OBJECT]], [[CL_ABAP_WEAK_REFERENCE (약한 참조)]]."
+  ],
+  src: [
+    "abenreferences.htm",
+    "abenclass_attributes_as_key.htm"
   ]
 },
 "ABAP Objects: 구성 요소 접근 (->, =>, ~, me, super)": {
-  src: [],
-  p: [
-    "정적 접근에서는 참조 변수의 정적 타입에 있는 구성 요소만 보여요. 상위 클래스 타입 참조는 상위 구성 요소만, 인터페이스 참조는 인터페이스 구성 요소만 알아요.",
-    "동적 접근에서 클래스 참조는 동적 타입(실제 객체 클래스)으로 구성 요소를 찾아요. 그래서 TYPE REF TO object로도 모든 구성 요소에 동적으로 접근할 수 있어요. 인터페이스 참조는 동적 접근에서도 정적 타입을 써서 인터페이스 구성 요소만 돼요(intf~가 항상 붙어요).",
-    "인스턴스 속성의 타입은 정적 성질이라 LIKE 뒤에 클래스=>속성이나 참조->속성을 객체 없이 쓸 수 있어요.",
-    "me는 인스턴스 메서드 안의 자기 참조예요. 메서드의 지역 변수에 가려진 속성에 접근하거나 자기 참조를 다른 객체에 넘길 때 써요([[me (자기 참조)]])."
-  ],
+  lvl: "기본", pre: ["CALL METHOD", "ABAP Objects: 객체와 객체 참조", "me (자기 참조)"],
+  p: ["정적 접근에서는 참조 변수의 정적 타입에 있는 구성 요소만 보여요. 상위 클래스 타입 참조는 상위 구성 요소만, 인터페이스 참조는 인터페이스 구성 요소만 알아요.", "동적 접근에서 클래스 참조는 동적 타입(실제 객체 클래스)으로 구성 요소를 찾아요. 그래서 TYPE REF TO object로도 모든 구성 요소에 동적으로 접근할 수 있어요. 인터페이스 참조는 동적 접근에서도 정적 타입을 써서 인터페이스 구성 요소만 돼요(intf~가 항상 붙어요).", "인스턴스 속성의 타입은 정적 성질이라 LIKE 뒤에 클래스=>속성이나 참조->속성을 객체 없이 쓸 수 있어요.", "me는 인스턴스 메서드 안의 자기 참조예요. 메서드의 지역 변수에 가려진 속성에 접근하거나 자기 참조를 다른 객체에 넘길 때 써요([[me (자기 참조)]])."],
   g: [
     ["정적 접근", [
       ["oref->attr / oref->meth( )", "인스턴스 속성 / 메서드", "lo->mv_id"],
@@ -376,6 +372,9 @@ Object.assign(DETAIL, {
   n: [
     "동적 호출의 실제 파라미터는 PARAMETER-TABLE(abap_parmbind_tab)로 동적으로 넘길 수 있어요([[CALL METHOD]]).",
     "참조 변수가 든 인터널 테이블에서는 comp->attr를 키로 쓸 수 있어요([[ABAP Objects: 객체와 객체 참조]])."
+  ],
+  src: [
+
   ]
 },
 "ABAP Objects: 문장 모음과 엄격한 문법": {
@@ -406,11 +405,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP Objects: Class Pool·Interface Pool": {
-  src: [],
-  p: [
-    "Class Pool의 지역 선언(타입, 상수, 인터페이스, 클래스)은 전역 클래스의 PRIVATE 구역과 구현부에서 쓸 수 있어요. 보통은 메서드만 지역 도우미 클래스를 써서, 지역 선언을 바꿔도 전역 클래스 인터페이스에 영향이 없어요. PRIVATE 구역 선언이 지역 타입을 쓰면, 바꿀 때 하위 클래스와 Friends도 다시 컴파일돼요.",
-    "Class Builder와 ADT는 Class Pool을 여러 Include(가시성 구역마다, 메서드마다, 지역 정의 CCDEF·지역 구현 CCIMP, ABAP Unit 테스트 클래스)로 나눠 관리해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["Class Pool의 지역 선언(타입, 상수, 인터페이스, 클래스)은 전역 클래스의 PRIVATE 구역과 구현부에서 쓸 수 있어요. 보통은 메서드만 지역 도우미 클래스를 써서, 지역 선언을 바꿔도 전역 클래스 인터페이스에 영향이 없어요. PRIVATE 구역 선언이 지역 타입을 쓰면, 바꿀 때 하위 클래스와 Friends도 다시 컴파일돼요.", "Class Builder와 ADT는 Class Pool을 여러 Include(가시성 구역마다, 메서드마다, 지역 정의 CCDEF·지역 구현 CCIMP, ABAP Unit 테스트 클래스)로 나눠 관리해요."],
   g: [
     ["Class Pool에 둘 수 있는 것", [
       ["CLASS ... PUBLIC ... ENDCLASS", "전역 클래스 하나", ""],
@@ -429,6 +425,9 @@ Object.assign(DETAIL, {
   n: [
     "Interface Pool에는 전역 인터페이스 선언만 두고, 구현부는 항상 비어 있어요.",
     "프로그램 시작 문장은 [[CLASS-POOL]], [[INTERFACE-POOL]]을 봐요."
+  ],
+  src: [
+
   ]
 }
 });

@@ -1,10 +1,10 @@
 // ===== 원본 전체 묶음 1: 내부 데이터 처리 (5) 인터널 테이블, 메시, 타입 정보, 스트림 =====
 D.push(
-["LOOP 안에서 테이블 바꾸기","abenitab_loop_change.htm","it",0,"LOOP AT으로 돌고 있는 그 테이블에 줄을 넣거나 지우면 다음 반복과 sy-tabix에 영향을 줘요. 테이블 전체를 비우거나 통째로 바꾸는 것은 금지예요.","LOOP AT lt_flight INTO DATA(ls_flight).\n  IF ls_flight-seatsocc = 0.\n    DELETE lt_flight.          \" 지금 줄 지우기는 괜찮아요\n  ENDIF.\n  \" CLEAR lt_flight.          \" 금지: TABLE_FREE_IN_LOOP\nENDLOOP.",""],
+["LOOP 안에서 테이블 바꾸기","abenitab_loop_change.htm","it",0,"LOOP AT으로 돌고 있는 그 테이블에 줄을 넣거나 지우면 다음 반복과 sy-tabix에 영향을 줘요. 테이블 전체를 비우거나 통째로 바꾸는 것은 금지예요.","LOOP AT gt_flight INTO DATA(gs_flight).\n  IF gs_flight-seatsocc = 0.\n    DELETE gt_flight.          \" 지금 줄 지우기는 괜찮아요\n  ENDIF.\n  \" CLEAR gt_flight.          \" 금지: TABLE_FREE_IN_LOOP\nENDLOOP.",""],
 ["FIND IN TABLE","abapfind_itab.htm","it",0,"인터널 테이블의 줄을 하나씩 보며 글자(또는 바이트)를 찾아요. 찾은 줄 번호도 받을 수 있어요. LOOP 안에서 줄마다 FIND하는 것보다 빨라요.","DATA lt_text TYPE STANDARD TABLE OF string WITH EMPTY KEY.\n\nFIND FIRST OCCURRENCE OF `ABAP` IN TABLE lt_text\n     IGNORING CASE\n     MATCH LINE DATA(lv_line)\n     MATCH OFFSET DATA(lv_off).\nIF sy-subrc = 0.\nENDIF.",""],
 ["REPLACE IN TABLE","abapreplace_itab.htm","it",0,"인터널 테이블의 모든 줄에서 글자를 찾아 바꿔요. LOOP 안에서 줄마다 REPLACE하는 것보다 빨라요.","REPLACE ALL OCCURRENCES OF `DM` IN TABLE lt_menu\n        WITH `EUR`\n        REPLACEMENT COUNT DATA(lv_cnt).",""],
 ["인터널 테이블 성분·키 이름 지정 (comp, table_line, keyname)","abenitab_components.htm","it",0,"SORT, READ TABLE, DELETE 같은 문장과 테이블 식에서 줄의 필드(성분)와 테이블 키를 가리키는 방법이에요. 이름을 직접 쓰거나 괄호 안 변수로 실행 중에 정할 수 있어요.","DATA(lv_col) = `CARRID`.\nSORT lt_spfli BY (lv_col).                 \" 필드를 동적으로\n\nDATA lt_num TYPE STANDARD TABLE OF i WITH EMPTY KEY.\nREAD TABLE lt_num WITH KEY table_line = 5 TRANSPORTING NO FIELDS.\n\nLOOP AT lt_flight INTO DATA(ls_f) USING KEY sk_date.\nENDLOOP.",""],
-["line_index( )","abenline_index_function.htm","it",0,"테이블 식으로 찾은 줄의 번호를 돌려줘요. 못 찾으면 예외 없이 0이에요.","DATA(lv_idx) = line_index( lt_flight[ carrid = 'LH' connid = '0400' ] ).\nIF lv_idx > 0.\nENDIF.",""],
+["line_index( )","abenline_index_function.htm","it",0,"테이블 식으로 찾은 줄의 번호를 돌려줘요. 못 찾으면 예외 없이 0이에요.","DATA(gv_idx) = line_index( gt_flight[ carrid = 'LH' connid = '0400' ] ).\nIF gv_idx > 0.\nENDIF.",""],
 ["FOR GROUPS ... OF, FOR ... IN GROUP","abenfor_groups_of.htm","it",0,"VALUE나 REDUCE 안에서 LOOP AT ... GROUP BY처럼 줄을 그룹으로 묶어 돌아요. FOR ... IN GROUP으로 그룹 안의 줄을 다시 돌 수 있어요.","TYPES tt_carr TYPE STANDARD TABLE OF s_carr_id WITH EMPTY KEY.\n\nDATA(lt_carr) = VALUE tt_carr(\n  FOR GROUPS lv_carr OF ls_f IN lt_spfli\n      GROUP BY ls_f-carrid\n      ( lv_carr ) ).",""],
 ["CL_ABAP_DIFF","abencl_abap_diff.htm","it",0,"호환되는 두 인덱스 테이블을 비교해서, 첫 테이블을 두 번째 테이블로 만들려면 어떤 줄을 넣고·지우고·바꿔야 하는지 알려 줘요.","DATA(lo_diff) = cl_abap_diff=>create( ).\nDATA(lt_result) = lo_diff->diff( target = lt_new\n                                 source = lt_old ).",""],
 ["CL_ABAP_ITAB_UTILITIES","abencl_abap_itab.htm","it",0,"인터널 테이블 관리용 도우미 메서드 모음이에요. 보조 키 즉시 갱신, BINARY SEARCH 정렬 검사, 인덱스 점검, 여러 테이블 가상 정렬 같은 기능이 있어요.","cl_abap_itab_utilities=>flush_itab_keys( CHANGING itab = lt_flight ).",""],
@@ -17,12 +17,13 @@ D.push(
 
 Object.assign(DETAIL, {
 "LOOP 안에서 테이블 바꾸기": {
+  lvl: "기본", pre: [],
   g: [
     ["줄 넣기·지우기", [
       ["지금 줄 뒤에 넣기", "넣은 줄도 다음 반복에서 처리돼요. 계속 넣으면 끝나지 않는 반복이 될 수 있어요.", ""],
       ["지금 줄 뒤를 지우기", "지운 줄은 더 이상 처리되지 않아요.", ""],
       ["지금 줄 앞에 넣기", "넣은 줄 수만큼 다음 반복의 sy-tabix가 커져요.", ""],
-      ["지금 줄이나 그 앞을 지우기", "지운 줄 수만큼 다음 반복의 sy-tabix가 작아져요.", "DELETE lt_flight."]
+      ["지금 줄이나 그 앞을 지우기", "지운 줄 수만큼 다음 반복의 sy-tabix가 작아져요.", "DELETE gt_flight."]
     ], ["한 일", "결과", "예"]],
     ["테이블 전체 바꾸기 (금지)", [
       ["CLEAR, FREE, REFRESH, SORT, DELETE ... WHERE, 테이블 대입", "돌고 있는 테이블 전체를 바꾸는 문장이에요. 하면 안 돼요.", ""],
@@ -32,7 +33,7 @@ Object.assign(DETAIL, {
   ],
   n: [
     "인덱스 테이블이나 정렬 키로 돌 때는 표 인덱스 순서로, 해시 테이블이나 해시 키로 돌 때는 넣은 순서로 앞뒤를 판단해요.",
-    "조건에 맞는 줄을 지우려면 LOOP 밖에서 DELETE lt_flight WHERE ...를 한 번에 쓰는 편이 안전하고 빨라요."
+    "조건에 맞는 줄을 지우려면 LOOP 밖에서 DELETE gt_flight WHERE ...를 한 번에 쓰는 편이 안전하고 빨라요."
   ]
 },
 "FIND IN TABLE": {
@@ -113,13 +114,16 @@ Object.assign(DETAIL, {
   ]
 },
 "line_index( )": {
-  g: [["결과", [
-    ["찾음", "줄 번호예요. 기본 키(또는 정렬 키) 인덱스 기준이에요.", ""],
-    ["못 찾음", "0이에요. 예외가 나지 않아요.", ""],
-    ["해시 테이블, 해시 키", "찾아도 -1이에요(인덱스가 없어서예요).", ""]
-  ], ["경우", "결과", "예"]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["결과", [
+      ["찾음", "줄 번호예요. 기본 키(또는 정렬 키) 인덱스 기준이에요.", ""],
+      ["못 찾음", "0이에요. 예외가 나지 않아요.", ""],
+      ["해시 테이블, 해시 키", "찾아도 -1이에요(인덱스가 없어서예요).", ""]
+    ], ["경우", "결과", "예"]]
+  ],
   n: [
-    "테이블 식 안에는 키 조건만 쓸 수 있어요. lt_f[ 3 ] 같은 번호 지정은 안 돼요.",
+    "테이블 식 안에는 키 조건만 쓸 수 있어요. gt_f[ 3 ] 같은 번호 지정은 안 돼요.",
     "READ TABLE ... TRANSPORTING NO FIELDS 다음 sy-tabix를 보는 것의 짧은 형태예요. 단 못 찾으면 sy-tabix와 달리 항상 0이에요.",
     "번호를 구한 뒤 그 번호로 다시 읽는 것은 두 번 찾는 셈이에요. 줄이 필요하면 테이블 식으로 바로 읽어요.",
     "있는지만 볼 때는 line_exists( )가 더 분명해요. 해시 테이블은 결과가 -1이라 > 0 검사로는 안 돼요."
