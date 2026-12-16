@@ -17877,6 +17877,76 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 27: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션, 세부","abapnew-page_print_obsolete.htm","list",1,"NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션의 나머지 옵션과 주의를 모아 둬요.","",""],
+["PRINT-CONTROL, formats (옛), 세부","abapprint-control_obsolete.htm","list",1,"PRINT-CONTROL, formats (옛)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SELECT, CLIENT SPECIFIED (옛), 세부","abapselect_client_obsolete.htm","sql",1,"SELECT, CLIENT SPECIFIED (옛)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["논리적 데이터베이스 (LDB) 개요, 세부","abenldb.htm","sql",1,"논리적 데이터베이스 (LDB) 개요의 나머지 옵션과 주의를 모아 둬요.","",""],
+["LDB 사용 (실행 프로그램 연결, LDB_PROCESS), 세부","abenldb_usage.htm","sql",1,"LDB 사용 (실행 프로그램 연결, LDB_PROCESS)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션, 세부": {
+  lvl: "심화", pre: ["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션"],
+  g: [
+    ["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수 (이어서)", [
+      ["DEPARTMENT dep", "DEPARTMENT", ""],
+      ["IMMEDIATELY flag", "IMMEDIATELY", ""],
+      ["KEEP IN SPOOL flag", "RELEASE (의미가 반대예요)", ""],
+      ["LAYOUT layout", "LAYOUT", ""],
+      ["LINE-COUNT line", "LINE_COUNT", ""],
+      ["LINE-SIZE col", "LINE_SIZE", ""]
+    ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]],
+    ["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수 (이어서)", [
+      ["LIST AUTHORITY auth", "AUTHORITY", ""],
+      ["LIST DATASET dsn", "DATA_SET", ""],
+      ["LIST NAME name", "LIST_NAME", ""],
+      ["NEW LIST IDENTIFICATION flag", "NEW_LIST_ID", ""],
+      ["RECEIVER user", "RECEIVER", ""],
+      ["SAP COVER PAGE mode", "SAP_COVER_PAGE", ""]
+    ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]]
+  ]
+},
+"PRINT-CONTROL, formats (옛), 세부": {
+  lvl: "심화", pre: ["PRINT-CONTROL, formats (옛)"],
+  g: [
+    ["PRINT-CONTROL formats|FUNCTION code [LINE line] [POSITION col]. (이어서)", [
+      ["FUNCTION code", "문자형 평평한 데이터 오브젝트에 든 인쇄 제어 코드를 직접 줘요. 잘못된 내용은 무시돼요. 유효한 코드와 프린터 대응은 스풀 관리(SPAD)에서 봐요.", ""],
+      ["LINE line, POSITION col", "서식을 시작할 위치예요. i 타입 데이터 오브젝트이고 현재 페이지 폭과 길이 안이어야 하며 잘못된 값이면 문장이 무시돼요. 안 쓰면 리스트 커서(sy-linno, sy-colno)를 써요.", ""]
+    ], ["옵션", "뜻 (인쇄 제어 코드)", "비고"]]
+  ]
+},
+"SELECT, CLIENT SPECIFIED (옛), 세부": {
+  lvl: "심화", pre: ["SELECT, CLIENT SPECIFIED (옛)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "FROM의 데이터 소스를 동적으로 지정하면 항상 쓸 수 있지만, 클라이언트 의존 테이블이 아니면 예외 없이 무시돼요(entity~clnt로 정적 이름을 정한 경우만 예외). CDS 접근 제어는 클라이언트 독립 접근에서 동작하지 않아요.", ""],
+      ["주의 2", "정적으로 클라이언트 독립인 소스에 쓰면 엄격 모드에서는 문법 오류, 그 밖에는 경고예요. 암묵적 클라이언트 처리를 끈 CDS 엔티티의 결과 영역은 TYPES ... CLIENT SPECIFIED(옛)로 만들 수 있었어요.", ""]
+    ]]
+  ]
+},
+"논리적 데이터베이스 (LDB) 개요, 세부": {
+  lvl: "심화", pre: ["논리적 데이터베이스 (LDB) 개요"],
+  g: [
+    ["LDB 관련 문장 모음 (이어서)", [
+      ["CHECK SELECT-OPTIONS", "GET 안에서 선택 테이블 조건을 검사해요.", "[[CHECK SELECT-OPTIONS]]"]
+    ], ["문장", "역할", "사전 항목"]]
+  ]
+},
+"LDB 사용 (실행 프로그램 연결, LDB_PROCESS), 세부": {
+  lvl: "심화", pre: ["LDB 사용 (실행 프로그램 연결, LDB_PROCESS)"],
+  g: [
+    ["실행 프로그램에 연결했을 때 호출 순서 (이어서)", [
+      ["7. 읽은 뒤", "서브루틴 after_event(END-OF-SELECTION), 이벤트 END-OF-SELECTION", ""],
+      ["8. 목록 표시", "클래식 목록에 썼다면 목록 프로세서로 넘어가 표시해요.", ""]
+    ], ["단계", "호출되는 것", "비고"]],
+    ["LDB_PROCESS 호출 (이어서)", [
+      ["예외", "LDB_ALREADY_RUNNING(현재 호출이 끝나기 전에 다시 호출), LDB_NOT_REENTRANT(ldb_process_init 없이 연달아 호출), LDB_SELECTIONS_NOT_ACCEPTED(ldb_process_check_selections에서 메시지로 일으킴, sy-msg... 필드에 정보). 나머지는 함수 모듈 문서에 있어요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -28379,16 +28449,16 @@ Object.assign(DETAIL, {
 {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
-["ABAP SQL 옛 문법 개요 (짧은 형태·공백 목록·@ 없는 호스트 변수)","abenabap_sql_obsolete.htm","sql",1,"ABAP SQL에서 아직도 만나는 옛 문법을 모아 둔 곳이에요. 테이블 작업 영역을 암묵적으로 쓰는 짧은 형태(SELECT, INSERT, UPDATE, MODIFY, DELETE), 쉼표 대신 공백으로 나눈 목록, @ 없는 호스트 변수, CLIENT SPECIFIED가 있어요. 7.40 SP05부터의 엄격 모드(strict mode)에서는 모두 금지예요.","TABLES scarr.\nSELECT carrid connid FROM spfli INTO (carrid, connid) WHERE carrid = 'LH'.\nENDSELECT.","SELECT carrid, connid FROM spfli WHERE carrid = 'LH' INTO (@DATA(lv_carrid), @DATA(lv_connid)).\nENDSELECT."],
-["CDS DDIC 기반 뷰 이름으로 접근 (옛)","abenabap_sql_cds_obsolete.htm","sql",1,"CDS DDIC 기반 뷰(옛)가 만드는 CDS 관리 DDIC 뷰의 이름(@AbapCatalog.sqlViewName)으로 SELECT하는 방식이에요. 그러면 CDS 엔티티가 아니라 DDIC 뷰에 직접 접근해서 CDS의 속성이 일부 적용되지 않아요. 7.50부터 엄격 모드에서 금지예요.","SELECT * FROM zcarr_dbview INTO TABLE @DATA(lt_carr).   \" SQL 뷰 이름","SELECT * FROM zi_carrier INTO TABLE @DATA(lt_carr).   \" CDS 엔티티 이름"],
-["SELECT, 짧은 형태","abapselect_obsolete.htm","sql",1,"SELECT * FROM dbtab. 처럼 INTO 없이 쓰는 형태예요. TABLES로 선언한 테이블 작업 영역 dbtab(또는 *dbtab)이 암묵적으로 결과 영역이 돼요. 모든 열을 읽는 * 에서만 가능하고, 열이나 집계 함수를 쓰면 작업 영역을 꼭 명시해야 해요. 예외로 count( * )만 있고 별칭과 GROUP BY가 없으면 INTO를 안 써도 돼요. 클래스와 7.40 SP05 엄격 모드에서 금지예요.","TABLES scarr.\nSELECT * FROM scarr.\n  WRITE / scarr-carrid.\nENDSELECT.","SELECT * FROM scarr INTO @DATA(ls_scarr).\n  WRITE / ls_scarr-carrid.\nENDSELECT."],
-["INSERT, UPDATE, MODIFY, DELETE dbtab 짧은 형태","abapinsert_obsolete.htm","sql",1,"INSERT dbtab. UPDATE dbtab. MODIFY dbtab. DELETE dbtab. 처럼 FROM wa 없이 쓰는 형태예요. TABLES로 선언한 테이블 작업 영역 dbtab(또는 *dbtab)을 암묵적으로 FROM 영역으로 써요. 클래스와 7.40 SP05 엄격 모드에서 금지예요.","TABLES scarr.\nscarr-carrid = 'ZZ'.\nINSERT scarr.      \" INSERT scarr FROM scarr 와 같아요","DATA ls_scarr TYPE scarr.\nINSERT scarr FROM @ls_scarr."],
+["ABAP SQL 옛 문법 개요 (짧은 형태·공백 목록·@ 없는 호스트 변수)","abenabap_sql_obsolete.htm","sql",1,"ABAP SQL에서 아직도 만나는 옛 문법을 모아 둔 곳이에요. 테이블 작업 영역을 암묵적으로 쓰는 짧은 형태(SELECT, INSERT, UPDATE, MODIFY, DELETE), 쉼표 대신 공백으로 나눈 목록, @ 없는 호스트 변수, CLIENT SPECIFIED가 있어요. 7.40 SP05부터의 엄격 모드(strict mode)에서는 모두 금지예요.","TABLES scarr.\nSELECT carrid connid FROM spfli INTO (carrid, connid) WHERE carrid = 'LH'.\nENDSELECT.","SELECT carrid, connid FROM spfli WHERE carrid = 'LH' INTO (@DATA(gv_carrid), @DATA(gv_connid)).\nENDSELECT."],
+["CDS DDIC 기반 뷰 이름으로 접근 (옛)","abenabap_sql_cds_obsolete.htm","sql",1,"CDS DDIC 기반 뷰(옛)가 만드는 CDS 관리 DDIC 뷰의 이름(@AbapCatalog.sqlViewName)으로 SELECT하는 방식이에요. 그러면 CDS 엔티티가 아니라 DDIC 뷰에 직접 접근해서 CDS의 속성이 일부 적용되지 않아요. 7.50부터 엄격 모드에서 금지예요.","SELECT * FROM zcarr_dbview INTO TABLE @DATA(gt_carr).   \" SQL 뷰 이름","SELECT * FROM zi_carrier INTO TABLE @DATA(gt_carr).   \" CDS 엔티티 이름"],
+["SELECT, 짧은 형태","abapselect_obsolete.htm","sql",1,"SELECT * FROM dbtab. 처럼 INTO 없이 쓰는 형태예요. TABLES로 선언한 테이블 작업 영역 dbtab(또는 *dbtab)이 암묵적으로 결과 영역이 돼요. 모든 열을 읽는 * 에서만 가능하고, 열이나 집계 함수를 쓰면 작업 영역을 꼭 명시해야 해요. 예외로 count( * )만 있고 별칭과 GROUP BY가 없으면 INTO를 안 써도 돼요. 클래스와 7.40 SP05 엄격 모드에서 금지예요.","TABLES scarr.\nSELECT * FROM scarr.\n  WRITE / scarr-carrid.\nENDSELECT.","SELECT * FROM scarr INTO @DATA(gs_scarr).\n  WRITE / gs_scarr-carrid.\nENDSELECT."],
+["INSERT, UPDATE, MODIFY, DELETE dbtab 짧은 형태","abapinsert_obsolete.htm","sql",1,"INSERT dbtab. UPDATE dbtab. MODIFY dbtab. DELETE dbtab. 처럼 FROM wa 없이 쓰는 형태예요. TABLES로 선언한 테이블 작업 영역 dbtab(또는 *dbtab)을 암묵적으로 FROM 영역으로 써요. 클래스와 7.40 SP05 엄격 모드에서 금지예요.","TABLES scarr.\nscarr-carrid = 'ZZ'.\nINSERT scarr.      \" INSERT scarr FROM scarr 와 같아요","DATA gs_scarr TYPE scarr.\nINSERT scarr FROM @gs_scarr."],
 ["ABAP SQL 공백 구분 목록 (옛)","abenabap_sql_lists_obsolete.htm","sql",1,"SELECT 목록, GROUP BY, ORDER BY, UPDATE ... SET의 변경 식을 쉼표 대신 공백으로 나누던 옛 방식이에요. 7.40 SP05 엄격 모드가 아니면 지금도 쓸 수 있지만 항상 쉼표로 나눠야 해요.","SELECT carrid connid FROM spfli INTO (carrid, connid).\nUPDATE spfli SET fltime = 100 distance = 200 WHERE carrid = 'LH'.","SELECT carrid, connid FROM spfli ...\nUPDATE spfli SET fltime = 100, distance = 200 WHERE carrid = 'LH'."],
-["ABAP SQL 옛 호스트 변수 (@ 없음)","abenabap_sql_hostvar_obsolete.htm","sql",1,"ABAP 변수를 앞에 이스케이프 문자 @ 없이 쓰던 옛 방식이에요. 7.40 SP05 엄격 모드가 아니면 지금도 통하지만 ABAP 데이터 오브젝트와 DB 이름을 분명히 구별하려면 항상 @를 붙여야 해요.","SELECT * FROM spfli INTO TABLE itab WHERE carrid = carrid.","SELECT * FROM spfli WHERE carrid = @lv_carrid INTO TABLE @DATA(lt_spfli)."],
-["SELECT, CLIENT SPECIFIED (옛)","abapselect_client_obsolete.htm","sql",1,"쿼리의 암묵적 클라이언트 처리를 끄는 옛 옵션이에요. 현재 클라이언트 조건도, JOIN의 클라이언트 열 같음 조건도 만들어지지 않아서 클라이언트 열을 WHERE에 직접 써요. 7.54부터 엄격 모드와 글로벌 임시 테이블 접근에서 금지고 CDS view entity에는 쓸 수 없어요.","SELECT * FROM t100 CLIENT SPECIFIED\n  WHERE mandt = '100' AND sprsl = 'E' AND arbgb = 'SABAPDEMOS'\n  INTO TABLE @DATA(lt_t100).","SELECT * FROM t100 USING CLIENT '100' WHERE sprsl = 'E' AND arbgb = 'SABAPDEMOS' INTO TABLE @DATA(lt_t100)."],
+["ABAP SQL 옛 호스트 변수 (@ 없음)","abenabap_sql_hostvar_obsolete.htm","sql",1,"ABAP 변수를 앞에 이스케이프 문자 @ 없이 쓰던 옛 방식이에요. 7.40 SP05 엄격 모드가 아니면 지금도 통하지만 ABAP 데이터 오브젝트와 DB 이름을 분명히 구별하려면 항상 @를 붙여야 해요.","SELECT * FROM spfli INTO TABLE itab WHERE carrid = carrid.","SELECT * FROM spfli WHERE carrid = @gv_carrid INTO TABLE @DATA(gt_spfli)."],
+["SELECT, CLIENT SPECIFIED (옛)","abapselect_client_obsolete.htm","sql",1,"쿼리의 암묵적 클라이언트 처리를 끄는 옛 옵션이에요. 현재 클라이언트 조건도, JOIN의 클라이언트 열 같음 조건도 만들어지지 않아서 클라이언트 열을 WHERE에 직접 써요. 7.54부터 엄격 모드와 글로벌 임시 테이블 접근에서 금지고 CDS view entity에는 쓸 수 없어요.","SELECT * FROM t100 CLIENT SPECIFIED\n  WHERE mandt = '100' AND sprsl = 'E' AND arbgb = 'SABAPDEMOS'\n  INTO TABLE @DATA(gt_t100).","SELECT * FROM t100 USING CLIENT '100' WHERE sprsl = 'E' AND arbgb = 'SABAPDEMOS' INTO TABLE @DATA(gt_t100)."],
 ["UPDATE·DELETE, CLIENT SPECIFIED (옛)","abapud_client_obsolete.htm","sql",1,"WHERE 조건을 쓸 수 있는 UPDATE SET, DELETE FROM에서 USING 대신 쓰던 옛 CLIENT SPECIFIED예요. 현재 쓰기 문장의 암묵적 클라이언트 처리를 꺼서 WHERE에 클라이언트 열을 직접 써요. 7.54부터 엄격 모드와 글로벌 임시 테이블에서 금지예요.","UPDATE scarr CLIENT SPECIFIED SET url = 'x' WHERE mandt = '100' AND carrid = 'LH'.\nDELETE FROM zdemo CLIENT SPECIFIED.   \" 모든 클라이언트를 지워요","UPDATE scarr USING CLIENT '100' SET url = 'x' WHERE carrid = 'LH'.\nDELETE FROM zdemo USING ALL CLIENTS."],
 ["EXEC SQL ... PERFORMING","abapexec_implicit.htm","sql",1,"Native SQL에서 EXEC SQL PERFORMING subr. 로 SELECT를 쓰는 암묵적 커서 처리 방식이에요. 줄을 하나 읽을 때마다 같은 프로그램의 서브루틴 subr이 불려요. subr에는 매개변수가 없고 INTO의 호스트 변수는 전역이어야 평가할 수 있어요. 클래스 안에서는 금지예요.","EXEC SQL PERFORMING evaluate.\n  SELECT carrid FROM spfli INTO :wa WHERE mandt = :sy-mandt\nENDEXEC.\nFORM evaluate.\n  WRITE / wa.\nENDFORM.","명시적 커서 처리: EXEC SQL. OPEN cur FOR SELECT ... ENDEXEC. 후 EXEC SQL. FETCH NEXT cur INTO :wa ENDEXEC.를 DO 루프에서 반복해요. 새 코드는 ABAP SQL이나 AMDP를 써요."],
-["MODIFY·DELETE dbtab, VERSION","abapmodify_dbtab_obsolete.htm","sql",1,"처리할 테이블을 dbtab 대신 T + vers 내용 이름의 테이블로 바꾸는 옛 접근 문장이에요. 이름이 T로 시작하고 최대 다섯 글자인 DDIC 테이블이나 뷰에만 쓸 수 있어요. vers는 최대 네 글자 c 타입이에요. 데이터는 여전히 테이블 작업 영역 dbtab에서 가져와요.","TABLES t100.\nDATA vers TYPE c LENGTH 4.\nvers = '100'.\nMODIFY t100 VERSION vers.\nDELETE t100 VERSION vers.","테이블 이름을 동적으로 지정하는 ABAP SQL: MODIFY (lv_dbname) FROM @ls_row. DELETE FROM (lv_dbname) WHERE ..."],
+["MODIFY·DELETE dbtab, VERSION","abapmodify_dbtab_obsolete.htm","sql",1,"처리할 테이블을 dbtab 대신 T + vers 내용 이름의 테이블로 바꾸는 옛 접근 문장이에요. 이름이 T로 시작하고 최대 다섯 글자인 DDIC 테이블이나 뷰에만 쓸 수 있어요. vers는 최대 네 글자 c 타입이에요. 데이터는 여전히 테이블 작업 영역 dbtab에서 가져와요.","TABLES t100.\nDATA vers TYPE c LENGTH 4.\nvers = '100'.\nMODIFY t100 VERSION vers.\nDELETE t100 VERSION vers.","테이블 이름을 동적으로 지정하는 ABAP SQL: MODIFY (gv_dbname) FROM @gs_row. DELETE FROM (gv_dbname) WHERE ..."],
 ["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(lt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
 ["데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)","abendatabase_procedure_proxy.htm","call",1,"SAP HANA의 단독 SQLScript 프로시저마다 ABAP Dictionary에 만들어 CALL DATABASE PROCEDURE로 부르게 해 주는 저장소 오브젝트예요. 프로시저의 DB 타입을 ABAP 타입으로 맞추고, 프록시마다 데이터베이스 프로시저 인터페이스가 생성돼요. XSA에서는 만들 수 없어서 AMDP나 ADBC를 써요.","CALL DATABASE PROCEDURE zproc_proxy\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING et_result = lt_result.","CLASS ... INTERFACES if_amdp_marker_hdb. + METHODS ... BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT"],
 ["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT lv_carrid lv_connid TO MEMORY.\nIMPORT lv_carrid lv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = lv_carrid connid = lv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = lv_carrid connid = lv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
@@ -28397,110 +28467,194 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABAP SQL 옛 문법 개요 (짧은 형태·공백 목록·@ 없는 호스트 변수)": {
-  src: ["abendata_storage_obsolete.htm", "abendatabase_access_obsolete.htm", "abenabap_sql_short_forms_obsolete.htm", "abenabap_sql_syntax_obsolete.htm"],
-  h: H9,
-  g: [["옛 ABAP SQL 문법과 지금 형태", [
-    ["SELECT * FROM dbtab. (TABLES 작업 영역)", "INTO 없이 TABLES로 선언한 작업 영역에 받아요.", "SELECT * FROM dbtab INTO @wa."],
-    ["INSERT dbtab. / UPDATE dbtab. / MODIFY dbtab. / DELETE dbtab.", "FROM 없이 TABLES 작업 영역을 써요.", "INSERT dbtab FROM @wa. (같은 모양으로 UPDATE, MODIFY, DELETE)"],
-    ["SELECT a b FROM ...", "쉼표 없이 공백으로 나눈 목록이에요. SELECT 목록, GROUP BY, ORDER BY, UPDATE SET에서 가능해요.", "SELECT a, b FROM ..."],
-    ["INTO itab WHERE x = var", "@ 없는 호스트 변수예요.", "INTO TABLE @itab WHERE x = @var"],
-    ["CLIENT SPECIFIED", "암묵적 클라이언트 처리를 꺼요.", "USING CLIENT / USING ALL CLIENTS"],
-    ["SELECT ... FROM cds_db_view", "CDS 관리 DDIC 뷰 이름으로 접근해요.", "SELECT ... FROM cds_entity"]
-  ], H9]],
-  n: ["공백 목록과 @ 없는 호스트 변수는 7.40 SP05의 엄격 모드(strict mode)에서 금지고, 클래스 밖 일반 모드에서는 아직 통해요. 수업 코드의 옛 예제에서 자주 보이니 읽을 줄은 알아 둬요.", "Native SQL, 옛 접근 문장(READ TABLE dbtab 등), HANA XS 접근, 데이터 클러스터, Context, 논리적 데이터베이스도 같은 '외부 데이터 처리' 옛 문법 묶음이에요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 ABAP SQL 문법과 지금 형태", [
+      ["SELECT * FROM dbtab. (TABLES 작업 영역)", "INTO 없이 TABLES로 선언한 작업 영역에 받아요.", "SELECT * FROM dbtab INTO @wa."],
+      ["INSERT dbtab. / UPDATE dbtab. / MODIFY dbtab. / DELETE dbtab.", "FROM 없이 TABLES 작업 영역을 써요.", "INSERT dbtab FROM @wa. (같은 모양으로 UPDATE, MODIFY, DELETE)"],
+      ["SELECT a b FROM ...", "쉼표 없이 공백으로 나눈 목록이에요. SELECT 목록, GROUP BY, ORDER BY, UPDATE SET에서 가능해요.", "SELECT a, b FROM ..."],
+      ["INTO itab WHERE x = var", "@ 없는 호스트 변수예요.", "INTO TABLE @itab WHERE x = @var"],
+      ["CLIENT SPECIFIED", "암묵적 클라이언트 처리를 꺼요.", "USING CLIENT / USING ALL CLIENTS"],
+      ["SELECT ... FROM cds_db_view", "CDS 관리 DDIC 뷰 이름으로 접근해요.", "SELECT ... FROM cds_entity"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "공백 목록과 @ 없는 호스트 변수는 7.40 SP05의 엄격 모드(strict mode)에서 금지고, 클래스 밖 일반 모드에서는 아직 통해요. 수업 코드의 옛 예제에서 자주 보이니 읽을 줄은 알아 둬요.",
+    "Native SQL, 옛 접근 문장(READ TABLE dbtab 등), HANA XS 접근, 데이터 클러스터, Context, 논리적 데이터베이스도 같은 '외부 데이터 처리' 옛 문법 묶음이에요."
+  ],
+  src: [
+    "abendata_storage_obsolete.htm",
+    "abendatabase_access_obsolete.htm",
+    "abenabap_sql_short_forms_obsolete.htm",
+    "abenabap_sql_syntax_obsolete.htm"
+  ]
 },
 "CDS DDIC 기반 뷰 이름으로 접근 (옛)": {
-  src: [],
-  h: H9,
-  g: [["DDIC 뷰 이름으로 접근할 때의 차이", [
-    ["클라이언트 처리", "CDS 뷰의 클라이언트 의존성이 아니라 DDIC 뷰에 클라이언트 열이 있는지에 따라서만 정해져요.", "CDS 엔티티 이름으로 접근"],
-    ["CDS 역할(접근 제어)", "CDS 엔티티에 접근할 때만 적용되고 DDIC 뷰에 접근할 때는 적용되지 않아요.", ""],
-    ["ORDER BY PRIMARY KEY", "문법 검사가 CDS 엔티티가 아니라 DDIC 뷰의 키 필드를 써요.", ""]
-  ], H9]],
-  n: ["일관된 동작을 위해 CDS 뷰에 접근할 때는 CDS 엔티티 이름만 써요. CDS 관리 DDIC 뷰에 직접 접근하는 것은 7.50부터 엄격 모드에서 금지예요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["DDIC 뷰 이름으로 접근할 때의 차이", [
+      ["클라이언트 처리", "CDS 뷰의 클라이언트 의존성이 아니라 DDIC 뷰에 클라이언트 열이 있는지에 따라서만 정해져요.", "CDS 엔티티 이름으로 접근"],
+      ["CDS 역할(접근 제어)", "CDS 엔티티에 접근할 때만 적용되고 DDIC 뷰에 접근할 때는 적용되지 않아요.", ""],
+      ["ORDER BY PRIMARY KEY", "문법 검사가 CDS 엔티티가 아니라 DDIC 뷰의 키 필드를 써요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "일관된 동작을 위해 CDS 뷰에 접근할 때는 CDS 엔티티 이름만 써요. CDS 관리 DDIC 뷰에 직접 접근하는 것은 7.50부터 엄격 모드에서 금지예요."
+  ],
+  src: [
+
+  ]
 },
 "SELECT, 짧은 형태": {
-  src: [],
-  h: H9,
-  g: [["짧은 형태 규칙", [
-    ["SELECT [SINGLE] * FROM { dbtab | *dbtab } ... ENDSELECT.", "SELECT [SINGLE] * FROM dbtab INTO { dbtab | *dbtab } 와 같아요. *dbtab을 쓰면 dbtab을 읽고 추가 작업 영역 *dbtab에 받아요. 작업 영역은 TABLES로 선언해야 해요.", "INTO @wa 로 작업 영역을 명시"],
-    ["열 지정이나 집계 함수", "SELECT 목록에 열이나 집계 함수가 있으면 INTO 작업 영역을 꼭 명시해야 해요. 단 count( * ) 하나만 있고 별칭과 GROUP BY가 없으면 INTO를 안 써도 돼요.", ""]
-  ], H9]],
-  n: ["클래스 안과 7.40 SP05의 엄격 모드에서 금지예요. 인라인 선언 INTO @FINAL(wa)나 INTO @DATA(wa)로 쓰면 편해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["짧은 형태 규칙", [
+      ["SELECT [SINGLE] * FROM { dbtab | *dbtab } ... ENDSELECT.", "SELECT [SINGLE] * FROM dbtab INTO { dbtab | *dbtab } 와 같아요. *dbtab을 쓰면 dbtab을 읽고 추가 작업 영역 *dbtab에 받아요. 작업 영역은 TABLES로 선언해야 해요.", "INTO @wa 로 작업 영역을 명시"],
+      ["열 지정이나 집계 함수", "SELECT 목록에 열이나 집계 함수가 있으면 INTO 작업 영역을 꼭 명시해야 해요. 단 count( * ) 하나만 있고 별칭과 GROUP BY가 없으면 INTO를 안 써도 돼요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "클래스 안과 7.40 SP05의 엄격 모드에서 금지예요. 인라인 선언 INTO @FINAL(wa)나 INTO @DATA(wa)로 쓰면 편해요."
+  ],
+  src: [
+
+  ]
 },
 "INSERT, UPDATE, MODIFY, DELETE dbtab 짧은 형태": {
-  src: ["abapupdate_obsolete.htm", "abapmodify_obsolete.htm", "abapdelete_obsolete.htm"],
-  h: H9,
-  g: [["네 문장의 짧은 형태", [
-    ["INSERT { dbtab | *dbtab } ...", "INSERT dbtab FROM { dbtab | *dbtab } 와 같아요.", "INSERT dbtab FROM @wa."],
-    ["UPDATE { dbtab | *dbtab } ...", "UPDATE dbtab FROM { dbtab | *dbtab } 와 같아요.", "UPDATE dbtab FROM @wa."],
-    ["MODIFY { dbtab | *dbtab } ...", "MODIFY dbtab FROM { dbtab | *dbtab } 와 같아요.", "MODIFY dbtab FROM @wa."],
-    ["DELETE { dbtab | *dbtab } ...", "DELETE dbtab FROM { dbtab | *dbtab } 와 같아요.", "DELETE dbtab FROM @wa."]
-  ], H9]],
-  n: ["작업 영역 dbtab 또는 *dbtab은 TABLES로 선언해야 해요. *dbtab 이름을 쓰면 dbtab 테이블에 접근하지만 추가 작업 영역을 써요.", "클래스 안과 7.40 SP05의 엄격 모드에서 금지예요. 명시적 작업 영역을 써요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["네 문장의 짧은 형태", [
+      ["INSERT { dbtab | *dbtab } ...", "INSERT dbtab FROM { dbtab | *dbtab } 와 같아요.", "INSERT dbtab FROM @wa."],
+      ["UPDATE { dbtab | *dbtab } ...", "UPDATE dbtab FROM { dbtab | *dbtab } 와 같아요.", "UPDATE dbtab FROM @wa."],
+      ["MODIFY { dbtab | *dbtab } ...", "MODIFY dbtab FROM { dbtab | *dbtab } 와 같아요.", "MODIFY dbtab FROM @wa."],
+      ["DELETE { dbtab | *dbtab } ...", "DELETE dbtab FROM { dbtab | *dbtab } 와 같아요.", "DELETE dbtab FROM @wa."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "작업 영역 dbtab 또는 *dbtab은 TABLES로 선언해야 해요. *dbtab 이름을 쓰면 dbtab 테이블에 접근하지만 추가 작업 영역을 써요.",
+    "클래스 안과 7.40 SP05의 엄격 모드에서 금지예요. 명시적 작업 영역을 써요."
+  ],
+  src: [
+    "abapupdate_obsolete.htm",
+    "abapmodify_obsolete.htm",
+    "abapdelete_obsolete.htm"
+  ]
 },
 "ABAP SQL 공백 구분 목록 (옛)": {
-  src: [],
-  h: H9,
-  g: [["공백으로 나눌 수 있었던 목록", [
-    ["SELECT 목록의 열·집계 함수 {col_spec1 [AS a1] col_spec2 [AS a2] ...}", "쉼표 없이 공백으로 나눠요.", "쉼표로 나눠요"],
-    ["GROUP BY col1 col2 ...", "열 목록을 공백으로 나눠요.", "GROUP BY col1, col2"],
-    ["ORDER BY {col1|a1} [ASC|DESC] {col2|a2} ...", "공백으로 나눠요.", "ORDER BY col1, col2 DESCENDING"],
-    ["UPDATE ... SET set_expression1 set_expression2 ...", "변경 식을 공백으로 나눠요.", "SET a = 1, b = 2"]
-  ], H9]],
-  n: ["7.40 SP05의 엄격 모드가 아니면 아직 통하지만 목록은 항상 쉼표로 나눠야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["공백으로 나눌 수 있었던 목록", [
+      ["SELECT 목록의 열·집계 함수 {col_spec1 [AS a1] col_spec2 [AS a2] ...}", "쉼표 없이 공백으로 나눠요.", "쉼표로 나눠요"],
+      ["GROUP BY col1 col2 ...", "열 목록을 공백으로 나눠요.", "GROUP BY col1, col2"],
+      ["ORDER BY {col1|a1} [ASC|DESC] {col2|a2} ...", "공백으로 나눠요.", "ORDER BY col1, col2 DESCENDING"],
+      ["UPDATE ... SET set_expression1 set_expression2 ...", "변경 식을 공백으로 나눠요.", "SET a = 1, b = 2"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "7.40 SP05의 엄격 모드가 아니면 아직 통하지만 목록은 항상 쉼표로 나눠야 해요."
+  ],
+  src: [
+
+  ]
 },
 "ABAP SQL 옛 호스트 변수 (@ 없음)": {
-  src: [],
-  h: H9,
-  g: [["@ 없는 호스트 변수", [
-    ["SELECT * FROM spfli INTO TABLE itab WHERE carrid = carrid.", "ABAP 변수에 @를 안 붙인 모양이에요. DB 이름과 ABAP 변수를 구별하기 어려워요.", "INTO TABLE @lt_itab WHERE carrid = @lv_carrid"]
-  ], H9]],
-  n: ["엄격 모드(7.40 SP05부터)에서는 금지고, 항상 @를 써서 ABAP 데이터 오브젝트와 DB 이름을 구별해야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["@ 없는 호스트 변수", [
+      ["SELECT * FROM spfli INTO TABLE itab WHERE carrid = carrid.", "ABAP 변수에 @를 안 붙인 모양이에요. DB 이름과 ABAP 변수를 구별하기 어려워요.", "INTO TABLE @gt_itab WHERE carrid = @gv_carrid"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "엄격 모드(7.40 SP05부터)에서는 금지고, 항상 @를 써서 ABAP 데이터 오브젝트와 DB 이름을 구별해야 해요."
+  ],
+  src: [
+
+  ]
 },
 "SELECT, CLIENT SPECIFIED (옛)": {
-  src: [],
-  h: H9,
-  g: [["CLIENT SPECIFIED의 동작", [
-    ["... CLIENT SPECIFIED { [entity1~clnt] [, entity2~clnt] ... } | [(clnt_syntax)]", "USING과 같은 자리에 쓸 수 있어요. 현재 쿼리에서만 암묵적 클라이언트 처리를 꺼서, 현재 클라이언트 조건도 JOIN의 클라이언트 열 같음 조건도 만들지 않아요. 서브쿼리와 SELECT/WITH의 여러 쿼리는 각각 따로 정해요. USING과 달리 sql_cond의 서브쿼리에도 쓸 수 있어요.", "USING CLIENT / USING ALL CLIENTS"],
-    ["entity~clnt", "클라이언트 의존 CDS 엔티티에 쓰면 클라이언트 필드를 읽어 결과에 넣어요. 의존 CDS DDIC 기반 뷰나 table function의 구조에는 클라이언트 컴포넌트가 없어서 열이 결과에 암묵적으로 더해져요. 그 필드를 문장에서 쓰려면 entity~clnt로 이름을 붙여요.", ""],
-    ["못 쓰는 경우", "정적으로 클라이언트 독립임을 알 때, @Environment.systemField:#CLIENT 입력 매개변수가 있는 CDS 엔티티, @ClientHandling.algorithm:#SESSION_VARIABLE이나 session variable을 쓰는 CDS DDIC 기반 뷰, 항상 $session.client를 평가하는 CDS view entity", ""],
-    ["접근 제어(CDS 역할)", "CDS 역할이 연결된 엔티티에 쓰면 예외가 나요. AccessControl.authorizationCheck:#NOT_ALLOWED 없이 만든 엔티티에 WITH PRIVILEGED ACCESS 없이 쓰면 문법 오류예요.", ""],
-    ["경로 식", "클라이언트 의존 대상의 CDS 연관(association)이나 CTE 연관, FROM 절의 클라이언트 의존 소스를 가진 연관 경로 식과는 같이 못 써요.", ""]
-  ], H9]],
-  n: ["USING은 암묵적 클라이언트 처리를 바꾸는(전환하는) 것이고, CLIENT SPECIFIED는 그것을 끄는 것이라서 결과 구조가 달라져요. 다른 클라이언트의 데이터를 읽으려면 USING을 써요.", "CLIENT SPECIFIED를 쓰면 클라이언트 열이 일반 열처럼 다뤄져요. WHERE에 클라이언트 ID가 없으면 모든 클라이언트에서 선택돼요. 클라이언트 의존 테이블의 JOIN에서는 ON 조건에 클라이언트 열 비교를 직접 써야 해요.", "WHERE에 클라이언트 ID가 없으면 ABAP SQL 엔진이 처리할 수 없고 테이블 버퍼를 건너뛰며, FROM @itab으로 쓴 인터널 테이블을 DB에 보내야 하는데 그건 문장당 하나만 가능해요.", "FROM의 데이터 소스를 동적으로 지정하면 항상 쓸 수 있지만, 클라이언트 의존 테이블이 아니면 예외 없이 무시돼요(entity~clnt로 정적 이름을 정한 경우만 예외). CDS 접근 제어는 클라이언트 독립 접근에서 동작하지 않아요.", "정적으로 클라이언트 독립인 소스에 쓰면 엄격 모드에서는 문법 오류, 그 밖에는 경고예요. 암묵적 클라이언트 처리를 끈 CDS 엔티티의 결과 영역은 TYPES ... CLIENT SPECIFIED(옛)로 만들 수 있었어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CLIENT SPECIFIED의 동작", [
+      ["... CLIENT SPECIFIED { [entity1~clnt] [, entity2~clnt] ... } | [(clnt_syntax)]", "USING과 같은 자리에 쓸 수 있어요. 현재 쿼리에서만 암묵적 클라이언트 처리를 꺼서, 현재 클라이언트 조건도 JOIN의 클라이언트 열 같음 조건도 만들지 않아요. 서브쿼리와 SELECT/WITH의 여러 쿼리는 각각 따로 정해요. USING과 달리 sql_cond의 서브쿼리에도 쓸 수 있어요.", "USING CLIENT / USING ALL CLIENTS"],
+      ["entity~clnt", "클라이언트 의존 CDS 엔티티에 쓰면 클라이언트 필드를 읽어 결과에 넣어요. 의존 CDS DDIC 기반 뷰나 table function의 구조에는 클라이언트 컴포넌트가 없어서 열이 결과에 암묵적으로 더해져요. 그 필드를 문장에서 쓰려면 entity~clnt로 이름을 붙여요.", ""],
+      ["못 쓰는 경우", "정적으로 클라이언트 독립임을 알 때, @Environment.systemField:#CLIENT 입력 매개변수가 있는 CDS 엔티티, @ClientHandling.algorithm:#SESSION_VARIABLE이나 session variable을 쓰는 CDS DDIC 기반 뷰, 항상 $session.client를 평가하는 CDS view entity", ""],
+      ["접근 제어(CDS 역할)", "CDS 역할이 연결된 엔티티에 쓰면 예외가 나요. AccessControl.authorizationCheck:#NOT_ALLOWED 없이 만든 엔티티에 WITH PRIVILEGED ACCESS 없이 쓰면 문법 오류예요.", ""],
+      ["경로 식", "클라이언트 의존 대상의 CDS 연관(association)이나 CTE 연관, FROM 절의 클라이언트 의존 소스를 가진 연관 경로 식과는 같이 못 써요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "USING은 암묵적 클라이언트 처리를 바꾸는(전환하는) 것이고, CLIENT SPECIFIED는 그것을 끄는 것이라서 결과 구조가 달라져요. 다른 클라이언트의 데이터를 읽으려면 USING을 써요.",
+    "CLIENT SPECIFIED를 쓰면 클라이언트 열이 일반 열처럼 다뤄져요. WHERE에 클라이언트 ID가 없으면 모든 클라이언트에서 선택돼요. 클라이언트 의존 테이블의 JOIN에서는 ON 조건에 클라이언트 열 비교를 직접 써야 해요.",
+    "WHERE에 클라이언트 ID가 없으면 ABAP SQL 엔진이 처리할 수 없고 테이블 버퍼를 건너뛰며, FROM @itab으로 쓴 인터널 테이블을 DB에 보내야 하는데 그건 문장당 하나만 가능해요.",
+    "나머지 옵션과 주의는 [[SELECT, CLIENT SPECIFIED (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
+  ]
 },
 "UPDATE·DELETE, CLIENT SPECIFIED (옛)": {
-  src: [],
-  h: H9,
-  g: [["UPDATE SET, DELETE FROM의 CLIENT SPECIFIED", [
-    ["... CLIENT SPECIFIED ...", "WHERE 조건을 쓸 수 있는 UPDATE SET과 DELETE FROM에서 USING 대신 써요. 현재 쓰기 문장의 암묵적 클라이언트 처리를 꺼요. 현재 클라이언트 조건이 만들어지지 않아요.", "USING CLIENT clnt, USING CLIENTS IN ..., USING ALL CLIENTS"],
-    ["WHERE 없이 쓰면", "대상의 모든 줄을 처리해요. DELETE면 전체 내용을 지워요.", "USING ALL CLIENTS"],
-    ["동적 대상이 클라이언트 독립", "옵션이 무시돼요.", ""],
-    ["정적 대상이 클라이언트 독립", "엄격 모드(7.40 SP05부터)에서는 문법 오류, 그 밖에는 경고예요. 정적으로 클라이언트 독립임을 알면 쓸 수 없어요.", ""]
-  ], H9]],
-  n: ["7.54부터 엄격 모드와 글로벌 임시 테이블 접근에서 금지예요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["UPDATE SET, DELETE FROM의 CLIENT SPECIFIED", [
+      ["... CLIENT SPECIFIED ...", "WHERE 조건을 쓸 수 있는 UPDATE SET과 DELETE FROM에서 USING 대신 써요. 현재 쓰기 문장의 암묵적 클라이언트 처리를 꺼요. 현재 클라이언트 조건이 만들어지지 않아요.", "USING CLIENT clnt, USING CLIENTS IN ..., USING ALL CLIENTS"],
+      ["WHERE 없이 쓰면", "대상의 모든 줄을 처리해요. DELETE면 전체 내용을 지워요.", "USING ALL CLIENTS"],
+      ["동적 대상이 클라이언트 독립", "옵션이 무시돼요.", ""],
+      ["정적 대상이 클라이언트 독립", "엄격 모드(7.40 SP05부터)에서는 문법 오류, 그 밖에는 경고예요. 정적으로 클라이언트 독립임을 알면 쓸 수 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "7.54부터 엄격 모드와 글로벌 임시 테이블 접근에서 금지예요."
+  ],
+  src: [
+
+  ]
 },
 "EXEC SQL ... PERFORMING": {
-  src: ["abennative_sql_obsolete.htm", "abenexec_sql_cursor_implicit.htm"],
-  h: H9,
-  g: [["암묵적 커서 처리", [
-    ["EXEC SQL PERFORMING subr. SELECT ... INTO :wa1 :wa2 ... ENDEXEC.", "Native SQL 인터페이스가 SELECT를 위한 커서를 열고 줄을 한 줄씩 읽어요. 읽을 때마다 같은 프로그램의 서브루틴 subr을 불러요. 임베디드 Native SQL 문장은 SELECT만 쓸 수 있어요. subr에는 매개변수 인터페이스가 없어요.", "OPEN, FETCH, CLOSE를 쓰는 명시적 커서"],
-    ["sy-dbcnt, sy-subrc", "서브루틴 안에서 sy-dbcnt는 지금까지 읽은 줄 수, sy-subrc는 0이에요. ENDEXEC 뒤에 sy-dbcnt는 읽은 전체 줄 수, sy-subrc는 4예요. 줄 수가 2,147,483,647을 넘어 오버플로하면 sy-dbcnt는 -1이에요.", ""],
-    ["빠져나가기", "옛 EXIT FROM SQL로 암묵적 커서 처리를 끝낼 수 있어요.", ""]
-  ], H9]],
-  n: ["INTO의 호스트 변수가 프로그램의 전역 데이터 오브젝트면 서브루틴에서 평가할 수 있어요. 클래스 안에서는 금지고, 전역 클래스의 메서드는 호출 프로그램의 전역 데이터와 서브루틴에 접근할 수 없기 때문이에요.", "[[EXEC SQL]]과 [[EXIT FROM SQL]]을 같이 봐요."]
+  lvl: "심화", pre: ["EXEC SQL", "EXIT FROM SQL"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["암묵적 커서 처리", [
+      ["EXEC SQL PERFORMING subr. SELECT ... INTO :wa1 :wa2 ... ENDEXEC.", "Native SQL 인터페이스가 SELECT를 위한 커서를 열고 줄을 한 줄씩 읽어요. 읽을 때마다 같은 프로그램의 서브루틴 subr을 불러요. 임베디드 Native SQL 문장은 SELECT만 쓸 수 있어요. subr에는 매개변수 인터페이스가 없어요.", "OPEN, FETCH, CLOSE를 쓰는 명시적 커서"],
+      ["sy-dbcnt, sy-subrc", "서브루틴 안에서 sy-dbcnt는 지금까지 읽은 줄 수, sy-subrc는 0이에요. ENDEXEC 뒤에 sy-dbcnt는 읽은 전체 줄 수, sy-subrc는 4예요. 줄 수가 2,147,483,647을 넘어 오버플로하면 sy-dbcnt는 -1이에요.", ""],
+      ["빠져나가기", "옛 EXIT FROM SQL로 암묵적 커서 처리를 끝낼 수 있어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "INTO의 호스트 변수가 프로그램의 전역 데이터 오브젝트면 서브루틴에서 평가할 수 있어요. 클래스 안에서는 금지고, 전역 클래스의 메서드는 호출 프로그램의 전역 데이터와 서브루틴에 접근할 수 없기 때문이에요.",
+    "[[EXEC SQL]]과 [[EXIT FROM SQL]]을 같이 봐요."
+  ],
+  src: [
+    "abennative_sql_obsolete.htm",
+    "abenexec_sql_cursor_implicit.htm"
+  ]
 },
 "MODIFY·DELETE dbtab, VERSION": {
-  src: ["abendb_access_obsolete.htm", "abapdelete_dbtab_obsolete.htm"],
-  h: H9,
-  g: [["VERSION 옵션", [
-    ["MODIFY { dbtab | *dbtab } VERSION vers.", "dbtab이 아니라 T + vers 내용 이름의 테이블을 처리해요. 줄 내용은 테이블 작업 영역 dbtab(또는 dbtab*)에서 가져와요.", "MODIFY (dbname) FROM @wa. 처럼 동적 테이블 지정"],
-    ["DELETE { dbtab | *dbtab } VERSION vers.", "마찬가지로 T + vers 이름의 테이블을 처리해요. 키 필드 값은 작업 영역 dbtab(또는 dbtab*)에서 가져와요.", "DELETE FROM (dbname) WHERE ..."],
-    ["vers", "최대 네 글자의 c 타입 데이터 오브젝트예요.", ""],
-    ["dbtab", "T로 시작하고 다섯 글자 이하인 DDIC 테이블이나 테이블 뷰여야 해요. 이름 규칙에 안 맞거나 테이블이 없으면 문장은 실행되지 않아요.", ""]
-  ], H9]],
-  n: ["옛 접근 문장 전체(READ TABLE dbtab, LOOP AT dbtab, REFRESH itab FROM, MODIFY·DELETE dbtab VERSION)는 ABAP SQL보다 앞선 것으로 ABAP SQL에 속하지 않아요. 키워드가 인터널 테이블 문장을 닮았어요. 하위 호환용이고 T로 시작하는 5글자 이하 테이블에만 쓸 수 있어요. MODIFY와 DELETE는 ABAP SQL에 같은 키워드가 있어서, VERSION을 쓸 때만 ABAP SQL 문장이 아니에요.", "클래스 안에서는 VERSION을 쓸 수 없어요. ABAP SQL의 다른 옵션은 VERSION과 함께 쓸 수 없어요. 옛 접근 문장은 암묵적 클라이언트 처리가 없어서 테이블의 클라이언트 ID를 직접 지정해야 해요. 애플리케이션 프로그램은 현재 클라이언트의 데이터만 써야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["VERSION 옵션", [
+      ["MODIFY { dbtab | *dbtab } VERSION vers.", "dbtab이 아니라 T + vers 내용 이름의 테이블을 처리해요. 줄 내용은 테이블 작업 영역 dbtab(또는 dbtab*)에서 가져와요.", "MODIFY (dbname) FROM @wa. 처럼 동적 테이블 지정"],
+      ["DELETE { dbtab | *dbtab } VERSION vers.", "마찬가지로 T + vers 이름의 테이블을 처리해요. 키 필드 값은 작업 영역 dbtab(또는 dbtab*)에서 가져와요.", "DELETE FROM (dbname) WHERE ..."],
+      ["vers", "최대 네 글자의 c 타입 데이터 오브젝트예요.", ""],
+      ["dbtab", "T로 시작하고 다섯 글자 이하인 DDIC 테이블이나 테이블 뷰여야 해요. 이름 규칙에 안 맞거나 테이블이 없으면 문장은 실행되지 않아요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "옛 접근 문장 전체(READ TABLE dbtab, LOOP AT dbtab, REFRESH itab FROM, MODIFY·DELETE dbtab VERSION)는 ABAP SQL보다 앞선 것으로 ABAP SQL에 속하지 않아요. 키워드가 인터널 테이블 문장을 닮았어요. 하위 호환용이고 T로 시작하는 5글자 이하 테이블에만 쓸 수 있어요. MODIFY와 DELETE는 ABAP SQL에 같은 키워드가 있어서, VERSION을 쓸 때만 ABAP SQL 문장이 아니에요.",
+    "클래스 안에서는 VERSION을 쓸 수 없어요. ABAP SQL의 다른 옵션은 VERSION과 함께 쓸 수 없어요. 옛 접근 문장은 암묵적 클라이언트 처리가 없어서 테이블의 클라이언트 ID를 직접 지정해야 해요. 애플리케이션 프로그램은 현재 클라이언트의 데이터만 써야 해요."
+  ],
+  src: [
+    "abendb_access_obsolete.htm",
+    "abapdelete_dbtab_obsolete.htm"
+  ]
 },
 "DDIC 외부 뷰 (옛, SAP HANA XSC)": {
   src: ["abenhana_xsc_obsolete.htm", "abensap_hana_access_xsc.htm"],
@@ -28584,96 +28738,143 @@ D.push(
 ["LDB 예제 (구조·선택 include·데이터베이스 프로그램)","abenldb_examples.htm","sql",1,"가상의 LDB TEST_LDB의 구조, 선택 include, 데이터베이스 프로그램 예제를 설명해요. 구조는 LFA1 아래 LFB1, LFC1, BKPF가 있고 노드마다 put_node 서브루틴이 SELECT 후 PUT을 해요.","FORM put_lfa1.\n  SELECT * FROM lfa1 WHERE lifnr IN @slifnr INTO @lfa1.\n    PUT lfa1.\n  ENDSELECT.\nENDFORM.","새 코드에서는 LDB를 만들지 않아요."],
 ["REPORT, DEFINING DATABASE","abapreport_defining.htm","prog",1,"REPORT 문에 붙여 현재 프로그램이 논리적 데이터베이스 ldb의 데이터베이스 프로그램임을 알려요. ldb 이름은 최대 20글자예요. 마스터 프로그램 SAPDBldb가 Logical Database Builder에서 자동으로 생성될 때 이 문장이 들어가요.","REPORT sapdbf1s DEFINING DATABASE f1s.","LDB를 새로 만들지 않으면 필요 없어요."],
 ["SELECTION-SCREEN, ldb_options (FOR NODE, ID)","abapselection-screen_ldb.htm","sel",1,"LDB의 선택 include에서만 쓰는 SELECTION-SCREEN 변형이에요. 표준 선택 화면의 버전(BEGIN OF VERSION ... EXCLUDE ... END OF VERSION), 필드 선택을 위한 노드(FIELD SELECTION), 동적 선택을 위한 노드(DYNAMIC SELECTIONS), 그리고 화면 요소를 노드와 ID에 묶는 옵션 FOR {TABLE|NODE}, ID가 있어요.","SELECTION-SCREEN COMMENT /1(30) text FOR NODE spfli ID c01.\nSELECTION-SCREEN SKIP 1 FOR NODE spfli.","LDB를 새로 만들지 않으면 필요 없어요."],
-["PARAMETERS, ldb_options","abapparameters_ldb.htm","sel",1,"LDB 선택 include의 PARAMETERS에만 붙는 옵션이에요. FOR {TABLE|NODE} node로 매개변수를 노드에 묶고, HELP-REQUEST와 VALUE-REQUEST로 데이터베이스 프로그램의 서브루틴을 연결해 직접 만든 F1, F4 도움말을 보여 주고, AS SEARCH PATTERN으로 LDB에 연결된 검색 도움말을 쓰는 특수 매개변수를 만들어요.","PARAMETERS p_date TYPE sy-datum FOR NODE bkpf HELP-REQUEST VALUE-REQUEST.","LDB를 새로 만들지 않으면 필요 없어요."],
-["SELECT-OPTIONS, ldb_options","abapselect-options_ldb.htm","sel",1,"LDB 선택 include의 SELECT-OPTIONS에만 붙는 HELP-REQUEST, VALUE-REQUEST 옵션이에요. 데이터베이스 프로그램의 서브루틴을 연결해 직접 만든 F1(필드 도움말), F4(입력 도움말)를 보여 줘요. FOR LOW, FOR HIGH로 첫 번째나 두 번째 입력 필드만 정해요.","SELECT-OPTIONS s_carr FOR spfli-carrid VALUE-REQUEST FOR LOW.","LDB를 새로 만들지 않으면 필요 없어요."],
+["PARAMETERS, ldb_options","abapparameters_ldb.htm","sel",1,"LDB 선택 include의 PARAMETERS에만 붙는 옵션이에요. FOR {TABLE|NODE} node로 매개변수를 노드에 묶고, HELP-REQUEST와 VALUE-REQUEST로 데이터베이스 프로그램의 서브루틴을 연결해 직접 만든 F1, F4 도움말을 보여 주고, AS SEARCH PATTERN으로 LDB에 연결된 검색 도움말을 쓰는 특수 매개변수를 만들어요.","PARAMETERS pa_date TYPE sy-datum FOR NODE bkpf HELP-REQUEST VALUE-REQUEST.","LDB를 새로 만들지 않으면 필요 없어요."],
+["SELECT-OPTIONS, ldb_options","abapselect-options_ldb.htm","sel",1,"LDB 선택 include의 SELECT-OPTIONS에만 붙는 HELP-REQUEST, VALUE-REQUEST 옵션이에요. 데이터베이스 프로그램의 서브루틴을 연결해 직접 만든 F1(필드 도움말), F4(입력 도움말)를 보여 줘요. FOR LOW, FOR HIGH로 첫 번째나 두 번째 입력 필드만 정해요.","SELECT-OPTIONS so_carr FOR spfli-carrid VALUE-REQUEST FOR LOW.","LDB를 새로 만들지 않으면 필요 없어요."],
 ["SELECT-OPTIONS, NO DATABASE SELECTION","abapselect-options_no_db_sel.htm","sel",1,"LDB와 연결된 실행 프로그램에서만 쓸 수 있는 SELECT-OPTIONS 옵션이에요. 선택 테이블을 선택 화면 처리 뒤 동적 선택으로 LDB에 넘기지 않아요.","SELECT-OPTIONS s_max FOR sflight-seatsmax NO DATABASE SELECTION.","LDB를 쓰지 않으면 필요 없어요."],
 ["CHECK SELECT-OPTIONS","abapcheck_select-options.htm","flow",1,"LDB와 연결된 실행 프로그램의 GET 이벤트 블록에서 읽은 줄이 현재 노드에 연결된 모든 선택 테이블의 조건을 만족하는지 검사하는 CHECK 변형이에요. 만족하지 않으면 GET 블록을 빠져나가요.","GET sflight.\n  CHECK SELECT-OPTIONS.\n  WRITE / sflight-fldate.","LDB를 쓰지 않으면 필요 없어요. 인터널 테이블이면 WHERE로 거르거나 CHECK 조건식을 써요."]
 );
 
 Object.assign(DETAIL, {
 "논리적 데이터베이스 (LDB) 개요": {
-  src: ["abenldb_abap_statements.htm", "abenldb_interfaces.htm", "abenldb_statements.htm", "abenldb_reporting_statements.htm"],
-  h: H9,
-  p: ["LDB는 외래 키 종속으로 이어진 테이블 가운데 트리 모양으로 계층을 이루는 부분의 데이터를 읽어 줘요. 고전 ABAP에서는 입력, 처리, 출력(IPO) 원칙에 따라 DB 접근을 LDB에 감싸고, LDB가 데이터를 읽어 필요하면 프로그램 안에 보관한 뒤 인터페이스 작업 영역으로 한 줄씩 넘겨요. 선택 화면 통일, 중앙 권한 검사, 중앙 성능 개선 같은 일도 맡아요.",
-    "LDB와 관련된 문장은 LDB를 쓰지 않으면 모두 필요 없어요. 인터페이스 작업 영역은 NODES, 데이터베이스 프로그램은 REPORT DEFINING DATABASE와 PUT, 선택 include는 SELECTION-SCREEN, PARAMETERS, SELECT-OPTIONS의 LDB 전용 옵션이고, 실행 프로그램 쪽은 SELECT-OPTIONS NO DATABASE SELECTION, GET 노드, END-OF-SELECTION, CHECK SELECT-OPTIONS, REJECT, SUBMIT WITH FREE SELECTIONS가 있어요."],
-  g: [["LDB 관련 문장 모음", [
-    ["NODES", "LDB 전용 인터페이스 작업 영역이에요. 데이터베이스 프로그램에서는 넘길 데이터를, 실행 프로그램에서는 받을 데이터를 정하고 선택 화면 생성에도 영향을 줘요. 평평한 구조면 TABLES도 쓸 수 있어요. LDB를 쓰면 TABLES 대신 NODES가 분명해요.", "[[NODES]]"],
-    ["REPORT ... DEFINING DATABASE ldb", "이 프로그램이 LDB의 데이터베이스 프로그램임을 선언해요.", "[[REPORT, DEFINING DATABASE]]"],
-    ["PUT node", "데이터베이스 프로그램이 읽은 데이터를 넘기며 실행 프로그램의 GET 이벤트를 일으켜요.", "[[PUT]]"],
-    ["GET node [LATE]", "실행 프로그램에서 노드 데이터를 처리하는 이벤트 블록이에요.", "[[GET node]]"],
-    ["END-OF-SELECTION", "마지막 보고서 이벤트예요.", "[[END-OF-SELECTION]]"],
-    ["REJECT", "현재 GET 처리를 중단해요.", "[[REJECT]]"],
-    ["CHECK SELECT-OPTIONS", "GET 안에서 선택 테이블 조건을 검사해요.", "[[CHECK SELECT-OPTIONS]]"]
-  ], ["문장", "역할", "사전 항목"]]],
-  n: ["LDB를 새로 만들면 안 돼요. 기존 LDB를 읽는 일이 생기면 LDB_PROCESS를 써요. 수업에서 옛 보고서의 GET, PUT, NODES를 만나면 이 구조를 떠올려요."]
+  lvl: "심화", pre: ["NODES", "PUT", "GET node"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  p: ["LDB는 외래 키 종속으로 이어진 테이블 가운데 트리 모양으로 계층을 이루는 부분의 데이터를 읽어 줘요. 고전 ABAP에서는 입력, 처리, 출력(IPO) 원칙에 따라 DB 접근을 LDB에 감싸고, LDB가 데이터를 읽어 필요하면 프로그램 안에 보관한 뒤 인터페이스 작업 영역으로 한 줄씩 넘겨요. 선택 화면 통일, 중앙 권한 검사, 중앙 성능 개선 같은 일도 맡아요.", "LDB와 관련된 문장은 LDB를 쓰지 않으면 모두 필요 없어요. 인터페이스 작업 영역은 NODES, 데이터베이스 프로그램은 REPORT DEFINING DATABASE와 PUT, 선택 include는 SELECTION-SCREEN, PARAMETERS, SELECT-OPTIONS의 LDB 전용 옵션이고, 실행 프로그램 쪽은 SELECT-OPTIONS NO DATABASE SELECTION, GET 노드, END-OF-SELECTION, CHECK SELECT-OPTIONS, REJECT, SUBMIT WITH FREE SELECTIONS가 있어요."],
+  g: [
+    ["LDB 관련 문장 모음", [
+      ["NODES", "LDB 전용 인터페이스 작업 영역이에요. 데이터베이스 프로그램에서는 넘길 데이터를, 실행 프로그램에서는 받을 데이터를 정하고 선택 화면 생성에도 영향을 줘요. 평평한 구조면 TABLES도 쓸 수 있어요. LDB를 쓰면 TABLES 대신 NODES가 분명해요.", "[[NODES]]"],
+      ["REPORT ... DEFINING DATABASE ldb", "이 프로그램이 LDB의 데이터베이스 프로그램임을 선언해요.", "[[REPORT, DEFINING DATABASE]]"],
+      ["PUT node", "데이터베이스 프로그램이 읽은 데이터를 넘기며 실행 프로그램의 GET 이벤트를 일으켜요.", "[[PUT]]"],
+      ["GET node [LATE]", "실행 프로그램에서 노드 데이터를 처리하는 이벤트 블록이에요.", "[[GET node]]"],
+      ["END-OF-SELECTION", "마지막 보고서 이벤트예요.", "[[END-OF-SELECTION]]"],
+      ["REJECT", "현재 GET 처리를 중단해요.", "[[REJECT]]"]
+    ], ["문장", "역할", "사전 항목"]]
+  ],
+  n: [
+    "LDB를 새로 만들면 안 돼요. 기존 LDB를 읽는 일이 생기면 LDB_PROCESS를 써요. 수업에서 옛 보고서의 GET, PUT, NODES를 만나면 이 구조를 떠올려요.",
+    "나머지 옵션과 주의는 [[논리적 데이터베이스 (LDB) 개요, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenldb_abap_statements.htm",
+    "abenldb_interfaces.htm",
+    "abenldb_statements.htm",
+    "abenldb_reporting_statements.htm"
+  ]
 },
 "LDB 구성 요소 (구조·선택 화면·데이터베이스 프로그램)": {
-  src: ["abenldb_structure.htm", "abenldb_selections.htm", "abenldb_program.htm"],
-  h: H9,
-  g: [["구조 (트리)", [
-    ["규칙", "최상위에 노드가 정확히 하나(루트)이고 각 노드는 가지를 여러 개 가질 수 있지만 선행 노드는 정확히 하나예요. 노드 수 상한은 300개예요.", ""],
-    ["노드 타입 T", "DDIC에 정의된 DB 테이블이고 노드 이름이 테이블 이름과 같아야 해요.", ""],
-    ["노드 타입 S", "ABAP Dictionary의 데이터 타입이에요. 노드 이름이 타입 이름과 달라도 되고 깊은 타입도 노드가 될 수 있어요.", ""],
-    ["노드 타입 C", "타입 그룹(type pool)의 데이터 타입이에요. 타입 그룹의 타입은 더 이상 쓰지 않아요.", ""],
-    ["실행 시", "프로그램의 GET 문에 대응하는 이벤트 블록이 구조의 계층 순서로 처리돼요. 프로그램에 모든 노드의 GET이 없으면 루트에서 GET으로 지정한 노드까지 경로의 모든 노드가 처리돼요. LDB_PROCESS로 부르면 읽는 깊이를 인터페이스 매개변수로 정해요.", ""]
-  ], H9], ["선택 include (표준 선택 화면)", [
-    ["이름과 내용", "DBldbSEL(ldb는 LDB 이름)이에요. PARAMETERS, SELECT-OPTIONS, SELECTION-SCREEN으로 정의하고 VALUE-REQUEST, HELP-REQUEST 옵션도 쓸 수 있어요. 데이터베이스 프로그램에 INCLUDE로 직접 포함하면 안 되고 생성할 때 자동 포함돼요.", ""],
-    ["화면 구성", "프로그램 전용 선택은 LDB 선택 뒤에 표시돼요. 프로그램에서 해당 테이블의 인터페이스 작업 영역을 NODES나 TABLES로 선언한 선택 조건과 매개변수만 나타나요. 실행 프로그램의 표준 선택 화면(dynpro 1000)의 일부이고 표준 배치(선언 순서, 줄마다 하나)를 SELECTION-SCREEN으로 고칠 수 있어요.", ""],
-    ["선택 화면 버전", "dynpro 번호가 1000보다 작은 버전을 선택 include에 정의하고 프로그램 속성에 지정해서 일부 입력 필드를 숨겨요. SELECTION-SCREEN BEGIN|END OF VERSION으로 정의하고 입력 도움말 키로 연결된 LDB의 버전 목록을 볼 수 있어요.", ""]
-  ], H9], ["데이터베이스 프로그램 SAPDBldb의 서브루틴", [
-    ["ldb_process_init", "LDB_PROCESS로 여러 번 부를 준비를 하려고 처리 전에 한 번 불러요. LDB를 연달아 두 번 이상 부르려면 있어야 하고 subrc를 0으로 해야 해요. 아니면 LDB_PROCESS가 클래스 기반 아닌 예외 LDB_NOT_REENTRANT를 일으켜요.", ""],
-    ["init", "선택 화면 처리 전에 한 번 불려요.", ""],
-    ["pbo", "선택 화면을 보내기 전마다 불려요. 실행 프로그램에 연결됐을 때만 불리고 LDB_PROCESS로 부를 때는 안 불려요.", ""],
-    ["pai", "선택 화면에서 사용자 동작이 있을 때마다 불려요(연결 시에만). 인터페이스 매개변수 fname에 선택 조건이나 매개변수 이름이, mark에 선택 방식이 들어와요. mark가 공백이면 단일 값이나 구간 입력이고 * 이면 다중 선택 화면에도 입력한 거예요.", ""],
-    ["ldb_process_check_selections", "LDB_PROCESS로 선택 화면 처리 없이 부를 때 pai 대신 불려요. 선택 화면 매개변수와 선택 테이블이 인터페이스 매개변수로 채워진 뒤 선택을 검사해요. subrc가 0이 아니면 LDB_PROCESS가 예외 LDB_SELECTIONS_NOT_ACCEPTED를 일으켜요(메시지 정보는 SYMSG 형식).", ""],
-    ["put_node, before_event, after_event, 권한 검사", "노드마다 put_node가 데이터를 읽고 PUT해요. before_event는 START-OF-SELECTION 전에, after_event는 END-OF-SELECTION 뒤에 불려요. 권한 검사용 authority_check 서브루틴도 둘 수 있어요(예제 코드의 제안 목록을 바탕으로 한 설명이에요).", ""]
-  ], H9]],
-  n: ["LDB를 만들 때는 구조, 선택, 데이터베이스 프로그램 순서로 정의해요. 앞에서 정의한 것으로 뒤 요소의 제안 코드가 만들어져요."],
-  chk: ["put_node, before_event, after_event, authority_check 서브루틴의 정확한 호출 시점은 예제 코드의 주석과 실행 순서 설명을 바탕으로 정리했어요. 서버에서 LDB F1S의 데이터베이스 프로그램을 열어 확인하면 좋아요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["구조 (트리)", [
+      ["규칙", "최상위에 노드가 정확히 하나(루트)이고 각 노드는 가지를 여러 개 가질 수 있지만 선행 노드는 정확히 하나예요. 노드 수 상한은 300개예요.", ""],
+      ["노드 타입 T", "DDIC에 정의된 DB 테이블이고 노드 이름이 테이블 이름과 같아야 해요.", ""],
+      ["노드 타입 S", "ABAP Dictionary의 데이터 타입이에요. 노드 이름이 타입 이름과 달라도 되고 깊은 타입도 노드가 될 수 있어요.", ""],
+      ["노드 타입 C", "타입 그룹(type pool)의 데이터 타입이에요. 타입 그룹의 타입은 더 이상 쓰지 않아요.", ""],
+      ["실행 시", "프로그램의 GET 문에 대응하는 이벤트 블록이 구조의 계층 순서로 처리돼요. 프로그램에 모든 노드의 GET이 없으면 루트에서 GET으로 지정한 노드까지 경로의 모든 노드가 처리돼요. LDB_PROCESS로 부르면 읽는 깊이를 인터페이스 매개변수로 정해요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["선택 include (표준 선택 화면)", [
+      ["이름과 내용", "DBldbSEL(ldb는 LDB 이름)이에요. PARAMETERS, SELECT-OPTIONS, SELECTION-SCREEN으로 정의하고 VALUE-REQUEST, HELP-REQUEST 옵션도 쓸 수 있어요. 데이터베이스 프로그램에 INCLUDE로 직접 포함하면 안 되고 생성할 때 자동 포함돼요.", ""],
+      ["화면 구성", "프로그램 전용 선택은 LDB 선택 뒤에 표시돼요. 프로그램에서 해당 테이블의 인터페이스 작업 영역을 NODES나 TABLES로 선언한 선택 조건과 매개변수만 나타나요. 실행 프로그램의 표준 선택 화면(dynpro 1000)의 일부이고 표준 배치(선언 순서, 줄마다 하나)를 SELECTION-SCREEN으로 고칠 수 있어요.", ""],
+      ["선택 화면 버전", "dynpro 번호가 1000보다 작은 버전을 선택 include에 정의하고 프로그램 속성에 지정해서 일부 입력 필드를 숨겨요. SELECTION-SCREEN BEGIN|END OF VERSION으로 정의하고 입력 도움말 키로 연결된 LDB의 버전 목록을 볼 수 있어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["데이터베이스 프로그램 SAPDBldb의 서브루틴", [
+      ["ldb_process_init", "LDB_PROCESS로 여러 번 부를 준비를 하려고 처리 전에 한 번 불러요. LDB를 연달아 두 번 이상 부르려면 있어야 하고 subrc를 0으로 해야 해요. 아니면 LDB_PROCESS가 클래스 기반 아닌 예외 LDB_NOT_REENTRANT를 일으켜요.", ""],
+      ["init", "선택 화면 처리 전에 한 번 불려요.", ""],
+      ["pbo", "선택 화면을 보내기 전마다 불려요. 실행 프로그램에 연결됐을 때만 불리고 LDB_PROCESS로 부를 때는 안 불려요.", ""],
+      ["pai", "선택 화면에서 사용자 동작이 있을 때마다 불려요(연결 시에만). 인터페이스 매개변수 fname에 선택 조건이나 매개변수 이름이, mark에 선택 방식이 들어와요. mark가 공백이면 단일 값이나 구간 입력이고 * 이면 다중 선택 화면에도 입력한 거예요.", ""],
+      ["ldb_process_check_selections", "LDB_PROCESS로 선택 화면 처리 없이 부를 때 pai 대신 불려요. 선택 화면 매개변수와 선택 테이블이 인터페이스 매개변수로 채워진 뒤 선택을 검사해요. subrc가 0이 아니면 LDB_PROCESS가 예외 LDB_SELECTIONS_NOT_ACCEPTED를 일으켜요(메시지 정보는 SYMSG 형식).", ""],
+      ["put_node, before_event, after_event, 권한 검사", "노드마다 put_node가 데이터를 읽고 PUT해요. before_event는 START-OF-SELECTION 전에, after_event는 END-OF-SELECTION 뒤에 불려요. 권한 검사용 authority_check 서브루틴도 둘 수 있어요(예제 코드의 제안 목록을 바탕으로 한 설명이에요).", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "LDB를 만들 때는 구조, 선택, 데이터베이스 프로그램 순서로 정의해요. 앞에서 정의한 것으로 뒤 요소의 제안 코드가 만들어져요."
+  ],
+  chk: [
+    "put_node, before_event, after_event, authority_check 서브루틴의 정확한 호출 시점은 예제 코드의 주석과 실행 순서 설명을 바탕으로 정리했어요. 서버에서 LDB F1S의 데이터베이스 프로그램을 열어 확인하면 좋아요."
+  ],
+  src: [
+    "abenldb_structure.htm",
+    "abenldb_selections.htm",
+    "abenldb_program.htm"
+  ]
 },
 "LDB 부가 요소 (검색 도움말·동적 선택·필드 선택·선택 뷰)": {
-  src: ["abenldb_search_help.htm", "abenldb_free_selections.htm", "abenldb_field_selections.htm", "abenldb_selection_views.htm"],
-  h: H9,
-  g: [["부가 요소", [
-    ["검색 도움말 연결", "선택 include에 AS SEARCH PATTERN 매개변수를 선언하면 선택 화면에 Selection by Search Help 상자(검색 도움말 ID, 검색 문자열)가 나타나요. 런타임이 입력을 해석해 값 목록을 읽어 내부 테이블 ldb_sp에 담아 루트 노드의 put_node 대신 서브루틴 put_ldb_sp를 불러요. get_events, sp_fields, sp_tables, sp_events로 읽기 방식을 바꿀 수 있어요.", ""],
-    ["동적 선택 (free selections)", "SELECTION-SCREEN DYNAMIC SELECTIONS FOR NODE node로 켜요. 사용자가 노드의 필드에 추가 조건을 넣고, 데이터베이스 프로그램에서는 암묵적으로 선언된 dyn_sel(RSDS 타입 풀의 rsds_type 참조)을 동적 WHERE에 써요. dyn_sel은 깊은 구조로 clauses(노드 이름 tablename과 where_tab), texpr(내부 역폴란드 표기 형식)을 가져요. 실행 프로그램에서는 못 써요.", ""],
-    ["필드 선택", "SELECTION-SCREEN FIELD SELECTION FOR NODE|TABLE node로 켜요. put_node의 SELECT 목록에 * 대신 필요한 열만 써서 전달량을 줄여요. 읽을 열은 실행 프로그램의 GET 문 FIELD 옵션이나 LDB_PROCESS의 FIELD_SELECTION 매개변수로 정해요. select_fields(RSFS 타입 풀의 rsfs_fields)는 tablename과 fields를 가진 깊은 테이블로 동적 열 지정에 바로 쓸 수 있어요.", ""],
-    ["선택 뷰 (selection views)", "여러 테이블의 필드 모음이에요. 동적 선택을 만들 때 쓰고 Logical Database Builder의 Extras > Selection Views에서 편집해요. 키 세 글자 SAP(제공), CUS(고객 정의)로 구별해요. LDB에 쓸 때는 이름이 STANDARD여야 하고 LDB에 할당해요. 고객 정의 뷰가 있으면 그것을, 아니면 제공 뷰를 써요. STANDARD가 없으면 LDB 모든 테이블의 모든 필드로 동적 선택을 만들어요. 기능 그룹(두 글자 ID와 텍스트)과 테이블·노드 이름으로 구성돼요.", ""]
-  ], ["요소", "설명", "비고"]]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["부가 요소", [
+      ["검색 도움말 연결", "선택 include에 AS SEARCH PATTERN 매개변수를 선언하면 선택 화면에 Selection by Search Help 상자(검색 도움말 ID, 검색 문자열)가 나타나요. 런타임이 입력을 해석해 값 목록을 읽어 내부 테이블 ldb_sp에 담아 루트 노드의 put_node 대신 서브루틴 put_ldb_sp를 불러요. get_events, sp_fields, sp_tables, sp_events로 읽기 방식을 바꿀 수 있어요.", ""],
+      ["동적 선택 (free selections)", "SELECTION-SCREEN DYNAMIC SELECTIONS FOR NODE node로 켜요. 사용자가 노드의 필드에 추가 조건을 넣고, 데이터베이스 프로그램에서는 암묵적으로 선언된 dyn_sel(RSDS 타입 풀의 rsds_type 참조)을 동적 WHERE에 써요. dyn_sel은 깊은 구조로 clauses(노드 이름 tablename과 where_tab), texpr(내부 역폴란드 표기 형식)을 가져요. 실행 프로그램에서는 못 써요.", ""],
+      ["필드 선택", "SELECTION-SCREEN FIELD SELECTION FOR NODE|TABLE node로 켜요. put_node의 SELECT 목록에 * 대신 필요한 열만 써서 전달량을 줄여요. 읽을 열은 실행 프로그램의 GET 문 FIELD 옵션이나 LDB_PROCESS의 FIELD_SELECTION 매개변수로 정해요. select_fields(RSFS 타입 풀의 rsfs_fields)는 tablename과 fields를 가진 깊은 테이블로 동적 열 지정에 바로 쓸 수 있어요.", ""],
+      ["선택 뷰 (selection views)", "여러 테이블의 필드 모음이에요. 동적 선택을 만들 때 쓰고 Logical Database Builder의 Extras > Selection Views에서 편집해요. 키 세 글자 SAP(제공), CUS(고객 정의)로 구별해요. LDB에 쓸 때는 이름이 STANDARD여야 하고 LDB에 할당해요. 고객 정의 뷰가 있으면 그것을, 아니면 제공 뷰를 써요. STANDARD가 없으면 LDB 모든 테이블의 모든 필드로 동적 선택을 만들어요. 기능 그룹(두 글자 ID와 텍스트)과 테이블·노드 이름으로 구성돼요.", ""]
+    ], ["요소", "설명", "비고"]]
+  ],
+  src: [
+    "abenldb_search_help.htm",
+    "abenldb_free_selections.htm",
+    "abenldb_field_selections.htm",
+    "abenldb_selection_views.htm"
+  ]
 },
 "LDB 사용 (실행 프로그램 연결, LDB_PROCESS)": {
-  src: ["abenldb_usage_executable.htm", "abenldb_usage_function.htm"],
-  h: H9,
-  g: [["실행 프로그램에 연결했을 때 호출 순서", [
-    ["1. 선택 화면 전 초기화", "서브루틴 init(한 번), 이벤트 INITIALIZATION(한 번)", ""],
-    ["2. 선택 화면 PBO", "서브루틴 pbo, 이벤트 AT SELECTION-SCREEN OUTPUT(화면을 보낼 때마다)", ""],
-    ["3. F4, F1 도움말 (선택)", "LDB 선택은 서브루틴 ...val, ...hlp, 프로그램 전용 선택은 AT SELECTION-SCREEN ON VALUE-REQUEST|HELP-REQUEST FOR ...", ""],
-    ["4. PAI 입력 검사", "서브루틴 pai USING fname mark, 이벤트 AT SELECTION-SCREEN ON ... 와 AT SELECTION-SCREEN. fname이 *이고 mark가 ANY인 조합으로 모든 입력을 한 번에 검사할 수 있어요. 권한 검사도 여기서 해요.", ""],
-    ["5. 읽기 전", "서브루틴 before_event(START-OF-SELECTION), 이벤트 START-OF-SELECTION", ""],
-    ["6. 읽기와 처리", "서브루틴 put_node가 읽고 PUT, 이벤트 GET table [LATE]에서 인터페이스 작업 영역을 처리", ""],
-    ["7. 읽은 뒤", "서브루틴 after_event(END-OF-SELECTION), 이벤트 END-OF-SELECTION", ""],
-    ["8. 목록 표시", "클래식 목록에 썼다면 목록 프로세서로 넘어가 표시해요.", ""]
-  ], ["단계", "호출되는 것", "비고"]], ["LDB_PROCESS 호출", [
-    ["순서", "ldb_process_init → init → ldb_process_check_selections → put_node. 선택 화면 서브루틴은 안 불리고 보고서 이벤트도 일어나지 않아요. LDB의 PUT이 함수 모듈 안에서 콜백 루틴 호출을 일으켜요.", ""],
-    ["제약", "수정하지 않은 LDB는 같은 LDB를 연속으로 두 번 부를 수 없고, 서브루틴 pai가 안 불려서 거기 프로그램된 검사가 실행되지 않아요. ldb_process_init과 ldb_process_check_selections를 넣어 피해요.", ""],
-    ["입력 매개변수", "LDBNAME(LDB 이름), VARIANT(선택 화면 변형. SUBMIT WITH SELECTION-TABLE과 같은 방식), EXPRESSIONS(동적 선택 노드에 넘길 추가 선택, rsds_texpr 타입), FIELD_SELECTION(필드 선택 노드의 읽을 필드 목록, rsfs_fields)", ""],
-    ["테이블 매개변수", "CALLBACK(노드와 이벤트에 콜백 루틴 대응), SELECTIONS(RSPARAMS 구조. 선택 화면 입력값). SELECTIONS와 EXPRESSIONS의 값이 VARIANT 값을 덮어써요.", ""],
-    ["CALLBACK 줄(LDBCB)", "LDBNODE(노드), GET, GET_LATE(콜백 호출 시점 플래그 X/공백, 노드마다 둘 중 하나는 X), CB_PROG(루틴이 있는 프로그램), CB_FORM(루틴 이름)", ""],
-    ["콜백 루틴", "FORM subr USING node TYPE ldbcb-ldbnode wa [TYPE t] evt check. node는 노드 이름, wa는 읽은 데이터 영역(노드가 하나면 TYPE으로 DDIC 타입을 참조해 컴포넌트를 바로 쓸 수 있고, 여러 개면 필드 심볼로 컴포넌트별 대입), evt는 G(GET) 또는 L(GET LATE), check는 호출 때 X이고 루틴을 나갈 때 비어 있으면 그 아래 서브트리를 처리하지 않아요(evt가 G일 때만). GET은 노드 데이터를 읽은 직후 하위 서브트리 처리 전에, GET LATE는 하위 서브트리 처리 후에 호출돼요.", ""],
-    ["예외", "LDB_ALREADY_RUNNING(현재 호출이 끝나기 전에 다시 호출), LDB_NOT_REENTRANT(ldb_process_init 없이 연달아 호출), LDB_SELECTIONS_NOT_ACCEPTED(ldb_process_check_selections에서 메시지로 일으킴, sy-msg... 필드에 정보). 나머지는 함수 모듈 문서에 있어요.", ""]
-  ], ["항목", "설명", "비고"]]],
-  n: ["연결된 실행 프로그램에서는 LDB 구조와 선택 화면, PUT 문, 프로그램의 GET 문이 읽는 깊이와 호출 순서를 정해요. 실행 프로그램의 NODES, TABLES 문이 선택 화면에 보일 입력 필드를 정하고 데이터를 주고받을 인터페이스 작업 영역이에요. 실제 DB 접근은 보통 put_node 서브루틴의 ABAP SQL이에요. 데이터 선택과 처리가 분리돼요.", "권한 검사(AUTHORITY-CHECK)는 pai와 authority_check... 서브루틴이나 AT SELECTION-SCREEN, GET 이벤트 블록에서 하는 것이 좋아요. 위치는 LDB의 구조(예: 회사 코드를 읽을 때만 검사)와 성능(SELECT 루프 안 반복 검사 피하기)에 따라 정해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["실행 프로그램에 연결했을 때 호출 순서", [
+      ["1. 선택 화면 전 초기화", "서브루틴 init(한 번), 이벤트 INITIALIZATION(한 번)", ""],
+      ["2. 선택 화면 PBO", "서브루틴 pbo, 이벤트 AT SELECTION-SCREEN OUTPUT(화면을 보낼 때마다)", ""],
+      ["3. F4, F1 도움말 (선택)", "LDB 선택은 서브루틴 ...val, ...hlp, 프로그램 전용 선택은 AT SELECTION-SCREEN ON VALUE-REQUEST|HELP-REQUEST FOR ...", ""],
+      ["4. PAI 입력 검사", "서브루틴 pai USING fname mark, 이벤트 AT SELECTION-SCREEN ON ... 와 AT SELECTION-SCREEN. fname이 *이고 mark가 ANY인 조합으로 모든 입력을 한 번에 검사할 수 있어요. 권한 검사도 여기서 해요.", ""],
+      ["5. 읽기 전", "서브루틴 before_event(START-OF-SELECTION), 이벤트 START-OF-SELECTION", ""],
+      ["6. 읽기와 처리", "서브루틴 put_node가 읽고 PUT, 이벤트 GET table [LATE]에서 인터페이스 작업 영역을 처리", ""]
+    ], ["단계", "호출되는 것", "비고"]],
+    ["LDB_PROCESS 호출", [
+      ["순서", "ldb_process_init → init → ldb_process_check_selections → put_node. 선택 화면 서브루틴은 안 불리고 보고서 이벤트도 일어나지 않아요. LDB의 PUT이 함수 모듈 안에서 콜백 루틴 호출을 일으켜요.", ""],
+      ["제약", "수정하지 않은 LDB는 같은 LDB를 연속으로 두 번 부를 수 없고, 서브루틴 pai가 안 불려서 거기 프로그램된 검사가 실행되지 않아요. ldb_process_init과 ldb_process_check_selections를 넣어 피해요.", ""],
+      ["입력 매개변수", "LDBNAME(LDB 이름), VARIANT(선택 화면 변형. SUBMIT WITH SELECTION-TABLE과 같은 방식), EXPRESSIONS(동적 선택 노드에 넘길 추가 선택, rsds_texpr 타입), FIELD_SELECTION(필드 선택 노드의 읽을 필드 목록, rsfs_fields)", ""],
+      ["테이블 매개변수", "CALLBACK(노드와 이벤트에 콜백 루틴 대응), SELECTIONS(RSPARAMS 구조. 선택 화면 입력값). SELECTIONS와 EXPRESSIONS의 값이 VARIANT 값을 덮어써요.", ""],
+      ["CALLBACK 줄(LDBCB)", "LDBNODE(노드), GET, GET_LATE(콜백 호출 시점 플래그 X/공백, 노드마다 둘 중 하나는 X), CB_PROG(루틴이 있는 프로그램), CB_FORM(루틴 이름)", ""],
+      ["콜백 루틴", "FORM subr USING node TYPE ldbcb-ldbnode wa [TYPE t] evt check. node는 노드 이름, wa는 읽은 데이터 영역(노드가 하나면 TYPE으로 DDIC 타입을 참조해 컴포넌트를 바로 쓸 수 있고, 여러 개면 필드 심볼로 컴포넌트별 대입), evt는 G(GET) 또는 L(GET LATE), check는 호출 때 X이고 루틴을 나갈 때 비어 있으면 그 아래 서브트리를 처리하지 않아요(evt가 G일 때만). GET은 노드 데이터를 읽은 직후 하위 서브트리 처리 전에, GET LATE는 하위 서브트리 처리 후에 호출돼요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ],
+  n: [
+    "연결된 실행 프로그램에서는 LDB 구조와 선택 화면, PUT 문, 프로그램의 GET 문이 읽는 깊이와 호출 순서를 정해요. 실행 프로그램의 NODES, TABLES 문이 선택 화면에 보일 입력 필드를 정하고 데이터를 주고받을 인터페이스 작업 영역이에요. 실제 DB 접근은 보통 put_node 서브루틴의 ABAP SQL이에요. 데이터 선택과 처리가 분리돼요.",
+    "권한 검사(AUTHORITY-CHECK)는 pai와 authority_check... 서브루틴이나 AT SELECTION-SCREEN, GET 이벤트 블록에서 하는 것이 좋아요. 위치는 LDB의 구조(예: 회사 코드를 읽을 때만 검사)와 성능(SELECT 루프 안 반복 검사 피하기)에 따라 정해요.",
+    "나머지 옵션과 주의는 [[LDB 사용 (실행 프로그램 연결, LDB_PROCESS), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenldb_usage_executable.htm",
+    "abenldb_usage_function.htm"
+  ]
 },
 "LDB 예제 (구조·선택 include·데이터베이스 프로그램)": {
-  src: ["abenldb_example.htm", "abenldb_selections_example.htm", "abenldb_program_example.htm"],
-  h: H9,
-  g: [["TEST_LDB 예제 구성", [
-    ["구조", "LFA1(루트) 아래에 LFB1, LFC1, BKPF 가지가 있어요(원문 예제의 그림은 LFB1 아래 LFC1도 보여 줘요).", ""],
-    ["선택 include DBTEST_LDBSEL", "SELECT-OPTIONS slifnr FOR lfa1-lifnr, sbukrs FOR lfb1-bukrs, sgjahr FOR lfc1-gjahr, sbelnr FOR bkpf-belnr 로 시작해요. 제안 코드는 ? 이름을 바꾸고 별표 주석을 풀어서 완성하고, 동적 선택은 SELECTION-SCREEN DYNAMIC SELECTIONS FOR TABLE|NODE, 필드 선택은 FIELD SELECTION FOR ...를 더하고, 매개변수에 FOR NODE bkpf로 노드를 묶어요.", ""],
-    ["데이터베이스 프로그램", "마스터 프로그램 SAPDBTEST_LDB는 TOP include(PROGRAM ... DEFINING DATABASE, TABLES), 시스템 루틴 include, 사용자 include를 포함해요. 노드마다 put_node 서브루틴이 SELECT 결과 한 줄마다 PUT을 하고, authority_check_노드 서브루틴 틀과 before_event, after_event, ldb_process_init 틀도 제안돼요.", ""],
-    ["init, pbo, pai", "선택 화면 초기화는 init, pbo에서 하고 pai에서 사용자 입력의 권한과 타당성을 검사해서 잘못되면 오류 대화를 띄우고 필드를 다시 초기화할 수 있어요.", ""]
-  ], ["요소", "설명", "비고"]]],
-  chk: ["원문 예제 구조도의 정확한 모양(LFB1의 하위에 LFC1이 있는지)은 텍스트 변환본에서 확인하기 어려웠어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["TEST_LDB 예제 구성", [
+      ["구조", "LFA1(루트) 아래에 LFB1, LFC1, BKPF 가지가 있어요(원문 예제의 그림은 LFB1 아래 LFC1도 보여 줘요).", ""],
+      ["선택 include DBTEST_LDBSEL", "SELECT-OPTIONS slifnr FOR lfa1-lifnr, sbukrs FOR lfb1-bukrs, sgjahr FOR lfc1-gjahr, sbelnr FOR bkpf-belnr 로 시작해요. 제안 코드는 ? 이름을 바꾸고 별표 주석을 풀어서 완성하고, 동적 선택은 SELECTION-SCREEN DYNAMIC SELECTIONS FOR TABLE|NODE, 필드 선택은 FIELD SELECTION FOR ...를 더하고, 매개변수에 FOR NODE bkpf로 노드를 묶어요.", ""],
+      ["데이터베이스 프로그램", "마스터 프로그램 SAPDBTEST_LDB는 TOP include(PROGRAM ... DEFINING DATABASE, TABLES), 시스템 루틴 include, 사용자 include를 포함해요. 노드마다 put_node 서브루틴이 SELECT 결과 한 줄마다 PUT을 하고, authority_check_노드 서브루틴 틀과 before_event, after_event, ldb_process_init 틀도 제안돼요.", ""],
+      ["init, pbo, pai", "선택 화면 초기화는 init, pbo에서 하고 pai에서 사용자 입력의 권한과 타당성을 검사해서 잘못되면 오류 대화를 띄우고 필드를 다시 초기화할 수 있어요.", ""]
+    ], ["요소", "설명", "비고"]]
+  ],
+  chk: [
+    "원문 예제 구조도의 정확한 모양(LFB1의 하위에 LFC1이 있는지)은 텍스트 변환본에서 확인하기 어려웠어요."
+  ],
+  src: [
+    "abenldb_example.htm",
+    "abenldb_selections_example.htm",
+    "abenldb_program_example.htm"
+  ]
 },
 "REPORT, DEFINING DATABASE": {
   src: [],
@@ -28683,44 +28884,70 @@ Object.assign(DETAIL, {
   ], H9]]
 },
 "SELECTION-SCREEN, ldb_options (FOR NODE, ID)": {
-  src: ["abapselection-screen_ldb_additions.htm"],
-  h: H9,
-  g: [["LDB 선택 include 전용 SELECTION-SCREEN 변형", [
-    ["BEGIN OF VERSION vers text. ... EXCLUDE ... END OF VERSION vers.", "선택 화면 버전을 정의해요. EXCLUDE로 PARAMETERS, SELECT-OPTIONS, RADIOBUTTON GROUPS, BLOCKS, IDS를 버전에서 빼요.", "[[SELECTION-SCREEN, VERSION]]"],
-    ["FIELD SELECTION FOR {NODE|TABLE} node [ID id]", "노드를 필드 선택 대상으로 정해요.", "[[SELECTION-SCREEN FIELD SELECTION]]"],
-    ["DYNAMIC SELECTIONS FOR {NODE|TABLE} node [ID id]", "노드를 동적 선택 대상으로 정해요.", "[[SELECTION-SCREEN DYNAMIC SELECTIONS]]"],
-    ["... FOR {TABLE|NODE} node", "선택 include에서 SELECTION-SCREEN으로 만든 화면 요소를 구조의 노드에 묶어요. 노드 타입이 T이면 TABLE도 써요. 실행 프로그램의 표준 선택 화면은 그 노드나 그 아래 노드의 인터페이스 작업 영역(NODES, TABLES)이 선언된 요소만 보여요. LDB_PROCESS는 노드가 요청돼야 보여요. POSITION, PUSHBUTTON, SKIP, TAB, ULINE에는 필수이고 COMMENT는 노드를 묶거나 FOR FIELD를 써요. BEGIN|END OF LINE, BEGIN|END OF BLOCK, BEGIN|END OF TABBED BLOCK, INCLUDE로 복사할 때는 쓰면 안 돼요.", ""],
-    ["... ID id", "화면 요소에 최대 세 글자 ID를 붙여요(직접 지정). SELECTION-SCREEN EXCLUDE로 버전에서 요소를 뺄 때 써요. COMMENT, DYNAMIC SELECTIONS, FIELD SELECTION, FUNCTION KEY, INCLUDE, PUSHBUTTON, SKIP, TAB, ULINE과 같이 쓸 수 있어요. BEGIN OF BLOCK 등 블록은 이름으로 구별하므로 ID를 못 붙여요.", ""]
-  ], H9]],
-  n: ["블록이나 줄 안의 요소가 하나도 화면에 안 만들어지면 블록이나 줄 전체가 만들어지지 않아요."]
+  lvl: "심화", pre: ["SELECTION-SCREEN, VERSION", "SELECTION-SCREEN FIELD SELECTION", "SELECTION-SCREEN DYNAMIC SELECTIONS"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["LDB 선택 include 전용 SELECTION-SCREEN 변형", [
+      ["BEGIN OF VERSION vers text. ... EXCLUDE ... END OF VERSION vers.", "선택 화면 버전을 정의해요. EXCLUDE로 PARAMETERS, SELECT-OPTIONS, RADIOBUTTON GROUPS, BLOCKS, IDS를 버전에서 빼요.", "[[SELECTION-SCREEN, VERSION]]"],
+      ["FIELD SELECTION FOR {NODE|TABLE} node [ID id]", "노드를 필드 선택 대상으로 정해요.", "[[SELECTION-SCREEN FIELD SELECTION]]"],
+      ["DYNAMIC SELECTIONS FOR {NODE|TABLE} node [ID id]", "노드를 동적 선택 대상으로 정해요.", "[[SELECTION-SCREEN DYNAMIC SELECTIONS]]"],
+      ["... FOR {TABLE|NODE} node", "선택 include에서 SELECTION-SCREEN으로 만든 화면 요소를 구조의 노드에 묶어요. 노드 타입이 T이면 TABLE도 써요. 실행 프로그램의 표준 선택 화면은 그 노드나 그 아래 노드의 인터페이스 작업 영역(NODES, TABLES)이 선언된 요소만 보여요. LDB_PROCESS는 노드가 요청돼야 보여요. POSITION, PUSHBUTTON, SKIP, TAB, ULINE에는 필수이고 COMMENT는 노드를 묶거나 FOR FIELD를 써요. BEGIN|END OF LINE, BEGIN|END OF BLOCK, BEGIN|END OF TABBED BLOCK, INCLUDE로 복사할 때는 쓰면 안 돼요.", ""],
+      ["... ID id", "화면 요소에 최대 세 글자 ID를 붙여요(직접 지정). SELECTION-SCREEN EXCLUDE로 버전에서 요소를 뺄 때 써요. COMMENT, DYNAMIC SELECTIONS, FIELD SELECTION, FUNCTION KEY, INCLUDE, PUSHBUTTON, SKIP, TAB, ULINE과 같이 쓸 수 있어요. BEGIN OF BLOCK 등 블록은 이름으로 구별하므로 ID를 못 붙여요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "블록이나 줄 안의 요소가 하나도 화면에 안 만들어지면 블록이나 줄 전체가 만들어지지 않아요."
+  ],
+  src: [
+    "abapselection-screen_ldb_additions.htm"
+  ]
 },
 "PARAMETERS, ldb_options": {
-  src: [],
-  h: H9,
-  g: [["LDB 선택 include의 PARAMETERS 옵션", [
-    ["FOR {TABLE|NODE} node", "매개변수를 노드에 묶어요(필수). 노드 타입 T면 TABLE도 써요. 실행 프로그램에서 그 노드나 아래 노드의 인터페이스 작업 영역이 NODES나 TABLES로 선언돼야 입력 필드가 만들어지고, LDB_PROCESS는 노드를 요청해야 해요.", ""],
-    ["HELP-REQUEST", "사용자가 F1 필드 도움말을 고르면 데이터베이스 프로그램의 서브루틴 para_hlp(para는 매개변수 이름)가 불려요. 서브루틴이 없으면 무시돼요. DDIC 타입을 참조해도 그 필드 도움말은 안 나와요. 서브루틴에서 HELP_OBJECT_SHOW 같은 함수 모듈로 도움말을 보여 줘요. 이때 다른 선택 화면 이벤트는 일어나지 않고 선택 화면과 프로그램 사이의 자동 값 전달도 없어요.", ""],
-    ["VALUE-REQUEST", "사용자가 F4 입력 도움말을 고르면 서브루틴 para_val이 불려요. 입력 필드에 입력 도움말 키가 표시돼요.", ""],
-    ["AS SEARCH PATTERN", "LDB에 연결된 검색 도움말을 평가하는 특수 매개변수를 만들어요(Selection by Search Help).", ""]
-  ], H9]],
-  chk: ["VALUE-REQUEST 설명의 뒷부분(서브루틴이 없을 때 동작 등)은 원문이 중간에 끊겨 SELECT-OPTIONS의 같은 옵션과 같다고 보고 정리했어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["LDB 선택 include의 PARAMETERS 옵션", [
+      ["FOR {TABLE|NODE} node", "매개변수를 노드에 묶어요(필수). 노드 타입 T면 TABLE도 써요. 실행 프로그램에서 그 노드나 아래 노드의 인터페이스 작업 영역이 NODES나 TABLES로 선언돼야 입력 필드가 만들어지고, LDB_PROCESS는 노드를 요청해야 해요.", ""],
+      ["HELP-REQUEST", "사용자가 F1 필드 도움말을 고르면 데이터베이스 프로그램의 서브루틴 para_hlp(para는 매개변수 이름)가 불려요. 서브루틴이 없으면 무시돼요. DDIC 타입을 참조해도 그 필드 도움말은 안 나와요. 서브루틴에서 HELP_OBJECT_SHOW 같은 함수 모듈로 도움말을 보여 줘요. 이때 다른 선택 화면 이벤트는 일어나지 않고 선택 화면과 프로그램 사이의 자동 값 전달도 없어요.", ""],
+      ["VALUE-REQUEST", "사용자가 F4 입력 도움말을 고르면 서브루틴 para_val이 불려요. 입력 필드에 입력 도움말 키가 표시돼요.", ""],
+      ["AS SEARCH PATTERN", "LDB에 연결된 검색 도움말을 평가하는 특수 매개변수를 만들어요(Selection by Search Help).", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  chk: [
+    "VALUE-REQUEST 설명의 뒷부분(서브루틴이 없을 때 동작 등)은 원문이 중간에 끊겨 SELECT-OPTIONS의 같은 옵션과 같다고 보고 정리했어요."
+  ],
+  src: [
+
+  ]
 },
 "SELECT-OPTIONS, ldb_options": {
-  src: [],
-  h: H9,
-  g: [["HELP-REQUEST, VALUE-REQUEST", [
-    ["HELP-REQUEST [FOR {LOW|HIGH}]", "F1 필드 도움말을 고르면 데이터베이스 프로그램의 서브루틴 selcrit_hlp가 불려요(selcrit는 선택 조건 이름). FOR LOW, FOR HIGH는 selcrit-low_hlp, selcrit-high_hlp로 첫째, 둘째 입력 필드를 구별하고 다른 필드는 영향받지 않아요. 서브루틴이 없으면 F1이 아무 효과가 없고, DDIC 타입을 참조해도 그 필드 도움말은 안 나와요.", ""],
-    ["VALUE-REQUEST [FOR {LOW|HIGH}]", "F4 입력 도움말을 고르면 selcrit-low_val 또는 selcrit-high_val이 불려요. FOR LOW면 첫째 필드에만, FOR HIGH면 둘째 필드에만 적용돼요. 서브루틴이 없으면 F4가 효과가 없고 DDIC의 입력 도움말도 안 나와요. 이때 다른 선택 화면 이벤트는 일어나지 않고 자동 값 전달도 없어요.", ""]
-  ], H9]],
-  n: ["서브루틴은 PARAMETERS처럼 도움말을 직접 프로그램하는 데 써요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["HELP-REQUEST, VALUE-REQUEST", [
+      ["HELP-REQUEST [FOR {LOW|HIGH}]", "F1 필드 도움말을 고르면 데이터베이스 프로그램의 서브루틴 selcrit_hlp가 불려요(selcrit는 선택 조건 이름). FOR LOW, FOR HIGH는 selcrit-low_hlp, selcrit-high_hlp로 첫째, 둘째 입력 필드를 구별하고 다른 필드는 영향받지 않아요. 서브루틴이 없으면 F1이 아무 효과가 없고, DDIC 타입을 참조해도 그 필드 도움말은 안 나와요.", ""],
+      ["VALUE-REQUEST [FOR {LOW|HIGH}]", "F4 입력 도움말을 고르면 selcrit-low_val 또는 selcrit-high_val이 불려요. FOR LOW면 첫째 필드에만, FOR HIGH면 둘째 필드에만 적용돼요. 서브루틴이 없으면 F4가 효과가 없고 DDIC의 입력 도움말도 안 나와요. 이때 다른 선택 화면 이벤트는 일어나지 않고 자동 값 전달도 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "서브루틴은 PARAMETERS처럼 도움말을 직접 프로그램하는 데 써요."
+  ],
+  src: [
+
+  ]
 },
 "SELECT-OPTIONS, NO DATABASE SELECTION": {
-  src: [],
-  h: H9,
-  g: [["적용 조건과 효과", [
-    ["조건", "LDB와 연결된 실행 프로그램에서, FOR 뒤에 LDB 노드의 컴포넌트를 쓰고 그 노드의 인터페이스 작업 영역을 TABLES나 NODES로 선언했고, 그 노드가 동적 선택용이어야 해요.", ""],
-    ["효과", "선택 화면 처리 뒤 이 선택 테이블이 동적 선택으로 LDB에 전달되지 않아요.", ""]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["적용 조건과 효과", [
+      ["조건", "LDB와 연결된 실행 프로그램에서, FOR 뒤에 LDB 노드의 컴포넌트를 쓰고 그 노드의 인터페이스 작업 영역을 TABLES나 NODES로 선언했고, 그 노드가 동적 선택용이어야 해요.", ""],
+      ["효과", "선택 화면 처리 뒤 이 선택 테이블이 동적 선택으로 LDB에 전달되지 않아요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "CHECK SELECT-OPTIONS": {
   src: [],
@@ -28749,7 +28976,7 @@ D.push(
 ["dynpro LOOP, Step Loop (옛)","dynploop_obsolete.htm","dyn",1,"테이블 컨트롤과 연결되지 않은 다이나프로 흐름 로직의 LOOP예요. 스텝 루프의 그룹마다 반복해서 처리해요. LOOP.(내부 테이블 없음), LOOP AT itab CURSOR top_line [INTO wa] [FROM n1] [TO n2].(내부 테이블 연동) 두 가지예요. 테이블 컨트롤과 쓰는 WITH CONTROL 모양만 쓰라고 해요.","PROCESS BEFORE OUTPUT.\n  LOOP AT lt_itab CURSOR lv_top INTO ls_wa.\n  ENDLOOP.","LOOP AT itab WITH CONTROL tc CURSOR tc-current_line. (테이블 컨트롤)"],
 ["LOOP AT SCREEN, MODIFY SCREEN 짧은 형태","abenloop_at_screen_obsolete.htm","dyn",1,"내장 구조 screen(또는 현재 문맥에서 선언한 이름 screen의 SCREEN 타입 구조)을 암묵적 작업 영역으로 쓰는 짧은 형태예요.","LOOP AT SCREEN.\n  screen-active = 0.\n  MODIFY SCREEN.\nENDLOOP.","DATA ls_screen TYPE screen.\nLOOP AT SCREEN INTO ls_screen.\n  ls_screen-active = 0.\n  MODIFY SCREEN FROM ls_screen.\nENDLOOP."],
 ["PARAMETER (옛 철자)","abapparameter.htm","sel",1,"PARAMETERS의 옛 철자예요. 같은 문장이에요.","PARAMETER p_carrid TYPE s_carr_id.","PARAMETERS p_carrid TYPE s_carr_id."],
-["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = ls_pri.\nNEW-PAGE PRINT ON PARAMETERS ls_pri NO DIALOG."],
+["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = gs_pri.\nNEW-PAGE PRINT ON PARAMETERS gs_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
 ["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
 ["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
@@ -28825,13 +29052,20 @@ Object.assign(DETAIL, {
   n: ["이 검사는 자동 입력 검사 뒤, ABAP 프로그램의 사용자 정의 검사 앞에서 일어나요. 지정한 값 목록이나 DB 결과는 ABAP Dictionary의 자동 입력 도움말보다 우선하고, POH와 POV 이벤트가 이것보다 우선해요. VALUES와 SELECT 옵션은 FIELD 문장의 데이터 전달 효과를 바꾸지 않아요.", "INTO 없이 쓰는 SELECT는 ABAP SQL의 서브쿼리와 비슷해요. INTO가 있으면 FIELD 없이 흐름 로직의 단독 문장으로 쓸 수 있지만 그것도 옛 방식이고 ABAP 프로그램의 ABAP SQL로 바꿔야 해요.", "테이블 버퍼링이 켜져 있으면 적용돼요. 체크 테이블을 쓰는 자동 입력 검사에도 내부적으로 SELECT 옵션이 붙은 FIELD 문장이 만들어져서 체크 테이블 접근에도 버퍼링이 적용돼요."]
 },
 "dynpro CALL CUSTOMER SUBSCREEN": {
-  src: [],
-  h: H9,
-  g: [["CALL CUSTOMER SUBSCREEN sub_area INCLUDING prog dynnr.", [
-    ["동작", "CALL SUBSCREEN과 같지만 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro를 넣어요.", ""],
-    ["prog", "리터럴이어야 하고 SAPLX로 시작해야 해요(함수 그룹 이름이 X로 시작).", ""]
-  ], H9]],
-  n: ["CMOD 방식의 개선은 옛 방식이에요. ABAP Enhancement Framework를 써요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CALL CUSTOMER SUBSCREEN sub_area INCLUDING prog dynnr.", [
+      ["동작", "CALL SUBSCREEN과 같지만 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro를 넣어요.", ""],
+      ["prog", "리터럴이어야 하고 SAPLX로 시작해야 해요(함수 그룹 이름이 X로 시작).", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "CMOD 방식의 개선은 옛 방식이에요. ABAP Enhancement Framework를 써요."
+  ],
+  src: [
+
+  ]
 },
 "dynpro LOOP, Step Loop (옛)": {
   src: ["abensteploop.htm"],
@@ -28855,51 +29089,61 @@ Object.assign(DETAIL, {
   n: ["짧은 형태의 LOOP AT SCREEN은 헤더 라인이 있는 인터널 테이블 LOOP처럼 동작해요. 내장 구조가 헤더 라인 역할을 해요."]
 },
 "PARAMETER (옛 철자)": {
-  src: ["abenselscreen_obsolete.htm"],
-  h: H9,
-  g: [["철자", [
-    ["PARAMETER para ...", "PARAMETERS의 옛 철자예요.", "PARAMETERS para ..."]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["철자", [
+      ["PARAMETER para ...", "PARAMETERS의 옛 철자예요.", "PARAMETERS para ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+    "abenselscreen_obsolete.htm"
+  ]
 },
 "NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션": {
-  src: ["abenprinting_obsolete.htm"],
-  h: H9,
-  g: [["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수", [
-    ["ARCHIVE MODE arcmode", "ARCHIVE_MODE", ""],
-    ["COPIES cop", "COPIES", ""],
-    ["COVER PAGE flag (SUBMIT에서만)", "COVER_PAGE", ""],
-    ["COVER TEXT text", "LIST_TEXT", ""],
-    ["DESTINATION dest", "DESTINATION", ""],
-    ["DATASET EXPIRATION days", "EXPIRATION", ""],
-    ["DEPARTMENT dep", "DEPARTMENT", ""],
-    ["IMMEDIATELY flag", "IMMEDIATELY", ""],
-    ["KEEP IN SPOOL flag", "RELEASE (의미가 반대예요)", ""],
-    ["LAYOUT layout", "LAYOUT", ""],
-    ["LINE-COUNT line", "LINE_COUNT", ""],
-    ["LINE-SIZE col", "LINE_SIZE", ""],
-    ["LIST AUTHORITY auth", "AUTHORITY", ""],
-    ["LIST DATASET dsn", "DATA_SET", ""],
-    ["LIST NAME name", "LIST_NAME", ""],
-    ["NEW LIST IDENTIFICATION flag", "NEW_LIST_ID", ""],
-    ["RECEIVER user", "RECEIVER", ""],
-    ["SAP COVER PAGE mode", "SAP_COVER_PAGE", ""]
-  ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]]],
-  n: ["NEW-PAGE PRINT ON이나 SUBMIT ... TO SAP-SPOOL로 스풀 리스트를 만들 때는 스풀 파라미터 창을 보여 주거나 일관된 파라미터 세트를 넘겨야 해요. 그래서 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS 옵션으로 함수 모듈 GET_PRINT_PARAMETERS가 채운 구조를 넘겨요. 이런 파라미터 없이 NEW-PAGE PRINT ON NO DIALOG와 SUBMIT ... TO SAP-SPOOL WITHOUT SPOOL DYNPRO를 쓰면 클래스에서는 문법 오류, 클래스 밖에서는 경고예요.", "flag는 한 글자 텍스트 필드이고 공백이면 파라미터를 켜고 다른 글자면 꺼요. KEEP IN SPOOL은 RELEASE와 반대여서 공백이면 함수 모듈에 X를 넘겨요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수", [
+      ["ARCHIVE MODE arcmode", "ARCHIVE_MODE", ""],
+      ["COPIES cop", "COPIES", ""],
+      ["COVER PAGE flag (SUBMIT에서만)", "COVER_PAGE", ""],
+      ["COVER TEXT text", "LIST_TEXT", ""],
+      ["DESTINATION dest", "DESTINATION", ""],
+      ["DATASET EXPIRATION days", "EXPIRATION", ""]
+    ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]]
+  ],
+  n: [
+    "NEW-PAGE PRINT ON이나 SUBMIT ... TO SAP-SPOOL로 스풀 리스트를 만들 때는 스풀 파라미터 창을 보여 주거나 일관된 파라미터 세트를 넘겨야 해요. 그래서 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS 옵션으로 함수 모듈 GET_PRINT_PARAMETERS가 채운 구조를 넘겨요. 이런 파라미터 없이 NEW-PAGE PRINT ON NO DIALOG와 SUBMIT ... TO SAP-SPOOL WITHOUT SPOOL DYNPRO를 쓰면 클래스에서는 문법 오류, 클래스 밖에서는 경고예요.",
+    "flag는 한 글자 텍스트 필드이고 공백이면 파라미터를 켜고 다른 글자면 꺼요. KEEP IN SPOOL은 RELEASE와 반대여서 공백이면 함수 모듈에 X를 넘겨요.",
+    "나머지 옵션과 주의는 [[NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenprinting_obsolete.htm"
+  ]
 },
 "PRINT-CONTROL, formats (옛)": {
-  src: [],
-  h: H9,
-  g: [["PRINT-CONTROL formats|FUNCTION code [LINE line] [POSITION col].", [
-    ["CPI cpi", "인치당 글자 수. 인쇄 제어 코드 CIcpi", ""],
-    ["LPI lpi", "인치당 줄 수. 코드 LIlpi", ""],
-    ["COLOR BLACK / RED / BLUE / GREEN / YELLOW / PINK", "색. 코드 CO001, CO002, CO003, CO004, CO005, CO006", ""],
-    ["FONT font", "글꼴. 코드 FOfont", ""],
-    ["LEFT MARGIN left", "왼쪽 여백. 코드 LMleft", ""],
-    ["SIZE siz", "글자 크기. 코드 SIsiz", ""],
-    ["FUNCTION code", "문자형 평평한 데이터 오브젝트에 든 인쇄 제어 코드를 직접 줘요. 잘못된 내용은 무시돼요. 유효한 코드와 프린터 대응은 스풀 관리(SPAD)에서 봐요.", ""],
-    ["LINE line, POSITION col", "서식을 시작할 위치예요. i 타입 데이터 오브젝트이고 현재 페이지 폭과 길이 안이어야 하며 잘못된 값이면 문장이 무시돼요. 안 쓰면 리스트 커서(sy-linno, sy-colno)를 써요.", ""]
-  ], ["옵션", "뜻 (인쇄 제어 코드)", "비고"]]],
-  n: ["런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.", "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.", "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["PRINT-CONTROL formats|FUNCTION code [LINE line] [POSITION col].", [
+      ["CPI cpi", "인치당 글자 수. 인쇄 제어 코드 CIcpi", ""],
+      ["LPI lpi", "인치당 줄 수. 코드 LIlpi", ""],
+      ["COLOR BLACK / RED / BLUE / GREEN / YELLOW / PINK", "색. 코드 CO001, CO002, CO003, CO004, CO005, CO006", ""],
+      ["FONT font", "글꼴. 코드 FOfont", ""],
+      ["LEFT MARGIN left", "왼쪽 여백. 코드 LMleft", ""],
+      ["SIZE siz", "글자 크기. 코드 SIsiz", ""]
+    ], ["옵션", "뜻 (인쇄 제어 코드)", "비고"]]
+  ],
+  n: [
+    "런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.",
+    "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.",
+    "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요.",
+    "나머지 옵션과 주의는 [[PRINT-CONTROL, formats (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
+  ]
 },
 "EDITOR-CALL FOR itab": {
   lvl: "심화", pre: [],
@@ -29105,7 +29349,6 @@ N("MOVE", "source에 생성자 식, 테이블 식, 계산식을 못 쓰고, dest
   "열거형(enumerated) 오브젝트에 MOVE EXACT나 EXACT 연산자를 쓰면 원래 안 되는 대입(숫자 값 대입)이 가능해져요.",
   "MOVE source ?TO destination은 destination ?= source와 같아요. 둘 다 참조 타입이어야 하고 ?TO는 다운캐스트를 허용하고 TO는 업캐스트만 허용해요.");
 N("SEARCH", "SEARCH를 FIND로 옮길 때 주의할 점: ENDING AT에 검색 대상 길이보다 큰 위치를 줄 수 있었지만 FIND의 SECTION OF에서는 예외가 나요. STARTING AT에 길이보다 큰 위치를 주면 SEARCH는 sy-subrc를 4로 두지만 FIND의 SECTION OF는 예외가 나요. STARTING AT에 위치 0을 주면 SEARCH는 sy-subrc 4이지만 FIND의 오프셋 -1은 예외예요. SEARCH는 못 찾아도 sy-fdpos를 채우지만 FIND는 sy-fdpos를 바꾸지 않으므로 FIND 뒤에 sy-fdpos를 평가하면 안 돼요. 문자열 함수로 옮기면 규칙이 또 달라서 함수 뒤에는 시스템 필드를 평가할 수 없어요.");
-N("SUMMING", "옛 계산 장에는 MINIMUM, MAXIMUM, SUMMING이 있어요. 각각 WRITE로 출력한 값의 최소(min_dobj), 최대(max_dobj), 합계(sum_dobj)를 암묵적 전역 변수에 모아요. 프로그램에서 한 번만 쓸 수 있고 클래스에서 금지예요. SUMMING은 숫자 오브젝트만 되고 숫자로 해석할 수 없거나 합계가 넘치면 잡을 수 없는 예외예요. 대체: nmin, nmax 내장 함수와 직접 계산.");
 })();
 
 // ===== 묶음 11: 코드로 만들어지는 항목의 단계·선행 항목 =====
@@ -29219,6 +29462,26 @@ Object.assign(DETAIL["INPUT"], {"lvl": "심화", "pre": [], "g": [["옛 형태�
 Object.assign(DETAIL["MAXIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MAXIMUM f.", "WRITE한 값의 최댓값을 모아요.", "인터널 테이블에서 MAX 계산."]]]], "n": []});
 Object.assign(DETAIL["MINIMUM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MINIMUM f.", "WRITE한 값의 최솟값을 모아요.", "인터널 테이블에서 MIN 계산."]]]], "n": []});
 Object.assign(DETAIL["NEW-SECTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["NEW-SECTION.", "인쇄 페이지 번호를 새로 시작해요.", "NEW-PAGE PRINT ON 옵션."]]]], "n": []});
+
+// ===== 묶음 27: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["SUMMARY"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUMMARY.", "리스트 출력 강조를 켜요.", "FORMAT INTENSIFIED ON."]]]], "n": []});
+Object.assign(DETAIL["SUMMING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUMMING f.", "WRITE한 값의 합계를 모아요.", "인터널 테이블에서 합계 계산."]]]], "n": ["옛 계산 장에는 MINIMUM, MAXIMUM, SUMMING이 있어요. 각각 WRITE로 출력한 값의 최소(min_dobj), 최대(max_dobj), 합계(sum_dobj)를 암묵적 전역 변수에 모아요. 프로그램에서 한 번만 쓸 수 있고 클래스에서 금지예요. SUMMING은 숫자 오브젝트만 되고 숫자로 해석할 수 없거나 합계가 넘치면 잡을 수 없는 예외예요. 대체: nmin, nmax 내장 함수와 직접 계산."]});
+Object.assign(DETAIL["SELECTION-SCREEN, VERSION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SELECTION-SCREEN BEGIN OF VERSION ...", "논리 DB 셀렉션 스크린 버전이에요.", "직접 만든 셀렉션 스크린."]]]], "n": []});
+Object.assign(DETAIL["SELECTION-SCREEN EXCLUDE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SELECTION-SCREEN EXCLUDE ...", "논리 DB 셀렉션 요소를 빼요.", "직접 만든 셀렉션 스크린."]]]], "n": []});
+Object.assign(DETAIL["SELECTION-SCREEN DYNAMIC SELECTIONS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SELECTION-SCREEN DYNAMIC SELECTIONS FOR NODE ...", "논리 DB 동적 선택이에요.", "직접 만든 셀렉션 스크린."]]]], "n": []});
+Object.assign(DETAIL["SELECTION-SCREEN FIELD SELECTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SELECTION-SCREEN FIELD SELECTION FOR NODE ...", "논리 DB 필드 선택이에요.", "SELECT 필드 목록."]]]], "n": []});
+Object.assign(DETAIL["CALL CUSTOMER-FUNCTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["CALL CUSTOMER-FUNCTION 'nnn' ...", "SMOD/CMOD 고객 출구를 불러요.", "BAdI: GET BADI, CALL BADI."]]]], "n": ["남의 표준 코드에서는 아직 자주 보여요. 읽을 줄은 알아 둬요."]});
+Object.assign(DETAIL["CALL DATABASE PROCEDURE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["CALL DATABASE PROCEDURE 프록시 ...", "HANA 저장소 프로시저를 불러요.", "AMDP 메서드."]]]], "n": []});
+Object.assign(DETAIL["EXIT FROM SQL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["EXIT FROM SQL.", "네이티브 SQL 커서 처리를 끝내요.", "ADBC(CL_SQL_STATEMENT)."]]]], "n": []});
+Object.assign(DETAIL["GET node"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["GET 노드 [LATE].", "논리 DB가 읽은 데이터를 받아요.", "SELECT로 직접 읽어요."]]]], "n": []});
+Object.assign(DETAIL["LOOP AT dbtab"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["LOOP AT dbtab ...", "DB 테이블을 직접 돌아요.", "SELECT ... INTO TABLE @itab. LOOP AT itab ..."]]]], "n": []});
+Object.assign(DETAIL["NODES"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["NODES 노드.", "논리 DB 노드 작업 영역이에요.", "SELECT의 INTO 변수."]]]], "n": []});
+Object.assign(DETAIL["PUT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["PUT 노드.", "논리 DB 안에서 GET 이벤트를 일으켜요.", "SELECT + 메서드."]]]], "n": []});
+Object.assign(DETAIL["READ TABLE dbtab"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["READ TABLE dbtab ...", "DB 테이블을 키로 읽어요.", "SELECT SINGLE * FROM dbtab WHERE ... INTO @wa."]]]], "n": []});
+Object.assign(DETAIL["REFRESH, FROM"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["REFRESH itab FROM TABLE dbtab.", "DB 테이블로 채워요.", "SELECT * FROM dbtab INTO TABLE @itab."]]]], "n": []});
+Object.assign(DETAIL["REJECT"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["REJECT [노드].", "논리 DB 처리에서 현재 노드를 건너뛰어요.", "SELECT 조건이나 CONTINUE."]]]], "n": []});
+Object.assign(DETAIL["CALL DIALOG"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["CALL DIALOG '이름' ...", "대화 모듈을 불러요.", "CALL TRANSACTION 또는 메서드."]]]], "n": []});
+Object.assign(DETAIL["FORM, DEFINITION, IMPLEMENTATION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FORM f DEFINITION ... / FORM f IMPLEMENTATION ...", "서브루틴 정의와 구현을 나눠요.", "클래스의 METHODS(정의)와 METHOD(구현)."]]]], "n": []});
 
 // ===== 묶음 4: 코드로 만들어지는 항목의 단계·선행 항목 =====
 Object.assign(DETAIL["SE11"], {"lvl": "입문", "pre": [], "g": [["자주 쓰는 메뉴·탭·버튼", [["생성 / 변경 / 표시", "첫 화면에서 객체를 새로 만들거나 열어요.", ""], ["표시↔변경", "Display 모드와 Change(Edit) 모드를 바꿔요.", "Ctrl+F1"], ["검사(Check)", "문법과 일관성을 검사해요.", "Ctrl+F2"], ["활성화(Activate)", "저장한 내용을 활성 버전으로 만들어요. 활성화해야 다른 프로그램에서 써요.", "Ctrl+F3"], ["Where-Used List", "이 객체를 쓰는 곳을 찾아요. 바꾸기 전에 영향 범위를 봐요.", "Ctrl+Shift+F3"], ["Technical Settings", "Data Class, Size Category, 버퍼링을 정해요. [[DDIC: 기술 설정 (Technical Settings)]]", ""]], ["메뉴·탭·버튼", "하는 일", "단축키"]], ["비슷한 코드와 차이", [["[[SE16]]", "SE16은 데이터를 보는 화면이에요. 테이블 정의는 SE11에서 바꿔요.", ""], ["[[SE14]]", "SE14는 DB 테이블 자체를 맞추거나 다시 만들어요. 정의 변경은 SE11에서 해요.", ""], ["[[SE80]]", "SE80에서도 DDIC 객체를 열 수 있어요. 패키지 단위로 볼 때 편해요.", ""]], ["코드", "차이"]]], "n": ["Field를 바꾼 뒤 활성화하면 DB 변환이 필요할 수 있어요. 데이터가 많으면 SE14에서 상태를 봐요.", "나머지 옵션과 주의는 [[SE11, 세부]]에 모아 뒀어요."]});

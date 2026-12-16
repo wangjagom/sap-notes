@@ -12,7 +12,7 @@ D.push(
 ["dynpro LOOP, Step Loop (옛)","dynploop_obsolete.htm","dyn",1,"테이블 컨트롤과 연결되지 않은 다이나프로 흐름 로직의 LOOP예요. 스텝 루프의 그룹마다 반복해서 처리해요. LOOP.(내부 테이블 없음), LOOP AT itab CURSOR top_line [INTO wa] [FROM n1] [TO n2].(내부 테이블 연동) 두 가지예요. 테이블 컨트롤과 쓰는 WITH CONTROL 모양만 쓰라고 해요.","PROCESS BEFORE OUTPUT.\n  LOOP AT lt_itab CURSOR lv_top INTO ls_wa.\n  ENDLOOP.","LOOP AT itab WITH CONTROL tc CURSOR tc-current_line. (테이블 컨트롤)"],
 ["LOOP AT SCREEN, MODIFY SCREEN 짧은 형태","abenloop_at_screen_obsolete.htm","dyn",1,"내장 구조 screen(또는 현재 문맥에서 선언한 이름 screen의 SCREEN 타입 구조)을 암묵적 작업 영역으로 쓰는 짧은 형태예요.","LOOP AT SCREEN.\n  screen-active = 0.\n  MODIFY SCREEN.\nENDLOOP.","DATA ls_screen TYPE screen.\nLOOP AT SCREEN INTO ls_screen.\n  ls_screen-active = 0.\n  MODIFY SCREEN FROM ls_screen.\nENDLOOP."],
 ["PARAMETER (옛 철자)","abapparameter.htm","sel",1,"PARAMETERS의 옛 철자예요. 같은 문장이에요.","PARAMETER p_carrid TYPE s_carr_id.","PARAMETERS p_carrid TYPE s_carr_id."],
-["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = ls_pri.\nNEW-PAGE PRINT ON PARAMETERS ls_pri NO DIALOG."],
+["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = gs_pri.\nNEW-PAGE PRINT ON PARAMETERS gs_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
 ["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
 ["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
@@ -88,13 +88,20 @@ Object.assign(DETAIL, {
   n: ["이 검사는 자동 입력 검사 뒤, ABAP 프로그램의 사용자 정의 검사 앞에서 일어나요. 지정한 값 목록이나 DB 결과는 ABAP Dictionary의 자동 입력 도움말보다 우선하고, POH와 POV 이벤트가 이것보다 우선해요. VALUES와 SELECT 옵션은 FIELD 문장의 데이터 전달 효과를 바꾸지 않아요.", "INTO 없이 쓰는 SELECT는 ABAP SQL의 서브쿼리와 비슷해요. INTO가 있으면 FIELD 없이 흐름 로직의 단독 문장으로 쓸 수 있지만 그것도 옛 방식이고 ABAP 프로그램의 ABAP SQL로 바꿔야 해요.", "테이블 버퍼링이 켜져 있으면 적용돼요. 체크 테이블을 쓰는 자동 입력 검사에도 내부적으로 SELECT 옵션이 붙은 FIELD 문장이 만들어져서 체크 테이블 접근에도 버퍼링이 적용돼요."]
 },
 "dynpro CALL CUSTOMER SUBSCREEN": {
-  src: [],
-  h: H9,
-  g: [["CALL CUSTOMER SUBSCREEN sub_area INCLUDING prog dynnr.", [
-    ["동작", "CALL SUBSCREEN과 같지만 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro를 넣어요.", ""],
-    ["prog", "리터럴이어야 하고 SAPLX로 시작해야 해요(함수 그룹 이름이 X로 시작).", ""]
-  ], H9]],
-  n: ["CMOD 방식의 개선은 옛 방식이에요. ABAP Enhancement Framework를 써요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CALL CUSTOMER SUBSCREEN sub_area INCLUDING prog dynnr.", [
+      ["동작", "CALL SUBSCREEN과 같지만 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro를 넣어요.", ""],
+      ["prog", "리터럴이어야 하고 SAPLX로 시작해야 해요(함수 그룹 이름이 X로 시작).", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "CMOD 방식의 개선은 옛 방식이에요. ABAP Enhancement Framework를 써요."
+  ],
+  src: [
+
+  ]
 },
 "dynpro LOOP, Step Loop (옛)": {
   src: ["abensteploop.htm"],
@@ -118,51 +125,61 @@ Object.assign(DETAIL, {
   n: ["짧은 형태의 LOOP AT SCREEN은 헤더 라인이 있는 인터널 테이블 LOOP처럼 동작해요. 내장 구조가 헤더 라인 역할을 해요."]
 },
 "PARAMETER (옛 철자)": {
-  src: ["abenselscreen_obsolete.htm"],
-  h: H9,
-  g: [["철자", [
-    ["PARAMETER para ...", "PARAMETERS의 옛 철자예요.", "PARAMETERS para ..."]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["철자", [
+      ["PARAMETER para ...", "PARAMETERS의 옛 철자예요.", "PARAMETERS para ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+    "abenselscreen_obsolete.htm"
+  ]
 },
 "NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션": {
-  src: ["abenprinting_obsolete.htm"],
-  h: H9,
-  g: [["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수", [
-    ["ARCHIVE MODE arcmode", "ARCHIVE_MODE", ""],
-    ["COPIES cop", "COPIES", ""],
-    ["COVER PAGE flag (SUBMIT에서만)", "COVER_PAGE", ""],
-    ["COVER TEXT text", "LIST_TEXT", ""],
-    ["DESTINATION dest", "DESTINATION", ""],
-    ["DATASET EXPIRATION days", "EXPIRATION", ""],
-    ["DEPARTMENT dep", "DEPARTMENT", ""],
-    ["IMMEDIATELY flag", "IMMEDIATELY", ""],
-    ["KEEP IN SPOOL flag", "RELEASE (의미가 반대예요)", ""],
-    ["LAYOUT layout", "LAYOUT", ""],
-    ["LINE-COUNT line", "LINE_COUNT", ""],
-    ["LINE-SIZE col", "LINE_SIZE", ""],
-    ["LIST AUTHORITY auth", "AUTHORITY", ""],
-    ["LIST DATASET dsn", "DATA_SET", ""],
-    ["LIST NAME name", "LIST_NAME", ""],
-    ["NEW LIST IDENTIFICATION flag", "NEW_LIST_ID", ""],
-    ["RECEIVER user", "RECEIVER", ""],
-    ["SAP COVER PAGE mode", "SAP_COVER_PAGE", ""]
-  ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]]],
-  n: ["NEW-PAGE PRINT ON이나 SUBMIT ... TO SAP-SPOOL로 스풀 리스트를 만들 때는 스풀 파라미터 창을 보여 주거나 일관된 파라미터 세트를 넘겨야 해요. 그래서 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS 옵션으로 함수 모듈 GET_PRINT_PARAMETERS가 채운 구조를 넘겨요. 이런 파라미터 없이 NEW-PAGE PRINT ON NO DIALOG와 SUBMIT ... TO SAP-SPOOL WITHOUT SPOOL DYNPRO를 쓰면 클래스에서는 문법 오류, 클래스 밖에서는 경고예요.", "flag는 한 글자 텍스트 필드이고 공백이면 파라미터를 켜고 다른 글자면 꺼요. KEEP IN SPOOL은 RELEASE와 반대여서 공백이면 함수 모듈에 X를 넘겨요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 옵션 → GET_PRINT_PARAMETERS 입력 매개변수", [
+      ["ARCHIVE MODE arcmode", "ARCHIVE_MODE", ""],
+      ["COPIES cop", "COPIES", ""],
+      ["COVER PAGE flag (SUBMIT에서만)", "COVER_PAGE", ""],
+      ["COVER TEXT text", "LIST_TEXT", ""],
+      ["DESTINATION dest", "DESTINATION", ""],
+      ["DATASET EXPIRATION days", "EXPIRATION", ""]
+    ], ["옛 옵션", "GET_PRINT_PARAMETERS 입력 매개변수", "비고"]]
+  ],
+  n: [
+    "NEW-PAGE PRINT ON이나 SUBMIT ... TO SAP-SPOOL로 스풀 리스트를 만들 때는 스풀 파라미터 창을 보여 주거나 일관된 파라미터 세트를 넘겨야 해요. 그래서 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS 옵션으로 함수 모듈 GET_PRINT_PARAMETERS가 채운 구조를 넘겨요. 이런 파라미터 없이 NEW-PAGE PRINT ON NO DIALOG와 SUBMIT ... TO SAP-SPOOL WITHOUT SPOOL DYNPRO를 쓰면 클래스에서는 문법 오류, 클래스 밖에서는 경고예요.",
+    "flag는 한 글자 텍스트 필드이고 공백이면 파라미터를 켜고 다른 글자면 꺼요. KEEP IN SPOOL은 RELEASE와 반대여서 공백이면 함수 모듈에 X를 넘겨요.",
+    "나머지 옵션과 주의는 [[NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenprinting_obsolete.htm"
+  ]
 },
 "PRINT-CONTROL, formats (옛)": {
-  src: [],
-  h: H9,
-  g: [["PRINT-CONTROL formats|FUNCTION code [LINE line] [POSITION col].", [
-    ["CPI cpi", "인치당 글자 수. 인쇄 제어 코드 CIcpi", ""],
-    ["LPI lpi", "인치당 줄 수. 코드 LIlpi", ""],
-    ["COLOR BLACK / RED / BLUE / GREEN / YELLOW / PINK", "색. 코드 CO001, CO002, CO003, CO004, CO005, CO006", ""],
-    ["FONT font", "글꼴. 코드 FOfont", ""],
-    ["LEFT MARGIN left", "왼쪽 여백. 코드 LMleft", ""],
-    ["SIZE siz", "글자 크기. 코드 SIsiz", ""],
-    ["FUNCTION code", "문자형 평평한 데이터 오브젝트에 든 인쇄 제어 코드를 직접 줘요. 잘못된 내용은 무시돼요. 유효한 코드와 프린터 대응은 스풀 관리(SPAD)에서 봐요.", ""],
-    ["LINE line, POSITION col", "서식을 시작할 위치예요. i 타입 데이터 오브젝트이고 현재 페이지 폭과 길이 안이어야 하며 잘못된 값이면 문장이 무시돼요. 안 쓰면 리스트 커서(sy-linno, sy-colno)를 써요.", ""]
-  ], ["옵션", "뜻 (인쇄 제어 코드)", "비고"]]],
-  n: ["런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.", "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.", "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["PRINT-CONTROL formats|FUNCTION code [LINE line] [POSITION col].", [
+      ["CPI cpi", "인치당 글자 수. 인쇄 제어 코드 CIcpi", ""],
+      ["LPI lpi", "인치당 줄 수. 코드 LIlpi", ""],
+      ["COLOR BLACK / RED / BLUE / GREEN / YELLOW / PINK", "색. 코드 CO001, CO002, CO003, CO004, CO005, CO006", ""],
+      ["FONT font", "글꼴. 코드 FOfont", ""],
+      ["LEFT MARGIN left", "왼쪽 여백. 코드 LMleft", ""],
+      ["SIZE siz", "글자 크기. 코드 SIsiz", ""]
+    ], ["옵션", "뜻 (인쇄 제어 코드)", "비고"]]
+  ],
+  n: [
+    "런타임이 서식을 프린터 독립적인 인쇄 제어 코드로 바꾸고 실제로 인쇄할 때 DB 테이블 TSP03과 T022D로 프린터별 제어 문자로 바꿔요. T022D에 해당 옵션이 없으면 무시돼요.",
+    "페이지마다 문장을 실행해야 하고, LINE과 POSITION을 쓰면 출력 문장과의 소스 위치 관계는 상관없어요. 인쇄 제어 코드는 리스트 줄에 쓰이는데 줄은 내부적으로 4092자로 제한돼서 코드가 넘치면 경고 없이 넘친 텍스트와 코드가 잘려요.",
+    "일부 경우 무시되는 옛 방식이에요. WRITE, FORMAT, 스풀 대화로 정할 수 없는 서식에만 쓰라고 해요.",
+    "나머지 옵션과 주의는 [[PRINT-CONTROL, formats (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+
+  ]
 },
 "EDITOR-CALL FOR itab": {
   lvl: "심화", pre: [],
