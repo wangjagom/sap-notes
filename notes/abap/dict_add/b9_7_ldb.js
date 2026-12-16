@@ -149,11 +149,16 @@ Object.assign(DETAIL, {
   ]
 },
 "REPORT, DEFINING DATABASE": {
-  src: [],
-  h: H9,
-  g: [["REPORT ... DEFINING DATABASE ldb", [
-    ["DEFINING DATABASE ldb", "현재 프로그램이 LDB ldb의 데이터베이스 프로그램임을 알려요. ldb는 최대 20글자예요. 마스터 프로그램의 이름은 SAPDBldb이고 REPORT 문을 포함해 자동 생성돼요.", "LDB를 안 만들면 필요 없어요"]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["REPORT ... DEFINING DATABASE ldb", [
+      ["DEFINING DATABASE ldb", "현재 프로그램이 LDB ldb의 데이터베이스 프로그램임을 알려요. ldb는 최대 20글자예요. 마스터 프로그램의 이름은 SAPDBldb이고 REPORT 문을 포함해 자동 생성돼요.", "LDB를 안 만들면 필요 없어요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "SELECTION-SCREEN, ldb_options (FOR NODE, ID)": {
   lvl: "심화", pre: ["SELECTION-SCREEN, VERSION", "SELECTION-SCREEN FIELD SELECTION", "SELECTION-SCREEN DYNAMIC SELECTIONS"],

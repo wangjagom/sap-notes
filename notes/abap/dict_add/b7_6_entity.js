@@ -201,18 +201,22 @@ Object.assign(DETAIL, {
   ]
 },
 "CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)": {
-  src: ["abencds_f1_extend_view_annotations.htm"],
-  p: [
-    "모양: @AbapCatalog.sqlViewAppendName: 'APPEND_VIEW' [@extension_annot ...] EXTEND VIEW ddic_based_view WITH cds_view_extension [association ...] { select_list_extension } [GROUP BY ...] [UNION [ALL] { ... }] [;]. 확장할 뷰는 CDS 엔티티 이름으로 써요(CDS 관리 DDIC View 이름은 안 돼요).",
-    "확장 조건(viewEnhancementCategory)과 GROUP BY·UNION 추가 규칙은 EXTEND VIEW ENTITY와 비슷해요."
-  ],
+  lvl: "심화", pre: ["CDS: EXTEND VIEW ENTITY"],
+  p: ["모양: @AbapCatalog.sqlViewAppendName: 'APPEND_VIEW' [@extension_annot ...] EXTEND VIEW ddic_based_view WITH cds_view_extension [association ...] { select_list_extension } [GROUP BY ...] [UNION [ALL] { ... }] [;]. 확장할 뷰는 CDS 엔티티 이름으로 써요(CDS 관리 DDIC View 이름은 안 돼요).", "확장 조건(viewEnhancementCategory)과 GROUP BY·UNION 추가 규칙은 EXTEND VIEW ENTITY와 비슷해요."],
   g: [
     ["확장 어노테이션", [
       ["AbapCatalog.sqlViewAppendName", "DDIC Append View 이름. 최대 16자, 글자·숫자·_, 네임스페이스 접두사로 시작", "'ZXFLIGHT_APP'"]
     ], ["어노테이션", "뜻", "값 예"]]
   ],
-  n: ["새 개발에는 [[CDS: EXTEND VIEW ENTITY]]를 써요."],
-  chk: ["EXTEND VIEW의 다른 extension_annot(AbapCatalog 이외)은 확인하지 않았어요."]
+  n: [
+    "새 개발에는 [[CDS: EXTEND VIEW ENTITY]]를 써요."
+  ],
+  chk: [
+    "EXTEND VIEW의 다른 extension_annot(AbapCatalog 이외)은 확인하지 않았어요."
+  ],
+  src: [
+    "abencds_f1_extend_view_annotations.htm"
+  ]
 },
 "CDS: 순환 의존과 엔티티 종류 바꾸기": {
   lvl: "심화", pre: [],

@@ -4,8 +4,8 @@
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
 ["ABP 핸들러 메서드 옛 선언 (FOR BEHAVIOR 등)","abapmethods_for_behavior.htm","rap",1,"ABAP behavior pool의 핸들러 클래스에서 쓰던 옛 메서드 선언이에요. METHODS read|modify|lock FOR BEHAVIOR ... 는 이름이 read, modify, lock으로 고정돼 있었어요. FOR DETERMINATION, FOR VALIDATION과 METHODS ... FOR EVENT ... FOR ...도 옛 선언이에요.","METHODS modify FOR BEHAVIOR IMPORTING roots FOR CREATE zi_flight.\nMETHODS read   FOR BEHAVIOR IMPORTING keys FOR READ zi_flight RESULT result.","METHODS create FOR MODIFY IMPORTING entities FOR CREATE flight.\nMETHODS read FOR READ IMPORTING keys FOR READ flight RESULT result.\nMETHODS lock FOR LOCK ...\nMETHODS ... FOR ENTITY EVENT ... FOR ..."],
-["GET FEATURES (옛 EML)","abeneml_get_features.htm","rap",1,"RAP BO의 기능 제어(feature control) 정보를 읽는 옛 EML 문장이에요. 전역 기능 제어, 인스턴스 기능 제어, 정적 기능 제어를 조회해요. 짧은 형태(ENTITY), 긴 형태(OF ... ENTITY ...), 동적 형태(OPERATIONS)가 있고 GLOBAL FEATURES 변형도 있어요. GET PERMISSIONS로 대체해요.","GET FEATURES ENTITY zi_flight\n  FROM lt_keys REQUEST ls_req\n  RESULT DATA(lt_result).","GET PERMISSIONS ENTITY zi_flight ... (BDEF를 권장 표기 strict로 쓰면 GET FEATURES는 못 쓰고 GET PERMISSIONS만 가능해요)"],
-["BDEF 파생 타입 FOR LOCK (옛)","abapderived_types_obsolete.htm","rap",1,"TYPE TABLE FOR LOCK bdef, TYPE STRUCTURE FOR LOCK bdef 형태의 옛 BDEF 파생 타입이에요. ABAP EML 문장 SET LOCKS에서 잠글 RAP BO 인스턴스를 정하는 데 썼어요. TYPE TABLE FOR KEY OF와 사실상 같아요.","DATA lt_lock TYPE TABLE FOR LOCK zi_flight.","DATA lt_lock TYPE TABLE FOR KEY OF zi_flight."],
+["GET FEATURES (옛 EML)","abeneml_get_features.htm","rap",1,"RAP BO의 기능 제어(feature control) 정보를 읽는 옛 EML 문장이에요. 전역 기능 제어, 인스턴스 기능 제어, 정적 기능 제어를 조회해요. 짧은 형태(ENTITY), 긴 형태(OF ... ENTITY ...), 동적 형태(OPERATIONS)가 있고 GLOBAL FEATURES 변형도 있어요. GET PERMISSIONS로 대체해요.","GET FEATURES ENTITY zi_flight\n  FROM gt_keys REQUEST gs_req\n  RESULT DATA(gt_result).","GET PERMISSIONS ENTITY zi_flight ... (BDEF를 권장 표기 strict로 쓰면 GET FEATURES는 못 쓰고 GET PERMISSIONS만 가능해요)"],
+["BDEF 파생 타입 FOR LOCK (옛)","abapderived_types_obsolete.htm","rap",1,"TYPE TABLE FOR LOCK bdef, TYPE STRUCTURE FOR LOCK bdef 형태의 옛 BDEF 파생 타입이에요. ABAP EML 문장 SET LOCKS에서 잠글 RAP BO 인스턴스를 정하는 데 썼어요. TYPE TABLE FOR KEY OF와 사실상 같아요.","DATA gt_lock TYPE TABLE FOR LOCK zi_flight.","DATA gt_lock TYPE TABLE FOR KEY OF zi_flight."],
 ["dynpro SELECT (옛 흐름 로직)","dynpselect.htm","dyn",1,"다이나프로 흐름 로직에서 SELECT를 단독으로 쓰던 옛 문장이에요. WHENEVER [NOT] FOUND SEND { ERRORMESSAGE | WARNING } [num [WITH p1 ...]]로 결과가 있거나 없을 때 메시지를 보내요. 테이블 버퍼링이 켜져 있으면 적용돼요.","PROCESS AFTER INPUT.\n  SELECT * FROM spfli WHERE carrid = carrier AND connid = connect\n    INTO wa WHENEVER NOT FOUND SEND ERRORMESSAGE 4.","ABAP 프로그램의 PAI 모듈에서 SELECT SINGLE ... INTO @DATA(...)로 읽고 MESSAGE로 알려요."],
 ["dynpro FIELD VALUES, FIELD SELECT (옛)","dynpfield_value_select.htm","dyn",1,"PAI의 FIELD 문장에 붙이는 옛 입력 검사 옵션이에요. VALUES는 다이나프로 필드를 값 목록과 비교하고, SELECT는 DB 테이블에서 해당하는 줄을 찾아요. 자동 입력 검사 뒤, ABAP 프로그램의 사용자 정의 검사 앞에서 실행돼요.","PROCESS AFTER INPUT.\n  FIELD carrier VALUES ('AA', NOT 'BA', BETWEEN 'QF' AND 'UA').\n  FIELD connect SELECT * FROM spfli WHERE carrid = carrier AND connid = connect\n    WHENEVER NOT FOUND SEND ERRORMESSAGE 4.","ABAP 프로그램의 PAI 모듈에서 검사해요: MODULE check_input. 안에서 IF, SELECT, MESSAGE 사용"],
 ["dynpro CALL CUSTOMER SUBSCREEN","dynpcall_customer_subscreen.htm","enh",1,"CALL SUBSCREEN과 같은데, 트랜잭션 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro가 포함돼요. 프로그램 이름은 SAPLX로 시작하는 리터럴이어야 해요(서브스크린 dynpro가 X로 시작하는 함수 그룹의 구성 요소).","CALL CUSTOMER SUBSCREEN sub_area INCLUDING 'SAPLXFLT' '0100'.","ABAP Enhancement Framework(BAdI 등)를 써요."],
@@ -15,7 +15,7 @@ D.push(
 ["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = gs_pri.\nNEW-PAGE PRINT ON PARAMETERS gs_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
 ["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
-["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
+["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE gv_lang COUNTRY gv_cntry MODIFIER gv_mod.","SET LOCALE LANGUAGE gv_lang. GET LOCALE LANGUAGE gv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
 ["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT gv_prog FROM gt_source UNICODE ENABLING 'X'.","INSERT REPORT gv_prog FROM gt_source VERSION '...'."],
 ["CALL FUNCTION ... IN BACKGROUND TASK (tRFC)","abapcall_function_background_task.htm","ext",1,"원격 지원 함수 모듈을 트랜잭션 방식(tRFC)으로 부르는 옛 문장이에요. 현재 SAP LUW에 호출을 등록해 두었다가 COMMIT WORK 때 등록 순서대로 실행해요. ROLLBACK WORK는 등록을 지워요. bgRFC가 대신해요.","CALL FUNCTION 'Z_REMOTE_FM' IN BACKGROUND TASK DESTINATION 'DEST1' EXPORTING iv_id = 1.\nCOMMIT WORK.","CALL FUNCTION ... IN BACKGROUND UNIT (bgRFC)"],
 ["WAIT UNTIL (짧은 형태)","abapwait_obsolete.htm","ext",1,"WAIT UNTIL log_exp [UP TO sec SECONDS]. 는 WAIT FOR ASYNCHRONOUS TASKS UNTIL ...와 같아요. 완전한 형태만 써야 비동기 RFC를 기다린다는 뜻이 분명하고 WAIT FOR MESSAGING CHANNELS, WAIT FOR PUSH CHANNELS와 구별돼요.","WAIT UNTIL gv_done = abap_true UP TO 10 SECONDS.","WAIT FOR ASYNCHRONOUS TASKS UNTIL gv_done = abap_true UP TO 10 SECONDS."],
@@ -28,47 +28,73 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABP 핸들러 메서드 옛 선언 (FOR BEHAVIOR 등)": {
-  src: ["abenrap_obsolete.htm", "abenabp_obsolete.htm", "abapmethods_for_det_val_obs.htm", "abapmethods_for_event_rap_obs.htm"],
-  h: H9,
-  g: [["핸들러 클래스의 옛 선언", [
-    ["METHODS read FOR BEHAVIOR ...", "이름이 read로 고정된 옛 읽기 핸들러예요.", "METHODS meth FOR READ ..."],
-    ["METHODS modify FOR BEHAVIOR ...", "이름이 modify로 고정된 옛 변경 핸들러예요.", "METHODS meth FOR MODIFY ..."],
-    ["METHODS lock FOR BEHAVIOR ...", "이름이 lock으로 고정된 옛 잠금 핸들러예요.", "METHODS meth FOR LOCK ..."],
-    ["METHODS ... FOR DETERMINATION ... / FOR VALIDATION ...", "옛 선언이에요. 원문에는 대체 선언이 따로 적혀 있지 않았어요.", "FOR DETERMINE, FOR VALIDATE (확인 필요)"],
-    ["METHODS ... FOR EVENT ... FOR ...", "옛 이벤트 핸들러 선언이에요.", "METHODS ... FOR ENTITY EVENT ... FOR ..."]
-  ], H9]],
-  n: ["새 이름 규칙에서는 메서드 이름을 마음대로 정하고, 뜻은 FOR MODIFY, FOR READ, FOR LOCK 옵션이 정해요."],
-  chk: ["FOR DETERMINATION, FOR VALIDATION의 대체 선언 이름은 원문에 안 나와서 확인하지 못했어요. 지금 RAP 문서의 FOR DETERMINE, FOR VALIDATE로 알고 있지만 서버에서 확인해 주세요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["핸들러 클래스의 옛 선언", [
+      ["METHODS read FOR BEHAVIOR ...", "이름이 read로 고정된 옛 읽기 핸들러예요.", "METHODS meth FOR READ ..."],
+      ["METHODS modify FOR BEHAVIOR ...", "이름이 modify로 고정된 옛 변경 핸들러예요.", "METHODS meth FOR MODIFY ..."],
+      ["METHODS lock FOR BEHAVIOR ...", "이름이 lock으로 고정된 옛 잠금 핸들러예요.", "METHODS meth FOR LOCK ..."],
+      ["METHODS ... FOR DETERMINATION ... / FOR VALIDATION ...", "옛 선언이에요. 원문에는 대체 선언이 따로 적혀 있지 않았어요.", "FOR DETERMINE, FOR VALIDATE (확인 필요)"],
+      ["METHODS ... FOR EVENT ... FOR ...", "옛 이벤트 핸들러 선언이에요.", "METHODS ... FOR ENTITY EVENT ... FOR ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "새 이름 규칙에서는 메서드 이름을 마음대로 정하고, 뜻은 FOR MODIFY, FOR READ, FOR LOCK 옵션이 정해요."
+  ],
+  chk: [
+    "FOR DETERMINATION, FOR VALIDATION의 대체 선언 이름은 원문에 안 나와서 확인하지 못했어요. 지금 RAP 문서의 FOR DETERMINE, FOR VALIDATE로 알고 있지만 서버에서 확인해 주세요."
+  ],
+  src: [
+    "abenrap_obsolete.htm",
+    "abenabp_obsolete.htm",
+    "abapmethods_for_det_val_obs.htm",
+    "abapmethods_for_event_rap_obs.htm"
+  ]
 },
 "GET FEATURES (옛 EML)": {
-  src: ["abeneml_obsolete.htm"],
-  h: H9,
-  g: [["문장 형태", [
-    ["GET FEATURES ENTITY bdef FROM keys REQUEST request RESULT result_tab [response_param].", "짧은 형태예요. 엔티티 하나에 대한 정보를 읽어요.", "GET PERMISSIONS ENTITY ..."],
-    ["GET GLOBAL FEATURES ENTITY bdef REQUEST request RESULT result_tab.", "짧은 형태의 전역 기능 제어예요.", "GET PERMISSIONS ..."],
-    ["GET FEATURES OF bdef ENTITY bdef1 FROM keys REQUEST req RESULT result_tab [ENTITY bdef2 ...] [response_param].", "긴 형태예요. 여러 엔티티를 한 문장에서 물어요.", "GET PERMISSIONS OF ..."],
-    ["GET GLOBAL FEATURES OF bdef ENTITY ...", "긴 형태의 전역 기능 제어예요.", ""],
-    ["GET FEATURES OPERATIONS features_tab [response_param].  /  GET GLOBAL FEATURES OPERATIONS global_features_tab.", "동적 형태예요. 여러 엔티티의 여러 인스턴스를 한 문장에서 모아 물어요.", "GET PERMISSIONS OPERATIONS ..."]
-  ], H9], ["구문 요소", [
-    ["bdef", "RAP BO 루트 엔티티 이름이에요.", ""],
-    ["keys", "TYPE TABLE FOR [INSTANCE] FEATURES KEY 타입 인터널 테이블이에요.", ""],
-    ["ENTITY bdef1, ENTITY bdef2 ...", "bdef의 composition 트리에 속한 엔티티 이름이에요. 쿼리가 하나 이상 있어야 하고 루트도 넣을 수 있어요. BDEF에 별칭(alias)이 있으면 별칭을 쓰고 전체 이름을 쓰면 경고예요.", ""],
-    ["req", "TYPE STRUCTURE FOR [INSTANCE] FEATURES REQUEST 또는 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST 구조예요.", ""],
-    ["result_tab, response_param", "결과 인터널 테이블과 응답 매개변수예요.", ""],
-    ["features_tab, global_features_tab", "동적 형태의 인터널 테이블이고 각각 ABP_BEHV_FEATURES_TAB, ABP_BEHV_GLOBAL_PERMISSION_TAB 타입이에요.", ""]
-  ], ["구문 요소", "뜻", "비고"]], ["기능 제어 종류", [
-    ["전역 기능 제어", "특정 사용자 설정이나 비즈니스 범위 같은 외부 요소에 따라 달라지는 제어예요.", ""],
-    ["인스턴스 기능 제어", "엔티티 인스턴스의 상태에 따른 검사예요.", ""],
-    ["정적 기능 제어", "BDEF에서 readonly로 표시한 필드처럼 접근이 제한된 필드를 정해요.", ""]
-  ], ["종류", "뜻", "비고"]]],
-  n: ["정적 기능 제어는 BDEF에 직접 정의하지만 나머지 정보 조회는 RAP BO 제공자(provider) 구현에서 직접 해야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["문장 형태", [
+      ["GET FEATURES ENTITY bdef FROM keys REQUEST request RESULT result_tab [response_param].", "짧은 형태예요. 엔티티 하나에 대한 정보를 읽어요.", "GET PERMISSIONS ENTITY ..."],
+      ["GET GLOBAL FEATURES ENTITY bdef REQUEST request RESULT result_tab.", "짧은 형태의 전역 기능 제어예요.", "GET PERMISSIONS ..."],
+      ["GET FEATURES OF bdef ENTITY bdef1 FROM keys REQUEST req RESULT result_tab [ENTITY bdef2 ...] [response_param].", "긴 형태예요. 여러 엔티티를 한 문장에서 물어요.", "GET PERMISSIONS OF ..."],
+      ["GET GLOBAL FEATURES OF bdef ENTITY ...", "긴 형태의 전역 기능 제어예요.", ""],
+      ["GET FEATURES OPERATIONS features_tab [response_param].  /  GET GLOBAL FEATURES OPERATIONS global_features_tab.", "동적 형태예요. 여러 엔티티의 여러 인스턴스를 한 문장에서 모아 물어요.", "GET PERMISSIONS OPERATIONS ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["구문 요소", [
+      ["bdef", "RAP BO 루트 엔티티 이름이에요.", ""],
+      ["keys", "TYPE TABLE FOR [INSTANCE] FEATURES KEY 타입 인터널 테이블이에요.", ""],
+      ["ENTITY bdef1, ENTITY bdef2 ...", "bdef의 composition 트리에 속한 엔티티 이름이에요. 쿼리가 하나 이상 있어야 하고 루트도 넣을 수 있어요. BDEF에 별칭(alias)이 있으면 별칭을 쓰고 전체 이름을 쓰면 경고예요.", ""],
+      ["req", "TYPE STRUCTURE FOR [INSTANCE] FEATURES REQUEST 또는 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST 구조예요.", ""],
+      ["result_tab, response_param", "결과 인터널 테이블과 응답 매개변수예요.", ""],
+      ["features_tab, global_features_tab", "동적 형태의 인터널 테이블이고 각각 ABP_BEHV_FEATURES_TAB, ABP_BEHV_GLOBAL_PERMISSION_TAB 타입이에요.", ""]
+    ], ["구문 요소", "뜻", "비고"]],
+    ["기능 제어 종류", [
+      ["전역 기능 제어", "특정 사용자 설정이나 비즈니스 범위 같은 외부 요소에 따라 달라지는 제어예요.", ""],
+      ["인스턴스 기능 제어", "엔티티 인스턴스의 상태에 따른 검사예요.", ""],
+      ["정적 기능 제어", "BDEF에서 readonly로 표시한 필드처럼 접근이 제한된 필드를 정해요.", ""]
+    ], ["종류", "뜻", "비고"]]
+  ],
+  n: [
+    "정적 기능 제어는 BDEF에 직접 정의하지만 나머지 정보 조회는 RAP BO 제공자(provider) 구현에서 직접 해야 해요."
+  ],
+  src: [
+    "abeneml_obsolete.htm"
+  ]
 },
 "BDEF 파생 타입 FOR LOCK (옛)": {
-  src: ["abenrap_le_obsolete.htm"],
-  h: H9,
-  g: [["TYPE ... FOR LOCK", [
-    ["[TYPE] { TABLE | STRUCTURE } FOR LOCK bdef", "RAP BO 제공자와 소비자가 소통하는 특수 ABAP 타입이에요. 용도는 EML 문장 SET LOCKS에서 잠글 인스턴스를 정하는 것이고, 컴포넌트는 키(%key는 아님)이며 %is_draft와 %pid는 안 돼요. ADT에서는 요소 정보(F2)에 TYPE TABLE FOR KEY OF로 나타나요.", "TYPE TABLE FOR KEY OF bdef"]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["TYPE ... FOR LOCK", [
+      ["[TYPE] { TABLE | STRUCTURE } FOR LOCK bdef", "RAP BO 제공자와 소비자가 소통하는 특수 ABAP 타입이에요. 용도는 EML 문장 SET LOCKS에서 잠글 인스턴스를 정하는 것이고, 컴포넌트는 키(%key는 아님)이며 %is_draft와 %pid는 안 돼요. ADT에서는 요소 정보(F2)에 TYPE TABLE FOR KEY OF로 나타나요.", "TYPE TABLE FOR KEY OF bdef"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+    "abenrap_le_obsolete.htm"
+  ]
 },
 "dynpro SELECT (옛 흐름 로직)": {
   lvl: "심화", pre: [],
@@ -236,14 +262,22 @@ Object.assign(DETAIL, {
   ]
 },
 "SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)": {
-  src: ["abapget_locale_obsolete.htm", "abentext_environment_obsolete.htm"],
-  h: H9,
-  g: [["COUNTRY, MODIFIER", [
-    ["SET LOCALE LANGUAGE lang COUNTRY cntry", "나라별 텍스트 환경을 정하려던 옵션이에요. cntry는 최대 3글자 국가 키예요. 기능이 완전히 구현되지 않아 동작이 정해져 있지 않고, lang이 공백뿐이면 무시돼요. 서식 설정용 SET COUNTRY와 혼동하지 않아요.", "COUNTRY 없이 사용"],
-    ["SET LOCALE LANGUAGE lang MODIFIER mod", "한 나라 안에서 한 언어의 다른 로캘(예: 다른 정렬 기준)을 정하려던 옵션이에요. mod는 최대 8글자예요. 구현되지 않아서 무시돼요.", ""],
-    ["GET LOCALE LANGUAGE lang COUNTRY cntry MODIFIER mod", "COUNTRY는 현재 텍스트 환경의 국가 키를 읽으려던 것인데 구현이 끝나지 않아 결과가 정해져 있지 않고, SET COUNTRY의 서식 설정을 읽지도 않아요. MODIFIER는 구현되지 않아서 변수 mod를 초기화하기만 해요.", "결과를 쓰지 않아요"]
-  ], H9]],
-  n: ["GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["COUNTRY, MODIFIER", [
+      ["SET LOCALE LANGUAGE lang COUNTRY cntry", "나라별 텍스트 환경을 정하려던 옵션이에요. cntry는 최대 3글자 국가 키예요. 기능이 완전히 구현되지 않아 동작이 정해져 있지 않고, lang이 공백뿐이면 무시돼요. 서식 설정용 SET COUNTRY와 혼동하지 않아요.", "COUNTRY 없이 사용"],
+      ["SET LOCALE LANGUAGE lang MODIFIER mod", "한 나라 안에서 한 언어의 다른 로캘(예: 다른 정렬 기준)을 정하려던 옵션이에요. mod는 최대 8글자예요. 구현되지 않아서 무시돼요.", ""],
+      ["GET LOCALE LANGUAGE lang COUNTRY cntry MODIFIER mod", "COUNTRY는 현재 텍스트 환경의 국가 키를 읽으려던 것인데 구현이 끝나지 않아 결과가 정해져 있지 않고, SET COUNTRY의 서식 설정을 읽지도 않아요. MODIFIER는 구현되지 않아서 변수 mod를 초기화하기만 해요.", "결과를 쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."
+  ],
+  src: [
+    "abapget_locale_obsolete.htm",
+    "abentext_environment_obsolete.htm"
+  ]
 },
 "INSERT REPORT, UNICODE ENABLING": {
   lvl: "심화", pre: [],
@@ -373,12 +407,19 @@ Object.assign(DETAIL, {
   ]
 },
 "MARK (지원 안 함)": {
-  src: ["abenunsupported_obsolete.htm"],
-  h: H9,
-  g: [["MARK.", [
-    ["MARK.", "지원하지 않는 문장이에요. 동작이 정의되지 않았고 문서도 없고 클래스 안에서는 쓸 수 없어요.", "쓰지 않아요"]
-  ], H9]],
-  n: ["R/2 시절 문장이고 시스템 필드 sy-marky가 이 문장과 관련 있어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["MARK.", [
+      ["MARK.", "지원하지 않는 문장이에요. 동작이 정의되지 않았고 문서도 없고 클래스 안에서는 쓸 수 없어요.", "쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "R/2 시절 문장이고 시스템 필드 sy-marky가 이 문장과 관련 있어요."
+  ],
+  src: [
+    "abenunsupported_obsolete.htm"
+  ]
 }
 });
 

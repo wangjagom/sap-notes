@@ -13889,7 +13889,7 @@ D.push(
 ["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA gs_cust TYPE zs_customer.\n\ngs_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(gs_addr) = gs_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
 ["DDIC DDL: DEFINE STRUCTURE","abenddicddl_define_structure.htm","ddic",0,"ADT(Eclipse)에서 DDIC Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 앞에 필수 애너테이션(짧은 설명, Enhancement Category)을 쓰고, { } 안에 성분과 INCLUDE를 세미콜론으로 나눠 적어요. SE11 화면에서 정하는 속성을 모두 쓸 수 있어요.","@EndUserText.label : 'Flight info'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\ndefine structure zs_flight_info {\n  carrid    : s_carr_id;\n  connid    : s_conn_id;\n  @Semantics.amount.currencyCode : 'zs_flight_info.currency'\n  price     : s_price;\n  currency  : s_currcode;\n  note      : abap.char(40);\n  addr      : include zs_address with suffix _ho;\n}",""],
 ["DDIC: Table Type","abenddic_table_types.htm","ddic",0,"인터널 테이블의 타입을 전역으로 정의한 DDIC 객체예요. 줄 타입, 테이블 종류(Standard/Sorted/Hashed 등), 테이블 키를 정해요. TYPES ... TABLE OF로 정할 수 있는 것과 똑같아요. 메서드·함수 모듈 파라미터 타입으로 많이 써요.","\" SE11 → Data type → Table Type ZTT_SPFLI\n\"   줄 타입 SPFLI, Sorted, 키 CARRID CONNID (Unique)\nDATA gt_spfli TYPE ztt_spfli.\n\nSELECT * FROM spfli INTO TABLE @gt_spfli.",""],
-["DDIC: Type Pool","abenddic_type_groups.htm","ddic",1,"TYPE-POOL로 시작하는 DDIC 관리 프로그램이에요. 전역 타입·상수·매크로를 담아요. 이름은 5글자까지예요. 지금은 새로 만들지 않아요.","\" 기존 Type Pool 사용 (예: ABAP)\nDATA lv_flag TYPE abap_bool.\nlv_flag = abap_true.","새로 만들 때는 전역 클래스나 인터페이스의 PUBLIC SECTION에 TYPES와 CONSTANTS를 정의해요. 기존 Type Pool은 계속 쓸 수 있어요."]
+["DDIC: Type Pool","abenddic_type_groups.htm","ddic",1,"TYPE-POOL로 시작하는 DDIC 관리 프로그램이에요. 전역 타입·상수·매크로를 담아요. 이름은 5글자까지예요. 지금은 새로 만들지 않아요.","\" 기존 Type Pool 사용 (예: ABAP)\nDATA gv_flag TYPE abap_bool.\ngv_flag = abap_true.","새로 만들 때는 전역 클래스나 인터페이스의 PUBLIC SECTION에 TYPES와 CONSTANTS를 정의해요. 기존 Type Pool은 계속 쓸 수 있어요."]
 );
 
 Object.assign(DETAIL, {
@@ -14128,7 +14128,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Type Pool": {
-  src: [],
+  lvl: "심화", pre: ["TYPE-POOL", "TYPE-POOLS"],
   g: [
     ["규칙", [
       ["이름", "5글자까지, 영문자·숫자·밑줄, 영문자로 시작. 네임스페이스 접두사(4글자까지)", "ABAP, SLIS"],
@@ -14139,6 +14139,9 @@ Object.assign(DETAIL, {
   n: [
     "프로그램 쪽 문장은 [[TYPE-POOL]]과 [[TYPE-POOLS]]를 봐요.",
     "자주 쓰는 Type Pool은 ABAP예요(abap_bool, abap_true 등)."
+  ],
+  src: [
+
   ]
 }
 });
@@ -14509,7 +14512,7 @@ D.push(
 ["DDIC: Projection View","abenddic_projection_views.htm","ddic",0,"테이블 하나에서 필드 일부만 보이게 하는 View예요. 데이터베이스에 View를 만들지 않고, ABAP SQL이 실행될 때 기본 테이블 SQL로 바꿔요. 선택 조건은 못 줘요. ABAP SQL로만 읽고 쓸 수 있어요.","\" Projection View ZP_SPFLI: CARRID, CONNID, CITYFROM, CITYTO만\nSELECT * FROM zp_spfli\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(gt_proj).",""],
 ["DDIC: Maintenance View","abenddic_maintenance_views.htm","ddic",0,"Foreign Key로 이어진 여러 테이블을 SM30 한 화면에서 같이 고치기 위한 View예요. 데이터베이스에 만들지 않고 ABAP SQL로도 못 읽어요. SE54(Table Maintenance Generator)로 유지보수 화면을 만들어 SM30/SM31에서 써요.","\" SE11 → View → Maintenance view ZVM_CARR\n\"   Primary table SCARR, Secondary table SCARRT (FK)\n\" SE54로 유지보수 화면 생성 → SM30에서 ZVM_CARR 입력",""],
 ["DDIC: Help View","abenddic_help_views.htm","ddic",0,"Search Help의 선택 방법으로 쓰는 View예요. Outer Join이라서 기본(primary) 테이블 줄은 보조 테이블에 짝이 없어도 모두 보여요. 데이터베이스에 만들지 않고 ABAP SQL로 못 읽어요.","\" SE11 → View → Help view ZVH_CONN\n\"   Primary table SPFLI, Secondary table SCARR (FK)\n\" Search Help ZSH_CONN의 Selection Method = ZVH_CONN",""],
-["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(lt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
+["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(gt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
 ["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(gt_meal).",""],
 ["DDIC DDL: EXTEND TYPE","abenddicddl_extend_type.htm","ddic",0,"ADT에서 Append Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 기존 Structure나 Database Table에 성분을 붙이고, EXTEND로 기존 필드의 Search Help·Foreign Key를 덮어써요.","@EndUserText.label : 'Append for SFLIGHT'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\nextend type sflight with zasflight {\n  zzmeal : abap.char(10);\n}",""],
 ["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(gt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
@@ -14650,11 +14653,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: External View (Obsolete)": {
-  src: ["abenddic_obsolete.htm"],
-  p: [
-    "활성화하면 HANA DB에 HANA View를 가리키는 별명(alias)이 만들어지고, HANA 타입이 DDIC Built-in 타입으로 매핑돼요. SE11에서는 보기만 하고 고칠 수 없어요.",
-    "HANA View가 없는 DB에서 읽으면 잡을 수 없는 예외 DBSQL_TABLE_UNKNOWN이 나요. 표준 DB가 HANA가 아니면 HANA 보조 연결로만 읽을 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["활성화하면 HANA DB에 HANA View를 가리키는 별명(alias)이 만들어지고, HANA 타입이 DDIC Built-in 타입으로 매핑돼요. SE11에서는 보기만 하고 고칠 수 없어요.", "HANA View가 없는 DB에서 읽으면 잡을 수 없는 예외 DBSQL_TABLE_UNKNOWN이 나요. 표준 DB가 HANA가 아니면 HANA 보조 연결로만 읽을 수 있어요."],
   g: [
     ["HANA 타입 매핑", [
       ["SMALLINT / INTEGER / BIGINT", "INT2 / INT4 / INT8", ""],
@@ -14669,6 +14669,9 @@ Object.assign(DETAIL, {
     "Analytic View는 SELECT *로 못 읽어요. 열과 GROUP BY를 적어야 해요.",
     "파라미터가 있는 Calculation View는 모든 파라미터에 기본값이 있어야 읽혀요.",
     "SAP Note 2465027, 3116165를 참고해요."
+  ],
+  src: [
+    "abenddic_obsolete.htm"
   ]
 },
 "DDIC: 확장 (Append·Customizing Include)": {
@@ -15039,7 +15042,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["타입", [
       ["DF16_SCL, DF34_SCL", "스케일 있는 10진 부동 소수 대체 타입. 바로 뒤 INT2 스케일 열 필요. 쓰지 않아요", "DECFLOAT16/34"],
@@ -15047,7 +15050,12 @@ Object.assign(DETAIL, {
       ["VARC", "옛 가변 글자. 새로 정의 불가. ABAP SQL에서 STRING·LCHR와 같은 제한", "SSTRING, STRING"]
     ], ["타입", "내용", "대신"]]
   ],
-  n: ["이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."]
+  n: [
+    "이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."
+  ],
+  src: [
+
+  ]
 },
 "DDIC: Generic 타입 (any, numeric)": {
   lvl: "심화", pre: [],
@@ -18088,6 +18096,92 @@ Object.assign(DETAIL, {
       ["CX_SY_RMC_SYSTEM_FAILURE", "RMC_SYSTEM_FAILURE", ""],
       ["CX_SY_LOCALIZATION_ERROR", "TEXTENV_CODEPAGE_NOT_ALLOWED, TEXTENV_INVALID, TEXTENV_KEY_INVALID", ""]
     ], ["예외 클래스", "잡을 수 있는 런타임 오류 이름", "비고"]]
+  ]
+}
+});
+
+// ===== 묶음 29: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["POSIX 정규식 문법 (옛), 세부","abenregular_expressions_obsolete.htm","str",1,"POSIX 정규식 문법 (옛)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["POSIX 정규식 문법 (옛), 세부 2","abenregular_expressions_obsolete.htm","str",1,"POSIX 정규식 문법 (옛)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["옛 시스템 필드 (sy-appli, sy-ttabc 등), 세부","abenbuilt_in_obsolete.htm","d",1,"옛 시스템 필드 (sy-appli, sy-ttabc 등)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["Context (옛), 세부","abencontext.htm","d",1,"Context (옛)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것), 세부","abencds_define_view_v1.htm","cds",1,"CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"POSIX 정규식 문법 (옛), 세부": {
+  lvl: "심화", pre: ["POSIX 정규식 문법 (옛)"],
+  g: [
+    ["바꿀 텍스트의 특수 문자", [
+      ["$0, $&", "일치한 부분 전체", ""],
+      ["$1, $2, $3 ...", "하위 그룹 등록 내용", ""],
+      ["$`", "일치한 부분 바로 앞 텍스트", ""],
+      ["$'", "일치한 부분 바로 뒤 텍스트", ""]
+    ], ["특수 문자", "뜻", "비고"]],
+    ["간략 정규식(simplified)과의 차이", [
+      ["*", "그대로 지원해요", ""],
+      ["+", "지원하지 않아요 (일반 글자)", ""],
+      ["{ }, ( )", "일반 문법에서 기능을 가지려면 \\{ \\}, \\( \\)로 써요", ""],
+      ["[ ]", "그대로 지원해요", ""],
+      ["|, (?= ), (?! ), (?: )", "지원하지 않아요", ""]
+    ], ["일반 문법", "간략 문법", "비고"]],
+    ["단일 문자 패턴의 특수 문자 (이어서)", [
+      ["[[:alnum:]], [[:alpha:]], [[:blank:]], [[:cntrl:]], [[:digit:]], [[:graph:]], [[:lower:]], [[:print:]], [[:punct:]], [[:space:]], [[:unicode:]], [[:upper:]], [[:word:]], [[:xdigit:]]", "글자 종류 이름이에요. 영숫자, 문자, 공백과 탭, 제어 문자, 숫자, 공백·탭 빼고 보이는 글자, 소문자, 보이는 모든 글자, 문장 부호, 공백·탭·캐리지 리턴·줄 바꿈, 코드가 255보다 큰 유니코드 글자, 대문자, 영숫자와 _, 16진수 숫자. [ ] 안에서만 동작해서 [:digit:]은 :, d, g, i, t 글자 집합이에요. 언어와 플랫폼에 따라 달라서 조심해야 해요", ""],
+      ["\\a \\f \\n \\r \\t \\v", "플랫폼에 따라 다른 제어 문자", ""],
+      ["[..], [==]", "나중을 위해 예약된 문법(동치 클래스 등)", ""]
+    ], ["특수 문자", "뜻", "비고"]]
+  ],
+  n: [
+    "이어지는 내용은 [[POSIX 정규식 문법 (옛), 세부 2]]에 있어요."
+  ]
+},
+"POSIX 정규식 문법 (옛), 세부 2": {
+  lvl: "심화", pre: ["POSIX 정규식 문법 (옛)"],
+  g: [
+    ["문자열 패턴의 특수 문자 (이어서)", [
+      ["{n,m}?, *?, +?, (? ... )", "나중을 위해 예약된 문법", ""]
+    ], ["특수 문자", "뜻", "비고"]],
+    ["주의 더 보기", [
+      ["주의 1", "이 구현은 Boost.Regex 1.31을 써요. 다른 POSIX 기반 구현과 문법과 의미가 다를 수 있어요.", ""],
+      ["주의 2", "원문에 있는 일치 예제 표(패턴, 텍스트, 일치 결과)는 옮기지 않았어요.", ""]
+    ]]
+  ]
+},
+"옛 시스템 필드 (sy-appli, sy-ttabc 등), 세부": {
+  lvl: "심화", pre: ["옛 시스템 필드 (sy-appli, sy-ttabc 등)"],
+  g: [
+    ["R/2 시절에서 남은 값 없는 필드 (이어서)", [
+      ["sy-marky", "R/2 옛 문장 MARK의 현재 줄 글자예요.", "쓰지 않아요"],
+      ["sy-msgli, sy-sfnam", "문서화되지 않은 필드예요.", "쓰지 않아요"],
+      ["sy-pagct", "R/2의 리스트당 최대 페이지 수예요.", "쓰지 않아요"],
+      ["sy-sponr, sy-tfdsn", "R/2에서 TRANSFER로 스풀 파일을 처리할 때 쓰던 번호, 익스트랙트 외부 파일 이름이에요.", "쓰지 않아요"],
+      ["sy-tmaxl, sy-tname, sy-toccu, sy-tpagi, sy-ttabc, sy-ttabi", "인터널 테이블의 최대 항목 수, 읽고 쓴 테이블 이름, 처음 메모리 요구량, 페이징 영역 저장 여부, 마지막 읽은 줄 인덱스, 프로그램 메모리 내 오프셋이에요. 안 채워져요.", "sy-tabix, DESCRIBE TABLE ... LINES, lines( )"],
+      ["sy-willi, sy-winco, sy-windi, sy-winro, sy-winsl", "상세 목록(GUI 창)의 선택 줄 번호, 커서 위치(열·행), 리스트 인덱스, 선택 줄 내용이에요.", "각각 sy-lilli, sy-cucol, sy-lsind, sy-curow, sy-lisel"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["R/2 시절에서 남은 값 없는 필드 (이어서)", [
+      ["sy-winx1, sy-winx2, sy-winy1, sy-winy2", "상세 목록 창 좌표예요. 더 쓰지 않아요.", "쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ]
+},
+"Context (옛), 세부": {
+  lvl: "심화", pre: ["Context (옛)"],
+  g: [
+    ["Context 버퍼 (이어서)", [
+      ["성능", "E 버퍼가 가장 빨라요. DEMAND가 요청한 값을 한 번에 찾을 수 있어서예요. 대신 I 버퍼보다 적은 결과가 나올 수 있어요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ]
+},
+"CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것), 세부": {
+  lvl: "심화", pre: ["CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)"],
+  g: [
+    ["View Entity와 문법 차이 (대표)", [
+      ["뷰 이름", "DDIC View 이름 + CDS 엔티티 이름 두 개", "View Entity는 하나"],
+      ["SELECT *", "됨(조인·UNION이 없을 때)", "View Entity는 안 돼요."],
+      ["파라미터", ":pname 또는 $parameters.pname", "View Entity는 $parameters.pname만"],
+      ["리터럴", "#domain.'값' / :domain.'값' 처럼 Domain 접두사", "View Entity는 타입 리터럴"],
+      ["클라이언트·버퍼", "어노테이션으로 지정", "View Entity는 자동·엔티티 버퍼"],
+      ["확장", "EXTEND VIEW (Append View)", "EXTEND VIEW ENTITY"]
+    ], ["항목", "DDIC-based View", "View Entity"]]
   ]
 }
 });
@@ -25002,18 +25096,22 @@ Object.assign(DETAIL, {
   ]
 },
 "CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)": {
-  src: ["abencds_f1_extend_view_annotations.htm"],
-  p: [
-    "모양: @AbapCatalog.sqlViewAppendName: 'APPEND_VIEW' [@extension_annot ...] EXTEND VIEW ddic_based_view WITH cds_view_extension [association ...] { select_list_extension } [GROUP BY ...] [UNION [ALL] { ... }] [;]. 확장할 뷰는 CDS 엔티티 이름으로 써요(CDS 관리 DDIC View 이름은 안 돼요).",
-    "확장 조건(viewEnhancementCategory)과 GROUP BY·UNION 추가 규칙은 EXTEND VIEW ENTITY와 비슷해요."
-  ],
+  lvl: "심화", pre: ["CDS: EXTEND VIEW ENTITY"],
+  p: ["모양: @AbapCatalog.sqlViewAppendName: 'APPEND_VIEW' [@extension_annot ...] EXTEND VIEW ddic_based_view WITH cds_view_extension [association ...] { select_list_extension } [GROUP BY ...] [UNION [ALL] { ... }] [;]. 확장할 뷰는 CDS 엔티티 이름으로 써요(CDS 관리 DDIC View 이름은 안 돼요).", "확장 조건(viewEnhancementCategory)과 GROUP BY·UNION 추가 규칙은 EXTEND VIEW ENTITY와 비슷해요."],
   g: [
     ["확장 어노테이션", [
       ["AbapCatalog.sqlViewAppendName", "DDIC Append View 이름. 최대 16자, 글자·숫자·_, 네임스페이스 접두사로 시작", "'ZXFLIGHT_APP'"]
     ], ["어노테이션", "뜻", "값 예"]]
   ],
-  n: ["새 개발에는 [[CDS: EXTEND VIEW ENTITY]]를 써요."],
-  chk: ["EXTEND VIEW의 다른 extension_annot(AbapCatalog 이외)은 확인하지 않았어요."]
+  n: [
+    "새 개발에는 [[CDS: EXTEND VIEW ENTITY]]를 써요."
+  ],
+  chk: [
+    "EXTEND VIEW의 다른 extension_annot(AbapCatalog 이외)은 확인하지 않았어요."
+  ],
+  src: [
+    "abencds_f1_extend_view_annotations.htm"
+  ]
 },
 "CDS: 순환 의존과 엔티티 종류 바꾸기": {
   lvl: "심화", pre: [],
@@ -25372,22 +25470,16 @@ Object.assign(DETAIL, {
 // ===== 원본 전체 묶음 7: ABAP CDS (8) 쓰지 말 것: DDIC-based View(DEFINE VIEW)와 옛 접근·어노테이션 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)","abencds_define_view_v1.htm","cds",1,"옛 CDS 뷰예요. DEFINE VIEW로 정의하고 @AbapCatalog.sqlViewName으로 이름을 준 CDS 관리 DDIC View가 함께 만들어져요. 7.40 SP05부터 오랫동안 유일한 CDS 뷰였지만, 7.55부터 나온 View Entity가 후속이라 새로 만들지 않아요.","// 옛 방식 (읽을 줄만 알면 돼요)\n@AbapCatalog.sqlViewName: 'ZV_FLIGHT_OLD'\n@AbapCatalog.compiler.compareFilter: true\n@ClientHandling.algorithm: #SESSION_VARIABLE\n@AccessControl.authorizationCheck: #CHECK\ndefine view ZI_FlightOld\n  with parameters p_carr : s_carr_id\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      price\n}\nwhere carrid = :p_carr","define view entity ZI_Flight as select from sflight { ... } (→ CDS: DEFINE VIEW ENTITY). 마이그레이션 프로그램 RUTDDLSV2MIGRATION"],
+["CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)","abencds_define_view_v1.htm","cds",1,"옛 CDS 뷰예요. DEFINE VIEW로 정의하고 @AbapCatalog.sqlViewName으로 이름을 준 CDS 관리 DDIC View가 함께 만들어져요. 7.40 SP05부터 오랫동안 유일한 CDS 뷰였지만, 7.55부터 나온 View Entity가 후속이라 새로 만들지 않아요.","// 옛 방식 (읽을 줄만 알면 돼요)\n@AbapCatalog.sqlViewName: 'ZV_FLIGHT_OLD'\n@AbapCatalog.compiler.compareFilter: true\n@ClientHandling.algorithm: #SESSION_VARIABLE\n@AccessControl.authorizationCheck: #CHECK\ndefine view ZI_FlightOld\n  with parameters pa_carr : s_carr_id\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      price\n}\nwhere carrid = :pa_carr","define view entity ZI_Flight as select from sflight { ... } (→ CDS: DEFINE VIEW ENTITY). 마이그레이션 프로그램 RUTDDLSV2MIGRATION"],
 ["CDS: DDIC-based View SELECT·Association (쓰지 말 것)","abencds_select_statement_v1.htm","cds",1,"DDIC-based View의 SELECT 문, 데이터 소스·JOIN, Association·Composition, 선택 목록, WHERE·GROUP BY·HAVING·UNION 규칙이에요. 구조는 View Entity와 거의 같지만 SELECT *, 이름 목록, 별칭을 쓴 ON 조건 같은 옛 문법이 있어요.","// 옛 방식: SELECT * 가 돼요(View Entity는 안 돼요)\n@AbapCatalog.sqlViewName: 'ZV_CARR_OLD'\ndefine view ZI_CarrierOld as select from scarr\n{\n  *\n}","View Entity의 CDS: SELECT (View Entity), CDS: ASSOCIATION (View Entity), CDS: 선택 목록 (element, KEY, AS), CDS: WHERE, GROUP BY, HAVING (View Entity), CDS: UNION, INTERSECT, EXCEPT (View Entity)를 써요."],
 ["CDS: DDIC-based View 식·함수·조건 (쓰지 말 것)","abencds_operands_and_expr_v1.htm","cds",1,"DDIC-based View의 피연산자(리터럴, 필드, :파라미터, 세션 변수), 식(산술·집계·CASE·CAST), 내장 함수, 조건, 경로 식 규칙이에요. View Entity와 함수 이름·뜻은 대부분 같고, 타입 리터럴이 없고 Domain 접두사 리터럴과 :pname 표기가 있는 점 등이 달라요.","// 옛 방식\n@AbapCatalog.sqlViewName: 'ZV_FLCALC_OLD'\ndefine view ZI_FlightCalcOld\n  with parameters p_rate : abap.dec( 5, 2 )\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      price * :p_rate             as Gross,\n      #s_class.'Y'                as EconomyClass\n}","View Entity의 식·함수 항목(CDS: 산술식, CDS: CASE (View Entity), CDS: CAST (View Entity), CDS: SQL 함수, CDS: 조건 (cds_cond), CDS: 경로 식 ...)을 써요."],
-["CDS: CDS 관리 DDIC View (@AbapCatalog.sqlViewName, 쓰지 말 것)","abencds_database_view.htm","cds",1,"DDIC-based View를 활성화하면 함께 생기는 읽기 전용 DDIC DB 뷰예요. 이름은 @AbapCatalog.sqlViewName으로 정하고, DB SQL 뷰도 같은 이름으로 생겨요. 순수한 기술용 도우미라서 ABAP에서 이 이름으로 접근하지 않아요.","\" 쓰지 말 것: CDS 관리 DDIC View 이름으로 읽기 (7.50부터 엄격 모드에서 금지)\n\" SELECT * FROM zv_flight_old INTO TABLE @DATA(lt_old).\n\n\" CDS 엔티티 이름으로 읽어요\nSELECT * FROM zi_flightold( p_carr = 'LH' ) INTO TABLE @DATA(lt_flight).","CDS 엔티티 이름으로 접근하고, 새 뷰는 View Entity로 만들어요(DDIC View가 생기지 않아요)."]
+["CDS: CDS 관리 DDIC View (@AbapCatalog.sqlViewName, 쓰지 말 것)","abencds_database_view.htm","cds",1,"DDIC-based View를 활성화하면 함께 생기는 읽기 전용 DDIC DB 뷰예요. 이름은 @AbapCatalog.sqlViewName으로 정하고, DB SQL 뷰도 같은 이름으로 생겨요. 순수한 기술용 도우미라서 ABAP에서 이 이름으로 접근하지 않아요.","\" 쓰지 말 것: CDS 관리 DDIC View 이름으로 읽기 (7.50부터 엄격 모드에서 금지)\n\" SELECT * FROM zv_flight_old INTO TABLE @DATA(gt_old).\n\n\" CDS 엔티티 이름으로 읽어요\nSELECT * FROM zi_flightold( pa_carr = 'LH' ) INTO TABLE @DATA(gt_flight).","CDS 엔티티 이름으로 접근하고, 새 뷰는 View Entity로 만들어요(DDIC View가 생기지 않아요)."]
 );
 
 Object.assign(DETAIL, {
 "CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것)": {
-  src: ["abencds_obsolete.htm", "abencds_entities_obsolete.htm", "abencds_ddic_entity.htm", "abencds_v1_views.htm", "abencds_view_anno_v1.htm", "abencds_define_root_view_v1.htm", "abencds_name_list_v1.htm", "abencds_parameter_list_v1.htm"],
-  p: [
-    "모양: [@entity_annot] @AbapCatalog.sqlViewName: 'CDS_DB_VIEW' [@view_annot] [DEFINE] [ROOT] VIEW ddic_based_view [name_list] [parameter_list] AS select_statement [;]. sqlViewName이 꼭 필요하고, 이 이름으로 CDS 관리 DDIC View와 DB SQL 뷰가 생겨요. 이 이름은 후속 시스템으로 전송한 뒤에는 바꿀 수 없어요.",
-    "DDIC-based 엔티티는 CDS 엔티티이면서 DDIC 객체(DDIC View)이기도 해요. 지금 DDIC-based 엔티티 종류는 DDIC-based View 하나예요. 아래 위 호환을 위해 계속 지원돼요.",
-    "View Entity의 장점: 활성화 때 DDIC View를 만들지 않음, 활성화 성능 향상, 문법 단순화, 더 엄격한 검사(어노테이션 검사 등).",
-    "name_list ( name1, name2, ... ): 선택 목록 요소 이름을 순서대로 다시 정해요(AS 별칭을 덮어써요). 있으면 모든 요소 이름을 써야 하고, SELECT *나 $EXTENSION.*에는 쓸 수 없어요. 이름 목록이 있는 뷰는 EXTEND VIEW로 확장할 수 없어요.",
-    "마이그레이션: RUTDDLS_MIGRATION_CANDIDATES로 View Entity로 옮길 수 있는지 평가하고, RUTDDLSV2MIGRATION이 옮기는 여러 단계를 자동화해요. RUT_WHERE_USE_SQLVIEW는 CDS 관리 DDIC View를 쓰는 곳을 찾아요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY", "CDS: WITH PARAMETERS (입력 파라미터)", "CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)"],
+  p: ["모양: [@entity_annot] @AbapCatalog.sqlViewName: 'CDS_DB_VIEW' [@view_annot] [DEFINE] [ROOT] VIEW ddic_based_view [name_list] [parameter_list] AS select_statement [;]. sqlViewName이 꼭 필요하고, 이 이름으로 CDS 관리 DDIC View와 DB SQL 뷰가 생겨요. 이 이름은 후속 시스템으로 전송한 뒤에는 바꿀 수 없어요.", "DDIC-based 엔티티는 CDS 엔티티이면서 DDIC 객체(DDIC View)이기도 해요. 지금 DDIC-based 엔티티 종류는 DDIC-based View 하나예요. 아래 위 호환을 위해 계속 지원돼요.", "View Entity의 장점: 활성화 때 DDIC View를 만들지 않음, 활성화 성능 향상, 문법 단순화, 더 엄격한 검사(어노테이션 검사 등).", "name_list ( name1, name2, ... ): 선택 목록 요소 이름을 순서대로 다시 정해요(AS 별칭을 덮어써요). 있으면 모든 요소 이름을 써야 하고, SELECT *나 $EXTENSION.*에는 쓸 수 없어요. 이름 목록이 있는 뷰는 EXTEND VIEW로 확장할 수 없어요.", "마이그레이션: RUTDDLS_MIGRATION_CANDIDATES로 View Entity로 옮길 수 있는지 평가하고, RUTDDLSV2MIGRATION이 옮기는 여러 단계를 자동화해요. RUT_WHERE_USE_SQLVIEW는 CDS 관리 DDIC View를 쓰는 곳을 찾아요."],
   g: [
     ["DDIC-based View 어노테이션 (View Entity와 다른 것)", [
       ["AbapCatalog.sqlViewName", "CDS 관리 DDIC View 이름(필수, 최대 16자)", "'ZV_FLIGHT_OLD'"],
@@ -25396,23 +25488,26 @@ Object.assign(DETAIL, {
       ["ClientHandling.type", "#INHERITED(기본, 데이터 소스에 따라), #CLIENT_DEPENDENT, #CLIENT_INDEPENDENT", "#INHERITED"],
       ["ClientHandling.algorithm", "#AUTOMATED(종속일 때 기본, 조인 확장), #SESSION_VARIABLE($session.client로 거르기), #NONE(독립일 때 기본, 자동 처리 없음)", "#SESSION_VARIABLE"],
       ["AbapCatalog.preserveKey, AbapCatalog.dbHints", "옛 어노테이션(DDIC View 키 정의, DB 힌트)", ""]
-    ], ["어노테이션", "뜻", "값 예"]],
-    ["View Entity와 문법 차이 (대표)", [
-      ["뷰 이름", "DDIC View 이름 + CDS 엔티티 이름 두 개", "View Entity는 하나"],
-      ["SELECT *", "됨(조인·UNION이 없을 때)", "View Entity는 안 돼요."],
-      ["파라미터", ":pname 또는 $parameters.pname", "View Entity는 $parameters.pname만"],
-      ["리터럴", "#domain.'값' / :domain.'값' 처럼 Domain 접두사", "View Entity는 타입 리터럴"],
-      ["클라이언트·버퍼", "어노테이션으로 지정", "View Entity는 자동·엔티티 버퍼"],
-      ["확장", "EXTEND VIEW (Append View)", "EXTEND VIEW ENTITY"]
-    ], ["항목", "DDIC-based View", "View Entity"]]
+    ], ["어노테이션", "뜻", "값 예"]]
   ],
   n: [
     "ROOT, parameter_list, Association·Composition 규칙은 View Entity와 같은 뜻이에요(→ [[CDS: DEFINE VIEW ENTITY]], [[CDS: WITH PARAMETERS (입력 파라미터)]]).",
-    "옛 @ClientDependent: true/false는 @ClientHandling으로 대신해요. 확장은 [[CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)]]를 봐요."
+    "옛 @ClientDependent: true/false는 @ClientHandling으로 대신해요. 확장은 [[CDS: EXTEND VIEW (DDIC-based View 확장, 쓰지 말 것)]]를 봐요.",
+    "나머지 옵션과 주의는 [[CDS: DEFINE VIEW (DDIC-based View, 쓰지 말 것), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_obsolete.htm",
+    "abencds_entities_obsolete.htm",
+    "abencds_ddic_entity.htm",
+    "abencds_v1_views.htm",
+    "abencds_view_anno_v1.htm",
+    "abencds_define_root_view_v1.htm",
+    "abencds_name_list_v1.htm",
+    "abencds_parameter_list_v1.htm"
   ]
 },
 "CDS: DDIC-based View SELECT·Association (쓰지 말 것)": {
-  src: ["abencds_data_source_v1.htm", "abencds_joined_data_source_v1.htm", "abencds_association_v1.htm", "abencds_assoc_join_v1.htm", "abencds_simple_association_v1.htm", "abencds_composition_v1.htm", "abencds_to_parent_assoc_v1.htm", "abencds_cond_expr_on_assoc_v1.htm", "abencds_select_list_v1.htm", "abencds_select_list_entry_v1.htm", "abencds_element_annotations_v1.htm", "abencds_select_list_association_v1.htm", "abencds_select_clauses_v1.htm", "abencds_where_clause_v1.htm", "abencds_cond_expr_where_v1.htm", "abencds_group_by_v1.htm", "abencds_having_clause_v1.htm", "abencds_cond_expr_having_v1.htm", "abencds_union_v1.htm"],
+  lvl: "심화", pre: ["CDS: SELECT (View Entity)", "CDS: ASSOCIATION (View Entity)", "CDS: UNION, INTERSECT, EXCEPT (View Entity)"],
   g: [
     ["View Entity와 다른 점", [
       ["선택 목록 *", "데이터 소스의 모든 필드를 요소로 하고 현재 뷰의 Association을 모두 공개해요. 데이터 소스 뷰가 공개한 Association은 공개하지 않아요. 조인·UNION이 있으면 못 써요", "{ * }"],
@@ -25422,11 +25517,36 @@ Object.assign(DETAIL, {
       ["집합 연산", "UNION [ALL]만 있어요(INTERSECT·EXCEPT 없음)", ""]
     ], ["항목", "DDIC-based View", "예"]]
   ],
-  n: ["새 뷰에는 [[CDS: SELECT (View Entity)]], [[CDS: ASSOCIATION (View Entity)]], [[CDS: UNION, INTERSECT, EXCEPT (View Entity)]]를 써요."],
-  chk: ["DDIC-based View의 각 절 세부 규칙은 View Entity와의 차이만 요약했어요. 옛 뷰를 고칠 때는 해당 _v1 원문 페이지를 확인해요."]
+  n: [
+    "새 뷰에는 [[CDS: SELECT (View Entity)]], [[CDS: ASSOCIATION (View Entity)]], [[CDS: UNION, INTERSECT, EXCEPT (View Entity)]]를 써요."
+  ],
+  chk: [
+    "DDIC-based View의 각 절 세부 규칙은 View Entity와의 차이만 요약했어요. 옛 뷰를 고칠 때는 해당 _v1 원문 페이지를 확인해요."
+  ],
+  src: [
+    "abencds_data_source_v1.htm",
+    "abencds_joined_data_source_v1.htm",
+    "abencds_association_v1.htm",
+    "abencds_assoc_join_v1.htm",
+    "abencds_simple_association_v1.htm",
+    "abencds_composition_v1.htm",
+    "abencds_to_parent_assoc_v1.htm",
+    "abencds_cond_expr_on_assoc_v1.htm",
+    "abencds_select_list_v1.htm",
+    "abencds_select_list_entry_v1.htm",
+    "abencds_element_annotations_v1.htm",
+    "abencds_select_list_association_v1.htm",
+    "abencds_select_clauses_v1.htm",
+    "abencds_where_clause_v1.htm",
+    "abencds_cond_expr_where_v1.htm",
+    "abencds_group_by_v1.htm",
+    "abencds_having_clause_v1.htm",
+    "abencds_cond_expr_having_v1.htm",
+    "abencds_union_v1.htm"
+  ]
 },
 "CDS: DDIC-based View 식·함수·조건 (쓰지 말 것)": {
-  src: ["abencds_operands_v1.htm", "abencds_literal_v1.htm", "abencds_field_v1.htm", "abencds_parameter_v1.htm", "abencds_session_variable_v1.htm", "abencds_expressions_v1.htm", "abencds_arithmetic_expression_v1.htm", "abencds_aggregate_functions_v1.htm", "abencds_avg_as_v1.htm", "abencds_case_expression_v1.htm", "abencds_simple_case_expression_v1.htm", "abencds_searched_case_expr_v1.htm", "abencds_cond_expr_case_v1.htm", "abencds_cast_expression_v1.htm", "abencds_cast_expression_rules_v1.htm", "abencds_builtin_functions_v1.htm", "abencds_sql_functions_v1.htm", "abencds_sql_functions_numeric_v1.htm", "abencds_sql_functions_character_v1.htm", "abencds_coalesce_expression_v1.htm", "abencds_special_functions_v1.htm", "abencds_conversion_functions_v1.htm", "abencds_conv_func_types_v1.htm", "abencds_conv_func_unit_curr_v1.htm", "abencds_date_time_functions_v1.htm", "abencds_date_functions_v1.htm", "abencds_time_functions_v1.htm", "abencds_timestamp_functions_v1.htm", "abencds_timezone_functions_v1.htm", "abencds_date_time_conversions_v1.htm", "abencds_conditional_expression_v1.htm", "abencds_cond_expr_comp_v1.htm", "abencds_cond_expr_types_v1.htm", "abencds_cond_expr_betw_v1.htm", "abencds_cond_expr_like_v1.htm", "abencds_cond_expr_null_v1.htm", "abencds_cond_expr_initial_v1.htm", "abencds_cond_expr_operands_v1.htm", "abencds_path_expression_v1.htm", "abencds_path_expr_attr_v1.htm", "abencds_path_expr_card_v1.htm", "abencds_path_expr_jointype_v1.htm", "abencds_path_expression_filter_v1.htm", "abencds_cond_expr_filter_v1.htm", "abencds_select_parameters_v1.htm"],
+  lvl: "심화", pre: ["CDS: 피연산자 (리터럴, 필드, 열거 상수)", "CDS: SQL 함수 (숫자·문자열·COALESCE)", "CDS: 조건 (cds_cond)"],
   g: [
     ["View Entity와 다른 점 (대표)", [
       ["리터럴", "[#|:domain.]'문자' | 숫자. Domain 접두사로 고정값을 검사해요. 타입 리터럴은 없어요(Association ON 오른쪽만 7.58부터)", "#s_class.'Y'"],
@@ -25440,15 +25560,60 @@ Object.assign(DETAIL, {
   n: [
     "View Entity의 식·함수는 [[CDS: 피연산자 (리터럴, 필드, 열거 상수)]], [[CDS: SQL 함수 (숫자·문자열·COALESCE)]], [[CDS: 조건 (cds_cond)]], [[CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)]]를 봐요."
   ],
-  chk: ["DDIC-based View에서만 되거나 안 되는 함수·타입 조합의 전체 목록은 확인하지 않았어요."]
+  chk: [
+    "DDIC-based View에서만 되거나 안 되는 함수·타입 조합의 전체 목록은 확인하지 않았어요."
+  ],
+  src: [
+    "abencds_operands_v1.htm",
+    "abencds_literal_v1.htm",
+    "abencds_field_v1.htm",
+    "abencds_parameter_v1.htm",
+    "abencds_session_variable_v1.htm",
+    "abencds_expressions_v1.htm",
+    "abencds_arithmetic_expression_v1.htm",
+    "abencds_aggregate_functions_v1.htm",
+    "abencds_avg_as_v1.htm",
+    "abencds_case_expression_v1.htm",
+    "abencds_simple_case_expression_v1.htm",
+    "abencds_searched_case_expr_v1.htm",
+    "abencds_cond_expr_case_v1.htm",
+    "abencds_cast_expression_v1.htm",
+    "abencds_cast_expression_rules_v1.htm",
+    "abencds_builtin_functions_v1.htm",
+    "abencds_sql_functions_v1.htm",
+    "abencds_sql_functions_numeric_v1.htm",
+    "abencds_sql_functions_character_v1.htm",
+    "abencds_coalesce_expression_v1.htm",
+    "abencds_special_functions_v1.htm",
+    "abencds_conversion_functions_v1.htm",
+    "abencds_conv_func_types_v1.htm",
+    "abencds_conv_func_unit_curr_v1.htm",
+    "abencds_date_time_functions_v1.htm",
+    "abencds_date_functions_v1.htm",
+    "abencds_time_functions_v1.htm",
+    "abencds_timestamp_functions_v1.htm",
+    "abencds_timezone_functions_v1.htm",
+    "abencds_date_time_conversions_v1.htm",
+    "abencds_conditional_expression_v1.htm",
+    "abencds_cond_expr_comp_v1.htm",
+    "abencds_cond_expr_types_v1.htm",
+    "abencds_cond_expr_betw_v1.htm",
+    "abencds_cond_expr_like_v1.htm",
+    "abencds_cond_expr_null_v1.htm",
+    "abencds_cond_expr_initial_v1.htm",
+    "abencds_cond_expr_operands_v1.htm",
+    "abencds_path_expression_v1.htm",
+    "abencds_path_expr_attr_v1.htm",
+    "abencds_path_expr_card_v1.htm",
+    "abencds_path_expr_jointype_v1.htm",
+    "abencds_path_expression_filter_v1.htm",
+    "abencds_cond_expr_filter_v1.htm",
+    "abencds_select_parameters_v1.htm"
+  ]
 },
 "CDS: CDS 관리 DDIC View (@AbapCatalog.sqlViewName, 쓰지 말 것)": {
-  src: ["abencds_access_obsolete.htm", "abencds_annotation_obsolete.htm", "abencds_v1_buffering.htm", "abencds_view_client_handling_v1.htm", "abencds_view_client_handling_obs.htm"],
-  p: [
-    "CDS 관리 DDIC View는 DDIC-based View의 기술 바탕이에요. SE11에서 볼 수는 있지만 고칠 수 없어요. 접근 제어 같은 속성은 CDS 엔티티에만 정의할 수 있어요.",
-    "DDIC 쪽에서는 평탄한 DDIC 구조처럼 쓸 수 있어요(하위 구조, Include, 테이블 타입 행 타입). 클라이언트 종속 뷰의 DDIC View에는 CDS 엔티티와 달리 항상 클라이언트 열이 있어요. 키는 일반 DDIC DB 뷰처럼 암시적으로 정해져요(7.58부터 기본적으로 CDS 엔티티 키와 같아요). 일반 DDIC 테이블 뷰와 달리 다른 뷰도 읽을 수 있어요.",
-    "ABAP에서 이 이름(TYPE, ABAP SQL, Native SQL, AMDP, TABLES)으로 쓰는 것은 권하지 않아요. 특히 ABAP SQL 읽기는 쓰지 말 것이고 7.50부터 엄격 모드에서 금지예요. CDS DDL에서도 CDS 엔티티 이름으로 접근해요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY"],
+  p: ["CDS 관리 DDIC View는 DDIC-based View의 기술 바탕이에요. SE11에서 볼 수는 있지만 고칠 수 없어요. 접근 제어 같은 속성은 CDS 엔티티에만 정의할 수 있어요.", "DDIC 쪽에서는 평탄한 DDIC 구조처럼 쓸 수 있어요(하위 구조, Include, 테이블 타입 행 타입). 클라이언트 종속 뷰의 DDIC View에는 CDS 엔티티와 달리 항상 클라이언트 열이 있어요. 키는 일반 DDIC DB 뷰처럼 암시적으로 정해져요(7.58부터 기본적으로 CDS 엔티티 키와 같아요). 일반 DDIC 테이블 뷰와 달리 다른 뷰도 읽을 수 있어요.", "ABAP에서 이 이름(TYPE, ABAP SQL, Native SQL, AMDP, TABLES)으로 쓰는 것은 권하지 않아요. 특히 ABAP SQL 읽기는 쓰지 말 것이고 7.50부터 엄격 모드에서 금지예요. CDS DDL에서도 CDS 엔티티 이름으로 접근해요."],
   g: [
     ["DDIC-based View 테이블 버퍼링 조건", [
       ["어노테이션", "@AbapCatalog.buffering.status / type / numberOfKeyFields. 버퍼링은 DDIC View에 적용되고 DDIC DB 뷰와 같은 조건을 따라요", ""],
@@ -25467,8 +25632,19 @@ Object.assign(DETAIL, {
       ["AbapCatalog.preserveKey", "DDIC View 키를 CDS 엔티티 KEY로 정할지. View Entity에는 필요 없어요", ""]
     ], ["어노테이션", "뜻", "예"]]
   ],
-  n: ["새 뷰는 [[CDS: DEFINE VIEW ENTITY]]로 만들어 DDIC View 자체를 없애요."],
-  chk: ["DDIC-based View 클라이언트 처리 알고리즘별 조인 확장 표는 옮기지 않았어요(abencds_view_client_handling_v1.htm)."]
+  n: [
+    "새 뷰는 [[CDS: DEFINE VIEW ENTITY]]로 만들어 DDIC View 자체를 없애요."
+  ],
+  chk: [
+    "DDIC-based View 클라이언트 처리 알고리즘별 조인 확장 표는 옮기지 않았어요(abencds_view_client_handling_v1.htm)."
+  ],
+  src: [
+    "abencds_access_obsolete.htm",
+    "abencds_annotation_obsolete.htm",
+    "abencds_v1_buffering.htm",
+    "abencds_view_client_handling_v1.htm",
+    "abencds_view_client_handling_obs.htm"
+  ]
 }
 });
 
@@ -27856,28 +28032,32 @@ Object.assign(DETAIL, {
   ]
 },
 "옛 시스템 필드 (sy-appli, sy-ttabc 등)": {
-  src: ["abensystem_fields_obsolete.htm"],
-  h: H9,
-  g: [["R/2 시절에서 남은 값 없는 필드", [
-    ["sy-appli, sy-dcsys, sy-fmkey", "R/2의 설치 애플리케이션 ID, R/2 다이얼로그 시스템, 예전 기능 코드 메뉴예요. 값이 채워지지 않아요.", "쓰지 않아요"],
-    ["sy-batzd, sy-batzm, sy-batzo, sy-batzs, sy-batzw", "백그라운드 일정의 매일, 매월, 한 번, 즉시, 매주 ID예요. 값이 안 채워져요.", "백그라운드 잡 API(예: 잡 함수·클래스)"],
-    ["sy-brep4, sy-bspld, sy-prefx", "백그라운드 처리의 즉시 스풀 출력 ID와 잡 접두어예요. 값이 안 채워져요.", "쓰지 않아요"],
-    ["sy-ccurs, sy-ccurt, sy-cdate, sy-ctabl, sy-ctype, sy-waers", "R/2의 CURRENCY CONVERSION 환율·결과·날짜·테이블·유형, 전표 읽을 때 회사 코드 통화예요. 값이 안 채워져요.", "통화 환산 함수 모듈이나 클래스를 써요"],
-    ["sy-locdb, sy-locop, sy-macdb", "로컬 데이터베이스(미구현), 매치코드 파일 이름이에요.", "쓰지 않아요"],
-    ["sy-lstat", "프로그램이 정하는 리스트 단계 이름이에요. 더 이상 관리되지 않아요.", "쓰지 않아요"],
-    ["sy-marky", "R/2 옛 문장 MARK의 현재 줄 글자예요.", "쓰지 않아요"],
-    ["sy-msgli, sy-sfnam", "문서화되지 않은 필드예요.", "쓰지 않아요"],
-    ["sy-pagct", "R/2의 리스트당 최대 페이지 수예요.", "쓰지 않아요"],
-    ["sy-sponr, sy-tfdsn", "R/2에서 TRANSFER로 스풀 파일을 처리할 때 쓰던 번호, 익스트랙트 외부 파일 이름이에요.", "쓰지 않아요"],
-    ["sy-tmaxl, sy-tname, sy-toccu, sy-tpagi, sy-ttabc, sy-ttabi", "인터널 테이블의 최대 항목 수, 읽고 쓴 테이블 이름, 처음 메모리 요구량, 페이징 영역 저장 여부, 마지막 읽은 줄 인덱스, 프로그램 메모리 내 오프셋이에요. 안 채워져요.", "sy-tabix, DESCRIBE TABLE ... LINES, lines( )"],
-    ["sy-willi, sy-winco, sy-windi, sy-winro, sy-winsl", "상세 목록(GUI 창)의 선택 줄 번호, 커서 위치(열·행), 리스트 인덱스, 선택 줄 내용이에요.", "각각 sy-lilli, sy-cucol, sy-lsind, sy-curow, sy-lisel"],
-    ["sy-winx1, sy-winx2, sy-winy1, sy-winy2", "상세 목록 창 좌표예요. 더 쓰지 않아요.", "쓰지 않아요"]
-  ], H9], ["스풀 파라미터 필드 (중복 정보)", [
-    ["sy-paart, sy-pdest, sy-plist", "포맷, 출력 장치, 스풀 요청 이름", "구조 PRI_PARAMS의 같은 이름 필드"],
-    ["sy-pexpi, sy-prabt, sy-prbig, sy-prcop", "보관 기간, 부서, 표지, 복사 수", "PRI_PARAMS"],
-    ["sy-prdsn, sy-primm, sy-prnew, sy-prrec, sy-prrel, sy-prtxt, sy-rtitl", "스풀 파일 이름, 즉시 출력, 새 스풀 요청, 수신자, 즉시 삭제, 설명 텍스트, 스풀러 프로그램 제목", "PRI_PARAMS"]
-  ], H9]],
-  n: ["스풀을 켜면 PRI_PARAMS의 일부가 같은 이름의 시스템 필드에도 써지지만, 이 정보는 중복이라 쓰지 않아요.", "표의 필드 타입과 길이는 원문 표에 있어요(예: sy-appli x 2, sy-lstat c 16, sy-winsl c 79). 필드가 많아서 같은 의미끼리 묶었어요.", "sy-subrc, sy-tabix, sy-index 같은 지금 쓰는 시스템 필드와는 달리 이 필드들은 값이 채워지지 않는다고 생각하면 돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["R/2 시절에서 남은 값 없는 필드", [
+      ["sy-appli, sy-dcsys, sy-fmkey", "R/2의 설치 애플리케이션 ID, R/2 다이얼로그 시스템, 예전 기능 코드 메뉴예요. 값이 채워지지 않아요.", "쓰지 않아요"],
+      ["sy-batzd, sy-batzm, sy-batzo, sy-batzs, sy-batzw", "백그라운드 일정의 매일, 매월, 한 번, 즉시, 매주 ID예요. 값이 안 채워져요.", "백그라운드 잡 API(예: 잡 함수·클래스)"],
+      ["sy-brep4, sy-bspld, sy-prefx", "백그라운드 처리의 즉시 스풀 출력 ID와 잡 접두어예요. 값이 안 채워져요.", "쓰지 않아요"],
+      ["sy-ccurs, sy-ccurt, sy-cdate, sy-ctabl, sy-ctype, sy-waers", "R/2의 CURRENCY CONVERSION 환율·결과·날짜·테이블·유형, 전표 읽을 때 회사 코드 통화예요. 값이 안 채워져요.", "통화 환산 함수 모듈이나 클래스를 써요"],
+      ["sy-locdb, sy-locop, sy-macdb", "로컬 데이터베이스(미구현), 매치코드 파일 이름이에요.", "쓰지 않아요"],
+      ["sy-lstat", "프로그램이 정하는 리스트 단계 이름이에요. 더 이상 관리되지 않아요.", "쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["스풀 파라미터 필드 (중복 정보)", [
+      ["sy-paart, sy-pdest, sy-plist", "포맷, 출력 장치, 스풀 요청 이름", "구조 PRI_PARAMS의 같은 이름 필드"],
+      ["sy-pexpi, sy-prabt, sy-prbig, sy-prcop", "보관 기간, 부서, 표지, 복사 수", "PRI_PARAMS"],
+      ["sy-prdsn, sy-primm, sy-prnew, sy-prrec, sy-prrel, sy-prtxt, sy-rtitl", "스풀 파일 이름, 즉시 출력, 새 스풀 요청, 수신자, 즉시 삭제, 설명 텍스트, 스풀러 프로그램 제목", "PRI_PARAMS"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "스풀을 켜면 PRI_PARAMS의 일부가 같은 이름의 시스템 필드에도 써지지만, 이 정보는 중복이라 쓰지 않아요.",
+    "표의 필드 타입과 길이는 원문 표에 있어요(예: sy-appli x 2, sy-lstat c 16, sy-winsl c 79). 필드가 많아서 같은 의미끼리 묶었어요.",
+    "sy-subrc, sy-tabix, sy-index 같은 지금 쓰는 시스템 필드와는 달리 이 필드들은 값이 채워지지 않는다고 생각하면 돼요.",
+    "나머지 옵션과 주의는 [[옛 시스템 필드 (sy-appli, sy-ttabc 등), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abensystem_fields_obsolete.htm"
+  ]
 },
 "내장 구조 screen (옛)": {
   lvl: "심화", pre: [],
@@ -27968,50 +28148,75 @@ Object.assign(DETAIL, {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
 ["TYPES, DATA 암묵적 타입 (옛 짧은 형태)","abaptypes_implicit.htm","d",1,"타입이나 길이를 생략하거나 dtype(len) 괄호 길이로 쓰던 옛 선언이에요. TYPE을 안 쓰면 c, 길이를 안 쓰면 그 타입의 기본 길이(p는 소수 자리 없음)가 돼요. 클래스와 인터페이스 안에서는 금지예요. d, f, i, t에 길이를 쓰는 것도 무시되고 경고가 나요.","TYPES: t1,           \" c 1글자\n       t2(5),        \" c 5글자\n       t3 TYPE p.    \" 기본 길이 p\nDATA: f1(8) TYPE d,  \" 길이 8은 무시돼요\n      f2(4) TYPE i.  \" 길이 4는 무시돼요","TYPES t1 TYPE c LENGTH 1.\nTYPES t3 TYPE p LENGTH 8 DECIMALS 0.\nDATA f1 TYPE d.\nDATA f2 TYPE i."],
-["익명 컴포넌트 (구조체 안 리터럴·space)","abenanonymous_components.htm","d",1,"DATA, CONSTANTS, STATICS로 구조체를 선언할 때 컴포넌트 이름 대신 텍스트 리터럴이나 space(길이 지정 가능)를 쓰면 이름 없는 텍스트 필드가 그 자리에 생겨요. 리터럴이면 초기값과 길이는 리터럴 내용으로 정해지고, space이면 공백으로 채운 필드가 돼요. 이름이 없어서 구조체 이름과 오프셋/길이로만 접근할 수 있어요. 클래스·인터페이스 안에서는 금지예요.","DATA: BEGIN OF ls_line,\n        carrid TYPE c LENGTH 3,\n        '-',\n        space(2),\n        connid TYPE n LENGTH 4,\n      END OF ls_line.","이름 있는 컴포넌트로 바꿔요: filler1 TYPE c LENGTH 1 VALUE '-', filler2 TYPE c LENGTH 2. 이름이 있으면 직접 접근도 되고 채움 필드 역할도 그대로 해요."],
-["TYPES, CLIENT SPECIFIED","abaptypes_client_specified.htm","d",1,"CDS 엔티티의 모든 컴포넌트 앞에 클라이언트 컬럼 하나를 더한 구조 타입을 만드는 옛 선언이에요. CLIENT SPECIFIED가 붙은 SELECT(암묵적 클라이언트 처리 끄기)의 결과 영역으로 쓰던 타입이에요.","TYPES ty_carr_clnt TYPE zi_carrier CLIENT SPECIFIED mandt.\nDATA lt_carr TYPE STANDARD TABLE OF ty_carr_clnt WITH EMPTY KEY.\nSELECT * FROM zi_carrier CLIENT SPECIFIED INTO TABLE @lt_carr.","클라이언트 전환은 USING CLIENT / USING ALL CLIENTS로 하고, 구조 타입은 TYPES ty TYPE zi_carrier 처럼 CLIENT SPECIFIED 없이 정의해요."],
+["익명 컴포넌트 (구조체 안 리터럴·space)","abenanonymous_components.htm","d",1,"DATA, CONSTANTS, STATICS로 구조체를 선언할 때 컴포넌트 이름 대신 텍스트 리터럴이나 space(길이 지정 가능)를 쓰면 이름 없는 텍스트 필드가 그 자리에 생겨요. 리터럴이면 초기값과 길이는 리터럴 내용으로 정해지고, space이면 공백으로 채운 필드가 돼요. 이름이 없어서 구조체 이름과 오프셋/길이로만 접근할 수 있어요. 클래스·인터페이스 안에서는 금지예요.","DATA: BEGIN OF gs_line,\n        carrid TYPE c LENGTH 3,\n        '-',\n        space(2),\n        connid TYPE n LENGTH 4,\n      END OF gs_line.","이름 있는 컴포넌트로 바꿔요: filler1 TYPE c LENGTH 1 VALUE '-', filler2 TYPE c LENGTH 2. 이름이 있으면 직접 접근도 되고 채움 필드 역할도 그대로 해요."],
+["TYPES, CLIENT SPECIFIED","abaptypes_client_specified.htm","d",1,"CDS 엔티티의 모든 컴포넌트 앞에 클라이언트 컬럼 하나를 더한 구조 타입을 만드는 옛 선언이에요. CLIENT SPECIFIED가 붙은 SELECT(암묵적 클라이언트 처리 끄기)의 결과 영역으로 쓰던 타입이에요.","TYPES ty_carr_clnt TYPE zi_carrier CLIENT SPECIFIED mandt.\nDATA gt_carr TYPE STANDARD TABLE OF ty_carr_clnt WITH EMPTY KEY.\nSELECT * FROM zi_carrier CLIENT SPECIFIED INTO TABLE @gt_carr.","클라이언트 전환은 USING CLIENT / USING ALL CLIENTS로 하고, 구조 타입은 TYPES ty TYPE zi_carrier 처럼 CLIENT SPECIFIED 없이 정의해요."],
 ["CLASS ... DEFINITION LOAD, INTERFACE ... LOAD","abapclass_interface_load.htm","oo",1,"전역 클래스·인터페이스를 미리 로드하라고 컴파일러에 알리던 옛 문장이에요. 지금 ABAP 컴파일러는 이 문장을 무시해요. 클래스나 인터페이스는 컴포넌트에 처음 접근할 때 자동으로 로드돼요.","CLASS cl_gui_cfw DEFINITION LOAD.\nINTERFACE if_ixml_node LOAD.","그냥 지워요. 상호 참조 때문에 필요한 경우는 CLASS ... DEFINITION DEFERRED를 써요."],
-["인터페이스 작업 영역 (옛)","abeninterface_areas_obsolete.htm","d",1,"프로그램 그룹마다 하나만 만들어져서 주 프로그램과 거기서 로드한 프로그램이 함께 쓰는 전역 작업 영역이에요(TABLES, NODES, DATA ... COMMON PART). 프로그램 그룹이 사용자 동작·필드 값에 따라 달라질 수 있어서 오류가 나기 쉬워요. 지금도 쓸 수 있는 건 TABLES로 선언한 테이블 작업 영역뿐이고, COMMON PART와 TABLES *는 완전히 옛 방식이에요. NODES는 논리적 데이터베이스를 쓰지 않으면 필요 없어요.","TABLES scarr.            \" 테이블 작업 영역 (인터페이스 작업 영역)\nSELECT SINGLE * FROM scarr.   \" 옛 짧은 SELECT가 scarr에 읽어 와요","DATA ls_scarr TYPE scarr. 처럼 직접 선언한 구조와 SELECT SINGLE ... INTO @ls_scarr를 써요. 선택 화면 때문에 TABLES가 필요한 옛 보고서는 읽을 줄만 알아 둬요."],
+["인터페이스 작업 영역 (옛)","abeninterface_areas_obsolete.htm","d",1,"프로그램 그룹마다 하나만 만들어져서 주 프로그램과 거기서 로드한 프로그램이 함께 쓰는 전역 작업 영역이에요(TABLES, NODES, DATA ... COMMON PART). 프로그램 그룹이 사용자 동작·필드 값에 따라 달라질 수 있어서 오류가 나기 쉬워요. 지금도 쓸 수 있는 건 TABLES로 선언한 테이블 작업 영역뿐이고, COMMON PART와 TABLES *는 완전히 옛 방식이에요. NODES는 논리적 데이터베이스를 쓰지 않으면 필요 없어요.","TABLES scarr.            \" 테이블 작업 영역 (인터페이스 작업 영역)\nSELECT SINGLE * FROM scarr.   \" 옛 짧은 SELECT가 scarr에 읽어 와요","DATA gs_scarr TYPE scarr. 처럼 직접 선언한 구조와 SELECT SINGLE ... INTO @gs_scarr를 써요. 선택 화면 때문에 TABLES가 필요한 옛 보고서는 읽을 줄만 알아 둬요."],
 ["TYPES, DATA ... TABLE LINE","abaptable_line.htm","it",1,"기본 키를 정할 때 의사 컴포넌트 table_line 대신 TABLE LINE이라고 쓰던 옛 표기예요. 클래스 밖에서만 가능하고 컴파일러가 오류로 취급해도 좋을 호환용이에요.","TYPES ty_itab TYPE SORTED TABLE OF i WITH UNIQUE KEY TABLE LINE.","TYPES ty_itab TYPE SORTED TABLE OF i WITH UNIQUE KEY table_line."],
 ["헤더 라인 (Header Line)","abenitab_header_line.htm","it",1,"인터널 테이블 이름이 하나인데 데이터 오브젝트가 둘인 구조예요. 테이블 본체(table body)와, 같은 이름의 줄 하나짜리 작업 영역인 헤더 라인이 함께 있어요. 많은 옛 문장이 작업 영역을 안 쓰면 헤더 라인을 암묵적으로 써요. 클래스 안에서는 못 쓰고, 구조체 컴포넌트나 다른 테이블의 줄로도 못 써요.","DATA itab TYPE STANDARD TABLE OF scarr WITH HEADER LINE.\n\nitab-carrid = 'LH'.\nAPPEND itab.            \" 헤더 라인을 테이블 본체에 추가\nCLEAR itab[].           \" []가 있어야 본체가 비워져요\nLOOP AT itab.\n  WRITE: / itab-carrid.\nENDLOOP.","DATA gt_scarr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\nDATA gs_scarr TYPE scarr.\nAPPEND gs_scarr TO gt_scarr.\nCLEAR gt_scarr.\nLOOP AT gt_scarr INTO gs_scarr. ... ENDLOOP."],
 ["DATA BEGIN OF ... OCCURS","abapdata_begin_of_occurs.htm","it",1,"DATA BEGIN OF itab OCCURS n. ... DATA END OF itab. 로 구조체 줄 타입과 헤더 라인이 있는 표준 테이블을 한 번에 선언하던 가장 옛날 방식이에요. n은 처음 메모리 요구량이고 숫자 리터럴이나 상수여야 해요. 클래스 안에서는 금지고, 이 변형에서는 헤더 라인 생성을 끌 수 없어요.","DATA: BEGIN OF itab OCCURS 0,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF itab.\nitab-carrid = 'LH'.\nAPPEND itab.","DATA: BEGIN OF gs_row,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF gs_row.\nDATA gt_itab LIKE TABLE OF gs_row.\n* 또는 TYPES로 줄 타입을 만들고 TYPE STANDARD TABLE OF ... WITH EMPTY KEY"],
-["FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)","abapfield-symbols_obsolete_typing.htm","d",1,"필드 심볼 선언의 옛 형태 두 가지예요. 타입을 안 쓰면 any로 암묵 타입되고 프로그램 컨텍스트를 로드할 때 상수 space가 연결돼서 선언 직후에도 IS ASSIGNED가 참이에요. STRUCTURE struc DEFAULT dobj는 구조체를 씌운(casting) 필드 심볼이고, dobj가 초기에 연결돼요. 클래스 안에서는 둘 다 금지예요.","FIELD-SYMBOLS <fs_any>.\nDATA lv_wa TYPE c LENGTH 512.\nFIELD-SYMBOLS <ls_scarr> STRUCTURE scarr DEFAULT lv_wa.\n<ls_scarr>-carrid = 'LH'.","FIELD-SYMBOLS <fs_any> TYPE any.\nFIELD-SYMBOLS <ls_scarr> TYPE scarr.\nASSIGN lv_wa TO <ls_scarr> CASTING."],
-["LIKE (옛 DDIC 참조)","abenlike_obsolete.htm","d",1,"클래스 밖에서 LIKE로 DDIC의 평평한 구조와 그 컴포넌트까지 가리킬 수 있던 옛 방식이에요. TYPES, DATA 같은 선언문, 완전한 타이핑, PARAMETERS에서 쓸 수 있어요. 깊은 DDIC 구조의 평평한 컴포넌트는 가리킬 수 없어요. 같은 이름의 데이터 오브젝트가 지역에 있으면 DDIC 타입이 가려져요.","DATA ls_scarr LIKE scarr.\nDATA lv_id LIKE scarr-carrid.","DATA ls_scarr TYPE scarr.\nDATA lv_id TYPE scarr-carrid.\n* LIKE는 데이터 오브젝트를 가리킬 때만: DATA ls_copy LIKE ls_scarr."]
+["FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)","abapfield-symbols_obsolete_typing.htm","d",1,"필드 심볼 선언의 옛 형태 두 가지예요. 타입을 안 쓰면 any로 암묵 타입되고 프로그램 컨텍스트를 로드할 때 상수 space가 연결돼서 선언 직후에도 IS ASSIGNED가 참이에요. STRUCTURE struc DEFAULT dobj는 구조체를 씌운(casting) 필드 심볼이고, dobj가 초기에 연결돼요. 클래스 안에서는 둘 다 금지예요.","FIELD-SYMBOLS <fs_any>.\nDATA gv_wa TYPE c LENGTH 512.\nFIELD-SYMBOLS <gs_scarr> STRUCTURE scarr DEFAULT gv_wa.\n<gs_scarr>-carrid = 'LH'.","FIELD-SYMBOLS <fs_any> TYPE any.\nFIELD-SYMBOLS <gs_scarr> TYPE scarr.\nASSIGN gv_wa TO <gs_scarr> CASTING."],
+["LIKE (옛 DDIC 참조)","abenlike_obsolete.htm","d",1,"클래스 밖에서 LIKE로 DDIC의 평평한 구조와 그 컴포넌트까지 가리킬 수 있던 옛 방식이에요. TYPES, DATA 같은 선언문, 완전한 타이핑, PARAMETERS에서 쓸 수 있어요. 깊은 DDIC 구조의 평평한 컴포넌트는 가리킬 수 없어요. 같은 이름의 데이터 오브젝트가 지역에 있으면 DDIC 타입이 가려져요.","DATA gs_scarr LIKE scarr.\nDATA gv_id LIKE scarr-carrid.","DATA gs_scarr TYPE scarr.\nDATA gv_id TYPE scarr-carrid.\n* LIKE는 데이터 오브젝트를 가리킬 때만: DATA gs_copy LIKE gs_scarr."]
 );
 
 Object.assign(DETAIL, {
 "TYPES, DATA 암묵적 타입 (옛 짧은 형태)": {
-  src: ["abentypes_data_obsolete.htm", "abendeclaration_wrong_length.htm", "abenobsolete_declarations.htm"],
-  h: H9,
-  g: [["암묵적 짧은 형태", [
-    ["TYPES dtype", "TYPE 없이 쓰면 c 타입 길이 1이에요.", "TYPES dtype TYPE c LENGTH 1."],
-    ["TYPES dtype(len)", "괄호 길이 표기로 c 타입이에요.", "TYPES dtype TYPE c LENGTH len."],
-    ["TYPES dtype LENGTH len", "TYPE 없이 LENGTH만 쓰면 c로 간주해요.", "TYPE c를 같이 써요"],
-    ["TYPES dtype TYPE c|n|p|x", "길이를 안 쓰면 그 타입의 기본 길이예요. p는 소수 자리가 없어요. 클래스·인터페이스 밖에서만 가능해요.", "LENGTH(와 p는 DECIMALS)를 모두 써요"],
-    ["TYPES dtype(len) TYPE p / dtype TYPE p DECIMALS dec", "p 타입의 옛 길이·소수 자리 표기예요.", "TYPE p LENGTH len DECIMALS dec"],
-    ["dtype(len) TYPE d|f|i|t", "길이는 무시되고 미리 정해진 길이만 쓸 수 있어요. 클래스·인터페이스에서는 문법 오류, 밖에서는 경고예요. 괄호 문법에서만 가능하고 LENGTH 옵션으로는 못 써요.", "길이 없이 TYPE d|f|i|t만"]
-  ], H9]],
-  n: ["TYPES, DATA, STATICS, CONSTANTS 모두 같은 규칙이에요.", "읽기 쉽도록 옵션을 빠짐없이 쓰는 것이 좋다고 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["암묵적 짧은 형태", [
+      ["TYPES dtype", "TYPE 없이 쓰면 c 타입 길이 1이에요.", "TYPES dtype TYPE c LENGTH 1."],
+      ["TYPES dtype(len)", "괄호 길이 표기로 c 타입이에요.", "TYPES dtype TYPE c LENGTH len."],
+      ["TYPES dtype LENGTH len", "TYPE 없이 LENGTH만 쓰면 c로 간주해요.", "TYPE c를 같이 써요"],
+      ["TYPES dtype TYPE c|n|p|x", "길이를 안 쓰면 그 타입의 기본 길이예요. p는 소수 자리가 없어요. 클래스·인터페이스 밖에서만 가능해요.", "LENGTH(와 p는 DECIMALS)를 모두 써요"],
+      ["TYPES dtype(len) TYPE p / dtype TYPE p DECIMALS dec", "p 타입의 옛 길이·소수 자리 표기예요.", "TYPE p LENGTH len DECIMALS dec"],
+      ["dtype(len) TYPE d|f|i|t", "길이는 무시되고 미리 정해진 길이만 쓸 수 있어요. 클래스·인터페이스에서는 문법 오류, 밖에서는 경고예요. 괄호 문법에서만 가능하고 LENGTH 옵션으로는 못 써요.", "길이 없이 TYPE d|f|i|t만"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "TYPES, DATA, STATICS, CONSTANTS 모두 같은 규칙이에요.",
+    "읽기 쉽도록 옵션을 빠짐없이 쓰는 것이 좋다고 해요."
+  ],
+  src: [
+    "abentypes_data_obsolete.htm",
+    "abendeclaration_wrong_length.htm",
+    "abenobsolete_declarations.htm"
+  ]
 },
 "익명 컴포넌트 (구조체 안 리터럴·space)": {
-  src: [],
-  h: H9,
-  g: [["익명 컴포넌트 규칙", [
-    ["구조체 안 텍스트 리터럴", "이름 없는 텍스트 필드가 그 자리에 생겨요. 초기값은 리터럴 내용이고 길이도 내용에 따라 정해져요.", "이름 있는 컴포넌트 TYPE c LENGTH n VALUE '...'"],
-    ["구조체 안 space 또는 space(len)", "공백으로 채워진 텍스트 필드가 생겨요. 이름이 space인 컴포넌트가 생기는 게 아니에요.", "이름 있는 filler 컴포넌트"],
-    ["접근 방법", "구조체 이름과 오프셋/길이로만 접근해요(예: ls_line+3(1)).", "이름으로 직접 접근"]
-  ], H9]],
-  n: ["DATA, CONSTANTS, STATICS의 구조체 선언에서만 가능하고 클래스·인터페이스에서는 금지예요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["익명 컴포넌트 규칙", [
+      ["구조체 안 텍스트 리터럴", "이름 없는 텍스트 필드가 그 자리에 생겨요. 초기값은 리터럴 내용이고 길이도 내용에 따라 정해져요.", "이름 있는 컴포넌트 TYPE c LENGTH n VALUE '...'"],
+      ["구조체 안 space 또는 space(len)", "공백으로 채워진 텍스트 필드가 생겨요. 이름이 space인 컴포넌트가 생기는 게 아니에요.", "이름 있는 filler 컴포넌트"],
+      ["접근 방법", "구조체 이름과 오프셋/길이로만 접근해요(예: gs_line+3(1)).", "이름으로 직접 접근"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "DATA, CONSTANTS, STATICS의 구조체 선언에서만 가능하고 클래스·인터페이스에서는 금지예요."
+  ],
+  src: [
+
+  ]
 },
 "TYPES, CLIENT SPECIFIED": {
-  src: [],
-  h: H9,
-  g: [["CLIENT SPECIFIED 타입", [
-    ["TYPES dtype TYPE cds_entity CLIENT SPECIFIED clnt.", "CDS 엔티티의 모든 컴포넌트 앞에 클라이언트 컬럼 clnt(클라이언트 컬럼 타입)가 하나 더 붙은 구조 타입을 만들어요.", "TYPES dtype TYPE cds_entity."],
-    ["cds_entity로 쓸 수 있는 것", "추상(abstract)이 아닌 CDS 엔티티: CDS view entity, CDS DDIC 기반 뷰(옛), CDS table function, CDS hierarchy.", ""],
-    ["clnt", "이름 규칙에 맞는 아무 이름이나 돼요. 데이터 소스의 실제 클라이언트 컬럼 이름과는 상관이 없어요.", ""]
-  ], H9]],
-  n: ["클라이언트 의존 CDS table function에 쓰면 AMDP 함수 구현의 반환 줄 구조와 같은 타입이 나와요. 하지만 AMDP 함수 구현은 일반 함수 메서드처럼 호출하지 못하므로 ABAP 프로그램에서는 이 타입이 필요 없어요.", "암묵적 클라이언트 처리는 끄지 않고 필요하면 USING 옵션으로 클라이언트를 바꿔요. 그래서 TYPES의 CLIENT SPECIFIED도 옛 방식이 되었어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["CLIENT SPECIFIED 타입", [
+      ["TYPES dtype TYPE cds_entity CLIENT SPECIFIED clnt.", "CDS 엔티티의 모든 컴포넌트 앞에 클라이언트 컬럼 clnt(클라이언트 컬럼 타입)가 하나 더 붙은 구조 타입을 만들어요.", "TYPES dtype TYPE cds_entity."],
+      ["cds_entity로 쓸 수 있는 것", "추상(abstract)이 아닌 CDS 엔티티: CDS view entity, CDS DDIC 기반 뷰(옛), CDS table function, CDS hierarchy.", ""],
+      ["clnt", "이름 규칙에 맞는 아무 이름이나 돼요. 데이터 소스의 실제 클라이언트 컬럼 이름과는 상관이 없어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "클라이언트 의존 CDS table function에 쓰면 AMDP 함수 구현의 반환 줄 구조와 같은 타입이 나와요. 하지만 AMDP 함수 구현은 일반 함수 메서드처럼 호출하지 못하므로 ABAP 프로그램에서는 이 타입이 필요 없어요.",
+    "암묵적 클라이언트 처리는 끄지 않고 필요하면 USING 옵션으로 클라이언트를 바꿔요. 그래서 TYPES의 CLIENT SPECIFIED도 옛 방식이 되었어요."
+  ],
+  src: [
+
+  ]
 },
 "CLASS ... DEFINITION LOAD, INTERFACE ... LOAD": {
   lvl: "심화", pre: [],
@@ -28031,15 +28236,22 @@ Object.assign(DETAIL, {
   ]
 },
 "인터페이스 작업 영역 (옛)": {
-  src: [],
-  h: H9,
-  g: [["인터페이스 작업 영역 종류", [
-    ["TABLES dbtab", "DB 테이블·뷰·구조와 같은 구조의 전역 작업 영역을 만들어요. 여전히 특별한 용도(옛 선택 화면, 다이나프로 필드 연결)에서 쓰여요.", "DATA wa TYPE dbtab."],
-    ["TABLES *dbtab", "같은 구조의 작업 영역을 하나 더 만드는 완전히 옛 방식이에요.", "필요한 만큼 DATA로 선언"],
-    ["DATA ... COMMON PART", "프로그램 그룹 사이에서 공유되는 공통 데이터 영역이에요. 완전히 옛 방식이에요.", "클래스 속성이나 공유 오브젝트"],
-    ["NODES", "논리적 데이터베이스와 보고서 사이의 인터페이스 작업 영역이에요. LDB를 안 쓰면 필요 없어요.", "ABAP SQL"]
-  ], H9]],
-  n: ["프로그램 그룹에 한 번만 만들어져서 로드된 프로그램끼리 함께 쓰므로 어떤 프로그램이 같은 그룹인지에 따라 동작이 달라지고, 유지 보수도 어려워요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["인터페이스 작업 영역 종류", [
+      ["TABLES dbtab", "DB 테이블·뷰·구조와 같은 구조의 전역 작업 영역을 만들어요. 여전히 특별한 용도(옛 선택 화면, 다이나프로 필드 연결)에서 쓰여요.", "DATA wa TYPE dbtab."],
+      ["TABLES *dbtab", "같은 구조의 작업 영역을 하나 더 만드는 완전히 옛 방식이에요.", "필요한 만큼 DATA로 선언"],
+      ["DATA ... COMMON PART", "프로그램 그룹 사이에서 공유되는 공통 데이터 영역이에요. 완전히 옛 방식이에요.", "클래스 속성이나 공유 오브젝트"],
+      ["NODES", "논리적 데이터베이스와 보고서 사이의 인터페이스 작업 영역이에요. LDB를 안 쓰면 필요 없어요.", "ABAP SQL"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "프로그램 그룹에 한 번만 만들어져서 로드된 프로그램끼리 함께 쓰므로 어떤 프로그램이 같은 그룹인지에 따라 동작이 달라지고, 유지 보수도 어려워요."
+  ],
+  src: [
+
+  ]
 },
 "TYPES, DATA ... TABLE LINE": {
   lvl: "심화", pre: [],
@@ -28105,24 +28317,39 @@ Object.assign(DETAIL, {
   ]
 },
 "FIELD-SYMBOLS, 옛 타이핑 (타입 생략, STRUCTURE)": {
-  src: ["abenfield_symbols_obsolete.htm"],
-  h: H9,
-  g: [["옛 타이핑", [
-    ["FIELD-SYMBOLS <fs>.  (타입 없음)", "완전 generic 타입 any로 암묵 타입돼요. 컨텍스트를 로드할 때 상수 space가 연결돼서 초기 상태가 아니고, IS ASSIGNED가 참이에요.", "FIELD-SYMBOLS <fs> TYPE any."],
-    ["STRUCTURE struc DEFAULT dobj", "struc(프로그램 지역 구조 데이터 오브젝트나 DDIC의 평평한 구조)를 필드 심볼에 씌워요. 타입이 완전히 정해진 것처럼 기술 속성을 물려받아요. dobj는 처음에 연결되는 데이터 오브젝트예요.", "FIELD-SYMBOLS <fs> TYPE struc. ASSIGN dobj TO <fs> CASTING."]
-  ], H9]],
-  n: ["STRUCTURE에 연결하는 데이터 오브젝트는 길이가 구조 이상이어야 해요. 구조체면 앞부분의 조각 모양이 맞아야 하고, 기본 필드면 문자형·평평해야 해요. ASSIGN으로 연결할 때도 같아요.", "STRUCTURE 필드 심볼은 타입 지정 필드 심볼과 구조 casting 도구를 섞은 모양이에요. 타입은 TYPE이나 LIKE로 정하고 casting은 ASSIGN ... CASTING으로 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["옛 타이핑", [
+      ["FIELD-SYMBOLS <fs>.  (타입 없음)", "완전 generic 타입 any로 암묵 타입돼요. 컨텍스트를 로드할 때 상수 space가 연결돼서 초기 상태가 아니고, IS ASSIGNED가 참이에요.", "FIELD-SYMBOLS <fs> TYPE any."],
+      ["STRUCTURE struc DEFAULT dobj", "struc(프로그램 지역 구조 데이터 오브젝트나 DDIC의 평평한 구조)를 필드 심볼에 씌워요. 타입이 완전히 정해진 것처럼 기술 속성을 물려받아요. dobj는 처음에 연결되는 데이터 오브젝트예요.", "FIELD-SYMBOLS <fs> TYPE struc. ASSIGN dobj TO <fs> CASTING."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "STRUCTURE에 연결하는 데이터 오브젝트는 길이가 구조 이상이어야 해요. 구조체면 앞부분의 조각 모양이 맞아야 하고, 기본 필드면 문자형·평평해야 해요. ASSIGN으로 연결할 때도 같아요.",
+    "STRUCTURE 필드 심볼은 타입 지정 필드 심볼과 구조 casting 도구를 섞은 모양이에요. 타입은 TYPE이나 LIKE로 정하고 casting은 ASSIGN ... CASTING으로 해요."
+  ],
+  src: [
+    "abenfield_symbols_obsolete.htm"
+  ]
 },
 "LIKE (옛 DDIC 참조)": {
-  src: ["abenobsolete_typing.htm"],
-  h: H9,
-  g: [["LIKE가 DDIC를 가리키는 옛 쓰임", [
-    ["DATA wa LIKE scarr.", "클래스 밖에서 DDIC의 평평한 구조를 가리켜요.", "DATA wa TYPE scarr."],
-    ["DATA f LIKE scarr-carrid.", "DDIC 구조의 컴포넌트를 가리켜요.", "DATA f TYPE scarr-carrid."],
-    ["PARAMETERS p LIKE ...", "선택 화면 매개변수의 타입을 LIKE로 정해요.", "PARAMETERS p TYPE ..."],
-    ["CDS 엔티티, CDS가 관리하는 DDIC 뷰", "LIKE로 가리킬 수 없어요.", "TYPE을 써요"]
-  ], H9]],
-  n: ["LIKE는 데이터 오브젝트를 가리킬 때만 써요. 데이터 타입을 가리킬 때는 항상 TYPE이에요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["LIKE가 DDIC를 가리키는 옛 쓰임", [
+      ["DATA wa LIKE scarr.", "클래스 밖에서 DDIC의 평평한 구조를 가리켜요.", "DATA wa TYPE scarr."],
+      ["DATA f LIKE scarr-carrid.", "DDIC 구조의 컴포넌트를 가리켜요.", "DATA f TYPE scarr-carrid."],
+      ["PARAMETERS p LIKE ...", "선택 화면 매개변수의 타입을 LIKE로 정해요.", "PARAMETERS p TYPE ..."],
+      ["CDS 엔티티, CDS가 관리하는 DDIC 뷰", "LIKE로 가리킬 수 없어요.", "TYPE을 써요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "LIKE는 데이터 오브젝트를 가리킬 때만 써요. 데이터 타입을 가리킬 때는 항상 TYPE이에요."
+  ],
+  src: [
+    "abenobsolete_typing.htm"
+  ]
 }
 });
 }
@@ -28338,11 +28565,11 @@ D.push(
 ["ASSIGN, 옛 casting (TYPE, DECIMALS)","abapassign_casting_obsolete.htm","asg",1,"ASSIGN에서 CASTING 없이 TYPE이나 DECIMALS만 써서 메모리 영역을 다른 타입으로 해석하던 옛 형태예요. 클래스 안에서는 금지고, INCREMENT나 RANGE와 같이 못 써요. TYPE 뒤에는 타입을 나타내는 한 글자(C, D, F, I, N, P, T, X, b, s)를 담은 문자형 변수를 써요.","DATA gv_type TYPE c LENGTH 1 VALUE 'I'.\nASSIGN gv_x TO <fs> TYPE gv_type.\nASSIGN gv_p TO <fs> DECIMALS 2.","ASSIGN gv_x TO <fs> CASTING TYPE i.\nASSIGN gv_p TO <fs> CASTING DECIMALS 2."],
 ["ASSIGN TABLE FIELD","abapassign_table_field.htm","asg",1,"이름을 문자형 변수에 담아 필드 심볼에 연결하는 동적 ASSIGN의 옛 변형이에요. 현재 프로그램 그룹에서 TABLES로 선언한 테이블 작업 영역 안에서 그 이름을 찾아요. 이름은 대문자로 써야 해요. 클래스 밖에서만 되고 casting_spec, range_spec은 같이 못 써요.","TABLES scarr.\nDATA gv_name TYPE c LENGTH 20 VALUE 'SCARR-CARRID'.\nASSIGN TABLE FIELD (gv_name) TO <fs>.","ASSIGN COMPONENT 'CARRID' OF STRUCTURE gs_scarr TO <fs>. 또는 ASSIGN (gv_name) TO <fs>. (동적 지정)"],
 ["CLEAR, WITH NULL","abapclear_with_null.htm","asg",1,"데이터 오브젝트의 모든 바이트를 16진수 0으로 채우는 옛 CLEAR예요. 평평한(flat) 오브젝트여야 하고 ABAP Objects에서는 금지예요. 바이트형 오브젝트에만 쓰라는 뜻이라서 더 안전한 CLEAR WITH val로 바꿔요.","CLEAR gv_f WITH NULL.","CONSTANTS gc_hex TYPE x LENGTH 1 VALUE IS INITIAL.\nCLEAR gv_f WITH gc_hex."],
-["REPLACE substring WITH (옛)","abapreplace_obsolete.htm","str",1,"문자열이나 바이트열 dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꾸던 옛 REPLACE예요. 지금은 REPLACE SECTION이나 REPLACE ... OF ... IN 변형이 대신해요.","DATA lv_text TYPE string VALUE 'I know You know'.\nREPLACE 'know' WITH 'knew' INTO lv_text.","REPLACE FIRST OCCURRENCE OF 'know' IN lv_text WITH 'knew'. 또는 lv_text = replace( val = lv_text sub = 'know' with = 'knew' occ = 1 )."],
-["POSIX 정규식 문법 (옛)","abenregular_expressions_obsolete.htm","str",1,"FIND와 REPLACE의 옛 REGEX 변형, 문자열 함수의 옛 regex 인수, CL_ABAP_REGEX의 CREATE_POSIX와 CL_ABAP_MATCHER에서 쓰는 확장 POSIX 문법이에요. 옛 방식이라 문법 검사 경고가 나고 프라그마 ##regex_posix로 감출 수 있어요. 더 강력하고 대체로 빠른 PCRE로 옮기라고 권해요.","FIND ALL OCCURRENCES OF REGEX 'd*od*' IN 'doobedoddoo'\n  RESULTS DATA(lt_result) ##regex_posix.","PCRE 문법 정규식을 써요: FIND ALL OCCURRENCES OF PCRE '\\d+' IN lv_text ..."],
-["FIND, REPLACE REGEX posix (옛)","abapfind_replace_regex_obs.htm","str",1,"FIND와 REPLACE에서 REGEX 뒤에 참조 변수 대신 POSIX 정규식 문자열을 직접 쓰는 변형이에요. 결과는 가장 왼쪽 중 가장 긴 부분을 고르는 leftmost-longest 규칙으로 정해요.","FIND REGEX 'a.|[ab]+|b.*' IN lv_text ##regex_posix.","FIND PCRE '...' IN lv_text. 또는 FIND REGEX lo_regex IN ... (참조 변수)"],
-["문자열 함수 regex 인수 (옛)","abenstring_functions_regex_obs.htm","str",1,"pcre나 xpath 인수를 쓸 수 있는 문자열 함수에서 regex 인수로 POSIX 정규식을 줄 수 있던 옛 방식이에요. POSIX 정규식은 욕심 많게(greedy) 일치하므로 태그 사이 문자열을 찾을 때는 특히 조심해야 해요.","DATA(lv_res) = replace( val = `<tag>abc</tag>` regex = `(<tag>)[^<]+(</tag>)` with = `$1def$2` ) ##regex_posix.","replace( val = ... pcre = `(<tag>)[^<]+(</tag>)` with = `$1def$2` )"],
-["CL_ABAP_CODEPAGE (옛)","abencl_abap_codepage_obsolete.htm","str",1,"문자열의 코드 페이지 표현을 바꾸는 옛 시스템 클래스예요. 인터페이스 IF_ABAP_CODEPAGE로 객체에 접근해요. CONVERT_TO, CONVERT_FROM 메서드가 UTF-8 변환에 쓰였어요.","DATA(lo_cp) = cl_abap_codepage=>create_out( 'UTF-8' ).\nDATA(lx_str) = lo_cp->convert_to( source = lv_text ).","cl_abap_conv_codepage=>create_out( )->convert( source = lv_text ) 처럼 IF_ABAP_CONV_OUT, IF_ABAP_CONV_IN의 CONVERT 메서드를 써요."]
+["REPLACE substring WITH (옛)","abapreplace_obsolete.htm","str",1,"문자열이나 바이트열 dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꾸던 옛 REPLACE예요. 지금은 REPLACE SECTION이나 REPLACE ... OF ... IN 변형이 대신해요.","DATA gv_text TYPE string VALUE 'I know You know'.\nREPLACE 'know' WITH 'knew' INTO gv_text.","REPLACE FIRST OCCURRENCE OF 'know' IN gv_text WITH 'knew'. 또는 gv_text = replace( val = gv_text sub = 'know' with = 'knew' occ = 1 )."],
+["POSIX 정규식 문법 (옛)","abenregular_expressions_obsolete.htm","str",1,"FIND와 REPLACE의 옛 REGEX 변형, 문자열 함수의 옛 regex 인수, CL_ABAP_REGEX의 CREATE_POSIX와 CL_ABAP_MATCHER에서 쓰는 확장 POSIX 문법이에요. 옛 방식이라 문법 검사 경고가 나고 프라그마 ##regex_posix로 감출 수 있어요. 더 강력하고 대체로 빠른 PCRE로 옮기라고 권해요.","FIND ALL OCCURRENCES OF REGEX 'd*od*' IN 'doobedoddoo'\n  RESULTS DATA(gt_result) ##regex_posix.","PCRE 문법 정규식을 써요: FIND ALL OCCURRENCES OF PCRE '\\d+' IN gv_text ..."],
+["FIND, REPLACE REGEX posix (옛)","abapfind_replace_regex_obs.htm","str",1,"FIND와 REPLACE에서 REGEX 뒤에 참조 변수 대신 POSIX 정규식 문자열을 직접 쓰는 변형이에요. 결과는 가장 왼쪽 중 가장 긴 부분을 고르는 leftmost-longest 규칙으로 정해요.","FIND REGEX 'a.|[ab]+|b.*' IN gv_text ##regex_posix.","FIND PCRE '...' IN gv_text. 또는 FIND REGEX lo_regex IN ... (참조 변수)"],
+["문자열 함수 regex 인수 (옛)","abenstring_functions_regex_obs.htm","str",1,"pcre나 xpath 인수를 쓸 수 있는 문자열 함수에서 regex 인수로 POSIX 정규식을 줄 수 있던 옛 방식이에요. POSIX 정규식은 욕심 많게(greedy) 일치하므로 태그 사이 문자열을 찾을 때는 특히 조심해야 해요.","DATA(gv_res) = replace( val = `<tag>abc</tag>` regex = `(<tag>)[^<]+(</tag>)` with = `$1def$2` ) ##regex_posix.","replace( val = ... pcre = `(<tag>)[^<]+(</tag>)` with = `$1def$2` )"],
+["CL_ABAP_CODEPAGE (옛)","abencl_abap_codepage_obsolete.htm","str",1,"문자열의 코드 페이지 표현을 바꾸는 옛 시스템 클래스예요. 인터페이스 IF_ABAP_CODEPAGE로 객체에 접근해요. CONVERT_TO, CONVERT_FROM 메서드가 UTF-8 변환에 쓰였어요.","DATA(lo_cp) = cl_abap_codepage=>create_out( 'UTF-8' ).\nDATA(gx_str) = lo_cp->convert_to( source = gv_text ).","cl_abap_conv_codepage=>create_out( )->convert( source = gv_text ) 처럼 IF_ABAP_CONV_OUT, IF_ABAP_CONV_IN의 CONVERT 메서드를 써요."]
 );
 
 Object.assign(DETAIL, {
@@ -28393,89 +28620,121 @@ Object.assign(DETAIL, {
   ]
 },
 "REPLACE substring WITH (옛)": {
-  src: [],
-  h: H9,
-  g: [["문장 모양과 옵션", [
-    ["REPLACE substring WITH new INTO dobj [IN {BYTE|CHARACTER} MODE] [LENGTH len].", "dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꿔요. substring과 new의 메모리 영역이 겹치면 결과가 정해지지 않아요. substring이 빈 문자열이면 검색 범위의 첫 글자 앞에서 찾은 것으로 보고 그 앞에 new를 넣어요.", "REPLACE ... IN ... WITH ..."],
-    ["IN CHARACTER MODE / IN BYTE MODE", "문자열 처리인지 바이트열 처리인지 정해요. 안 쓰면 문자열 처리예요. 각각 문자형, 바이트형 오퍼랜드여야 해요.", "REPLACE ... IN BYTE MODE"],
-    ["LENGTH len", "안 쓰면 관련 오브젝트를 전체 길이로 봐요. 쓰면 substring의 처음 len 글자(바이트)만 검색에 써요. len은 i 타입이에요.", "SUBSTRING 지정 후 처리"],
-    ["길이 조정", "중간 결과가 dobj보다 길면 고정 길이 오브젝트는 오른쪽이 잘리고, 짧으면 오른쪽을 공백(바이트는 16진수 0)으로 채워요. 가변 길이 오브젝트는 길이를 맞춰요.", ""],
-    ["후행 공백", "문자열 처리에서 c, d, n, t 타입 dobj, substring, new의 뒤쪽 공백도 계산에 넣어요.", ""]
-  ], H9], ["sy-subrc", [
-    ["0", "substring을 dobj에서 new로 바꿨어요.", ""],
-    ["4", "바꾸지 못했어요.", ""]
-  ], H9]],
-  n: ["이 변형은 REPLACE의 지금 변형이 대신해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["문장 모양과 옵션", [
+      ["REPLACE substring WITH new INTO dobj [IN {BYTE|CHARACTER} MODE] [LENGTH len].", "dobj에서 substring과 일치하는 첫 부분을 new의 내용으로 바꿔요. substring과 new의 메모리 영역이 겹치면 결과가 정해지지 않아요. substring이 빈 문자열이면 검색 범위의 첫 글자 앞에서 찾은 것으로 보고 그 앞에 new를 넣어요.", "REPLACE ... IN ... WITH ..."],
+      ["IN CHARACTER MODE / IN BYTE MODE", "문자열 처리인지 바이트열 처리인지 정해요. 안 쓰면 문자열 처리예요. 각각 문자형, 바이트형 오퍼랜드여야 해요.", "REPLACE ... IN BYTE MODE"],
+      ["LENGTH len", "안 쓰면 관련 오브젝트를 전체 길이로 봐요. 쓰면 substring의 처음 len 글자(바이트)만 검색에 써요. len은 i 타입이에요.", "SUBSTRING 지정 후 처리"],
+      ["길이 조정", "중간 결과가 dobj보다 길면 고정 길이 오브젝트는 오른쪽이 잘리고, 짧으면 오른쪽을 공백(바이트는 16진수 0)으로 채워요. 가변 길이 오브젝트는 길이를 맞춰요.", ""],
+      ["후행 공백", "문자열 처리에서 c, d, n, t 타입 dobj, substring, new의 뒤쪽 공백도 계산에 넣어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["sy-subrc", [
+      ["0", "substring을 dobj에서 new로 바꿨어요.", ""],
+      ["4", "바꾸지 못했어요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "이 변형은 REPLACE의 지금 변형이 대신해요."
+  ],
+  src: [
+
+  ]
 },
 "POSIX 정규식 문법 (옛)": {
-  src: ["abenregex_posix_syntax.htm", "abenregex_posix_syntax_signs.htm", "abenregex_posix_syntax_operators.htm", "abenregex_posix_search.htm", "abenregex_posix_replace.htm", "abenregex_posix_simple.htm", "abenregex_posix_syntax_specials.htm"],
-  h: H9,
-  p: ["POSIX 정규식은 단일 문자 패턴, 문자열 패턴, 검색 패턴, 바꿀 텍스트 패턴, 간략 정규식으로 나뉘어요. 이스케이프 문자는 \\ 예요. 특수 문자 앞에 \\를 붙이면 그냥 글자로 취급하고, 일반 글자 앞의 \\는 없는 것처럼 무시돼요. \\Q ... \\E 사이도 글자 그대로예요. 문자열 함수 escape로 특수 문자 앞에 이스케이프 문자를 한꺼번에 붙일 수 있어요.",
-    "검색은 겹치지 않게, 가장 왼쪽(leftmost)에 있는 일치 중 가장 긴(longest) 것을 고르고 나머지 문자열에서 반복해요. 예: 패턴 d*od*를 doobedoddoo에서 찾으면 오프셋 0 do, 2 o, 5 dodd, 9 o, 10 o 다섯 개가 나와요.",
-    "체이닝은 가능하면 전체 식이 일치해야 한다는 규칙이 우선해요. 그래서 * 와 + 가 욕심 많게(greedy) 일치하는 길이가 제한돼요. 체이닝 연산자가 | 보다 더 강하게 묶여서 r|st는 r|(?:st)이지 (?:r|s)t가 아니에요."],
-  g: [["단일 문자 패턴의 특수 문자", [
-    [". 또는 \\C", "아무 글자 하나", ""],
-    ["\\d, \\D", "숫자, 숫자가 아닌 글자", ""],
-    ["\\l, \\L, \\u, \\U", "소문자, 소문자가 아닌 글자, 대문자, 대문자가 아닌 글자. 대소문자 무시로 FIND/REPLACE하거나 CL_ABAP_REGEX를 만들면 \\l \\u는 [[:alpha:]], \\L \\U는 [^[:alpha:]]와 같아요", ""],
-    ["\\s, \\S", "공백 글자, 공백이 아닌 글자", ""],
-    ["\\w, \\W", "영문자·숫자·_ 글자, 그 외 글자", ""],
-    ["[ ], [^ ], [a-z]", "글자 집합, 부정 집합, 범위. \\w \\u \\l \\d \\s는 집합 안에 쓸 수 있지만 \\W \\U \\L \\D \\S는 집합 안에서 CX_SY_INVALID_REGEX 예외를 일으켜요", ""],
-    ["[[:alnum:]], [[:alpha:]], [[:blank:]], [[:cntrl:]], [[:digit:]], [[:graph:]], [[:lower:]], [[:print:]], [[:punct:]], [[:space:]], [[:unicode:]], [[:upper:]], [[:word:]], [[:xdigit:]]", "글자 종류 이름이에요. 영숫자, 문자, 공백과 탭, 제어 문자, 숫자, 공백·탭 빼고 보이는 글자, 소문자, 보이는 모든 글자, 문장 부호, 공백·탭·캐리지 리턴·줄 바꿈, 코드가 255보다 큰 유니코드 글자, 대문자, 영숫자와 _, 16진수 숫자. [ ] 안에서만 동작해서 [:digit:]은 :, d, g, i, t 글자 집합이에요. 언어와 플랫폼에 따라 달라서 조심해야 해요", ""],
-    ["\\a \\f \\n \\r \\t \\v", "플랫폼에 따라 다른 제어 문자", ""],
-    ["[..], [==]", "나중을 위해 예약된 문법(동치 클래스 등)", ""]
-  ], ["특수 문자", "뜻", "비고"]], ["문자열 패턴의 특수 문자", [
-    ["{n}, {n,m}", "단일 문자를 n번, 또는 n번 이상 m번 이하로 이어 붙여요", ""],
-    ["?, *, +", "0~1번, 0번 이상, 1번 이상", ""],
-    ["|", "두 식 중 하나(대안)", ""],
-    ["( )", "등록이 있는 하위 그룹. 내용은 SUBMATCHES나 RESULTS의 SUBMATCHES 열, CL_ABAP_MATCHER의 GET_SUBMATCH로 읽어요", ""],
-    ["(?: )", "등록 없는 하위 그룹. 묶기만 하고 레지스터에는 저장하지 않아요", ""],
-    ["\\1, \\2, \\3 ...", "하위 그룹 등록 내용을 다시 가리켜요", ""],
-    ["{n,m}?, *?, +?, (? ... )", "나중을 위해 예약된 문법", ""]
-  ], ["특수 문자", "뜻", "비고"]], ["검색 패턴의 특수 문자", [
-    ["^, $", "줄의 시작, 줄의 끝", "제어 문자(줄 바꿈)가 없으면 \\A, \\z와 같아요"],
-    ["\\A, \\z", "문자열의 시작, 문자열의 끝", ""],
-    ["\\Z", "\\z와 같은데 문자열 끝의 줄 바꿈은 무시해요", ""],
-    ["\\<, \\>, \\b, \\B", "단어의 시작, 단어의 끝, 단어의 시작 또는 끝, 단어 안의 글자 사이", ""],
-    ["(?= ), (?! )", "미리 보기 조건과 그 부정", ""],
-    ["(?> )", "자르기(cut) 연산자", ""]
-  ], ["특수 문자", "뜻", "비고"]], ["바꿀 텍스트의 특수 문자", [
-    ["$0, $&", "일치한 부분 전체", ""],
-    ["$1, $2, $3 ...", "하위 그룹 등록 내용", ""],
-    ["$`", "일치한 부분 바로 앞 텍스트", ""],
-    ["$'", "일치한 부분 바로 뒤 텍스트", ""]
-  ], ["특수 문자", "뜻", "비고"]], ["간략 정규식(simplified)과의 차이", [
-    ["*", "그대로 지원해요", ""],
-    ["+", "지원하지 않아요 (일반 글자)", ""],
-    ["{ }, ( )", "일반 문법에서 기능을 가지려면 \\{ \\}, \\( \\)로 써요", ""],
-    ["[ ]", "그대로 지원해요", ""],
-    ["|, (?= ), (?! ), (?: )", "지원하지 않아요", ""]
-  ], ["일반 문법", "간략 문법", "비고"]]],
-  n: ["$, &, `, '는 특수 문자라서 글자로 쓰려면 \\ 를 붙이거나 REPLACE의 VERBATIM 옵션을 써요. VERBATIM이 성능에도 좋아요.", "간략 정규식은 CL_ABAP_REGEX 안에서만 쓸 수 있어요. 입력 매개변수 simple_regex에 'X'를 주면 간략 문법으로 처리하고, FIND나 REPLACE에서 쓰려면 CL_ABAP_REGEX 오브젝트를 넘겨요. 간략 문법은 유닉스 grep 명령의 문법이에요.", "NEW나 CREATE OBJECT로 CL_ABAP_REGEX를 만들면 POSIX 정규식 인스턴스가 만들어져요. 테스트 프로그램 DEMO_REGEX에서 POSIX를 골라 시험할 수 있어요.", "이 구현은 Boost.Regex 1.31을 써요. 다른 POSIX 기반 구현과 문법과 의미가 다를 수 있어요.", "원문에 있는 일치 예제 표(패턴, 텍스트, 일치 결과)는 옮기지 않았어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  p: ["POSIX 정규식은 단일 문자 패턴, 문자열 패턴, 검색 패턴, 바꿀 텍스트 패턴, 간략 정규식으로 나뉘어요. 이스케이프 문자는 \\ 예요. 특수 문자 앞에 \\를 붙이면 그냥 글자로 취급하고, 일반 글자 앞의 \\는 없는 것처럼 무시돼요. \\Q ... \\E 사이도 글자 그대로예요. 문자열 함수 escape로 특수 문자 앞에 이스케이프 문자를 한꺼번에 붙일 수 있어요.", "검색은 겹치지 않게, 가장 왼쪽(leftmost)에 있는 일치 중 가장 긴(longest) 것을 고르고 나머지 문자열에서 반복해요. 예: 패턴 d*od*를 doobedoddoo에서 찾으면 오프셋 0 do, 2 o, 5 dodd, 9 o, 10 o 다섯 개가 나와요.", "체이닝은 가능하면 전체 식이 일치해야 한다는 규칙이 우선해요. 그래서 * 와 + 가 욕심 많게(greedy) 일치하는 길이가 제한돼요. 체이닝 연산자가 | 보다 더 강하게 묶여서 r|st는 r|(?:st)이지 (?:r|s)t가 아니에요."],
+  g: [
+    ["단일 문자 패턴의 특수 문자", [
+      [". 또는 \\C", "아무 글자 하나", ""],
+      ["\\d, \\D", "숫자, 숫자가 아닌 글자", ""],
+      ["\\l, \\L, \\u, \\U", "소문자, 소문자가 아닌 글자, 대문자, 대문자가 아닌 글자. 대소문자 무시로 FIND/REPLACE하거나 CL_ABAP_REGEX를 만들면 \\l \\u는 [[:alpha:]], \\L \\U는 [^[:alpha:]]와 같아요", ""],
+      ["\\s, \\S", "공백 글자, 공백이 아닌 글자", ""],
+      ["\\w, \\W", "영문자·숫자·_ 글자, 그 외 글자", ""],
+      ["[ ], [^ ], [a-z]", "글자 집합, 부정 집합, 범위. \\w \\u \\l \\d \\s는 집합 안에 쓸 수 있지만 \\W \\U \\L \\D \\S는 집합 안에서 CX_SY_INVALID_REGEX 예외를 일으켜요", ""]
+    ], ["특수 문자", "뜻", "비고"]],
+    ["문자열 패턴의 특수 문자", [
+      ["{n}, {n,m}", "단일 문자를 n번, 또는 n번 이상 m번 이하로 이어 붙여요", ""],
+      ["?, *, +", "0~1번, 0번 이상, 1번 이상", ""],
+      ["|", "두 식 중 하나(대안)", ""],
+      ["( )", "등록이 있는 하위 그룹. 내용은 SUBMATCHES나 RESULTS의 SUBMATCHES 열, CL_ABAP_MATCHER의 GET_SUBMATCH로 읽어요", ""],
+      ["(?: )", "등록 없는 하위 그룹. 묶기만 하고 레지스터에는 저장하지 않아요", ""],
+      ["\\1, \\2, \\3 ...", "하위 그룹 등록 내용을 다시 가리켜요", ""]
+    ], ["특수 문자", "뜻", "비고"]],
+    ["검색 패턴의 특수 문자", [
+      ["^, $", "줄의 시작, 줄의 끝", "제어 문자(줄 바꿈)가 없으면 \\A, \\z와 같아요"],
+      ["\\A, \\z", "문자열의 시작, 문자열의 끝", ""],
+      ["\\Z", "\\z와 같은데 문자열 끝의 줄 바꿈은 무시해요", ""],
+      ["\\<, \\>, \\b, \\B", "단어의 시작, 단어의 끝, 단어의 시작 또는 끝, 단어 안의 글자 사이", ""],
+      ["(?= ), (?! )", "미리 보기 조건과 그 부정", ""],
+      ["(?> )", "자르기(cut) 연산자", ""]
+    ], ["특수 문자", "뜻", "비고"]]
+  ],
+  n: [
+    "$, &, `, '는 특수 문자라서 글자로 쓰려면 \\ 를 붙이거나 REPLACE의 VERBATIM 옵션을 써요. VERBATIM이 성능에도 좋아요.",
+    "간략 정규식은 CL_ABAP_REGEX 안에서만 쓸 수 있어요. 입력 매개변수 simple_regex에 'X'를 주면 간략 문법으로 처리하고, FIND나 REPLACE에서 쓰려면 CL_ABAP_REGEX 오브젝트를 넘겨요. 간략 문법은 유닉스 grep 명령의 문법이에요.",
+    "NEW나 CREATE OBJECT로 CL_ABAP_REGEX를 만들면 POSIX 정규식 인스턴스가 만들어져요. 테스트 프로그램 DEMO_REGEX에서 POSIX를 골라 시험할 수 있어요.",
+    "나머지 옵션과 주의는 [[POSIX 정규식 문법 (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenregex_posix_syntax.htm",
+    "abenregex_posix_syntax_signs.htm",
+    "abenregex_posix_syntax_operators.htm",
+    "abenregex_posix_search.htm",
+    "abenregex_posix_replace.htm",
+    "abenregex_posix_simple.htm",
+    "abenregex_posix_syntax_specials.htm"
+  ]
 },
 "FIND, REPLACE REGEX posix (옛)": {
-  src: [],
-  h: H9,
-  g: [["REGEX posix", [
-    ["FIND|REPLACE REGEX posix ...", "REGEX 뒤에 참조 변수 regex_ref 대신 POSIX 정규식이 든 문자형 식 posix를 써요. 일치는 leftmost-longest 규칙으로 정해요.", "PCRE 또는 참조 변수"]
-  ], H9]],
-  n: ["예: 'a.|[ab]+|b.*'로 'oooababboo'를 찾으면 오프셋 3의 'ababb'를 찾고, 오프셋 4의 'babboo'도 일치하지만 왼쪽 우선 규칙 때문에 선택되지 않아요.", "POSIX 정규식은 문법 검사 경고가 나고 ##regex_posix로 감출 수 있어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["REGEX posix", [
+      ["FIND|REPLACE REGEX posix ...", "REGEX 뒤에 참조 변수 regex_ref 대신 POSIX 정규식이 든 문자형 식 posix를 써요. 일치는 leftmost-longest 규칙으로 정해요.", "PCRE 또는 참조 변수"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "예: 'a.|[ab]+|b.*'로 'oooababboo'를 찾으면 오프셋 3의 'ababb'를 찾고, 오프셋 4의 'babboo'도 일치하지만 왼쪽 우선 규칙 때문에 선택되지 않아요.",
+    "POSIX 정규식은 문법 검사 경고가 나고 ##regex_posix로 감출 수 있어요."
+  ],
+  src: [
+
+  ]
 },
 "문자열 함수 regex 인수 (옛)": {
-  src: [],
-  h: H9,
-  g: [["regex 인수", [
-    ["... ( ... regex = posix ... ) ...", "pcre나 xpath를 쓸 수 있는 문자열 함수에서 regex 인수로 POSIX 정규식 문자형 식을 줘요.", "pcre = ... 인수"]
-  ], H9]],
-  n: ["POSIX 정규식은 greedy라서 태그 사이처럼 원하는 부분만 찾으려면 패턴을 조심해서 써야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["regex 인수", [
+      ["... ( ... regex = posix ... ) ...", "pcre나 xpath를 쓸 수 있는 문자열 함수에서 regex 인수로 POSIX 정규식 문자형 식을 줘요.", "pcre = ... 인수"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "POSIX 정규식은 greedy라서 태그 사이처럼 원하는 부분만 찾으려면 패턴을 조심해서 써야 해요."
+  ],
+  src: [
+
+  ]
 },
 "CL_ABAP_CODEPAGE (옛)": {
-  src: ["abencharacter_string_obsolete.htm"],
-  h: H9,
-  g: [["코드 페이지 변환", [
-    ["CL_ABAP_CODEPAGE=>CONVERT_TO / CONVERT_FROM", "문자열을 코드 페이지(예: UTF-8) 표현으로 바꾸거나 되돌리는 메서드예요.", "IF_ABAP_CONV_OUT~CONVERT / IF_ABAP_CONV_IN~CONVERT"],
-    ["IF_ABAP_CODEPAGE", "클래스 오브젝트에 접근하는 인터페이스예요.", "CL_ABAP_CONV_CODEPAGE 계열"]
-  ], H9]],
-  n: ["IF_ABAP_CONV_OUT, IF_ABAP_CONV_IN의 CONVERT 메서드가 더 안정적이라서 옛 클래스를 대신해요.", "SEARCH에서 FIND로 옮길 때의 차이는 [[SEARCH]]에 정리했어요."]
+  lvl: "심화", pre: ["SEARCH"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["코드 페이지 변환", [
+      ["CL_ABAP_CODEPAGE=>CONVERT_TO / CONVERT_FROM", "문자열을 코드 페이지(예: UTF-8) 표현으로 바꾸거나 되돌리는 메서드예요.", "IF_ABAP_CONV_OUT~CONVERT / IF_ABAP_CONV_IN~CONVERT"],
+      ["IF_ABAP_CODEPAGE", "클래스 오브젝트에 접근하는 인터페이스예요.", "CL_ABAP_CONV_CODEPAGE 계열"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "IF_ABAP_CONV_OUT, IF_ABAP_CONV_IN의 CONVERT 메서드가 더 안정적이라서 옛 클래스를 대신해요.",
+    "SEARCH에서 FIND로 옮길 때의 차이는 [[SEARCH]]에 정리했어요."
+  ],
+  src: [
+    "abencharacter_string_obsolete.htm"
+  ]
 }
 });
 }
@@ -28759,10 +29018,10 @@ D.push(
 ["UPDATE·DELETE, CLIENT SPECIFIED (옛)","abapud_client_obsolete.htm","sql",1,"WHERE 조건을 쓸 수 있는 UPDATE SET, DELETE FROM에서 USING 대신 쓰던 옛 CLIENT SPECIFIED예요. 현재 쓰기 문장의 암묵적 클라이언트 처리를 꺼서 WHERE에 클라이언트 열을 직접 써요. 7.54부터 엄격 모드와 글로벌 임시 테이블에서 금지예요.","UPDATE scarr CLIENT SPECIFIED SET url = 'x' WHERE mandt = '100' AND carrid = 'LH'.\nDELETE FROM zdemo CLIENT SPECIFIED.   \" 모든 클라이언트를 지워요","UPDATE scarr USING CLIENT '100' SET url = 'x' WHERE carrid = 'LH'.\nDELETE FROM zdemo USING ALL CLIENTS."],
 ["EXEC SQL ... PERFORMING","abapexec_implicit.htm","sql",1,"Native SQL에서 EXEC SQL PERFORMING subr. 로 SELECT를 쓰는 암묵적 커서 처리 방식이에요. 줄을 하나 읽을 때마다 같은 프로그램의 서브루틴 subr이 불려요. subr에는 매개변수가 없고 INTO의 호스트 변수는 전역이어야 평가할 수 있어요. 클래스 안에서는 금지예요.","EXEC SQL PERFORMING evaluate.\n  SELECT carrid FROM spfli INTO :wa WHERE mandt = :sy-mandt\nENDEXEC.\nFORM evaluate.\n  WRITE / wa.\nENDFORM.","명시적 커서 처리: EXEC SQL. OPEN cur FOR SELECT ... ENDEXEC. 후 EXEC SQL. FETCH NEXT cur INTO :wa ENDEXEC.를 DO 루프에서 반복해요. 새 코드는 ABAP SQL이나 AMDP를 써요."],
 ["MODIFY·DELETE dbtab, VERSION","abapmodify_dbtab_obsolete.htm","sql",1,"처리할 테이블을 dbtab 대신 T + vers 내용 이름의 테이블로 바꾸는 옛 접근 문장이에요. 이름이 T로 시작하고 최대 다섯 글자인 DDIC 테이블이나 뷰에만 쓸 수 있어요. vers는 최대 네 글자 c 타입이에요. 데이터는 여전히 테이블 작업 영역 dbtab에서 가져와요.","TABLES t100.\nDATA vers TYPE c LENGTH 4.\nvers = '100'.\nMODIFY t100 VERSION vers.\nDELETE t100 VERSION vers.","테이블 이름을 동적으로 지정하는 ABAP SQL: MODIFY (gv_dbname) FROM @gs_row. DELETE FROM (gv_dbname) WHERE ..."],
-["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(lt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
+["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(gt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
 ["데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)","abendatabase_procedure_proxy.htm","call",1,"SAP HANA의 단독 SQLScript 프로시저마다 ABAP Dictionary에 만들어 CALL DATABASE PROCEDURE로 부르게 해 주는 저장소 오브젝트예요. 프로시저의 DB 타입을 ABAP 타입으로 맞추고, 프록시마다 데이터베이스 프로시저 인터페이스가 생성돼요. XSA에서는 만들 수 없어서 AMDP나 ADBC를 써요.","CALL DATABASE PROCEDURE zproc_proxy\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING et_result = gt_result.","CLASS ... INTERFACES if_amdp_marker_hdb. + METHODS ... BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT"],
-["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT lv_carrid lv_connid TO MEMORY.\nIMPORT lv_carrid lv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = lv_carrid connid = lv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = lv_carrid connid = lv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
-["Context (옛)","abencontext.htm","d",1,"Context Builder(SE33)에서 정의하는 저장소 오브젝트예요. 키 필드로 파생 필드 값을 만들어 주는 모듈 묶음이에요. ABAP 프로그램은 Context 인스턴스를 만들어 키를 채우고 파생 필드를 물어봐요. 트랜잭션을 넘나드는 AS 인스턴스 버퍼가 있어요. 문장은 CONTEXTS, SUPPLY, DEMAND예요. 더 이상 개발하지 않고 공유 오브젝트로 바꿀 수 있어요.","CONTEXTS zctx_vendor.\nSUPPLY lifnr = lv_lifnr TO CONTEXT zctx_vendor.\nDEMAND name1 = lv_name FROM CONTEXT zctx_vendor.","공유 오브젝트(Shared Objects)나 클래스로 구현한 캐시를 써요."]
+["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT gv_carrid gv_connid TO MEMORY.\nIMPORT gv_carrid gv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = gv_carrid connid = gv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = gv_carrid connid = gv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
+["Context (옛)","abencontext.htm","d",1,"Context Builder(SE33)에서 정의하는 저장소 오브젝트예요. 키 필드로 파생 필드 값을 만들어 주는 모듈 묶음이에요. ABAP 프로그램은 Context 인스턴스를 만들어 키를 채우고 파생 필드를 물어봐요. 트랜잭션을 넘나드는 AS 인스턴스 버퍼가 있어요. 문장은 CONTEXTS, SUPPLY, DEMAND예요. 더 이상 개발하지 않고 공유 오브젝트로 바꿀 수 있어요.","CONTEXTS zctx_vendor.\nSUPPLY lifnr = gv_lifnr TO CONTEXT zctx_vendor.\nDEMAND name1 = gv_name FROM CONTEXT zctx_vendor.","공유 오브젝트(Shared Objects)나 클래스로 구현한 캐시를 써요."]
 );
 
 Object.assign(DETAIL, {
@@ -28957,16 +29216,25 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC 외부 뷰 (옛, SAP HANA XSC)": {
-  src: ["abenhana_xsc_obsolete.htm", "abensap_hana_access_xsc.htm"],
-  h: H9,
-  g: [["DDIC 외부 뷰의 사용 제한", [
-    ["분석 뷰(analytic view)", "SELECT *로 읽을 수 없어요. HANA SQL의 SELECT와 같은 규칙이라 개별 열과 GROUP BY를 써야 해요. SELECT *를 쓰면 런타임 오류가 나요.", ""],
-    ["매개변수가 있는 계산 뷰", "모든 매개변수에 기본값이 있어야 읽을 수 있어요. 없으면 읽기가 취소되고 런타임 오류가 나요.", ""],
-    ["XSC와 XSA", "XSC 저장소의 HANA 뷰에는 DDIC 외부 뷰를 쓸 수 있어요. XSA의 HDI 오브젝트에는 외부 뷰를 만들 수 없어서 AMDP나 ADBC를 써요.", "AMDP, ADBC"],
-    ["SAP HANA Cloud", "XSC를 지원하지 않아서 DDIC 외부 뷰를 쓸 수 없어요.", ""],
-    ["사용 위치", "ABAP CDS나 AMDP로 해결할 수 없는 경우에만 써요.", ""]
-  ], H9]],
-  n: ["ABAP SQL은 ABAP Dictionary에 구조가 정의된 모든 DB 테이블과 뷰에 접근할 수 있어요. 하지만 SAP HANA 뷰(속성·분석·계산 뷰)는 HANA 전용 타입과 다른 이름 규칙을 써서 ABAP SQL로 직접 읽을 수 없어요. 그래서 DDIC 외부 뷰가 프록시 역할을 했어요.", "XSC 대신 XSA를 쓰면서 XSC 전용 접근 방식이 옛 방식이 되었어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["DDIC 외부 뷰의 사용 제한", [
+      ["분석 뷰(analytic view)", "SELECT *로 읽을 수 없어요. HANA SQL의 SELECT와 같은 규칙이라 개별 열과 GROUP BY를 써야 해요. SELECT *를 쓰면 런타임 오류가 나요.", ""],
+      ["매개변수가 있는 계산 뷰", "모든 매개변수에 기본값이 있어야 읽을 수 있어요. 없으면 읽기가 취소되고 런타임 오류가 나요.", ""],
+      ["XSC와 XSA", "XSC 저장소의 HANA 뷰에는 DDIC 외부 뷰를 쓸 수 있어요. XSA의 HDI 오브젝트에는 외부 뷰를 만들 수 없어서 AMDP나 ADBC를 써요.", "AMDP, ADBC"],
+      ["SAP HANA Cloud", "XSC를 지원하지 않아서 DDIC 외부 뷰를 쓸 수 없어요.", ""],
+      ["사용 위치", "ABAP CDS나 AMDP로 해결할 수 없는 경우에만 써요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "ABAP SQL은 ABAP Dictionary에 구조가 정의된 모든 DB 테이블과 뷰에 접근할 수 있어요. 하지만 SAP HANA 뷰(속성·분석·계산 뷰)는 HANA 전용 타입과 다른 이름 규칙을 써서 ABAP SQL로 직접 읽을 수 없어요. 그래서 DDIC 외부 뷰가 프록시 역할을 했어요.",
+    "XSC 대신 XSA를 쓰면서 XSC 전용 접근 방식이 옛 방식이 되었어요."
+  ],
+  src: [
+    "abenhana_xsc_obsolete.htm",
+    "abensap_hana_access_xsc.htm"
+  ]
 },
 "데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)": {
   lvl: "심화", pre: [],
@@ -29003,36 +29271,57 @@ Object.assign(DETAIL, {
   ]
 },
 "EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)": {
-  src: ["abapexport_import_obsolete.htm", "abapexport_import_mem_id_obsolete.htm", "abapfree_mem_id_obsolete.htm", "abapexport_import_tables_area.htm", "abapimport_obsolete_id.htm"],
-  h: H9,
-  g: [["데이터 클러스터 옛 형태", [
-    ["EXPORT dobj1 dobj2 ... TO medium  /  IMPORT dobj1 dobj2 ... FROM medium", "파라미터 목록을 p = dobj 없이 데이터 오브젝트 이름만 쓰는 짧은 형태예요. 클러스터에 그 이름으로 저장하고 찾아요. 클래스 밖에서만 되고 인스턴스 컴포넌트 선택자나 오프셋/길이가 든 이름은 안 돼요. 정상 형태와 섞어 쓸 수 있어요.", "EXPORT p1 = dobj1 ... / IMPORT p1 = dobj1 ..."],
-    ["동적 파라미터 목록에서 열이 하나인 테이블", "인터널 테이블 ptab으로 동적으로 정할 때도 열이 하나인 테이블이면 짧은 형태가 돼요. 이것도 옛 방식이에요.", "열이 두 개(이름, 값)인 테이블"],
-    ["EXPORT ... TO MEMORY / IMPORT ... FROM MEMORY (ID 없음)", "ID를 안 쓰면 ABAP 메모리의 이름 없는 영역에 쓰고 읽어요. 모든 ID 없는 EXPORT가 같은 데이터 클러스터를 덮어써서 오류가 나기 쉽고, 클래스 안에서는 금지예요.", "... ID id"],
-    ["FREE MEMORY. (ID 없음)", "ABAP 메모리의 모든 데이터 클러스터를 지워요. 로컬 업데이트 때문에 런타임이 내부적으로 쓴 데이터 클러스터도 지워요. 클래스 안에서는 금지예요.", "FREE MEMORY ID id."],
-    ["TABLES dbtab. + EXPORT/IMPORT ... TO|FROM DATABASE|SHARED MEMORY|SHARED BUFFER [CLIENT cl] ID id (FROM wa, TO wa 없음)", "FROM wa나 TO wa를 안 쓰면 런타임이 TABLES로 선언한 테이블 작업 영역의 SRTF2와 CLUSTR 사이 컴포넌트를 옮기려고 해요. 작업 영역을 못 찾으면 옮기지 않아요. 전역 클래스에는 테이블 작업 영역이 없어요.", "FROM wa / TO wa를 명시"],
-    ["IMPORT ... FROM DATABASE ... MAJOR-ID id1 [MINOR-ID id2]", "클래스 밖에서 ID 대신 쓸 수 있어요. 첫 부분이 id1과 같은 클러스터를 읽고, MINOR-ID를 쓰면 id1 글자 수 뒤 위치가 id2 이상인 클러스터예요. 처음 찾은 곳에서 끝나요.", "정확한 ID를 프로그램에서 만들어서 ID id"]
-  ], H9]],
-  n: ["MINOR-ID(id2)는 숫자만이나 글자만 담아야 해요. 섞이면 플랫폼에 따라 검색 결과가 달라질 수 있어요. ID가 유일하지 않아서 MAJOR-ID, MINOR-ID는 옛 방식이에요. 예: Sausage로 저장한 클러스터는 MAJOR-ID Sau로 찾아지고, MINOR-ID ab도 찾아지지만 yz는 찾아지지 않아요.", "짧은 형태는 현재 이름이 저장되는 ID라서, 다른 문맥에서 IMPORT하려면 내보낸 쪽의 이름을 똑같이 알아야 해요.", "[[EXPORT]], [[IMPORT]], [[FREE MEMORY]]의 정상 형태와 비교해 봐요."]
+  lvl: "심화", pre: ["EXPORT", "IMPORT", "FREE MEMORY"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["데이터 클러스터 옛 형태", [
+      ["EXPORT dobj1 dobj2 ... TO medium  /  IMPORT dobj1 dobj2 ... FROM medium", "파라미터 목록을 p = dobj 없이 데이터 오브젝트 이름만 쓰는 짧은 형태예요. 클러스터에 그 이름으로 저장하고 찾아요. 클래스 밖에서만 되고 인스턴스 컴포넌트 선택자나 오프셋/길이가 든 이름은 안 돼요. 정상 형태와 섞어 쓸 수 있어요.", "EXPORT p1 = dobj1 ... / IMPORT p1 = dobj1 ..."],
+      ["동적 파라미터 목록에서 열이 하나인 테이블", "인터널 테이블 ptab으로 동적으로 정할 때도 열이 하나인 테이블이면 짧은 형태가 돼요. 이것도 옛 방식이에요.", "열이 두 개(이름, 값)인 테이블"],
+      ["EXPORT ... TO MEMORY / IMPORT ... FROM MEMORY (ID 없음)", "ID를 안 쓰면 ABAP 메모리의 이름 없는 영역에 쓰고 읽어요. 모든 ID 없는 EXPORT가 같은 데이터 클러스터를 덮어써서 오류가 나기 쉽고, 클래스 안에서는 금지예요.", "... ID id"],
+      ["FREE MEMORY. (ID 없음)", "ABAP 메모리의 모든 데이터 클러스터를 지워요. 로컬 업데이트 때문에 런타임이 내부적으로 쓴 데이터 클러스터도 지워요. 클래스 안에서는 금지예요.", "FREE MEMORY ID id."],
+      ["TABLES dbtab. + EXPORT/IMPORT ... TO|FROM DATABASE|SHARED MEMORY|SHARED BUFFER [CLIENT cl] ID id (FROM wa, TO wa 없음)", "FROM wa나 TO wa를 안 쓰면 런타임이 TABLES로 선언한 테이블 작업 영역의 SRTF2와 CLUSTR 사이 컴포넌트를 옮기려고 해요. 작업 영역을 못 찾으면 옮기지 않아요. 전역 클래스에는 테이블 작업 영역이 없어요.", "FROM wa / TO wa를 명시"],
+      ["IMPORT ... FROM DATABASE ... MAJOR-ID id1 [MINOR-ID id2]", "클래스 밖에서 ID 대신 쓸 수 있어요. 첫 부분이 id1과 같은 클러스터를 읽고, MINOR-ID를 쓰면 id1 글자 수 뒤 위치가 id2 이상인 클러스터예요. 처음 찾은 곳에서 끝나요.", "정확한 ID를 프로그램에서 만들어서 ID id"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "MINOR-ID(id2)는 숫자만이나 글자만 담아야 해요. 섞이면 플랫폼에 따라 검색 결과가 달라질 수 있어요. ID가 유일하지 않아서 MAJOR-ID, MINOR-ID는 옛 방식이에요. 예: Sausage로 저장한 클러스터는 MAJOR-ID Sau로 찾아지고, MINOR-ID ab도 찾아지지만 yz는 찾아지지 않아요.",
+    "짧은 형태는 현재 이름이 저장되는 ID라서, 다른 문맥에서 IMPORT하려면 내보낸 쪽의 이름을 똑같이 알아야 해요.",
+    "[[EXPORT]], [[IMPORT]], [[FREE MEMORY]]의 정상 형태와 비교해 봐요."
+  ],
+  src: [
+    "abapexport_import_obsolete.htm",
+    "abapexport_import_mem_id_obsolete.htm",
+    "abapfree_mem_id_obsolete.htm",
+    "abapexport_import_tables_area.htm",
+    "abapimport_obsolete_id.htm"
+  ]
 },
 "Context (옛)": {
-  src: ["abencontext_buffer.htm"],
-  h: H9,
-  g: [["Context 구성", [
-    ["필드", "키 필드와 파생 필드로 나뉘어요.", ""],
-    ["모듈", "키 필드에서 파생 필드 값을 만드는 방법이에요. ABAP Dictionary의 외래 키 종속, 함수 모듈, 다른 Context를 바탕으로 해요.", ""],
-    ["Context 프로그램", "Context Builder가 생성하는 특수 ABAP 프로그램(CONTEXT_X_...)이에요.", ""],
-    ["문장", "CONTEXTS(선언), SUPPLY(키 채우기), DEMAND(파생 값 읽기)", "[[CONTEXTS]], [[SUPPLY]], [[DEMAND]]"]
-  ], H9], ["Context 버퍼", [
-    ["구조", "Context 프로그램이 관리하는 트랜잭션 간 AS 인스턴스 버퍼예요. 공유 메모리의 구조 CONTEXTB와 ID IB로 EXPORT TO SHARED BUFFER와 IMPORT FROM SHARED BUFFER로 다뤄요. 정해진 때에 갱신하고 변경을 즉시 따라가지는 않아요.", ""],
-    ["Permanent (P)", "기본값이에요. 트랜잭션을 넘어 유지되지만 정각(8:00, 9:00 ...)마다 초기화돼요. 못 찾은 항목은 버퍼링하지 않아요. Context Builder에서 수동으로 지울 수 있고 모든 AS 인스턴스에 영향을 줘요.", ""],
-    ["Temporary (T)", "현재 트랜잭션 동안만 버퍼링해요.", ""],
-    ["No buffering (N)", "버퍼링하지 않아요.", ""],
-    ["버퍼 크기", "모듈마다 permanent 버퍼에 담을 최대 항목 수를 정해요. 기본 128이고 바꾸지 않기를 권해요. 한 모듈이 버퍼 전체를 차지하지 않게 하려는 거예요. 시스템이 한 시간마다 버퍼를 초기화해요.", ""],
-    ["I 버퍼와 E 버퍼", "I 버퍼는 모듈의 입력 필드에 파생 값을 대응시키는 테이블이고 키 값 항목은 하나예요. E 버퍼는 Context의 키 필드에 모듈의 파생 값을 대응시키는 테이블이고 키 값 항목이 여러 개일 수 있으며, 앞 단계 모듈들의 I 버퍼를 조인한 것일 수 있어요.", ""],
-    ["성능", "E 버퍼가 가장 빨라요. DEMAND가 요청한 값을 한 번에 찾을 수 있어서예요. 대신 I 버퍼보다 적은 결과가 나올 수 있어요.", ""]
-  ], ["항목", "설명", "비고"]]],
-  n: ["Context는 매우 전문적인 클래스에 비교할 수 있지만 ABAP Objects는 아니에요. 자주 쓰는 파생 데이터를 빠르게 읽으려고 만들었고 ABAP Objects가 나온 뒤로 개발이 중단되었어요. 공유 오브젝트로 바꿀 수 있어요."]
+  lvl: "심화", pre: ["CONTEXTS", "SUPPLY", "DEMAND"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["Context 구성", [
+      ["필드", "키 필드와 파생 필드로 나뉘어요.", ""],
+      ["모듈", "키 필드에서 파생 필드 값을 만드는 방법이에요. ABAP Dictionary의 외래 키 종속, 함수 모듈, 다른 Context를 바탕으로 해요.", ""],
+      ["Context 프로그램", "Context Builder가 생성하는 특수 ABAP 프로그램(CONTEXT_X_...)이에요.", ""],
+      ["문장", "CONTEXTS(선언), SUPPLY(키 채우기), DEMAND(파생 값 읽기)", "[[CONTEXTS]], [[SUPPLY]], [[DEMAND]]"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["Context 버퍼", [
+      ["구조", "Context 프로그램이 관리하는 트랜잭션 간 AS 인스턴스 버퍼예요. 공유 메모리의 구조 CONTEXTB와 ID IB로 EXPORT TO SHARED BUFFER와 IMPORT FROM SHARED BUFFER로 다뤄요. 정해진 때에 갱신하고 변경을 즉시 따라가지는 않아요.", ""],
+      ["Permanent (P)", "기본값이에요. 트랜잭션을 넘어 유지되지만 정각(8:00, 9:00 ...)마다 초기화돼요. 못 찾은 항목은 버퍼링하지 않아요. Context Builder에서 수동으로 지울 수 있고 모든 AS 인스턴스에 영향을 줘요.", ""],
+      ["Temporary (T)", "현재 트랜잭션 동안만 버퍼링해요.", ""],
+      ["No buffering (N)", "버퍼링하지 않아요.", ""],
+      ["버퍼 크기", "모듈마다 permanent 버퍼에 담을 최대 항목 수를 정해요. 기본 128이고 바꾸지 않기를 권해요. 한 모듈이 버퍼 전체를 차지하지 않게 하려는 거예요. 시스템이 한 시간마다 버퍼를 초기화해요.", ""],
+      ["I 버퍼와 E 버퍼", "I 버퍼는 모듈의 입력 필드에 파생 값을 대응시키는 테이블이고 키 값 항목은 하나예요. E 버퍼는 Context의 키 필드에 모듈의 파생 값을 대응시키는 테이블이고 키 값 항목이 여러 개일 수 있으며, 앞 단계 모듈들의 I 버퍼를 조인한 것일 수 있어요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ],
+  n: [
+    "Context는 매우 전문적인 클래스에 비교할 수 있지만 ABAP Objects는 아니에요. 자주 쓰는 파생 데이터를 빠르게 읽으려고 만들었고 ABAP Objects가 나온 뒤로 개발이 중단되었어요. 공유 오브젝트로 바꿀 수 있어요.",
+    "나머지 옵션과 주의는 [[Context (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencontext_buffer.htm"
+  ]
 }
 });
 }
@@ -29188,11 +29477,16 @@ Object.assign(DETAIL, {
   ]
 },
 "REPORT, DEFINING DATABASE": {
-  src: [],
-  h: H9,
-  g: [["REPORT ... DEFINING DATABASE ldb", [
-    ["DEFINING DATABASE ldb", "현재 프로그램이 LDB ldb의 데이터베이스 프로그램임을 알려요. ldb는 최대 20글자예요. 마스터 프로그램의 이름은 SAPDBldb이고 REPORT 문을 포함해 자동 생성돼요.", "LDB를 안 만들면 필요 없어요"]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["REPORT ... DEFINING DATABASE ldb", [
+      ["DEFINING DATABASE ldb", "현재 프로그램이 LDB ldb의 데이터베이스 프로그램임을 알려요. ldb는 최대 20글자예요. 마스터 프로그램의 이름은 SAPDBldb이고 REPORT 문을 포함해 자동 생성돼요.", "LDB를 안 만들면 필요 없어요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+
+  ]
 },
 "SELECTION-SCREEN, ldb_options (FOR NODE, ID)": {
   lvl: "심화", pre: ["SELECTION-SCREEN, VERSION", "SELECTION-SCREEN FIELD SELECTION", "SELECTION-SCREEN DYNAMIC SELECTIONS"],
@@ -29286,8 +29580,8 @@ Object.assign(DETAIL, {
 const H9 = ['옛 형태', '설명', '지금 쓰는 형태'];
 D.push(
 ["ABP 핸들러 메서드 옛 선언 (FOR BEHAVIOR 등)","abapmethods_for_behavior.htm","rap",1,"ABAP behavior pool의 핸들러 클래스에서 쓰던 옛 메서드 선언이에요. METHODS read|modify|lock FOR BEHAVIOR ... 는 이름이 read, modify, lock으로 고정돼 있었어요. FOR DETERMINATION, FOR VALIDATION과 METHODS ... FOR EVENT ... FOR ...도 옛 선언이에요.","METHODS modify FOR BEHAVIOR IMPORTING roots FOR CREATE zi_flight.\nMETHODS read   FOR BEHAVIOR IMPORTING keys FOR READ zi_flight RESULT result.","METHODS create FOR MODIFY IMPORTING entities FOR CREATE flight.\nMETHODS read FOR READ IMPORTING keys FOR READ flight RESULT result.\nMETHODS lock FOR LOCK ...\nMETHODS ... FOR ENTITY EVENT ... FOR ..."],
-["GET FEATURES (옛 EML)","abeneml_get_features.htm","rap",1,"RAP BO의 기능 제어(feature control) 정보를 읽는 옛 EML 문장이에요. 전역 기능 제어, 인스턴스 기능 제어, 정적 기능 제어를 조회해요. 짧은 형태(ENTITY), 긴 형태(OF ... ENTITY ...), 동적 형태(OPERATIONS)가 있고 GLOBAL FEATURES 변형도 있어요. GET PERMISSIONS로 대체해요.","GET FEATURES ENTITY zi_flight\n  FROM lt_keys REQUEST ls_req\n  RESULT DATA(lt_result).","GET PERMISSIONS ENTITY zi_flight ... (BDEF를 권장 표기 strict로 쓰면 GET FEATURES는 못 쓰고 GET PERMISSIONS만 가능해요)"],
-["BDEF 파생 타입 FOR LOCK (옛)","abapderived_types_obsolete.htm","rap",1,"TYPE TABLE FOR LOCK bdef, TYPE STRUCTURE FOR LOCK bdef 형태의 옛 BDEF 파생 타입이에요. ABAP EML 문장 SET LOCKS에서 잠글 RAP BO 인스턴스를 정하는 데 썼어요. TYPE TABLE FOR KEY OF와 사실상 같아요.","DATA lt_lock TYPE TABLE FOR LOCK zi_flight.","DATA lt_lock TYPE TABLE FOR KEY OF zi_flight."],
+["GET FEATURES (옛 EML)","abeneml_get_features.htm","rap",1,"RAP BO의 기능 제어(feature control) 정보를 읽는 옛 EML 문장이에요. 전역 기능 제어, 인스턴스 기능 제어, 정적 기능 제어를 조회해요. 짧은 형태(ENTITY), 긴 형태(OF ... ENTITY ...), 동적 형태(OPERATIONS)가 있고 GLOBAL FEATURES 변형도 있어요. GET PERMISSIONS로 대체해요.","GET FEATURES ENTITY zi_flight\n  FROM gt_keys REQUEST gs_req\n  RESULT DATA(gt_result).","GET PERMISSIONS ENTITY zi_flight ... (BDEF를 권장 표기 strict로 쓰면 GET FEATURES는 못 쓰고 GET PERMISSIONS만 가능해요)"],
+["BDEF 파생 타입 FOR LOCK (옛)","abapderived_types_obsolete.htm","rap",1,"TYPE TABLE FOR LOCK bdef, TYPE STRUCTURE FOR LOCK bdef 형태의 옛 BDEF 파생 타입이에요. ABAP EML 문장 SET LOCKS에서 잠글 RAP BO 인스턴스를 정하는 데 썼어요. TYPE TABLE FOR KEY OF와 사실상 같아요.","DATA gt_lock TYPE TABLE FOR LOCK zi_flight.","DATA gt_lock TYPE TABLE FOR KEY OF zi_flight."],
 ["dynpro SELECT (옛 흐름 로직)","dynpselect.htm","dyn",1,"다이나프로 흐름 로직에서 SELECT를 단독으로 쓰던 옛 문장이에요. WHENEVER [NOT] FOUND SEND { ERRORMESSAGE | WARNING } [num [WITH p1 ...]]로 결과가 있거나 없을 때 메시지를 보내요. 테이블 버퍼링이 켜져 있으면 적용돼요.","PROCESS AFTER INPUT.\n  SELECT * FROM spfli WHERE carrid = carrier AND connid = connect\n    INTO wa WHENEVER NOT FOUND SEND ERRORMESSAGE 4.","ABAP 프로그램의 PAI 모듈에서 SELECT SINGLE ... INTO @DATA(...)로 읽고 MESSAGE로 알려요."],
 ["dynpro FIELD VALUES, FIELD SELECT (옛)","dynpfield_value_select.htm","dyn",1,"PAI의 FIELD 문장에 붙이는 옛 입력 검사 옵션이에요. VALUES는 다이나프로 필드를 값 목록과 비교하고, SELECT는 DB 테이블에서 해당하는 줄을 찾아요. 자동 입력 검사 뒤, ABAP 프로그램의 사용자 정의 검사 앞에서 실행돼요.","PROCESS AFTER INPUT.\n  FIELD carrier VALUES ('AA', NOT 'BA', BETWEEN 'QF' AND 'UA').\n  FIELD connect SELECT * FROM spfli WHERE carrid = carrier AND connid = connect\n    WHENEVER NOT FOUND SEND ERRORMESSAGE 4.","ABAP 프로그램의 PAI 모듈에서 검사해요: MODULE check_input. 안에서 IF, SELECT, MESSAGE 사용"],
 ["dynpro CALL CUSTOMER SUBSCREEN","dynpcall_customer_subscreen.htm","enh",1,"CALL SUBSCREEN과 같은데, 트랜잭션 CMOD에서 개선으로 활성화한 경우에만 서브스크린 dynpro가 포함돼요. 프로그램 이름은 SAPLX로 시작하는 리터럴이어야 해요(서브스크린 dynpro가 X로 시작하는 함수 그룹의 구성 요소).","CALL CUSTOMER SUBSCREEN sub_area INCLUDING 'SAPLXFLT' '0100'.","ABAP Enhancement Framework(BAdI 등)를 써요."],
@@ -29297,7 +29591,7 @@ D.push(
 ["NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL 옛 스풀 옵션","abapnew-page_print_obsolete.htm","list",1,"스풀 파라미터를 하나씩 따로 넘기던 옛 옵션들이에요(COPIES, DESTINATION, LAYOUT, LINE-COUNT, LINE-SIZE, LIST NAME 등). 한 옵션이 파라미터 하나만 넘겨서 일관성을 보장할 수 없어요. 함수 모듈 GET_PRINT_PARAMETERS의 입력 매개변수에 값을 주고 [SPOOL] PARAMETERS, ARCHIVE PARAMETERS로 넘겨요.","NEW-PAGE PRINT ON COPIES 2 DESTINATION 'LP01' LIST NAME 'Z_REP' NO DIALOG.","CALL FUNCTION 'GET_PRINT_PARAMETERS' EXPORTING copies = 2 destination = 'LP01' list_name = 'Z_REP' IMPORTING out_parameters = gs_pri.\nNEW-PAGE PRINT ON PARAMETERS gs_pri NO DIALOG."],
 ["PRINT-CONTROL, formats (옛)","abapprint-control_obsolete.htm","list",1,"스풀 리스트의 일정 영역에 인쇄 서식을 정하는 옛 PRINT-CONTROL이에요. NEW-PAGE PRINT ON, SUBMIT TO SAP-SPOOL, 선택 화면의 실행 및 인쇄로 만든 스풀 리스트에만 적용돼요. 화면 리스트를 인쇄(PRI)할 때는 안 돼요. LINE line, POSITION col로 시작 위치를 정해요.","PRINT-CONTROL COLOR RED LINE 5 POSITION 1.\nPRINT-CONTROL FUNCTION lv_code.","양식(Form)의 서식 기능을 써요. WRITE, FORMAT으로 되는 서식은 그것을 써요."],
 ["EDITOR-CALL FOR itab","abapeditor-call_for_itab.htm","test",1,"인터널 테이블의 내용을 텍스트 편집기에 넘겨 시작하는 옛 문장이에요. 줄 타입이 문자형인 표준 테이블이어야 하고 보조 키는 안 돼요. 편집기는 GUI 컨트롤이고 줄 폭이 255 또는 72자예요.","EDITOR-CALL FOR gt_text TITLE 'Edit' BACKUP INTO gt_backup.\nIF sy-subrc = 0. ENDIF.","Control Framework의 클래스 CL_GUI_TEXTEDIT를 써요."],
-["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE lv_lang COUNTRY lv_cntry MODIFIER lv_mod.","SET LOCALE LANGUAGE lv_lang. GET LOCALE LANGUAGE lv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
+["SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)","abapset_locale_obsolete.htm","txt",1,"SET LOCALE LANGUAGE의 COUNTRY, MODIFIER 옵션과 GET LOCALE의 COUNTRY, MODIFIER 결과예요. 둘 다 구현이 끝나지 않았거나 무시돼서 쓰지 않아요.","SET LOCALE LANGUAGE sy-langu COUNTRY 'KR' MODIFIER 'X'.\nGET LOCALE LANGUAGE gv_lang COUNTRY gv_cntry MODIFIER gv_mod.","SET LOCALE LANGUAGE gv_lang. GET LOCALE LANGUAGE gv_lang. (COUNTRY, MODIFIER 결과는 쓰지 않아요)"],
 ["INSERT REPORT, UNICODE ENABLING","abapinsert_report_obsolete.htm","test",1,"INSERT REPORT에서 Unicode 검사를 정하던 옛 옵션이에요. 새 옵션 VERSION과 같은 뜻이라 VERSION이 대신해요. VERSION과 같이 쓸 수 없어요.","INSERT REPORT gv_prog FROM gt_source UNICODE ENABLING 'X'.","INSERT REPORT gv_prog FROM gt_source VERSION '...'."],
 ["CALL FUNCTION ... IN BACKGROUND TASK (tRFC)","abapcall_function_background_task.htm","ext",1,"원격 지원 함수 모듈을 트랜잭션 방식(tRFC)으로 부르는 옛 문장이에요. 현재 SAP LUW에 호출을 등록해 두었다가 COMMIT WORK 때 등록 순서대로 실행해요. ROLLBACK WORK는 등록을 지워요. bgRFC가 대신해요.","CALL FUNCTION 'Z_REMOTE_FM' IN BACKGROUND TASK DESTINATION 'DEST1' EXPORTING iv_id = 1.\nCOMMIT WORK.","CALL FUNCTION ... IN BACKGROUND UNIT (bgRFC)"],
 ["WAIT UNTIL (짧은 형태)","abapwait_obsolete.htm","ext",1,"WAIT UNTIL log_exp [UP TO sec SECONDS]. 는 WAIT FOR ASYNCHRONOUS TASKS UNTIL ...와 같아요. 완전한 형태만 써야 비동기 RFC를 기다린다는 뜻이 분명하고 WAIT FOR MESSAGING CHANNELS, WAIT FOR PUSH CHANNELS와 구별돼요.","WAIT UNTIL gv_done = abap_true UP TO 10 SECONDS.","WAIT FOR ASYNCHRONOUS TASKS UNTIL gv_done = abap_true UP TO 10 SECONDS."],
@@ -29310,47 +29604,73 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABP 핸들러 메서드 옛 선언 (FOR BEHAVIOR 등)": {
-  src: ["abenrap_obsolete.htm", "abenabp_obsolete.htm", "abapmethods_for_det_val_obs.htm", "abapmethods_for_event_rap_obs.htm"],
-  h: H9,
-  g: [["핸들러 클래스의 옛 선언", [
-    ["METHODS read FOR BEHAVIOR ...", "이름이 read로 고정된 옛 읽기 핸들러예요.", "METHODS meth FOR READ ..."],
-    ["METHODS modify FOR BEHAVIOR ...", "이름이 modify로 고정된 옛 변경 핸들러예요.", "METHODS meth FOR MODIFY ..."],
-    ["METHODS lock FOR BEHAVIOR ...", "이름이 lock으로 고정된 옛 잠금 핸들러예요.", "METHODS meth FOR LOCK ..."],
-    ["METHODS ... FOR DETERMINATION ... / FOR VALIDATION ...", "옛 선언이에요. 원문에는 대체 선언이 따로 적혀 있지 않았어요.", "FOR DETERMINE, FOR VALIDATE (확인 필요)"],
-    ["METHODS ... FOR EVENT ... FOR ...", "옛 이벤트 핸들러 선언이에요.", "METHODS ... FOR ENTITY EVENT ... FOR ..."]
-  ], H9]],
-  n: ["새 이름 규칙에서는 메서드 이름을 마음대로 정하고, 뜻은 FOR MODIFY, FOR READ, FOR LOCK 옵션이 정해요."],
-  chk: ["FOR DETERMINATION, FOR VALIDATION의 대체 선언 이름은 원문에 안 나와서 확인하지 못했어요. 지금 RAP 문서의 FOR DETERMINE, FOR VALIDATE로 알고 있지만 서버에서 확인해 주세요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["핸들러 클래스의 옛 선언", [
+      ["METHODS read FOR BEHAVIOR ...", "이름이 read로 고정된 옛 읽기 핸들러예요.", "METHODS meth FOR READ ..."],
+      ["METHODS modify FOR BEHAVIOR ...", "이름이 modify로 고정된 옛 변경 핸들러예요.", "METHODS meth FOR MODIFY ..."],
+      ["METHODS lock FOR BEHAVIOR ...", "이름이 lock으로 고정된 옛 잠금 핸들러예요.", "METHODS meth FOR LOCK ..."],
+      ["METHODS ... FOR DETERMINATION ... / FOR VALIDATION ...", "옛 선언이에요. 원문에는 대체 선언이 따로 적혀 있지 않았어요.", "FOR DETERMINE, FOR VALIDATE (확인 필요)"],
+      ["METHODS ... FOR EVENT ... FOR ...", "옛 이벤트 핸들러 선언이에요.", "METHODS ... FOR ENTITY EVENT ... FOR ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "새 이름 규칙에서는 메서드 이름을 마음대로 정하고, 뜻은 FOR MODIFY, FOR READ, FOR LOCK 옵션이 정해요."
+  ],
+  chk: [
+    "FOR DETERMINATION, FOR VALIDATION의 대체 선언 이름은 원문에 안 나와서 확인하지 못했어요. 지금 RAP 문서의 FOR DETERMINE, FOR VALIDATE로 알고 있지만 서버에서 확인해 주세요."
+  ],
+  src: [
+    "abenrap_obsolete.htm",
+    "abenabp_obsolete.htm",
+    "abapmethods_for_det_val_obs.htm",
+    "abapmethods_for_event_rap_obs.htm"
+  ]
 },
 "GET FEATURES (옛 EML)": {
-  src: ["abeneml_obsolete.htm"],
-  h: H9,
-  g: [["문장 형태", [
-    ["GET FEATURES ENTITY bdef FROM keys REQUEST request RESULT result_tab [response_param].", "짧은 형태예요. 엔티티 하나에 대한 정보를 읽어요.", "GET PERMISSIONS ENTITY ..."],
-    ["GET GLOBAL FEATURES ENTITY bdef REQUEST request RESULT result_tab.", "짧은 형태의 전역 기능 제어예요.", "GET PERMISSIONS ..."],
-    ["GET FEATURES OF bdef ENTITY bdef1 FROM keys REQUEST req RESULT result_tab [ENTITY bdef2 ...] [response_param].", "긴 형태예요. 여러 엔티티를 한 문장에서 물어요.", "GET PERMISSIONS OF ..."],
-    ["GET GLOBAL FEATURES OF bdef ENTITY ...", "긴 형태의 전역 기능 제어예요.", ""],
-    ["GET FEATURES OPERATIONS features_tab [response_param].  /  GET GLOBAL FEATURES OPERATIONS global_features_tab.", "동적 형태예요. 여러 엔티티의 여러 인스턴스를 한 문장에서 모아 물어요.", "GET PERMISSIONS OPERATIONS ..."]
-  ], H9], ["구문 요소", [
-    ["bdef", "RAP BO 루트 엔티티 이름이에요.", ""],
-    ["keys", "TYPE TABLE FOR [INSTANCE] FEATURES KEY 타입 인터널 테이블이에요.", ""],
-    ["ENTITY bdef1, ENTITY bdef2 ...", "bdef의 composition 트리에 속한 엔티티 이름이에요. 쿼리가 하나 이상 있어야 하고 루트도 넣을 수 있어요. BDEF에 별칭(alias)이 있으면 별칭을 쓰고 전체 이름을 쓰면 경고예요.", ""],
-    ["req", "TYPE STRUCTURE FOR [INSTANCE] FEATURES REQUEST 또는 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST 구조예요.", ""],
-    ["result_tab, response_param", "결과 인터널 테이블과 응답 매개변수예요.", ""],
-    ["features_tab, global_features_tab", "동적 형태의 인터널 테이블이고 각각 ABP_BEHV_FEATURES_TAB, ABP_BEHV_GLOBAL_PERMISSION_TAB 타입이에요.", ""]
-  ], ["구문 요소", "뜻", "비고"]], ["기능 제어 종류", [
-    ["전역 기능 제어", "특정 사용자 설정이나 비즈니스 범위 같은 외부 요소에 따라 달라지는 제어예요.", ""],
-    ["인스턴스 기능 제어", "엔티티 인스턴스의 상태에 따른 검사예요.", ""],
-    ["정적 기능 제어", "BDEF에서 readonly로 표시한 필드처럼 접근이 제한된 필드를 정해요.", ""]
-  ], ["종류", "뜻", "비고"]]],
-  n: ["정적 기능 제어는 BDEF에 직접 정의하지만 나머지 정보 조회는 RAP BO 제공자(provider) 구현에서 직접 해야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["문장 형태", [
+      ["GET FEATURES ENTITY bdef FROM keys REQUEST request RESULT result_tab [response_param].", "짧은 형태예요. 엔티티 하나에 대한 정보를 읽어요.", "GET PERMISSIONS ENTITY ..."],
+      ["GET GLOBAL FEATURES ENTITY bdef REQUEST request RESULT result_tab.", "짧은 형태의 전역 기능 제어예요.", "GET PERMISSIONS ..."],
+      ["GET FEATURES OF bdef ENTITY bdef1 FROM keys REQUEST req RESULT result_tab [ENTITY bdef2 ...] [response_param].", "긴 형태예요. 여러 엔티티를 한 문장에서 물어요.", "GET PERMISSIONS OF ..."],
+      ["GET GLOBAL FEATURES OF bdef ENTITY ...", "긴 형태의 전역 기능 제어예요.", ""],
+      ["GET FEATURES OPERATIONS features_tab [response_param].  /  GET GLOBAL FEATURES OPERATIONS global_features_tab.", "동적 형태예요. 여러 엔티티의 여러 인스턴스를 한 문장에서 모아 물어요.", "GET PERMISSIONS OPERATIONS ..."]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["구문 요소", [
+      ["bdef", "RAP BO 루트 엔티티 이름이에요.", ""],
+      ["keys", "TYPE TABLE FOR [INSTANCE] FEATURES KEY 타입 인터널 테이블이에요.", ""],
+      ["ENTITY bdef1, ENTITY bdef2 ...", "bdef의 composition 트리에 속한 엔티티 이름이에요. 쿼리가 하나 이상 있어야 하고 루트도 넣을 수 있어요. BDEF에 별칭(alias)이 있으면 별칭을 쓰고 전체 이름을 쓰면 경고예요.", ""],
+      ["req", "TYPE STRUCTURE FOR [INSTANCE] FEATURES REQUEST 또는 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST 구조예요.", ""],
+      ["result_tab, response_param", "결과 인터널 테이블과 응답 매개변수예요.", ""],
+      ["features_tab, global_features_tab", "동적 형태의 인터널 테이블이고 각각 ABP_BEHV_FEATURES_TAB, ABP_BEHV_GLOBAL_PERMISSION_TAB 타입이에요.", ""]
+    ], ["구문 요소", "뜻", "비고"]],
+    ["기능 제어 종류", [
+      ["전역 기능 제어", "특정 사용자 설정이나 비즈니스 범위 같은 외부 요소에 따라 달라지는 제어예요.", ""],
+      ["인스턴스 기능 제어", "엔티티 인스턴스의 상태에 따른 검사예요.", ""],
+      ["정적 기능 제어", "BDEF에서 readonly로 표시한 필드처럼 접근이 제한된 필드를 정해요.", ""]
+    ], ["종류", "뜻", "비고"]]
+  ],
+  n: [
+    "정적 기능 제어는 BDEF에 직접 정의하지만 나머지 정보 조회는 RAP BO 제공자(provider) 구현에서 직접 해야 해요."
+  ],
+  src: [
+    "abeneml_obsolete.htm"
+  ]
 },
 "BDEF 파생 타입 FOR LOCK (옛)": {
-  src: ["abenrap_le_obsolete.htm"],
-  h: H9,
-  g: [["TYPE ... FOR LOCK", [
-    ["[TYPE] { TABLE | STRUCTURE } FOR LOCK bdef", "RAP BO 제공자와 소비자가 소통하는 특수 ABAP 타입이에요. 용도는 EML 문장 SET LOCKS에서 잠글 인스턴스를 정하는 것이고, 컴포넌트는 키(%key는 아님)이며 %is_draft와 %pid는 안 돼요. ADT에서는 요소 정보(F2)에 TYPE TABLE FOR KEY OF로 나타나요.", "TYPE TABLE FOR KEY OF bdef"]
-  ], H9]]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["TYPE ... FOR LOCK", [
+      ["[TYPE] { TABLE | STRUCTURE } FOR LOCK bdef", "RAP BO 제공자와 소비자가 소통하는 특수 ABAP 타입이에요. 용도는 EML 문장 SET LOCKS에서 잠글 인스턴스를 정하는 것이고, 컴포넌트는 키(%key는 아님)이며 %is_draft와 %pid는 안 돼요. ADT에서는 요소 정보(F2)에 TYPE TABLE FOR KEY OF로 나타나요.", "TYPE TABLE FOR KEY OF bdef"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  src: [
+    "abenrap_le_obsolete.htm"
+  ]
 },
 "dynpro SELECT (옛 흐름 로직)": {
   lvl: "심화", pre: [],
@@ -29518,14 +29838,22 @@ Object.assign(DETAIL, {
   ]
 },
 "SET LOCALE, GET LOCALE 옛 옵션 (COUNTRY, MODIFIER)": {
-  src: ["abapget_locale_obsolete.htm", "abentext_environment_obsolete.htm"],
-  h: H9,
-  g: [["COUNTRY, MODIFIER", [
-    ["SET LOCALE LANGUAGE lang COUNTRY cntry", "나라별 텍스트 환경을 정하려던 옵션이에요. cntry는 최대 3글자 국가 키예요. 기능이 완전히 구현되지 않아 동작이 정해져 있지 않고, lang이 공백뿐이면 무시돼요. 서식 설정용 SET COUNTRY와 혼동하지 않아요.", "COUNTRY 없이 사용"],
-    ["SET LOCALE LANGUAGE lang MODIFIER mod", "한 나라 안에서 한 언어의 다른 로캘(예: 다른 정렬 기준)을 정하려던 옵션이에요. mod는 최대 8글자예요. 구현되지 않아서 무시돼요.", ""],
-    ["GET LOCALE LANGUAGE lang COUNTRY cntry MODIFIER mod", "COUNTRY는 현재 텍스트 환경의 국가 키를 읽으려던 것인데 구현이 끝나지 않아 결과가 정해져 있지 않고, SET COUNTRY의 서식 설정을 읽지도 않아요. MODIFIER는 구현되지 않아서 변수 mod를 초기화하기만 해요.", "결과를 쓰지 않아요"]
-  ], H9]],
-  n: ["GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["COUNTRY, MODIFIER", [
+      ["SET LOCALE LANGUAGE lang COUNTRY cntry", "나라별 텍스트 환경을 정하려던 옵션이에요. cntry는 최대 3글자 국가 키예요. 기능이 완전히 구현되지 않아 동작이 정해져 있지 않고, lang이 공백뿐이면 무시돼요. 서식 설정용 SET COUNTRY와 혼동하지 않아요.", "COUNTRY 없이 사용"],
+      ["SET LOCALE LANGUAGE lang MODIFIER mod", "한 나라 안에서 한 언어의 다른 로캘(예: 다른 정렬 기준)을 정하려던 옵션이에요. mod는 최대 8글자예요. 구현되지 않아서 무시돼요.", ""],
+      ["GET LOCALE LANGUAGE lang COUNTRY cntry MODIFIER mod", "COUNTRY는 현재 텍스트 환경의 국가 키를 읽으려던 것인데 구현이 끝나지 않아 결과가 정해져 있지 않고, SET COUNTRY의 서식 설정을 읽지도 않아요. MODIFIER는 구현되지 않아서 변수 mod를 초기화하기만 해요.", "결과를 쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "GET LOCALE는 문법상 이 옵션들을 써야 하지만 결과는 쓰지 말아야 해요."
+  ],
+  src: [
+    "abapget_locale_obsolete.htm",
+    "abentext_environment_obsolete.htm"
+  ]
 },
 "INSERT REPORT, UNICODE ENABLING": {
   lvl: "심화", pre: [],
@@ -29655,12 +29983,19 @@ Object.assign(DETAIL, {
   ]
 },
 "MARK (지원 안 함)": {
-  src: ["abenunsupported_obsolete.htm"],
-  h: H9,
-  g: [["MARK.", [
-    ["MARK.", "지원하지 않는 문장이에요. 동작이 정의되지 않았고 문서도 없고 클래스 안에서는 쓸 수 없어요.", "쓰지 않아요"]
-  ], H9]],
-  n: ["R/2 시절 문장이고 시스템 필드 sy-marky가 이 문장과 관련 있어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["MARK.", [
+      ["MARK.", "지원하지 않는 문장이에요. 동작이 정의되지 않았고 문서도 없고 클래스 안에서는 쓸 수 없어요.", "쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "R/2 시절 문장이고 시스템 필드 sy-marky가 이 문장과 관련 있어요."
+  ],
+  src: [
+    "abenunsupported_obsolete.htm"
+  ]
 }
 });
 
@@ -29736,7 +30071,6 @@ N("MOVE", "source에 생성자 식, 테이블 식, 계산식을 못 쓰고, dest
   "EXACT 없이 변환 예외를 처리하면 대상의 값은 정해지지 않아요. EXACT를 쓰면 source는 데이터 오브젝트만 되고, EXACT 없이는 함수형 메서드 호출과 일부 내장 함수도 source로 쓸 수 있어요.",
   "열거형(enumerated) 오브젝트에 MOVE EXACT나 EXACT 연산자를 쓰면 원래 안 되는 대입(숫자 값 대입)이 가능해져요.",
   "MOVE source ?TO destination은 destination ?= source와 같아요. 둘 다 참조 타입이어야 하고 ?TO는 다운캐스트를 허용하고 TO는 업캐스트만 허용해요.");
-N("SEARCH", "SEARCH를 FIND로 옮길 때 주의할 점: ENDING AT에 검색 대상 길이보다 큰 위치를 줄 수 있었지만 FIND의 SECTION OF에서는 예외가 나요. STARTING AT에 길이보다 큰 위치를 주면 SEARCH는 sy-subrc를 4로 두지만 FIND의 SECTION OF는 예외가 나요. STARTING AT에 위치 0을 주면 SEARCH는 sy-subrc 4이지만 FIND의 오프셋 -1은 예외예요. SEARCH는 못 찾아도 sy-fdpos를 채우지만 FIND는 sy-fdpos를 바꾸지 않으므로 FIND 뒤에 sy-fdpos를 평가하면 안 돼요. 문자열 함수로 옮기면 규칙이 또 달라서 함수 뒤에는 시스템 필드를 평가할 수 없어요.");
 })();
 
 // ===== 묶음 11: 코드로 만들어지는 항목의 단계·선행 항목 =====
@@ -29881,6 +30215,18 @@ Object.assign(DETAIL["CATCH SYSTEM-EXCEPTIONS"], {"lvl": "심화", "pre": [], "g
 Object.assign(DETAIL["END-OF-EDITING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["END-OF-EDITING.", "옛 이벤트 블록이에요.", "START-OF-SELECTION 끝에서 처리."]]]], "n": ["실행 프로그램에서 END-OF-SELECTION 바로 다음에 일어나는 이벤트예요.", "원문은 이 이벤트 블록을 구현할 필요가 없다고 해요. 할 일은 START-OF-SELECTION의 끝(옛 코드라면 END-OF-SELECTION)에 넣어요."]});
 Object.assign(DETAIL["END-OF-SELECTION"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["END-OF-SELECTION.", "논리 DB 처리가 끝난 뒤 실행돼요. 논리 DB가 없으면 START-OF-SELECTION 바로 뒤에 실행돼요.", "START-OF-SELECTION 안에서 끝까지 처리해요."]]]], "n": ["수업 코드나 오래된 프로그램에서는 결과 출력용으로 자주 보여요. 실행 순서만 알아 두면 돼요."]});
 Object.assign(DETAIL["START-OF-EDITING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["START-OF-EDITING.", "옛 이벤트 블록이에요.", "START-OF-SELECTION."]]]], "n": ["실행 프로그램에서 START-OF-SELECTION 바로 다음에 일어나는 이벤트예요.", "원문은 이 이벤트 블록을 구현할 필요가 없다고 해요. 할 일은 START-OF-SELECTION에 넣어요."]});
+
+// ===== 묶음 29: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["SEARCH"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SEARCH 변수 FOR 패턴.", "글자를 찾아요.", "FIND 패턴 IN 변수. 또는 find( )."]]]], "n": ["SEARCH를 FIND로 옮길 때 주의할 점: ENDING AT에 검색 대상 길이보다 큰 위치를 줄 수 있었지만 FIND의 SECTION OF에서는 예외가 나요. STARTING AT에 길이보다 큰 위치를 주면 SEARCH는 sy-subrc를 4로 두지만 FIND의 SECTION OF는 예외가 나요. STARTING AT에 위치 0을 주면 SEARCH는 sy-subrc 4이지만 FIND의 오프셋 -1은 예외예요. SEARCH는 못 찾아도 sy-fdpos를 채우지만 FIND는 sy-fdpos를 바꾸지 않으므로 FIND 뒤에 sy-fdpos를 평가하면 안 돼요. 문자열 함수로 옮기면 규칙이 또 달라서 함수 뒤에는 시스템 필드를 평가할 수 없어요."]});
+Object.assign(DETAIL["CONTEXTS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["CONTEXTS 이름.", "컨텍스트를 선언해요.", "클래스와 버퍼(공유 객체 등)."]]]], "n": []});
+Object.assign(DETAIL["DATA, COMMON PART"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DATA BEGIN OF COMMON PART ...", "여러 프로그램이 같이 쓰는 데이터 영역이에요.", "클래스의 정적 속성."]]]], "n": []});
+Object.assign(DETAIL["DEMAND"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DEMAND ... FROM CONTEXT ...", "컨텍스트에서 값을 가져와요.", "메서드 호출."]]]], "n": []});
+Object.assign(DETAIL["FIELDS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["FIELDS f.", "필드를 프로그램에 알리기만 해요.", "필요 없어요."]]]], "n": []});
+Object.assign(DETAIL["RANGES"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["RANGES r FOR 필드.", "헤더 라인 달린 범위 테이블이에요.", "DATA r TYPE RANGE OF 타입."]]]], "n": []});
+Object.assign(DETAIL["SUPPLY"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["SUPPLY ... TO CONTEXT ...", "컨텍스트에 값을 넣어요.", "메서드 호출."]]]], "n": []});
+Object.assign(DETAIL["TABLES *"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["TABLES *dbtab.", "두 번째 테이블 작업 영역이에요.", "DATA wa2 TYPE dbtab."]]]], "n": []});
+Object.assign(DETAIL["TYPE-POOLS"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["TYPE-POOLS 그룹.", "타입 그룹을 불러와요.", "지우면 돼요. 7.02 이후 자동으로 불러와요."]]]], "n": []});
+Object.assign(DETAIL["CONVERT DATE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["CONVERT DATE d INTO INVERTED-DATE x.", "날짜를 역순 숫자(99999999-날짜)로 바꿔요.", "필요하면 계산으로 직접 만들어요."]]]], "n": []});
 
 // ===== 묶음 4: 코드로 만들어지는 항목의 단계·선행 항목 =====
 Object.assign(DETAIL["SE11"], {"lvl": "입문", "pre": [], "g": [["자주 쓰는 메뉴·탭·버튼", [["생성 / 변경 / 표시", "첫 화면에서 객체를 새로 만들거나 열어요.", ""], ["표시↔변경", "Display 모드와 Change(Edit) 모드를 바꿔요.", "Ctrl+F1"], ["검사(Check)", "문법과 일관성을 검사해요.", "Ctrl+F2"], ["활성화(Activate)", "저장한 내용을 활성 버전으로 만들어요. 활성화해야 다른 프로그램에서 써요.", "Ctrl+F3"], ["Where-Used List", "이 객체를 쓰는 곳을 찾아요. 바꾸기 전에 영향 범위를 봐요.", "Ctrl+Shift+F3"], ["Technical Settings", "Data Class, Size Category, 버퍼링을 정해요. [[DDIC: 기술 설정 (Technical Settings)]]", ""]], ["메뉴·탭·버튼", "하는 일", "단축키"]], ["비슷한 코드와 차이", [["[[SE16]]", "SE16은 데이터를 보는 화면이에요. 테이블 정의는 SE11에서 바꿔요.", ""], ["[[SE14]]", "SE14는 DB 테이블 자체를 맞추거나 다시 만들어요. 정의 변경은 SE11에서 해요.", ""], ["[[SE80]]", "SE80에서도 DDIC 객체를 열 수 있어요. 패키지 단위로 볼 때 편해요.", ""]], ["코드", "차이"]]], "n": ["Field를 바꾼 뒤 활성화하면 DB 변환이 필요할 수 있어요. 데이터가 많으면 SE14에서 상태를 봐요.", "나머지 옵션과 주의는 [[SE11, 세부]]에 모아 뒀어요."]});

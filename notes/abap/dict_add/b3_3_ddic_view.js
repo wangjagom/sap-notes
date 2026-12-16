@@ -6,7 +6,7 @@ D.push(
 ["DDIC: Projection View","abenddic_projection_views.htm","ddic",0,"테이블 하나에서 필드 일부만 보이게 하는 View예요. 데이터베이스에 View를 만들지 않고, ABAP SQL이 실행될 때 기본 테이블 SQL로 바꿔요. 선택 조건은 못 줘요. ABAP SQL로만 읽고 쓸 수 있어요.","\" Projection View ZP_SPFLI: CARRID, CONNID, CITYFROM, CITYTO만\nSELECT * FROM zp_spfli\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(gt_proj).",""],
 ["DDIC: Maintenance View","abenddic_maintenance_views.htm","ddic",0,"Foreign Key로 이어진 여러 테이블을 SM30 한 화면에서 같이 고치기 위한 View예요. 데이터베이스에 만들지 않고 ABAP SQL로도 못 읽어요. SE54(Table Maintenance Generator)로 유지보수 화면을 만들어 SM30/SM31에서 써요.","\" SE11 → View → Maintenance view ZVM_CARR\n\"   Primary table SCARR, Secondary table SCARRT (FK)\n\" SE54로 유지보수 화면 생성 → SM30에서 ZVM_CARR 입력",""],
 ["DDIC: Help View","abenddic_help_views.htm","ddic",0,"Search Help의 선택 방법으로 쓰는 View예요. Outer Join이라서 기본(primary) 테이블 줄은 보조 테이블에 짝이 없어도 모두 보여요. 데이터베이스에 만들지 않고 ABAP SQL로 못 읽어요.","\" SE11 → View → Help view ZVH_CONN\n\"   Primary table SPFLI, Secondary table SCARR (FK)\n\" Search Help ZSH_CONN의 Selection Method = ZVH_CONN",""],
-["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(lt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
+["DDIC: External View (Obsolete)","abenddic_external_views.htm","ddic",1,"SAP HANA XSC의 HANA View를 ABAP에서 DDIC View처럼 읽게 해 주던 View예요. ADT에서만 만들고 HANA DB에서만 돼요. XSC가 XSA로 바뀌면서 사용 중지됐어요.","\" (옛 방식) External View ZEV_SALES를 ABAP SQL로 읽기\nSELECT region, SUM( amount ) AS total\n  FROM zev_sales\n  GROUP BY region\n  INTO TABLE @DATA(gt_sum).","CDS View, AMDP, ADBC를 써요. SAP HANA Cloud에서는 External View를 쓸 수 없어요."],
 ["DDIC: 확장 (Append·Customizing Include)","abenddic_enhancements.htm","ddic",0,"SAP가 준 Structure, Database Table, Database View, Domain을 원본을 고치지 않고(Modification 없이) 늘리는 방법이에요. Append Structure(필드 추가), Customizing Include(CI_ 예약 자리), Append View(View 필드 추가), Fixed Value Append(Domain 값 추가)가 있어요.","\" SE11 → 테이블 SFLIGHT → Append Structure 버튼\n\" ZASFLIGHT:  ZZMEAL  CHAR 10\nSELECT carrid, connid, fldate, zzmeal\n  FROM sflight\n  INTO TABLE @DATA(gt_meal).",""],
 ["DDIC DDL: EXTEND TYPE","abenddicddl_extend_type.htm","ddic",0,"ADT에서 Append Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 기존 Structure나 Database Table에 성분을 붙이고, EXTEND로 기존 필드의 Search Help·Foreign Key를 덮어써요.","@EndUserText.label : 'Append for SFLIGHT'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\nextend type sflight with zasflight {\n  zzmeal : abap.char(10);\n}",""],
 ["DDIC: Replacement Object","abenddic_replacement_objects.htm","ddic",0,"Transparent Table이나 Database View에 CDS View를 대신 읽을 객체로 지정하는 것이에요. 그러면 ABAP SQL SELECT가 원래 객체 대신 CDS View를 읽어요. 주로 집계 테이블을 CDS View 실시간 집계로 바꿀 때 써요. 쓰기는 원래 객체로 가요.","\" 테이블 ZSUM_FLIGHT의 Replacement Object = CDS View ZI_SUM_FLIGHT\n\" DDL: @AbapCatalog.replacementObject : 'ZI_SUM_FLIGHT'\nSELECT * FROM zsum_flight\n  INTO TABLE @DATA(gt_sum).    \" 실제로는 ZI_SUM_FLIGHT를 읽어요",""],
@@ -147,11 +147,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: External View (Obsolete)": {
-  src: ["abenddic_obsolete.htm"],
-  p: [
-    "활성화하면 HANA DB에 HANA View를 가리키는 별명(alias)이 만들어지고, HANA 타입이 DDIC Built-in 타입으로 매핑돼요. SE11에서는 보기만 하고 고칠 수 없어요.",
-    "HANA View가 없는 DB에서 읽으면 잡을 수 없는 예외 DBSQL_TABLE_UNKNOWN이 나요. 표준 DB가 HANA가 아니면 HANA 보조 연결로만 읽을 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["활성화하면 HANA DB에 HANA View를 가리키는 별명(alias)이 만들어지고, HANA 타입이 DDIC Built-in 타입으로 매핑돼요. SE11에서는 보기만 하고 고칠 수 없어요.", "HANA View가 없는 DB에서 읽으면 잡을 수 없는 예외 DBSQL_TABLE_UNKNOWN이 나요. 표준 DB가 HANA가 아니면 HANA 보조 연결로만 읽을 수 있어요."],
   g: [
     ["HANA 타입 매핑", [
       ["SMALLINT / INTEGER / BIGINT", "INT2 / INT4 / INT8", ""],
@@ -166,6 +163,9 @@ Object.assign(DETAIL, {
     "Analytic View는 SELECT *로 못 읽어요. 열과 GROUP BY를 적어야 해요.",
     "파라미터가 있는 Calculation View는 모든 파라미터에 기본값이 있어야 읽혀요.",
     "SAP Note 2465027, 3116165를 참고해요."
+  ],
+  src: [
+    "abenddic_obsolete.htm"
   ]
 },
 "DDIC: 확장 (Append·Customizing Include)": {

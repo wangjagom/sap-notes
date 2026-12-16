@@ -190,7 +190,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Obsolete Built-in 타입 (DF16_SCL, PREC, VARC)": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["타입", [
       ["DF16_SCL, DF34_SCL", "스케일 있는 10진 부동 소수 대체 타입. 바로 뒤 INT2 스케일 열 필요. 쓰지 않아요", "DECFLOAT16/34"],
@@ -198,7 +198,12 @@ Object.assign(DETAIL, {
       ["VARC", "옛 가변 글자. 새로 정의 불가. ABAP SQL에서 STRING·LCHR와 같은 제한", "SSTRING, STRING"]
     ], ["타입", "내용", "대신"]]
   ],
-  n: ["이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."]
+  n: [
+    "이 타입들은 RAP BO 엔티티에서 쓸 수 없어요."
+  ],
+  src: [
+
+  ]
 },
 "DDIC: Generic 타입 (any, numeric)": {
   lvl: "심화", pre: [],

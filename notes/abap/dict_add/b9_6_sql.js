@@ -13,10 +13,10 @@ D.push(
 ["UPDATE·DELETE, CLIENT SPECIFIED (옛)","abapud_client_obsolete.htm","sql",1,"WHERE 조건을 쓸 수 있는 UPDATE SET, DELETE FROM에서 USING 대신 쓰던 옛 CLIENT SPECIFIED예요. 현재 쓰기 문장의 암묵적 클라이언트 처리를 꺼서 WHERE에 클라이언트 열을 직접 써요. 7.54부터 엄격 모드와 글로벌 임시 테이블에서 금지예요.","UPDATE scarr CLIENT SPECIFIED SET url = 'x' WHERE mandt = '100' AND carrid = 'LH'.\nDELETE FROM zdemo CLIENT SPECIFIED.   \" 모든 클라이언트를 지워요","UPDATE scarr USING CLIENT '100' SET url = 'x' WHERE carrid = 'LH'.\nDELETE FROM zdemo USING ALL CLIENTS."],
 ["EXEC SQL ... PERFORMING","abapexec_implicit.htm","sql",1,"Native SQL에서 EXEC SQL PERFORMING subr. 로 SELECT를 쓰는 암묵적 커서 처리 방식이에요. 줄을 하나 읽을 때마다 같은 프로그램의 서브루틴 subr이 불려요. subr에는 매개변수가 없고 INTO의 호스트 변수는 전역이어야 평가할 수 있어요. 클래스 안에서는 금지예요.","EXEC SQL PERFORMING evaluate.\n  SELECT carrid FROM spfli INTO :wa WHERE mandt = :sy-mandt\nENDEXEC.\nFORM evaluate.\n  WRITE / wa.\nENDFORM.","명시적 커서 처리: EXEC SQL. OPEN cur FOR SELECT ... ENDEXEC. 후 EXEC SQL. FETCH NEXT cur INTO :wa ENDEXEC.를 DO 루프에서 반복해요. 새 코드는 ABAP SQL이나 AMDP를 써요."],
 ["MODIFY·DELETE dbtab, VERSION","abapmodify_dbtab_obsolete.htm","sql",1,"처리할 테이블을 dbtab 대신 T + vers 내용 이름의 테이블로 바꾸는 옛 접근 문장이에요. 이름이 T로 시작하고 최대 다섯 글자인 DDIC 테이블이나 뷰에만 쓸 수 있어요. vers는 최대 네 글자 c 타입이에요. 데이터는 여전히 테이블 작업 영역 dbtab에서 가져와요.","TABLES t100.\nDATA vers TYPE c LENGTH 4.\nvers = '100'.\nMODIFY t100 VERSION vers.\nDELETE t100 VERSION vers.","테이블 이름을 동적으로 지정하는 ABAP SQL: MODIFY (gv_dbname) FROM @gs_row. DELETE FROM (gv_dbname) WHERE ..."],
-["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(lt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
+["DDIC 외부 뷰 (옛, SAP HANA XSC)","abenexternal_views.htm","ddic",1,"ABAP Dictionary에서 SAP HANA 저장소(XSC)의 HANA 뷰를 가리키는 프록시 뷰예요. ABAP SQL로 읽을 수 있게 해 주었어요. SAP HANA XSA가 XSC를 대체하면서 옛 방식이 되었고, SAP HANA Cloud에서는 쓸 수 없어요. SAP Note 3116165와 2465027을 참고해요.","* HANA 속성·분석·계산 뷰를 가리키는 DDIC 외부 뷰\nSELECT carrid, SUM( seatsocc ) FROM zext_view GROUP BY carrid INTO TABLE @DATA(gt_res).","ABAP CDS 뷰 엔티티, AMDP, ADBC로 접근해요."],
 ["데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)","abendatabase_procedure_proxy.htm","call",1,"SAP HANA의 단독 SQLScript 프로시저마다 ABAP Dictionary에 만들어 CALL DATABASE PROCEDURE로 부르게 해 주는 저장소 오브젝트예요. 프로시저의 DB 타입을 ABAP 타입으로 맞추고, 프록시마다 데이터베이스 프로시저 인터페이스가 생성돼요. XSA에서는 만들 수 없어서 AMDP나 ADBC를 써요.","CALL DATABASE PROCEDURE zproc_proxy\n  EXPORTING iv_carrid = 'LH'\n  IMPORTING et_result = gt_result.","CLASS ... INTERFACES if_amdp_marker_hdb. + METHODS ... BY DATABASE PROCEDURE FOR HDB LANGUAGE SQLSCRIPT"],
-["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT lv_carrid lv_connid TO MEMORY.\nIMPORT lv_carrid lv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = lv_carrid connid = lv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = lv_carrid connid = lv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
-["Context (옛)","abencontext.htm","d",1,"Context Builder(SE33)에서 정의하는 저장소 오브젝트예요. 키 필드로 파생 필드 값을 만들어 주는 모듈 묶음이에요. ABAP 프로그램은 Context 인스턴스를 만들어 키를 채우고 파생 필드를 물어봐요. 트랜잭션을 넘나드는 AS 인스턴스 버퍼가 있어요. 문장은 CONTEXTS, SUPPLY, DEMAND예요. 더 이상 개발하지 않고 공유 오브젝트로 바꿀 수 있어요.","CONTEXTS zctx_vendor.\nSUPPLY lifnr = lv_lifnr TO CONTEXT zctx_vendor.\nDEMAND name1 = lv_name FROM CONTEXT zctx_vendor.","공유 오브젝트(Shared Objects)나 클래스로 구현한 캐시를 써요."]
+["EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)","abendata_cluster_obsolete.htm","file",1,"데이터 클러스터 문장의 옛 모양이에요. 파라미터 목록을 p = dobj 없이 dobj만 쓰는 짧은 형태, MEMORY에서 ID를 안 쓰는 형태, EXPORT/IMPORT FROM DATABASE에서 FROM wa/TO wa 없이 TABLES 작업 영역에 의존하는 형태, IMPORT의 MAJOR-ID/MINOR-ID, FREE MEMORY의 ID 생략이 있어요. 모두 오류가 나기 쉬워요.","EXPORT gv_carrid gv_connid TO MEMORY.\nIMPORT gv_carrid gv_connid FROM MEMORY.\nFREE MEMORY.","EXPORT carrid = gv_carrid connid = gv_connid TO MEMORY ID 'ZFLIGHT'.\nIMPORT carrid = gv_carrid connid = gv_connid FROM MEMORY ID 'ZFLIGHT'.\nFREE MEMORY ID 'ZFLIGHT'."],
+["Context (옛)","abencontext.htm","d",1,"Context Builder(SE33)에서 정의하는 저장소 오브젝트예요. 키 필드로 파생 필드 값을 만들어 주는 모듈 묶음이에요. ABAP 프로그램은 Context 인스턴스를 만들어 키를 채우고 파생 필드를 물어봐요. 트랜잭션을 넘나드는 AS 인스턴스 버퍼가 있어요. 문장은 CONTEXTS, SUPPLY, DEMAND예요. 더 이상 개발하지 않고 공유 오브젝트로 바꿀 수 있어요.","CONTEXTS zctx_vendor.\nSUPPLY lifnr = gv_lifnr TO CONTEXT zctx_vendor.\nDEMAND name1 = gv_name FROM CONTEXT zctx_vendor.","공유 오브젝트(Shared Objects)나 클래스로 구현한 캐시를 써요."]
 );
 
 Object.assign(DETAIL, {
@@ -211,16 +211,25 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC 외부 뷰 (옛, SAP HANA XSC)": {
-  src: ["abenhana_xsc_obsolete.htm", "abensap_hana_access_xsc.htm"],
-  h: H9,
-  g: [["DDIC 외부 뷰의 사용 제한", [
-    ["분석 뷰(analytic view)", "SELECT *로 읽을 수 없어요. HANA SQL의 SELECT와 같은 규칙이라 개별 열과 GROUP BY를 써야 해요. SELECT *를 쓰면 런타임 오류가 나요.", ""],
-    ["매개변수가 있는 계산 뷰", "모든 매개변수에 기본값이 있어야 읽을 수 있어요. 없으면 읽기가 취소되고 런타임 오류가 나요.", ""],
-    ["XSC와 XSA", "XSC 저장소의 HANA 뷰에는 DDIC 외부 뷰를 쓸 수 있어요. XSA의 HDI 오브젝트에는 외부 뷰를 만들 수 없어서 AMDP나 ADBC를 써요.", "AMDP, ADBC"],
-    ["SAP HANA Cloud", "XSC를 지원하지 않아서 DDIC 외부 뷰를 쓸 수 없어요.", ""],
-    ["사용 위치", "ABAP CDS나 AMDP로 해결할 수 없는 경우에만 써요.", ""]
-  ], H9]],
-  n: ["ABAP SQL은 ABAP Dictionary에 구조가 정의된 모든 DB 테이블과 뷰에 접근할 수 있어요. 하지만 SAP HANA 뷰(속성·분석·계산 뷰)는 HANA 전용 타입과 다른 이름 규칙을 써서 ABAP SQL로 직접 읽을 수 없어요. 그래서 DDIC 외부 뷰가 프록시 역할을 했어요.", "XSC 대신 XSA를 쓰면서 XSC 전용 접근 방식이 옛 방식이 되었어요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["DDIC 외부 뷰의 사용 제한", [
+      ["분석 뷰(analytic view)", "SELECT *로 읽을 수 없어요. HANA SQL의 SELECT와 같은 규칙이라 개별 열과 GROUP BY를 써야 해요. SELECT *를 쓰면 런타임 오류가 나요.", ""],
+      ["매개변수가 있는 계산 뷰", "모든 매개변수에 기본값이 있어야 읽을 수 있어요. 없으면 읽기가 취소되고 런타임 오류가 나요.", ""],
+      ["XSC와 XSA", "XSC 저장소의 HANA 뷰에는 DDIC 외부 뷰를 쓸 수 있어요. XSA의 HDI 오브젝트에는 외부 뷰를 만들 수 없어서 AMDP나 ADBC를 써요.", "AMDP, ADBC"],
+      ["SAP HANA Cloud", "XSC를 지원하지 않아서 DDIC 외부 뷰를 쓸 수 없어요.", ""],
+      ["사용 위치", "ABAP CDS나 AMDP로 해결할 수 없는 경우에만 써요.", ""]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "ABAP SQL은 ABAP Dictionary에 구조가 정의된 모든 DB 테이블과 뷰에 접근할 수 있어요. 하지만 SAP HANA 뷰(속성·분석·계산 뷰)는 HANA 전용 타입과 다른 이름 규칙을 써서 ABAP SQL로 직접 읽을 수 없어요. 그래서 DDIC 외부 뷰가 프록시 역할을 했어요.",
+    "XSC 대신 XSA를 쓰면서 XSC 전용 접근 방식이 옛 방식이 되었어요."
+  ],
+  src: [
+    "abenhana_xsc_obsolete.htm",
+    "abensap_hana_access_xsc.htm"
+  ]
 },
 "데이터베이스 프로시저 프록시 (옛, SAP HANA XSC)": {
   lvl: "심화", pre: [],
@@ -257,36 +266,57 @@ Object.assign(DETAIL, {
   ]
 },
 "EXPORT, IMPORT 옛 형태 (짧은 파라미터 목록·ID 생략·dbtab)": {
-  src: ["abapexport_import_obsolete.htm", "abapexport_import_mem_id_obsolete.htm", "abapfree_mem_id_obsolete.htm", "abapexport_import_tables_area.htm", "abapimport_obsolete_id.htm"],
-  h: H9,
-  g: [["데이터 클러스터 옛 형태", [
-    ["EXPORT dobj1 dobj2 ... TO medium  /  IMPORT dobj1 dobj2 ... FROM medium", "파라미터 목록을 p = dobj 없이 데이터 오브젝트 이름만 쓰는 짧은 형태예요. 클러스터에 그 이름으로 저장하고 찾아요. 클래스 밖에서만 되고 인스턴스 컴포넌트 선택자나 오프셋/길이가 든 이름은 안 돼요. 정상 형태와 섞어 쓸 수 있어요.", "EXPORT p1 = dobj1 ... / IMPORT p1 = dobj1 ..."],
-    ["동적 파라미터 목록에서 열이 하나인 테이블", "인터널 테이블 ptab으로 동적으로 정할 때도 열이 하나인 테이블이면 짧은 형태가 돼요. 이것도 옛 방식이에요.", "열이 두 개(이름, 값)인 테이블"],
-    ["EXPORT ... TO MEMORY / IMPORT ... FROM MEMORY (ID 없음)", "ID를 안 쓰면 ABAP 메모리의 이름 없는 영역에 쓰고 읽어요. 모든 ID 없는 EXPORT가 같은 데이터 클러스터를 덮어써서 오류가 나기 쉽고, 클래스 안에서는 금지예요.", "... ID id"],
-    ["FREE MEMORY. (ID 없음)", "ABAP 메모리의 모든 데이터 클러스터를 지워요. 로컬 업데이트 때문에 런타임이 내부적으로 쓴 데이터 클러스터도 지워요. 클래스 안에서는 금지예요.", "FREE MEMORY ID id."],
-    ["TABLES dbtab. + EXPORT/IMPORT ... TO|FROM DATABASE|SHARED MEMORY|SHARED BUFFER [CLIENT cl] ID id (FROM wa, TO wa 없음)", "FROM wa나 TO wa를 안 쓰면 런타임이 TABLES로 선언한 테이블 작업 영역의 SRTF2와 CLUSTR 사이 컴포넌트를 옮기려고 해요. 작업 영역을 못 찾으면 옮기지 않아요. 전역 클래스에는 테이블 작업 영역이 없어요.", "FROM wa / TO wa를 명시"],
-    ["IMPORT ... FROM DATABASE ... MAJOR-ID id1 [MINOR-ID id2]", "클래스 밖에서 ID 대신 쓸 수 있어요. 첫 부분이 id1과 같은 클러스터를 읽고, MINOR-ID를 쓰면 id1 글자 수 뒤 위치가 id2 이상인 클러스터예요. 처음 찾은 곳에서 끝나요.", "정확한 ID를 프로그램에서 만들어서 ID id"]
-  ], H9]],
-  n: ["MINOR-ID(id2)는 숫자만이나 글자만 담아야 해요. 섞이면 플랫폼에 따라 검색 결과가 달라질 수 있어요. ID가 유일하지 않아서 MAJOR-ID, MINOR-ID는 옛 방식이에요. 예: Sausage로 저장한 클러스터는 MAJOR-ID Sau로 찾아지고, MINOR-ID ab도 찾아지지만 yz는 찾아지지 않아요.", "짧은 형태는 현재 이름이 저장되는 ID라서, 다른 문맥에서 IMPORT하려면 내보낸 쪽의 이름을 똑같이 알아야 해요.", "[[EXPORT]], [[IMPORT]], [[FREE MEMORY]]의 정상 형태와 비교해 봐요."]
+  lvl: "심화", pre: ["EXPORT", "IMPORT", "FREE MEMORY"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["데이터 클러스터 옛 형태", [
+      ["EXPORT dobj1 dobj2 ... TO medium  /  IMPORT dobj1 dobj2 ... FROM medium", "파라미터 목록을 p = dobj 없이 데이터 오브젝트 이름만 쓰는 짧은 형태예요. 클러스터에 그 이름으로 저장하고 찾아요. 클래스 밖에서만 되고 인스턴스 컴포넌트 선택자나 오프셋/길이가 든 이름은 안 돼요. 정상 형태와 섞어 쓸 수 있어요.", "EXPORT p1 = dobj1 ... / IMPORT p1 = dobj1 ..."],
+      ["동적 파라미터 목록에서 열이 하나인 테이블", "인터널 테이블 ptab으로 동적으로 정할 때도 열이 하나인 테이블이면 짧은 형태가 돼요. 이것도 옛 방식이에요.", "열이 두 개(이름, 값)인 테이블"],
+      ["EXPORT ... TO MEMORY / IMPORT ... FROM MEMORY (ID 없음)", "ID를 안 쓰면 ABAP 메모리의 이름 없는 영역에 쓰고 읽어요. 모든 ID 없는 EXPORT가 같은 데이터 클러스터를 덮어써서 오류가 나기 쉽고, 클래스 안에서는 금지예요.", "... ID id"],
+      ["FREE MEMORY. (ID 없음)", "ABAP 메모리의 모든 데이터 클러스터를 지워요. 로컬 업데이트 때문에 런타임이 내부적으로 쓴 데이터 클러스터도 지워요. 클래스 안에서는 금지예요.", "FREE MEMORY ID id."],
+      ["TABLES dbtab. + EXPORT/IMPORT ... TO|FROM DATABASE|SHARED MEMORY|SHARED BUFFER [CLIENT cl] ID id (FROM wa, TO wa 없음)", "FROM wa나 TO wa를 안 쓰면 런타임이 TABLES로 선언한 테이블 작업 영역의 SRTF2와 CLUSTR 사이 컴포넌트를 옮기려고 해요. 작업 영역을 못 찾으면 옮기지 않아요. 전역 클래스에는 테이블 작업 영역이 없어요.", "FROM wa / TO wa를 명시"],
+      ["IMPORT ... FROM DATABASE ... MAJOR-ID id1 [MINOR-ID id2]", "클래스 밖에서 ID 대신 쓸 수 있어요. 첫 부분이 id1과 같은 클러스터를 읽고, MINOR-ID를 쓰면 id1 글자 수 뒤 위치가 id2 이상인 클러스터예요. 처음 찾은 곳에서 끝나요.", "정확한 ID를 프로그램에서 만들어서 ID id"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "MINOR-ID(id2)는 숫자만이나 글자만 담아야 해요. 섞이면 플랫폼에 따라 검색 결과가 달라질 수 있어요. ID가 유일하지 않아서 MAJOR-ID, MINOR-ID는 옛 방식이에요. 예: Sausage로 저장한 클러스터는 MAJOR-ID Sau로 찾아지고, MINOR-ID ab도 찾아지지만 yz는 찾아지지 않아요.",
+    "짧은 형태는 현재 이름이 저장되는 ID라서, 다른 문맥에서 IMPORT하려면 내보낸 쪽의 이름을 똑같이 알아야 해요.",
+    "[[EXPORT]], [[IMPORT]], [[FREE MEMORY]]의 정상 형태와 비교해 봐요."
+  ],
+  src: [
+    "abapexport_import_obsolete.htm",
+    "abapexport_import_mem_id_obsolete.htm",
+    "abapfree_mem_id_obsolete.htm",
+    "abapexport_import_tables_area.htm",
+    "abapimport_obsolete_id.htm"
+  ]
 },
 "Context (옛)": {
-  src: ["abencontext_buffer.htm"],
-  h: H9,
-  g: [["Context 구성", [
-    ["필드", "키 필드와 파생 필드로 나뉘어요.", ""],
-    ["모듈", "키 필드에서 파생 필드 값을 만드는 방법이에요. ABAP Dictionary의 외래 키 종속, 함수 모듈, 다른 Context를 바탕으로 해요.", ""],
-    ["Context 프로그램", "Context Builder가 생성하는 특수 ABAP 프로그램(CONTEXT_X_...)이에요.", ""],
-    ["문장", "CONTEXTS(선언), SUPPLY(키 채우기), DEMAND(파생 값 읽기)", "[[CONTEXTS]], [[SUPPLY]], [[DEMAND]]"]
-  ], H9], ["Context 버퍼", [
-    ["구조", "Context 프로그램이 관리하는 트랜잭션 간 AS 인스턴스 버퍼예요. 공유 메모리의 구조 CONTEXTB와 ID IB로 EXPORT TO SHARED BUFFER와 IMPORT FROM SHARED BUFFER로 다뤄요. 정해진 때에 갱신하고 변경을 즉시 따라가지는 않아요.", ""],
-    ["Permanent (P)", "기본값이에요. 트랜잭션을 넘어 유지되지만 정각(8:00, 9:00 ...)마다 초기화돼요. 못 찾은 항목은 버퍼링하지 않아요. Context Builder에서 수동으로 지울 수 있고 모든 AS 인스턴스에 영향을 줘요.", ""],
-    ["Temporary (T)", "현재 트랜잭션 동안만 버퍼링해요.", ""],
-    ["No buffering (N)", "버퍼링하지 않아요.", ""],
-    ["버퍼 크기", "모듈마다 permanent 버퍼에 담을 최대 항목 수를 정해요. 기본 128이고 바꾸지 않기를 권해요. 한 모듈이 버퍼 전체를 차지하지 않게 하려는 거예요. 시스템이 한 시간마다 버퍼를 초기화해요.", ""],
-    ["I 버퍼와 E 버퍼", "I 버퍼는 모듈의 입력 필드에 파생 값을 대응시키는 테이블이고 키 값 항목은 하나예요. E 버퍼는 Context의 키 필드에 모듈의 파생 값을 대응시키는 테이블이고 키 값 항목이 여러 개일 수 있으며, 앞 단계 모듈들의 I 버퍼를 조인한 것일 수 있어요.", ""],
-    ["성능", "E 버퍼가 가장 빨라요. DEMAND가 요청한 값을 한 번에 찾을 수 있어서예요. 대신 I 버퍼보다 적은 결과가 나올 수 있어요.", ""]
-  ], ["항목", "설명", "비고"]]],
-  n: ["Context는 매우 전문적인 클래스에 비교할 수 있지만 ABAP Objects는 아니에요. 자주 쓰는 파생 데이터를 빠르게 읽으려고 만들었고 ABAP Objects가 나온 뒤로 개발이 중단되었어요. 공유 오브젝트로 바꿀 수 있어요."]
+  lvl: "심화", pre: ["CONTEXTS", "SUPPLY", "DEMAND"],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["Context 구성", [
+      ["필드", "키 필드와 파생 필드로 나뉘어요.", ""],
+      ["모듈", "키 필드에서 파생 필드 값을 만드는 방법이에요. ABAP Dictionary의 외래 키 종속, 함수 모듈, 다른 Context를 바탕으로 해요.", ""],
+      ["Context 프로그램", "Context Builder가 생성하는 특수 ABAP 프로그램(CONTEXT_X_...)이에요.", ""],
+      ["문장", "CONTEXTS(선언), SUPPLY(키 채우기), DEMAND(파생 값 읽기)", "[[CONTEXTS]], [[SUPPLY]], [[DEMAND]]"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["Context 버퍼", [
+      ["구조", "Context 프로그램이 관리하는 트랜잭션 간 AS 인스턴스 버퍼예요. 공유 메모리의 구조 CONTEXTB와 ID IB로 EXPORT TO SHARED BUFFER와 IMPORT FROM SHARED BUFFER로 다뤄요. 정해진 때에 갱신하고 변경을 즉시 따라가지는 않아요.", ""],
+      ["Permanent (P)", "기본값이에요. 트랜잭션을 넘어 유지되지만 정각(8:00, 9:00 ...)마다 초기화돼요. 못 찾은 항목은 버퍼링하지 않아요. Context Builder에서 수동으로 지울 수 있고 모든 AS 인스턴스에 영향을 줘요.", ""],
+      ["Temporary (T)", "현재 트랜잭션 동안만 버퍼링해요.", ""],
+      ["No buffering (N)", "버퍼링하지 않아요.", ""],
+      ["버퍼 크기", "모듈마다 permanent 버퍼에 담을 최대 항목 수를 정해요. 기본 128이고 바꾸지 않기를 권해요. 한 모듈이 버퍼 전체를 차지하지 않게 하려는 거예요. 시스템이 한 시간마다 버퍼를 초기화해요.", ""],
+      ["I 버퍼와 E 버퍼", "I 버퍼는 모듈의 입력 필드에 파생 값을 대응시키는 테이블이고 키 값 항목은 하나예요. E 버퍼는 Context의 키 필드에 모듈의 파생 값을 대응시키는 테이블이고 키 값 항목이 여러 개일 수 있으며, 앞 단계 모듈들의 I 버퍼를 조인한 것일 수 있어요.", ""]
+    ], ["항목", "설명", "비고"]]
+  ],
+  n: [
+    "Context는 매우 전문적인 클래스에 비교할 수 있지만 ABAP Objects는 아니에요. 자주 쓰는 파생 데이터를 빠르게 읽으려고 만들었고 ABAP Objects가 나온 뒤로 개발이 중단되었어요. 공유 오브젝트로 바꿀 수 있어요.",
+    "나머지 옵션과 주의는 [[Context (옛), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencontext_buffer.htm"
+  ]
 }
 });
 }

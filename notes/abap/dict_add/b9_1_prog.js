@@ -103,28 +103,32 @@ Object.assign(DETAIL, {
   ]
 },
 "옛 시스템 필드 (sy-appli, sy-ttabc 등)": {
-  src: ["abensystem_fields_obsolete.htm"],
-  h: H9,
-  g: [["R/2 시절에서 남은 값 없는 필드", [
-    ["sy-appli, sy-dcsys, sy-fmkey", "R/2의 설치 애플리케이션 ID, R/2 다이얼로그 시스템, 예전 기능 코드 메뉴예요. 값이 채워지지 않아요.", "쓰지 않아요"],
-    ["sy-batzd, sy-batzm, sy-batzo, sy-batzs, sy-batzw", "백그라운드 일정의 매일, 매월, 한 번, 즉시, 매주 ID예요. 값이 안 채워져요.", "백그라운드 잡 API(예: 잡 함수·클래스)"],
-    ["sy-brep4, sy-bspld, sy-prefx", "백그라운드 처리의 즉시 스풀 출력 ID와 잡 접두어예요. 값이 안 채워져요.", "쓰지 않아요"],
-    ["sy-ccurs, sy-ccurt, sy-cdate, sy-ctabl, sy-ctype, sy-waers", "R/2의 CURRENCY CONVERSION 환율·결과·날짜·테이블·유형, 전표 읽을 때 회사 코드 통화예요. 값이 안 채워져요.", "통화 환산 함수 모듈이나 클래스를 써요"],
-    ["sy-locdb, sy-locop, sy-macdb", "로컬 데이터베이스(미구현), 매치코드 파일 이름이에요.", "쓰지 않아요"],
-    ["sy-lstat", "프로그램이 정하는 리스트 단계 이름이에요. 더 이상 관리되지 않아요.", "쓰지 않아요"],
-    ["sy-marky", "R/2 옛 문장 MARK의 현재 줄 글자예요.", "쓰지 않아요"],
-    ["sy-msgli, sy-sfnam", "문서화되지 않은 필드예요.", "쓰지 않아요"],
-    ["sy-pagct", "R/2의 리스트당 최대 페이지 수예요.", "쓰지 않아요"],
-    ["sy-sponr, sy-tfdsn", "R/2에서 TRANSFER로 스풀 파일을 처리할 때 쓰던 번호, 익스트랙트 외부 파일 이름이에요.", "쓰지 않아요"],
-    ["sy-tmaxl, sy-tname, sy-toccu, sy-tpagi, sy-ttabc, sy-ttabi", "인터널 테이블의 최대 항목 수, 읽고 쓴 테이블 이름, 처음 메모리 요구량, 페이징 영역 저장 여부, 마지막 읽은 줄 인덱스, 프로그램 메모리 내 오프셋이에요. 안 채워져요.", "sy-tabix, DESCRIBE TABLE ... LINES, lines( )"],
-    ["sy-willi, sy-winco, sy-windi, sy-winro, sy-winsl", "상세 목록(GUI 창)의 선택 줄 번호, 커서 위치(열·행), 리스트 인덱스, 선택 줄 내용이에요.", "각각 sy-lilli, sy-cucol, sy-lsind, sy-curow, sy-lisel"],
-    ["sy-winx1, sy-winx2, sy-winy1, sy-winy2", "상세 목록 창 좌표예요. 더 쓰지 않아요.", "쓰지 않아요"]
-  ], H9], ["스풀 파라미터 필드 (중복 정보)", [
-    ["sy-paart, sy-pdest, sy-plist", "포맷, 출력 장치, 스풀 요청 이름", "구조 PRI_PARAMS의 같은 이름 필드"],
-    ["sy-pexpi, sy-prabt, sy-prbig, sy-prcop", "보관 기간, 부서, 표지, 복사 수", "PRI_PARAMS"],
-    ["sy-prdsn, sy-primm, sy-prnew, sy-prrec, sy-prrel, sy-prtxt, sy-rtitl", "스풀 파일 이름, 즉시 출력, 새 스풀 요청, 수신자, 즉시 삭제, 설명 텍스트, 스풀러 프로그램 제목", "PRI_PARAMS"]
-  ], H9]],
-  n: ["스풀을 켜면 PRI_PARAMS의 일부가 같은 이름의 시스템 필드에도 써지지만, 이 정보는 중복이라 쓰지 않아요.", "표의 필드 타입과 길이는 원문 표에 있어요(예: sy-appli x 2, sy-lstat c 16, sy-winsl c 79). 필드가 많아서 같은 의미끼리 묶었어요.", "sy-subrc, sy-tabix, sy-index 같은 지금 쓰는 시스템 필드와는 달리 이 필드들은 값이 채워지지 않는다고 생각하면 돼요."]
+  lvl: "심화", pre: [],
+  h: ["옛 형태", "설명", "지금 쓰는 형태"],
+  g: [
+    ["R/2 시절에서 남은 값 없는 필드", [
+      ["sy-appli, sy-dcsys, sy-fmkey", "R/2의 설치 애플리케이션 ID, R/2 다이얼로그 시스템, 예전 기능 코드 메뉴예요. 값이 채워지지 않아요.", "쓰지 않아요"],
+      ["sy-batzd, sy-batzm, sy-batzo, sy-batzs, sy-batzw", "백그라운드 일정의 매일, 매월, 한 번, 즉시, 매주 ID예요. 값이 안 채워져요.", "백그라운드 잡 API(예: 잡 함수·클래스)"],
+      ["sy-brep4, sy-bspld, sy-prefx", "백그라운드 처리의 즉시 스풀 출력 ID와 잡 접두어예요. 값이 안 채워져요.", "쓰지 않아요"],
+      ["sy-ccurs, sy-ccurt, sy-cdate, sy-ctabl, sy-ctype, sy-waers", "R/2의 CURRENCY CONVERSION 환율·결과·날짜·테이블·유형, 전표 읽을 때 회사 코드 통화예요. 값이 안 채워져요.", "통화 환산 함수 모듈이나 클래스를 써요"],
+      ["sy-locdb, sy-locop, sy-macdb", "로컬 데이터베이스(미구현), 매치코드 파일 이름이에요.", "쓰지 않아요"],
+      ["sy-lstat", "프로그램이 정하는 리스트 단계 이름이에요. 더 이상 관리되지 않아요.", "쓰지 않아요"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]],
+    ["스풀 파라미터 필드 (중복 정보)", [
+      ["sy-paart, sy-pdest, sy-plist", "포맷, 출력 장치, 스풀 요청 이름", "구조 PRI_PARAMS의 같은 이름 필드"],
+      ["sy-pexpi, sy-prabt, sy-prbig, sy-prcop", "보관 기간, 부서, 표지, 복사 수", "PRI_PARAMS"],
+      ["sy-prdsn, sy-primm, sy-prnew, sy-prrec, sy-prrel, sy-prtxt, sy-rtitl", "스풀 파일 이름, 즉시 출력, 새 스풀 요청, 수신자, 즉시 삭제, 설명 텍스트, 스풀러 프로그램 제목", "PRI_PARAMS"]
+    ], ["옛 형태", "설명", "지금 쓰는 형태"]]
+  ],
+  n: [
+    "스풀을 켜면 PRI_PARAMS의 일부가 같은 이름의 시스템 필드에도 써지지만, 이 정보는 중복이라 쓰지 않아요.",
+    "표의 필드 타입과 길이는 원문 표에 있어요(예: sy-appli x 2, sy-lstat c 16, sy-winsl c 79). 필드가 많아서 같은 의미끼리 묶었어요.",
+    "sy-subrc, sy-tabix, sy-index 같은 지금 쓰는 시스템 필드와는 달리 이 필드들은 값이 채워지지 않는다고 생각하면 돼요.",
+    "나머지 옵션과 주의는 [[옛 시스템 필드 (sy-appli, sy-ttabc 등), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abensystem_fields_obsolete.htm"
+  ]
 },
 "내장 구조 screen (옛)": {
   lvl: "심화", pre: [],
