@@ -2,10 +2,10 @@
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["실행 프로그램 흐름 (SUBMIT 뒤)","abenreporting_process.htm","call",0,"SUBMIT으로 실행 프로그램을 부르면 새 내부 세션에 프로그램을 올리고, 정해진 순서대로 이벤트를 일으켜요. LOAD-OF-PROGRAM → 기본값 → INITIALIZATION → 셀렉션 화면 → START-OF-SELECTION → (GET) → END-OF-SELECTION → 기본 리스트 순서예요.","REPORT zflight_list.\nPARAMETERS p_carr TYPE s_carr_id DEFAULT 'LH'.\n\nINITIALIZATION.\n  \" 셀렉션 화면 전에 한 번\nSTART-OF-SELECTION.\n  SELECT * FROM sflight WHERE carrid = @p_carr INTO TABLE @DATA(lt).\nEND-OF-SELECTION.\n  cl_demo_output=>display( lt ).",""],
-["SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)","abapsubmit_interface.htm","call",0,"SUBMIT으로 부르는 프로그램의 셀렉션 화면에 값을 넣는 추가 문법이에요. 변형(variant), 셀렉션 테이블(rspar), 개별 WITH, 동적 선택(FREE SELECTIONS)으로 넣고, 어느 화면을 쓸지·보여 줄지도 정해요.","DATA lr_carr TYPE RANGE OF s_carr_id.\nlr_carr = VALUE #( ( sign = 'I' option = 'EQ' low = 'LH' )\n                   ( sign = 'I' option = 'EQ' low = 'AA' ) ).\n\nSUBMIT zflight_list\n  WITH p_date = sy-datum\n  WITH s_carr IN lr_carr\n  VIA SELECTION-SCREEN\n  AND RETURN.",""],
+["SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)","abapsubmit_interface.htm","call",0,"SUBMIT으로 부르는 프로그램의 셀렉션 화면에 값을 넣는 추가 문법이에요. 변형(variant), 셀렉션 테이블(rspar), 개별 WITH, 동적 선택(FREE SELECTIONS)으로 넣고, 어느 화면을 쓸지·보여 줄지도 정해요.","DATA lr_carr TYPE RANGE OF s_carr_id.\nlr_carr = VALUE #( ( sign = 'I' option = 'EQ' low = 'LH' )\n                   ( sign = 'I' option = 'EQ' low = 'AA' ) ).\n\nSUBMIT zflight_list\n  WITH pa_date = sy-datum\n  WITH so_carr IN lr_carr\n  VIA SELECTION-SCREEN\n  AND RETURN.",""],
 ["SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)","abapsubmit_list_options.htm","call",0,"불린 프로그램의 기본 리스트를 화면 대신 ABAP 메모리에 저장하거나(EXPORTING LIST TO MEMORY) 스풀로 보내요(TO SAP-SPOOL). 리스트 폭·페이지 길이도 정할 수 있어요.","SUBMIT zflight_list\n  WITH p_carr = 'LH'\n  EXPORTING LIST TO MEMORY\n  AND RETURN.\n\nDATA lt_list TYPE STANDARD TABLE OF abaplist WITH EMPTY KEY.\nCALL FUNCTION 'LIST_FROM_MEMORY'\n  TABLES    listobject = lt_list\n  EXCEPTIONS not_found = 1 OTHERS = 2.",""],
 ["SUBMIT, VIA JOB (백그라운드 잡)","abapsubmit_via_job.htm","call",0,"불린 프로그램을 바로 실행하지 않고 백그라운드 잡의 한 단계로 예약해요. 잡 번호는 JOB_OPEN으로 받고, 다 넣은 뒤 JOB_CLOSE로 잡을 닫아 시작해요. AND RETURN과 같이 써야 해요.","DATA lv_jobcount TYPE tbtcjob-jobcount.\nCALL FUNCTION 'JOB_OPEN'\n  EXPORTING jobname  = 'ZFLIGHT_JOB'\n  IMPORTING jobcount = lv_jobcount.\n\nSUBMIT zflight_list WITH p_carr = 'LH'\n  VIA JOB 'ZFLIGHT_JOB' NUMBER lv_jobcount\n  AND RETURN.\n\nCALL FUNCTION 'JOB_CLOSE'\n  EXPORTING jobname   = 'ZFLIGHT_JOB'\n            jobcount  = lv_jobcount\n            strtimmed = abap_true.",""],
-["CALL TRANSACTION, USING (배치 입력 테이블)","abapcall_transaction_using.htm","call",0,"트랜잭션을 BDCDATA 테이블(배치 입력 테이블)로 실행해요. 화면 번호, 필드 이름, 값, OK 코드를 미리 채워 두면 사용자 입력 없이 트랜잭션 화면을 자동으로 진행해요. 결과는 sy-subrc와 MESSAGES INTO로 받아요.","DATA lt_bdc TYPE STANDARD TABLE OF bdcdata WITH EMPTY KEY.\nDATA lt_msg TYPE STANDARD TABLE OF bdcmsgcoll WITH EMPTY KEY.\n\nlt_bdc = VALUE #(\n  ( program = 'SAPMTEST' dynpro = '0100' dynbegin = 'X' )\n  ( fnam = 'GV_CARRID' fval = 'LH' )\n  ( fnam = 'BDC_OKCODE' fval = '=SAVE' ) ).\n\nCALL TRANSACTION 'ZFLIGHT' WITH AUTHORITY-CHECK\n  USING lt_bdc MODE 'N' UPDATE 'S'\n  MESSAGES INTO lt_msg.",""],
+["CALL TRANSACTION, USING (배치 입력 테이블)","abapcall_transaction_using.htm","call",0,"트랜잭션을 BDCDATA 테이블(배치 입력 테이블)로 실행해요. 화면 번호, 필드 이름, 값, OK 코드를 미리 채워 두면 사용자 입력 없이 트랜잭션 화면을 자동으로 진행해요. 결과는 sy-subrc와 MESSAGES INTO로 받아요.","DATA gt_bdc TYPE STANDARD TABLE OF bdcdata WITH EMPTY KEY.\nDATA gt_msg TYPE STANDARD TABLE OF bdcmsgcoll WITH EMPTY KEY.\n\ngt_bdc = VALUE #(\n  ( program = 'SAPMTEST' dynpro = '0100' dynbegin = 'X' )\n  ( fnam = 'GV_CARRID' fval = 'LH' )\n  ( fnam = 'BDC_OKCODE' fval = '=SAVE' ) ).\n\nCALL TRANSACTION 'ZFLIGHT' WITH AUTHORITY-CHECK\n  USING gt_bdc MODE 'N' UPDATE 'S'\n  MESSAGES INTO gt_msg.",""],
 ["CALL TRANSACTION, 권한 검사 (WITH|WITHOUT AUTHORITY-CHECK)","abapcall_transaction_authority.htm","auth",0,"CALL TRANSACTION을 실행하기 전에 사용자가 그 트랜잭션을 실행할 권한이 있는지 검사할지 정해요. WITH AUTHORITY-CHECK가 권장 방식이고, 둘 다 안 쓰는 옛 모양은 쓰지 말아야 해요.","TRY.\n    CALL TRANSACTION 'SE38' WITH AUTHORITY-CHECK.\n  CATCH cx_sy_authorization_error.\n    MESSAGE 'No authorization' TYPE 'E'.\nENDTRY.",""],
 ["프로시저 호출 (내부·외부, 프로그램 그룹)","abencall_procedures.htm","call",0,"프로시저(메서드, 함수 모듈, 서브루틴)를 같은 프로그램에서 부르면 내부 호출, 다른 프로그램의 것을 부르면 외부 호출이에요. 외부 호출 때 대상 프로그램이 내부 세션에 올라오고 프로그램 그룹에 속하게 돼요. 외부 호출은 전역 클래스 메서드와 함수 모듈만 쓰는 게 안전해요.","\" 내부 호출\nlo_local->run( ).\n\n\" 외부 호출 (권장)\nzcl_flight_api=>get_flights( iv_carrid = 'LH' ).\nCALL FUNCTION 'Z_FLIGHT_READ' EXPORTING iv_carrid = 'LH'.\n\n\" 외부 호출 (비권장)\nPERFORM calc IN PROGRAM zother IF FOUND.",""],
 ["메서드 호출 (단독·함수형·체인)","abenmethod_calls_static.htm","oo",0,"메서드를 정적으로 부르는 세 모양이에요. 문장 하나로 부르는 단독 호출, 식 안에서 반환값을 쓰는 함수형 호출, 반환된 참조에 이어서 다음 메서드를 부르는 메서드 체인이에요.","lo_flight->book( iv_seats = 2 ).                  \" 단독 호출\nlcl_log=>write( `start` ).                        \" 정적 메서드\nIF lo_flight->is_full( ).                         \" 함수형 호출\nENDIF.\nDATA(gv_name) = lo_plan->get_flight( 1 )->get_name( ).  \" 체인\nlcl_factory=>create( )->run( ).                   \" 체인 단독 호출",""],
@@ -37,27 +37,30 @@ Object.assign(DETAIL, {
   ], ["단계", "설명", "비고"]]]
 },
 "SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET)": {
-  src: ["abapsubmit_selscreen_parameters.htm"],
+  lvl: "기본", pre: [],
   order: "값이 들어가는 순서: USING SELECTION-SET(변형) → WITH SELECTION-TABLE → 개별 WITH (뒤에 들어간 값이 앞 값을 덮어써요)",
-  g: [["화면 고르기·보여 주기", [
-    ["USING SELECTION-SCREEN dynnr", "표준 셀렉션 화면(1000) 대신 쓸 셀렉션 화면 번호", ""],
-    ["VIA SELECTION-SCREEN", "셀렉션 화면을 사용자에게 보여 줘요. 없으면 화면 없이 넘긴 값으로 바로 실행해요.", ""]
-  ], ["추가 문법", "하는 일", "비고"]],
-  ["값 넣기 (selscreen_parameters)", [
-    ["USING SELECTION-SET variant", "셀렉션 화면 변형의 값을 모두 넣어요. 없는 변형이면 오류 메시지가 나요.", "USING SELECTION-SET 'DAILY'"],
-    ["USING SELECTION-SETS OF PROGRAM prog", "다른 프로그램의 변형을 써요.", ""],
-    ["WITH SELECTION-TABLE rspar", "RSPARAMS 줄 타입 테이블로 여러 값을 한꺼번에 넣어요(SELNAME, KIND P/S, SIGN, OPTION, LOW, HIGH).", ""],
-    ["WITH p = val / WITH p EQ val", "PARAMETERS 하나에 값", "WITH p_carr = 'LH'"],
-    ["WITH s op val [SIGN i]", "SELECT-OPTIONS에 한 줄(EQ, NE, CP, GT ...)", "WITH s_conn GE '0400'"],
-    ["WITH s BETWEEN v1 AND v2 [SIGN i]", "범위 한 줄", ""],
-    ["WITH s IN range_tab", "레인지 테이블 전체", "WITH s_carr IN lr_carr"],
-    ["WITH FREE SELECTIONS texpr", "논리 DB의 동적 선택", ""]
-  ], ["추가 문법", "하는 일", "예"]]],
+  g: [
+    ["화면 고르기·보여 주기", [
+      ["USING SELECTION-SCREEN dynnr", "표준 셀렉션 화면(1000) 대신 쓸 셀렉션 화면 번호", ""],
+      ["VIA SELECTION-SCREEN", "셀렉션 화면을 사용자에게 보여 줘요. 없으면 화면 없이 넘긴 값으로 바로 실행해요.", ""]
+    ], ["추가 문법", "하는 일", "비고"]],
+    ["값 넣기 (selscreen_parameters)", [
+      ["USING SELECTION-SET variant", "셀렉션 화면 변형의 값을 모두 넣어요. 없는 변형이면 오류 메시지가 나요.", "USING SELECTION-SET 'DAILY'"],
+      ["USING SELECTION-SETS OF PROGRAM prog", "다른 프로그램의 변형을 써요.", ""],
+      ["WITH SELECTION-TABLE rspar", "RSPARAMS 줄 타입 테이블로 여러 값을 한꺼번에 넣어요(SELNAME, KIND P/S, SIGN, OPTION, LOW, HIGH).", ""],
+      ["WITH p = val / WITH p EQ val", "PARAMETERS 하나에 값", "WITH pa_carr = 'LH'"],
+      ["WITH s op val [SIGN i]", "SELECT-OPTIONS에 한 줄(EQ, NE, CP, GT ...)", "WITH s_conn GE '0400'"],
+      ["WITH s BETWEEN v1 AND v2 [SIGN i]", "범위 한 줄", ""]
+    ], ["추가 문법", "하는 일", "예"]]
+  ],
   n: [
     "같은 SELECT-OPTIONS에 WITH를 여러 번 쓰면 줄이 쌓여 여러 줄 레인지가 돼요. 같은 PARAMETERS에 여러 번 쓰면 마지막 값만 남아요.",
     "셀렉션 화면은 실행 프로그램의 파라미터 인터페이스로 볼 수 있어요. NO-DISPLAY 파라미터에도 값을 넘길 수 있어요.",
     "화면 요소가 없는 필드(NO-DISPLAY)에는 변환 루틴·화면 형식 조정이 적용되지 않으니 내부 형식으로 넘겨요.",
-    "rspar와 range_tab은 보조 키 없는 STANDARD 테이블이어야 해요."
+    "나머지 옵션과 주의는 [[SUBMIT, 셀렉션 화면 값 넘기기 (WITH, USING SELECTION-SET), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapsubmit_selscreen_parameters.htm"
   ]
 },
 "SUBMIT, 리스트·스풀 옵션 (EXPORTING LIST TO MEMORY, TO SAP-SPOOL)": {
@@ -97,32 +100,37 @@ Object.assign(DETAIL, {
   ]
 },
 "CALL TRANSACTION, USING (배치 입력 테이블)": {
-  src: ["abenbatch_input_table.htm"],
-  g: [["BDCDATA 컴포넌트", [
-    ["PROGRAM", "불린 트랜잭션의 프로그램 이름 (새 화면 줄에만)", "SAPMTEST"],
-    ["DYNPRO", "처리할 화면 번호", "0100"],
-    ["DYNBEGIN", "새 화면 시작 표시 X", "X"],
-    ["FNAM", "채울 화면 필드 이름이나 제어 문(BDC_OKCODE, BDC_CURSOR, BDC_SUBSCR)", "BDC_OKCODE"],
-    ["FVAL", "필드 값이나 제어 값", "=SAVE"]
-  ], ["필드", "내용", "예"]],
-  ["추가 문법", [
-    ["MODE 'A'", "모든 화면을 보여 줘요(기본값).", ""],
-    ["MODE 'E'", "오류가 난 화면만 보여 줘요.", ""],
-    ["MODE 'N'", "화면을 보여 주지 않아요.", ""],
-    ["MODE 'P'", "화면 없이 실행하되 디버깅할 수 있어요.", ""],
-    ["UPDATE 'A' / 'S' / 'L'", "비동기 / 동기 / 로컬 업데이트", ""],
-    ["OPTIONS FROM opt", "CTU_PARAMS 구조로 MODE, UPDATE, 기본 화면 크기(DEFSIZE), COMMIT 뒤 계속(RACOMMIT), NOBINPT 등을 정해요. MODE·UPDATE와 같이 못 써요.", ""],
-    ["MESSAGES INTO itab", "트랜잭션이 낸 메시지를 BDCMSGCOLL 줄 타입 테이블에 모아요.", ""]
-  ], ["옵션", "하는 일", "비고"]],
-  ["sy-subrc", [
-    ["0", "트랜잭션을 성공적으로 처리했어요.", ""],
-    ["1000 미만", "트랜잭션 안의 오류. 메시지는 MESSAGES INTO로 받아요.", ""],
-    ["1001", "처리 오류", ""]
-  ], ["값", "의미", "비고"]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["BDCDATA 컴포넌트", [
+      ["PROGRAM", "불린 트랜잭션의 프로그램 이름 (새 화면 줄에만)", "SAPMTEST"],
+      ["DYNPRO", "처리할 화면 번호", "0100"],
+      ["DYNBEGIN", "새 화면 시작 표시 X", "X"],
+      ["FNAM", "채울 화면 필드 이름이나 제어 문(BDC_OKCODE, BDC_CURSOR, BDC_SUBSCR)", "BDC_OKCODE"],
+      ["FVAL", "필드 값이나 제어 값", "=SAVE"]
+    ], ["필드", "내용", "예"]],
+    ["추가 문법", [
+      ["MODE 'A'", "모든 화면을 보여 줘요(기본값).", ""],
+      ["MODE 'E'", "오류가 난 화면만 보여 줘요.", ""],
+      ["MODE 'N'", "화면을 보여 주지 않아요.", ""],
+      ["MODE 'P'", "화면 없이 실행하되 디버깅할 수 있어요.", ""],
+      ["UPDATE 'A' / 'S' / 'L'", "비동기 / 동기 / 로컬 업데이트", ""],
+      ["OPTIONS FROM opt", "CTU_PARAMS 구조로 MODE, UPDATE, 기본 화면 크기(DEFSIZE), COMMIT 뒤 계속(RACOMMIT), NOBINPT 등을 정해요. MODE·UPDATE와 같이 못 써요.", ""]
+    ], ["옵션", "하는 일", "비고"]],
+    ["sy-subrc", [
+      ["0", "트랜잭션을 성공적으로 처리했어요.", ""],
+      ["1000 미만", "트랜잭션 안의 오류. 메시지는 MESSAGES INTO로 받아요.", ""],
+      ["1001", "처리 오류", ""]
+    ], ["값", "의미", "비고"]]
+  ],
   n: [
     "불린 프로그램에서는 sy-binpt가 X예요. 이 트랜잭션이 도는 동안 다른 CALL TRANSACTION USING은 할 수 없어요.",
     "배치 입력 테이블 실행은 진짜 배치 입력 세션 실행과 같지 않아요. 가능하면 BAPI 같은 API를 쓰는 게 안정적이에요.",
-    "BDC_OKCODE 값 앞의 =나 /는 기능 코드 종류를 나타내요(=SAVE, /00 엔터 등)."
+    "BDC_OKCODE 값 앞의 =나 /는 기능 코드 종류를 나타내요(=SAVE, /00 엔터 등).",
+    "나머지 옵션과 주의는 [[CALL TRANSACTION, USING (배치 입력 테이블), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbatch_input_table.htm"
   ]
 },
 "CALL TRANSACTION, 권한 검사 (WITH|WITHOUT AUTHORITY-CHECK)": {
@@ -139,20 +147,23 @@ Object.assign(DETAIL, {
   ]
 },
 "프로시저 호출 (내부·외부, 프로그램 그룹)": {
-  src: ["abencall_processing_blocks.htm", "abencall_procedures_intern.htm", "abencall_procedures_extern.htm", "abenprogram_groups.htm", "abenfixed_point_arith_external.htm"],
-  p: [
-    "외부 호출용으로 만든 프로시저: 호출 위치에서 보이는 전역 클래스 메서드, 함수 풀의 함수 모듈, 참조로 넘겨받은 다른 프로그램 지역 클래스의 메서드예요.",
-    "외부 호출용이 아니지만 부를 수는 있는 것(피해요): 실행 프로그램·모듈 풀·함수 풀·서브루틴 풀의 서브루틴, 절대 타입 이름으로 동적으로 지정한 지역 클래스 정적 메서드예요.",
-    "처음 외부 호출을 하면 그 컴파일 단위를 호출한 프로그램의 내부 세션에 올려요. 클래스 풀이 아니면 LOAD-OF-PROGRAM도 일어나요.",
-    "프로그램 그룹: 내부 세션 안 프로그램들은 주 프로그램 그룹 하나와 추가 프로그램 그룹 여러 개로 묶여요. 그룹은 TABLES 작업 영역, 화면, 리스트 같은 자원을 함께 써요. 전역 클래스와 함수 풀은 항상 자기 그룹의 주 프로그램이라 안전하지만, 서브루틴·지역 클래스 외부 호출은 어느 그룹에 속할지가 실행 순서에 따라 달라져 위험해요.",
-    "고정 소수점 연산: 외부 호출된 프로시저는 자기 프로그램의 '고정 소수점 연산' 속성대로 실행되고, 넘겨받은 실제 파라미터도 그 속성대로 다뤄요. 그래서 어느 프로그램에서도 이 속성을 끄지 않는 게 좋아요."
+  lvl: "기본", pre: [],
+  p: ["외부 호출용으로 만든 프로시저: 호출 위치에서 보이는 전역 클래스 메서드, 함수 풀의 함수 모듈, 참조로 넘겨받은 다른 프로그램 지역 클래스의 메서드예요.", "외부 호출용이 아니지만 부를 수는 있는 것(피해요): 실행 프로그램·모듈 풀·함수 풀·서브루틴 풀의 서브루틴, 절대 타입 이름으로 동적으로 지정한 지역 클래스 정적 메서드예요.", "처음 외부 호출을 하면 그 컴파일 단위를 호출한 프로그램의 내부 세션에 올려요. 클래스 풀이 아니면 LOAD-OF-PROGRAM도 일어나요.", "프로그램 그룹: 내부 세션 안 프로그램들은 주 프로그램 그룹 하나와 추가 프로그램 그룹 여러 개로 묶여요. 그룹은 TABLES 작업 영역, 화면, 리스트 같은 자원을 함께 써요. 전역 클래스와 함수 풀은 항상 자기 그룹의 주 프로그램이라 안전하지만, 서브루틴·지역 클래스 외부 호출은 어느 그룹에 속할지가 실행 순서에 따라 달라져 위험해요.", "고정 소수점 연산: 외부 호출된 프로시저는 자기 프로그램의 '고정 소수점 연산' 속성대로 실행되고, 넘겨받은 실제 파라미터도 그 속성대로 다뤄요. 그래서 어느 프로그램에서도 이 속성을 끄지 않는 게 좋아요."],
+  g: [
+    ["호출 종류", [
+      ["내부 호출", "같은 컴파일 단위의 프로시저. 같은 전역 데이터를 써요.", "lo->m( ), PERFORM sub."],
+      ["외부 호출 (안전)", "전역 클래스 메서드, 함수 모듈", "zcl_a=>m( ), CALL FUNCTION"],
+      ["외부 호출 (위험)", "다른 프로그램의 서브루틴, 지역 클래스", "PERFORM sub IN PROGRAM prog"],
+      ["원격·비동기", "RFC, 업데이트 태스크 등은 다른 세션에서 실행돼요.", "CALL FUNCTION ... DESTINATION"]
+    ], ["종류", "설명", "예"]]
   ],
-  g: [["호출 종류", [
-    ["내부 호출", "같은 컴파일 단위의 프로시저. 같은 전역 데이터를 써요.", "lo->m( ), PERFORM sub."],
-    ["외부 호출 (안전)", "전역 클래스 메서드, 함수 모듈", "zcl_a=>m( ), CALL FUNCTION"],
-    ["외부 호출 (위험)", "다른 프로그램의 서브루틴, 지역 클래스", "PERFORM sub IN PROGRAM prog"],
-    ["원격·비동기", "RFC, 업데이트 태스크 등은 다른 세션에서 실행돼요.", "CALL FUNCTION ... DESTINATION"]
-  ], ["종류", "설명", "예"]]]
+  src: [
+    "abencall_processing_blocks.htm",
+    "abencall_procedures_intern.htm",
+    "abencall_procedures_extern.htm",
+    "abenprogram_groups.htm",
+    "abenfixed_point_arith_external.htm"
+  ]
 },
 "메서드 호출 (단독·함수형·체인)": {
   lvl: "기본", pre: [],
@@ -234,19 +245,27 @@ Object.assign(DETAIL, {
   chk: ["동적 호출 예외 클래스(CX_SY_DYN_CALL_*)의 종류별 발생 조건은 abapcall_method_dynamic.htm 원문에서 다시 확인해요."]
 },
 "처리 블록 빠져나가기 (RETURN, EXIT, CHECK, STOP)": {
-  src: ["abenleave_program_units.htm", "abenabap_leave_program.htm", "abenend_processing_blocks.htm", "abapexit_processing_blocks.htm", "abapcheck_processing_blocks.htm", "abenleave_loops.htm"],
-  p: [
-    "정상 종료: 블록 끝(END... 문, 또는 이벤트 블록의 마지막 문장)에 닿으면 끝나요. 프로시저는 호출한 곳 다음으로 돌아가고 값 전달 출력 파라미터를 넘겨요. 다이얼로그 모듈은 화면 흐름 로직으로, 이벤트 블록은 런타임으로 돌아가요.",
-    "루프 안의 EXIT, CHECK, CONTINUE는 루프에만 작용해요. 루프 밖에서는 처리 블록을 끝내요.",
-    "프로그램 전체를 끝내려면 [[LEAVE PROGRAM]]을 써요."
+  lvl: "기본", pre: ["LEAVE PROGRAM"],
+  p: ["정상 종료: 블록 끝(END... 문, 또는 이벤트 블록의 마지막 문장)에 닿으면 끝나요. 프로시저는 호출한 곳 다음으로 돌아가고 값 전달 출력 파라미터를 넘겨요. 다이얼로그 모듈은 화면 흐름 로직으로, 이벤트 블록은 런타임으로 돌아가요.", "루프 안의 EXIT, CHECK, CONTINUE는 루프에만 작용해요. 루프 밖에서는 처리 블록을 끝내요.", "프로그램 전체를 끝내려면 [[LEAVE PROGRAM]]을 써요."],
+  g: [
+    ["문장", [
+      ["RETURN", "현재 처리 블록을 끝내요. 프로시저를 빠져나갈 때 권장해요.", "RETURN"],
+      ["EXIT (루프 밖)", "현재 처리 블록을 끝내요. LOAD-OF-PROGRAM은 못 빠져나가요. START-OF-SELECTION·GET에서 쓰면 남은 리포팅 이벤트 없이 바로 기본 리스트를 보여 줘요.", ""],
+      ["CHECK log_exp (루프 밖)", "조건이 거짓이면 처리 블록을 끝내요. 프로시저에서는 IF NOT ... RETURN과 같아요. GET에서 쓰면 그 노드의 하위 노드를 읽지 않아요.", ""],
+      ["STOP", "START-OF-SELECTION 등 리포팅 이벤트를 끝내고 END-OF-SELECTION으로 가요(옛 문법 성격).", "STOP"],
+      ["LEAVE PROGRAM", "프로그램 전체를 끝내요.", ""]
+    ], ["문장", "동작", "더 보기"]]
   ],
-  g: [["문장", [
-    ["RETURN", "현재 처리 블록을 끝내요. 프로시저를 빠져나갈 때 권장해요.", "RETURN"],
-    ["EXIT (루프 밖)", "현재 처리 블록을 끝내요. LOAD-OF-PROGRAM은 못 빠져나가요. START-OF-SELECTION·GET에서 쓰면 남은 리포팅 이벤트 없이 바로 기본 리스트를 보여 줘요.", ""],
-    ["CHECK log_exp (루프 밖)", "조건이 거짓이면 처리 블록을 끝내요. 프로시저에서는 IF NOT ... RETURN과 같아요. GET에서 쓰면 그 노드의 하위 노드를 읽지 않아요.", ""],
-    ["STOP", "START-OF-SELECTION 등 리포팅 이벤트를 끝내고 END-OF-SELECTION으로 가요(옛 문법 성격).", "STOP"],
-    ["LEAVE PROGRAM", "프로그램 전체를 끝내요.", ""]
-  ], ["문장", "동작", "더 보기"]]],
-  n: ["가이드라인: 프로시저를 빠져나갈 때는 RETURN만 써요. EXIT·CHECK는 루프 안에서 쓰는 것으로 생각해야 읽기 쉬워요."]
+  n: [
+    "가이드라인: 프로시저를 빠져나갈 때는 RETURN만 써요. EXIT·CHECK는 루프 안에서 쓰는 것으로 생각해야 읽기 쉬워요."
+  ],
+  src: [
+    "abenleave_program_units.htm",
+    "abenabap_leave_program.htm",
+    "abenend_processing_blocks.htm",
+    "abapexit_processing_blocks.htm",
+    "abapcheck_processing_blocks.htm",
+    "abenleave_loops.htm"
+  ]
 }
 });

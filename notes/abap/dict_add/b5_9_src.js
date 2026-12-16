@@ -63,9 +63,5 @@ G("DESCRIBE LIST", ["page_properties (DESCRIBE LIST PAGE p ...)", [
 ], ["옵션", "받는 값", "참고"]]);
 
 
-G("GET CURSOR", ["field_properties (일반 화면)", [
-  ["LENGTH len", "커서가 놓인 화면 요소의 길이를 받아요.", ""],
-  ["AREA area", "테이블 컨트롤 안이면 그 컨트롤 이름을 받아요.", ""]
-], ["옵션", "받는 값", "참고"]]);
 
 })();

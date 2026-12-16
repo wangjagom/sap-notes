@@ -10,7 +10,7 @@ D.push(
 ["CASE (SQL 식)","abensql_case.htm","sql",0,"SQL 안에서 조건에 따라 다른 값을 내요. 값을 비교하는 단순 CASE와 조건을 검사하는 복합 CASE가 있어요. 맞는 것이 없고 ELSE도 없으면 NULL이에요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         CASE carrid WHEN 'LH' THEN 'Lufthansa'\n                     WHEN 'AA' THEN 'American'\n                     ELSE 'Other' END AS name,\n         CASE WHEN seatsocc = 0        THEN 'EMPTY'\n              WHEN seatsocc < seatsmax THEN 'OPEN'\n              ELSE 'FULL' END AS status\n  INTO TABLE @DATA(gt_case).",""],
 ["SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)","abensql_arith_func.htm","sql",0,"DB에서 계산하는 숫자 함수예요. ABS, CEIL, FLOOR, DIV, DIVISION, MOD, ROUND가 있어요. 괄호 안쪽에 공백을 꼭 넣어요.","SELECT FROM sflight\n  FIELDS carrid,\n         div( seatsocc, 10 )             AS tens,\n         mod( seatsocc, 10 )             AS rest,\n         division( price, 3, 2 )         AS third,\n         round( price, 0 )               AS rounded\n  INTO TABLE @DATA(lt_num).",""],
 ["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)","abensql_string_func.htm","sql",0,"DB에서 글자를 다루는 함수예요. 잇기, 자르기, 찾기, 바꾸기, 대소문자, 채우기·다듬기, 정규식(PCRE) 함수가 있어요.","SELECT FROM scarr\n  FIELDS carrid,\n         upper( carrname )                       AS name_up,\n         concat_with_space( carrid, carrname, 1 ) AS label,\n         substring( url, 1, 10 )                  AS url10,\n         replace_regexpr( pcre = '\\.com$', value = url, with = '' ) AS host\n  INTO TABLE @DATA(lt_txt).",""],
-["COALESCE (SQL)","abensql_coalesce.htm","sql",0,"인수 중에서 NULL이 아닌 첫 값을 돌려줘요. 모두 NULL이면 NULL이에요. 외부 조인에서 빈 값을 기본값으로 바꿀 때 써요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid,\n         coalesce( p~connid, '0000' ) AS connid\n  INTO TABLE @DATA(lt_conn).",""],
+["COALESCE (SQL)","abensql_coalesce.htm","sql",0,"인수 중에서 NULL이 아닌 첫 값을 돌려줘요. 모두 NULL이면 NULL이에요. 외부 조인에서 빈 값을 기본값으로 바꿀 때 써요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid,\n         coalesce( p~connid, '0000' ) AS connid\n  INTO TABLE @DATA(gt_conn).",""],
 ["UUID( ) (SQL)","abensql_uuid.htm","sql",0,"읽는 줄마다 새 UUID(RAW 길이 16)를 만들어요. 7.54부터 있어요.","SELECT FROM scarr\n  FIELDS uuid( ) AS id, carrid\n  INTO TABLE @DATA(lt_ids).",""],
 ["SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)","abensql_type_conv_func.htm","sql",0,"바이트 값과 16진 글자를 서로 바꾸거나(BINTOHEX, HEXTOBIN), 긴 값을 LOB 타입으로 바꾸거나(TO_CLOB, TO_BLOB), 지오메트리 값을 GeoJSON 글자로 바꿔요(AS_GEO_JSON).","SELECT FROM demo_raw\n  FIELDS bintohex( raw16 ) AS hex,\n         hextobin( char32 ) AS raw\n  INTO TABLE @DATA(lt_hex).",""],
 ["UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)","abensql_curr_unit_conv_func.htm","sql",0,"DB에서 수량 단위와 통화를 바꿔요. 단위는 T006 계열, 통화와 환율은 TCUR 계열 Customizing을 써요. 파라미터는 이름 = 값 모양이에요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         currency_conversion( amount             = price,\n                              source_currency    = currency,\n                              target_currency    = 'EUR',\n                              exchange_rate_date = fldate,\n                              on_error = @sql_currency_conversion=>c_on_error-set_to_null )\n           AS price_eur\n  INTO TABLE @DATA(lt_eur).",""],
@@ -19,14 +19,14 @@ D.push(
 ["SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)","abensql_date_time_conversions.htm","sql",0,"타임스탬프와 날짜·시각 사이, 그리고 옛 타입(DATS, TIMS, TIMESTAMPL)과 새 타입(DATN, TIMN, UTCLONG) 사이를 DB에서 바꿔요.","SELECT FROM demo_ts\n  FIELDS id,\n         tstmp_to_dats( tstmp = ts, tzone = @lv_tz ) AS local_date,\n         tstmp_to_tims( tstmp = ts, tzone = @lv_tz ) AS local_time,\n         dats_to_datn( dats = d )                   AS d_new\n  INTO TABLE @DATA(lt_conv).",""],
 ["SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)","abensql_agg_func.htm","sql",0,"집계 식에 쓰는 모든 함수예요. AVG, SUM, MIN, MAX, COUNT 말고도 MEDIAN, STDDEV, VAR, CORR, CORR_SPEARMAN, STRING_AGG, GROUPING, ALLOW_PRECISION_LOSS가 있어요.","SELECT FROM sflight\n  FIELDS carrid,\n         AVG( price AS DEC( 15, 2 ) )             AS avg_price,\n         MEDIAN( seatsocc )                       AS med_occ,\n         STRING_AGG( connid, ',' ORDER BY connid ) AS conns,\n         ALLOW_PRECISION_LOSS( SUM( price ) )     AS sum_price\n  GROUP BY carrid\n  INTO TABLE @DATA(lt_agg).",""],
 ["SQL 윈도 식 (OVER, ROW_NUMBER, RANK ...)","abapselect_over.htm","sql",0,"결과 줄을 그룹(창, window)으로 나눠 줄마다 계산 값을 붙여요. GROUP BY와 달리 줄 수가 줄지 않아요. 순위(ROW_NUMBER, RANK), 앞뒤 줄 값(LEAD, LAG), 누적 합계 같은 것을 구해요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc,\n         ROW_NUMBER( ) OVER( PARTITION BY carrid ORDER BY seatsocc DESCENDING ) AS rn,\n         SUM( seatsocc ) OVER( PARTITION BY carrid )                           AS carr_total,\n         LAG( seatsocc ) OVER( PARTITION BY carrid, connid ORDER BY fldate )    AS prev_occ\n  INTO TABLE @DATA(lt_win).",""],
-["ABAP SQL: 조건 (sql_cond)","abenasql_cond.htm","sql",0,"ABAP SQL의 논리식이에요. 관계식(=, BETWEEN, LIKE, IN, IS NULL, EXISTS ...)을 AND, OR, NOT, 괄호로 묶어요. WHERE, HAVING, ON과 UPDATE·DELETE의 WHERE에 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE ( carrid = 'LH' OR carrid = 'UA' )\n    AND fldate BETWEEN @lv_from AND @lv_to\n    AND NOT seatsocc >= seatsmax\n  INTO TABLE @DATA(lt_flight).",""],
-["SQL 조건: 비교 연산자, ALL / ANY / SOME","abenwhere_logexp_compare.htm","sql",0,"두 값을 =, <>, <, >, <=, >= 로 비교하거나, 서브쿼리 결과와 비교해요. 서브쿼리가 여러 줄이면 ALL(모두), ANY·SOME(하나라도)를 붙여요.","\" 가장 많이 탄 항공편\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE seatsocc = ( SELECT MAX( seatsocc ) FROM sflight )\n  INTO TABLE @DATA(lt_max).\n\n\" 모든 LH 편보다 많이 탄 편\nSELECT FROM sflight FIELDS carrid, connid\n  WHERE seatsocc > ALL ( SELECT seatsocc FROM sflight WHERE carrid = 'LH' )\n  INTO TABLE @DATA(lt_more).",""],
-["SQL 조건: LIKE ... ESCAPE","abenwhere_logexp_like.htm","sql",0,"글자 패턴으로 비교해요. %는 아무 글자열(빈 것 포함), _는 아무 한 글자예요. 대소문자를 구분해요. %나 _ 자체를 찾으려면 ESCAPE로 이스케이프 문자를 정해요.","SELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrname LIKE 'L%'\n  INTO TABLE @DATA(lt_l).\n\nSELECT FROM zdoc FIELDS name\n  WHERE name LIKE '%#_v2' ESCAPE '#'     \" '_v2'로 끝나는 이름\n  INTO TABLE @DATA(lt_v2).",""],
-["SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS","abenwhere_logexp_interval.htm","sql",0,"범위 검사(BETWEEN, 양 끝 포함), NULL 검사(IS NULL), 타입 초깃값 검사(IS INITIAL, 7.53), 서브쿼리에 줄이 있는지 검사(EXISTS)예요.","SELECT FROM spfli AS p\n  FIELDS p~carrid, p~connid\n  WHERE p~distance BETWEEN 500 AND 1000\n    AND p~deptime IS NOT INITIAL\n    AND EXISTS ( SELECT 'X' FROM sflight\n                   WHERE carrid = p~carrid AND connid = p~connid\n                     AND fldate >= @sy-datum )\n  INTO TABLE @DATA(lt_conn).",""],
-["SQL 조건: IN (값 목록, 서브쿼리, 튜플)","abenwhere_logexp_in.htm","sql",0,"값이 목록이나 서브쿼리 결과 중 하나와 같은지 검사해요. 7.54부터는 ( a, b ) IN ( ( 1, 2 ), ( 3, 4 ) )처럼 여러 컬럼 묶음(튜플)으로도 검사해요.","SELECT FROM spfli\n  FIELDS carrid, connid\n  WHERE carrid IN ( 'LH', 'UA', @lv_carr )\n  INTO TABLE @DATA(lt_a).\n\nSELECT FROM sflight FIELDS carrid, connid, fldate\n  WHERE ( carrid, connid ) IN ( ( 'LH', '0400' ), ( 'UA', '0941' ) )\n  INTO TABLE @DATA(lt_b).",""],
-["SQL 조건: IN @range_tab (셀렉션 테이블)","abenwhere_logexp_seltab.htm","sql",0,"범위 테이블(SELECT-OPTIONS, RANGE OF)의 조건을 그대로 SQL 조건으로 써요. 테이블이 비어 있으면 조건은 항상 참이에요.","SELECT-OPTIONS so_carr FOR scarr-carrid.\n\nSELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrid IN @so_carr\n  INTO TABLE @DATA(lt_carr).",""],
-["SQL 조건: 동적 조건 (cond_syntax)","abenwhere_logexp_dynamic.htm","sql",0,"조건을 글자 변수(또는 글자 테이블)에 담아 실행 중에 정해요. 변수가 비어 있으면 참이에요. 문법이 틀리면 CX_SY_DYNAMIC_OSQL_ERROR가 나요.","DATA(lv_where) = |carrid = '{ escape( val = lv_carr format = cl_abap_format=>e_sql_lit ) }'|.\n\nTRY.\n    SELECT FROM spfli FIELDS carrid, connid\n      WHERE (lv_where)\n      INTO TABLE @DATA(lt_conn).\n  CATCH cx_sy_dynamic_osql_error.\nENDTRY.",""],
-["SQL 서브쿼리 (subquery_clauses)","abenwhere_logexp_subquery.htm","sql",0,"조건 안에 넣는 SELECT예요. 비교(ALL/ANY/SOME), EXISTS, IN에서 써요. 바깥 컬럼을 참조하면 상관 서브쿼리(correlated)가 돼요. 한 문장에 SELECT는 50개까지예요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  WHERE c~carrid IN ( SELECT carrid FROM spfli\n                        WHERE cityfrom = 'FRANKFURT' )\n  INTO TABLE @DATA(lt_carr).",""],
+["ABAP SQL: 조건 (sql_cond)","abenasql_cond.htm","sql",0,"ABAP SQL의 논리식이에요. 관계식(=, BETWEEN, LIKE, IN, IS NULL, EXISTS ...)을 AND, OR, NOT, 괄호로 묶어요. WHERE, HAVING, ON과 UPDATE·DELETE의 WHERE에 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE ( carrid = 'LH' OR carrid = 'UA' )\n    AND fldate BETWEEN @gv_from AND @gv_to\n    AND NOT seatsocc >= seatsmax\n  INTO TABLE @DATA(gt_flight).",""],
+["SQL 조건: 비교 연산자, ALL / ANY / SOME","abenwhere_logexp_compare.htm","sql",0,"두 값을 =, <>, <, >, <=, >= 로 비교하거나, 서브쿼리 결과와 비교해요. 서브쿼리가 여러 줄이면 ALL(모두), ANY·SOME(하나라도)를 붙여요.","\" 가장 많이 탄 항공편\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE seatsocc = ( SELECT MAX( seatsocc ) FROM sflight )\n  INTO TABLE @DATA(gt_max).\n\n\" 모든 LH 편보다 많이 탄 편\nSELECT FROM sflight FIELDS carrid, connid\n  WHERE seatsocc > ALL ( SELECT seatsocc FROM sflight WHERE carrid = 'LH' )\n  INTO TABLE @DATA(gt_more).",""],
+["SQL 조건: LIKE ... ESCAPE","abenwhere_logexp_like.htm","sql",0,"글자 패턴으로 비교해요. %는 아무 글자열(빈 것 포함), _는 아무 한 글자예요. 대소문자를 구분해요. %나 _ 자체를 찾으려면 ESCAPE로 이스케이프 문자를 정해요.","SELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrname LIKE 'L%'\n  INTO TABLE @DATA(gt_l).\n\nSELECT FROM zdoc FIELDS name\n  WHERE name LIKE '%#_v2' ESCAPE '#'     \" '_v2'로 끝나는 이름\n  INTO TABLE @DATA(gt_v2).",""],
+["SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS","abenwhere_logexp_interval.htm","sql",0,"범위 검사(BETWEEN, 양 끝 포함), NULL 검사(IS NULL), 타입 초깃값 검사(IS INITIAL, 7.53), 서브쿼리에 줄이 있는지 검사(EXISTS)예요.","SELECT FROM spfli AS p\n  FIELDS p~carrid, p~connid\n  WHERE p~distance BETWEEN 500 AND 1000\n    AND p~deptime IS NOT INITIAL\n    AND EXISTS ( SELECT 'X' FROM sflight\n                   WHERE carrid = p~carrid AND connid = p~connid\n                     AND fldate >= @sy-datum )\n  INTO TABLE @DATA(gt_conn).",""],
+["SQL 조건: IN (값 목록, 서브쿼리, 튜플)","abenwhere_logexp_in.htm","sql",0,"값이 목록이나 서브쿼리 결과 중 하나와 같은지 검사해요. 7.54부터는 ( a, b ) IN ( ( 1, 2 ), ( 3, 4 ) )처럼 여러 컬럼 묶음(튜플)으로도 검사해요.","SELECT FROM spfli\n  FIELDS carrid, connid\n  WHERE carrid IN ( 'LH', 'UA', @gv_carr )\n  INTO TABLE @DATA(gt_a).\n\nSELECT FROM sflight FIELDS carrid, connid, fldate\n  WHERE ( carrid, connid ) IN ( ( 'LH', '0400' ), ( 'UA', '0941' ) )\n  INTO TABLE @DATA(gt_b).",""],
+["SQL 조건: IN @range_tab (셀렉션 테이블)","abenwhere_logexp_seltab.htm","sql",0,"범위 테이블(SELECT-OPTIONS, RANGE OF)의 조건을 그대로 SQL 조건으로 써요. 테이블이 비어 있으면 조건은 항상 참이에요.","SELECT-OPTIONS so_carr FOR scarr-carrid.\n\nSELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrid IN @so_carr\n  INTO TABLE @DATA(gt_carr).",""],
+["SQL 조건: 동적 조건 (cond_syntax)","abenwhere_logexp_dynamic.htm","sql",0,"조건을 글자 변수(또는 글자 테이블)에 담아 실행 중에 정해요. 변수가 비어 있으면 참이에요. 문법이 틀리면 CX_SY_DYNAMIC_OSQL_ERROR가 나요.","DATA(gv_where) = |carrid = '{ escape( val = gv_carr format = cl_abap_format=>e_sql_lit ) }'|.\n\nTRY.\n    SELECT FROM spfli FIELDS carrid, connid\n      WHERE (gv_where)\n      INTO TABLE @DATA(gt_conn).\n  CATCH cx_sy_dynamic_osql_error.\nENDTRY.",""],
+["SQL 서브쿼리 (subquery_clauses)","abenwhere_logexp_subquery.htm","sql",0,"조건 안에 넣는 SELECT예요. 비교(ALL/ANY/SOME), EXISTS, IN에서 써요. 바깥 컬럼을 참조하면 상관 서브쿼리(correlated)가 돼요. 한 문장에 SELECT는 50개까지예요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  WHERE c~carrid IN ( SELECT carrid FROM spfli\n                        WHERE cityfrom = 'FRANKFURT' )\n  INTO TABLE @DATA(gt_carr).",""],
 ["SQL 경로 식 (\\_assoc)","abenabap_sql_path.htm","sql",0,"CDS 연관(association)이나 CTE 연관을 \\_이름으로 따라가며 다른 엔티티의 필드를 읽어요. 컴파일할 때 조인으로 바뀌어요. [ ]에 카디널리티, 조인 종류, 필터 조건을 줄 수 있어요.","SELECT FROM demo_cds_assoc_scarr AS c\n  FIELDS c~carrid,\n         \\_spfli[ (*) WHERE cityfrom = 'FRANKFURT' ]-connid AS connid\n  INTO TABLE @DATA(lt_conn).",""],
 ["SQL 파라미터 전달 (CDS 입력 파라미터)","abenabap_sql_parameters.htm","sql",0,"입력 파라미터가 있는 CDS 엔티티를 FROM이나 경로 식에서 쓸 때 ( 이름 = 값, ... )으로 값을 넘겨요.","SELECT FROM demo_cds_param_view( p_date = @sy-datum, p_carr = 'LH' )\n  FIELDS *\n  INTO TABLE @DATA(lt_rows).",""]
 );
@@ -237,12 +237,17 @@ Object.assign(DETAIL, {
   chk: ["정규식 함수의 선택 파라미터(occurrence, case_sensitive, group 등) 전체 목록은 원문에서 확인해요."]
 },
 "COALESCE (SQL)": {
-  g: [["규칙", [
-    ["인수 개수", "2개 이상 255개 이하", "coalesce( a, b, c )"],
-    ["결과", "왼쪽부터 처음으로 NULL이 아닌 값. 모두 NULL이면 NULL", ""],
-    ["타입", "인수 타입이 서로 맞아야 하고, 결과는 값 범위가 가장 큰 타입", ""]
-  ]]],
-  n: ["ABAP SQL Engine은 SELECT 목록의 COALESCE만 처리해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["인수 개수", "2개 이상 255개 이하", "coalesce( a, b, c )"],
+      ["결과", "왼쪽부터 처음으로 NULL이 아닌 값. 모두 NULL이면 NULL", ""],
+      ["타입", "인수 타입이 서로 맞아야 하고, 결과는 값 범위가 가장 큰 타입", ""]
+    ]]
+  ],
+  n: [
+    "ABAP SQL Engine은 SELECT 목록의 COALESCE만 처리해요."
+  ]
 },
 "UUID( ) (SQL)": {
   g: [["규칙", [
@@ -379,97 +384,152 @@ Object.assign(DETAIL, {
   n: ["윈도 식은 SELECT 목록에서만 써요. 집계 식을 윈도 함수의 인수로 넣을 수 있어요(GROUP BY와 같이).", "DB가 지원해야 해요. [[CL_ABAP_DBFEATURES]]의 WINDOWING으로 확인해요."]
 },
 "ABAP SQL: 조건 (sql_cond)": {
-  src: ["abenabap_sql_stmt_logexp.htm", "abenabap_sql_expr_logexp.htm", "abenwhere_logexp_andornot.htm", "abenwhere_logexp_compare_types.htm"],
-  p: [
-    "관계식은 두 종류예요. '문장용' 관계식은 WHERE·HAVING·ON과 UPDATE·DELETE의 WHERE에 쓰고, 가장 많은 연산자(서브쿼리, IN range_tab, 동적 조건 포함)를 지원해요. 오른쪽에는 기본 피연산자, CAST, 내장 함수만 와요.",
-    "'식용' 관계식은 CTE 연관의 ON, 경로 식 필터, 복합 CASE의 WHEN, 계층 함수의 START WHERE 등에 써요. 비교, BETWEEN, LIKE, IS NULL, IS INITIAL만 되지만 오른쪽에도 괄호로 감싼 SQL 식을 쓸 수 있어요.",
-    "AND, OR, NOT은 일반 논리식과 같아요. 단 NOT을 바로 이어 두 번 쓸 수 없어요. AND로 묶은 두 식의 계산 순서는 정해져 있지 않아요.",
-    "NULL이 끼면 결과가 '알 수 없음'일 수 있어요: 알 수 없음 AND 거짓 = 거짓, 알 수 없음 OR 참 = 참, 그 밖의 조합은 알 수 없음, NOT 알 수 없음 = 알 수 없음. WHERE는 참인 줄만 골라요."
+  lvl: "기본", pre: [],
+  p: ["관계식은 두 종류예요. '문장용' 관계식은 WHERE·HAVING·ON과 UPDATE·DELETE의 WHERE에 쓰고, 가장 많은 연산자(서브쿼리, IN range_tab, 동적 조건 포함)를 지원해요. 오른쪽에는 기본 피연산자, CAST, 내장 함수만 와요.", "'식용' 관계식은 CTE 연관의 ON, 경로 식 필터, 복합 CASE의 WHEN, 계층 함수의 START WHERE 등에 써요. 비교, BETWEEN, LIKE, IS NULL, IS INITIAL만 되지만 오른쪽에도 괄호로 감싼 SQL 식을 쓸 수 있어요.", "AND, OR, NOT은 일반 논리식과 같아요. 단 NOT을 바로 이어 두 번 쓸 수 없어요. AND로 묶은 두 식의 계산 순서는 정해져 있지 않아요.", "NULL이 끼면 결과가 '알 수 없음'일 수 있어요: 알 수 없음 AND 거짓 = 거짓, 알 수 없음 OR 참 = 참, 그 밖의 조합은 알 수 없음, NOT 알 수 없음 = 알 수 없음. WHERE는 참인 줄만 골라요."],
+  g: [
+    ["문장용 관계식", [
+      ["a = | <> | < | > | <= | >= b", "비교 (EQ, NE, LT, GT, LE, GE도 돼요)", "SQL 조건: 비교 연산자, ALL / ANY / SOME"],
+      ["a op [ALL|ANY|SOME] ( SELECT ... )", "서브쿼리와 비교", ""],
+      ["a [NOT] BETWEEN b AND c", "범위", "SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS"],
+      ["a [NOT] LIKE p [ESCAPE e]", "패턴", "SQL 조건: LIKE ... ESCAPE"],
+      ["a IS [NOT] NULL / INITIAL", "NULL, 초깃값", ""],
+      ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있어요.", ""]
+    ], ["모양", "뜻", "자세히"]]
   ],
-  g: [["문장용 관계식", [
-    ["a = | <> | < | > | <= | >= b", "비교 (EQ, NE, LT, GT, LE, GE도 돼요)", "SQL 조건: 비교 연산자, ALL / ANY / SOME"],
-    ["a op [ALL|ANY|SOME] ( SELECT ... )", "서브쿼리와 비교", ""],
-    ["a [NOT] BETWEEN b AND c", "범위", "SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS"],
-    ["a [NOT] LIKE p [ESCAPE e]", "패턴", "SQL 조건: LIKE ... ESCAPE"],
-    ["a IS [NOT] NULL / INITIAL", "NULL, 초깃값", ""],
-    ["EXISTS ( SELECT ... )", "서브쿼리 결과가 있어요.", ""],
-    ["a [NOT] IN ( 값, ... ) / ( SELECT ... )", "목록·서브쿼리", "SQL 조건: IN (값 목록, 서브쿼리, 튜플)"],
-    ["( a, b ) IN ( ( 1, 2 ), ... )", "튜플", ""],
-    ["a [NOT] IN @range_tab", "범위 테이블", "SQL 조건: IN @range_tab (셀렉션 테이블)"],
-    ["(cond_syntax)", "동적 조건", "SQL 조건: 동적 조건 (cond_syntax)"]
-  ], ["모양", "뜻", "자세히"]]],
-  n: ["비교할 수 있는 타입 조합은 정해져 있어요(숫자끼리, 글자끼리, 같은 날짜 타입끼리 등). 맞지 않으면 7.40 SP08 엄격 모드부터 문법 오류예요. 결과는 DB마다 다를 수 있어요.", "NOT col > x 보다 col <= x 처럼 바로 쓰는 편이 읽기 쉬워요."],
-  chk: ["비교 가능 타입 표(x, y 표시)의 자세한 조건은 원문 표를 확인해요."]
+  n: [
+    "비교할 수 있는 타입 조합은 정해져 있어요(숫자끼리, 글자끼리, 같은 날짜 타입끼리 등). 맞지 않으면 7.40 SP08 엄격 모드부터 문법 오류예요. 결과는 DB마다 다를 수 있어요.",
+    "NOT col > x 보다 col <= x 처럼 바로 쓰는 편이 읽기 쉬워요.",
+    "나머지 옵션과 주의는 [[ABAP SQL: 조건 (sql_cond), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "비교 가능 타입 표(x, y 표시)의 자세한 조건은 원문 표를 확인해요."
+  ],
+  src: [
+    "abenabap_sql_stmt_logexp.htm",
+    "abenabap_sql_expr_logexp.htm",
+    "abenwhere_logexp_andornot.htm",
+    "abenwhere_logexp_compare_types.htm"
+  ]
 },
 "SQL 조건: 비교 연산자, ALL / ANY / SOME": {
-  src: ["abenwhere_logexp_all_any_some.htm"],
-  g: [["연산자", [
-    ["=, EQ / <>, NE", "같음 / 다름", "carrid = 'LH'"],
-    ["<, LT / >, GT", "작음 / 큼", ""],
-    ["<=, LE / >=, GE", "작거나 같음 / 크거나 같음", ""],
-    ["op ( SELECT ... ) (한 줄)", "스칼라 서브쿼리 결과와 비교. 여러 줄이면 잡을 수 없는 오류", "= ( SELECT MAX( ... ) ... )"],
-    ["op ALL ( SELECT ... )", "모든 줄과 비교해 참이어야 참. 결과가 없으면 참", "> ALL ( ... )"],
-    ["op ANY | SOME ( SELECT ... )", "하나라도 참이면 참. = ANY는 IN과 같아요", "= ANY ( ... )"]
-  ]]],
-  n: ["왼쪽: 집계·윈도 식을 뺀 SQL 식(HAVING에서는 집계 식도). 오른쪽: 기본 피연산자, 내장 함수, CAST(HAVING에서는 집계 식도). 오른쪽 컬럼은 data_source~col처럼 써요.", "ABAP 값(리터럴, 호스트 변수)은 왼쪽 타입으로 값을 잃지 않고 바뀔 수 있어야 해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["연산자", [
+      ["=, EQ / <>, NE", "같음 / 다름", "carrid = 'LH'"],
+      ["<, LT / >, GT", "작음 / 큼", ""],
+      ["<=, LE / >=, GE", "작거나 같음 / 크거나 같음", ""],
+      ["op ( SELECT ... ) (한 줄)", "스칼라 서브쿼리 결과와 비교. 여러 줄이면 잡을 수 없는 오류", "= ( SELECT MAX( ... ) ... )"],
+      ["op ALL ( SELECT ... )", "모든 줄과 비교해 참이어야 참. 결과가 없으면 참", "> ALL ( ... )"],
+      ["op ANY | SOME ( SELECT ... )", "하나라도 참이면 참. = ANY는 IN과 같아요", "= ANY ( ... )"]
+    ]]
+  ],
+  n: [
+    "왼쪽: 집계·윈도 식을 뺀 SQL 식(HAVING에서는 집계 식도). 오른쪽: 기본 피연산자, 내장 함수, CAST(HAVING에서는 집계 식도). 오른쪽 컬럼은 data_source~col처럼 써요.",
+    "ABAP 값(리터럴, 호스트 변수)은 왼쪽 타입으로 값을 잃지 않고 바뀔 수 있어야 해요."
+  ],
+  src: [
+    "abenwhere_logexp_all_any_some.htm"
+  ]
 },
 "SQL 조건: LIKE ... ESCAPE": {
-  g: [["규칙", [
-    ["%", "아무 글자열 (빈 것 포함)", "'L%'"],
-    ["_", "아무 한 글자", "'L_'"],
-    ["ESCAPE esc", "esc 뒤의 %, _, esc는 글자 그대로", "LIKE '100#%' ESCAPE '#'"],
-    ["왼쪽 타입", "CHAR, NUMC, CLNT, LANG, DATS, TIMS, ACCP, CUKY, UNIT, SSTRING", ""],
-    ["오른쪽", "리터럴이나 호스트 변수 (c, string). 왼쪽 길이의 2배, 최대 1333글자", ""]
-  ]]],
-  n: ["대소문자를 구분해요. 무시하려면 upper( col ) LIKE 'ABC%'처럼 써요.", "패턴의 뒤 공백은 무시돼요. 패턴이 %하나뿐이면 모든 줄(빈 값 포함)이 맞아요.", "ESCAPE 문자는 한 글자여야 해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["%", "아무 글자열 (빈 것 포함)", "'L%'"],
+      ["_", "아무 한 글자", "'L_'"],
+      ["ESCAPE esc", "esc 뒤의 %, _, esc는 글자 그대로", "LIKE '100#%' ESCAPE '#'"],
+      ["왼쪽 타입", "CHAR, NUMC, CLNT, LANG, DATS, TIMS, ACCP, CUKY, UNIT, SSTRING", ""],
+      ["오른쪽", "리터럴이나 호스트 변수 (c, string). 왼쪽 길이의 2배, 최대 1333글자", ""]
+    ]]
+  ],
+  n: [
+    "대소문자를 구분해요. 무시하려면 upper( col ) LIKE 'ABC%'처럼 써요.",
+    "패턴의 뒤 공백은 무시돼요. 패턴이 %하나뿐이면 모든 줄(빈 값 포함)이 맞아요.",
+    "ESCAPE 문자는 한 글자여야 해요."
+  ]
 },
 "SQL 조건: BETWEEN, IS NULL, IS INITIAL, EXISTS": {
-  src: ["abenwhere_logexp_null.htm", "abenwhere_logexp_initial.htm", "abenwhere_logexp_exists.htm"],
-  g: [["관계식", [
-    ["a [NOT] BETWEEN b AND c", "b <= a <= c (양 끝 포함). 오른쪽에 컬럼을 쓰려면 숫자 타입이어야 해요", "fldate BETWEEN @d1 AND @d2"],
-    ["a IS [NOT] NULL", "NULL 검사. STRING, RAWSTRING, GEOM_EWKB도 돼요", "p~connid IS NULL"],
-    ["a IS [NOT] INITIAL", "Dictionary 타입의 초깃값인지 (7.53, 동적 조건에서도 됨)", "deptime IS INITIAL"],
-    ["EXISTS ( SELECT ... )", "서브쿼리 결과가 한 줄 이상이면 참. SELECT 목록은 상관없어서 리터럴 하나를 써요", "EXISTS ( SELECT 'X' FROM ... )"]
-  ]]],
-  n: ["IS INITIAL과 IS NULL은 달라요. NULL은 값이 없는 것, INITIAL은 0이나 공백 같은 초깃값이에요.", "외부 조인 뒤 오른쪽 테이블이 없는 줄을 고를 때는 IS NULL을 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["관계식", [
+      ["a [NOT] BETWEEN b AND c", "b <= a <= c (양 끝 포함). 오른쪽에 컬럼을 쓰려면 숫자 타입이어야 해요", "fldate BETWEEN @d1 AND @d2"],
+      ["a IS [NOT] NULL", "NULL 검사. STRING, RAWSTRING, GEOM_EWKB도 돼요", "p~connid IS NULL"],
+      ["a IS [NOT] INITIAL", "Dictionary 타입의 초깃값인지 (7.53, 동적 조건에서도 됨)", "deptime IS INITIAL"],
+      ["EXISTS ( SELECT ... )", "서브쿼리 결과가 한 줄 이상이면 참. SELECT 목록은 상관없어서 리터럴 하나를 써요", "EXISTS ( SELECT 'X' FROM ... )"]
+    ]]
+  ],
+  n: [
+    "IS INITIAL과 IS NULL은 달라요. NULL은 값이 없는 것, INITIAL은 0이나 공백 같은 초깃값이에요.",
+    "외부 조인 뒤 오른쪽 테이블이 없는 줄을 고를 때는 IS NULL을 써요."
+  ],
+  src: [
+    "abenwhere_logexp_null.htm",
+    "abenwhere_logexp_initial.htm",
+    "abenwhere_logexp_exists.htm"
+  ]
 },
 "SQL 조건: IN (값 목록, 서브쿼리, 튜플)": {
-  src: ["abenwhere_logexp_operand_in.htm", "abenwhere_logexp_list_in.htm"],
-  g: [["모양", [
-    ["a [NOT] IN ( v1, v2, ... )", "값 목록(리터럴, 호스트 변수). 하나만 써도 돼요", "carrid IN ( 'LH', 'UA' )"],
-    ["a [NOT] IN ( SELECT ... )", "스칼라 서브쿼리 결과 중 하나", "carrid IN ( SELECT carrid FROM ... )"],
-    ["( a, b ) IN ( ( v1, v2 ), ( v3, v4 ) )", "튜플 목록 (7.54). 왼쪽 2개 이상, NOT은 아직 안 돼요", ""],
-    ["( a, b ) IN ( SELECT x, y ... )", "튜플과 서브쿼리", ""]
-  ]]],
-  n: ["괄호 안쪽에 공백을 넣어요.", "버퍼 테이블에서 값 목록 IN은 왼쪽이 컬럼, 오른쪽이 호스트 변수·식일 때만 버퍼를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["모양", [
+      ["a [NOT] IN ( v1, v2, ... )", "값 목록(리터럴, 호스트 변수). 하나만 써도 돼요", "carrid IN ( 'LH', 'UA' )"],
+      ["a [NOT] IN ( SELECT ... )", "스칼라 서브쿼리 결과 중 하나", "carrid IN ( SELECT carrid FROM ... )"],
+      ["( a, b ) IN ( ( v1, v2 ), ( v3, v4 ) )", "튜플 목록 (7.54). 왼쪽 2개 이상, NOT은 아직 안 돼요", ""],
+      ["( a, b ) IN ( SELECT x, y ... )", "튜플과 서브쿼리", ""]
+    ]]
+  ],
+  n: [
+    "괄호 안쪽에 공백을 넣어요.",
+    "버퍼 테이블에서 값 목록 IN은 왼쪽이 컬럼, 오른쪽이 호스트 변수·식일 때만 버퍼를 써요."
+  ],
+  src: [
+    "abenwhere_logexp_operand_in.htm",
+    "abenwhere_logexp_list_in.htm"
+  ]
 },
 "SQL 조건: IN @range_tab (셀렉션 테이블)": {
-  g: [["규칙", [
-    ["range_tab", "SIGN, OPTION, LOW, HIGH 줄 타입의 인터널 테이블 (셀렉션 테이블 포함)", "IN @so_carr"],
-    ["빈 테이블", "조건이 항상 참 (모든 줄)", ""],
-    ["OPTION CP, NP", "LIKE로 바뀌어요. * → %, + → _, 이스케이프 문자는 #", "CP 'L*' → LIKE 'L%'"],
-    ["NOT IN @range_tab", "범위 조건의 반대", ""]
-  ]]],
-  n: ["범위 테이블이 너무 크면 SQL 문장이 길어져 DB 한계를 넘을 수 있어요(런타임 오류). 아주 큰 값 목록은 FOR ALL ENTRIES나 FROM @itab 조인을 생각해요.", "범위 테이블이 비면 전체를 읽는다는 점을 꼭 기억해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["range_tab", "SIGN, OPTION, LOW, HIGH 줄 타입의 인터널 테이블 (셀렉션 테이블 포함)", "IN @so_carr"],
+      ["빈 테이블", "조건이 항상 참 (모든 줄)", ""],
+      ["OPTION CP, NP", "LIKE로 바뀌어요. * → %, + → _, 이스케이프 문자는 #", "CP 'L*' → LIKE 'L%'"],
+      ["NOT IN @range_tab", "범위 조건의 반대", ""]
+    ]]
+  ],
+  n: [
+    "범위 테이블이 너무 크면 SQL 문장이 길어져 DB 한계를 넘을 수 있어요(런타임 오류). 아주 큰 값 목록은 FOR ALL ENTRIES나 FROM @itab 조인을 생각해요.",
+    "범위 테이블이 비면 전체를 읽는다는 점을 꼭 기억해요."
+  ]
 },
 "SQL 조건: 동적 조건 (cond_syntax)": {
-  g: [["규칙", [
-    ["(cond_syntax)", "글자형 변수나 글자형 줄의 표준 테이블. 대소문자 구분 없어요.", "WHERE (lv_where)"],
-    ["빈 값", "참", ""],
-    ["조합", "다른 조건과 AND, OR, NOT으로 묶을 수 있어요", "WHERE carrid = 'LH' AND (lv_more)"],
-    ["오류", "CX_SY_DYNAMIC_OSQL_ERROR (SYNTAX, SEMANTICS)", ""]
-  ]]],
-  n: ["호스트 식 @( )은 동적 조건 안에서 쓸 수 없어요. 호스트 변수는 @이름으로 쓸 수 있어요.", "SELECT 반복 안에서 변수를 바꿔도 이미 시작된 쿼리에는 영향이 없어요(쿼리마다 한 번 계산).", "보안: 사용자 입력을 그대로 붙이면 SQL 주입 위험이 있어요. 값은 호스트 변수로 넘기거나 CL_ABAP_DYN_PRG, escape( ... format = cl_abap_format=>e_sql_lit )로 검사해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["(cond_syntax)", "글자형 변수나 글자형 줄의 표준 테이블. 대소문자 구분 없어요.", "WHERE (gv_where)"],
+      ["빈 값", "참", ""],
+      ["조합", "다른 조건과 AND, OR, NOT으로 묶을 수 있어요", "WHERE carrid = 'LH' AND (gv_more)"],
+      ["오류", "CX_SY_DYNAMIC_OSQL_ERROR (SYNTAX, SEMANTICS)", ""]
+    ]]
+  ],
+  n: [
+    "호스트 식 @( )은 동적 조건 안에서 쓸 수 없어요. 호스트 변수는 @이름으로 쓸 수 있어요.",
+    "SELECT 반복 안에서 변수를 바꿔도 이미 시작된 쿼리에는 영향이 없어요(쿼리마다 한 번 계산).",
+    "보안: 사용자 입력을 그대로 붙이면 SQL 주입 위험이 있어요. 값은 호스트 변수로 넘기거나 CL_ABAP_DYN_PRG, escape( ... format = cl_abap_format=>e_sql_lit )로 검사해요."
+  ]
 },
 "SQL 서브쿼리 (subquery_clauses)": {
+  lvl: "기본", pre: [],
   order: "SELECT 목록 FROM 소스 [WHERE] [GROUP BY] [HAVING] [ORDER BY ... [UP TO n ROWS [OFFSET o]]] [%_HINTS] (또는 FROM 소스 FIELDS 목록 ...)",
-  g: [["쓰는 곳", [
-    ["a op [ALL|ANY|SOME] ( SELECT ... )", "스칼라 서브쿼리와 비교", ""],
-    ["[NOT] EXISTS ( SELECT ... )", "결과가 있는지", ""],
-    ["a [NOT] IN ( SELECT ... )", "스칼라 서브쿼리 결과 중 하나", ""],
-    ["( a, b ) IN ( SELECT ... )", "튜플 서브쿼리", ""],
-    ["INSERT/MODIFY ... FROM ( SELECT ... )", "쓰기 원본 (조건이 아닌 곳)", "INSERT, MODIFY dbtab FROM ( SELECT ... )"]
-  ]]],
+  g: [
+    ["쓰는 곳", [
+      ["a op [ALL|ANY|SOME] ( SELECT ... )", "스칼라 서브쿼리와 비교", ""],
+      ["[NOT] EXISTS ( SELECT ... )", "결과가 있는지", ""],
+      ["a [NOT] IN ( SELECT ... )", "스칼라 서브쿼리 결과 중 하나", ""],
+      ["( a, b ) IN ( SELECT ... )", "튜플 서브쿼리", ""],
+      ["INSERT/MODIFY ... FROM ( SELECT ... )", "쓰기 원본 (조건이 아닌 곳)", "INSERT, MODIFY dbtab FROM ( SELECT ... )"]
+    ]]
+  ],
   n: [
     "서브쿼리의 FROM에 USING(클라이언트 바꾸기)을 쓸 수 없어요. 바깥 문장의 클라이언트 처리를 따라요.",
     "중첩 서브쿼리에서 컬럼 이름은 안쪽부터 찾아요. 안쪽에 같은 이름이 있으면 바깥 것을 가려요.",

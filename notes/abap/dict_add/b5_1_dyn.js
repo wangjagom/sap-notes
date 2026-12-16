@@ -25,13 +25,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "다이나프로 (Dynpro) 기본": {
-  src: ["abenabap_screens.htm", "abenabap_dynpro_elements.htm", "abenabap_dynpro_attributes.htm", "abenabap_dynpros_gui.htm", "abenabap_dynpros_abap_statements.htm", "abenabap_dynpros_dynpro_statements.htm", "abenabap_dynpro_processing_screens.htm"],
-  p: [
-    "SAP GUI의 사용자 대화는 모두 클래식 다이나프로를 바탕으로 해요. 일반 다이나프로는 Screen Painter로 만들고, 셀렉션 스크린과 리스트는 ABAP 문장에서 자동으로 만들어지는 특별한 다이나프로예요. 다이나프로는 함수 그룹, 모듈 풀, 실행 프로그램에 들어갈 수 있어요.",
-    "흐름 로직에는 데이터 선언이 없어요. PBO 블록에서 화면 준비용 대화 모듈을, PAI 블록에서 입력 처리용 대화 모듈을 [[dynpro: MODULE (흐름 로직에서 부르기)]]로 불러요. 대화 모듈 자체는 ABAP 프로그램 쪽 [[MODULE]] ... ENDMODULE로 정의해요.",
-    "화면마다 GUI 상태(메뉴 바, 표준 툴바, 애플리케이션 툴바, 기능 키)와 GUI 제목이 붙어요. 둘 다 Menu Painter(SE41)로 만들고 [[SET PF-STATUS]], [[SET TITLEBAR]]로 정해요. 지금 GUI 상태 이름은 sy-pfkey에 있어요. 모달 대화 상자 창에는 애플리케이션 툴바만 있어요.",
-    "화면은 트랜잭션 코드로 부르거나 [[CALL SCREEN]]으로 불러요. 이후 처리 순서는 [[화면 순서 (다음 화면과 화면 흐름)]]를 봐요."
-  ],
+  lvl: "기본", pre: ["MODULE", "SET PF-STATUS", "SET TITLEBAR"],
+  p: ["SAP GUI의 사용자 대화는 모두 클래식 다이나프로를 바탕으로 해요. 일반 다이나프로는 Screen Painter로 만들고, 셀렉션 스크린과 리스트는 ABAP 문장에서 자동으로 만들어지는 특별한 다이나프로예요. 다이나프로는 함수 그룹, 모듈 풀, 실행 프로그램에 들어갈 수 있어요.", "흐름 로직에는 데이터 선언이 없어요. PBO 블록에서 화면 준비용 대화 모듈을, PAI 블록에서 입력 처리용 대화 모듈을 [[dynpro: MODULE (흐름 로직에서 부르기)]]로 불러요. 대화 모듈 자체는 ABAP 프로그램 쪽 [[MODULE]] ... ENDMODULE로 정의해요.", "화면마다 GUI 상태(메뉴 바, 표준 툴바, 애플리케이션 툴바, 기능 키)와 GUI 제목이 붙어요. 둘 다 Menu Painter(SE41)로 만들고 [[SET PF-STATUS]], [[SET TITLEBAR]]로 정해요. 지금 GUI 상태 이름은 sy-pfkey에 있어요. 모달 대화 상자 창에는 애플리케이션 툴바만 있어요.", "화면은 트랜잭션 코드로 부르거나 [[CALL SCREEN]]으로 불러요. 이후 처리 순서는 [[화면 순서 (다음 화면과 화면 흐름)]]를 봐요."],
   g: [
     ["중요한 화면 속성", [
       ["Program / Dynpro number", "화면이 속한 프로그램과 프로그램 안에서 유일한 4자리 번호예요.", "셀렉션 스크린과 같은 번호 공간을 써요(기본 셀렉션 스크린이 있으면 1000 금지). 리스트는 따로예요."],
@@ -48,24 +43,26 @@ Object.assign(DETAIL, {
       ["CHAIN / ENDCHAIN", "필드 여러 개를 묶어 처리해요.", ""],
       ["LOOP WITH CONTROL / ENDLOOP", "테이블 컨트롤 줄마다 반복해요.", ""],
       ["CALL SUBSCREEN", "서브스크린을 넣어요.", ""]
-    ]],
-    ["화면용 ABAP 문장", [
-      ["CALL SCREEN / SET SCREEN / LEAVE [TO] SCREEN", "화면 순서를 부르고, 다음 화면을 정하고, 화면을 떠나요.", ""],
-      ["SET PF-STATUS / GET PF-STATUS / SET TITLEBAR", "GUI 상태와 제목을 정하거나 읽어요.", ""],
-      ["LOOP AT SCREEN / MODIFY SCREEN", "화면 요소 속성을 바꿔요.", ""],
-      ["SET CURSOR / GET CURSOR", "커서 위치를 정하거나 읽어요.", ""],
-      ["CONTROLS / REFRESH CONTROL / EXIT FROM STEP-LOOP", "테이블 컨트롤·탭스트립을 다뤄요.", ""],
-      ["SUPPRESS DIALOG / SET HOLD DATA", "화면 표시를 건너뛰거나 입력값 붙잡기를 켜고 꺼요.", ""]
     ]]
   ],
   n: [
     "SAP는 애플리케이션용 클래식 다이나프로를 옛 기술로 봐요. 새로 만드는 화면은 SAPUI5(Fiori)나 Web Dynpro를 써요. 그래도 기존 시스템과 교육에서는 여전히 많이 봐요.",
     "화면 표시 언어는 로그온 언어예요. SET LOCALE LANGUAGE로 바꾼 텍스트 환경 언어는 화면에 영향을 주지 않아요.",
-    "화면 로직과 업무 로직은 나눠서 짜요. 대화 모듈은 짧게 두고 실제 처리는 클래스 메서드로 빼는 것이 좋아요."
+    "화면 로직과 업무 로직은 나눠서 짜요. 대화 모듈은 짧게 두고 실제 처리는 클래스 메서드로 빼는 것이 좋아요.",
+    "나머지 옵션과 주의는 [[다이나프로 (Dynpro) 기본, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_screens.htm",
+    "abenabap_dynpro_elements.htm",
+    "abenabap_dynpro_attributes.htm",
+    "abenabap_dynpros_gui.htm",
+    "abenabap_dynpros_abap_statements.htm",
+    "abenabap_dynpros_dynpro_statements.htm",
+    "abenabap_dynpro_processing_screens.htm"
   ]
 },
 "화면 요소 (Screen Painter 레이아웃)": {
-  src: ["abendynpro_status_icons.htm"],
+  lvl: "기본", pre: [],
   g: [
     ["화면 요소", [
       ["텍스트 필드", "글자만 보여 줘요. 사용자도 프로그램도 바꿀 수 없어요.", ""],
@@ -73,12 +70,7 @@ Object.assign(DETAIL, {
       ["드롭다운 리스트 박스", "정해진 목록에서 하나를 골라요.", "드롭다운 리스트 박스 항목 참고"],
       ["체크박스", "선택하면 'X', 아니면 공백이에요. 기능 코드를 붙일 수 있어요.", "타입 c 길이 1"],
       ["라디오 버튼", "그룹 안에서 하나만 선택돼요. 기능 코드는 그룹 전체에 하나예요.", ""],
-      ["푸시 버튼", "누르면 PAI가 일어나고 기능 코드(20자까지)가 넘어가요.", ""],
-      ["그룹 상자 (Frame)", "요소들을 테두리로 묶어 보여 주기만 해요.", ""],
-      ["서브스크린 영역", "다른 화면을 넣을 자리예요.", "CALL SUBSCREEN"],
-      ["테이블 컨트롤 / 탭스트립 / 커스텀 컨트롤", "표, 탭 페이지, 프런트엔드 컨트롤을 넣는 자리예요.", ""],
-      ["상태 아이콘", "프로그램 상태를 아이콘으로 보여 줘요. 그래픽 Screen Painter에서만 만들 수 있어요.", "ICON_CREATE"],
-      ["OK 필드", "화면에 보이지 않는 20자 필드로, 기능 코드가 들어가요. 이름을 붙여야 쓸 수 있어요.", "ok_code"]
+      ["푸시 버튼", "누르면 PAI가 일어나고 기능 코드(20자까지)가 넘어가요.", ""]
     ], ["요소", "하는 일", "참고"]],
     ["상태 아이콘 만들기", [
       ["화면 필드 (상태 필드)", "Screen Painter에서 이름을 주고 만들어요. 보이는 길이가 아이콘 자리 크기, 실제 길이(defLg)는 아이콘 코드+글자+툴팁이 들어갈 만큼이어야 해요.", ""],
@@ -88,16 +80,16 @@ Object.assign(DETAIL, {
   ],
   n: [
     "요소 속성은 Screen Painter에서 정하고, 일부는 실행 중에 [[화면 속성 동적 변경 (SCREEN 구조)]]으로 바꿀 수 있어요.",
-    "푸시 버튼 글자를 실행 중에 바꾸려면 버튼에 출력 필드 속성을 켜고, 버튼과 같은 이름의 ABAP 변수에 글자를 넣어요. 아이콘 코드(@0W@ 같은 값, include ICON)를 글자에 넣으면 아이콘도 보여요."
+    "푸시 버튼 글자를 실행 중에 바꾸려면 버튼에 출력 필드 속성을 켜고, 버튼과 같은 이름의 ABAP 변수에 글자를 넣어요. 아이콘 코드(@0W@ 같은 값, include ICON)를 글자에 넣으면 아이콘도 보여요.",
+    "나머지 옵션과 주의는 [[화면 요소 (Screen Painter 레이아웃), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abendynpro_status_icons.htm"
   ]
 },
 "다이나프로 필드와 데이터 전달": {
-  p: [
-    "다이나프로 필드는 Layout Editor에서 화면 요소를 정의할 때 생겨요. 타입과 길이는 요소 속성(defLg, Format)으로 정해지고, DDIC 내장 타입(CLNT, FLTP 제외)이나 ABAP 프로그램의 전역 필드를 참조해요. 프로그램이나 DDIC에서 필드를 가져오면 이름·타입·길이가 자동으로 맞춰져요. 열거형 타입은 쓸 수 없어요.",
-    "PBO: 모든 PBO 모듈이 끝난 뒤, 화면을 보내기 직전에 전역 변수 값이 같은 이름의 화면 필드로 옮겨져요. 테이블 컨트롤(스텝 루프) 필드는 흐름 로직 LOOP의 한 바퀴가 끝날 때마다 옮겨져요.",
-    "PAI: 자동 입력 검사 뒤, 첫 PAI 모듈 전에 FIELD 문장에 나오지 않은 화면 필드가 모두 옮겨져요. 테이블 컨트롤 필드는 LOOP 각 바퀴의 처음에, FIELD에 나온 필드는 그 FIELD 문장이 실행될 때 옮겨져요. 자세한 규칙은 [[dynpro: FIELD]]를 봐요.",
-    "화면도 프로그램의 시스템 필드를 알지만, 흐름 로직에서는 syst-이름 모양으로만 써요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["다이나프로 필드는 Layout Editor에서 화면 요소를 정의할 때 생겨요. 타입과 길이는 요소 속성(defLg, Format)으로 정해지고, DDIC 내장 타입(CLNT, FLTP 제외)이나 ABAP 프로그램의 전역 필드를 참조해요. 프로그램이나 DDIC에서 필드를 가져오면 이름·타입·길이가 자동으로 맞춰져요. 열거형 타입은 쓸 수 없어요.", "PBO: 모든 PBO 모듈이 끝난 뒤, 화면을 보내기 직전에 전역 변수 값이 같은 이름의 화면 필드로 옮겨져요. 테이블 컨트롤(스텝 루프) 필드는 흐름 로직 LOOP의 한 바퀴가 끝날 때마다 옮겨져요.", "PAI: 자동 입력 검사 뒤, 첫 PAI 모듈 전에 FIELD 문장에 나오지 않은 화면 필드가 모두 옮겨져요. 테이블 컨트롤 필드는 LOOP 각 바퀴의 처음에, FIELD에 나온 필드는 그 FIELD 문장이 실행될 때 옮겨져요. 자세한 규칙은 [[dynpro: FIELD]]를 봐요.", "화면도 프로그램의 시스템 필드를 알지만, 흐름 로직에서는 syst-이름 모양으로만 써요."],
   g: [
     ["화면 필드를 만들 때", [
       ["프로그램 필드에서 가져오기", "한 프로그램에서만 쓰는 필드예요. ABAP에서 먼저 선언하고 활성화한 뒤 Screen Painter로 가져와요.", "DATA gv_carrid TYPE s_carr_id."],
@@ -124,11 +116,8 @@ Object.assign(DETAIL, {
   ]
 },
 "기능 코드와 OK_CODE (사용자 동작)": {
-  p: [
-    "입력 칸을 채우는 것만으로는 PAI가 일어나지 않아요. PAI는 기능 코드와 연결된 동작에서 일어나요: 화면의 푸시 버튼, 기능 코드가 붙은 체크박스·라디오 버튼, 메뉴·툴바·기능 키, 드롭다운에서 값 고르기. Resizing 속성이 켜진 테이블 컨트롤·서브스크린·커스텀 컨트롤이 있는 화면은 창 크기를 바꿔도 PAI가 일어나요.",
-    "기능 코드(20자까지)가 비어 있지 않으면 PAI마다 sy-ucomm과 OK 필드에 들어가요. 빈 기능 코드는 어디에도 들어가지 않아요. OK 필드는 PBO 때 같은 이름 ABAP 변수의 값으로 채워지므로, PAI에서 값을 읽은 뒤 CLEAR해 두는 것이 관례예요.",
-    "GUI 상태 종류는 대화 상태(Dialog status), 대화 상자(Dialog box), 컨텍스트 메뉴 세 가지예요. 메뉴·툴바·기능 키의 기능 코드는 Menu Painter에서, 화면 버튼의 기능 코드는 Screen Painter의 요소 속성에서 정해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["입력 칸을 채우는 것만으로는 PAI가 일어나지 않아요. PAI는 기능 코드와 연결된 동작에서 일어나요: 화면의 푸시 버튼, 기능 코드가 붙은 체크박스·라디오 버튼, 메뉴·툴바·기능 키, 드롭다운에서 값 고르기. Resizing 속성이 켜진 테이블 컨트롤·서브스크린·커스텀 컨트롤이 있는 화면은 창 크기를 바꿔도 PAI가 일어나요.", "기능 코드(20자까지)가 비어 있지 않으면 PAI마다 sy-ucomm과 OK 필드에 들어가요. 빈 기능 코드는 어디에도 들어가지 않아요. OK 필드는 PBO 때 같은 이름 ABAP 변수의 값으로 채워지므로, PAI에서 값을 읽은 뒤 CLEAR해 두는 것이 관례예요.", "GUI 상태 종류는 대화 상태(Dialog status), 대화 상자(Dialog box), 컨텍스트 메뉴 세 가지예요. 메뉴·툴바·기능 키의 기능 코드는 Menu Painter에서, 화면 버튼의 기능 코드는 Screen Painter의 요소 속성에서 정해요."],
   g: [
     ["PAI를 일으키는 요소", [
       ["푸시 버튼", "항상 PAI를 일으켜요. 기능 코드가 비어 있어도요.", ""],
@@ -153,13 +142,9 @@ Object.assign(DETAIL, {
   ]
 },
 "화면 순서 (다음 화면과 화면 흐름)": {
+  lvl: "기본", pre: ["SET PF-STATUS", "SET SCREEN", "LEAVE SCREEN"],
   order: "CALL SCREEN(또는 트랜잭션) → PBO → 화면 표시 → 사용자 동작 → PAI → 다음 화면의 PBO … → 다음 화면 0 → 부른 곳으로",
-  p: [
-    "PAI 처리와 다음 화면의 PBO 처리가 합쳐져 하나의 대화 단계(dialog step)가 돼요. 그동안 지금 화면은 보이지만 입력할 수 없어요.",
-    "화면마다 항상 '다음 화면'이 있어요. 처음에는 Screen Painter의 Next dynpro 속성 값이고, [[SET SCREEN]]이나 [[LEAVE SCREEN]](LEAVE TO SCREEN)으로 그 실행 동안만 바꿀 수 있어요. 고정 속성 값은 바뀌지 않아요. 기본값은 화면 자기 번호라서, 바꾸지 않으면 같은 화면이 계속 다시 떠요.",
-    "다음 화면 번호가 0이면 화면 순서가 끝나요. 그래서 0번 화면은 만들 수 없어요. 트랜잭션으로 시작한 순서면 프로그램이 끝나고, [[CALL SCREEN]]으로 시작했으면 CALL SCREEN 다음 문장부터 계속해요.",
-    "CALL SCREEN은 지금 화면 순서 위에 새 순서를 쌓아요(스택). 트랜잭션으로 시작한 순서 위에 50개까지 쌓을 수 있지만, 도움말·오류 대화 상자도 내부적으로 화면 순서를 쓰니 40개를 넘기지 않아요. 지금 화면 번호는 sy-dynnr에 있어요."
-  ],
+  p: ["PAI 처리와 다음 화면의 PBO 처리가 합쳐져 하나의 대화 단계(dialog step)가 돼요. 그동안 지금 화면은 보이지만 입력할 수 없어요.", "화면마다 항상 '다음 화면'이 있어요. 처음에는 Screen Painter의 Next dynpro 속성 값이고, [[SET SCREEN]]이나 [[LEAVE SCREEN]](LEAVE TO SCREEN)으로 그 실행 동안만 바꿀 수 있어요. 고정 속성 값은 바뀌지 않아요. 기본값은 화면 자기 번호라서, 바꾸지 않으면 같은 화면이 계속 다시 떠요.", "다음 화면 번호가 0이면 화면 순서가 끝나요. 그래서 0번 화면은 만들 수 없어요. 트랜잭션으로 시작한 순서면 프로그램이 끝나고, [[CALL SCREEN]]으로 시작했으면 CALL SCREEN 다음 문장부터 계속해요.", "CALL SCREEN은 지금 화면 순서 위에 새 순서를 쌓아요(스택). 트랜잭션으로 시작한 순서 위에 50개까지 쌓을 수 있지만, 도움말·오류 대화 상자도 내부적으로 화면 순서를 쓰니 40개를 넘기지 않아요. 지금 화면 번호는 sy-dynnr에 있어요."],
   g: [
     ["화면 순서 다루기", [
       ["SET SCREEN n.", "다음 화면만 바꿔요. 지금 처리는 계속해요.", "SET SCREEN 200."],
@@ -204,12 +189,8 @@ Object.assign(DETAIL, {
   ]
 },
 "dynpro: MODULE (흐름 로직에서 부르기)": {
-  src: ["abenabap_dynpro_call_dialog_mod.htm"],
-  p: [
-    "PBO에서는 OUTPUT으로 정의한 모듈을, PAI·POH·POV에서는 INPUT(또는 아무것도 안 붙인) 모듈을 불러요. 같은 이름으로 OUTPUT과 INPUT 모듈을 둘 다 만들 수는 있지만 권하지 않아요. 부를 모듈이 없으면 잡을 수 없는 예외가 나요.",
-    "MODULE은 PBO·PAI에서만 단독 문장으로 쓰고, POH·POV에서는 [[dynpro: FIELD]]의 추가 옵션으로만 써요.",
-    "한 모듈을 여러 화면에서 불러 공통 처리를 한 번만 짤 수 있어요. 화면마다 다르게 하려면 모듈 안에서 sy-dynnr을 봐요."
-  ],
+  lvl: "기본", pre: ["MODULE"],
+  p: ["PBO에서는 OUTPUT으로 정의한 모듈을, PAI·POH·POV에서는 INPUT(또는 아무것도 안 붙인) 모듈을 불러요. 같은 이름으로 OUTPUT과 INPUT 모듈을 둘 다 만들 수는 있지만 권하지 않아요. 부를 모듈이 없으면 잡을 수 없는 예외가 나요.", "MODULE은 PBO·PAI에서만 단독 문장으로 쓰고, POH·POV에서는 [[dynpro: FIELD]]의 추가 옵션으로만 써요.", "한 모듈을 여러 화면에서 불러 공통 처리를 한 번만 짤 수 있어요. 화면마다 다르게 하려면 모듈 안에서 sy-dynnr을 봐요."],
   g: [
     ["추가 옵션 (PAI)", [
       ["AT EXIT-COMMAND", "기능 유형 E인 기능이나 명령 필드에 E로 시작하는 입력을 했을 때만, 자동 입력 검사 전에 위치와 상관없이 불러요. OK 필드만 전달돼요. 여러 개면 첫 번째만 실행돼요.", "MODULE exit_0100 AT EXIT-COMMAND."],
@@ -223,15 +204,14 @@ Object.assign(DETAIL, {
     "AT EXIT-COMMAND 모듈에서 화면 처리를 끝내지 않으면(LEAVE TO SCREEN 0 등) 그 뒤에 보통 PAI 처리(자동 검사 포함)가 그대로 이어져요.",
     "AT EXIT-COMMAND는 서브스크린 흐름 로직에서는 쓸 수 없어요. 유형 E 기능은 메인 화면에서만 처리해요.",
     "흐름 로직의 MODULE(호출)과 ABAP 프로그램의 [[MODULE]] ... ENDMODULE(정의)은 이름만 같은 다른 문장이에요."
+  ],
+  src: [
+    "abenabap_dynpro_call_dialog_mod.htm"
   ]
 },
 "dynpro: FIELD": {
-  src: ["abendynp_field_data_transport.htm", "dynpfield_module.htm", "abendynp_field_messages.htm", "abendynp_field_help.htm"],
-  p: [
-    "기본으로 PAI가 시작될 때 모든 화면 필드가 ABAP 프로그램으로 옮겨져요. FIELD를 쓰면 그 필드는 해당 FIELD 문장이 실행될 때 옮겨져요. 한 필드가 FIELD 여러 개에 나오면 첫 FIELD에서 옮겨져요. PBO 블록의 FIELD는 무시돼요.",
-    "FIELD 다음에 MODULE을 붙이면 그 필드를 검사하는 모듈이 돼요. 모듈에서 경고(W)나 오류(E) 메시지를 내면 PBO 없이 화면이 다시 뜨고 그 필드만 입력할 수 있어요. 사용자가 고치면 그 필드가 처음 나온 FIELD(또는 CHAIN)부터 다시 처리하고, 그 앞 문장은 다시 실행하지 않아요.",
-    "POH·POV에서는 FIELD ... MODULE로 직접 만든 F1·F4 모듈을, POH에서는 FIELD ... WITH hlp로 Data Element 보충 문서를 보여 줘요. 이때는 값이 자동 전달되지 않아요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["기본으로 PAI가 시작될 때 모든 화면 필드가 ABAP 프로그램으로 옮겨져요. FIELD를 쓰면 그 필드는 해당 FIELD 문장이 실행될 때 옮겨져요. 한 필드가 FIELD 여러 개에 나오면 첫 FIELD에서 옮겨져요. PBO 블록의 FIELD는 무시돼요.", "FIELD 다음에 MODULE을 붙이면 그 필드를 검사하는 모듈이 돼요. 모듈에서 경고(W)나 오류(E) 메시지를 내면 PBO 없이 화면이 다시 뜨고 그 필드만 입력할 수 있어요. 사용자가 고치면 그 필드가 처음 나온 FIELD(또는 CHAIN)부터 다시 처리하고, 그 앞 문장은 다시 실행하지 않아요.", "POH·POV에서는 FIELD ... MODULE로 직접 만든 F1·F4 모듈을, POH에서는 FIELD ... WITH hlp로 Data Element 보충 문서를 보여 줘요. 이때는 값이 자동 전달되지 않아요."],
   g: [
     ["조건 (FIELD f MODULE mod ...)", [
       ["(조건 없음)", "FIELD의 데이터 전달 바로 뒤에 불러요.", "FIELD gv_a MODULE chk_a."],
@@ -256,6 +236,12 @@ Object.assign(DETAIL, {
     "FIELD ... MODULE은 SCREEN-ACTIVE가 0인(숨긴) 필드라도 항상 실행돼요. 숨긴 필드에서 모듈을 막으려면 FIELD와 MODULE을 따로 써요.",
     "어떤 FIELD·CHAIN과도 묶이지 않은 모듈에서 오류 메시지를 내면 입력 가능한 필드가 하나도 없는 화면이 돼요. 이때 빠져나가려면 AT EXIT-COMMAND 모듈 같은 길이 꼭 있어야 해요.",
     "FIELD에는 옛 값 검사용 추가 옵션 VALUES와 SELECT도 있어요. 쓰지 말고 DDIC 검사나 모듈 검사를 써요."
+  ],
+  src: [
+    "abendynp_field_data_transport.htm",
+    "dynpfield_module.htm",
+    "abendynp_field_messages.htm",
+    "abendynp_field_help.htm"
   ]
 },
 "dynpro: CHAIN ... ENDCHAIN": {
@@ -452,12 +438,9 @@ Object.assign(DETAIL, {
   chk: ["리스트용 콜백 서브루틴 이름 ON_CTMENU_REQUEST는 원문 표 뒷부분을 줄여 읽어 확인이 필요해요."]
 },
 "화면 입력 검사 (자동 검사, 모듈 검사)": {
-  src: ["abenabap_dynpros_checks_auto.htm", "abenabap_dynpros_checks_mod.htm"],
+  lvl: "기본", pre: ["dynpro: FIELD"],
   order: "AT EXIT-COMMAND 모듈 → 필수 입력 → 입력 형식 → DDIC 검사(Check Table, 고정값) → 화면 필드 전달 → PAI 모듈(FIELD·CHAIN 검사)",
-  p: [
-    "자동 검사는 데이터 전달과 흐름 로직 처리보다 먼저 돌아요. 오류가 있으면 상태 표시줄에 메시지가 나오고 해당 필드가 입력 가능한 채로 남아요. 오류가 없어질 때까지 실제 PAI는 시작되지 않아요.",
-    "모듈 검사는 [[dynpro: FIELD]]와 [[dynpro: CHAIN ... ENDCHAIN]]에 묶인 모듈에서 MESSAGE로 경고·오류를 내서 해요. 오류(E)면 사용자가 고칠 때까지 계속 막고, 경고(W)면 그대로 Enter로 넘어갈 수 있어요."
-  ],
+  p: ["자동 검사는 데이터 전달과 흐름 로직 처리보다 먼저 돌아요. 오류가 있으면 상태 표시줄에 메시지가 나오고 해당 필드가 입력 가능한 채로 남아요. 오류가 없어질 때까지 실제 PAI는 시작되지 않아요.", "모듈 검사는 [[dynpro: FIELD]]와 [[dynpro: CHAIN ... ENDCHAIN]]에 묶인 모듈에서 MESSAGE로 경고·오류를 내서 해요. 오류(E)면 사용자가 고칠 때까지 계속 막고, 경고(W)면 그대로 Enter로 넘어갈 수 있어요."],
   g: [
     ["자동 검사 순서", [
       ["① 필수 입력", "Screen Painter에서 필수로 정한 필드가 비어 있으면 막아요.", ""],
@@ -475,6 +458,10 @@ Object.assign(DETAIL, {
     "자동 검사 전에 화면을 빠져나가려면 기능 유형 E 기능과 MODULE ... AT EXIT-COMMAND를 써요.",
     "입력 도움말(F4) 목록과 Check Table 검사는 같은 것이 아니에요. F4 목록이 Check Table 값의 일부가 되게 맞춰 둬요.",
     "정보 메시지(I)는 필드를 입력 가능하게 만들지 않지만, 체인 필드 값은 화면에 다시 보여요."
+  ],
+  src: [
+    "abenabap_dynpros_checks_auto.htm",
+    "abenabap_dynpros_checks_mod.htm"
   ]
 },
 "F1 필드 도움말·F4 입력 도움말 (화면)": {

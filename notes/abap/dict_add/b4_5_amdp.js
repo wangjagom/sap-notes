@@ -34,7 +34,7 @@ Object.assign(DETAIL, {
   ]
 },
 "METHOD ... BY DATABASE PROCEDURE / FUNCTION": {
-  src: ["abenamdp_hdb_sqlscript.htm", "abenamdp_hdb_sqlscript_mapping.htm", "abenamdp_hdb_graph.htm"],
+  lvl: "기본", pre: [],
   order: "METHOD meth BY DATABASE PROCEDURE|FUNCTION|GRAPH WORKSPACE FOR db LANGUAGE db_lang [OPTIONS ...] [USING ...] [USING SCHEMA s OBJECTS ...].",
   g: [
     ["옵션", [
@@ -43,11 +43,7 @@ Object.assign(DETAIL, {
       ["BY DATABASE GRAPH WORKSPACE", "그래프 워크스페이스 (FOR DDL OBJECT 메서드)", ""],
       ["FOR HDB", "SAP HANA. 클래스에 IF_AMDP_MARKER_HDB 필요", ""],
       ["LANGUAGE SQLSCRIPT | SQL | GRAPH", "SQLScript / DDL / GraphScript", ""],
-      ["OPTIONS READ-ONLY", "읽기만. 함수와 L 프로시저는 꼭 필요", ""],
-      ["OPTIONS DETERMINISTIC", "스칼라 함수: 같은 입력이면 결과를 쿼리 동안 재사용", ""],
-      ["OPTIONS SUPPRESS SYNTAX ERRORS", "SAP 내부용", ""],
-      ["USING 객체, ...", "본문에서 쓰는 ABAP 관리 객체(DB 테이블, DDIC View, CDS 엔티티, 다른 AMDP 메서드) 모두", "USING scarr spfli"],
-      ["USING SCHEMA s OBJECTS ...", "논리 스키마와 그 안에서 쓰는 객체", ""]
+      ["OPTIONS READ-ONLY", "읽기만. 함수와 L 프로시저는 꼭 필요", ""]
     ]],
     ["ABAP 타입 → HANA 타입 (일부)", [
       ["i / int8 / b, s", "INTEGER / BIGINT / SMALLINT", ""],
@@ -55,15 +51,19 @@ Object.assign(DETAIL, {
       ["f", "DOUBLE", ""],
       ["c( len ), n( len )", "NVARCHAR( len )", "n은 계산 전에 숫자로 CAST"],
       ["string / xstring", "NCLOB / BLOB", ""],
-      ["decfloat16/34", "VARBINARY( 8/16 ) (계산 불가)", ""],
-      ["d, t", "NVARCHAR( 8 ), NVARCHAR( 6 )", "계산 전에 to_dats, to_tims로 바꿔요"]
+      ["decfloat16/34", "VARBINARY( 8/16 ) (계산 불가)", ""]
     ], ["ABAP", "HANA", "비고"]]
   ],
   n: [
     "본문 제한: 비어 있으면 안 돼요. DDL(CREATE, DROP ...), TRUNCATE TABLE, LOCK TABLE, 로컬 임시 객체, COMMIT·ROLLBACK을 쓸 수 없어요. 트랜잭션은 ABAP 쪽에서 처리해요.",
     "테이블 버퍼링이 켜진 테이블에 쓰기를 하면 안 돼요. SQLScript 쓰기는 버퍼 동기화에 잡히지 않아요.",
     "SQLScript 본문은 DB에 CLASS=>METH 이름의 프로시저로 저장돼요. 정적 접근이면 Dictionary 필드 순서를 지켜 줘요.",
-    "AMDP 메서드에는 암묵적 개선(enhancement) 지점이 없어요."
+    "나머지 옵션과 주의는 [[METHOD ... BY DATABASE PROCEDURE / FUNCTION, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenamdp_hdb_sqlscript.htm",
+    "abenamdp_hdb_sqlscript_mapping.htm",
+    "abenamdp_hdb_graph.htm"
   ]
 },
 "AMDP 프로시저 구현 (procedure)": {

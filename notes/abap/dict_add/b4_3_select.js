@@ -1,11 +1,11 @@
 // ===== 원본 전체 묶음 4: DB 접근(ABAP SQL)·파일 (3) 읽기: SELECT 절, 집합 연산, FROM, 계층, CTE, INTO =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["SELECT 절 구성 (mainquery_clauses)","abapselect_mainquery.htm","sql",0,"단독 SELECT 문장의 메인 쿼리에 쓰는 절과 옵션 전체예요. SINGLE, FROM, FIELDS(또는 SELECT 목록), FOR ALL ENTRIES, WHERE, GROUP BY, HAVING, ORDER BY, INTO, ABAP 옵션 순서로 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, SUM( seatsocc ) AS occ\n  WHERE fldate >= @sy-datum\n  GROUP BY carrid, connid\n  HAVING SUM( seatsocc ) > 100\n  ORDER BY occ DESCENDING\n  INTO TABLE @DATA(lt_sum)\n  UP TO 10 ROWS.",""],
-["ENDSELECT (SELECT 반복)","abapendselect.htm","sql",0,"INTO TABLE 없이 여러 줄을 읽는 SELECT는 반복(SELECT 루프)이 되고 ENDSELECT로 닫아요. 줄마다(또는 PACKAGE SIZE 묶음마다) 한 번씩 반복 본문이 실행돼요.","SELECT carrid, connid, fldate\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(ls_flight).\n  \" 줄마다 실행 (sy-dbcnt = 지금까지 읽은 줄 수)\nENDSELECT.\nIF sy-subrc <> 0.\n  \" 한 줄도 없었어요\nENDIF.",""],
+["SELECT 절 구성 (mainquery_clauses)","abapselect_mainquery.htm","sql",0,"단독 SELECT 문장의 메인 쿼리에 쓰는 절과 옵션 전체예요. SINGLE, FROM, FIELDS(또는 SELECT 목록), FOR ALL ENTRIES, WHERE, GROUP BY, HAVING, ORDER BY, INTO, ABAP 옵션 순서로 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, SUM( seatsocc ) AS occ\n  WHERE fldate >= @sy-datum\n  GROUP BY carrid, connid\n  HAVING SUM( seatsocc ) > 100\n  ORDER BY occ DESCENDING\n  INTO TABLE @DATA(gt_sum)\n  UP TO 10 ROWS.",""],
+["ENDSELECT (SELECT 반복)","abapendselect.htm","sql",0,"INTO TABLE 없이 여러 줄을 읽는 SELECT는 반복(SELECT 루프)이 되고 ENDSELECT로 닫아요. 줄마다(또는 PACKAGE SIZE 묶음마다) 한 번씩 반복 본문이 실행돼요.","SELECT carrid, connid, fldate\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(gs_flight).\n  \" 줄마다 실행 (sy-dbcnt = 지금까지 읽은 줄 수)\nENDSELECT.\nIF sy-subrc <> 0.\n  \" 한 줄도 없었어요\nENDIF.",""],
 ["UNION, INTERSECT, EXCEPT","abapunion.htm","sql",0,"여러 쿼리의 결과를 집합처럼 합쳐요. UNION은 합집합, INTERSECT는 교집합, EXCEPT는 차집합이에요. 기본은 중복을 없애고(DISTINCT), UNION ALL은 중복도 남겨요.","SELECT FROM spfli FIELDS carrid, cityfrom AS city\n  WHERE carrid = 'LH'\nUNION\nSELECT FROM spfli FIELDS carrid, cityto AS city\n  WHERE carrid = 'LH'\nORDER BY city\nINTO TABLE @DATA(lt_cities).",""],
 ["SELECT, FROM (데이터 소스)","abapfrom_clause.htm","sql",0,"어디서 읽을지 정해요. DB 테이블, View, CDS 엔티티, 인터널 테이블(@itab) 등을 하나 쓰거나 JOIN으로 묶어요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  INTO TABLE @DATA(gt_carr).\n\nDATA(gv_tab) = `SPFLI`.\nSELECT FROM (gv_tab)\n  FIELDS carrid, connid\n  INTO TABLE @DATA(gt_any).",""],
-["SELECT, FROM @itab","abapselect_itab.htm","sql",0,"인터널 테이블을 DB 테이블처럼 SELECT의 데이터 소스로 써요. 별칭(AS)이 꼭 필요해요. ABAP SQL Engine이 처리할 수 있으면 메모리에서, 아니면 DB 임시 테이블로 옮겨서 처리해요.","SELECT FROM @lt_spfli AS s\n  INNER JOIN scarr AS c ON c~carrid = s~carrid\n  FIELDS s~carrid, s~connid, c~carrname\n  INTO TABLE @DATA(lt_join).",""],
+["SELECT, FROM @itab","abapselect_itab.htm","sql",0,"인터널 테이블을 DB 테이블처럼 SELECT의 데이터 소스로 써요. 별칭(AS)이 꼭 필요해요. ABAP SQL Engine이 처리할 수 있으면 메모리에서, 아니면 DB 임시 테이블로 옮겨서 처리해요.","SELECT FROM @gt_spfli AS s\n  INNER JOIN scarr AS c ON c~carrid = s~carrid\n  FIELDS s~carrid, s~connid, c~carrname\n  INTO TABLE @DATA(gt_join).",""],
 ["SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)","abapselect_clause.htm","sql",0,"결과의 컬럼을 정해요. *는 모든 컬럼, 소스~*는 그 소스의 모든 컬럼이에요. 아니면 SQL 식을 쉼표로 나열하고 AS로 별칭을 붙여요.","SELECT DISTINCT carrid, cityfrom\n  FROM spfli\n  INTO TABLE @DATA(gt_a).\n\nSELECT FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  FIELDS f~*, c~carrname AS name\n  INTO TABLE @DATA(gt_b).",""],
 ["SQL 계층 (CDS 계층, HIERARCHY 생성기)","abenselect_hierarchy.htm","sql",0,"부모-자식 관계(계층 연관)로 만든 계층 데이터를 FROM에서 읽어요. CDS 계층, HIERARCHY( ... ) 생성기, CTE 계층 세 가지가 있고, 결과에 HIERARCHY_LEVEL 같은 계층 컬럼이 붙어요.","SELECT FROM HIERARCHY(\n         SOURCE demo_cds_parent_child\n         CHILD TO PARENT ASSOCIATION _parent\n         START WHERE parent IS INITIAL\n         SIBLINGS ORDER BY id )\n  FIELDS id, parent, hierarchy_level, hierarchy_rank\n  INTO TABLE @DATA(lt_tree).",""],
 ["SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)","abenselect_hierarchy_navigators.htm","sql",0,"SQL 계층에서 시작 노드의 자손, 조상, 형제를 고르거나(노드 탐색기), 자손·조상 값을 집계해요(집계 탐색기). FROM 절에 데이터 소스로 써요.","SELECT FROM HIERARCHY_DESCENDANTS(\n         SOURCE demo_cds_simple_tree( p_id = 1 )\n         START WHERE id = 2\n         DISTANCE FROM 1 TO 2 )\n  FIELDS id, parent, hierarchy_distance\n  INTO TABLE @DATA(lt_desc).",""],
@@ -19,13 +19,9 @@ D.push(
 
 Object.assign(DETAIL, {
 "SELECT 절 구성 (mainquery_clauses)": {
-  src: ["abenselect_clauses.htm", "abenabap_sql_reading.htm"],
+  lvl: "기본", pre: [],
   order: "SELECT [SINGLE [FOR UPDATE]] { 목록 FROM 소스 | FROM 소스 FIELDS 목록 } [[FOR ALL ENTRIES IN @itab] WHERE 조건] [GROUP BY ...] [HAVING ...] [ORDER BY ...] [%_HINTS ...] [UNION|INTERSECT|EXCEPT ...] INTO|APPENDING 대상 [UP TO n ROWS] [OFFSET o] [abap_options]",
-  p: [
-    "SINGLE을 안 쓰고 SELECT 목록이 집계 식만으로 되어 있지 않으면 결과는 여러 줄이에요. ORDER BY가 없으면 줄 순서는 정해져 있지 않고, 실행할 때마다 달라질 수 있어요.",
-    "여러 줄 결과를 인터널 테이블이 아닌 대상에 넣으면 [[ENDSELECT (SELECT 반복)]]으로 닫는 반복이 돼요.",
-    "FROM 절을 SELECT 목록보다 먼저 쓰면(FROM ... FIELDS ...) 코드 완성(Ctrl+Space)이 컬럼 이름을 알려 줄 수 있어서 편해요."
-  ],
+  p: ["SINGLE을 안 쓰고 SELECT 목록이 집계 식만으로 되어 있지 않으면 결과는 여러 줄이에요. ORDER BY가 없으면 줄 순서는 정해져 있지 않고, 실행할 때마다 달라질 수 있어요.", "여러 줄 결과를 인터널 테이블이 아닌 대상에 넣으면 [[ENDSELECT (SELECT 반복)]]으로 닫는 반복이 돼요.", "FROM 절을 SELECT 목록보다 먼저 쓰면(FROM ... FIELDS ...) 코드 완성(Ctrl+Space)이 컬럼 이름을 알려 줄 수 있어서 편해요."],
   g: [
     ["절 (자세한 항목)", [
       ["SINGLE [FOR UPDATE [NOWAIT]]", "한 줄만 읽기, 쓰기 잠금", "SELECT SINGLE"],
@@ -33,10 +29,7 @@ Object.assign(DETAIL, {
       ["FIELDS 목록 / 목록", "결과 컬럼, DISTINCT", "SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)"],
       ["FOR ALL ENTRIES IN @itab", "인터널 테이블 값으로 조건", "SELECT, FOR ALL ENTRIES"],
       ["WHERE 조건", "줄 고르기", "SELECT, WHERE"],
-      ["GROUP BY, HAVING", "묶기와 묶음 조건", "SELECT, GROUP BY"],
-      ["ORDER BY", "정렬", "SELECT, ORDER BY"],
-      ["INTO | APPENDING", "결과 넣을 곳", "SELECT, INTO"],
-      ["UP TO, OFFSET, BYPASSING BUFFER, CONNECTION, PRIVILEGED ACCESS", "ABAP 전용 옵션", "SELECT, BYPASSING BUFFER"]
+      ["GROUP BY, HAVING", "묶기와 묶음 조건", "SELECT, GROUP BY"]
     ], ["절", "하는 일", "자세한 항목"]],
     ["sy-subrc, sy-dbcnt", [
       ["sy-subrc = 0", "값을 하나라도 넘겼어요. 반복은 한 줄 이상 넘겼으면 ENDSELECT 뒤 0", ""],
@@ -49,18 +42,26 @@ Object.assign(DETAIL, {
   n: [
     "OPEN CURSOR의 메인 쿼리에는 SINGLE을 뺀 같은 절을 쓸 수 있어요. WITH의 메인 쿼리에는 FOR ALL ENTRIES를 뺀 같은 절을 써요.",
     "SELECT 반복 안에서 DB 커밋·롤백을 일으키는 문장을 쓰면 커서가 닫혀 오류가 나요. 반복 중인 테이블에 쓰기를 하면 결과는 DB마다 달라요.",
-    "열 수 있는 DB 커서 수에는 한계가 있어요(넘으면 DBSQL_TOO_MANY_OPEN_CURSOR)."
+    "열 수 있는 DB 커서 수에는 한계가 있어요(넘으면 DBSQL_TOO_MANY_OPEN_CURSOR).",
+    "나머지 옵션과 주의는 [[SELECT 절 구성 (mainquery_clauses), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenselect_clauses.htm",
+    "abenabap_sql_reading.htm"
   ]
 },
 "ENDSELECT (SELECT 반복)": {
-  g: [["반복이 되는 경우와 안 되는 경우", [
-    ["INTO wa / INTO ( a, b ) + 여러 줄", "반복이 돼요. ENDSELECT 필요", "SELECT ... INTO @ls. ... ENDSELECT."],
-    ["SINGLE", "반복 아님", "SELECT SINGLE ..."],
-    ["SELECT 목록이 집계 식만 + GROUP BY·UNION 없음", "한 줄이라 반복 아님", "SELECT COUNT( * ) ... INTO @lv"],
-    ["INTO TABLE", "반복 아님 (한 번에 모두)", ""],
-    ["INTO TABLE ... PACKAGE SIZE n", "묶음마다 반복. ENDSELECT 필요", "INTO TABLE @lt PACKAGE SIZE 500"],
-    ["UNION 등 + 비테이블 대상", "항상 반복", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["반복이 되는 경우와 안 되는 경우", [
+      ["INTO wa / INTO ( a, b ) + 여러 줄", "반복이 돼요. ENDSELECT 필요", "SELECT ... INTO @ls. ... ENDSELECT."],
+      ["SINGLE", "반복 아님", "SELECT SINGLE ..."],
+      ["SELECT 목록이 집계 식만 + GROUP BY·UNION 없음", "한 줄이라 반복 아님", "SELECT COUNT( * ) ... INTO @lv"],
+      ["INTO TABLE", "반복 아님 (한 번에 모두)", ""],
+      ["INTO TABLE ... PACKAGE SIZE n", "묶음마다 반복. ENDSELECT 필요", "INTO TABLE @lt PACKAGE SIZE 500"],
+      ["UNION 등 + 비테이블 대상", "항상 반복", ""]
+    ]]
+  ],
   n: [
     "반복은 DB 커서를 몰래 열고 줄을 묶음 단위로 가져와요. 반복 본문의 처리 시간 동안 커서가 열려 있어요.",
     "반복을 중첩할 수 있지만 보통 JOIN이나 서브쿼리가 더 빨라요.",
@@ -120,14 +121,21 @@ Object.assign(DETAIL, {
   ]
 },
 "SELECT, FROM @itab": {
-  g: [["규칙", [
-    ["AS 별칭", "인터널 테이블마다 꼭 필요해요", "FROM @lt AS t"],
-    ["줄 타입", "기본 타입(컬럼 이름은 table_line) 또는 하위 구조 없는 평평한 구조", ""],
-    ["깊은 타입 금지", "string, 참조, 테이블 성분 금지. 단 SSTRING으로 선언한 string은 돼요", ""],
-    ["여러 인터널 테이블", "ABAP SQL Engine이 처리할 수 있을 때만. DB로 보낼 수 있는 것은 한 문장에 하나", ""],
-    ["DB로 옮길 때", "필요한 컬럼만 DB 임시 테이블로. 지원하지 않는 DB도 있어요 (ITABS_IN_FROM_CLAUSE)", "프라그마 ##itab_db_select"]
-  ]]],
-  n: ["컬럼 타입은 ABAP 타입을 알맞은 Dictionary 타입으로 바꿔서 정해요. Dictionary 타입을 참조해 선언했으면 그 타입을 그대로 써요.", "ORDER BY PRIMARY KEY는 인터널 테이블의 기본 키로 정렬해요.", "7.52부터 쓸 수 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["규칙", [
+      ["AS 별칭", "인터널 테이블마다 꼭 필요해요", "FROM @lt AS t"],
+      ["줄 타입", "기본 타입(컬럼 이름은 table_line) 또는 하위 구조 없는 평평한 구조", ""],
+      ["깊은 타입 금지", "string, 참조, 테이블 성분 금지. 단 SSTRING으로 선언한 string은 돼요", ""],
+      ["여러 인터널 테이블", "ABAP SQL Engine이 처리할 수 있을 때만. DB로 보낼 수 있는 것은 한 문장에 하나", ""],
+      ["DB로 옮길 때", "필요한 컬럼만 DB 임시 테이블로. 지원하지 않는 DB도 있어요 (ITABS_IN_FROM_CLAUSE)", "프라그마 ##itab_db_select"]
+    ]]
+  ],
+  n: [
+    "컬럼 타입은 ABAP 타입을 알맞은 Dictionary 타입으로 바꿔서 정해요. Dictionary 타입을 참조해 선언했으면 그 타입을 그대로 써요.",
+    "ORDER BY PRIMARY KEY는 인터널 테이블의 기본 키로 정렬해요.",
+    "7.52부터 쓸 수 있어요."
+  ]
 },
 "SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)": {
   lvl: "기본", pre: ["SELECT", "SELECT, FROM (데이터 소스)"],
