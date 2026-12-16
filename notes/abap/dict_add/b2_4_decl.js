@@ -1,10 +1,10 @@
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (4) 선언문·리터럴·인라인 선언·타이핑 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["TYPES, INDICATORS (지시자 구조)","abaptypes_indicators.htm","d",0,"기존 구조체 타입에 지시자 구조(indicator structure)를 마지막 컴포넌트로 덧붙인 새 구조체 타입을 만들어요. 주로 ABAP SQL UPDATE ... INDICATORS에서 어떤 열을 바꿀지 표시하는 데 써요.","TYPES ty_upd TYPE sflight WITH INDICATORS col_ind.\n\nDATA lt_upd TYPE STANDARD TABLE OF ty_upd WITH EMPTY KEY.\nlt_upd = VALUE #( ( carrid = 'LH' connid = '0400' fldate = '20261224'\n                    price = '899.00' col_ind-price = '01' ) ).\n\nUPDATE sflight FROM TABLE @lt_upd\n       INDICATORS SET STRUCTURE col_ind.",""],
-["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA ls_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @lv_id INTO @ls_doc.\nWHILE ls_doc-content->data_available( ).\n  DATA(lv_chunk) = ls_doc-content->read( 1024 ).\nENDWHILE.\nls_doc-content->close( ).",""],
+["TYPES, INDICATORS (지시자 구조)","abaptypes_indicators.htm","d",0,"기존 구조체 타입에 지시자 구조(indicator structure)를 마지막 컴포넌트로 덧붙인 새 구조체 타입을 만들어요. 주로 ABAP SQL UPDATE ... INDICATORS에서 어떤 열을 바꿀지 표시하는 데 써요.","TYPES ty_upd TYPE sflight WITH INDICATORS col_ind.\n\nDATA gt_upd TYPE STANDARD TABLE OF ty_upd WITH EMPTY KEY.\ngt_upd = VALUE #( ( carrid = 'LH' connid = '0400' fldate = '20261224'\n                    price = '899.00' col_ind-price = '01' ) ).\n\nUPDATE sflight FROM TABLE @gt_upd\n       INDICATORS SET STRUCTURE col_ind.",""],
+["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA gs_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @gv_id INTO @gs_doc.\nWHILE gs_doc-content->data_available( ).\n  DATA(gv_chunk) = gs_doc-content->read( 1024 ).\nENDWHILE.\ngs_doc-content->close( ).",""],
 ["리터럴 (숫자·문자)","abenliteral.htm","d",0,"소스 코드에 값을 직접 적은 데이터 객체예요. 숫자 리터럴(12, -5), 텍스트 필드 리터럴('abc', 타입 c), 텍스트 문자열 리터럴(`abc`, 타입 string)이 있어요. 소수나 날짜는 문자 리터럴로 적어요.","DATA gv_i TYPE i VALUE 42.                              \" 숫자 리터럴 (i)\nDATA gv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '12.50'.     \" 소수는 문자 리터럴\nDATA gv_c TYPE c LENGTH 3 VALUE 'LH'.                   \" 텍스트 필드 리터럴\nDATA gv_s TYPE string VALUE `LH 0400`.                  \" 텍스트 문자열 리터럴",""],
-["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(lv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
+["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(gv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
 ["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"화면에 보일 글자를 프로그램의 텍스트 요소로 따로 관리해요. text-001처럼 읽고, 번역할 수 있어요.","DATA gv_title TYPE string.\n\nWRITE / text-001.                 \" 텍스트 심볼 001\ngv_title = text-t01.\nMESSAGE 'No data found'(e01) TYPE 'S'.",""],
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
 ["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(gv_count) = lines( gt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\n\nLOOP AT gt_carr INTO DATA(gs_carr).\nENDLOOP.\n\nREAD TABLE gt_carr INTO DATA(gs_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(gv_value) ).",""],
@@ -16,46 +16,50 @@ D.push(
 
 Object.assign(DETAIL, {
 "TYPES, INDICATORS (지시자 구조)": {
-  p: [
-    "새 타입은 원래 구조체의 컴포넌트를 모두 가지고, 맨 끝에 지시자 구조 ind를 하나 더 가져요. 지시자 구조는 원래 구조체의 1단계 컴포넌트와 같은 이름·순서의 컴포넌트를 가지며, 기본 타입은 x 길이 1이에요.",
-    "AS BITFIELD를 쓰면 하위 구조체 대신 컴포넌트마다 1비트씩인 x 타입 바이트 필드(압축 지시자 구조)가 돼요.",
-    "UPDATE ... INDICATORS에서는 인라인 선언을 쓸 수 없어서 이 문법이 특히 쓸모 있어요. UPDATE에는 실제 지시자 구조만 되고 압축 지시자 구조(BITFIELD)는 안 돼요."
+  lvl: "심화", pre: [],
+  p: ["새 타입은 원래 구조체의 컴포넌트를 모두 가지고, 맨 끝에 지시자 구조 ind를 하나 더 가져요. 지시자 구조는 원래 구조체의 1단계 컴포넌트와 같은 이름·순서의 컴포넌트를 가지며, 기본 타입은 x 길이 1이에요.", "AS BITFIELD를 쓰면 하위 구조체 대신 컴포넌트마다 1비트씩인 x 타입 바이트 필드(압축 지시자 구조)가 돼요.", "UPDATE ... INDICATORS에서는 인라인 선언을 쓸 수 없어서 이 문법이 특히 쓸모 있어요. UPDATE에는 실제 지시자 구조만 되고 압축 지시자 구조(BITFIELD)는 안 돼요."],
+  g: [
+    ["모양", [
+      ["TYPES t TYPE struct WITH INDICATORS ind", "지시자 컴포넌트 타입은 x LENGTH 1", ""],
+      ["... WITH INDICATORS ind TYPE type", "지시자 컴포넌트 타입을 직접 정해요.", "TYPE abap_bool"],
+      ["... WITH INDICATORS ind AS BITFIELD", "압축 지시자 구조(비트 필드)", "SELECT의 null 지시자"]
+    ]]
   ],
-  g: [["모양", [
-    ["TYPES t TYPE struct WITH INDICATORS ind", "지시자 컴포넌트 타입은 x LENGTH 1", ""],
-    ["... WITH INDICATORS ind TYPE type", "지시자 컴포넌트 타입을 직접 정해요.", "TYPE abap_bool"],
-    ["... WITH INDICATORS ind AS BITFIELD", "압축 지시자 구조(비트 필드)", "SELECT의 null 지시자"]
-  ]]],
   n: [
     "하위 구조체, 참조, 테이블 컴포넌트도 1단계 컴포넌트 하나당 지시자 하나로 다뤄요.",
     "SELECT ... INDICATORS NULL STRUCTURE로 null 지시자를 받을 때도 같은 구조를 써요."
   ]
 },
 "TYPES·DATA, LOB HANDLE (LOB 핸들 구조)": {
-  src: ["abaptypes_lob_handle_type.htm", "abaptypes_lob_handle_columns.htm", "abapdata_lob_handle.htm"],
-  p: [
-    "지정하지 않은 열은 TYPE dbtab과 똑같이 만들고, 지정한 LOB 열은 같은 이름의 LOB 핸들 컴포넌트(클래스·인터페이스 참조)로 만들어요.",
-    "한 구조는 읽기용 또는 쓰기용 중 하나로만 만들 수 있어요. 읽기용은 READER, LOCATOR, LOB HANDLE만, 쓰기용은 WRITER, LOCATOR만 써요. 같은 열을 두 타입에 겹쳐 지정하거나 불필요하게 나눠 적으면 안 돼요.",
-    "DATA에도 같은 모양(DATA dobj TYPE dbtab lob_handle_type FOR lob_handle_columns)이 있어요."
+  lvl: "심화", pre: [],
+  p: ["지정하지 않은 열은 TYPE dbtab과 똑같이 만들고, 지정한 LOB 열은 같은 이름의 LOB 핸들 컴포넌트(클래스·인터페이스 참조)로 만들어요.", "한 구조는 읽기용 또는 쓰기용 중 하나로만 만들 수 있어요. 읽기용은 READER, LOCATOR, LOB HANDLE만, 쓰기용은 WRITER, LOCATOR만 써요. 같은 열을 두 타입에 겹쳐 지정하거나 불필요하게 나눠 적으면 안 돼요.", "DATA에도 같은 모양(DATA dobj TYPE dbtab lob_handle_type FOR lob_handle_columns)이 있어요."],
+  g: [
+    ["lob_handle_type (컴포넌트 정적 타입)", [
+      ["READER", "BLOB: CL_ABAP_DB_X_READER, CLOB: CL_ABAP_DB_C_READER", "읽기 스트리밍"],
+      ["WRITER", "BLOB: CL_ABAP_DB_X_WRITER, CLOB: CL_ABAP_DB_C_WRITER", "쓰기 스트리밍"],
+      ["LOCATOR", "BLOB: CL_ABAP_DB_X_LOCATOR, CLOB: CL_ABAP_DB_C_LOCATOR", "로케이터"],
+      ["LOB HANDLE", "BLOB: IF_ABAP_DB_BLOB_HANDLE, CLOB: IF_ABAP_DB_CLOB_HANDLE", "읽기 전용, 실제 종류는 실행 중 결정"]
+    ], ["추가 문법", "정적 타입", "쓰임"]],
+    ["lob_handle_columns (대상 열)", [
+      ["COLUMNS b1 c1 ...", "개별 BLOB·CLOB 열", ""],
+      ["ALL [OTHER] BLOB COLUMNS", "(나머지) 모든 BLOB 열", ""],
+      ["ALL [OTHER] CLOB COLUMNS", "(나머지) 모든 CLOB 열", ""],
+      ["ALL [OTHER] COLUMNS", "(나머지) 모든 LOB 열", ""]
+    ], ["모양", "대상", "비고"]]
   ],
-  g: [["lob_handle_type (컴포넌트 정적 타입)", [
-    ["READER", "BLOB: CL_ABAP_DB_X_READER, CLOB: CL_ABAP_DB_C_READER", "읽기 스트리밍"],
-    ["WRITER", "BLOB: CL_ABAP_DB_X_WRITER, CLOB: CL_ABAP_DB_C_WRITER", "쓰기 스트리밍"],
-    ["LOCATOR", "BLOB: CL_ABAP_DB_X_LOCATOR, CLOB: CL_ABAP_DB_C_LOCATOR", "로케이터"],
-    ["LOB HANDLE", "BLOB: IF_ABAP_DB_BLOB_HANDLE, CLOB: IF_ABAP_DB_CLOB_HANDLE", "읽기 전용, 실제 종류는 실행 중 결정"]
-  ], ["추가 문법", "정적 타입", "쓰임"]],
-  ["lob_handle_columns (대상 열)", [
-    ["COLUMNS b1 c1 ...", "개별 BLOB·CLOB 열", ""],
-    ["ALL [OTHER] BLOB COLUMNS", "(나머지) 모든 BLOB 열", ""],
-    ["ALL [OTHER] CLOB COLUMNS", "(나머지) 모든 CLOB 열", ""],
-    ["ALL [OTHER] COLUMNS", "(나머지) 모든 LOB 열", ""]
-  ], ["모양", "대상", "비고"]]],
   n: [
     "READER와 WRITER, WRITER와 LOB HANDLE은 한 TYPES 문에 같이 못 써요.",
     "ALL OTHER ... 를 쓰려면 앞에 COLUMNS로 개별 열을 적어도 하나 적어야 하고, ALL OTHER 뒤에는 다른 열 지정이 올 수 없어요.",
     "GEOM_EWKB 타입 열은 BLOB으로 지원되지 않아요."
   ],
-  chk: ["예제의 zdoc_tab은 CLOB 열 content를 가진 가상의 테이블이에요. 실제 서버에서 LOB 열이 있는 테이블로 바꿔 시험해요."]
+  chk: [
+    "예제의 zdoc_tab은 CLOB 열 content를 가진 가상의 테이블이에요. 실제 서버에서 LOB 열이 있는 테이블로 바꿔 시험해요."
+  ],
+  src: [
+    "abaptypes_lob_handle_type.htm",
+    "abaptypes_lob_handle_columns.htm",
+    "abapdata_lob_handle.htm"
+  ]
 },
 "리터럴 (숫자·문자)": {
   lvl: "입문", pre: [],
@@ -80,14 +84,19 @@ Object.assign(DETAIL, {
   ]
 },
 "리터럴 연산자 (&)": {
-  g: [["규칙", [
-    ["'...' & '...'", "텍스트 필드 리터럴끼리. 뒤 공백도 그대로 유지해요.", ""],
-    ["`...` & `...`", "텍스트 문자열 리터럴끼리", ""],
-    ["|...| & |...|", "문자열 템플릿도 이을 수 있어요.", ""],
-    ["섞기", "'...'와 `...`를 섞을 수 없어요. 숫자 리터럴에는 못 써요.", ""],
-    ["길이", "합친 결과도 255글자를 넘을 수 없어요. 더 길면 실행 중에 &&로 이어요.", ""]
-  ]]],
-  n: ["괄호 안 동적 지정, 쉼표로 나눈 괄호 목록(WHERE ... IN ( ... )), 네이티브 SQL 안에서는 리터럴 연산자를 쓸 수 없어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["'...' & '...'", "텍스트 필드 리터럴끼리. 뒤 공백도 그대로 유지해요.", ""],
+      ["`...` & `...`", "텍스트 문자열 리터럴끼리", ""],
+      ["|...| & |...|", "문자열 템플릿도 이을 수 있어요.", ""],
+      ["섞기", "'...'와 `...`를 섞을 수 없어요. 숫자 리터럴에는 못 써요.", ""],
+      ["길이", "합친 결과도 255글자를 넘을 수 없어요. 더 길면 실행 중에 &&로 이어요.", ""]
+    ]]
+  ],
+  n: [
+    "괄호 안 동적 지정, 쉼표로 나눈 괄호 목록(WHERE ... IN ( ... )), 네이티브 SQL 안에서는 리터럴 연산자를 쓸 수 없어요."
+  ]
 },
 "텍스트 심볼 (text-xxx)": {
   lvl: "기본", pre: ["WRITE", "MESSAGE"],
@@ -199,26 +208,31 @@ Object.assign(DETAIL, {
   ]
 },
 "타이핑 검사 규칙": {
-  src: ["abentyping_check_general.htm", "abentyping_return_values.htm", "abentyping_literals.htm", "abentyping_arith_expr.htm"],
-  p: [
-    "일반 규칙은 필드 심볼에 데이터 객체를 연결할 때와, 이름 있는 데이터 객체를 입력·입출력·출력 파라미터에 넘길 때 엄격하게 적용돼요.",
-    "값 전달 파라미터에도 참조 전달 기준으로 검사해요. 그래서 필요 이상으로 엄격할 때가 있어요.",
-    "참조 변수는 업캐스트만 되고 다운캐스트는 안 돼요. 참조 타입 입력 파라미터는 프로시저 안에서 바꾸지 않을 때만 업캐스트가 돼요. 서브루틴 파라미터에는 업캐스트도 안 돼요."
+  lvl: "심화", pre: [],
+  p: ["일반 규칙은 필드 심볼에 데이터 객체를 연결할 때와, 이름 있는 데이터 객체를 입력·입출력·출력 파라미터에 넘길 때 엄격하게 적용돼요.", "값 전달 파라미터에도 참조 전달 기준으로 검사해요. 그래서 필요 이상으로 엄격할 때가 있어요.", "참조 변수는 업캐스트만 되고 다운캐스트는 안 돼요. 참조 타입 입력 파라미터는 프로시저 안에서 바꾸지 않을 때만 업캐스트가 돼요. 서브루틴 파라미터에는 업캐스트도 안 돼요."],
+  g: [
+    ["특별 규칙", [
+      ["리터럴", "c·string 리터럴, i·p 숫자 리터럴은 원래는 안 맞는 타입에도 넘길 수 있어요. 항상 값 전달이 되고, 범위를 넘으면 잡을 수 없는 예외가 나요.", "d 파라미터에는 8글자 문자 리터럴"],
+      ["리터럴 → 제네릭 파라미터", "남은 속성(길이 등)을 리터럴 내용에서 정해요.", "TYPE c ← 'Hello' → 길이 5"],
+      ["함수형 메서드 반환값 (식 위치)", "반환값 타입과 피연산자 타입이 호환돼야 해요. 제네릭 p 파라미터에 넘기면 소수 자리만 물려받고 길이는 16이에요.", ""],
+      ["RECEIVING r = a", "일반 타이핑 규칙 대신 변환 가능하기만 하면 돼요. 참조는 업캐스트만 돼요.", ""],
+      ["함수·식을 실제 파라미터로", "메서드 입력 파라미터, 함수 모듈 입력 파라미터, NEW·RAISE EXCEPTION의 입력에 넘길 수 있어요. 왼쪽부터, 안쪽부터 계산한 뒤 호출해요.", "show( strlen( lv ) )"],
+      ["숫자 함수·산술식", "메서드에서는 숫자형이나 any로 타이핑한 입력 파라미터에만 넘길 수 있어요.", ""]
+    ], ["경우", "규칙", "예"]]
   ],
-  g: [["특별 규칙", [
-    ["리터럴", "c·string 리터럴, i·p 숫자 리터럴은 원래는 안 맞는 타입에도 넘길 수 있어요. 항상 값 전달이 되고, 범위를 넘으면 잡을 수 없는 예외가 나요.", "d 파라미터에는 8글자 문자 리터럴"],
-    ["리터럴 → 제네릭 파라미터", "남은 속성(길이 등)을 리터럴 내용에서 정해요.", "TYPE c ← 'Hello' → 길이 5"],
-    ["함수형 메서드 반환값 (식 위치)", "반환값 타입과 피연산자 타입이 호환돼야 해요. 제네릭 p 파라미터에 넘기면 소수 자리만 물려받고 길이는 16이에요.", ""],
-    ["RECEIVING r = a", "일반 타이핑 규칙 대신 변환 가능하기만 하면 돼요. 참조는 업캐스트만 돼요.", ""],
-    ["함수·식을 실제 파라미터로", "메서드 입력 파라미터, 함수 모듈 입력 파라미터, NEW·RAISE EXCEPTION의 입력에 넘길 수 있어요. 왼쪽부터, 안쪽부터 계산한 뒤 호출해요.", "show( strlen( lv ) )"],
-    ["숫자 함수·산술식", "메서드에서는 숫자형이나 any로 타이핑한 입력 파라미터에만 넘길 수 있어요.", ""],
-    ["비트 함수·비트 식", "바이트형이나 일반 타이핑 입력 파라미터에", ""],
-    ["문자열 함수·문자열 식", "글자형이나 일반 타이핑 입력 파라미터에", ""]
-  ], ["경우", "규칙", "예"]]],
   n: [
     "동적 메서드 호출에도 같은 규칙이 적용되지만 실행 중 처리 비용이 크니, 식 대신 보조 변수를 넘기는 게 좋아요. 함수 모듈 호출은 항상 동적이라 규칙이 더 느슨해요.",
-    "시스템 필드(sy-...)는 실제 파라미터로 넘기지 않아요. 호출 중에 값이 바뀔 수 있어요."
+    "시스템 필드(sy-...)는 실제 파라미터로 넘기지 않아요. 호출 중에 값이 바뀔 수 있어요.",
+    "나머지 옵션과 주의는 [[타이핑 검사 규칙, 세부]]에 모아 뒀어요."
   ],
-  chk: ["리터럴 검사 표(타입별 요구 조건)의 n, p, t, x 항목은 abentyping_literals.htm 원문 표로 다시 확인해요."]
+  chk: [
+    "리터럴 검사 표(타입별 요구 조건)의 n, p, t, x 항목은 abentyping_literals.htm 원문 표로 다시 확인해요."
+  ],
+  src: [
+    "abentyping_check_general.htm",
+    "abentyping_return_values.htm",
+    "abentyping_literals.htm",
+    "abentyping_arith_expr.htm"
+  ]
 }
 });

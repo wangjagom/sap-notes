@@ -53,29 +53,22 @@ Object.assign(DETAIL, {
   ]
 },
 "제네릭 ABAP 타입 (any, data, clike ...)": {
-  p: [
-    "제네릭 타입은 여러 완전한 타입을 아우르는 불완전한 타입이에요. ASSIGN으로 필드 심볼에 연결하거나 실제 파라미터를 넘길 때, 실제 타입이 제네릭 타입의 부분 집합인지 검사해요.",
-    "data로 타입을 지정하면 any와 거의 같지만, data 파라미터에는 숫자 함수, 설명 함수, 산술식을 실제 파라미터로 넘길 수 없어요.",
-    "사용자가 만드는 제네릭 타입도 하나 있어요. TYPES ... TABLE OF나 DDIC 테이블 타입에서 기본 키를 적지 않았거나 일부만 적으면(또는 보조 키를 불완전하게 적으면) 제네릭 테이블 타입이 돼요."
+  lvl: "심화", pre: ["ASSIGN", "RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)"],
+  p: ["제네릭 타입은 여러 완전한 타입을 아우르는 불완전한 타입이에요. ASSIGN으로 필드 심볼에 연결하거나 실제 파라미터를 넘길 때, 실제 타입이 제네릭 타입의 부분 집합인지 검사해요.", "data로 타입을 지정하면 any와 거의 같지만, data 파라미터에는 숫자 함수, 설명 함수, 산술식을 실제 파라미터로 넘길 수 없어요.", "사용자가 만드는 제네릭 타입도 하나 있어요. TYPES ... TABLE OF나 DDIC 테이블 타입에서 기본 키를 적지 않았거나 일부만 적으면(또는 보조 키를 불완전하게 적으면) 제네릭 테이블 타입이 돼요."],
+  g: [
+    ["제네릭 타입 목록", [
+      ["any / data", "모든 데이터 타입", "TYPE any"],
+      ["simple", "기본 타입, 열거형, 글자형 flat 구조체", ""],
+      ["clike", "글자형: c, n, string, d, t, 글자형 flat 구조체", ""],
+      ["csequence", "텍스트형: c, string", ""],
+      ["xsequence", "바이트형: x, xstring", ""],
+      ["numeric", "숫자형: (b, s), i, int8, p, decfloat16, decfloat34, f", ""]
+    ], ["타입", "아우르는 범위", "예"]]
   ],
-  g: [["제네릭 타입 목록", [
-    ["any / data", "모든 데이터 타입", "TYPE any"],
-    ["simple", "기본 타입, 열거형, 글자형 flat 구조체", ""],
-    ["clike", "글자형: c, n, string, d, t, 글자형 flat 구조체", ""],
-    ["csequence", "텍스트형: c, string", ""],
-    ["xsequence", "바이트형: x, xstring", ""],
-    ["numeric", "숫자형: (b, s), i, int8, p, decfloat16, decfloat34, f", ""],
-    ["decfloat", "decfloat16, decfloat34", ""],
-    ["c / n / x / p", "길이(p는 소수 자리도)가 열려 있는 타입", "TYPE c"],
-    ["any table", "모든 테이블 종류", "TYPE ANY TABLE"],
-    ["index table", "STANDARD, SORTED", "TYPE INDEX TABLE"],
-    ["standard table / table", "STANDARD 테이블", ""],
-    ["sorted table / hashed table", "SORTED / HASHED 테이블", ""],
-    ["object", "모든 객체 타입(상속 계층의 뿌리). TYPE REF TO object로만 써요.", "TYPE REF TO object"]
-  ], ["타입", "아우르는 범위", "예"]]],
   n: [
     "제네릭 타입으로는 데이터 객체를 만들 수 없어요. DATA lv TYPE any. 는 문법 오류예요.",
-    "제네릭으로 받은 파라미터를 다룰 때는 [[ASSIGN]]과 [[RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)]]를 함께 써요."
+    "제네릭으로 받은 파라미터를 다룰 때는 [[ASSIGN]]과 [[RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)]]를 함께 써요.",
+    "나머지 옵션과 주의는 [[제네릭 ABAP 타입 (any, data, clike ...), 세부]]에 모아 뒀어요."
   ]
 },
 "space (공백 상수)": {

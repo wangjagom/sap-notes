@@ -2068,8 +2068,15 @@ Object.assign(DETAIL, {
   ]
 },
 "DESCRIBE DISTANCE": {
-  g: [["옵션", [["DESCRIBE DISTANCE BETWEEN a AND b INTO 변수 IN BYTE MODE", "두 필드 사이의 바이트 거리를 구해요.", ""]]]],
-  n: ["거의 쓰지 않아요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["DESCRIBE DISTANCE BETWEEN a AND b INTO 변수 IN BYTE MODE", "두 필드 사이의 바이트 거리를 구해요.", ""]
+    ]]
+  ],
+  n: [
+    "거의 쓰지 않아요."
+  ]
 },
 "DESCRIBE FIELD": {
   lvl: "기본", pre: [],
@@ -2227,8 +2234,18 @@ Object.assign(DETAIL, {
   ]
 },
 "TYPES BEGIN OF MESH": {
-  g: [["옵션", [["BEGIN OF MESH 이름, 노드 TYPE 테이블타입 ASSOCIATION 이름 TO 노드 ON ..., END OF MESH 이름", "인터널 테이블들을 연결 관계로 묶어요.", ""]]]],
-  n: ["고급 기능이에요. 수업 범위 밖이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF MESH 이름, 노드 TYPE 테이블타입 ASSOCIATION 이름 TO 노드 ON ..., END OF MESH 이름", "인터널 테이블들을 연결 관계로 묶어요.", ""]
+    ]]
+  ],
+  n: [
+    "고급 기능이에요. 수업 범위 밖이에요."
+  ],
+  src: [
+    "abaptypes_mesh_association.htm"
+  ]
 },
 "TYPES, RANGE OF": {
   lvl: "기본", pre: [],
@@ -2271,11 +2288,16 @@ Object.assign(DETAIL, {
   ]
 },
 "CONVERT UTCLONG": {
-  g: [["방향", [
-    ["CONVERT UTCLONG ts TIME ZONE tz INTO DATE d TIME t", "utclong을 날짜·시각으로 바꿔요.", ""],
-    ["CONVERT DATE d TIME t TIME ZONE tz INTO UTCLONG ts", "날짜·시각을 utclong으로 바꿔요.", ""]
-  ]]],
-  n: ["utclong은 7.54에 들어온 타임스탬프 전용 타입이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["방향", [
+      ["CONVERT UTCLONG ts TIME ZONE tz INTO DATE d TIME t", "utclong을 날짜·시각으로 바꿔요.", ""],
+      ["CONVERT DATE d TIME t TIME ZONE tz INTO UTCLONG ts", "날짜·시각을 utclong으로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "utclong은 7.54에 들어온 타임스탬프 전용 타입이에요."
+  ]
 },
 "GET TIME": {
   lvl: "기본", pre: [],
@@ -4476,9 +4498,39 @@ Object.assign(DETAIL, {
     "숫자를 글자로 바꾼 뒤 앞 공백을 없앨 때 많이 써요."
   ]
 },
-"CONVERT TEXT": { g: [["옵션", [["CONVERT TEXT 글자 INTO SORTABLE CODE 변수.", "언어 규칙에 맞게 정렬할 수 있는 바이트 값으로 바꿔요.", ""]]]], n: ["보통은 SORT ... AS TEXT로 충분해요."] },
-"GET BIT": { g: [["옵션", [["GET BIT n OF 바이트값 INTO 변수.", "n번째 비트(0 또는 1)를 읽어요.", ""]]]], n: [] },
-"OVERLAY": { g: [["옵션", [["OVERLAY a WITH b [USING 문자].", "a의 공백(또는 정한 문자) 자리를 b의 같은 위치 문자로 채워요.", ""]]]], n: [] },
+"CONVERT TEXT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CONVERT TEXT 글자 INTO SORTABLE CODE 변수.", "언어 규칙에 맞게 정렬할 수 있는 바이트 값으로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "보통은 SORT ... AS TEXT로 충분해요."
+  ]
+},
+"GET BIT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET BIT n OF 바이트값 INTO 변수.", "n번째 비트(0 또는 1)를 읽어요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"OVERLAY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["OVERLAY a WITH b [USING 문자].", "a의 공백(또는 정한 문자) 자리를 b의 같은 위치 문자로 채워요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "REPLACE substring WITH": {
   lvl: "기본", pre: [],
   g: [
@@ -4490,7 +4542,17 @@ Object.assign(DETAIL, {
     "새 코드에서는 REPLACE [FIRST|ALL] OCCURRENCES OF ... IN ... WITH ... 모양을 써요."
   ]
 },
-"SET BIT": { g: [["옵션", [["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]]]], n: [] },
+"SET BIT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "SHIFT": {
   lvl: "입문", pre: [],
   g: [
@@ -4661,7 +4723,19 @@ Object.assign(DETAIL, {
     "abendescriptive_functions_binary.htm"
   ]
 },
-"segment( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""], ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]]]], n: ["조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."] },
+"segment( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""],
+      ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]
+    ]]
+  ],
+  n: [
+    "조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."
+  ]
+},
 "shift_left( ), shift_right( )": {
   lvl: "기본", pre: [],
   g: [
@@ -4687,7 +4761,18 @@ Object.assign(DETAIL, {
 
   ]
 },
-"escape( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["format", "cl_abap_format=>e_url, e_json_string, e_xss_html 등 규칙이에요.", "escape( val = s format = cl_abap_format=>e_url )"]]]], n: ["사용자 입력을 HTML·URL에 넣을 때 보안을 위해 꼭 써요."] },
+"escape( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["format", "cl_abap_format=>e_url, e_json_string, e_xss_html 등 규칙이에요.", "escape( val = s format = cl_abap_format=>e_url )"]
+    ]]
+  ],
+  n: [
+    "사용자 입력을 HTML·URL에 넣을 때 보안을 위해 꼭 써요."
+  ]
+},
 "concat_lines_of( )": {
   lvl: "기본", pre: [],
   g: [

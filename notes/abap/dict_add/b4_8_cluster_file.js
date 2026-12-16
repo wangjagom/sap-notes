@@ -3,13 +3,13 @@
 D.push(
 ["데이터 클러스터 (Data Cluster)","abendata_cluster.htm","file",0,"여러 데이터 객체를 이름 붙여 한 덩어리로 묶어 저장한 것이에요. EXPORT로 저장하고 IMPORT로 읽고 DELETE FROM으로 지워요. 저장 위치는 xstring, 인터널 테이블, ABAP 메모리, DB의 Export/Import 테이블, 공유 메모리예요.","EXPORT carrid = gv_carrid\n       flights = gt_flight\n  TO MEMORY ID 'ZFLIGHT_SEL'.\n\n\" 다른 프로그램(같은 세션)에서\nIMPORT carrid = gv_carrid\n       flights = gt_flight\n  FROM MEMORY ID 'ZFLIGHT_SEL'.\nIF sy-subrc = 4.\n  \" 클러스터가 없어요\nENDIF.",""],
 ["Export/Import 테이블 (INDX 형식)","abenexport_data_cluster_indx.htm","file",0,"EXPORT ... TO DATABASE / SHARED MEMORY / SHARED BUFFER에 쓰는, 정해진 구조의 DB 테이블이에요. MANDT, RELID(영역 2자리), ID 키 필드, (SRTF2), 사용자 필드, CLUSTD(클러스터 데이터) 순서로 만들어요. SAP 표준 예로 INDX가 있어요.","\" 한 줄 형식 테이블 zindx_blob: MANDT, RELID, SRTFD, (사용자 필드), CLUSTD (RAWSTRING)\nDATA gs_wa TYPE zindx_blob.\ngs_wa-created_by = sy-uname.\n\nEXPORT result = gt_result\n  TO DATABASE zindx_blob(zr) FROM gs_wa ID 'REPORT_2026'.\n\nIMPORT result = gt_result\n  FROM DATABASE zindx_blob(zr) TO gs_wa ID 'REPORT_2026'.",""],
-["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = ls_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
-["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(lt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = lv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
+["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = gs_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
+["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(gt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = gv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
 ["ABAP 파일 인터페이스","abenabap_language_files.htm","file",0,"애플리케이션 서버(AS 인스턴스가 도는 호스트)의 파일을 다루는 문장 묶음이에요. OPEN DATASET으로 열고 TRANSFER로 쓰고 READ DATASET으로 읽고 CLOSE DATASET으로 닫아요. 사용자 PC(프레젠테이션 서버)의 파일은 CL_GUI_FRONTEND_SERVICES를 써요.","DATA(gv_file) = `/tmp/zflights.txt`.\nOPEN DATASET gv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nIF sy-subrc = 0.\n  LOOP AT gt_flight INTO DATA(gs_f).\n    TRANSFER |{ gs_f-carrid };{ gs_f-connid };{ gs_f-fldate }| TO gv_file.\n  ENDLOOP.\n  CLOSE DATASET gv_file.\nENDIF.",""],
 ["물리·논리 파일 이름 (FILE_GET_NAME)","abenfile_interface_naming.htm","file",0,"파일 인터페이스는 OS의 실제 경로(물리 파일 이름)로 파일을 열어요. 운영체제와 상관없고 안전하게 쓰려면 트랜잭션 FILE(클라이언트 무관)이나 SF01(클라이언트 종속)에 논리 파일 이름·경로를 정의하고 FILE_GET_NAME으로 물리 이름을 얻어요.","DATA lv_phys TYPE c LENGTH 255.\n\nCALL FUNCTION 'FILE_GET_NAME'\n  EXPORTING\n    logical_filename = 'Z_FLIGHT_EXPORT'\n  IMPORTING\n    file_name        = lv_phys\n  EXCEPTIONS\n    file_not_found   = 1\n    OTHERS           = 2.\nIF sy-subrc = 0.\n  OPEN DATASET lv_phys FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nENDIF.",""],
 ["파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)","abendataset_auth.htm","file",0,"OPEN DATASET과 DELETE DATASET은 권한 객체 S_DATASET(프로그램, 파일 이름, 활동)을 자동으로 검사해요. 테이블 SPTH와 권한 객체 S_PATH로 경로별 접근도 막을 수 있어요. 외부에서 받은 파일 이름은 FILE_VALIDATE_NAME 등으로 검사해서 디렉터리 순회(directory traversal)를 막아요.","CALL FUNCTION 'AUTHORITY_CHECK_DATASET'\n  EXPORTING\n    activity         = sabc_act_read\n    filename         = lv_file\n  EXCEPTIONS\n    no_authority     = 1\n    activity_unknown = 2\n    OTHERS           = 3.\nIF sy-subrc <> 0.\n  MESSAGE '파일 읽기 권한이 없어요' TYPE 'E'.\nENDIF.",""],
-["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지","abapopen_dataset_mode.htm","file",0,"파일을 여는 모드(BINARY, TEXT, LEGACY BINARY, LEGACY TEXT)와 그에 딸린 옵션이에요. TEXT MODE는 ENCODING(UTF-8, DEFAULT, NON-UNICODE)과 줄바꿈 WITH ... LINEFEED를, LEGACY 모드는 바이트 순서(BIG/LITTLE ENDIAN)와 CODE PAGE를 정해요.","OPEN DATASET lv_file FOR OUTPUT\n  IN TEXT MODE ENCODING UTF-8 WITH BYTE-ORDER MARK\n  WITH WINDOWS LINEFEED.\n\nOPEN DATASET lv_old FOR INPUT\n  IN LEGACY TEXT MODE BIG ENDIAN CODE PAGE '1100'.",""],
-["OPEN DATASET, TYPE / FILTER (OS 옵션)","abapopen_dataset_os_addition.htm","file",0,"운영체제에 따라 달라지는 옵션이에요. TYPE은 파일 속성(줄바꿈 종류 등)을 OS에 넘기고, FILTER는 파일을 읽고 쓸 때 거칠 OS 명령(파이프, 예: 압축)을 지정해요.","OPEN DATASET lv_file FOR OUTPUT IN BINARY MODE\n  FILTER 'gzip'.\n\" 쓴 데이터가 gzip을 거쳐 압축돼요 (Unix, Windows에서 파이프 지원 시)",""]
+["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지","abapopen_dataset_mode.htm","file",0,"파일을 여는 모드(BINARY, TEXT, LEGACY BINARY, LEGACY TEXT)와 그에 딸린 옵션이에요. TEXT MODE는 ENCODING(UTF-8, DEFAULT, NON-UNICODE)과 줄바꿈 WITH ... LINEFEED를, LEGACY 모드는 바이트 순서(BIG/LITTLE ENDIAN)와 CODE PAGE를 정해요.","OPEN DATASET gv_file FOR OUTPUT\n  IN TEXT MODE ENCODING UTF-8 WITH BYTE-ORDER MARK\n  WITH WINDOWS LINEFEED.\n\nOPEN DATASET gv_old FOR INPUT\n  IN LEGACY TEXT MODE BIG ENDIAN CODE PAGE '1100'.",""],
+["OPEN DATASET, TYPE / FILTER (OS 옵션)","abapopen_dataset_os_addition.htm","file",0,"운영체제에 따라 달라지는 옵션이에요. TYPE은 파일 속성(줄바꿈 종류 등)을 OS에 넘기고, FILTER는 파일을 읽고 쓸 때 거칠 OS 명령(파이프, 예: 압축)을 지정해요.","OPEN DATASET gv_file FOR OUTPUT IN BINARY MODE\n  FILTER 'gzip'.\n\" 쓴 데이터가 gzip을 거쳐 압축돼요 (Unix, Windows에서 파이프 지원 시)",""]
 );
 
 Object.assign(DETAIL, {
@@ -74,6 +74,7 @@ Object.assign(DETAIL, {
   ]
 },
 "IMPORT, 변환 옵션 (ACCEPTING PADDING ...)": {
+  lvl: "심화", pre: [],
   g: [
     ["옵션", [
       ["ACCEPTING PADDING", "대상이 더 길어도 돼요(c 외에 n, p, x도). 구조 끝에 성분이 더 있어도 돼요", ""],
@@ -81,8 +82,7 @@ Object.assign(DETAIL, {
       ["IGNORING STRUCTURE BOUNDARIES", "하위 구조·INCLUDE로 생긴 구조 차이를 무시하고 평평하게 맞춰요", ""],
       ["IGNORING CONVERSION ERRORS [REPLACEMENT CHARACTER rc]", "코드 페이지 변환 오류(CX_SY_CONVERSION_CODEPAGE)를 막고 못 바꾼 글자를 rc로", "REPLACEMENT CHARACTER '#'"],
       ["IN CHAR-TO-HEX MODE", "c로 저장된 데이터를 변환 없이 x 대상에 넣어요", ""],
-      ["CODE PAGE INTO cp", "저장할 때의 코드 페이지 ID(TCP00-CPCODEPAGE)를 받아요", ""],
-      ["ENDIAN INTO endian", "저장할 때의 바이트 순서(B 또는 L, 타입 abap_endian)를 받아요", ""]
+      ["CODE PAGE INTO cp", "저장할 때의 코드 페이지 ID(TCP00-CPCODEPAGE)를 받아요", ""]
     ]],
     ["저장 위치별 사용 가능", [
       ["ACCEPTING PADDING/TRUNCATION, IGNORING STRUCTURE BOUNDARIES", "모든 위치", ""],
@@ -90,18 +90,30 @@ Object.assign(DETAIL, {
       ["CODE PAGE INTO, ENDIAN INTO", "DATA BUFFER, INTERNAL TABLE, DATABASE 등", ""]
     ]]
   ],
-  n: ["PADDING·TRUNCATION과 IGNORING STRUCTURE BOUNDARIES는 같이 쓸 수 없어요. IN CHAR-TO-HEX MODE도 다른 변환 옵션과 같이 못 써요."],
-  chk: ["CODE PAGE INTO, ENDIAN INTO의 저장 위치별 허용(SM, SB 열)은 원문 표에서 확인해요."]
+  n: [
+    "PADDING·TRUNCATION과 IGNORING STRUCTURE BOUNDARIES는 같이 쓸 수 없어요. IN CHAR-TO-HEX MODE도 다른 변환 옵션과 같이 못 써요.",
+    "나머지 옵션과 주의는 [[IMPORT, 변환 옵션 (ACCEPTING PADDING ...), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "CODE PAGE INTO, ENDIAN INTO의 저장 위치별 허용(SM, SB 열)은 원문 표에서 확인해요."
+  ]
 },
 "CL_ABAP_EXPIMP_UTILITIES": {
-  g: [["하는 일", [
-    ["일부 키로 찾기", "ID나 영역의 일부만 주고 전체 키를 알아내요", ""],
-    ["일부 키로 지우기", "여러 클러스터를 한꺼번에 지워요", ""],
-    ["형식 바꾸기", "릴리스마다 다른 내부 형식을 바꿔요", ""],
-    ["DBUF_IMPORT_CREATE_DATA", "DATA BUFFER의 클러스터를 읽으면서 대상 데이터 객체를 동적으로 만들어요", ""]
-  ]]],
-  n: ["추상 클래스이고 하위 클래스의 메서드를 써요. 응용 프로그램에서는 지금 클라이언트의 데이터만 다뤄요."],
-  chk: ["메서드 이름·파라미터(dbuf 등)는 서버의 클래스 문서에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["하는 일", [
+      ["일부 키로 찾기", "ID나 영역의 일부만 주고 전체 키를 알아내요", ""],
+      ["일부 키로 지우기", "여러 클러스터를 한꺼번에 지워요", ""],
+      ["형식 바꾸기", "릴리스마다 다른 내부 형식을 바꿔요", ""],
+      ["DBUF_IMPORT_CREATE_DATA", "DATA BUFFER의 클러스터를 읽으면서 대상 데이터 객체를 동적으로 만들어요", ""]
+    ]]
+  ],
+  n: [
+    "추상 클래스이고 하위 클래스의 메서드를 써요. 응용 프로그램에서는 지금 클라이언트의 데이터만 다뤄요."
+  ],
+  chk: [
+    "메서드 이름·파라미터(dbuf 등)는 서버의 클래스 문서에서 확인해요."
+  ]
 },
 "ABAP 파일 인터페이스": {
   lvl: "기본", pre: ["OPEN DATASET", "TRANSFER", "READ DATASET"],
@@ -168,7 +180,7 @@ Object.assign(DETAIL, {
   ]
 },
 "OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지": {
-  src: ["abapopen_dataset_encoding.htm", "abapopen_dataset_linefeed.htm", "abapopen_dataset_endian.htm", "abapopen_dataset_code_page.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["모드", [
       ["IN BINARY MODE", "바이트를 그대로 읽고 써요", ""],
@@ -186,20 +198,33 @@ Object.assign(DETAIL, {
       ["SMART", "읽을 때 LF, CRLF 모두 인식. 쓸 때는 기존 파일의 표시를 따라요", ""],
       ["UNIX / WINDOWS", "항상 LF / 항상 CRLF", ""],
       ["생략", "OS 기준. Windows는 프로필 파라미터 abap/NTfmode, 기존 파일은 첫 줄바꿈 표시를 따라요", ""]
-    ]],
-    ["LEGACY 모드 옵션", [
-      ["BIG ENDIAN | LITTLE ENDIAN", "숫자 바이트 순서", ""],
-      ["CODE PAGE cp", "TCP00의 코드 페이지 번호", "CODE PAGE '1100'"]
     ]]
   ],
-  n: ["새 파일은 TEXT MODE ENCODING UTF-8로 쓰는 게 기본이에요. LEGACY 모드는 옛 시스템과 파일을 주고받을 때만 써요."]
+  n: [
+    "새 파일은 TEXT MODE ENCODING UTF-8로 쓰는 게 기본이에요. LEGACY 모드는 옛 시스템과 파일을 주고받을 때만 써요.",
+    "나머지 옵션과 주의는 [[OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapopen_dataset_encoding.htm",
+    "abapopen_dataset_linefeed.htm",
+    "abapopen_dataset_endian.htm",
+    "abapopen_dataset_code_page.htm"
+  ]
 },
 "OPEN DATASET, TYPE / FILTER (OS 옵션)": {
-  g: [["옵션", [
-    ["TYPE attr", "Windows가 아니면 OS 고유 파라미터를 검사 없이 그대로 넘겨요. Windows의 텍스트 파일(WITH LINEFEED 없이)은 'UNIX'/'NT'로 줄바꿈을 정해요", "TYPE 'NT'"],
-    ["FILTER opcom", "OS 명령을 파이프로 연결해 읽기·쓰기 데이터를 거르게 해요. 파이프를 지원하는 OS(Unix, Windows)만", "FILTER 'gzip'"]
-  ]]],
-  n: ["FILTER는 S_DATASET의 '필터 읽기·쓰기' 활동 권한이 필요해요. 없으면 CX_SY_FILE_AUTHORITY(OPEN_PIPE_NO_AUTHORITY), 파이프 미지원이면 CX_SY_PIPES_NOT_SUPPORTED예요.", "FILTER 명령은 OS 명령 실행이라 외부 입력을 절대 넣지 말아요."],
-  chk: ["TYPE에 넣을 수 있는 값은 OS마다 달라요. 원문 표를 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["TYPE attr", "Windows가 아니면 OS 고유 파라미터를 검사 없이 그대로 넘겨요. Windows의 텍스트 파일(WITH LINEFEED 없이)은 'UNIX'/'NT'로 줄바꿈을 정해요", "TYPE 'NT'"],
+      ["FILTER opcom", "OS 명령을 파이프로 연결해 읽기·쓰기 데이터를 거르게 해요. 파이프를 지원하는 OS(Unix, Windows)만", "FILTER 'gzip'"]
+    ]]
+  ],
+  n: [
+    "FILTER는 S_DATASET의 '필터 읽기·쓰기' 활동 권한이 필요해요. 없으면 CX_SY_FILE_AUTHORITY(OPEN_PIPE_NO_AUTHORITY), 파이프 미지원이면 CX_SY_PIPES_NOT_SUPPORTED예요.",
+    "FILTER 명령은 OS 명령 실행이라 외부 입력을 절대 넣지 말아요."
+  ],
+  chk: [
+    "TYPE에 넣을 수 있는 값은 OS마다 달라요. 원문 표를 확인해요."
+  ]
 }
 });

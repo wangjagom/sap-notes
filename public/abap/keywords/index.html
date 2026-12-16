@@ -2234,8 +2234,15 @@ Object.assign(DETAIL, {
   ]
 },
 "DESCRIBE DISTANCE": {
-  g: [["옵션", [["DESCRIBE DISTANCE BETWEEN a AND b INTO 변수 IN BYTE MODE", "두 필드 사이의 바이트 거리를 구해요.", ""]]]],
-  n: ["거의 쓰지 않아요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["DESCRIBE DISTANCE BETWEEN a AND b INTO 변수 IN BYTE MODE", "두 필드 사이의 바이트 거리를 구해요.", ""]
+    ]]
+  ],
+  n: [
+    "거의 쓰지 않아요."
+  ]
 },
 "DESCRIBE FIELD": {
   lvl: "기본", pre: [],
@@ -2393,8 +2400,18 @@ Object.assign(DETAIL, {
   ]
 },
 "TYPES BEGIN OF MESH": {
-  g: [["옵션", [["BEGIN OF MESH 이름, 노드 TYPE 테이블타입 ASSOCIATION 이름 TO 노드 ON ..., END OF MESH 이름", "인터널 테이블들을 연결 관계로 묶어요.", ""]]]],
-  n: ["고급 기능이에요. 수업 범위 밖이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF MESH 이름, 노드 TYPE 테이블타입 ASSOCIATION 이름 TO 노드 ON ..., END OF MESH 이름", "인터널 테이블들을 연결 관계로 묶어요.", ""]
+    ]]
+  ],
+  n: [
+    "고급 기능이에요. 수업 범위 밖이에요."
+  ],
+  src: [
+    "abaptypes_mesh_association.htm"
+  ]
 },
 "TYPES, RANGE OF": {
   lvl: "기본", pre: [],
@@ -2437,11 +2454,16 @@ Object.assign(DETAIL, {
   ]
 },
 "CONVERT UTCLONG": {
-  g: [["방향", [
-    ["CONVERT UTCLONG ts TIME ZONE tz INTO DATE d TIME t", "utclong을 날짜·시각으로 바꿔요.", ""],
-    ["CONVERT DATE d TIME t TIME ZONE tz INTO UTCLONG ts", "날짜·시각을 utclong으로 바꿔요.", ""]
-  ]]],
-  n: ["utclong은 7.54에 들어온 타임스탬프 전용 타입이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["방향", [
+      ["CONVERT UTCLONG ts TIME ZONE tz INTO DATE d TIME t", "utclong을 날짜·시각으로 바꿔요.", ""],
+      ["CONVERT DATE d TIME t TIME ZONE tz INTO UTCLONG ts", "날짜·시각을 utclong으로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "utclong은 7.54에 들어온 타임스탬프 전용 타입이에요."
+  ]
 },
 "GET TIME": {
   lvl: "기본", pre: [],
@@ -4642,9 +4664,39 @@ Object.assign(DETAIL, {
     "숫자를 글자로 바꾼 뒤 앞 공백을 없앨 때 많이 써요."
   ]
 },
-"CONVERT TEXT": { g: [["옵션", [["CONVERT TEXT 글자 INTO SORTABLE CODE 변수.", "언어 규칙에 맞게 정렬할 수 있는 바이트 값으로 바꿔요.", ""]]]], n: ["보통은 SORT ... AS TEXT로 충분해요."] },
-"GET BIT": { g: [["옵션", [["GET BIT n OF 바이트값 INTO 변수.", "n번째 비트(0 또는 1)를 읽어요.", ""]]]], n: [] },
-"OVERLAY": { g: [["옵션", [["OVERLAY a WITH b [USING 문자].", "a의 공백(또는 정한 문자) 자리를 b의 같은 위치 문자로 채워요.", ""]]]], n: [] },
+"CONVERT TEXT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CONVERT TEXT 글자 INTO SORTABLE CODE 변수.", "언어 규칙에 맞게 정렬할 수 있는 바이트 값으로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+    "보통은 SORT ... AS TEXT로 충분해요."
+  ]
+},
+"GET BIT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GET BIT n OF 바이트값 INTO 변수.", "n번째 비트(0 또는 1)를 읽어요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"OVERLAY": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["OVERLAY a WITH b [USING 문자].", "a의 공백(또는 정한 문자) 자리를 b의 같은 위치 문자로 채워요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "REPLACE substring WITH": {
   lvl: "기본", pre: [],
   g: [
@@ -4656,7 +4708,17 @@ Object.assign(DETAIL, {
     "새 코드에서는 REPLACE [FIRST|ALL] OCCURRENCES OF ... IN ... WITH ... 모양을 써요."
   ]
 },
-"SET BIT": { g: [["옵션", [["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]]]], n: [] },
+"SET BIT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "SHIFT": {
   lvl: "입문", pre: [],
   g: [
@@ -4827,7 +4889,19 @@ Object.assign(DETAIL, {
     "abendescriptive_functions_binary.htm"
   ]
 },
-"segment( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""], ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]]]], n: ["조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."] },
+"segment( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""],
+      ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]
+    ]]
+  ],
+  n: [
+    "조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."
+  ]
+},
 "shift_left( ), shift_right( )": {
   lvl: "기본", pre: [],
   g: [
@@ -4853,7 +4927,18 @@ Object.assign(DETAIL, {
 
   ]
 },
-"escape( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["format", "cl_abap_format=>e_url, e_json_string, e_xss_html 등 규칙이에요.", "escape( val = s format = cl_abap_format=>e_url )"]]]], n: ["사용자 입력을 HTML·URL에 넣을 때 보안을 위해 꼭 써요."] },
+"escape( )": {
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "원래 글자예요.", ""],
+      ["format", "cl_abap_format=>e_url, e_json_string, e_xss_html 등 규칙이에요.", "escape( val = s format = cl_abap_format=>e_url )"]
+    ]]
+  ],
+  n: [
+    "사용자 입력을 HTML·URL에 넣을 때 보안을 위해 꼭 써요."
+  ]
+},
 "concat_lines_of( )": {
   lvl: "기본", pre: [],
   g: [
@@ -10509,24 +10594,24 @@ Object.assign(DETAIL, {
 D.push(
 ["문자열 템플릿 서식 옵션","abapcompute_string_format_options.htm","str",0,"문자열 템플릿 | | 안의 { 값 } 뒤에 붙여서 폭, 정렬, 대소문자, 부호, 소수 자리, 날짜·시각 모양 등을 정하는 옵션 18가지예요.","DATA(gv_line) = |{ gv_carrid WIDTH = 5 }{ gv_price DECIMALS = 2 NUMBER = USER }|.\nDATA(gv_date) = |{ sy-datum DATE = ISO }|.          \" 2026-12-04\nDATA(gv_no)   = |{ gv_matnr ALPHA = OUT }|.         \" 앞의 0 지우기\nDATA(gv_code) = |{ gv_id WIDTH = 8 ALIGN = RIGHT PAD = '0' }|.",""],
 ["문자열 처리 기본 (뒤 공백, 글자·바이트)","abenstring_processing_trail_blanks.htm","str",0,"c처럼 길이가 정해진 글자 타입은 대부분의 처리에서 뒤 공백이 지워지고, string은 공백을 그대로 지켜요. 글자 처리와 바이트 처리에 쓸 수 있는 타입도 정해져 있어요.","DATA gv_c TYPE c LENGTH 10 VALUE 'AB'.\nDATA gv_s TYPE string.\nDATA gv_t TYPE string.\n\ngv_s = gv_c && `|`.      \" `AB|` (c의 뒤 공백은 사라져요)\ngv_t = `AB   ` && `|`.   \" `AB   |` (string은 그대로)",""],
-["줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)","abenline_feed.htm","str",0,"줄바꿈(LF), 캐리지 리턴(CR), 탭 같은 제어 문자를 다루는 방법이에요. 문자열 템플릿의 \\n, \\r, \\t로 바로 만들 수 있어서 CL_ABAP_CHAR_UTILITIES 상수는 이제 거의 필요 없어요.","DATA(lv_text) = |1번 줄\\n2번 줄|.\nDATA(lv_csv)  = |LH\\t0400\\r\\n|.\n\n\" 줄바꿈을 공백으로 바꾸기\nlv_text = replace( val = lv_text sub = |\\n| with = ` ` occ = 0 ).",""],
+["줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)","abenline_feed.htm","str",0,"줄바꿈(LF), 캐리지 리턴(CR), 탭 같은 제어 문자를 다루는 방법이에요. 문자열 템플릿의 \\n, \\r, \\t로 바로 만들 수 있어서 CL_ABAP_CHAR_UTILITIES 상수는 이제 거의 필요 없어요.","DATA(gv_text) = |1번 줄\\n2번 줄|.\nDATA(gv_csv)  = |LH\\t0400\\r\\n|.\n\n\" 줄바꿈을 공백으로 바꾸기\ngv_text = replace( val = gv_text sub = |\\n| with = ` ` occ = 0 ).",""],
 ["&&= (연결 대입)","abencalculation_assignment_string.htm","str",0,"lhs = lhs && rhs를 줄여 쓴 거예요. 문자열 뒤에 이어 붙여요.","DATA gv_list TYPE string.\nDO 3 TIMES.\n  gv_list &&= |{ sy-index }, |.\nENDDO.\n\" gv_list = `1, 2, 3, `",""],
-["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)","abenstring_functions_common_paras.htm","str",0,"여러 문자열 함수가 같은 이름의 파라미터를 같은 뜻으로 써요. 한 번 알아 두면 find, replace, substring, count 같은 함수에 그대로 적용돼요.","DATA(lv_pos) = find( val = `aAbBcC` sub = `B` case = abap_false ).   \" 2\nDATA(lv_new) = replace( val = `XX` sub = `X` with = `U` occ = -1 ).   \" `XU`\nDATA(lv_cut) = substring( val = `ABCDEF` off = 2 len = 3 ).          \" `CDE`",""],
-["char_off( )","abenlength_functions_args.htm","str",0,"정한 위치(off)에서 add 글자만큼 떨어진 글자의 위치를 돌려줘요. 범위 밖이면 -1이에요.","DATA(lv_off) = char_off( val = `12345678` add = 4 off = 3 ).   \" 7",""],
-["distance( )","abendistance_functions.htm","str",0,"두 문자열이 얼마나 다른지(레벤슈타인 거리)를 돌려줘요. 한쪽을 다른 쪽으로 바꾸는 데 필요한 삽입·삭제·교체 횟수의 최솟값이에요.","DATA(lv_d1) = distance( val1 = `abcdefg` val2 = `abcXefg` ).   \" 1\nDATA(lv_d2) = distance( val1 = `abcdefg` val2 = `aXcdXXg` ).   \" 3",""],
-["cmax( ), cmin( )","abencmax_cmin_functions.htm","str",0,"글자 2~9개 중에서 코드 페이지 순서로 가장 큰 값 또는 가장 작은 값을 돌려줘요. 결과는 string이에요.","DATA(lv_max) = cmax( val1 = `LH` val2 = `AA` val3 = `UA` ).   \" `UA`",""],
-["insert( )","abeninsert_functions.htm","str",0,"문자열의 정한 위치(off)에 다른 문자열을 끼워 넣은 결과를 돌려줘요. off가 없으면 맨 앞에 넣어요.","DATA(lv_s) = insert( val = `0400` sub = `LH-` ).          \" `LH-0400`\nDATA(lv_t) = insert( val = `20261204` sub = `-` off = 4 ).   \" `2026-1204`",""],
+["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)","abenstring_functions_common_paras.htm","str",0,"여러 문자열 함수가 같은 이름의 파라미터를 같은 뜻으로 써요. 한 번 알아 두면 find, replace, substring, count 같은 함수에 그대로 적용돼요.","DATA(gv_pos) = find( val = `aAbBcC` sub = `B` case = abap_false ).   \" 2\nDATA(gv_new) = replace( val = `XX` sub = `X` with = `U` occ = -1 ).   \" `XU`\nDATA(gv_cut) = substring( val = `ABCDEF` off = 2 len = 3 ).          \" `CDE`",""],
+["char_off( )","abenlength_functions_args.htm","str",0,"정한 위치(off)에서 add 글자만큼 떨어진 글자의 위치를 돌려줘요. 범위 밖이면 -1이에요.","DATA(gv_off) = char_off( val = `12345678` add = 4 off = 3 ).   \" 7",""],
+["distance( )","abendistance_functions.htm","str",0,"두 문자열이 얼마나 다른지(레벤슈타인 거리)를 돌려줘요. 한쪽을 다른 쪽으로 바꾸는 데 필요한 삽입·삭제·교체 횟수의 최솟값이에요.","DATA(gv_d1) = distance( val1 = `abcdefg` val2 = `abcXefg` ).   \" 1\nDATA(gv_d2) = distance( val1 = `abcdefg` val2 = `aXcdXXg` ).   \" 3",""],
+["cmax( ), cmin( )","abencmax_cmin_functions.htm","str",0,"글자 2~9개 중에서 코드 페이지 순서로 가장 큰 값 또는 가장 작은 값을 돌려줘요. 결과는 string이에요.","DATA(gv_max) = cmax( val1 = `LH` val2 = `AA` val3 = `UA` ).   \" `UA`",""],
+["insert( )","abeninsert_functions.htm","str",0,"문자열의 정한 위치(off)에 다른 문자열을 끼워 넣은 결과를 돌려줘요. off가 없으면 맨 앞에 넣어요.","DATA(gv_s) = insert( val = `0400` sub = `LH-` ).          \" `LH-0400`\nDATA(gv_t) = insert( val = `20261204` sub = `-` off = 4 ).   \" `2026-1204`",""],
 ["match( )","abenmatch_functions.htm","str",0,"정규식에 맞는 부분 문자열을 찾아서 돌려줘요. occ로 몇 번째 것을 가져올지 정해요.","DATA(gv_m) = match( val = `x1 x2 x3` pcre = `x.` occ = 2 ).   \" `x2`",""],
-["repeat( )","abenrepeat_functions.htm","str",0,"문자열을 정한 횟수만큼 반복한 결과를 돌려줘요.","DATA(lv_line)  = repeat( val = `-` occ = 20 ).\nDATA(lv_blank) = repeat( val = ` ` occ = 10 ).",""],
-["reverse( )","abenreverse_functions.htm","str",0,"글자 순서를 거꾸로 뒤집은 결과를 돌려줘요.","DATA(lv_r) = reverse( `ABAP` ).   \" `PABA`",""],
-["정규식 (PCRE)","abenregular_expressions.htm","str",0,"글자 패턴으로 찾고, 바꾸고, 형식이 맞는지 검사하는 정규식이에요. 7.58에서는 PCRE 문법을 써요. 옛 POSIX 문법은 쓰지 말 것으로 바뀌었어요.","\" 찾기\nFIND PCRE `\\d{4}` IN lv_text MATCH OFFSET DATA(lv_off).\n\" 바꾸기\nREPLACE ALL OCCURRENCES OF PCRE `\\s+` IN lv_text WITH ` `.\n\" 형식 검사\nIF matches( val = lv_mail pcre = `[\\w.]+@[\\w.]+` ).\nENDIF.",""],
-["정규식 특수 문자 (PCRE)","abenregex_pcre_syntax_specials.htm","str",0,"PCRE 정규식에서 자주 쓰는 특수 문자 정리예요. 7.58 원문도 PCRE 문법 전체는 Perl 문서(perlre)를 보라고 안내해요.","FIND ALL OCCURRENCES OF PCRE `([A-Z]{2})(\\d{4})` IN lv_text\n     RESULTS DATA(lt_hits).",""],
-["CL_ABAP_REGEX, CL_ABAP_MATCHER","abenregex_system_classes.htm","str",0,"정규식을 객체로 만들어 두고(CL_ABAP_REGEX) 여러 번 쓰거나, 찾은 결과를 하나씩 꺼내 볼 때(CL_ABAP_MATCHER) 쓰는 시스템 클래스예요.","DATA(lo_re) = cl_abap_regex=>create_pcre( pattern = `\\d+` ).\nDATA(lo_m)  = lo_re->create_matcher( text = `LH 400, UA 941` ).\nWHILE lo_m->find_next( ).\n  DATA(lv_num) = lo_m->get_match( )-length.\nENDWHILE.",""],
-["비트 식 (BIT-AND, BIT-OR, BIT-XOR, BIT-NOT)","abapcompute_bit.htm","str",0,"x, xstring 같은 바이트형 값을 비트 단위로 계산해요. 여러 켜짐/꺼짐 값을 한 바이트열에 담을 때 써요.","DATA lv_a TYPE x LENGTH 1 VALUE '0F'.\nDATA lv_b TYPE x LENGTH 1 VALUE '33'.\nDATA(lv_and) = lv_a BIT-AND lv_b.   \" 03\nDATA(lv_or)  = lv_a BIT-OR lv_b.    \" 3F\nDATA(lv_not) = BIT-NOT lv_a.        \" F0",""],
-["bit-set( )","abenbit_functions.htm","str",0,"n번째 비트만 1인 바이트열(xstring)을 돌려줘요. 비트 식과 함께 특정 비트를 켜거나 검사할 때 써요.","DATA(lv_mask) = bit-set( 3 ).   \" 20 (3번째 비트만 1)",""],
-["CL_ABAP_CONV_CODEPAGE (코드 페이지 변환)","abencl_abap_conv_codepage.htm","str",0,"string을 UTF-8 같은 코드 페이지의 바이트열(xstring)로 바꾸거나, 그 반대로 바꿔요. 파일, HTTP, 외부 시스템과 주고받을 때 써요.","DATA(lv_x) = cl_abap_conv_codepage=>create_out( )->convert( `Hello` ).\nDATA(lv_s) = cl_abap_conv_codepage=>create_in( )->convert( lv_x ).",""],
-["CL_ABAP_GZIP (압축)","abencl_abap_gzip.htm","str",0,"글자나 바이트 데이터를 GZIP으로 압축하고 풀어요.","cl_abap_gzip=>compress_text(\n  EXPORTING text_in  = lv_text\n  IMPORTING gzip_out = DATA(lv_zip) ).",""],
-["CL_ABAP_STRING_UTILITIES (뒤 공백)","abenstring_util.htm","str",0,"c 필드를 뒤 공백까지 지켜서 string에 넣거나(C2STR_PRESERVING_BLANKS), string의 뒤 공백을 지워요(DEL_TRAILING_BLANKS). 지금은 내장 함수로도 같은 일을 할 수 있어요.","cl_abap_string_utilities=>del_trailing_blanks( CHANGING str = lv_text ).",""]
+["repeat( )","abenrepeat_functions.htm","str",0,"문자열을 정한 횟수만큼 반복한 결과를 돌려줘요.","DATA(gv_line)  = repeat( val = `-` occ = 20 ).\nDATA(gv_blank) = repeat( val = ` ` occ = 10 ).",""],
+["reverse( )","abenreverse_functions.htm","str",0,"글자 순서를 거꾸로 뒤집은 결과를 돌려줘요.","DATA(gv_r) = reverse( `ABAP` ).   \" `PABA`",""],
+["정규식 (PCRE)","abenregular_expressions.htm","str",0,"글자 패턴으로 찾고, 바꾸고, 형식이 맞는지 검사하는 정규식이에요. 7.58에서는 PCRE 문법을 써요. 옛 POSIX 문법은 쓰지 말 것으로 바뀌었어요.","\" 찾기\nFIND PCRE `\\d{4}` IN gv_text MATCH OFFSET DATA(gv_off).\n\" 바꾸기\nREPLACE ALL OCCURRENCES OF PCRE `\\s+` IN gv_text WITH ` `.\n\" 형식 검사\nIF matches( val = gv_mail pcre = `[\\w.]+@[\\w.]+` ).\nENDIF.",""],
+["정규식 특수 문자 (PCRE)","abenregex_pcre_syntax_specials.htm","str",0,"PCRE 정규식에서 자주 쓰는 특수 문자 정리예요. 7.58 원문도 PCRE 문법 전체는 Perl 문서(perlre)를 보라고 안내해요.","FIND ALL OCCURRENCES OF PCRE `([A-Z]{2})(\\d{4})` IN gv_text\n     RESULTS DATA(gt_hits).",""],
+["CL_ABAP_REGEX, CL_ABAP_MATCHER","abenregex_system_classes.htm","str",0,"정규식을 객체로 만들어 두고(CL_ABAP_REGEX) 여러 번 쓰거나, 찾은 결과를 하나씩 꺼내 볼 때(CL_ABAP_MATCHER) 쓰는 시스템 클래스예요.","DATA(lo_re) = cl_abap_regex=>create_pcre( pattern = `\\d+` ).\nDATA(lo_m)  = lo_re->create_matcher( text = `LH 400, UA 941` ).\nWHILE lo_m->find_next( ).\n  DATA(gv_num) = lo_m->get_match( )-length.\nENDWHILE.",""],
+["비트 식 (BIT-AND, BIT-OR, BIT-XOR, BIT-NOT)","abapcompute_bit.htm","str",0,"x, xstring 같은 바이트형 값을 비트 단위로 계산해요. 여러 켜짐/꺼짐 값을 한 바이트열에 담을 때 써요.","DATA gv_a TYPE x LENGTH 1 VALUE '0F'.\nDATA gv_b TYPE x LENGTH 1 VALUE '33'.\nDATA(gv_and) = gv_a BIT-AND gv_b.   \" 03\nDATA(gv_or)  = gv_a BIT-OR gv_b.    \" 3F\nDATA(gv_not) = BIT-NOT gv_a.        \" F0",""],
+["bit-set( )","abenbit_functions.htm","str",0,"n번째 비트만 1인 바이트열(xstring)을 돌려줘요. 비트 식과 함께 특정 비트를 켜거나 검사할 때 써요.","DATA(gv_mask) = bit-set( 3 ).   \" 20 (3번째 비트만 1)",""],
+["CL_ABAP_CONV_CODEPAGE (코드 페이지 변환)","abencl_abap_conv_codepage.htm","str",0,"string을 UTF-8 같은 코드 페이지의 바이트열(xstring)로 바꾸거나, 그 반대로 바꿔요. 파일, HTTP, 외부 시스템과 주고받을 때 써요.","DATA(gv_x) = cl_abap_conv_codepage=>create_out( )->convert( `Hello` ).\nDATA(gv_s) = cl_abap_conv_codepage=>create_in( )->convert( gv_x ).",""],
+["CL_ABAP_GZIP (압축)","abencl_abap_gzip.htm","str",0,"글자나 바이트 데이터를 GZIP으로 압축하고 풀어요.","cl_abap_gzip=>compress_text(\n  EXPORTING text_in  = gv_text\n  IMPORTING gzip_out = DATA(gv_zip) ).",""],
+["CL_ABAP_STRING_UTILITIES (뒤 공백)","abenstring_util.htm","str",0,"c 필드를 뒤 공백까지 지켜서 string에 넣거나(C2STR_PRESERVING_BLANKS), string의 뒤 공백을 지워요(DEL_TRAILING_BLANKS). 지금은 내장 함수로도 같은 일을 할 수 있어요.","cl_abap_string_utilities=>del_trailing_blanks( CHANGING str = gv_text ).",""]
 );
 
 Object.assign(DETAIL, {
@@ -10602,17 +10687,23 @@ Object.assign(DETAIL, {
   ]
 },
 "줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)": {
-  src: ["abencl_abap_char_utilities.htm", "abenstring_templates_separators.htm"],
-  g: [["제어 문자", [
-    ["|\\n|", "줄바꿈(LF, 16진수 0A)이에요. cl_abap_char_utilities=>newline과 같아요.", ""],
-    ["|\\r|", "캐리지 리턴(CR, 0D)이에요.", ""],
-    ["|\\r\\n|", "CR+LF예요. 윈도 텍스트 파일 줄 끝이에요. cl_abap_char_utilities=>cr_lf와 같아요.", ""],
-    ["|\\t|", "탭(09)이에요. cl_abap_char_utilities=>horizontal_tab과 같아요.", ""]
-  ], ["모양", "뜻", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["제어 문자", [
+      ["|\\n|", "줄바꿈(LF, 16진수 0A)이에요. cl_abap_char_utilities=>newline과 같아요.", ""],
+      ["|\\r|", "캐리지 리턴(CR, 0D)이에요.", ""],
+      ["|\\r\\n|", "CR+LF예요. 윈도 텍스트 파일 줄 끝이에요. cl_abap_char_utilities=>cr_lf와 같아요.", ""],
+      ["|\\t|", "탭(09)이에요. cl_abap_char_utilities=>horizontal_tab과 같아요.", ""]
+    ], ["모양", "뜻", "예"]]
+  ],
   n: [
     "제어 문자를 어떻게 보여 줄지는 받는 쪽이 정해요. 텍스트 편집기는 줄을 바꾸지만, HTML은 공백으로 봐요.",
     "클래식 리스트(WRITE)와 다이나프로 화면에서는 제어 문자가 #으로 보여요.",
     "CL_ABAP_CHAR_UTILITIES에는 제어 문자 말고도 문자열 처리에 쓰는 상수와 메서드가 있어요. 자세한 내용은 클래스 문서를 봐요."
+  ],
+  src: [
+    "abencl_abap_char_utilities.htm",
+    "abenstring_templates_separators.htm"
   ]
 },
 "&&= (연결 대입)": {
@@ -10629,45 +10720,82 @@ Object.assign(DETAIL, {
   ]
 },
 "문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)": {
-  src: ["abenstring_functions_val.htm", "abenstring_functions_sub.htm", "abenstring_functions_off_len.htm", "abenstring_functions_occ.htm", "abenstring_functions_case.htm", "abenstring_functions_regex.htm"],
-  g: [["파라미터", [
-    ["val = 문자열", "처리할 문자열이에요. 파라미터가 val 하나뿐이면 val = 를 생략할 수 있어요. c 타입이면 뒤 공백은 무시해요.", "to_upper( `abc` )"],
-    ["sub = 문자열", "찾거나 넣을 문자열이에요. c 타입이면 뒤 공백은 무시해요.", "count( val = 'axaxa' sub = 'x' )  \" 2"],
-    ["off = n", "처리를 시작할 위치(0부터)예요. 기본은 0이에요.", ""],
-    ["len = n", "처리할 길이예요. 기본은 off부터 끝까지예요.", ""],
-    ["occ = n", "몇 번째로 찾은 것인지예요. 1이면 첫째, -1이면 마지막이에요. 기본은 1이에요. replace에서만 0이 '모두'예요.", "replace( ... occ = 0 )"],
-    ["case = abap_true | abap_false", "abap_false면 대소문자를 구분하지 않아요. 기본은 구분해요.", ""],
-    ["pcre = 정규식 / xpath = 정규식", "sub 대신 정규식으로 찾아요. 빈 정규식은 예외예요.", "count( val = s pcre = `\\w` )"]
-  ], ["파라미터", "뜻", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val = 문자열", "처리할 문자열이에요. 파라미터가 val 하나뿐이면 val = 를 생략할 수 있어요. c 타입이면 뒤 공백은 무시해요.", "to_upper( `abc` )"],
+      ["sub = 문자열", "찾거나 넣을 문자열이에요. c 타입이면 뒤 공백은 무시해요.", "count( val = 'axaxa' sub = 'x' )  \" 2"],
+      ["off = n", "처리를 시작할 위치(0부터)예요. 기본은 0이에요.", ""],
+      ["len = n", "처리할 길이예요. 기본은 off부터 끝까지예요.", ""],
+      ["occ = n", "몇 번째로 찾은 것인지예요. 1이면 첫째, -1이면 마지막이에요. 기본은 1이에요. replace에서만 0이 '모두'예요.", "replace( ... occ = 0 )"],
+      ["case = abap_true | abap_false", "abap_false면 대소문자를 구분하지 않아요. 기본은 구분해요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
   n: [
     "off, len이 음수이거나 문자열 범위를 벗어나면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요.",
     "occ가 음수면 off, len의 기본값도 바뀌어요. 끝에서부터 거꾸로 찾는 범위가 돼요.",
     "pcre, xpath에 넘긴 정규식은 확장 모드로 읽어요. 패턴 안의 공백과 줄바꿈은 무시되고 # 뒤는 주석이에요. 공백을 찾으려면 \\s나 (?-x)를 써요.",
-    "옛 파라미터 regex(POSIX 정규식)는 쓰지 않아요."
+    "나머지 옵션과 주의는 [[문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenstring_functions_val.htm",
+    "abenstring_functions_sub.htm",
+    "abenstring_functions_off_len.htm",
+    "abenstring_functions_occ.htm",
+    "abenstring_functions_case.htm",
+    "abenstring_functions_regex.htm"
   ]
 },
 "char_off( )": {
-  g: [["파라미터", [
-    ["val = 문자열", "대상 문자열이에요.", ""],
-    ["add = n", "기준 위치에서 몇 글자 떨어졌는지예요. 음수면 왼쪽이에요.", ""],
-    ["off = n", "기준 위치예요. 기본은 0이에요.", ""]
-  ], ["파라미터", "뜻", "예"]]],
-  n: ["off가 문자열 길이보다 크면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요.", "예전 비유니코드 2바이트 시스템에서 글자 위치를 구할 때 쓰던 함수예요. 지금은 쓸 일이 거의 없어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val = 문자열", "대상 문자열이에요.", ""],
+      ["add = n", "기준 위치에서 몇 글자 떨어졌는지예요. 음수면 왼쪽이에요.", ""],
+      ["off = n", "기준 위치예요. 기본은 0이에요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "off가 문자열 길이보다 크면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요.",
+    "예전 비유니코드 2바이트 시스템에서 글자 위치를 구할 때 쓰던 함수예요. 지금은 쓸 일이 거의 없어요."
+  ]
 },
 "distance( )": {
-  g: [["파라미터", [
-    ["val1, val2", "비교할 두 문자열이에요.", ""],
-    ["max = n", "거리가 n보다 커지면 계산을 멈추고 n을 돌려줘요. 0 이하면 예외(CX_SY_STRG_PAR_VAL)예요.", "distance( val1 = a val2 = b max = 3 )"]
-  ], ["파라미터", "뜻", "예"]]],
-  n: ["계산 시간은 두 문자열 길이의 곱에 비례해요. 긴 문자열에는 max로 제한해요.", "검색어와 가장 비슷한 단어를 찾을 때 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val1, val2", "비교할 두 문자열이에요.", ""],
+      ["max = n", "거리가 n보다 커지면 계산을 멈추고 n을 돌려줘요. 0 이하면 예외(CX_SY_STRG_PAR_VAL)예요.", "distance( val1 = a val2 = b max = 3 )"]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "계산 시간은 두 문자열 길이의 곱에 비례해요. 긴 문자열에는 max로 제한해요.",
+    "검색어와 가장 비슷한 단어를 찾을 때 써요."
+  ]
 },
 "cmax( ), cmin( )": {
-  g: [["파라미터", [["val1, val2 [, val3 ... val9]", "비교할 글자예요. val3부터는 빈칸 없이 차례로 채워요.", ""]], ["파라미터", "뜻", "예"]]],
-  n: ["왼쪽부터 처음 다른 글자의 코드 순서로 정해요. 보통 비교와 달리 짧은 쪽을 공백으로 채워 맞추지 않아요.", "숫자는 [[nmax( ), nmin( )]]를 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val1, val2 [, val3 ... val9]", "비교할 글자예요. val3부터는 빈칸 없이 차례로 채워요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "왼쪽부터 처음 다른 글자의 코드 순서로 정해요. 보통 비교와 달리 짧은 쪽을 공백으로 채워 맞추지 않아요.",
+    "숫자는 [[nmax( ), nmin( )]]를 써요."
+  ]
 },
 "insert( )": {
-  g: [["파라미터", [["val, sub", "원래 문자열 / 끼워 넣을 문자열이에요. sub가 비어 있으면 val을 그대로 돌려줘요.", ""], ["off = n", "넣을 위치예요. 기본은 0(맨 앞)이에요.", ""]], ["파라미터", "뜻", "예"]]],
-  n: ["off가 범위를 벗어나면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val, sub", "원래 문자열 / 끼워 넣을 문자열이에요. sub가 비어 있으면 val을 그대로 돌려줘요.", ""],
+      ["off = n", "넣을 위치예요. 기본은 0(맨 앞)이에요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "off가 범위를 벗어나면 CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요."
+  ]
 },
 "match( )": {
   lvl: "기본", pre: [],
@@ -10685,22 +10813,34 @@ Object.assign(DETAIL, {
   ]
 },
 "repeat( )": {
-  g: [["파라미터", [["val", "반복할 문자열이에요.", ""], ["occ = n", "반복 횟수예요. 0이면 빈 문자열이고, 음수면 예외(CX_SY_STRG_PAR_VAL)예요.", ""]], ["파라미터", "뜻", "예"]]],
-  n: ["여기서 occ는 검색 함수의 occ(몇 번째)와 뜻이 달라요. 반복 횟수예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["val", "반복할 문자열이에요.", ""],
+      ["occ = n", "반복 횟수예요. 0이면 빈 문자열이고, 음수면 예외(CX_SY_STRG_PAR_VAL)예요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "여기서 occ는 검색 함수의 occ(몇 번째)와 뜻이 달라요. 반복 횟수예요."
+  ]
 },
 "reverse( )": {
-  g: [["파라미터", [["[val =] 문자열", "뒤집을 문자열이에요. 결과는 string이에요.", ""]], ["파라미터", "뜻", "예"]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["파라미터", [
+      ["[val =] 문자열", "뒤집을 문자열이에요. 결과는 string이에요.", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+
+  ]
 },
 "정규식 (PCRE)": {
-  src: ["abenregex_syntax.htm", "abenregex_pcre_syntax.htm", "abenregex_mtch.htm", "abenregex_exceptions.htm", "abenregex_migrating_posix.htm", "abenregex_posix_pcre_incompat.htm", "abenregex_posix_pcre_improve.htm", "abenregex_xpath_syntax.htm", "abenregex_xsd_syntax.htm"],
-  p: [
-    "ABAP가 지원하는 정규식은 PCRE, XPath, XSD, POSIX(옛 문법) 네 가지예요. 커널에는 PCRE2 라이브러리가 들어 있고, XPath와 XSD는 내부에서 PCRE로 바꿔서 실행해요.",
-    "정규식은 '찾기(search)'와 '맞추기(match)' 두 가지로 써요. 찾기는 문자열 안에서 패턴에 맞는 부분을 찾고, 맞추기는 문자열 전체가 패턴에 맞는지 검사해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP가 지원하는 정규식은 PCRE, XPath, XSD, POSIX(옛 문법) 네 가지예요. 커널에는 PCRE2 라이브러리가 들어 있고, XPath와 XSD는 내부에서 PCRE로 바꿔서 실행해요.", "정규식은 '찾기(search)'와 '맞추기(match)' 두 가지로 써요. 찾기는 문자열 안에서 패턴에 맞는 부분을 찾고, 맞추기는 문자열 전체가 패턴에 맞는지 검사해요."],
   g: [
     ["어디서 쓰나", [
-      ["FIND ... PCRE 정규식 IN", "패턴에 맞는 위치를 찾아요.", "FIND PCRE `\\d+` IN lv_text MATCH OFFSET DATA(lv_off)."],
+      ["FIND ... PCRE 정규식 IN", "패턴에 맞는 위치를 찾아요.", "FIND PCRE `\\d+` IN gv_text MATCH OFFSET DATA(gv_off)."],
       ["REPLACE ... PCRE 정규식 IN ... WITH", "패턴에 맞는 부분을 바꿔요. $1처럼 그룹을 다시 쓸 수 있어요.", ""],
       ["find, count, contains, substring, match, replace 함수의 pcre =", "함수 안에서 정규식을 써요.", "contains( val = s pcre = `^\\d+$` )"],
       ["matches( val = s pcre = r )", "문자열 전체가 패턴에 맞는지 참·거짓이에요.", ""],
@@ -10719,10 +10859,21 @@ Object.assign(DETAIL, {
     "문법은 맞지만 너무 복잡한 정규식은 CX_SY_REGEX_TOO_COMPLEX 예외가 나요. 같은 정규식도 대상 문자열에 따라 날 수 있어요.",
     "잘못된 정규식이 문법 검사에서 보이면 문법 오류, 실행 중에 알면 CX_SY_REGEX_... 예외가 나요.",
     "정규식을 시험해 보려면 데모 프로그램 DEMO_REGEX를 실행해요."
+  ],
+  src: [
+    "abenregex_syntax.htm",
+    "abenregex_pcre_syntax.htm",
+    "abenregex_mtch.htm",
+    "abenregex_exceptions.htm",
+    "abenregex_migrating_posix.htm",
+    "abenregex_posix_pcre_incompat.htm",
+    "abenregex_posix_pcre_improve.htm",
+    "abenregex_xpath_syntax.htm",
+    "abenregex_xsd_syntax.htm"
   ]
 },
 "정규식 특수 문자 (PCRE)": {
-  src: ["abenregex_xpath_syntax_specials.htm", "abenregex_xsd_syntax_specials.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["글자 하나", [
       [".", "줄바꿈 말고 아무 글자 하나예요.", "`a.c` → abc, a1c"],
@@ -10742,20 +10893,20 @@ Object.assign(DETAIL, {
     ["위치", [
       ["^ / $", "문자열(줄)의 처음 / 끝이에요.", "`^\\d+$` → 숫자로만 된 문자열"],
       ["\\b", "단어 경계예요.", "`\\bcat\\b`"]
-    ], ["패턴", "뜻", "예"]],
-    ["묶기", [
-      ["( )", "그룹이에요. 찾은 부분을 SUBMATCHES나 $1로 다시 써요.", "`(\\w+)@(\\w+)`"],
-      ["(?: )", "기억하지 않는 그룹이에요.", ""],
-      ["a|b", "a 또는 b예요.", "`LH|UA`"],
-      ["(?i) / (?-x)", "대소문자 무시 / 확장 모드 끄기예요.", ""]
     ], ["패턴", "뜻", "예"]]
   ],
   n: [
     "이 표는 자주 쓰는 것만 모았어요. 전체 목록은 원문의 특수 문자 표와 Perl 문서 perlre를 봐요.",
-    "ABAP 백쿼트 문자열 `...` 안에서는 \\를 한 번만 써요. 문자열 템플릿 |...| 안에서는 \\가 이스케이프 문자라서 \\\\처럼 두 번 써야 해요."
+    "ABAP 백쿼트 문자열 `...` 안에서는 \\를 한 번만 써요. 문자열 템플릿 |...| 안에서는 \\가 이스케이프 문자라서 \\\\처럼 두 번 써야 해요.",
+    "나머지 옵션과 주의는 [[정규식 특수 문자 (PCRE), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenregex_xpath_syntax_specials.htm",
+    "abenregex_xsd_syntax_specials.htm"
   ]
 },
 "CL_ABAP_REGEX, CL_ABAP_MATCHER": {
+  lvl: "심화", pre: [],
   g: [
     ["CL_ABAP_REGEX (정규식 객체 만들기)", [
       ["CREATE_PCRE( pattern [ignore_case] [extended] [unicode_handling] )", "PCRE 정규식 객체를 만들어요. extended 기본값은 abap_true예요.", ""],
@@ -10776,50 +10927,88 @@ Object.assign(DETAIL, {
     "CL_ABAP_REGEX 객체는 FIND, REPLACE의 REGEX 추가 옵션에 넘길 수 있어요. XPath, XSD 정규식을 문장에서 쓰려면 이 방법뿐이에요. PCRE 추가 옵션에는 넘길 수 없어요.",
     "NEW cl_abap_regex( )로 직접 만들면 POSIX 정규식이 돼요. 팩토리 메서드 CREATE_...를 써요."
   ],
-  chk: ["CL_ABAP_MATCHER의 메서드 목록은 클래스 문서 기준으로 정리했어요(원문은 클래스 문서를 보라고만 해요). 정확한 파라미터는 SE24나 ADT에서 확인해요."]
+  chk: [
+    "CL_ABAP_MATCHER의 메서드 목록은 클래스 문서 기준으로 정리했어요(원문은 클래스 문서를 보라고만 해요). 정확한 파라미터는 SE24나 ADT에서 확인해요."
+  ]
 },
 "비트 식 (BIT-AND, BIT-OR, BIT-XOR, BIT-NOT)": {
-  src: ["abenbit_operators.htm", "abenbit_brackets.htm", "abenbitexp_length.htm", "abenequals_bit_expr.htm"],
+  lvl: "심화", pre: [],
   order: "우선순위는 BIT-NOT → BIT-AND → BIT-XOR → BIT-OR 순서예요. 같은 우선순위는 왼쪽부터 계산해요(BIT-NOT만 오른쪽부터).",
-  g: [["연산자", [
-    ["BIT-NOT x", "모든 비트를 뒤집어요.", "BIT-NOT '0F' → F0"],
-    ["x BIT-AND y", "둘 다 1인 비트만 1이에요.", "'0F' BIT-AND '33' → 03"],
-    ["x BIT-XOR y", "서로 다른 비트만 1이에요.", "'0F' BIT-XOR '33' → 3C"],
-    ["x BIT-OR y", "하나라도 1이면 1이에요.", "'0F' BIT-OR '33' → 3F"],
-    ["( )", "괄호 안을 먼저 계산해요.", ""]
-  ], ["연산자", "결과", "예"]]],
+  g: [
+    ["연산자", [
+      ["BIT-NOT x", "모든 비트를 뒤집어요.", "BIT-NOT '0F' → F0"],
+      ["x BIT-AND y", "둘 다 1인 비트만 1이에요.", "'0F' BIT-AND '33' → 03"],
+      ["x BIT-XOR y", "서로 다른 비트만 1이에요.", "'0F' BIT-XOR '33' → 3C"],
+      ["x BIT-OR y", "하나라도 1이면 1이에요.", "'0F' BIT-OR '33' → 3F"],
+      ["( )", "괄호 안을 먼저 계산해요.", ""]
+    ], ["연산자", "결과", "예"]]
+  ],
   n: [
     "피연산자는 x나 xstring이어야 해요. 아니면 BITS_WRONG_TYPE 실행 오류가 나요.",
     "계산 길이는 가장 긴 피연산자의 길이예요. 짧은 쪽은 오른쪽에 16진수 0을 채워요.",
     "인라인 선언 DATA( )로 받으면 xstring이 돼요."
+  ],
+  src: [
+    "abenbit_operators.htm",
+    "abenbit_brackets.htm",
+    "abenbitexp_length.htm",
+    "abenequals_bit_expr.htm"
   ]
 },
 "bit-set( )": {
-  g: [["파라미터", [["bit-set( n )", "n번째 비트만 1인 바이트열이에요. 왼쪽부터 1번이에요. n이 0이면 빈 바이트열이에요.", "bit-set( 1 ) → 80"]], ["모양", "결과", "예"]]],
-  n: ["n이 음수면 처음부터 |n|번째 비트까지 모두 1인 바이트열이에요. bit-set( -10 ) → FFC0.", "결과 길이는 켜진 비트를 담을 수 있는 최소 바이트 수예요.", "왼쪽(가장 높은 비트, MSB)부터 세요. 오른쪽(LSB)부터 세는 다른 도구와 헷갈리지 않게 조심해요.", "특정 비트가 켜져 있는지 보려면 값 BIT-AND bit-set( n )이 0이 아닌지 확인해요.", "바이트열의 길이(바이트 수)는 [[strlen( ) 등 길이 함수]]의 xstrlen( )으로 구해요."]
+  lvl: "심화", pre: ["strlen( ) 등 길이 함수"],
+  g: [
+    ["파라미터", [
+      ["bit-set( n )", "n번째 비트만 1인 바이트열이에요. 왼쪽부터 1번이에요. n이 0이면 빈 바이트열이에요.", "bit-set( 1 ) → 80"]
+    ], ["모양", "결과", "예"]]
+  ],
+  n: [
+    "n이 음수면 처음부터 |n|번째 비트까지 모두 1인 바이트열이에요. bit-set( -10 ) → FFC0.",
+    "결과 길이는 켜진 비트를 담을 수 있는 최소 바이트 수예요.",
+    "왼쪽(가장 높은 비트, MSB)부터 세요. 오른쪽(LSB)부터 세는 다른 도구와 헷갈리지 않게 조심해요.",
+    "나머지 옵션과 주의는 [[bit-set( ), 세부]]에 모아 뒀어요."
+  ]
 },
 "CL_ABAP_CONV_CODEPAGE (코드 페이지 변환)": {
-  src: ["abencl_abap_conv.htm"],
-  g: [["메서드", [
-    ["CREATE_OUT( [codepage] )->CONVERT( source )", "string → xstring이에요. codepage 기본값은 UTF-8이에요.", "cl_abap_conv_codepage=>create_out( codepage = `UTF-8` )->convert( lv_s )"],
-    ["CREATE_IN( [codepage] )->CONVERT( source )", "xstring → string이에요.", ""]
-  ], ["메서드", "하는 일", "예"]]],
-  n: ["예전 클래스 CL_ABAP_CONV_OUT_CE, CL_ABAP_CONV_IN_CE 대신 이 클래스를 써요.", "숫자 형식(엔디언 등) 변환용 시스템 클래스도 같은 원문 묶음에 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["메서드", [
+      ["CREATE_OUT( [codepage] )->CONVERT( source )", "string → xstring이에요. codepage 기본값은 UTF-8이에요.", "cl_abap_conv_codepage=>create_out( codepage = `UTF-8` )->convert( gv_s )"],
+      ["CREATE_IN( [codepage] )->CONVERT( source )", "xstring → string이에요.", ""]
+    ], ["메서드", "하는 일", "예"]]
+  ],
+  n: [
+    "예전 클래스 CL_ABAP_CONV_OUT_CE, CL_ABAP_CONV_IN_CE 대신 이 클래스를 써요.",
+    "숫자 형식(엔디언 등) 변환용 시스템 클래스도 같은 원문 묶음에 있어요."
+  ],
+  src: [
+    "abencl_abap_conv.htm"
+  ]
 },
 "CL_ABAP_GZIP (압축)": {
-  g: [["클래스", [
-    ["CL_ABAP_GZIP", "COMPRESS_TEXT / DECOMPRESS_TEXT, COMPRESS_BINARY / DECOMPRESS_BINARY로 한 번에 압축하고 풀어요.", ""],
-    ["CL_ABAP_GZIP_TEXT_STREAM, CL_ABAP_GZIP_BINARY_STREAM", "큰 데이터를 조금씩 나눠서 압축해요.", ""],
-    ["CL_ABAP_UNGZIP_TEXT_STREAM, CL_ABAP_UNGZIP_BINARY_STREAM", "나눠서 압축을 풀어요.", ""]
-  ], ["클래스", "하는 일", "예"]]],
-  n: []
+  lvl: "심화", pre: [],
+  g: [
+    ["클래스", [
+      ["CL_ABAP_GZIP", "COMPRESS_TEXT / DECOMPRESS_TEXT, COMPRESS_BINARY / DECOMPRESS_BINARY로 한 번에 압축하고 풀어요.", ""],
+      ["CL_ABAP_GZIP_TEXT_STREAM, CL_ABAP_GZIP_BINARY_STREAM", "큰 데이터를 조금씩 나눠서 압축해요.", ""],
+      ["CL_ABAP_UNGZIP_TEXT_STREAM, CL_ABAP_UNGZIP_BINARY_STREAM", "나눠서 압축을 풀어요.", ""]
+    ], ["클래스", "하는 일", "예"]]
+  ],
+  n: [
+
+  ]
 },
 "CL_ABAP_STRING_UTILITIES (뒤 공백)": {
-  g: [["메서드", [
-    ["C2STR_PRESERVING_BLANKS", "c 필드를 뒤 공백까지 지켜서 string에 넣어요.", ""],
-    ["DEL_TRAILING_BLANKS", "string의 뒤 공백을 지워요.", ""]
-  ], ["메서드", "하는 일", "예"]]],
-  n: ["지금은 shift_right( ) 같은 내장 함수로 같은 일을 할 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["메서드", [
+      ["C2STR_PRESERVING_BLANKS", "c 필드를 뒤 공백까지 지켜서 string에 넣어요.", ""],
+      ["DEL_TRAILING_BLANKS", "string의 뒤 공백을 지워요.", ""]
+    ], ["메서드", "하는 일", "예"]]
+  ],
+  n: [
+    "지금은 shift_right( ) 같은 내장 함수로 같은 일을 할 수 있어요."
+  ]
 }
 });
 
@@ -11621,8 +11810,8 @@ Object.keys(S).forEach(k => { if (DETAIL[k]) DETAIL[k].src = Array.from(new Set(
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (1) 데이터 타입과 데이터 객체 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP 타입 계층 (데이터 타입·객체 타입)","abentype_hierarchy.htm","d",0,"ABAP의 타입은 크게 데이터 타입과 객체 타입으로 나뉘어요. 데이터 타입은 기본·참조·복합 타입으로, 객체 타입은 클래스와 인터페이스로 다시 나뉘어요. 타입은 설명일 뿐이고, 타입으로 만든 객체(인스턴스)가 실제 메모리를 차지해요.","TYPES ty_carrid TYPE c LENGTH 3.          \" 기본 타입\nTYPES ty_ref    TYPE REF TO data.         \" 참조 타입\nTYPES ty_tab    TYPE STANDARD TABLE OF scarr\n                WITH EMPTY KEY.           \" 복합 타입\n\nDATA lv_carrid TYPE ty_carrid.            \" 데이터 객체\nDATA lo_obj    TYPE REF TO lcl_flight.    \" 객체 타입(클래스) 참조",""],
-["데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)","abendobj_general.htm","d",0,"데이터 객체를 나누는 기준을 정리한 항목이에요. 만드는 방법(이름 있는 객체, 익명 객체, 리터럴), 바꿀 수 있는지(변수, 상수, 불변 변수), 크기가 정해졌는지(정적, 동적), 참조를 품었는지(flat, deep)로 나눠요.","DATA lv_name TYPE string.            \" 이름 있는 변수, 동적(길이 가변), deep\nCONSTANTS lc_max TYPE i VALUE 10.    \" 상수\nFINAL(lv_today) = sy-datum.          \" 불변 변수\nDATA(lr_num) = NEW i( 5 ).           \" 익명 데이터 객체 (힙)\nlv_name = 'LH'.                      \" 'LH'는 리터럴",""],
+["ABAP 타입 계층 (데이터 타입·객체 타입)","abentype_hierarchy.htm","d",0,"ABAP의 타입은 크게 데이터 타입과 객체 타입으로 나뉘어요. 데이터 타입은 기본·참조·복합 타입으로, 객체 타입은 클래스와 인터페이스로 다시 나뉘어요. 타입은 설명일 뿐이고, 타입으로 만든 객체(인스턴스)가 실제 메모리를 차지해요.","TYPES ty_carrid TYPE c LENGTH 3.          \" 기본 타입\nTYPES ty_ref    TYPE REF TO data.         \" 참조 타입\nTYPES ty_tab    TYPE STANDARD TABLE OF scarr\n                WITH EMPTY KEY.           \" 복합 타입\n\nDATA gv_carrid TYPE ty_carrid.            \" 데이터 객체\nDATA lo_obj    TYPE REF TO lcl_flight.    \" 객체 타입(클래스) 참조",""],
+["데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)","abendobj_general.htm","d",0,"데이터 객체를 나누는 기준을 정리한 항목이에요. 만드는 방법(이름 있는 객체, 익명 객체, 리터럴), 바꿀 수 있는지(변수, 상수, 불변 변수), 크기가 정해졌는지(정적, 동적), 참조를 품었는지(flat, deep)로 나눠요.","DATA gv_name TYPE string.            \" 이름 있는 변수, 동적(길이 가변), deep\nCONSTANTS lc_max TYPE i VALUE 10.    \" 상수\nFINAL(gv_today) = sy-datum.          \" 불변 변수\nDATA(lr_num) = NEW i( 5 ).           \" 익명 데이터 객체 (힙)\ngv_name = 'LH'.                      \" 'LH'는 리터럴",""],
 ["바이트 순서·정렬 (endian, alignment)","abenalignment.htm","d",0,"숫자 같은 데이터가 메모리에 놓이는 기술 규칙이에요. 바이트 순서(big/little endian)는 서버 CPU가 정하고, 정렬은 타입마다 시작 주소가 특정 수의 배수여야 한다는 규칙이에요. 보통은 자동으로 맞춰지지만 캐스팅이나 구조체 비교에서 신경 써야 해요.","IF cl_abap_char_utilities=>endian = 'B'.\n  \" big endian 서버\nELSE.\n  \" little endian 서버\nENDIF.",""],
 ["string·xstring (가변 길이 문자열)","abenstring.htm","d",0,"string(텍스트)과 xstring(바이트)은 길이가 실행 중에 내용에 맞춰 바뀌는 동적 데이터 객체예요. 처음 값은 길이 0인 빈 문자열이고, c와 달리 뒤 공백도 그대로 유지해요.","DATA gv_s   TYPE string.\nDATA gv_x   TYPE xstring.\nDATA gv_len TYPE i.\n\ngv_s = `LH 0400 `.          \" 뒤 공백 포함 8글자\ngv_len = strlen( gv_s ).\ngv_x = cl_abap_codepage=>convert_to( gv_s ).",""],
 ["참조 변수 (데이터 참조·객체 참조)","abendata_references.htm","d",0,"참조는 인스턴스를 가리키는 포인터예요. 데이터 객체를 가리키면 데이터 참조, 클래스 인스턴스를 가리키면 객체 참조예요. 참조 변수의 선언 타입(REF TO 뒤)이 정적 타입이고, 실제로 가리키는 대상의 타입이 동적 타입이에요.","DATA lr_data TYPE REF TO data.           \" 데이터 참조 (제네릭)\nDATA lr_sflt TYPE REF TO sflight.        \" 데이터 참조 (완전한 타입)\nDATA lo_obj  TYPE REF TO lcl_flight.     \" 객체 참조\n\nlr_sflt = NEW #( carrid = 'LH' ).\nlr_data = lr_sflt.                       \" 업캐스트\nIF lr_sflt IS BOUND.\n  lr_sflt->connid = '0400'.              \" 컴포넌트 접근\nENDIF.",""],
@@ -11634,64 +11823,69 @@ D.push(
 ["보조 테이블 키 (secondary key)","abenitab_key_secondary.htm","it",0,"기본 키 말고 해시 키나 정렬 키를 최대 15개까지 더 정의할 수 있어요. 보조 키로 읽으면 항상 최적화된 접근이 돼서, STANDARD 테이블도 빠른 키 검색을 할 수 있어요. 쓸 때는 키 이름을 꼭 적어요.","TYPES ty_flights TYPE STANDARD TABLE OF sflight\n  WITH NON-UNIQUE KEY carrid connid fldate\n  WITH NON-UNIQUE SORTED KEY by_plane COMPONENTS planetype.\n\nDATA gt_flights TYPE ty_flights.\n\nLOOP AT gt_flights INTO DATA(gs_f) USING KEY by_plane\n     WHERE planetype = 'A380'.\nENDLOOP.\nDATA(gs_one) = gt_flights[ KEY by_plane planetype = '747-400' ].",""],
 ["키 중복 처리 (unique·non-unique)","abenitab_key_duplicates.htm","it",0,"고유 키(UNIQUE)를 가진 테이블에 같은 키 값의 줄을 넣으려 할 때와, 고유하지 않은 키에서 중복 줄이 어떤 순서로 놓이는지를 정한 규칙이에요. INSERT ... INTO TABLE 한 줄 넣기만 중복을 조용히 무시하고(sy-subrc 4), 나머지는 실행 오류가 나요.","DATA gt_carr TYPE SORTED TABLE OF scarr WITH UNIQUE KEY carrid.\n\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nIF sy-subrc = 4.\n  \" 중복이라 넣지 않았어요\nENDIF.",""],
 ["인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)","abenitab_initial_mem_req.htm","it",0,"인터널 테이블은 메모리를 블록 단위로 받아요. 처음 받는 블록이 초기 메모리 요구량이고 INITIAL SIZE로 바꿀 수 있어요. 줄마다 인덱스나 해시 관리용 메모리가 조금씩 더 들어요.","DATA gt_small TYPE STANDARD TABLE OF scarr\n              WITH EMPTY KEY\n              INITIAL SIZE 4.   \" 중첩 테이블에서만 의미가 있어요",""],
-["deep 데이터 객체 메모리 (공유·최대 크기)","abenmemory_consumption.htm","d",0,"string, 인터널 테이블, 참조, boxed 컴포넌트 같은 deep 데이터 객체는 내부 참조(8바이트)와 따로 잡히는 헤더·실제 데이터로 이뤄져요. 같은 종류끼리 대입하면 내용을 바로 복사하지 않고 공유(sharing)했다가, 한쪽을 바꿀 때 복사해요.","DATA lt_a TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nSELECT * FROM sflight INTO TABLE @lt_a.\n\nDATA(lt_b) = lt_a.     \" 아직 공유: 본문을 복사하지 않아요\nDELETE lt_b INDEX 1.   \" 이때 lt_b 쪽 본문이 복사돼요",""],
+["deep 데이터 객체 메모리 (공유·최대 크기)","abenmemory_consumption.htm","d",0,"string, 인터널 테이블, 참조, boxed 컴포넌트 같은 deep 데이터 객체는 내부 참조(8바이트)와 따로 잡히는 헤더·실제 데이터로 이뤄져요. 같은 종류끼리 대입하면 내용을 바로 복사하지 않고 공유(sharing)했다가, 한쪽을 바꿀 때 복사해요.","DATA gt_a TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nSELECT * FROM sflight INTO TABLE @gt_a.\n\nDATA(gt_b) = gt_a.     \" 아직 공유: 본문을 복사하지 않아요\nDELETE gt_b INDEX 1.   \" 이때 gt_b 쪽 본문이 복사돼요",""],
 ["유효 범위와 가시성 (지역·클래스·프로그램)","abenlifetime_and_visibility.htm","d",0,"선언한 위치(문맥)가 타입과 데이터 객체가 언제까지 살고 어디서 보이는지를 정해요. 프로시저 안 지역 데이터는 호출 동안만, 클래스 정적 속성은 내부 세션 동안, 인스턴스 속성은 객체가 사는 동안, 프로그램 전역 데이터는 프로그램이 메모리에 있는 동안 살아요.","DATA gv_count TYPE i.                 \" 프로그램 전역\n\nCLASS lcl_cnt DEFINITION.\n  PUBLIC SECTION.\n    CLASS-DATA gv_total TYPE i.       \" 내부 세션 동안\n    DATA mv_own TYPE i.               \" 객체가 사는 동안\n    METHODS run.\nENDCLASS.\nCLASS lcl_cnt IMPLEMENTATION.\n  METHOD run.\n    DATA lv_tmp TYPE i.               \" 메서드 실행 동안\n  ENDMETHOD.\nENDCLASS.",""],
 ["절대 타입 이름 (\\TYPE=...)","abentype_names.htm","d",0,"타입을 정의된 문맥까지 포함해 하나로 딱 집어내는 글자 이름이에요. \\TYPE=, \\CLASS=, \\PROGRAM= 같은 조각을 이어 써요. 동적 타입 지정(CREATE DATA ... TYPE (name))이나 RTTS에서 같은 이름의 지역 타입과 전역 타입을 구별할 때 써요.","DATA lr TYPE REF TO data.\n\nCREATE DATA lr TYPE ('\\TYPE=SFLIGHT').\nCREATE DATA lr TYPE ('\\PROGRAM=ZDEMO\\CLASS=LCL_A\\TYPE=TY_ROW').\n\nDATA(lo_type) = cl_abap_typedescr=>describe_by_data( lr->* ).\nDATA(lv_abs)  = lo_type->absolute_name.",""],
-["타입 호환성 (기술 속성)","abencompatibility.htm","d",0,"두 데이터 타입의 기술 속성(기본 타입, 길이, 소수 자리, 구조, 테이블 종류·키 등)이 모두 같으면 호환된다고 해요. 호환되면 대입할 때 변환 없이 복사하고, 필드 심볼·파라미터 타입 검사도 통과해요.","TYPES ty_a TYPE c LENGTH 10.\nDATA lv_1 TYPE ty_a.\nDATA lv_2 TYPE c LENGTH 10.   \" ty_a와 호환\nDATA lv_3 TYPE c LENGTH 20.   \" 길이가 달라 호환되지 않아요\n\nlv_1 = lv_2.   \" 그대로 복사\nlv_1 = lv_3.   \" 변환 규칙으로 대입 (잘림)",""]
+["타입 호환성 (기술 속성)","abencompatibility.htm","d",0,"두 데이터 타입의 기술 속성(기본 타입, 길이, 소수 자리, 구조, 테이블 종류·키 등)이 모두 같으면 호환된다고 해요. 호환되면 대입할 때 변환 없이 복사하고, 필드 심볼·파라미터 타입 검사도 통과해요.","TYPES ty_a TYPE c LENGTH 10.\nDATA gv_1 TYPE ty_a.\nDATA gv_2 TYPE c LENGTH 10.   \" ty_a와 호환\nDATA gv_3 TYPE c LENGTH 20.   \" 길이가 달라 호환되지 않아요\n\ngv_1 = gv_2.   \" 그대로 복사\ngv_1 = gv_3.   \" 변환 규칙으로 대입 (잘림)",""]
 );
 
 Object.assign(DETAIL, {
 "ABAP 타입 계층 (데이터 타입·객체 타입)": {
-  src: ["abentypes_and_objects.htm", "abendata_types.htm", "abendata_objects.htm"],
-  p: [
-    "타입은 순수한 설명이라 작업용 메모리를 갖지 않고 관리 정보만 가져요. 객체는 타입의 인스턴스로 실제 메모리를 차지해요. 같은 타입의 객체는 모두 같은 기술 속성을 가져요.",
-    "데이터 타입은 데이터 객체를 설명해요. 내장 타입이거나, 프로그램 안에서 [[TYPES]]로 정의하거나, ABAP Dictionary·CDS 엔티티에서 정의해요. 객체 타입(클래스, 인터페이스)은 내장된 것이 없어서 항상 프로그램이나 클래스 라이브러리에서 정의해요.",
-    "제네릭 데이터 타입(any, data, clike 등)은 속성 일부만 정한 타입이에요. 데이터 객체를 만들 수는 없고, 필드 심볼과 형식 파라미터 타입 지정에만 써요. 자세한 목록은 [[제네릭 ABAP 타입 (any, data, clike ...)]]에 있어요.",
-    "가시성: ABAP Dictionary, CDS, 전역 클래스·인터페이스의 공개 영역에 정의한 타입은 모든 프로그램에서 보이고, 나머지는 정의한 문맥 안에서만 보여요."
+  lvl: "심화", pre: ["TYPES"],
+  p: ["타입은 순수한 설명이라 작업용 메모리를 갖지 않고 관리 정보만 가져요. 객체는 타입의 인스턴스로 실제 메모리를 차지해요. 같은 타입의 객체는 모두 같은 기술 속성을 가져요.", "데이터 타입은 데이터 객체를 설명해요. 내장 타입이거나, 프로그램 안에서 [[TYPES]]로 정의하거나, ABAP Dictionary·CDS 엔티티에서 정의해요. 객체 타입(클래스, 인터페이스)은 내장된 것이 없어서 항상 프로그램이나 클래스 라이브러리에서 정의해요.", "제네릭 데이터 타입(any, data, clike 등)은 속성 일부만 정한 타입이에요. 데이터 객체를 만들 수는 없고, 필드 심볼과 형식 파라미터 타입 지정에만 써요. 자세한 목록은 [[제네릭 ABAP 타입 (any, data, clike ...)]]에 있어요.", "가시성: ABAP Dictionary, CDS, 전역 클래스·인터페이스의 공개 영역에 정의한 타입은 모든 프로그램에서 보이고, 나머지는 정의한 문맥 안에서만 보여요."],
+  g: [
+    ["타입 계층", [
+      ["기본 타입 (elementary)", "다른 타입으로 이뤄지지 않은 타입이에요. 길이가 고정된 것(c, n, d, t, p, i ...)과 가변인 것(string, xstring)이 있어요.", "TYPE i, TYPE string"],
+      ["참조 타입", "REF TO로 만들어요. 데이터 참조와 객체 참조(클래스·인터페이스 참조)로 나뉘어요.", "TYPE REF TO data"],
+      ["복합 타입 (complex)", "구조체 타입과 테이블 타입이에요.", "BEGIN OF ... END OF, TABLE OF"],
+      ["클래스", "객체를 완전히 설명해요. 데이터와 메서드·이벤트를 가져요.", "CLASS lcl_a DEFINITION"],
+      ["인터페이스", "객체의 일부 면만 설명하고 여러 클래스가 구현해요.", "INTERFACE lif_a"]
+    ], ["갈래", "설명", "예"]]
   ],
-  g: [["타입 계층", [
-    ["기본 타입 (elementary)", "다른 타입으로 이뤄지지 않은 타입이에요. 길이가 고정된 것(c, n, d, t, p, i ...)과 가변인 것(string, xstring)이 있어요.", "TYPE i, TYPE string"],
-    ["참조 타입", "REF TO로 만들어요. 데이터 참조와 객체 참조(클래스·인터페이스 참조)로 나뉘어요.", "TYPE REF TO data"],
-    ["복합 타입 (complex)", "구조체 타입과 테이블 타입이에요.", "BEGIN OF ... END OF, TABLE OF"],
-    ["클래스", "객체를 완전히 설명해요. 데이터와 메서드·이벤트를 가져요.", "CLASS lcl_a DEFINITION"],
-    ["인터페이스", "객체의 일부 면만 설명하고 여러 클래스가 구현해요.", "INTERFACE lif_a"]
-  ], ["갈래", "설명", "예"]]]
+  src: [
+    "abentypes_and_objects.htm",
+    "abendata_types.htm",
+    "abendata_objects.htm"
+  ]
 },
 "데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)": {
-  src: ["abendata_bits_and_bytes.htm"],
-  p: [
-    "이름 있는 데이터 객체는 [[DATA]] 같은 선언문으로 만들고 이름으로 불러요. 문맥(프로그램, 클래스, 객체, 프로시저)이 시작할 때 만들어지고 문맥이 사는 동안 살아요.",
-    "익명 데이터 객체는 [[CREATE DATA]]나 [[NEW #( )]]로 힙에 만들고 데이터 참조 변수로만 다뤄요. 만든 프로그램의 내부 세션에 있고, 가리키는 참조가 없으면 가비지 컬렉터가 지워요.",
-    "리터럴은 소스 코드에 적은 값 자체로 완전히 정해지는 데이터 객체예요. 그 밖에 sy 필드, space, me 같은 내장 데이터 객체와 일부 문장이 몰래 만드는 객체도 있어요.",
-    "비트·바이트 관점: 모든 데이터 객체는 결국 메모리의 바이트 열이에요. 타입이 그 바이트를 어떻게 읽을지 정해요. 같은 바이트를 다른 타입으로 보는 것이 캐스팅이고, 값을 다른 타입의 바이트로 바꿔 쓰는 것이 변환이에요."
+  lvl: "심화", pre: ["DATA", "CREATE DATA", "NEW #( )"],
+  p: ["이름 있는 데이터 객체는 [[DATA]] 같은 선언문으로 만들고 이름으로 불러요. 문맥(프로그램, 클래스, 객체, 프로시저)이 시작할 때 만들어지고 문맥이 사는 동안 살아요.", "익명 데이터 객체는 [[CREATE DATA]]나 [[NEW #( )]]로 힙에 만들고 데이터 참조 변수로만 다뤄요. 만든 프로그램의 내부 세션에 있고, 가리키는 참조가 없으면 가비지 컬렉터가 지워요.", "리터럴은 소스 코드에 적은 값 자체로 완전히 정해지는 데이터 객체예요. 그 밖에 sy 필드, space, me 같은 내장 데이터 객체와 일부 문장이 몰래 만드는 객체도 있어요.", "비트·바이트 관점: 모든 데이터 객체는 결국 메모리의 바이트 열이에요. 타입이 그 바이트를 어떻게 읽을지 정해요. 같은 바이트를 다른 타입으로 보는 것이 캐스팅이고, 값을 다른 타입의 바이트로 바꿔 쓰는 것이 변환이에요."],
+  g: [
+    ["나누는 기준", [
+      ["변수 / 상수 / 불변 변수", "변수는 언제든 바꿀 수 있어요. CONSTANTS는 선언할 때 값을 정하고 못 바꿔요. FINAL( )로 만든 불변 변수는 한 번 채운 뒤 읽기만 해요.", "DATA, CONSTANTS, FINAL( )"],
+      ["정적 / 동적", "정적 객체는 길이가 타입으로 고정돼요. string과 인터널 테이블은 내용에 따라 크기가 바뀌는 동적 객체예요.", "c LENGTH 10 / string"],
+      ["flat / deep", "flat은 내용 자체가 데이터예요. deep(string, 인터널 테이블, 참조, boxed 컴포넌트)은 내용이 다른 메모리를 가리키는 참조예요.", ""],
+      ["이름 있는 / 익명", "이름으로 부르는지, 데이터 참조로만 부르는지의 차이예요.", "DATA / NEW"]
+    ], ["기준", "설명", "예"]]
   ],
-  g: [["나누는 기준", [
-    ["변수 / 상수 / 불변 변수", "변수는 언제든 바꿀 수 있어요. CONSTANTS는 선언할 때 값을 정하고 못 바꿔요. FINAL( )로 만든 불변 변수는 한 번 채운 뒤 읽기만 해요.", "DATA, CONSTANTS, FINAL( )"],
-    ["정적 / 동적", "정적 객체는 길이가 타입으로 고정돼요. string과 인터널 테이블은 내용에 따라 크기가 바뀌는 동적 객체예요.", "c LENGTH 10 / string"],
-    ["flat / deep", "flat은 내용 자체가 데이터예요. deep(string, 인터널 테이블, 참조, boxed 컴포넌트)은 내용이 다른 메모리를 가리키는 참조예요.", ""],
-    ["이름 있는 / 익명", "이름으로 부르는지, 데이터 참조로만 부르는지의 차이예요.", "DATA / NEW"]
-  ], ["기준", "설명", "예"]]],
-  n: ["불변 변수는 쓰기 위치에서 딱 한 번 채우고 그 뒤로 읽기만 하는 변수에 쓰면 프로그램이 더 튼튼해져요."]
+  n: [
+    "불변 변수는 쓰기 위치에서 딱 한 번 채우고 그 뒤로 읽기만 하는 변수에 쓰면 프로그램이 더 튼튼해져요."
+  ],
+  src: [
+    "abendata_bits_and_bytes.htm"
+  ]
 },
 "바이트 순서·정렬 (endian, alignment)": {
-  src: ["abenbyteorder.htm"],
-  p: [
-    "i, int8, decfloat16, decfloat34, f, s 타입의 이진 표현은 하드웨어에 따라 달라요. 가장 큰 자리 바이트를 먼저 두면 big endian, 가장 작은 자리 바이트를 먼저 두면 little endian이에요. 현재 서버의 값은 CL_ABAP_CHAR_UTILITIES=>ENDIAN에 있어요.",
-    "EXPORT ... TO DATA BUFFER로 저장한 데이터를 IMPORT로 읽으면 바이트 순서는 자동으로 처리돼요. 파일로 이진 데이터를 주고받을 때는 직접 신경 써야 해요.",
-    "정렬(alignment)은 타입별로 메모리 시작 주소가 특정 수로 나누어떨어져야 한다는 규칙이에요. 선언하면 자동으로 맞춰지고, 그래서 구조체 안에 빈 자리(alignment gap)가 생길 수 있어요."
+  lvl: "심화", pre: [],
+  p: ["i, int8, decfloat16, decfloat34, f, s 타입의 이진 표현은 하드웨어에 따라 달라요. 가장 큰 자리 바이트를 먼저 두면 big endian, 가장 작은 자리 바이트를 먼저 두면 little endian이에요. 현재 서버의 값은 CL_ABAP_CHAR_UTILITIES=>ENDIAN에 있어요.", "EXPORT ... TO DATA BUFFER로 저장한 데이터를 IMPORT로 읽으면 바이트 순서는 자동으로 처리돼요. 파일로 이진 데이터를 주고받을 때는 직접 신경 써야 해요.", "정렬(alignment)은 타입별로 메모리 시작 주소가 특정 수로 나누어떨어져야 한다는 규칙이에요. 선언하면 자동으로 맞춰지고, 그래서 구조체 안에 빈 자리(alignment gap)가 생길 수 있어요."],
+  g: [
+    ["정렬 규칙 (주소가 나누어떨어져야 하는 수)", [
+      ["s", "2", ""],
+      ["i", "4", ""],
+      ["int8, decfloat16, f, utclong", "8", ""],
+      ["decfloat34", "16", ""],
+      ["글자형 (c, n, d, t, string 내용)", "2 (UCS-2)", ""],
+      ["deep 객체 (string, 참조 등)", "4", ""]
+    ], ["타입", "나누는 수", "비고"]]
   ],
-  g: [["정렬 규칙 (주소가 나누어떨어져야 하는 수)", [
-    ["s", "2", ""],
-    ["i", "4", ""],
-    ["int8, decfloat16, f, utclong", "8", ""],
-    ["decfloat34", "16", ""],
-    ["글자형 (c, n, d, t, string 내용)", "2 (UCS-2)", ""],
-    ["deep 객체 (string, 참조 등)", "4", ""],
-    ["구조체", "컴포넌트 중 가장 엄격한 규칙을 따르고, 모든 컴포넌트 오프셋도 맞아야 해요.", ""]
-  ], ["타입", "나누는 수", "비고"]]],
   n: [
     "정렬을 직접 신경 써야 하는 경우: 구조체끼리 대입·비교할 때(조각 보기), 다른 타입으로 캐스팅할 때, DB 테이블과 다른 타입의 작업 영역을 ABAP SQL에 쓸 때예요.",
-    "문장이 특정 정렬을 기대하는데 맞지 않으면 예외가 나요."
+    "문장이 특정 정렬을 기대하는데 맞지 않으면 예외가 나요.",
+    "나머지 옵션과 주의는 [[바이트 순서·정렬 (endian, alignment), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbyteorder.htm"
   ]
 },
 "string·xstring (가변 길이 문자열)": {
@@ -11758,23 +11952,28 @@ Object.assign(DETAIL, {
   ]
 },
 "BOXED (정적 박스)": {
-  src: ["abenstatic_boxes.htm", "abaptypes_boxed.htm", "abapdata_boxed.htm"],
-  p: [
-    "boxed 컴포넌트는 상위 구조체 안에 실제 구조체 대신 내부 참조를 두는 컴포넌트예요. 그래서 항상 deep 컴포넌트이고, 이를 품은 구조체는 deep 구조체가 돼요. 하지만 프로그램에서는 고정 길이 정적 객체처럼 다뤄요.",
-    "지금 선언할 수 있는 boxed 컴포넌트는 정적 박스(static box)뿐이에요. TYPES의 하위 구조체나 클래스·인터페이스의 구조체 속성([CLASS-]DATA)에 BOXED를 붙여요.",
-    "정적 박스는 처음에 서버(AS 인스턴스)의 PXA에 한 번만 저장된 초기값을 가리켜요(초기값 공유). 박스나 그 컴포넌트에 쓰거나, 참조·필드 심볼을 거는 등 특정 동작을 하면 공유가 풀리고 내부 세션에 자기 메모리를 잡아요."
+  lvl: "심화", pre: [],
+  p: ["boxed 컴포넌트는 상위 구조체 안에 실제 구조체 대신 내부 참조를 두는 컴포넌트예요. 그래서 항상 deep 컴포넌트이고, 이를 품은 구조체는 deep 구조체가 돼요. 하지만 프로그램에서는 고정 길이 정적 객체처럼 다뤄요.", "지금 선언할 수 있는 boxed 컴포넌트는 정적 박스(static box)뿐이에요. TYPES의 하위 구조체나 클래스·인터페이스의 구조체 속성([CLASS-]DATA)에 BOXED를 붙여요.", "정적 박스는 처음에 서버(AS 인스턴스)의 PXA에 한 번만 저장된 초기값을 가리켜요(초기값 공유). 박스나 그 컴포넌트에 쓰거나, 참조·필드 심볼을 거는 등 특정 동작을 하면 공유가 풀리고 내부 세션에 자기 메모리를 잡아요."],
+  g: [
+    ["쓸 수 있는 곳", [
+      ["TYPES comp TYPE struc_type BOXED", "구조체 타입 안의 하위 구조체", "TYPES BEGIN OF ... addr TYPE ty_addr BOXED ..."],
+      ["DATA attr TYPE struc_type BOXED", "클래스·인터페이스의 구조체 인스턴스 속성", ""],
+      ["CLASS-DATA attr TYPE struc_type BOXED", "구조체 정적 속성", ""],
+      ["ABAP Dictionary Structure", "DDIC Structure에도 둘 수 있지만, DB 테이블은 flat이어야 해서 못 둬요.", ""]
+    ], ["모양", "대상", "예"]]
   ],
-  g: [["쓸 수 있는 곳", [
-    ["TYPES comp TYPE struc_type BOXED", "구조체 타입 안의 하위 구조체", "TYPES BEGIN OF ... addr TYPE ty_addr BOXED ..."],
-    ["DATA attr TYPE struc_type BOXED", "클래스·인터페이스의 구조체 인스턴스 속성", ""],
-    ["CLASS-DATA attr TYPE struc_type BOXED", "구조체 정적 속성", ""],
-    ["ABAP Dictionary Structure", "DDIC Structure에도 둘 수 있지만, DB 테이블은 flat이어야 해서 못 둬요.", ""]
-  ], ["모양", "대상", "예"]]],
   n: [
     "BOXED는 구조체 타입에만 붙일 수 있어요. 일반 프로그램 변수(DATA)에는 못 쓰고 클래스 속성에만 써요.",
     "RTTS에서는 CL_ABAP_TYPEDESCR=>TYPEKIND_BREF로 구별돼요."
   ],
-  chk: ["초기값 공유가 풀리는 정확한 동작 목록은 abenstatic_boxes.htm 원문으로 다시 확인해요."]
+  chk: [
+    "초기값 공유가 풀리는 정확한 동작 목록은 abenstatic_boxes.htm 원문으로 다시 확인해요."
+  ],
+  src: [
+    "abenstatic_boxes.htm",
+    "abaptypes_boxed.htm",
+    "abapdata_boxed.htm"
+  ]
 },
 "인터널 테이블 종류 고르기 (STANDARD·SORTED·HASHED)": {
   lvl: "기본", pre: [],
@@ -11886,19 +12085,24 @@ Object.assign(DETAIL, {
   ]
 },
 "deep 데이터 객체 메모리 (공유·최대 크기)": {
-  src: ["abenmemory_consumption_1.htm", "abenmemory_consumption_2.htm", "abenmemory_consumption_3.htm", "abenmemory_consumption_4.htm"],
-  p: [
-    "flat 데이터 객체는 크기가 타입으로 정해진 정적 객체예요. deep 객체는 내부 참조를 품고, 그 참조가 가리키는 헤더와 실제 데이터(문자열, 테이블 본문, 하위 구조체, 익명 객체, 인스턴스)가 따로 있어요.",
-    "deep 객체의 참조 자체는 8바이트예요. 동적 메모리를 아직 요청하지 않은 string·테이블·boxed 컴포넌트는 정확히 8바이트만 차지해요. 헤더는 대략 수십~150바이트 정도예요.",
-    "공유: 참조 변수 대입은 참조만 복사해요. 같은 종류의 string끼리, 줄 타입에 테이블이 없는 같은 종류의 인터널 테이블끼리 대입하면 내용은 공유하고 관리 정보만 복사해요. 한쪽을 바꾸려 할 때 비로소 내용을 복사해요(copy-on-write).",
-    "최대 크기: 문자열 자리 수와 테이블 줄 수는 내부적으로 4바이트 정수로 세서 2,147,483,647이 상한이에요. string과 HASHED 테이블은 한 번에 받을 수 있는 가장 큰 메모리 블록(최대 2GB, 보통 ztta/max_memreq_MB로 더 제한)에도 묶여요."
+  lvl: "심화", pre: [],
+  p: ["flat 데이터 객체는 크기가 타입으로 정해진 정적 객체예요. deep 객체는 내부 참조를 품고, 그 참조가 가리키는 헤더와 실제 데이터(문자열, 테이블 본문, 하위 구조체, 익명 객체, 인스턴스)가 따로 있어요.", "deep 객체의 참조 자체는 8바이트예요. 동적 메모리를 아직 요청하지 않은 string·테이블·boxed 컴포넌트는 정확히 8바이트만 차지해요. 헤더는 대략 수십~150바이트 정도예요.", "공유: 참조 변수 대입은 참조만 복사해요. 같은 종류의 string끼리, 줄 타입에 테이블이 없는 같은 종류의 인터널 테이블끼리 대입하면 내용은 공유하고 관리 정보만 복사해요. 한쪽을 바꾸려 할 때 비로소 내용을 복사해요(copy-on-write).", "최대 크기: 문자열 자리 수와 테이블 줄 수는 내부적으로 4바이트 정수로 세서 2,147,483,647이 상한이에요. string과 HASHED 테이블은 한 번에 받을 수 있는 가장 큰 메모리 블록(최대 2GB, 보통 ztta/max_memreq_MB로 더 제한)에도 묶여요."],
+  g: [
+    ["deep 컴포넌트가 많은 복합 객체", [
+      ["드문드문 채워짐", "deep 컴포넌트 대부분이 비어 있으면 각각 8바이트만 들어요. 문제 없어요.", ""],
+      ["중복 내용이 많음", "같은 값을 대입해 만들면 공유 덕분에 메모리가 적게 들어요.", ""],
+      ["작은 내용이 많음", "헤더 비용이 데이터보다 커질 수 있어요. 테이블 안의 아주 작은 테이블처럼요. 구조를 다시 생각해 봐요.", ""]
+    ], ["경우", "설명", "비고"]]
   ],
-  g: [["deep 컴포넌트가 많은 복합 객체", [
-    ["드문드문 채워짐", "deep 컴포넌트 대부분이 비어 있으면 각각 8바이트만 들어요. 문제 없어요.", ""],
-    ["중복 내용이 많음", "같은 값을 대입해 만들면 공유 덕분에 메모리가 적게 들어요.", ""],
-    ["작은 내용이 많음", "헤더 비용이 데이터보다 커질 수 있어요. 테이블 안의 아주 작은 테이블처럼요. 구조를 다시 생각해 봐요.", ""]
-  ], ["경우", "설명", "비고"]]],
-  n: ["메모리 사용량은 디버거의 메모리 분석이나 메모리 인스펙터로 확인할 수 있어요."]
+  n: [
+    "메모리 사용량은 디버거의 메모리 분석이나 메모리 인스펙터로 확인할 수 있어요."
+  ],
+  src: [
+    "abenmemory_consumption_1.htm",
+    "abenmemory_consumption_2.htm",
+    "abenmemory_consumption_3.htm",
+    "abenmemory_consumption_4.htm"
+  ]
 },
 "유효 범위와 가시성 (지역·클래스·프로그램)": {
   lvl: "기본", pre: [],
@@ -11914,34 +12118,37 @@ Object.assign(DETAIL, {
   ]
 },
 "절대 타입 이름 (\\TYPE=...)": {
-  g: [["모양", [
-    ["\\TYPE=name", "전역 타입 (DDIC, 타입 풀 등)", "\\TYPE=SFLIGHT"],
-    ["\\CLASS=name / \\INTERFACE=name", "전역 클래스·인터페이스", "\\CLASS=CL_ABAP_TYPEDESCR"],
-    ["\\CLASS=c\\TYPE=t", "전역 클래스 안의 타입", ""],
-    ["\\PROGRAM=p\\TYPE=t", "프로그램 전역 타입", ""],
-    ["\\PROGRAM=p\\CLASS=c\\TYPE=t", "지역 클래스 안의 타입", ""],
-    ["\\CLASS=c\\METHOD=m\\TYPE=t", "메서드 안의 지역 타입", ""],
-    ["\\PROGRAM=p\\FORM=f\\TYPE=t 등", "서브루틴·함수 모듈 안의 지역 타입", ""],
-    ["...\\LINE", "테이블 타입의 줄 타입", "\\TYPE=TY_TAB\\LINE"],
-    ["...-comp", "구조체 타입의 컴포넌트", "\\TYPE=SFLIGHT-CARRID"]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["\\TYPE=name", "전역 타입 (DDIC, 타입 풀 등)", "\\TYPE=SFLIGHT"],
+      ["\\CLASS=name / \\INTERFACE=name", "전역 클래스·인터페이스", "\\CLASS=CL_ABAP_TYPEDESCR"],
+      ["\\CLASS=c\\TYPE=t", "전역 클래스 안의 타입", ""],
+      ["\\PROGRAM=p\\TYPE=t", "프로그램 전역 타입", ""],
+      ["\\PROGRAM=p\\CLASS=c\\TYPE=t", "지역 클래스 안의 타입", ""],
+      ["\\CLASS=c\\METHOD=m\\TYPE=t", "메서드 안의 지역 타입", ""]
+    ]]
+  ],
   n: [
     "RTTS의 ABSOLUTE_NAME 속성이 이 모양의 이름을 돌려줘요.",
-    "이름은 대문자로 적어요. 동적 타입 지정 위치에서 상대 이름 대신 써서 가려진 타입을 정확히 고를 수 있어요."
+    "이름은 대문자로 적어요. 동적 타입 지정 위치에서 상대 이름 대신 써서 가려진 타입을 정확히 고를 수 있어요.",
+    "나머지 옵션과 주의는 [[절대 타입 이름 (\\TYPE=...), 세부]]에 모아 뒀어요."
   ]
 },
 "타입 호환성 (기술 속성)": {
-  p: [
-    "참조 타입을 뺀 데이터 타입의 호환성은 기술 속성만으로 정해져요. 이름이 달라도 기술 속성이 같으면 호환돼요.",
-    "참조 변수는 정적 타입 말고 동적 타입도 있으므로, 대입 가능성은 [[업캐스트·다운캐스트 (=, ?=)]] 규칙(대입 가능성, convertibility)으로 따로 판단해요."
+  lvl: "심화", pre: ["대입 변환 규칙 (기본 타입)", "업캐스트·다운캐스트 (=, ?=)"],
+  p: ["참조 타입을 뺀 데이터 타입의 호환성은 기술 속성만으로 정해져요. 이름이 달라도 기술 속성이 같으면 호환돼요.", "참조 변수는 정적 타입 말고 동적 타입도 있으므로, 대입 가능성은 [[업캐스트·다운캐스트 (=, ?=)]] 규칙(대입 가능성, convertibility)으로 따로 판단해요."],
+  g: [
+    ["기술 속성 (모두 같아야 호환)", [
+      ["기본 타입", "내장 타입, 길이, 소수 자리가 같아야 해요.", "p LENGTH 8 DECIMALS 2 ↔ 같은 정의"],
+      ["구조체", "컴포넌트 수, 순서, 각 컴포넌트의 기술 속성이 같아야 해요. 이름은 상관없어요.", ""],
+      ["테이블", "줄 타입, 테이블 종류, 기본 키가 같아야 해요. 보조 키와 INITIAL SIZE는 영향을 주지 않아요.", ""],
+      ["열거형", "같은 열거형 타입이어야 해요.", ""]
+    ], ["종류", "조건", "예"]]
   ],
-  g: [["기술 속성 (모두 같아야 호환)", [
-    ["기본 타입", "내장 타입, 길이, 소수 자리가 같아야 해요.", "p LENGTH 8 DECIMALS 2 ↔ 같은 정의"],
-    ["구조체", "컴포넌트 수, 순서, 각 컴포넌트의 기술 속성이 같아야 해요. 이름은 상관없어요.", ""],
-    ["테이블", "줄 타입, 테이블 종류, 기본 키가 같아야 해요. 보조 키와 INITIAL SIZE는 영향을 주지 않아요.", ""],
-    ["열거형", "같은 열거형 타입이어야 해요.", ""]
-  ], ["종류", "조건", "예"]]],
-  n: ["호환되지 않아도 변환 규칙이 있으면 대입할 수 있어요. [[대입 변환 규칙 (기본 타입)]] 참고."]
+  n: [
+    "호환되지 않아도 변환 규칙이 있으면 대입할 수 있어요. [[대입 변환 규칙 (기본 타입)]] 참고."
+  ]
 }
 });
 
@@ -12000,29 +12207,22 @@ Object.assign(DETAIL, {
   ]
 },
 "제네릭 ABAP 타입 (any, data, clike ...)": {
-  p: [
-    "제네릭 타입은 여러 완전한 타입을 아우르는 불완전한 타입이에요. ASSIGN으로 필드 심볼에 연결하거나 실제 파라미터를 넘길 때, 실제 타입이 제네릭 타입의 부분 집합인지 검사해요.",
-    "data로 타입을 지정하면 any와 거의 같지만, data 파라미터에는 숫자 함수, 설명 함수, 산술식을 실제 파라미터로 넘길 수 없어요.",
-    "사용자가 만드는 제네릭 타입도 하나 있어요. TYPES ... TABLE OF나 DDIC 테이블 타입에서 기본 키를 적지 않았거나 일부만 적으면(또는 보조 키를 불완전하게 적으면) 제네릭 테이블 타입이 돼요."
+  lvl: "심화", pre: ["ASSIGN", "RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)"],
+  p: ["제네릭 타입은 여러 완전한 타입을 아우르는 불완전한 타입이에요. ASSIGN으로 필드 심볼에 연결하거나 실제 파라미터를 넘길 때, 실제 타입이 제네릭 타입의 부분 집합인지 검사해요.", "data로 타입을 지정하면 any와 거의 같지만, data 파라미터에는 숫자 함수, 설명 함수, 산술식을 실제 파라미터로 넘길 수 없어요.", "사용자가 만드는 제네릭 타입도 하나 있어요. TYPES ... TABLE OF나 DDIC 테이블 타입에서 기본 키를 적지 않았거나 일부만 적으면(또는 보조 키를 불완전하게 적으면) 제네릭 테이블 타입이 돼요."],
+  g: [
+    ["제네릭 타입 목록", [
+      ["any / data", "모든 데이터 타입", "TYPE any"],
+      ["simple", "기본 타입, 열거형, 글자형 flat 구조체", ""],
+      ["clike", "글자형: c, n, string, d, t, 글자형 flat 구조체", ""],
+      ["csequence", "텍스트형: c, string", ""],
+      ["xsequence", "바이트형: x, xstring", ""],
+      ["numeric", "숫자형: (b, s), i, int8, p, decfloat16, decfloat34, f", ""]
+    ], ["타입", "아우르는 범위", "예"]]
   ],
-  g: [["제네릭 타입 목록", [
-    ["any / data", "모든 데이터 타입", "TYPE any"],
-    ["simple", "기본 타입, 열거형, 글자형 flat 구조체", ""],
-    ["clike", "글자형: c, n, string, d, t, 글자형 flat 구조체", ""],
-    ["csequence", "텍스트형: c, string", ""],
-    ["xsequence", "바이트형: x, xstring", ""],
-    ["numeric", "숫자형: (b, s), i, int8, p, decfloat16, decfloat34, f", ""],
-    ["decfloat", "decfloat16, decfloat34", ""],
-    ["c / n / x / p", "길이(p는 소수 자리도)가 열려 있는 타입", "TYPE c"],
-    ["any table", "모든 테이블 종류", "TYPE ANY TABLE"],
-    ["index table", "STANDARD, SORTED", "TYPE INDEX TABLE"],
-    ["standard table / table", "STANDARD 테이블", ""],
-    ["sorted table / hashed table", "SORTED / HASHED 테이블", ""],
-    ["object", "모든 객체 타입(상속 계층의 뿌리). TYPE REF TO object로만 써요.", "TYPE REF TO object"]
-  ], ["타입", "아우르는 범위", "예"]]],
   n: [
     "제네릭 타입으로는 데이터 객체를 만들 수 없어요. DATA lv TYPE any. 는 문법 오류예요.",
-    "제네릭으로 받은 파라미터를 다룰 때는 [[ASSIGN]]과 [[RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)]]를 함께 써요."
+    "제네릭으로 받은 파라미터를 다룰 때는 [[ASSIGN]]과 [[RTTS (CL_ABAP_TYPEDESCR, 실행 중 타입 정보)]]를 함께 써요.",
+    "나머지 옵션과 주의는 [[제네릭 ABAP 타입 (any, data, clike ...), 세부]]에 모아 뒀어요."
   ]
 },
 "space (공백 상수)": {
@@ -12445,10 +12645,10 @@ Object.assign(DETAIL, {
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (4) 선언문·리터럴·인라인 선언·타이핑 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["TYPES, INDICATORS (지시자 구조)","abaptypes_indicators.htm","d",0,"기존 구조체 타입에 지시자 구조(indicator structure)를 마지막 컴포넌트로 덧붙인 새 구조체 타입을 만들어요. 주로 ABAP SQL UPDATE ... INDICATORS에서 어떤 열을 바꿀지 표시하는 데 써요.","TYPES ty_upd TYPE sflight WITH INDICATORS col_ind.\n\nDATA lt_upd TYPE STANDARD TABLE OF ty_upd WITH EMPTY KEY.\nlt_upd = VALUE #( ( carrid = 'LH' connid = '0400' fldate = '20261224'\n                    price = '899.00' col_ind-price = '01' ) ).\n\nUPDATE sflight FROM TABLE @lt_upd\n       INDICATORS SET STRUCTURE col_ind.",""],
-["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA ls_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @lv_id INTO @ls_doc.\nWHILE ls_doc-content->data_available( ).\n  DATA(lv_chunk) = ls_doc-content->read( 1024 ).\nENDWHILE.\nls_doc-content->close( ).",""],
+["TYPES, INDICATORS (지시자 구조)","abaptypes_indicators.htm","d",0,"기존 구조체 타입에 지시자 구조(indicator structure)를 마지막 컴포넌트로 덧붙인 새 구조체 타입을 만들어요. 주로 ABAP SQL UPDATE ... INDICATORS에서 어떤 열을 바꿀지 표시하는 데 써요.","TYPES ty_upd TYPE sflight WITH INDICATORS col_ind.\n\nDATA gt_upd TYPE STANDARD TABLE OF ty_upd WITH EMPTY KEY.\ngt_upd = VALUE #( ( carrid = 'LH' connid = '0400' fldate = '20261224'\n                    price = '899.00' col_ind-price = '01' ) ).\n\nUPDATE sflight FROM TABLE @gt_upd\n       INDICATORS SET STRUCTURE col_ind.",""],
+["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA gs_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @gv_id INTO @gs_doc.\nWHILE gs_doc-content->data_available( ).\n  DATA(gv_chunk) = gs_doc-content->read( 1024 ).\nENDWHILE.\ngs_doc-content->close( ).",""],
 ["리터럴 (숫자·문자)","abenliteral.htm","d",0,"소스 코드에 값을 직접 적은 데이터 객체예요. 숫자 리터럴(12, -5), 텍스트 필드 리터럴('abc', 타입 c), 텍스트 문자열 리터럴(`abc`, 타입 string)이 있어요. 소수나 날짜는 문자 리터럴로 적어요.","DATA gv_i TYPE i VALUE 42.                              \" 숫자 리터럴 (i)\nDATA gv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '12.50'.     \" 소수는 문자 리터럴\nDATA gv_c TYPE c LENGTH 3 VALUE 'LH'.                   \" 텍스트 필드 리터럴\nDATA gv_s TYPE string VALUE `LH 0400`.                  \" 텍스트 문자열 리터럴",""],
-["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(lv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
+["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(gv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
 ["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"화면에 보일 글자를 프로그램의 텍스트 요소로 따로 관리해요. text-001처럼 읽고, 번역할 수 있어요.","DATA gv_title TYPE string.\n\nWRITE / text-001.                 \" 텍스트 심볼 001\ngv_title = text-t01.\nMESSAGE 'No data found'(e01) TYPE 'S'.",""],
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
 ["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(gv_count) = lines( gt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\n\nLOOP AT gt_carr INTO DATA(gs_carr).\nENDLOOP.\n\nREAD TABLE gt_carr INTO DATA(gs_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(gv_value) ).",""],
@@ -12460,46 +12660,50 @@ D.push(
 
 Object.assign(DETAIL, {
 "TYPES, INDICATORS (지시자 구조)": {
-  p: [
-    "새 타입은 원래 구조체의 컴포넌트를 모두 가지고, 맨 끝에 지시자 구조 ind를 하나 더 가져요. 지시자 구조는 원래 구조체의 1단계 컴포넌트와 같은 이름·순서의 컴포넌트를 가지며, 기본 타입은 x 길이 1이에요.",
-    "AS BITFIELD를 쓰면 하위 구조체 대신 컴포넌트마다 1비트씩인 x 타입 바이트 필드(압축 지시자 구조)가 돼요.",
-    "UPDATE ... INDICATORS에서는 인라인 선언을 쓸 수 없어서 이 문법이 특히 쓸모 있어요. UPDATE에는 실제 지시자 구조만 되고 압축 지시자 구조(BITFIELD)는 안 돼요."
+  lvl: "심화", pre: [],
+  p: ["새 타입은 원래 구조체의 컴포넌트를 모두 가지고, 맨 끝에 지시자 구조 ind를 하나 더 가져요. 지시자 구조는 원래 구조체의 1단계 컴포넌트와 같은 이름·순서의 컴포넌트를 가지며, 기본 타입은 x 길이 1이에요.", "AS BITFIELD를 쓰면 하위 구조체 대신 컴포넌트마다 1비트씩인 x 타입 바이트 필드(압축 지시자 구조)가 돼요.", "UPDATE ... INDICATORS에서는 인라인 선언을 쓸 수 없어서 이 문법이 특히 쓸모 있어요. UPDATE에는 실제 지시자 구조만 되고 압축 지시자 구조(BITFIELD)는 안 돼요."],
+  g: [
+    ["모양", [
+      ["TYPES t TYPE struct WITH INDICATORS ind", "지시자 컴포넌트 타입은 x LENGTH 1", ""],
+      ["... WITH INDICATORS ind TYPE type", "지시자 컴포넌트 타입을 직접 정해요.", "TYPE abap_bool"],
+      ["... WITH INDICATORS ind AS BITFIELD", "압축 지시자 구조(비트 필드)", "SELECT의 null 지시자"]
+    ]]
   ],
-  g: [["모양", [
-    ["TYPES t TYPE struct WITH INDICATORS ind", "지시자 컴포넌트 타입은 x LENGTH 1", ""],
-    ["... WITH INDICATORS ind TYPE type", "지시자 컴포넌트 타입을 직접 정해요.", "TYPE abap_bool"],
-    ["... WITH INDICATORS ind AS BITFIELD", "압축 지시자 구조(비트 필드)", "SELECT의 null 지시자"]
-  ]]],
   n: [
     "하위 구조체, 참조, 테이블 컴포넌트도 1단계 컴포넌트 하나당 지시자 하나로 다뤄요.",
     "SELECT ... INDICATORS NULL STRUCTURE로 null 지시자를 받을 때도 같은 구조를 써요."
   ]
 },
 "TYPES·DATA, LOB HANDLE (LOB 핸들 구조)": {
-  src: ["abaptypes_lob_handle_type.htm", "abaptypes_lob_handle_columns.htm", "abapdata_lob_handle.htm"],
-  p: [
-    "지정하지 않은 열은 TYPE dbtab과 똑같이 만들고, 지정한 LOB 열은 같은 이름의 LOB 핸들 컴포넌트(클래스·인터페이스 참조)로 만들어요.",
-    "한 구조는 읽기용 또는 쓰기용 중 하나로만 만들 수 있어요. 읽기용은 READER, LOCATOR, LOB HANDLE만, 쓰기용은 WRITER, LOCATOR만 써요. 같은 열을 두 타입에 겹쳐 지정하거나 불필요하게 나눠 적으면 안 돼요.",
-    "DATA에도 같은 모양(DATA dobj TYPE dbtab lob_handle_type FOR lob_handle_columns)이 있어요."
+  lvl: "심화", pre: [],
+  p: ["지정하지 않은 열은 TYPE dbtab과 똑같이 만들고, 지정한 LOB 열은 같은 이름의 LOB 핸들 컴포넌트(클래스·인터페이스 참조)로 만들어요.", "한 구조는 읽기용 또는 쓰기용 중 하나로만 만들 수 있어요. 읽기용은 READER, LOCATOR, LOB HANDLE만, 쓰기용은 WRITER, LOCATOR만 써요. 같은 열을 두 타입에 겹쳐 지정하거나 불필요하게 나눠 적으면 안 돼요.", "DATA에도 같은 모양(DATA dobj TYPE dbtab lob_handle_type FOR lob_handle_columns)이 있어요."],
+  g: [
+    ["lob_handle_type (컴포넌트 정적 타입)", [
+      ["READER", "BLOB: CL_ABAP_DB_X_READER, CLOB: CL_ABAP_DB_C_READER", "읽기 스트리밍"],
+      ["WRITER", "BLOB: CL_ABAP_DB_X_WRITER, CLOB: CL_ABAP_DB_C_WRITER", "쓰기 스트리밍"],
+      ["LOCATOR", "BLOB: CL_ABAP_DB_X_LOCATOR, CLOB: CL_ABAP_DB_C_LOCATOR", "로케이터"],
+      ["LOB HANDLE", "BLOB: IF_ABAP_DB_BLOB_HANDLE, CLOB: IF_ABAP_DB_CLOB_HANDLE", "읽기 전용, 실제 종류는 실행 중 결정"]
+    ], ["추가 문법", "정적 타입", "쓰임"]],
+    ["lob_handle_columns (대상 열)", [
+      ["COLUMNS b1 c1 ...", "개별 BLOB·CLOB 열", ""],
+      ["ALL [OTHER] BLOB COLUMNS", "(나머지) 모든 BLOB 열", ""],
+      ["ALL [OTHER] CLOB COLUMNS", "(나머지) 모든 CLOB 열", ""],
+      ["ALL [OTHER] COLUMNS", "(나머지) 모든 LOB 열", ""]
+    ], ["모양", "대상", "비고"]]
   ],
-  g: [["lob_handle_type (컴포넌트 정적 타입)", [
-    ["READER", "BLOB: CL_ABAP_DB_X_READER, CLOB: CL_ABAP_DB_C_READER", "읽기 스트리밍"],
-    ["WRITER", "BLOB: CL_ABAP_DB_X_WRITER, CLOB: CL_ABAP_DB_C_WRITER", "쓰기 스트리밍"],
-    ["LOCATOR", "BLOB: CL_ABAP_DB_X_LOCATOR, CLOB: CL_ABAP_DB_C_LOCATOR", "로케이터"],
-    ["LOB HANDLE", "BLOB: IF_ABAP_DB_BLOB_HANDLE, CLOB: IF_ABAP_DB_CLOB_HANDLE", "읽기 전용, 실제 종류는 실행 중 결정"]
-  ], ["추가 문법", "정적 타입", "쓰임"]],
-  ["lob_handle_columns (대상 열)", [
-    ["COLUMNS b1 c1 ...", "개별 BLOB·CLOB 열", ""],
-    ["ALL [OTHER] BLOB COLUMNS", "(나머지) 모든 BLOB 열", ""],
-    ["ALL [OTHER] CLOB COLUMNS", "(나머지) 모든 CLOB 열", ""],
-    ["ALL [OTHER] COLUMNS", "(나머지) 모든 LOB 열", ""]
-  ], ["모양", "대상", "비고"]]],
   n: [
     "READER와 WRITER, WRITER와 LOB HANDLE은 한 TYPES 문에 같이 못 써요.",
     "ALL OTHER ... 를 쓰려면 앞에 COLUMNS로 개별 열을 적어도 하나 적어야 하고, ALL OTHER 뒤에는 다른 열 지정이 올 수 없어요.",
     "GEOM_EWKB 타입 열은 BLOB으로 지원되지 않아요."
   ],
-  chk: ["예제의 zdoc_tab은 CLOB 열 content를 가진 가상의 테이블이에요. 실제 서버에서 LOB 열이 있는 테이블로 바꿔 시험해요."]
+  chk: [
+    "예제의 zdoc_tab은 CLOB 열 content를 가진 가상의 테이블이에요. 실제 서버에서 LOB 열이 있는 테이블로 바꿔 시험해요."
+  ],
+  src: [
+    "abaptypes_lob_handle_type.htm",
+    "abaptypes_lob_handle_columns.htm",
+    "abapdata_lob_handle.htm"
+  ]
 },
 "리터럴 (숫자·문자)": {
   lvl: "입문", pre: [],
@@ -12524,14 +12728,19 @@ Object.assign(DETAIL, {
   ]
 },
 "리터럴 연산자 (&)": {
-  g: [["규칙", [
-    ["'...' & '...'", "텍스트 필드 리터럴끼리. 뒤 공백도 그대로 유지해요.", ""],
-    ["`...` & `...`", "텍스트 문자열 리터럴끼리", ""],
-    ["|...| & |...|", "문자열 템플릿도 이을 수 있어요.", ""],
-    ["섞기", "'...'와 `...`를 섞을 수 없어요. 숫자 리터럴에는 못 써요.", ""],
-    ["길이", "합친 결과도 255글자를 넘을 수 없어요. 더 길면 실행 중에 &&로 이어요.", ""]
-  ]]],
-  n: ["괄호 안 동적 지정, 쉼표로 나눈 괄호 목록(WHERE ... IN ( ... )), 네이티브 SQL 안에서는 리터럴 연산자를 쓸 수 없어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["'...' & '...'", "텍스트 필드 리터럴끼리. 뒤 공백도 그대로 유지해요.", ""],
+      ["`...` & `...`", "텍스트 문자열 리터럴끼리", ""],
+      ["|...| & |...|", "문자열 템플릿도 이을 수 있어요.", ""],
+      ["섞기", "'...'와 `...`를 섞을 수 없어요. 숫자 리터럴에는 못 써요.", ""],
+      ["길이", "합친 결과도 255글자를 넘을 수 없어요. 더 길면 실행 중에 &&로 이어요.", ""]
+    ]]
+  ],
+  n: [
+    "괄호 안 동적 지정, 쉼표로 나눈 괄호 목록(WHERE ... IN ( ... )), 네이티브 SQL 안에서는 리터럴 연산자를 쓸 수 없어요."
+  ]
 },
 "텍스트 심볼 (text-xxx)": {
   lvl: "기본", pre: ["WRITE", "MESSAGE"],
@@ -12643,27 +12852,32 @@ Object.assign(DETAIL, {
   ]
 },
 "타이핑 검사 규칙": {
-  src: ["abentyping_check_general.htm", "abentyping_return_values.htm", "abentyping_literals.htm", "abentyping_arith_expr.htm"],
-  p: [
-    "일반 규칙은 필드 심볼에 데이터 객체를 연결할 때와, 이름 있는 데이터 객체를 입력·입출력·출력 파라미터에 넘길 때 엄격하게 적용돼요.",
-    "값 전달 파라미터에도 참조 전달 기준으로 검사해요. 그래서 필요 이상으로 엄격할 때가 있어요.",
-    "참조 변수는 업캐스트만 되고 다운캐스트는 안 돼요. 참조 타입 입력 파라미터는 프로시저 안에서 바꾸지 않을 때만 업캐스트가 돼요. 서브루틴 파라미터에는 업캐스트도 안 돼요."
+  lvl: "심화", pre: [],
+  p: ["일반 규칙은 필드 심볼에 데이터 객체를 연결할 때와, 이름 있는 데이터 객체를 입력·입출력·출력 파라미터에 넘길 때 엄격하게 적용돼요.", "값 전달 파라미터에도 참조 전달 기준으로 검사해요. 그래서 필요 이상으로 엄격할 때가 있어요.", "참조 변수는 업캐스트만 되고 다운캐스트는 안 돼요. 참조 타입 입력 파라미터는 프로시저 안에서 바꾸지 않을 때만 업캐스트가 돼요. 서브루틴 파라미터에는 업캐스트도 안 돼요."],
+  g: [
+    ["특별 규칙", [
+      ["리터럴", "c·string 리터럴, i·p 숫자 리터럴은 원래는 안 맞는 타입에도 넘길 수 있어요. 항상 값 전달이 되고, 범위를 넘으면 잡을 수 없는 예외가 나요.", "d 파라미터에는 8글자 문자 리터럴"],
+      ["리터럴 → 제네릭 파라미터", "남은 속성(길이 등)을 리터럴 내용에서 정해요.", "TYPE c ← 'Hello' → 길이 5"],
+      ["함수형 메서드 반환값 (식 위치)", "반환값 타입과 피연산자 타입이 호환돼야 해요. 제네릭 p 파라미터에 넘기면 소수 자리만 물려받고 길이는 16이에요.", ""],
+      ["RECEIVING r = a", "일반 타이핑 규칙 대신 변환 가능하기만 하면 돼요. 참조는 업캐스트만 돼요.", ""],
+      ["함수·식을 실제 파라미터로", "메서드 입력 파라미터, 함수 모듈 입력 파라미터, NEW·RAISE EXCEPTION의 입력에 넘길 수 있어요. 왼쪽부터, 안쪽부터 계산한 뒤 호출해요.", "show( strlen( lv ) )"],
+      ["숫자 함수·산술식", "메서드에서는 숫자형이나 any로 타이핑한 입력 파라미터에만 넘길 수 있어요.", ""]
+    ], ["경우", "규칙", "예"]]
   ],
-  g: [["특별 규칙", [
-    ["리터럴", "c·string 리터럴, i·p 숫자 리터럴은 원래는 안 맞는 타입에도 넘길 수 있어요. 항상 값 전달이 되고, 범위를 넘으면 잡을 수 없는 예외가 나요.", "d 파라미터에는 8글자 문자 리터럴"],
-    ["리터럴 → 제네릭 파라미터", "남은 속성(길이 등)을 리터럴 내용에서 정해요.", "TYPE c ← 'Hello' → 길이 5"],
-    ["함수형 메서드 반환값 (식 위치)", "반환값 타입과 피연산자 타입이 호환돼야 해요. 제네릭 p 파라미터에 넘기면 소수 자리만 물려받고 길이는 16이에요.", ""],
-    ["RECEIVING r = a", "일반 타이핑 규칙 대신 변환 가능하기만 하면 돼요. 참조는 업캐스트만 돼요.", ""],
-    ["함수·식을 실제 파라미터로", "메서드 입력 파라미터, 함수 모듈 입력 파라미터, NEW·RAISE EXCEPTION의 입력에 넘길 수 있어요. 왼쪽부터, 안쪽부터 계산한 뒤 호출해요.", "show( strlen( lv ) )"],
-    ["숫자 함수·산술식", "메서드에서는 숫자형이나 any로 타이핑한 입력 파라미터에만 넘길 수 있어요.", ""],
-    ["비트 함수·비트 식", "바이트형이나 일반 타이핑 입력 파라미터에", ""],
-    ["문자열 함수·문자열 식", "글자형이나 일반 타이핑 입력 파라미터에", ""]
-  ], ["경우", "규칙", "예"]]],
   n: [
     "동적 메서드 호출에도 같은 규칙이 적용되지만 실행 중 처리 비용이 크니, 식 대신 보조 변수를 넘기는 게 좋아요. 함수 모듈 호출은 항상 동적이라 규칙이 더 느슨해요.",
-    "시스템 필드(sy-...)는 실제 파라미터로 넘기지 않아요. 호출 중에 값이 바뀔 수 있어요."
+    "시스템 필드(sy-...)는 실제 파라미터로 넘기지 않아요. 호출 중에 값이 바뀔 수 있어요.",
+    "나머지 옵션과 주의는 [[타이핑 검사 규칙, 세부]]에 모아 뒀어요."
   ],
-  chk: ["리터럴 검사 표(타입별 요구 조건)의 n, p, t, x 항목은 abentyping_literals.htm 원문 표로 다시 확인해요."]
+  chk: [
+    "리터럴 검사 표(타입별 요구 조건)의 n, p, t, x 항목은 abentyping_literals.htm 원문 표로 다시 확인해요."
+  ],
+  src: [
+    "abentyping_check_general.htm",
+    "abentyping_return_values.htm",
+    "abentyping_literals.htm",
+    "abentyping_arith_expr.htm"
+  ]
 }
 });
 
@@ -16588,6 +16802,112 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 19: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["IMPORT, 변환 옵션 (ACCEPTING PADDING ...), 세부","abapimport_conversion.htm","file",0,"IMPORT, 변환 옵션 (ACCEPTING PADDING ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지, 세부","abapopen_dataset_mode.htm","file",0,"OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지의 나머지 옵션과 주의를 모아 둬요.","",""],
+["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre), 세부","abenstring_functions_common_paras.htm","str",0,"문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["정규식 특수 문자 (PCRE), 세부","abenregex_pcre_syntax_specials.htm","str",0,"정규식 특수 문자 (PCRE)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["bit-set( ), 세부","abenbit_functions.htm","str",0,"bit-set( )의 나머지 옵션과 주의를 모아 둬요.","",""],
+["바이트 순서·정렬 (endian, alignment), 세부","abenalignment.htm","d",0,"바이트 순서·정렬 (endian, alignment)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["절대 타입 이름 (\\TYPE=...), 세부","abentype_names.htm","d",0,"절대 타입 이름 (\\TYPE=...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["제네릭 ABAP 타입 (any, data, clike ...), 세부","abenbuilt_in_types_generic.htm","d",0,"제네릭 ABAP 타입 (any, data, clike ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["타이핑 검사 규칙, 세부","abentyping_check.htm","d",0,"타이핑 검사 규칙의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"IMPORT, 변환 옵션 (ACCEPTING PADDING ...), 세부": {
+  lvl: "심화", pre: ["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)"],
+  g: [
+    ["옵션 (이어서)", [
+      ["ENDIAN INTO endian", "저장할 때의 바이트 순서(B 또는 L, 타입 abap_endian)를 받아요", ""]
+    ]]
+  ]
+},
+"OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지, 세부": {
+  lvl: "심화", pre: ["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지"],
+  g: [
+    ["LEGACY 모드 옵션", [
+      ["BIG ENDIAN | LITTLE ENDIAN", "숫자 바이트 순서", ""],
+      ["CODE PAGE cp", "TCP00의 코드 페이지 번호", "CODE PAGE '1100'"]
+    ]]
+  ]
+},
+"문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre), 세부": {
+  lvl: "심화", pre: ["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)"],
+  g: [
+    ["파라미터 (이어서)", [
+      ["pcre = 정규식 / xpath = 정규식", "sub 대신 정규식으로 찾아요. 빈 정규식은 예외예요.", "count( val = s pcre = `\\w` )"]
+    ], ["파라미터", "뜻", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "옛 파라미터 regex(POSIX 정규식)는 쓰지 않아요.", ""]
+    ]]
+  ]
+},
+"정규식 특수 문자 (PCRE), 세부": {
+  lvl: "심화", pre: ["정규식 특수 문자 (PCRE)"],
+  g: [
+    ["묶기", [
+      ["( )", "그룹이에요. 찾은 부분을 SUBMATCHES나 $1로 다시 써요.", "`(\\w+)@(\\w+)`"],
+      ["(?: )", "기억하지 않는 그룹이에요.", ""],
+      ["a|b", "a 또는 b예요.", "`LH|UA`"],
+      ["(?i) / (?-x)", "대소문자 무시 / 확장 모드 끄기예요.", ""]
+    ], ["패턴", "뜻", "예"]]
+  ]
+},
+"bit-set( ), 세부": {
+  lvl: "심화", pre: ["bit-set( )"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "특정 비트가 켜져 있는지 보려면 값 BIT-AND bit-set( n )이 0이 아닌지 확인해요.", ""],
+      ["주의 2", "바이트열의 길이(바이트 수)는 [[strlen( ) 등 길이 함수]]의 xstrlen( )으로 구해요.", ""]
+    ]]
+  ]
+},
+"바이트 순서·정렬 (endian, alignment), 세부": {
+  lvl: "심화", pre: ["바이트 순서·정렬 (endian, alignment)"],
+  g: [
+    ["정렬 규칙 (주소가 나누어떨어져야 하는 수) (이어서)", [
+      ["구조체", "컴포넌트 중 가장 엄격한 규칙을 따르고, 모든 컴포넌트 오프셋도 맞아야 해요.", ""]
+    ], ["타입", "나누는 수", "비고"]]
+  ]
+},
+"절대 타입 이름 (\\TYPE=...), 세부": {
+  lvl: "심화", pre: ["절대 타입 이름 (\\TYPE=...)"],
+  g: [
+    ["모양 (이어서)", [
+      ["\\PROGRAM=p\\FORM=f\\TYPE=t 등", "서브루틴·함수 모듈 안의 지역 타입", ""],
+      ["...\\LINE", "테이블 타입의 줄 타입", "\\TYPE=TY_TAB\\LINE"],
+      ["...-comp", "구조체 타입의 컴포넌트", "\\TYPE=SFLIGHT-CARRID"]
+    ]]
+  ]
+},
+"제네릭 ABAP 타입 (any, data, clike ...), 세부": {
+  lvl: "심화", pre: ["제네릭 ABAP 타입 (any, data, clike ...)"],
+  g: [
+    ["제네릭 타입 목록 (이어서)", [
+      ["decfloat", "decfloat16, decfloat34", ""],
+      ["c / n / x / p", "길이(p는 소수 자리도)가 열려 있는 타입", "TYPE c"],
+      ["any table", "모든 테이블 종류", "TYPE ANY TABLE"],
+      ["index table", "STANDARD, SORTED", "TYPE INDEX TABLE"],
+      ["standard table / table", "STANDARD 테이블", ""],
+      ["sorted table / hashed table", "SORTED / HASHED 테이블", ""]
+    ], ["타입", "아우르는 범위", "예"]],
+    ["제네릭 타입 목록 (이어서)", [
+      ["object", "모든 객체 타입(상속 계층의 뿌리). TYPE REF TO object로만 써요.", "TYPE REF TO object"]
+    ], ["타입", "아우르는 범위", "예"]]
+  ]
+},
+"타이핑 검사 규칙, 세부": {
+  lvl: "심화", pre: ["타이핑 검사 규칙"],
+  g: [
+    ["특별 규칙 (이어서)", [
+      ["비트 함수·비트 식", "바이트형이나 일반 타이핑 입력 파라미터에", ""],
+      ["문자열 함수·문자열 식", "글자형이나 일반 타이핑 입력 파라미터에", ""]
+    ], ["경우", "규칙", "예"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -19473,13 +19793,13 @@ Object.assign(DETAIL, {
 D.push(
 ["데이터 클러스터 (Data Cluster)","abendata_cluster.htm","file",0,"여러 데이터 객체를 이름 붙여 한 덩어리로 묶어 저장한 것이에요. EXPORT로 저장하고 IMPORT로 읽고 DELETE FROM으로 지워요. 저장 위치는 xstring, 인터널 테이블, ABAP 메모리, DB의 Export/Import 테이블, 공유 메모리예요.","EXPORT carrid = gv_carrid\n       flights = gt_flight\n  TO MEMORY ID 'ZFLIGHT_SEL'.\n\n\" 다른 프로그램(같은 세션)에서\nIMPORT carrid = gv_carrid\n       flights = gt_flight\n  FROM MEMORY ID 'ZFLIGHT_SEL'.\nIF sy-subrc = 4.\n  \" 클러스터가 없어요\nENDIF.",""],
 ["Export/Import 테이블 (INDX 형식)","abenexport_data_cluster_indx.htm","file",0,"EXPORT ... TO DATABASE / SHARED MEMORY / SHARED BUFFER에 쓰는, 정해진 구조의 DB 테이블이에요. MANDT, RELID(영역 2자리), ID 키 필드, (SRTF2), 사용자 필드, CLUSTD(클러스터 데이터) 순서로 만들어요. SAP 표준 예로 INDX가 있어요.","\" 한 줄 형식 테이블 zindx_blob: MANDT, RELID, SRTFD, (사용자 필드), CLUSTD (RAWSTRING)\nDATA gs_wa TYPE zindx_blob.\ngs_wa-created_by = sy-uname.\n\nEXPORT result = gt_result\n  TO DATABASE zindx_blob(zr) FROM gs_wa ID 'REPORT_2026'.\n\nIMPORT result = gt_result\n  FROM DATABASE zindx_blob(zr) TO gs_wa ID 'REPORT_2026'.",""],
-["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = ls_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
-["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(lt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = lv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
+["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = gs_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
+["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(gt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = gv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
 ["ABAP 파일 인터페이스","abenabap_language_files.htm","file",0,"애플리케이션 서버(AS 인스턴스가 도는 호스트)의 파일을 다루는 문장 묶음이에요. OPEN DATASET으로 열고 TRANSFER로 쓰고 READ DATASET으로 읽고 CLOSE DATASET으로 닫아요. 사용자 PC(프레젠테이션 서버)의 파일은 CL_GUI_FRONTEND_SERVICES를 써요.","DATA(gv_file) = `/tmp/zflights.txt`.\nOPEN DATASET gv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nIF sy-subrc = 0.\n  LOOP AT gt_flight INTO DATA(gs_f).\n    TRANSFER |{ gs_f-carrid };{ gs_f-connid };{ gs_f-fldate }| TO gv_file.\n  ENDLOOP.\n  CLOSE DATASET gv_file.\nENDIF.",""],
 ["물리·논리 파일 이름 (FILE_GET_NAME)","abenfile_interface_naming.htm","file",0,"파일 인터페이스는 OS의 실제 경로(물리 파일 이름)로 파일을 열어요. 운영체제와 상관없고 안전하게 쓰려면 트랜잭션 FILE(클라이언트 무관)이나 SF01(클라이언트 종속)에 논리 파일 이름·경로를 정의하고 FILE_GET_NAME으로 물리 이름을 얻어요.","DATA lv_phys TYPE c LENGTH 255.\n\nCALL FUNCTION 'FILE_GET_NAME'\n  EXPORTING\n    logical_filename = 'Z_FLIGHT_EXPORT'\n  IMPORTING\n    file_name        = lv_phys\n  EXCEPTIONS\n    file_not_found   = 1\n    OTHERS           = 2.\nIF sy-subrc = 0.\n  OPEN DATASET lv_phys FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nENDIF.",""],
 ["파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)","abendataset_auth.htm","file",0,"OPEN DATASET과 DELETE DATASET은 권한 객체 S_DATASET(프로그램, 파일 이름, 활동)을 자동으로 검사해요. 테이블 SPTH와 권한 객체 S_PATH로 경로별 접근도 막을 수 있어요. 외부에서 받은 파일 이름은 FILE_VALIDATE_NAME 등으로 검사해서 디렉터리 순회(directory traversal)를 막아요.","CALL FUNCTION 'AUTHORITY_CHECK_DATASET'\n  EXPORTING\n    activity         = sabc_act_read\n    filename         = lv_file\n  EXCEPTIONS\n    no_authority     = 1\n    activity_unknown = 2\n    OTHERS           = 3.\nIF sy-subrc <> 0.\n  MESSAGE '파일 읽기 권한이 없어요' TYPE 'E'.\nENDIF.",""],
-["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지","abapopen_dataset_mode.htm","file",0,"파일을 여는 모드(BINARY, TEXT, LEGACY BINARY, LEGACY TEXT)와 그에 딸린 옵션이에요. TEXT MODE는 ENCODING(UTF-8, DEFAULT, NON-UNICODE)과 줄바꿈 WITH ... LINEFEED를, LEGACY 모드는 바이트 순서(BIG/LITTLE ENDIAN)와 CODE PAGE를 정해요.","OPEN DATASET lv_file FOR OUTPUT\n  IN TEXT MODE ENCODING UTF-8 WITH BYTE-ORDER MARK\n  WITH WINDOWS LINEFEED.\n\nOPEN DATASET lv_old FOR INPUT\n  IN LEGACY TEXT MODE BIG ENDIAN CODE PAGE '1100'.",""],
-["OPEN DATASET, TYPE / FILTER (OS 옵션)","abapopen_dataset_os_addition.htm","file",0,"운영체제에 따라 달라지는 옵션이에요. TYPE은 파일 속성(줄바꿈 종류 등)을 OS에 넘기고, FILTER는 파일을 읽고 쓸 때 거칠 OS 명령(파이프, 예: 압축)을 지정해요.","OPEN DATASET lv_file FOR OUTPUT IN BINARY MODE\n  FILTER 'gzip'.\n\" 쓴 데이터가 gzip을 거쳐 압축돼요 (Unix, Windows에서 파이프 지원 시)",""]
+["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지","abapopen_dataset_mode.htm","file",0,"파일을 여는 모드(BINARY, TEXT, LEGACY BINARY, LEGACY TEXT)와 그에 딸린 옵션이에요. TEXT MODE는 ENCODING(UTF-8, DEFAULT, NON-UNICODE)과 줄바꿈 WITH ... LINEFEED를, LEGACY 모드는 바이트 순서(BIG/LITTLE ENDIAN)와 CODE PAGE를 정해요.","OPEN DATASET gv_file FOR OUTPUT\n  IN TEXT MODE ENCODING UTF-8 WITH BYTE-ORDER MARK\n  WITH WINDOWS LINEFEED.\n\nOPEN DATASET gv_old FOR INPUT\n  IN LEGACY TEXT MODE BIG ENDIAN CODE PAGE '1100'.",""],
+["OPEN DATASET, TYPE / FILTER (OS 옵션)","abapopen_dataset_os_addition.htm","file",0,"운영체제에 따라 달라지는 옵션이에요. TYPE은 파일 속성(줄바꿈 종류 등)을 OS에 넘기고, FILTER는 파일을 읽고 쓸 때 거칠 OS 명령(파이프, 예: 압축)을 지정해요.","OPEN DATASET gv_file FOR OUTPUT IN BINARY MODE\n  FILTER 'gzip'.\n\" 쓴 데이터가 gzip을 거쳐 압축돼요 (Unix, Windows에서 파이프 지원 시)",""]
 );
 
 Object.assign(DETAIL, {
@@ -19544,6 +19864,7 @@ Object.assign(DETAIL, {
   ]
 },
 "IMPORT, 변환 옵션 (ACCEPTING PADDING ...)": {
+  lvl: "심화", pre: [],
   g: [
     ["옵션", [
       ["ACCEPTING PADDING", "대상이 더 길어도 돼요(c 외에 n, p, x도). 구조 끝에 성분이 더 있어도 돼요", ""],
@@ -19551,8 +19872,7 @@ Object.assign(DETAIL, {
       ["IGNORING STRUCTURE BOUNDARIES", "하위 구조·INCLUDE로 생긴 구조 차이를 무시하고 평평하게 맞춰요", ""],
       ["IGNORING CONVERSION ERRORS [REPLACEMENT CHARACTER rc]", "코드 페이지 변환 오류(CX_SY_CONVERSION_CODEPAGE)를 막고 못 바꾼 글자를 rc로", "REPLACEMENT CHARACTER '#'"],
       ["IN CHAR-TO-HEX MODE", "c로 저장된 데이터를 변환 없이 x 대상에 넣어요", ""],
-      ["CODE PAGE INTO cp", "저장할 때의 코드 페이지 ID(TCP00-CPCODEPAGE)를 받아요", ""],
-      ["ENDIAN INTO endian", "저장할 때의 바이트 순서(B 또는 L, 타입 abap_endian)를 받아요", ""]
+      ["CODE PAGE INTO cp", "저장할 때의 코드 페이지 ID(TCP00-CPCODEPAGE)를 받아요", ""]
     ]],
     ["저장 위치별 사용 가능", [
       ["ACCEPTING PADDING/TRUNCATION, IGNORING STRUCTURE BOUNDARIES", "모든 위치", ""],
@@ -19560,18 +19880,30 @@ Object.assign(DETAIL, {
       ["CODE PAGE INTO, ENDIAN INTO", "DATA BUFFER, INTERNAL TABLE, DATABASE 등", ""]
     ]]
   ],
-  n: ["PADDING·TRUNCATION과 IGNORING STRUCTURE BOUNDARIES는 같이 쓸 수 없어요. IN CHAR-TO-HEX MODE도 다른 변환 옵션과 같이 못 써요."],
-  chk: ["CODE PAGE INTO, ENDIAN INTO의 저장 위치별 허용(SM, SB 열)은 원문 표에서 확인해요."]
+  n: [
+    "PADDING·TRUNCATION과 IGNORING STRUCTURE BOUNDARIES는 같이 쓸 수 없어요. IN CHAR-TO-HEX MODE도 다른 변환 옵션과 같이 못 써요.",
+    "나머지 옵션과 주의는 [[IMPORT, 변환 옵션 (ACCEPTING PADDING ...), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "CODE PAGE INTO, ENDIAN INTO의 저장 위치별 허용(SM, SB 열)은 원문 표에서 확인해요."
+  ]
 },
 "CL_ABAP_EXPIMP_UTILITIES": {
-  g: [["하는 일", [
-    ["일부 키로 찾기", "ID나 영역의 일부만 주고 전체 키를 알아내요", ""],
-    ["일부 키로 지우기", "여러 클러스터를 한꺼번에 지워요", ""],
-    ["형식 바꾸기", "릴리스마다 다른 내부 형식을 바꿔요", ""],
-    ["DBUF_IMPORT_CREATE_DATA", "DATA BUFFER의 클러스터를 읽으면서 대상 데이터 객체를 동적으로 만들어요", ""]
-  ]]],
-  n: ["추상 클래스이고 하위 클래스의 메서드를 써요. 응용 프로그램에서는 지금 클라이언트의 데이터만 다뤄요."],
-  chk: ["메서드 이름·파라미터(dbuf 등)는 서버의 클래스 문서에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["하는 일", [
+      ["일부 키로 찾기", "ID나 영역의 일부만 주고 전체 키를 알아내요", ""],
+      ["일부 키로 지우기", "여러 클러스터를 한꺼번에 지워요", ""],
+      ["형식 바꾸기", "릴리스마다 다른 내부 형식을 바꿔요", ""],
+      ["DBUF_IMPORT_CREATE_DATA", "DATA BUFFER의 클러스터를 읽으면서 대상 데이터 객체를 동적으로 만들어요", ""]
+    ]]
+  ],
+  n: [
+    "추상 클래스이고 하위 클래스의 메서드를 써요. 응용 프로그램에서는 지금 클라이언트의 데이터만 다뤄요."
+  ],
+  chk: [
+    "메서드 이름·파라미터(dbuf 등)는 서버의 클래스 문서에서 확인해요."
+  ]
 },
 "ABAP 파일 인터페이스": {
   lvl: "기본", pre: ["OPEN DATASET", "TRANSFER", "READ DATASET"],
@@ -19638,7 +19970,7 @@ Object.assign(DETAIL, {
   ]
 },
 "OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지": {
-  src: ["abapopen_dataset_encoding.htm", "abapopen_dataset_linefeed.htm", "abapopen_dataset_endian.htm", "abapopen_dataset_code_page.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["모드", [
       ["IN BINARY MODE", "바이트를 그대로 읽고 써요", ""],
@@ -19656,21 +19988,34 @@ Object.assign(DETAIL, {
       ["SMART", "읽을 때 LF, CRLF 모두 인식. 쓸 때는 기존 파일의 표시를 따라요", ""],
       ["UNIX / WINDOWS", "항상 LF / 항상 CRLF", ""],
       ["생략", "OS 기준. Windows는 프로필 파라미터 abap/NTfmode, 기존 파일은 첫 줄바꿈 표시를 따라요", ""]
-    ]],
-    ["LEGACY 모드 옵션", [
-      ["BIG ENDIAN | LITTLE ENDIAN", "숫자 바이트 순서", ""],
-      ["CODE PAGE cp", "TCP00의 코드 페이지 번호", "CODE PAGE '1100'"]
     ]]
   ],
-  n: ["새 파일은 TEXT MODE ENCODING UTF-8로 쓰는 게 기본이에요. LEGACY 모드는 옛 시스템과 파일을 주고받을 때만 써요."]
+  n: [
+    "새 파일은 TEXT MODE ENCODING UTF-8로 쓰는 게 기본이에요. LEGACY 모드는 옛 시스템과 파일을 주고받을 때만 써요.",
+    "나머지 옵션과 주의는 [[OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapopen_dataset_encoding.htm",
+    "abapopen_dataset_linefeed.htm",
+    "abapopen_dataset_endian.htm",
+    "abapopen_dataset_code_page.htm"
+  ]
 },
 "OPEN DATASET, TYPE / FILTER (OS 옵션)": {
-  g: [["옵션", [
-    ["TYPE attr", "Windows가 아니면 OS 고유 파라미터를 검사 없이 그대로 넘겨요. Windows의 텍스트 파일(WITH LINEFEED 없이)은 'UNIX'/'NT'로 줄바꿈을 정해요", "TYPE 'NT'"],
-    ["FILTER opcom", "OS 명령을 파이프로 연결해 읽기·쓰기 데이터를 거르게 해요. 파이프를 지원하는 OS(Unix, Windows)만", "FILTER 'gzip'"]
-  ]]],
-  n: ["FILTER는 S_DATASET의 '필터 읽기·쓰기' 활동 권한이 필요해요. 없으면 CX_SY_FILE_AUTHORITY(OPEN_PIPE_NO_AUTHORITY), 파이프 미지원이면 CX_SY_PIPES_NOT_SUPPORTED예요.", "FILTER 명령은 OS 명령 실행이라 외부 입력을 절대 넣지 말아요."],
-  chk: ["TYPE에 넣을 수 있는 값은 OS마다 달라요. 원문 표를 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["TYPE attr", "Windows가 아니면 OS 고유 파라미터를 검사 없이 그대로 넘겨요. Windows의 텍스트 파일(WITH LINEFEED 없이)은 'UNIX'/'NT'로 줄바꿈을 정해요", "TYPE 'NT'"],
+      ["FILTER opcom", "OS 명령을 파이프로 연결해 읽기·쓰기 데이터를 거르게 해요. 파이프를 지원하는 OS(Unix, Windows)만", "FILTER 'gzip'"]
+    ]]
+  ],
+  n: [
+    "FILTER는 S_DATASET의 '필터 읽기·쓰기' 활동 권한이 필요해요. 없으면 CX_SY_FILE_AUTHORITY(OPEN_PIPE_NO_AUTHORITY), 파이프 미지원이면 CX_SY_PIPES_NOT_SUPPORTED예요.",
+    "FILTER 명령은 OS 명령 실행이라 외부 입력을 절대 넣지 말아요."
+  ],
+  chk: [
+    "TYPE에 넣을 수 있는 값은 OS마다 달라요. 원문 표를 확인해요."
+  ]
 }
 });
 

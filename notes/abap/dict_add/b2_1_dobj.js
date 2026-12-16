@@ -1,8 +1,8 @@
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (1) 데이터 타입과 데이터 객체 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP 타입 계층 (데이터 타입·객체 타입)","abentype_hierarchy.htm","d",0,"ABAP의 타입은 크게 데이터 타입과 객체 타입으로 나뉘어요. 데이터 타입은 기본·참조·복합 타입으로, 객체 타입은 클래스와 인터페이스로 다시 나뉘어요. 타입은 설명일 뿐이고, 타입으로 만든 객체(인스턴스)가 실제 메모리를 차지해요.","TYPES ty_carrid TYPE c LENGTH 3.          \" 기본 타입\nTYPES ty_ref    TYPE REF TO data.         \" 참조 타입\nTYPES ty_tab    TYPE STANDARD TABLE OF scarr\n                WITH EMPTY KEY.           \" 복합 타입\n\nDATA lv_carrid TYPE ty_carrid.            \" 데이터 객체\nDATA lo_obj    TYPE REF TO lcl_flight.    \" 객체 타입(클래스) 참조",""],
-["데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)","abendobj_general.htm","d",0,"데이터 객체를 나누는 기준을 정리한 항목이에요. 만드는 방법(이름 있는 객체, 익명 객체, 리터럴), 바꿀 수 있는지(변수, 상수, 불변 변수), 크기가 정해졌는지(정적, 동적), 참조를 품었는지(flat, deep)로 나눠요.","DATA lv_name TYPE string.            \" 이름 있는 변수, 동적(길이 가변), deep\nCONSTANTS lc_max TYPE i VALUE 10.    \" 상수\nFINAL(lv_today) = sy-datum.          \" 불변 변수\nDATA(lr_num) = NEW i( 5 ).           \" 익명 데이터 객체 (힙)\nlv_name = 'LH'.                      \" 'LH'는 리터럴",""],
+["ABAP 타입 계층 (데이터 타입·객체 타입)","abentype_hierarchy.htm","d",0,"ABAP의 타입은 크게 데이터 타입과 객체 타입으로 나뉘어요. 데이터 타입은 기본·참조·복합 타입으로, 객체 타입은 클래스와 인터페이스로 다시 나뉘어요. 타입은 설명일 뿐이고, 타입으로 만든 객체(인스턴스)가 실제 메모리를 차지해요.","TYPES ty_carrid TYPE c LENGTH 3.          \" 기본 타입\nTYPES ty_ref    TYPE REF TO data.         \" 참조 타입\nTYPES ty_tab    TYPE STANDARD TABLE OF scarr\n                WITH EMPTY KEY.           \" 복합 타입\n\nDATA gv_carrid TYPE ty_carrid.            \" 데이터 객체\nDATA lo_obj    TYPE REF TO lcl_flight.    \" 객체 타입(클래스) 참조",""],
+["데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)","abendobj_general.htm","d",0,"데이터 객체를 나누는 기준을 정리한 항목이에요. 만드는 방법(이름 있는 객체, 익명 객체, 리터럴), 바꿀 수 있는지(변수, 상수, 불변 변수), 크기가 정해졌는지(정적, 동적), 참조를 품었는지(flat, deep)로 나눠요.","DATA gv_name TYPE string.            \" 이름 있는 변수, 동적(길이 가변), deep\nCONSTANTS lc_max TYPE i VALUE 10.    \" 상수\nFINAL(gv_today) = sy-datum.          \" 불변 변수\nDATA(lr_num) = NEW i( 5 ).           \" 익명 데이터 객체 (힙)\ngv_name = 'LH'.                      \" 'LH'는 리터럴",""],
 ["바이트 순서·정렬 (endian, alignment)","abenalignment.htm","d",0,"숫자 같은 데이터가 메모리에 놓이는 기술 규칙이에요. 바이트 순서(big/little endian)는 서버 CPU가 정하고, 정렬은 타입마다 시작 주소가 특정 수의 배수여야 한다는 규칙이에요. 보통은 자동으로 맞춰지지만 캐스팅이나 구조체 비교에서 신경 써야 해요.","IF cl_abap_char_utilities=>endian = 'B'.\n  \" big endian 서버\nELSE.\n  \" little endian 서버\nENDIF.",""],
 ["string·xstring (가변 길이 문자열)","abenstring.htm","d",0,"string(텍스트)과 xstring(바이트)은 길이가 실행 중에 내용에 맞춰 바뀌는 동적 데이터 객체예요. 처음 값은 길이 0인 빈 문자열이고, c와 달리 뒤 공백도 그대로 유지해요.","DATA gv_s   TYPE string.\nDATA gv_x   TYPE xstring.\nDATA gv_len TYPE i.\n\ngv_s = `LH 0400 `.          \" 뒤 공백 포함 8글자\ngv_len = strlen( gv_s ).\ngv_x = cl_abap_codepage=>convert_to( gv_s ).",""],
 ["참조 변수 (데이터 참조·객체 참조)","abendata_references.htm","d",0,"참조는 인스턴스를 가리키는 포인터예요. 데이터 객체를 가리키면 데이터 참조, 클래스 인스턴스를 가리키면 객체 참조예요. 참조 변수의 선언 타입(REF TO 뒤)이 정적 타입이고, 실제로 가리키는 대상의 타입이 동적 타입이에요.","DATA lr_data TYPE REF TO data.           \" 데이터 참조 (제네릭)\nDATA lr_sflt TYPE REF TO sflight.        \" 데이터 참조 (완전한 타입)\nDATA lo_obj  TYPE REF TO lcl_flight.     \" 객체 참조\n\nlr_sflt = NEW #( carrid = 'LH' ).\nlr_data = lr_sflt.                       \" 업캐스트\nIF lr_sflt IS BOUND.\n  lr_sflt->connid = '0400'.              \" 컴포넌트 접근\nENDIF.",""],
@@ -14,64 +14,69 @@ D.push(
 ["보조 테이블 키 (secondary key)","abenitab_key_secondary.htm","it",0,"기본 키 말고 해시 키나 정렬 키를 최대 15개까지 더 정의할 수 있어요. 보조 키로 읽으면 항상 최적화된 접근이 돼서, STANDARD 테이블도 빠른 키 검색을 할 수 있어요. 쓸 때는 키 이름을 꼭 적어요.","TYPES ty_flights TYPE STANDARD TABLE OF sflight\n  WITH NON-UNIQUE KEY carrid connid fldate\n  WITH NON-UNIQUE SORTED KEY by_plane COMPONENTS planetype.\n\nDATA gt_flights TYPE ty_flights.\n\nLOOP AT gt_flights INTO DATA(gs_f) USING KEY by_plane\n     WHERE planetype = 'A380'.\nENDLOOP.\nDATA(gs_one) = gt_flights[ KEY by_plane planetype = '747-400' ].",""],
 ["키 중복 처리 (unique·non-unique)","abenitab_key_duplicates.htm","it",0,"고유 키(UNIQUE)를 가진 테이블에 같은 키 값의 줄을 넣으려 할 때와, 고유하지 않은 키에서 중복 줄이 어떤 순서로 놓이는지를 정한 규칙이에요. INSERT ... INTO TABLE 한 줄 넣기만 중복을 조용히 무시하고(sy-subrc 4), 나머지는 실행 오류가 나요.","DATA gt_carr TYPE SORTED TABLE OF scarr WITH UNIQUE KEY carrid.\n\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nIF sy-subrc = 4.\n  \" 중복이라 넣지 않았어요\nENDIF.",""],
 ["인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)","abenitab_initial_mem_req.htm","it",0,"인터널 테이블은 메모리를 블록 단위로 받아요. 처음 받는 블록이 초기 메모리 요구량이고 INITIAL SIZE로 바꿀 수 있어요. 줄마다 인덱스나 해시 관리용 메모리가 조금씩 더 들어요.","DATA gt_small TYPE STANDARD TABLE OF scarr\n              WITH EMPTY KEY\n              INITIAL SIZE 4.   \" 중첩 테이블에서만 의미가 있어요",""],
-["deep 데이터 객체 메모리 (공유·최대 크기)","abenmemory_consumption.htm","d",0,"string, 인터널 테이블, 참조, boxed 컴포넌트 같은 deep 데이터 객체는 내부 참조(8바이트)와 따로 잡히는 헤더·실제 데이터로 이뤄져요. 같은 종류끼리 대입하면 내용을 바로 복사하지 않고 공유(sharing)했다가, 한쪽을 바꿀 때 복사해요.","DATA lt_a TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nSELECT * FROM sflight INTO TABLE @lt_a.\n\nDATA(lt_b) = lt_a.     \" 아직 공유: 본문을 복사하지 않아요\nDELETE lt_b INDEX 1.   \" 이때 lt_b 쪽 본문이 복사돼요",""],
+["deep 데이터 객체 메모리 (공유·최대 크기)","abenmemory_consumption.htm","d",0,"string, 인터널 테이블, 참조, boxed 컴포넌트 같은 deep 데이터 객체는 내부 참조(8바이트)와 따로 잡히는 헤더·실제 데이터로 이뤄져요. 같은 종류끼리 대입하면 내용을 바로 복사하지 않고 공유(sharing)했다가, 한쪽을 바꿀 때 복사해요.","DATA gt_a TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nSELECT * FROM sflight INTO TABLE @gt_a.\n\nDATA(gt_b) = gt_a.     \" 아직 공유: 본문을 복사하지 않아요\nDELETE gt_b INDEX 1.   \" 이때 gt_b 쪽 본문이 복사돼요",""],
 ["유효 범위와 가시성 (지역·클래스·프로그램)","abenlifetime_and_visibility.htm","d",0,"선언한 위치(문맥)가 타입과 데이터 객체가 언제까지 살고 어디서 보이는지를 정해요. 프로시저 안 지역 데이터는 호출 동안만, 클래스 정적 속성은 내부 세션 동안, 인스턴스 속성은 객체가 사는 동안, 프로그램 전역 데이터는 프로그램이 메모리에 있는 동안 살아요.","DATA gv_count TYPE i.                 \" 프로그램 전역\n\nCLASS lcl_cnt DEFINITION.\n  PUBLIC SECTION.\n    CLASS-DATA gv_total TYPE i.       \" 내부 세션 동안\n    DATA mv_own TYPE i.               \" 객체가 사는 동안\n    METHODS run.\nENDCLASS.\nCLASS lcl_cnt IMPLEMENTATION.\n  METHOD run.\n    DATA lv_tmp TYPE i.               \" 메서드 실행 동안\n  ENDMETHOD.\nENDCLASS.",""],
 ["절대 타입 이름 (\\TYPE=...)","abentype_names.htm","d",0,"타입을 정의된 문맥까지 포함해 하나로 딱 집어내는 글자 이름이에요. \\TYPE=, \\CLASS=, \\PROGRAM= 같은 조각을 이어 써요. 동적 타입 지정(CREATE DATA ... TYPE (name))이나 RTTS에서 같은 이름의 지역 타입과 전역 타입을 구별할 때 써요.","DATA lr TYPE REF TO data.\n\nCREATE DATA lr TYPE ('\\TYPE=SFLIGHT').\nCREATE DATA lr TYPE ('\\PROGRAM=ZDEMO\\CLASS=LCL_A\\TYPE=TY_ROW').\n\nDATA(lo_type) = cl_abap_typedescr=>describe_by_data( lr->* ).\nDATA(lv_abs)  = lo_type->absolute_name.",""],
-["타입 호환성 (기술 속성)","abencompatibility.htm","d",0,"두 데이터 타입의 기술 속성(기본 타입, 길이, 소수 자리, 구조, 테이블 종류·키 등)이 모두 같으면 호환된다고 해요. 호환되면 대입할 때 변환 없이 복사하고, 필드 심볼·파라미터 타입 검사도 통과해요.","TYPES ty_a TYPE c LENGTH 10.\nDATA lv_1 TYPE ty_a.\nDATA lv_2 TYPE c LENGTH 10.   \" ty_a와 호환\nDATA lv_3 TYPE c LENGTH 20.   \" 길이가 달라 호환되지 않아요\n\nlv_1 = lv_2.   \" 그대로 복사\nlv_1 = lv_3.   \" 변환 규칙으로 대입 (잘림)",""]
+["타입 호환성 (기술 속성)","abencompatibility.htm","d",0,"두 데이터 타입의 기술 속성(기본 타입, 길이, 소수 자리, 구조, 테이블 종류·키 등)이 모두 같으면 호환된다고 해요. 호환되면 대입할 때 변환 없이 복사하고, 필드 심볼·파라미터 타입 검사도 통과해요.","TYPES ty_a TYPE c LENGTH 10.\nDATA gv_1 TYPE ty_a.\nDATA gv_2 TYPE c LENGTH 10.   \" ty_a와 호환\nDATA gv_3 TYPE c LENGTH 20.   \" 길이가 달라 호환되지 않아요\n\ngv_1 = gv_2.   \" 그대로 복사\ngv_1 = gv_3.   \" 변환 규칙으로 대입 (잘림)",""]
 );
 
 Object.assign(DETAIL, {
 "ABAP 타입 계층 (데이터 타입·객체 타입)": {
-  src: ["abentypes_and_objects.htm", "abendata_types.htm", "abendata_objects.htm"],
-  p: [
-    "타입은 순수한 설명이라 작업용 메모리를 갖지 않고 관리 정보만 가져요. 객체는 타입의 인스턴스로 실제 메모리를 차지해요. 같은 타입의 객체는 모두 같은 기술 속성을 가져요.",
-    "데이터 타입은 데이터 객체를 설명해요. 내장 타입이거나, 프로그램 안에서 [[TYPES]]로 정의하거나, ABAP Dictionary·CDS 엔티티에서 정의해요. 객체 타입(클래스, 인터페이스)은 내장된 것이 없어서 항상 프로그램이나 클래스 라이브러리에서 정의해요.",
-    "제네릭 데이터 타입(any, data, clike 등)은 속성 일부만 정한 타입이에요. 데이터 객체를 만들 수는 없고, 필드 심볼과 형식 파라미터 타입 지정에만 써요. 자세한 목록은 [[제네릭 ABAP 타입 (any, data, clike ...)]]에 있어요.",
-    "가시성: ABAP Dictionary, CDS, 전역 클래스·인터페이스의 공개 영역에 정의한 타입은 모든 프로그램에서 보이고, 나머지는 정의한 문맥 안에서만 보여요."
+  lvl: "심화", pre: ["TYPES"],
+  p: ["타입은 순수한 설명이라 작업용 메모리를 갖지 않고 관리 정보만 가져요. 객체는 타입의 인스턴스로 실제 메모리를 차지해요. 같은 타입의 객체는 모두 같은 기술 속성을 가져요.", "데이터 타입은 데이터 객체를 설명해요. 내장 타입이거나, 프로그램 안에서 [[TYPES]]로 정의하거나, ABAP Dictionary·CDS 엔티티에서 정의해요. 객체 타입(클래스, 인터페이스)은 내장된 것이 없어서 항상 프로그램이나 클래스 라이브러리에서 정의해요.", "제네릭 데이터 타입(any, data, clike 등)은 속성 일부만 정한 타입이에요. 데이터 객체를 만들 수는 없고, 필드 심볼과 형식 파라미터 타입 지정에만 써요. 자세한 목록은 [[제네릭 ABAP 타입 (any, data, clike ...)]]에 있어요.", "가시성: ABAP Dictionary, CDS, 전역 클래스·인터페이스의 공개 영역에 정의한 타입은 모든 프로그램에서 보이고, 나머지는 정의한 문맥 안에서만 보여요."],
+  g: [
+    ["타입 계층", [
+      ["기본 타입 (elementary)", "다른 타입으로 이뤄지지 않은 타입이에요. 길이가 고정된 것(c, n, d, t, p, i ...)과 가변인 것(string, xstring)이 있어요.", "TYPE i, TYPE string"],
+      ["참조 타입", "REF TO로 만들어요. 데이터 참조와 객체 참조(클래스·인터페이스 참조)로 나뉘어요.", "TYPE REF TO data"],
+      ["복합 타입 (complex)", "구조체 타입과 테이블 타입이에요.", "BEGIN OF ... END OF, TABLE OF"],
+      ["클래스", "객체를 완전히 설명해요. 데이터와 메서드·이벤트를 가져요.", "CLASS lcl_a DEFINITION"],
+      ["인터페이스", "객체의 일부 면만 설명하고 여러 클래스가 구현해요.", "INTERFACE lif_a"]
+    ], ["갈래", "설명", "예"]]
   ],
-  g: [["타입 계층", [
-    ["기본 타입 (elementary)", "다른 타입으로 이뤄지지 않은 타입이에요. 길이가 고정된 것(c, n, d, t, p, i ...)과 가변인 것(string, xstring)이 있어요.", "TYPE i, TYPE string"],
-    ["참조 타입", "REF TO로 만들어요. 데이터 참조와 객체 참조(클래스·인터페이스 참조)로 나뉘어요.", "TYPE REF TO data"],
-    ["복합 타입 (complex)", "구조체 타입과 테이블 타입이에요.", "BEGIN OF ... END OF, TABLE OF"],
-    ["클래스", "객체를 완전히 설명해요. 데이터와 메서드·이벤트를 가져요.", "CLASS lcl_a DEFINITION"],
-    ["인터페이스", "객체의 일부 면만 설명하고 여러 클래스가 구현해요.", "INTERFACE lif_a"]
-  ], ["갈래", "설명", "예"]]]
+  src: [
+    "abentypes_and_objects.htm",
+    "abendata_types.htm",
+    "abendata_objects.htm"
+  ]
 },
 "데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)": {
-  src: ["abendata_bits_and_bytes.htm"],
-  p: [
-    "이름 있는 데이터 객체는 [[DATA]] 같은 선언문으로 만들고 이름으로 불러요. 문맥(프로그램, 클래스, 객체, 프로시저)이 시작할 때 만들어지고 문맥이 사는 동안 살아요.",
-    "익명 데이터 객체는 [[CREATE DATA]]나 [[NEW #( )]]로 힙에 만들고 데이터 참조 변수로만 다뤄요. 만든 프로그램의 내부 세션에 있고, 가리키는 참조가 없으면 가비지 컬렉터가 지워요.",
-    "리터럴은 소스 코드에 적은 값 자체로 완전히 정해지는 데이터 객체예요. 그 밖에 sy 필드, space, me 같은 내장 데이터 객체와 일부 문장이 몰래 만드는 객체도 있어요.",
-    "비트·바이트 관점: 모든 데이터 객체는 결국 메모리의 바이트 열이에요. 타입이 그 바이트를 어떻게 읽을지 정해요. 같은 바이트를 다른 타입으로 보는 것이 캐스팅이고, 값을 다른 타입의 바이트로 바꿔 쓰는 것이 변환이에요."
+  lvl: "심화", pre: ["DATA", "CREATE DATA", "NEW #( )"],
+  p: ["이름 있는 데이터 객체는 [[DATA]] 같은 선언문으로 만들고 이름으로 불러요. 문맥(프로그램, 클래스, 객체, 프로시저)이 시작할 때 만들어지고 문맥이 사는 동안 살아요.", "익명 데이터 객체는 [[CREATE DATA]]나 [[NEW #( )]]로 힙에 만들고 데이터 참조 변수로만 다뤄요. 만든 프로그램의 내부 세션에 있고, 가리키는 참조가 없으면 가비지 컬렉터가 지워요.", "리터럴은 소스 코드에 적은 값 자체로 완전히 정해지는 데이터 객체예요. 그 밖에 sy 필드, space, me 같은 내장 데이터 객체와 일부 문장이 몰래 만드는 객체도 있어요.", "비트·바이트 관점: 모든 데이터 객체는 결국 메모리의 바이트 열이에요. 타입이 그 바이트를 어떻게 읽을지 정해요. 같은 바이트를 다른 타입으로 보는 것이 캐스팅이고, 값을 다른 타입의 바이트로 바꿔 쓰는 것이 변환이에요."],
+  g: [
+    ["나누는 기준", [
+      ["변수 / 상수 / 불변 변수", "변수는 언제든 바꿀 수 있어요. CONSTANTS는 선언할 때 값을 정하고 못 바꿔요. FINAL( )로 만든 불변 변수는 한 번 채운 뒤 읽기만 해요.", "DATA, CONSTANTS, FINAL( )"],
+      ["정적 / 동적", "정적 객체는 길이가 타입으로 고정돼요. string과 인터널 테이블은 내용에 따라 크기가 바뀌는 동적 객체예요.", "c LENGTH 10 / string"],
+      ["flat / deep", "flat은 내용 자체가 데이터예요. deep(string, 인터널 테이블, 참조, boxed 컴포넌트)은 내용이 다른 메모리를 가리키는 참조예요.", ""],
+      ["이름 있는 / 익명", "이름으로 부르는지, 데이터 참조로만 부르는지의 차이예요.", "DATA / NEW"]
+    ], ["기준", "설명", "예"]]
   ],
-  g: [["나누는 기준", [
-    ["변수 / 상수 / 불변 변수", "변수는 언제든 바꿀 수 있어요. CONSTANTS는 선언할 때 값을 정하고 못 바꿔요. FINAL( )로 만든 불변 변수는 한 번 채운 뒤 읽기만 해요.", "DATA, CONSTANTS, FINAL( )"],
-    ["정적 / 동적", "정적 객체는 길이가 타입으로 고정돼요. string과 인터널 테이블은 내용에 따라 크기가 바뀌는 동적 객체예요.", "c LENGTH 10 / string"],
-    ["flat / deep", "flat은 내용 자체가 데이터예요. deep(string, 인터널 테이블, 참조, boxed 컴포넌트)은 내용이 다른 메모리를 가리키는 참조예요.", ""],
-    ["이름 있는 / 익명", "이름으로 부르는지, 데이터 참조로만 부르는지의 차이예요.", "DATA / NEW"]
-  ], ["기준", "설명", "예"]]],
-  n: ["불변 변수는 쓰기 위치에서 딱 한 번 채우고 그 뒤로 읽기만 하는 변수에 쓰면 프로그램이 더 튼튼해져요."]
+  n: [
+    "불변 변수는 쓰기 위치에서 딱 한 번 채우고 그 뒤로 읽기만 하는 변수에 쓰면 프로그램이 더 튼튼해져요."
+  ],
+  src: [
+    "abendata_bits_and_bytes.htm"
+  ]
 },
 "바이트 순서·정렬 (endian, alignment)": {
-  src: ["abenbyteorder.htm"],
-  p: [
-    "i, int8, decfloat16, decfloat34, f, s 타입의 이진 표현은 하드웨어에 따라 달라요. 가장 큰 자리 바이트를 먼저 두면 big endian, 가장 작은 자리 바이트를 먼저 두면 little endian이에요. 현재 서버의 값은 CL_ABAP_CHAR_UTILITIES=>ENDIAN에 있어요.",
-    "EXPORT ... TO DATA BUFFER로 저장한 데이터를 IMPORT로 읽으면 바이트 순서는 자동으로 처리돼요. 파일로 이진 데이터를 주고받을 때는 직접 신경 써야 해요.",
-    "정렬(alignment)은 타입별로 메모리 시작 주소가 특정 수로 나누어떨어져야 한다는 규칙이에요. 선언하면 자동으로 맞춰지고, 그래서 구조체 안에 빈 자리(alignment gap)가 생길 수 있어요."
+  lvl: "심화", pre: [],
+  p: ["i, int8, decfloat16, decfloat34, f, s 타입의 이진 표현은 하드웨어에 따라 달라요. 가장 큰 자리 바이트를 먼저 두면 big endian, 가장 작은 자리 바이트를 먼저 두면 little endian이에요. 현재 서버의 값은 CL_ABAP_CHAR_UTILITIES=>ENDIAN에 있어요.", "EXPORT ... TO DATA BUFFER로 저장한 데이터를 IMPORT로 읽으면 바이트 순서는 자동으로 처리돼요. 파일로 이진 데이터를 주고받을 때는 직접 신경 써야 해요.", "정렬(alignment)은 타입별로 메모리 시작 주소가 특정 수로 나누어떨어져야 한다는 규칙이에요. 선언하면 자동으로 맞춰지고, 그래서 구조체 안에 빈 자리(alignment gap)가 생길 수 있어요."],
+  g: [
+    ["정렬 규칙 (주소가 나누어떨어져야 하는 수)", [
+      ["s", "2", ""],
+      ["i", "4", ""],
+      ["int8, decfloat16, f, utclong", "8", ""],
+      ["decfloat34", "16", ""],
+      ["글자형 (c, n, d, t, string 내용)", "2 (UCS-2)", ""],
+      ["deep 객체 (string, 참조 등)", "4", ""]
+    ], ["타입", "나누는 수", "비고"]]
   ],
-  g: [["정렬 규칙 (주소가 나누어떨어져야 하는 수)", [
-    ["s", "2", ""],
-    ["i", "4", ""],
-    ["int8, decfloat16, f, utclong", "8", ""],
-    ["decfloat34", "16", ""],
-    ["글자형 (c, n, d, t, string 내용)", "2 (UCS-2)", ""],
-    ["deep 객체 (string, 참조 등)", "4", ""],
-    ["구조체", "컴포넌트 중 가장 엄격한 규칙을 따르고, 모든 컴포넌트 오프셋도 맞아야 해요.", ""]
-  ], ["타입", "나누는 수", "비고"]]],
   n: [
     "정렬을 직접 신경 써야 하는 경우: 구조체끼리 대입·비교할 때(조각 보기), 다른 타입으로 캐스팅할 때, DB 테이블과 다른 타입의 작업 영역을 ABAP SQL에 쓸 때예요.",
-    "문장이 특정 정렬을 기대하는데 맞지 않으면 예외가 나요."
+    "문장이 특정 정렬을 기대하는데 맞지 않으면 예외가 나요.",
+    "나머지 옵션과 주의는 [[바이트 순서·정렬 (endian, alignment), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbyteorder.htm"
   ]
 },
 "string·xstring (가변 길이 문자열)": {
@@ -138,23 +143,28 @@ Object.assign(DETAIL, {
   ]
 },
 "BOXED (정적 박스)": {
-  src: ["abenstatic_boxes.htm", "abaptypes_boxed.htm", "abapdata_boxed.htm"],
-  p: [
-    "boxed 컴포넌트는 상위 구조체 안에 실제 구조체 대신 내부 참조를 두는 컴포넌트예요. 그래서 항상 deep 컴포넌트이고, 이를 품은 구조체는 deep 구조체가 돼요. 하지만 프로그램에서는 고정 길이 정적 객체처럼 다뤄요.",
-    "지금 선언할 수 있는 boxed 컴포넌트는 정적 박스(static box)뿐이에요. TYPES의 하위 구조체나 클래스·인터페이스의 구조체 속성([CLASS-]DATA)에 BOXED를 붙여요.",
-    "정적 박스는 처음에 서버(AS 인스턴스)의 PXA에 한 번만 저장된 초기값을 가리켜요(초기값 공유). 박스나 그 컴포넌트에 쓰거나, 참조·필드 심볼을 거는 등 특정 동작을 하면 공유가 풀리고 내부 세션에 자기 메모리를 잡아요."
+  lvl: "심화", pre: [],
+  p: ["boxed 컴포넌트는 상위 구조체 안에 실제 구조체 대신 내부 참조를 두는 컴포넌트예요. 그래서 항상 deep 컴포넌트이고, 이를 품은 구조체는 deep 구조체가 돼요. 하지만 프로그램에서는 고정 길이 정적 객체처럼 다뤄요.", "지금 선언할 수 있는 boxed 컴포넌트는 정적 박스(static box)뿐이에요. TYPES의 하위 구조체나 클래스·인터페이스의 구조체 속성([CLASS-]DATA)에 BOXED를 붙여요.", "정적 박스는 처음에 서버(AS 인스턴스)의 PXA에 한 번만 저장된 초기값을 가리켜요(초기값 공유). 박스나 그 컴포넌트에 쓰거나, 참조·필드 심볼을 거는 등 특정 동작을 하면 공유가 풀리고 내부 세션에 자기 메모리를 잡아요."],
+  g: [
+    ["쓸 수 있는 곳", [
+      ["TYPES comp TYPE struc_type BOXED", "구조체 타입 안의 하위 구조체", "TYPES BEGIN OF ... addr TYPE ty_addr BOXED ..."],
+      ["DATA attr TYPE struc_type BOXED", "클래스·인터페이스의 구조체 인스턴스 속성", ""],
+      ["CLASS-DATA attr TYPE struc_type BOXED", "구조체 정적 속성", ""],
+      ["ABAP Dictionary Structure", "DDIC Structure에도 둘 수 있지만, DB 테이블은 flat이어야 해서 못 둬요.", ""]
+    ], ["모양", "대상", "예"]]
   ],
-  g: [["쓸 수 있는 곳", [
-    ["TYPES comp TYPE struc_type BOXED", "구조체 타입 안의 하위 구조체", "TYPES BEGIN OF ... addr TYPE ty_addr BOXED ..."],
-    ["DATA attr TYPE struc_type BOXED", "클래스·인터페이스의 구조체 인스턴스 속성", ""],
-    ["CLASS-DATA attr TYPE struc_type BOXED", "구조체 정적 속성", ""],
-    ["ABAP Dictionary Structure", "DDIC Structure에도 둘 수 있지만, DB 테이블은 flat이어야 해서 못 둬요.", ""]
-  ], ["모양", "대상", "예"]]],
   n: [
     "BOXED는 구조체 타입에만 붙일 수 있어요. 일반 프로그램 변수(DATA)에는 못 쓰고 클래스 속성에만 써요.",
     "RTTS에서는 CL_ABAP_TYPEDESCR=>TYPEKIND_BREF로 구별돼요."
   ],
-  chk: ["초기값 공유가 풀리는 정확한 동작 목록은 abenstatic_boxes.htm 원문으로 다시 확인해요."]
+  chk: [
+    "초기값 공유가 풀리는 정확한 동작 목록은 abenstatic_boxes.htm 원문으로 다시 확인해요."
+  ],
+  src: [
+    "abenstatic_boxes.htm",
+    "abaptypes_boxed.htm",
+    "abapdata_boxed.htm"
+  ]
 },
 "인터널 테이블 종류 고르기 (STANDARD·SORTED·HASHED)": {
   lvl: "기본", pre: [],
@@ -266,19 +276,24 @@ Object.assign(DETAIL, {
   ]
 },
 "deep 데이터 객체 메모리 (공유·최대 크기)": {
-  src: ["abenmemory_consumption_1.htm", "abenmemory_consumption_2.htm", "abenmemory_consumption_3.htm", "abenmemory_consumption_4.htm"],
-  p: [
-    "flat 데이터 객체는 크기가 타입으로 정해진 정적 객체예요. deep 객체는 내부 참조를 품고, 그 참조가 가리키는 헤더와 실제 데이터(문자열, 테이블 본문, 하위 구조체, 익명 객체, 인스턴스)가 따로 있어요.",
-    "deep 객체의 참조 자체는 8바이트예요. 동적 메모리를 아직 요청하지 않은 string·테이블·boxed 컴포넌트는 정확히 8바이트만 차지해요. 헤더는 대략 수십~150바이트 정도예요.",
-    "공유: 참조 변수 대입은 참조만 복사해요. 같은 종류의 string끼리, 줄 타입에 테이블이 없는 같은 종류의 인터널 테이블끼리 대입하면 내용은 공유하고 관리 정보만 복사해요. 한쪽을 바꾸려 할 때 비로소 내용을 복사해요(copy-on-write).",
-    "최대 크기: 문자열 자리 수와 테이블 줄 수는 내부적으로 4바이트 정수로 세서 2,147,483,647이 상한이에요. string과 HASHED 테이블은 한 번에 받을 수 있는 가장 큰 메모리 블록(최대 2GB, 보통 ztta/max_memreq_MB로 더 제한)에도 묶여요."
+  lvl: "심화", pre: [],
+  p: ["flat 데이터 객체는 크기가 타입으로 정해진 정적 객체예요. deep 객체는 내부 참조를 품고, 그 참조가 가리키는 헤더와 실제 데이터(문자열, 테이블 본문, 하위 구조체, 익명 객체, 인스턴스)가 따로 있어요.", "deep 객체의 참조 자체는 8바이트예요. 동적 메모리를 아직 요청하지 않은 string·테이블·boxed 컴포넌트는 정확히 8바이트만 차지해요. 헤더는 대략 수십~150바이트 정도예요.", "공유: 참조 변수 대입은 참조만 복사해요. 같은 종류의 string끼리, 줄 타입에 테이블이 없는 같은 종류의 인터널 테이블끼리 대입하면 내용은 공유하고 관리 정보만 복사해요. 한쪽을 바꾸려 할 때 비로소 내용을 복사해요(copy-on-write).", "최대 크기: 문자열 자리 수와 테이블 줄 수는 내부적으로 4바이트 정수로 세서 2,147,483,647이 상한이에요. string과 HASHED 테이블은 한 번에 받을 수 있는 가장 큰 메모리 블록(최대 2GB, 보통 ztta/max_memreq_MB로 더 제한)에도 묶여요."],
+  g: [
+    ["deep 컴포넌트가 많은 복합 객체", [
+      ["드문드문 채워짐", "deep 컴포넌트 대부분이 비어 있으면 각각 8바이트만 들어요. 문제 없어요.", ""],
+      ["중복 내용이 많음", "같은 값을 대입해 만들면 공유 덕분에 메모리가 적게 들어요.", ""],
+      ["작은 내용이 많음", "헤더 비용이 데이터보다 커질 수 있어요. 테이블 안의 아주 작은 테이블처럼요. 구조를 다시 생각해 봐요.", ""]
+    ], ["경우", "설명", "비고"]]
   ],
-  g: [["deep 컴포넌트가 많은 복합 객체", [
-    ["드문드문 채워짐", "deep 컴포넌트 대부분이 비어 있으면 각각 8바이트만 들어요. 문제 없어요.", ""],
-    ["중복 내용이 많음", "같은 값을 대입해 만들면 공유 덕분에 메모리가 적게 들어요.", ""],
-    ["작은 내용이 많음", "헤더 비용이 데이터보다 커질 수 있어요. 테이블 안의 아주 작은 테이블처럼요. 구조를 다시 생각해 봐요.", ""]
-  ], ["경우", "설명", "비고"]]],
-  n: ["메모리 사용량은 디버거의 메모리 분석이나 메모리 인스펙터로 확인할 수 있어요."]
+  n: [
+    "메모리 사용량은 디버거의 메모리 분석이나 메모리 인스펙터로 확인할 수 있어요."
+  ],
+  src: [
+    "abenmemory_consumption_1.htm",
+    "abenmemory_consumption_2.htm",
+    "abenmemory_consumption_3.htm",
+    "abenmemory_consumption_4.htm"
+  ]
 },
 "유효 범위와 가시성 (지역·클래스·프로그램)": {
   lvl: "기본", pre: [],
@@ -294,33 +309,36 @@ Object.assign(DETAIL, {
   ]
 },
 "절대 타입 이름 (\\TYPE=...)": {
-  g: [["모양", [
-    ["\\TYPE=name", "전역 타입 (DDIC, 타입 풀 등)", "\\TYPE=SFLIGHT"],
-    ["\\CLASS=name / \\INTERFACE=name", "전역 클래스·인터페이스", "\\CLASS=CL_ABAP_TYPEDESCR"],
-    ["\\CLASS=c\\TYPE=t", "전역 클래스 안의 타입", ""],
-    ["\\PROGRAM=p\\TYPE=t", "프로그램 전역 타입", ""],
-    ["\\PROGRAM=p\\CLASS=c\\TYPE=t", "지역 클래스 안의 타입", ""],
-    ["\\CLASS=c\\METHOD=m\\TYPE=t", "메서드 안의 지역 타입", ""],
-    ["\\PROGRAM=p\\FORM=f\\TYPE=t 등", "서브루틴·함수 모듈 안의 지역 타입", ""],
-    ["...\\LINE", "테이블 타입의 줄 타입", "\\TYPE=TY_TAB\\LINE"],
-    ["...-comp", "구조체 타입의 컴포넌트", "\\TYPE=SFLIGHT-CARRID"]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["\\TYPE=name", "전역 타입 (DDIC, 타입 풀 등)", "\\TYPE=SFLIGHT"],
+      ["\\CLASS=name / \\INTERFACE=name", "전역 클래스·인터페이스", "\\CLASS=CL_ABAP_TYPEDESCR"],
+      ["\\CLASS=c\\TYPE=t", "전역 클래스 안의 타입", ""],
+      ["\\PROGRAM=p\\TYPE=t", "프로그램 전역 타입", ""],
+      ["\\PROGRAM=p\\CLASS=c\\TYPE=t", "지역 클래스 안의 타입", ""],
+      ["\\CLASS=c\\METHOD=m\\TYPE=t", "메서드 안의 지역 타입", ""]
+    ]]
+  ],
   n: [
     "RTTS의 ABSOLUTE_NAME 속성이 이 모양의 이름을 돌려줘요.",
-    "이름은 대문자로 적어요. 동적 타입 지정 위치에서 상대 이름 대신 써서 가려진 타입을 정확히 고를 수 있어요."
+    "이름은 대문자로 적어요. 동적 타입 지정 위치에서 상대 이름 대신 써서 가려진 타입을 정확히 고를 수 있어요.",
+    "나머지 옵션과 주의는 [[절대 타입 이름 (\\TYPE=...), 세부]]에 모아 뒀어요."
   ]
 },
 "타입 호환성 (기술 속성)": {
-  p: [
-    "참조 타입을 뺀 데이터 타입의 호환성은 기술 속성만으로 정해져요. 이름이 달라도 기술 속성이 같으면 호환돼요.",
-    "참조 변수는 정적 타입 말고 동적 타입도 있으므로, 대입 가능성은 [[업캐스트·다운캐스트 (=, ?=)]] 규칙(대입 가능성, convertibility)으로 따로 판단해요."
+  lvl: "심화", pre: ["대입 변환 규칙 (기본 타입)", "업캐스트·다운캐스트 (=, ?=)"],
+  p: ["참조 타입을 뺀 데이터 타입의 호환성은 기술 속성만으로 정해져요. 이름이 달라도 기술 속성이 같으면 호환돼요.", "참조 변수는 정적 타입 말고 동적 타입도 있으므로, 대입 가능성은 [[업캐스트·다운캐스트 (=, ?=)]] 규칙(대입 가능성, convertibility)으로 따로 판단해요."],
+  g: [
+    ["기술 속성 (모두 같아야 호환)", [
+      ["기본 타입", "내장 타입, 길이, 소수 자리가 같아야 해요.", "p LENGTH 8 DECIMALS 2 ↔ 같은 정의"],
+      ["구조체", "컴포넌트 수, 순서, 각 컴포넌트의 기술 속성이 같아야 해요. 이름은 상관없어요.", ""],
+      ["테이블", "줄 타입, 테이블 종류, 기본 키가 같아야 해요. 보조 키와 INITIAL SIZE는 영향을 주지 않아요.", ""],
+      ["열거형", "같은 열거형 타입이어야 해요.", ""]
+    ], ["종류", "조건", "예"]]
   ],
-  g: [["기술 속성 (모두 같아야 호환)", [
-    ["기본 타입", "내장 타입, 길이, 소수 자리가 같아야 해요.", "p LENGTH 8 DECIMALS 2 ↔ 같은 정의"],
-    ["구조체", "컴포넌트 수, 순서, 각 컴포넌트의 기술 속성이 같아야 해요. 이름은 상관없어요.", ""],
-    ["테이블", "줄 타입, 테이블 종류, 기본 키가 같아야 해요. 보조 키와 INITIAL SIZE는 영향을 주지 않아요.", ""],
-    ["열거형", "같은 열거형 타입이어야 해요.", ""]
-  ], ["종류", "조건", "예"]]],
-  n: ["호환되지 않아도 변환 규칙이 있으면 대입할 수 있어요. [[대입 변환 규칙 (기본 타입)]] 참고."]
+  n: [
+    "호환되지 않아도 변환 규칙이 있으면 대입할 수 있어요. [[대입 변환 규칙 (기본 타입)]] 참고."
+  ]
 }
 });
