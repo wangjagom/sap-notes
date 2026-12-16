@@ -4,10 +4,10 @@ D.push(
 ["대입 변환 규칙 (기본 타입)","abenconversion_elementary.htm","asg",0,"타입이 다른 변수끼리 대입할 때 값이 어떻게 바뀌는지 정한 규칙이에요. 타입이 같으면(호환) 그대로 복사하고, 다르면 이 규칙대로 바꾼 뒤 넣어요. 바꿀 수 없는 값이면 예외가 나요.","DATA gv_c TYPE c LENGTH 6 VALUE '12.5'.\nDATA gv_i TYPE i.\nDATA gv_n TYPE n LENGTH 6.\n\ngv_i = gv_c.   \" 13 (반올림)\ngv_n = gv_i.   \" 000013 (오른쪽 맞춤, 앞을 0으로 채움)",""],
 ["대입 변환 규칙 (구조체·테이블)","abenconversion_struc.htm","asg",0,"구조체나 인터널 테이블을 다른 타입에 대입할 때의 규칙이에요. 평평한(flat) 구조체는 조각(fragment) 모양이 맞아야 하고, 인터널 테이블은 줄 타입만 맞으면 대입할 수 있어요.","TYPES: BEGIN OF ty_a,\n         carrid TYPE c LENGTH 3,\n         connid TYPE n LENGTH 4,\n       END OF ty_a.\nDATA gs_a TYPE ty_a.\nDATA gv_text TYPE c LENGTH 7.\n\ngv_text = 'LH 0400'.\ngs_a = gv_text.   \" 글자만 있는 구조체라 c처럼 대입돼요",""],
 ["업캐스트·다운캐스트 (=, ?=)","abapmove_cast.htm","asg",0,"참조 변수끼리 대입하는 규칙이에요. 더 구체적인 타입에서 더 일반적인 타입으로 넣는 업캐스트는 =로, 반대 방향인 다운캐스트는 ?= (또는 CAST)로 해요. 다운캐스트는 실행할 때 검사해서 맞지 않으면 예외가 나요.","DATA lo_any TYPE REF TO object.\nDATA lo_flight TYPE REF TO lcl_flight.\n\nlo_any = NEW lcl_flight( ).      \" 업캐스트\nlo_flight ?= lo_any.             \" 다운캐스트\nlo_flight = CAST #( lo_any ).    \" 같은 다운캐스트",""],
-["CL_ABAP_CORRESPONDING","abencl_abap_corresponding.htm","asg",0,"구조체나 인터널 테이블 사이에서 이름이 같은 필드끼리 옮기는데, 어떤 필드를 어디로 옮길지(매핑)를 실행 중에 정할 수 있는 시스템 클래스예요. CORRESPONDING #( ) 의 동적 버전이에요.","DATA(lt_map) = VALUE cl_abap_corresponding=>mapping_table(\n  ( level = 0 kind = cl_abap_corresponding=>mapping_component\n    srcname = 'CARRID' dstname = 'AIRLINE' ) ).\n\nDATA(lo_mapper) = cl_abap_corresponding=>create(\n  source      = ls_src\n  destination = ls_dst\n  mapping     = lt_map ).\n\nlo_mapper->execute( EXPORTING source = ls_src\n                    CHANGING  destination = ls_dst ).",""],
+["CL_ABAP_CORRESPONDING","abencl_abap_corresponding.htm","asg",0,"구조체나 인터널 테이블 사이에서 이름이 같은 필드끼리 옮기는데, 어떤 필드를 어디로 옮길지(매핑)를 실행 중에 정할 수 있는 시스템 클래스예요. CORRESPONDING #( ) 의 동적 버전이에요.","DATA(gt_map) = VALUE cl_abap_corresponding=>mapping_table(\n  ( level = 0 kind = cl_abap_corresponding=>mapping_component\n    srcname = 'CARRID' dstname = 'AIRLINE' ) ).\n\nDATA(lo_mapper) = cl_abap_corresponding=>create(\n  source      = gs_src\n  destination = gs_dst\n  mapping     = gt_map ).\n\nlo_mapper->execute( EXPORTING source = gs_src\n                    CHANGING  destination = gs_dst ).",""],
 ["다중 대입 (a = b = c)","abapmove_multiples.htm","asg",0,"한 문장에서 같은 값을 여러 변수에 차례로 넣어요. 오른쪽부터 왼쪽으로 한 단계씩 대입해요.","DATA: gv_a TYPE string,\n      gv_b TYPE string,\n      gv_c TYPE string.\n\ngv_a = gv_b = gv_c = `LH`.",""],
 ["숫자 타입 고르기 (i, int8, p, decfloat, f)","abennumber_types.htm","asg",0,"계산에 쓰는 숫자 타입의 차이예요. 개수·순번은 i, 금액·수량처럼 소수 자리가 정해진 값은 p, 자리가 크게 달라지는 소수는 decfloat34를 써요. f는 이진 소수라 0.815 같은 값을 정확히 못 담아요.","DATA gv_count TYPE i.                        \" 개수, 순번\nDATA gv_price TYPE p LENGTH 16 DECIMALS 2.   \" 금액\nDATA gv_rate  TYPE decfloat34.               \" 자리 수가 자유로운 소수\n\ngv_count += 1.\ngv_price = '1234.56'.",""],
-["계산 타입 (산술식)","abenarith_type.htm","asg",0,"산술식은 '계산 타입' 하나로 계산해요. 식에 들어간 타입 중 범위가 가장 큰 타입이 계산 타입이 되고, 중간 결과도 그 타입으로 계산해요. 그래서 같은 식이라도 결과를 받는 변수 타입에 따라 답이 달라질 수 있어요.","DATA lv_i TYPE i.\nDATA lv_p TYPE p LENGTH 8 DECIMALS 2.\n\nlv_i = 7 / 2.   \" 계산 타입 i → 4 (반올림)\nlv_p = 7 / 2.   \" 계산 타입 p → 3.50",""]
+["계산 타입 (산술식)","abenarith_type.htm","asg",0,"산술식은 '계산 타입' 하나로 계산해요. 식에 들어간 타입 중 범위가 가장 큰 타입이 계산 타입이 되고, 중간 결과도 그 타입으로 계산해요. 그래서 같은 식이라도 결과를 받는 변수 타입에 따라 답이 달라질 수 있어요.","DATA gv_i TYPE i.\nDATA gv_p TYPE p LENGTH 8 DECIMALS 2.\n\ngv_i = 7 / 2.   \" 계산 타입 i → 4 (반올림)\ngv_p = 7 / 2.   \" 계산 타입 p → 3.50",""]
 );
 
 Object.assign(DETAIL, {
@@ -132,11 +132,8 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_ABAP_CORRESPONDING": {
-  src: ["abencl_abap_corresponding_1.htm", "abencl_abap_corresponding_3.htm", "abencl_abap_corresponding_2.htm"],
-  p: [
-    "먼저 CREATE 메서드로 매핑 객체를 만들고, 그 객체의 EXECUTE를 여러 번 불러 써요. 매핑 객체를 만드는 데 시간이 들어서 한 번 만들어 여러 번 쓸 때 좋아요.",
-    "매핑 규칙은 MAPPING_TABLE 타입 인터널 테이블에 줄로 적어요. 규칙에 없는 필드는 이름이 같은 필드끼리 옮겨요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["먼저 CREATE 메서드로 매핑 객체를 만들고, 그 객체의 EXECUTE를 여러 번 불러 써요. 매핑 객체를 만드는 데 시간이 들어서 한 번 만들어 여러 번 쓸 때 좋아요.", "매핑 규칙은 MAPPING_TABLE 타입 인터널 테이블에 줄로 적어요. 규칙에 없는 필드는 이름이 같은 필드끼리 옮겨요."],
   g: [
     ["메서드", [
       ["CREATE( source destination mapping [discarding_duplicates] )", "매핑 객체를 만들어요. source, destination에는 옮길 구조체나 테이블(타입 정보용)을 넘겨요.", ""],
@@ -158,6 +155,11 @@ Object.assign(DETAIL, {
     "중첩된 인터널 테이블도 항상 풀어서 옮겨요(CORRESPONDING의 DEEP과 같아요).",
     "같은 단계(LEVEL)에 있는 필드끼리만 매핑할 수 있어요. 하위 구조체의 필드를 위 단계 필드로 옮길 수 없어요.",
     "잘못된 파라미터를 넘기면 CX_CORR_DYN_ERROR 예외가 나요."
+  ],
+  src: [
+    "abencl_abap_corresponding_1.htm",
+    "abencl_abap_corresponding_3.htm",
+    "abencl_abap_corresponding_2.htm"
   ]
 },
 "다중 대입 (a = b = c)": {
@@ -192,15 +194,12 @@ Object.assign(DETAIL, {
   ]
 },
 "계산 타입 (산술식)": {
-  src: ["abenarith_brackets.htm", "abenlossless_calculation.htm", "abapcompute_arith.htm"],
+  lvl: "심화", pre: [],
   order: "계산 타입은 우선순위대로 정해요: decfloat16/34가 하나라도 있으면 decfloat34 → f가 있거나 ** 를 쓰면 f → p가 있으면 p → int8이 있으면 int8 → 그 밖에는 i.",
-  p: [
-    "계산 타입을 정할 때는 식의 모든 피연산자와 결과를 받는 변수의 타입까지 함께 봐요. 그래서 lv_i = 7 / 2는 i로 계산해서 4(반올림)가 되고, DECIMALS 2인 p 변수에 받으면 3.50이 돼요.",
-    "결과를 인라인 선언 DATA( )로 받으면 받는 변수가 아직 없으니 식에 들어간 타입만으로 계산 타입을 정해요. 이때 p가 되면 소수 자리 없는 p LENGTH 8로 선언돼요. 소수가 잘리는 일이 생기니 주의해요."
-  ],
+  p: ["계산 타입을 정할 때는 식의 모든 피연산자와 결과를 받는 변수의 타입까지 함께 봐요. 그래서 lv_i = 7 / 2는 i로 계산해서 4(반올림)가 되고, DECIMALS 2인 p 변수에 받으면 3.50이 돼요.", "결과를 인라인 선언 DATA( )로 받으면 받는 변수가 아직 없으니 식에 들어간 타입만으로 계산 타입을 정해요. 이때 p가 되면 소수 자리 없는 p LENGTH 8로 선언돼요. 소수가 잘리는 일이 생기니 주의해요."],
   g: [
     ["숫자가 아닌 피연산자", [
-      ["d, t", "i로 보고 계산해요.", "lv_d + 1  \" 하루 뒤"],
+      ["d, t", "i로 보고 계산해요.", "gv_d + 1  \" 하루 뒤"],
       ["c, n, string", "p로 보고 계산해요.", ""],
       ["x, xstring", "i로 보고 계산해요.", ""],
       ["utclong", "산술식에 쓸 수 없어요. utclong_add( ) 같은 함수를 써요.", ""]
@@ -210,7 +209,7 @@ Object.assign(DETAIL, {
       ["p", "중간 결과는 소수점 위치를 고정하지 않고 31자리까지 계산해요. 넘치면 63자리로 다시 계산하고, 그래도 넘치면 CX_SY_ARITHMETIC_OVERFLOW예요.", ""],
       ["decfloat34", "34자리 정밀도로 계산해요.", ""],
       ["f", "이진 부동 소수점으로 계산해요. 결과가 플랫폼에 따라 조금 다를 수 있어요.", ""],
-      ["( )", "괄호 안을 먼저 계산해요. 여는 괄호 뒤, 닫는 괄호 앞에 공백이 필요해요.", "( lv_a + lv_b ) * 2"]
+      ["( )", "괄호 안을 먼저 계산해요. 여는 괄호 뒤, 닫는 괄호 앞에 공백이 필요해요.", "( gv_a + gv_b ) * 2"]
     ], ["계산 타입", "규칙", "예"]],
     ["손실 없는 계산", [
       ["EXACT 타입( 산술식 )", "decfloat34로 계산하면서 반올림이 필요한 순간 CX_SY_CONVERSION_ROUNDING 예외를 내요. +, -, *, / 와 abs, round 같은 일부 함수만 쓸 수 있고, 타입에 f는 쓸 수 없어요.", "EXACT decfloat34( 1 / 3 )  \" 예외"]
@@ -220,6 +219,11 @@ Object.assign(DETAIL, {
     "0으로 나누면 CX_SY_ZERODIVIDE 예외가 나요. 단, 0 / 0은 0이에요.",
     "정수 나눗셈 몫만 원하면 DIV, 나머지는 MOD를 써요. / 는 반올림해요.",
     "식이 복잡해서 계산 타입이 헷갈리면 CONV #( )로 타입을 직접 정해 줘요."
+  ],
+  src: [
+    "abenarith_brackets.htm",
+    "abenlossless_calculation.htm",
+    "abapcompute_arith.htm"
   ]
 }
 });

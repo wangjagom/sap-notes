@@ -77,9 +77,7 @@ function pushG(k, title, rows, head) {
 function pushN(k, ...ns) { if (DETAIL[k]) DETAIL[k].n = (DETAIL[k].n || []).concat(ns); }
 
 const stateNote = "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요.";
-pushN("READ REPORT", stateNote);
 pushN("INSERT TEXTPOOL", stateNote);
-pushN("INSERT REPORT", stateNote, "INSERT REPORT의 내부용 추가 EXTENSION TYPE exttype은 프로그램 이름 prog의 31~35번째 글자(접미사 1)를 타입 풀 SREXT의 상수와 비교하고 36~40번째(접미사 2)는 공백이어야 해요. APPENDAGE TYPE apptype은 36~40번째 글자(접미사 2)를 SREXT 상수와 비교하고 31~35번째도 SREXT 상수여야 해요. 두 추가는 같이 쓸 수 없어요. OBJECT KEY key는 패키지 검사에서 프로그램이 속한 TADIR 항목을 정해요(PAK_OBJECT_KEY_CHARONLY 타입, Web Dynpro ABAP 같은 프레임워크가 만든 프로그램은 자기 TADIR 항목이 없어서 필요해요).");
 pushG("SYNTAX-CHECK", "오류 분석 추가 (error_handling)와 내부용 추가", [
   ["INCLUDE incl", "itab 소스에 포함된 인클루드 중 첫 구문 오류가 있는 인클루드 이름을 incl(문자형)에 넣어요.", ""],
   ["OFFSET off", "첫 오류 토큰의 줄 안 오프셋을 off(타입 i)에 넣어요.", ""],

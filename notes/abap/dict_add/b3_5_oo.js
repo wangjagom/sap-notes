@@ -296,13 +296,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP Objects: Friends": {
-  src: [],
-  p: [
-    "친구는 우정을 준 클래스의 모든 구성 요소에 가시성과 READ-ONLY에 상관없이 접근해요.",
-    "우정은 한 방향이에요. 우정을 준 클래스가 자동으로 친구의 친구가 되지 않아요.",
-    "친구의 하위 클래스와, 친구를 Component Interface로 가진 인터페이스도 친구가 돼요. 그래서 상속 트리 위쪽 클래스에 우정을 주면 많은 클래스에 열려요. object에 우정을 주면 모든 클래스가 친구예요. FINAL 클래스에 주는 것이 가장 안전해요.",
-    "우정을 '주는 것'은 상속되지 않아요. 상위 클래스의 친구가 하위 클래스의 친구가 되지는 않아요."
-  ],
+  lvl: "심화", pre: ["CLASS, LOCAL FRIENDS"],
+  p: ["친구는 우정을 준 클래스의 모든 구성 요소에 가시성과 READ-ONLY에 상관없이 접근해요.", "우정은 한 방향이에요. 우정을 준 클래스가 자동으로 친구의 친구가 되지 않아요.", "친구의 하위 클래스와, 친구를 Component Interface로 가진 인터페이스도 친구가 돼요. 그래서 상속 트리 위쪽 클래스에 우정을 주면 많은 클래스에 열려요. object에 우정을 주면 모든 클래스가 친구예요. FINAL 클래스에 주는 것이 가장 안전해요.", "우정을 '주는 것'은 상속되지 않아요. 상위 클래스의 친구가 하위 클래스의 친구가 되지는 않아요."],
   g: [
     ["FRIENDS 옵션", [
       ["CLASS ... DEFINITION ... FRIENDS c1 ...", "지역 클래스에서. 같은 프로그램과 Class Library의 클래스·인터페이스에게", "FRIENDS lcl_test"],
@@ -314,6 +309,9 @@ Object.assign(DETAIL, {
     "전역 인터페이스에 우정을 주면 그 인터페이스를 구현하는 모든 클래스가 친구가 돼요. 패키지 개념으로 범위를 줄여요.",
     "CREATE PRIVATE 상위 클래스가 하위 클래스나 인터페이스에 우정을 주면 하위 클래스도 객체를 만들 수 있어요.",
     "LOCAL FRIENDS 문법은 [[CLASS, LOCAL FRIENDS]]를 봐요."
+  ],
+  src: [
+
   ]
 },
 "ABAP Objects: 객체와 객체 참조": {
@@ -378,11 +376,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP Objects: 문장 모음과 엄격한 문법": {
-  src: ["abendefining_classes_interfaces.htm", "abendefining_methods.htm", "abenobjects_keywords.htm", "abenabap_objects_strict.htm"],
-  p: [
-    "ABAP Objects를 도입하면서 언어를 정리했어요. 클래스 안의 모든 문장(정의와 메서드 구현)은 더 엄격한 문법 검사를 받고, 일부 옛 문장은 클래스 안에서 아예 못 써요. 이 엄격한 문법은 클래스 밖에서도 쓰는 것이 좋아요. 클래스 밖에서는 호환성 때문에 옛 문법을 막지 못할 뿐이에요.",
-    "메서드 안에서는 모든 프로시저에서 허용되는 ABAP 문장을 쓸 수 있어요. 다만 엄격한 문법이 적용돼요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP Objects를 도입하면서 언어를 정리했어요. 클래스 안의 모든 문장(정의와 메서드 구현)은 더 엄격한 문법 검사를 받고, 일부 옛 문장은 클래스 안에서 아예 못 써요. 이 엄격한 문법은 클래스 밖에서도 쓰는 것이 좋아요. 클래스 밖에서는 호환성 때문에 옛 문법을 막지 못할 뿐이에요.", "메서드 안에서는 모든 프로시저에서 허용되는 ABAP 문장을 쓸 수 있어요. 다만 엄격한 문법이 적용돼요."],
   g: [
     ["ABAP Objects 전용 키워드", [
       ["CLASS ... ENDCLASS / INTERFACE ... ENDINTERFACE", "클래스 / 인터페이스 정의", ""],
@@ -390,8 +385,7 @@ Object.assign(DETAIL, {
       ["DATA, CLASS-DATA, METHODS, CLASS-METHODS, EVENTS, CLASS-EVENTS", "구성 요소 선언", ""],
       ["INTERFACES, ALIASES", "인터페이스 구현, 별명", ""],
       ["METHOD ... ENDMETHOD", "메서드 구현", ""],
-      ["CREATE OBJECT, CALL METHOD", "객체 생성, 동적 메서드 호출", ""],
-      ["RAISE EVENT, SET HANDLER", "이벤트 발생, 핸들러 등록", ""]
+      ["CREATE OBJECT, CALL METHOD", "객체 생성, 동적 메서드 호출", ""]
     ], ["키워드", "하는 일", "예"]],
     ["선언부에 쓸 수 있는 문장", [
       ["CLASS ... DEFINITION 안", "SECTION 문장, TYPES, INTERFACES, ALIASES, CONSTANTS, CLASS-DATA, DATA, CLASS-METHODS, METHODS, CLASS-EVENTS, EVENTS", ""],
@@ -401,7 +395,14 @@ Object.assign(DETAIL, {
   ],
   n: [
     "CLASS ... ENDCLASS, INTERFACE ... ENDINTERFACE 사이에는 메서드 밖에 위 목록 외의 문장을 둘 수 없어요.",
-    "어떤 옛 문법이 금지되는지는 각 문장 설명과 Obsolete 언어 요소 목록에 있어요."
+    "어떤 옛 문법이 금지되는지는 각 문장 설명과 Obsolete 언어 요소 목록에 있어요.",
+    "나머지 옵션과 주의는 [[ABAP Objects: 문장 모음과 엄격한 문법, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abendefining_classes_interfaces.htm",
+    "abendefining_methods.htm",
+    "abenobjects_keywords.htm",
+    "abenabap_objects_strict.htm"
   ]
 },
 "ABAP Objects: Class Pool·Interface Pool": {

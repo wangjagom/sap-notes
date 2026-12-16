@@ -438,7 +438,7 @@ const D = [
 ["LOG-POINT","abaplog-point.htm","test",0,"실행될 때 기록을 남기는 확인 지점이에요. SAAB에서 켜고 꺼요.","",""],
 ["LOOP (추출 데이터셋)","abaploop-.htm","it",1,"추출 데이터셋을 돌던 옛 LOOP예요.","","LOOP AT itab"],
 ["LOOP AT dbtab","abaploop_at_dbtab.htm","sql",1,"DB 테이블을 직접 돌던 옛 형태예요.","","SELECT ... ENDSELECT 또는 SELECT INTO TABLE 뒤 LOOP AT"],
-["LOOP AT GROUP","abaploop_at_group.htm","it",0,"LOOP AT ... GROUP BY로 묶은 그룹 안의 줄을 하나씩 처리해요.","LOOP AT lt_flight INTO DATA(ls_f) GROUP BY ls_f-carrid INTO DATA(lg_carr).\n  LOOP AT GROUP lg_carr INTO DATA(ls_member).\n  ENDLOOP.\nENDLOOP.",""],
+["LOOP AT GROUP","abaploop_at_group.htm","it",0,"LOOP AT ... GROUP BY로 묶은 그룹 안의 줄을 하나씩 처리해요.","LOOP AT gt_flight INTO DATA(gs_f) GROUP BY gs_f-carrid INTO DATA(lg_carr).\n  LOOP AT GROUP lg_carr INTO DATA(gs_member).\n  ENDLOOP.\nENDLOOP.",""],
 ["LOOP AT itab","abaploop_at_itab.htm","it",0,"인터널 테이블(메모리 안의 여러 줄 데이터)의 줄을 처음부터 끝까지 하나씩 꺼내 처리해요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gs_flight TYPE sflight.\nSELECT * FROM sflight INTO TABLE @gt_flight.\nLOOP AT gt_flight INTO gs_flight WHERE carrid = 'LH'.\n  WRITE: / gs_flight-connid, gs_flight-fldate.\nENDLOOP.","줄의 값을 고치려면 ASSIGNING으로 필드 심볼(줄을 직접 가리키는 변수)을 써요. 자세한 건 [[FIELD-SYMBOLS]]에 있어요."],
 ["LOOP AT SCREEN","abaploop_at_screen.htm","dyn",0,"화면 요소(입력 필드, 버튼 등)를 하나씩 꺼내 숨기거나 입력을 막는 식으로 속성을 바꿔요. 바꾼 속성은 MODIFY SCREEN으로 적용해요.","LOOP AT SCREEN INTO DATA(gs_screen).\n  CHECK gs_screen-group1 = 'ADV'.\n  gs_screen-active = '0'.\n  MODIFY SCREEN FROM gs_screen.\nENDLOOP.",""],
 ["MAXIMUM","abapmaximum.htm","list",1,"리스트 출력용 최댓값 옛 명령이에요.","","인터널 테이블에서 계산"],
@@ -1772,8 +1772,15 @@ Object.assign(DETAIL, {
   ]
 },
 "UNPACK": {
-  g: [["옵션", [["UNPACK 원본 TO 대상", "숫자를 앞에 0을 채운 글자로 바꿔요.", "UNPACK lv_num TO lv_char10."]]]],
-  n: ["앞에 0을 채우는 일은 문자열 템플릿 { x ALPHA = IN }이나 변환 함수로도 할 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["UNPACK 원본 TO 대상", "숫자를 앞에 0을 채운 글자로 바꿔요.", "UNPACK gv_num TO gv_char10."]
+    ]]
+  ],
+  n: [
+    "앞에 0을 채우는 일은 문자열 템플릿 { x ALPHA = IN }이나 변환 함수로도 할 수 있어요."
+  ]
 },
 "= (대입 연산자)": {
   lvl: "입문", pre: ["DATA"],
@@ -1887,12 +1894,17 @@ Object.assign(DETAIL, {
   ]
 },
 "LOOP AT GROUP": {
-  g: [["어디서 어디로?", [
-    ["LOOP AT GROUP 그룹 INTO wa", "그룹에 속한 줄을 하나씩 꺼내요.", "LOOP AT GROUP lg INTO DATA(ls)."],
-    ["LOOP AT GROUP 그룹 ASSIGNING <fs>", "복사 없이 연결해요.", ""],
-    ["... WHERE 조건", "그룹 안에서 다시 조건으로 골라요.", ""]
-  ]]],
-  n: ["바깥 LOOP AT ... GROUP BY ... INTO 그룹 안에서만 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["어디서 어디로?", [
+      ["LOOP AT GROUP 그룹 INTO wa", "그룹에 속한 줄을 하나씩 꺼내요.", "LOOP AT GROUP lg INTO DATA(ls)."],
+      ["LOOP AT GROUP 그룹 ASSIGNING <fs>", "복사 없이 연결해요.", ""],
+      ["... WHERE 조건", "그룹 안에서 다시 조건으로 골라요.", ""]
+    ]]
+  ],
+  n: [
+    "바깥 LOOP AT ... GROUP BY ... INTO 그룹 안에서만 써요."
+  ]
 },
 "PROVIDE": {
   lvl: "기본", pre: [],
@@ -1910,9 +1922,18 @@ Object.assign(DETAIL, {
   ]
 },
 "SET ASSOCIATION": {
-  g: [["옵션", [["SET ASSOCIATION 메시경로 ...", "메시 노드 사이의 연결을 설정해요.", ""]]]],
-  n: ["메시(mesh)는 7.40에 들어온 고급 기능이에요. 수업 범위 밖이에요."],
-  chk: ["이 키워드는 원문 파일을 찾지 못했어요. abenabap_meshes.htm에서 메시 관련 문서를 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET ASSOCIATION 메시경로 ...", "메시 노드 사이의 연결을 설정해요.", ""]
+    ]]
+  ],
+  n: [
+    "메시(mesh)는 7.40에 들어온 고급 기능이에요. 수업 범위 밖이에요."
+  ],
+  chk: [
+    "이 키워드는 원문 파일을 찾지 못했어요. abenabap_meshes.htm에서 메시 관련 문서를 확인해요."
+  ]
 },
 "SUM": {
   lvl: "기본", pre: [],
@@ -1954,6 +1975,7 @@ Object.assign(DETAIL, {
   ]
 },
 "LOOP AT ... GROUP BY": {
+  lvl: "심화", pre: [],
   g: [
     ["묶는 기준", [
       ["GROUP BY 필드", "필드 값 하나로 묶어요.", "GROUP BY ls-carrid"],
@@ -1966,7 +1988,13 @@ Object.assign(DETAIL, {
       ["GROUP SIZE / GROUP INDEX", "그룹의 줄 수, 그룹 번호를 함께 받아요.", "GROUP BY ( carr = ls-carrid size = GROUP SIZE )"]
     ]]
   ],
-  n: ["SORT가 필요 없어요. AT NEW보다 기준이 명확해서 7.40 이후 권장돼요."]
+  n: [
+    "SORT가 필요 없어요. AT NEW보다 기준이 명확해서 7.40 이후 권장돼요."
+  ],
+  src: [
+    "abaploop_at_itab_group_by_key.htm",
+    "abaploop_at_itab_group_by_binding.htm"
+  ]
 },
 "CONSTANTS": {
   lvl: "입문", pre: ["DATA"],
@@ -2742,8 +2770,15 @@ Object.assign(DETAIL, {
   n: ["CLEANUP 안에서 RETURN 등으로 빠져나갈 수 없어요."]
 },
 "ALIASES": {
-  g: [["옵션", [["ALIASES 별명 FOR 인터페이스~구성요소", "인터페이스 구성요소를 클래스 안에서 짧은 이름으로 불러요.", ""]]]],
-  n: ["공개 범위(SECTION) 안에 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["ALIASES 별명 FOR 인터페이스~구성요소", "인터페이스 구성요소를 클래스 안에서 짧은 이름으로 불러요.", ""]
+    ]]
+  ],
+  n: [
+    "공개 범위(SECTION) 안에 써요."
+  ]
 },
 "CALL METHOD": {
   lvl: "기본", pre: [],
@@ -2764,8 +2799,15 @@ Object.assign(DETAIL, {
   ]
 },
 "CLASS, DEFERRED, LOAD": {
-  g: [["옵션", [["CLASS 이름 DEFINITION DEFERRED [PUBLIC].", "아직 정의되지 않은 클래스 이름을 먼저 알려요.", ""]]]],
-  n: ["LOAD 옵션은 옛 문법이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["CLASS 이름 DEFINITION DEFERRED [PUBLIC].", "아직 정의되지 않은 클래스 이름을 먼저 알려요.", ""]
+    ]]
+  ],
+  n: [
+    "LOAD 옵션은 옛 문법이에요."
+  ]
 },
 "CLASS-DATA": {
   lvl: "기본", pre: [],
@@ -2862,8 +2904,15 @@ Object.assign(DETAIL, {
   ]
 },
 "INTERFACE, DEFERRED, LOAD": {
-  g: [["옵션", [["INTERFACE 이름 DEFERRED [PUBLIC].", "인터페이스 이름을 먼저 알려요.", ""]]]],
-  n: ["LOAD 옵션은 옛 문법이에요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["INTERFACE 이름 DEFERRED [PUBLIC].", "인터페이스 이름을 먼저 알려요.", ""]
+    ]]
+  ],
+  n: [
+    "LOAD 옵션은 옛 문법이에요."
+  ]
 },
 "INTERFACES": {
   lvl: "기본", pre: [],
@@ -4513,7 +4562,17 @@ Object.assign(DETAIL, {
     "abapbreak-point_internal.htm"
   ]
 },
-"GENERATE SUBROUTINE POOL": { g: [["옵션", [["GENERATE SUBROUTINE POOL itab NAME 변수 [MESSAGE m] [LINE l].", "소스 테이블로 임시 프로그램을 만들어요.", ""]]]], n: ["사용자 입력이 소스에 들어가면 코드 주입 위험이 있어요."] },
+"GENERATE SUBROUTINE POOL": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["GENERATE SUBROUTINE POOL itab NAME 변수 [MESSAGE m] [LINE l].", "소스 테이블로 임시 프로그램을 만들어요.", ""]
+    ]]
+  ],
+  n: [
+    "사용자 입력이 소스에 들어가면 코드 주입 위험이 있어요."
+  ]
+},
 "GET RUN TIME": {
   lvl: "기본", pre: [],
   g: [
@@ -4525,7 +4584,22 @@ Object.assign(DETAIL, {
     "두 번 재서 빼면 구간 실행 시간이에요. 정밀 분석은 SAT를 써요."
   ]
 },
-"INSERT REPORT": { g: [["옵션", [["INSERT REPORT 프로그램 FROM itab [STATE 'A'|'I'] ...", "소스를 프로그램으로 저장해요.", ""]]]], n: ["시스템 변경 권한이 필요해요."] },
+"INSERT REPORT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["INSERT REPORT 프로그램 FROM itab [STATE 'A'|'I'] ...", "소스를 프로그램으로 저장해요.", ""]
+    ]]
+  ],
+  n: [
+    "시스템 변경 권한이 필요해요.",
+    "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요.",
+    "INSERT REPORT의 내부용 추가 EXTENSION TYPE exttype은 프로그램 이름 prog의 31~35번째 글자(접미사 1)를 타입 풀 SREXT의 상수와 비교하고 36~40번째(접미사 2)는 공백이어야 해요. APPENDAGE TYPE apptype은 36~40번째 글자(접미사 2)를 SREXT 상수와 비교하고 31~35번째도 SREXT 상수여야 해요. 두 추가는 같이 쓸 수 없어요. OBJECT KEY key는 패키지 검사에서 프로그램이 속한 TADIR 항목을 정해요(PAK_OBJECT_KEY_CHARONLY 타입, Web Dynpro ABAP 같은 프레임워크가 만든 프로그램은 자기 TADIR 항목이 없어서 필요해요)."
+  ],
+  src: [
+    "abapinsert_report_internal.htm"
+  ]
+},
 "LOG-POINT": {
   lvl: "기본", pre: [],
   g: [
@@ -4552,9 +4626,42 @@ Object.assign(DETAIL, {
     "ABAP Unit 실행 단축키는 SE80/ADT 환경에 따라 다를 수 있어요."
   ]
 },
-"READ REPORT": { g: [["옵션", [["READ REPORT 프로그램 INTO itab [STATE 'A'|'I'].", "프로그램 소스를 읽어요.", ""]]]], n: [] },
-"SET RUN TIME ANALYZER": { g: [["옵션", [["SET RUN TIME ANALYZER ON|OFF.", "런타임 분석(SAT) 측정 구간을 정해요.", ""]]]], n: [] },
-"SET RUN TIME CLOCK": { g: [["옵션", [["SET RUN TIME CLOCK RESOLUTION HIGH|LOW.", "GET RUN TIME 정밀도를 정해요.", ""]]]], n: [] },
+"READ REPORT": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["READ REPORT 프로그램 INTO itab [STATE 'A'|'I'].", "프로그램 소스를 읽어요.", ""]
+    ]]
+  ],
+  n: [
+    "내부용 추가 STATE state는 활성 버전(A)과 비활성 버전(I) 중 어느 쪽을 쓸지 정해요(리터럴이면 정적으로 검사). 생략하면 활성 버전이거나 현재 사용자 작업 목록의 비활성 버전이에요(작업 목록은 RS_WORKING_AREA_PREPARE 같은 함수 모듈로 먼저 준비해야 하고 안 하면 활성 버전). A, I가 아닌 값은 잡을 수 없는 예외(런타임 오류 INSERT_REPORT_ILLEGAL_STATE)이고, 비활성 버전이 없으면 sy-subrc 4예요. 애플리케이션 프로그램에서 쓰지 않아요."
+  ],
+  src: [
+    "abapread_report_internal.htm"
+  ]
+},
+"SET RUN TIME ANALYZER": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET RUN TIME ANALYZER ON|OFF.", "런타임 분석(SAT) 측정 구간을 정해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"SET RUN TIME CLOCK": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET RUN TIME CLOCK RESOLUTION HIGH|LOW.", "GET RUN TIME 정밀도를 정해요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
 "SYNTAX-CHECK": { g: [["옵션", [["SYNTAX-CHECK FOR itab MESSAGE m LINE l WORD w [PROGRAM p] ...", "소스 테이블의 문법을 검사해요.", ""]]]], n: [] },
 "TEST-INJECTION": { g: [["옵션", [["TEST-INJECTION 이름. ... END-TEST-INJECTION.", "테스트 클래스 안에서, TEST-SEAM 자리에 대신 넣을 코드를 정해요.", ""]]]], n: [] },
 "TEST-SEAM": { g: [["옵션", [["TEST-SEAM 이름. ... END-TEST-SEAM.", "운영 코드에서 테스트 때 바꿀 수 있는 구역을 표시해요.", ""]]]], n: ["가능하면 인터페이스와 테스트 더블로 바꿔 끼우는 설계가 더 좋아요."] },
@@ -5044,15 +5151,15 @@ LOOP AT gt_flight INTO gs_flight.
   ENDAT.
   WRITE: / '  ', gs_flight-connid, gs_flight-fldate.
 ENDLOOP.`,
-`LOOP AT lt_flight INTO DATA(ls_flight)
-     GROUP BY ls_flight-carrid INTO DATA(lv_carrid).
-  WRITE: / lv_carrid.
-  LOOP AT GROUP lv_carrid INTO DATA(ls_member).
-    WRITE: / '  ', ls_member-connid, ls_member-fldate.
+`LOOP AT gt_flight INTO DATA(gs_flight)
+     GROUP BY gs_flight-carrid INTO DATA(gv_carrid).
+  WRITE: / gv_carrid.
+  LOOP AT GROUP gv_carrid INTO DATA(gs_member).
+    WRITE: / '  ', gs_member-connid, gs_member-fldate.
   ENDLOOP.
 ENDLOOP.`,
 ["구문법에서는 SORT + AT NEW로 묶음을 흉내 내요."],
-["바깥 LOOP는 묶음 하나에 한 번 돌고, LOOP AT GROUP이 그 묶음의 줄을 돌아요.", "여러 필드로 묶을 때는 GROUP BY ( carrid = ls_flight-carrid connid = ls_flight-connid )처럼 써요."],
+["바깥 LOOP는 묶음 하나에 한 번 돌고, LOOP AT GROUP이 그 묶음의 줄을 돌아요.", "여러 필드로 묶을 때는 GROUP BY ( carrid = gs_flight-carrid connid = gs_flight-connid )처럼 써요."],
 "7.40 SP08부터");
 
 // ===== 조건 =====

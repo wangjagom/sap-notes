@@ -11,9 +11,9 @@ D.push(
 ["BOXED (정적 박스)","abenboxed_components.htm","d",0,"하위 구조체나 구조체 속성을 상위 구조체 안에 직접 두지 않고 내부 참조로 따로 두게 하는 추가 문법이에요. 값을 쓰기 전까지는 서버 공용 초기값을 같이 쓰기(initial value sharing) 때문에, 많이 만들어지지만 드물게 채워지는 구조체의 메모리를 아껴요.","TYPES: BEGIN OF ty_order,\n         id   TYPE i,\n         addr TYPE ty_address BOXED,   \" 정적 박스\n       END OF ty_order.\n\nCLASS lcl_cache DEFINITION.\n  PUBLIC SECTION.\n    DATA ms_info TYPE ty_address BOXED.\nENDCLASS.",""],
 ["인터널 테이블 종류 고르기 (STANDARD·SORTED·HASHED)","abenitab_cat.htm","it",0,"인터널 테이블의 타입은 줄 타입, 테이블 종류, 테이블 키로 정해져요. 가장 자주 쓰는 한 줄 접근 방식에 맞춰 종류를 골라요. 인덱스로 주로 읽으면 STANDARD, 키 일부로 순서대로 읽으면 SORTED, 고유 키로만 읽으면 HASHED가 좋아요.","DATA gt_std  TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nDATA gt_sort TYPE SORTED TABLE OF sflight\n             WITH NON-UNIQUE KEY carrid connid.\nDATA gt_hash TYPE HASHED TABLE OF scarr\n             WITH UNIQUE KEY carrid.\n\nDATA(gs_first) = gt_std[ 1 ].                 \" 인덱스 접근\nDATA(gs_lh)    = gt_hash[ carrid = 'LH' ].    \" 해시 키 접근",""],
 ["기본 테이블 키 (primary_key, 표준 키, 빈 키)","abenitab_key_primary.htm","it",0,"모든 인터널 테이블에는 기본 키(primary key)가 하나 있어요. 이름은 primary_key예요. 직접 정하지 않은 STANDARD 테이블은 표준 키(DEFAULT KEY)를 갖고, STANDARD 테이블은 키 필드가 없는 빈 키(EMPTY KEY)도 가질 수 있어요.","TYPES ty_t1 TYPE STANDARD TABLE OF scarr WITH DEFAULT KEY.  \" 표준 키\nTYPES ty_t2 TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.    \" 빈 키\nTYPES ty_t3 TYPE SORTED TABLE OF scarr\n            WITH UNIQUE KEY primary_key COMPONENTS carrid.\n\nDATA gt_t3 TYPE ty_t3.\nDATA(ls) = gt_t3[ KEY primary_key carrid = 'LH' ].",""],
-["보조 테이블 키 (secondary key)","abenitab_key_secondary.htm","it",0,"기본 키 말고 해시 키나 정렬 키를 최대 15개까지 더 정의할 수 있어요. 보조 키로 읽으면 항상 최적화된 접근이 돼서, STANDARD 테이블도 빠른 키 검색을 할 수 있어요. 쓸 때는 키 이름을 꼭 적어요.","TYPES ty_flights TYPE STANDARD TABLE OF sflight\n  WITH NON-UNIQUE KEY carrid connid fldate\n  WITH NON-UNIQUE SORTED KEY by_plane COMPONENTS planetype.\n\nDATA lt_flights TYPE ty_flights.\n\nLOOP AT lt_flights INTO DATA(ls_f) USING KEY by_plane\n     WHERE planetype = 'A380'.\nENDLOOP.\nDATA(ls_one) = lt_flights[ KEY by_plane planetype = '747-400' ].",""],
+["보조 테이블 키 (secondary key)","abenitab_key_secondary.htm","it",0,"기본 키 말고 해시 키나 정렬 키를 최대 15개까지 더 정의할 수 있어요. 보조 키로 읽으면 항상 최적화된 접근이 돼서, STANDARD 테이블도 빠른 키 검색을 할 수 있어요. 쓸 때는 키 이름을 꼭 적어요.","TYPES ty_flights TYPE STANDARD TABLE OF sflight\n  WITH NON-UNIQUE KEY carrid connid fldate\n  WITH NON-UNIQUE SORTED KEY by_plane COMPONENTS planetype.\n\nDATA gt_flights TYPE ty_flights.\n\nLOOP AT gt_flights INTO DATA(gs_f) USING KEY by_plane\n     WHERE planetype = 'A380'.\nENDLOOP.\nDATA(gs_one) = gt_flights[ KEY by_plane planetype = '747-400' ].",""],
 ["키 중복 처리 (unique·non-unique)","abenitab_key_duplicates.htm","it",0,"고유 키(UNIQUE)를 가진 테이블에 같은 키 값의 줄을 넣으려 할 때와, 고유하지 않은 키에서 중복 줄이 어떤 순서로 놓이는지를 정한 규칙이에요. INSERT ... INTO TABLE 한 줄 넣기만 중복을 조용히 무시하고(sy-subrc 4), 나머지는 실행 오류가 나요.","DATA gt_carr TYPE SORTED TABLE OF scarr WITH UNIQUE KEY carrid.\n\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nINSERT VALUE #( carrid = 'LH' ) INTO TABLE gt_carr.\nIF sy-subrc = 4.\n  \" 중복이라 넣지 않았어요\nENDIF.",""],
-["인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)","abenitab_initial_mem_req.htm","it",0,"인터널 테이블은 메모리를 블록 단위로 받아요. 처음 받는 블록이 초기 메모리 요구량이고 INITIAL SIZE로 바꿀 수 있어요. 줄마다 인덱스나 해시 관리용 메모리가 조금씩 더 들어요.","DATA lt_small TYPE STANDARD TABLE OF scarr\n              WITH EMPTY KEY\n              INITIAL SIZE 4.   \" 중첩 테이블에서만 의미가 있어요",""],
+["인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)","abenitab_initial_mem_req.htm","it",0,"인터널 테이블은 메모리를 블록 단위로 받아요. 처음 받는 블록이 초기 메모리 요구량이고 INITIAL SIZE로 바꿀 수 있어요. 줄마다 인덱스나 해시 관리용 메모리가 조금씩 더 들어요.","DATA gt_small TYPE STANDARD TABLE OF scarr\n              WITH EMPTY KEY\n              INITIAL SIZE 4.   \" 중첩 테이블에서만 의미가 있어요",""],
 ["deep 데이터 객체 메모리 (공유·최대 크기)","abenmemory_consumption.htm","d",0,"string, 인터널 테이블, 참조, boxed 컴포넌트 같은 deep 데이터 객체는 내부 참조(8바이트)와 따로 잡히는 헤더·실제 데이터로 이뤄져요. 같은 종류끼리 대입하면 내용을 바로 복사하지 않고 공유(sharing)했다가, 한쪽을 바꿀 때 복사해요.","DATA lt_a TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.\nSELECT * FROM sflight INTO TABLE @lt_a.\n\nDATA(lt_b) = lt_a.     \" 아직 공유: 본문을 복사하지 않아요\nDELETE lt_b INDEX 1.   \" 이때 lt_b 쪽 본문이 복사돼요",""],
 ["유효 범위와 가시성 (지역·클래스·프로그램)","abenlifetime_and_visibility.htm","d",0,"선언한 위치(문맥)가 타입과 데이터 객체가 언제까지 살고 어디서 보이는지를 정해요. 프로시저 안 지역 데이터는 호출 동안만, 클래스 정적 속성은 내부 세션 동안, 인스턴스 속성은 객체가 사는 동안, 프로그램 전역 데이터는 프로그램이 메모리에 있는 동안 살아요.","DATA gv_count TYPE i.                 \" 프로그램 전역\n\nCLASS lcl_cnt DEFINITION.\n  PUBLIC SECTION.\n    CLASS-DATA gv_total TYPE i.       \" 내부 세션 동안\n    DATA mv_own TYPE i.               \" 객체가 사는 동안\n    METHODS run.\nENDCLASS.\nCLASS lcl_cnt IMPLEMENTATION.\n  METHOD run.\n    DATA lv_tmp TYPE i.               \" 메서드 실행 동안\n  ENDMETHOD.\nENDCLASS.",""],
 ["절대 타입 이름 (\\TYPE=...)","abentype_names.htm","d",0,"타입을 정의된 문맥까지 포함해 하나로 딱 집어내는 글자 이름이에요. \\TYPE=, \\CLASS=, \\PROGRAM= 같은 조각을 이어 써요. 동적 타입 지정(CREATE DATA ... TYPE (name))이나 RTTS에서 같은 이름의 지역 타입과 전역 타입을 구별할 때 써요.","DATA lr TYPE REF TO data.\n\nCREATE DATA lr TYPE ('\\TYPE=SFLIGHT').\nCREATE DATA lr TYPE ('\\PROGRAM=ZDEMO\\CLASS=LCL_A\\TYPE=TY_ROW').\n\nDATA(lo_type) = cl_abap_typedescr=>describe_by_data( lr->* ).\nDATA(lv_abs)  = lo_type->absolute_name.",""],
@@ -111,11 +111,16 @@ Object.assign(DETAIL, {
   ]
 },
 "CL_ABAP_WEAK_REFERENCE (약한 참조)": {
-  g: [["메서드", [
-    ["CONSTRUCTOR( oref )", "가리킬 객체 참조를 받아 약한 참조를 만들어요.", "NEW cl_abap_weak_reference( lo )"],
-    ["GET( )", "가리키는 객체 참조를 돌려줘요. 이미 지워졌으면 빈 참조예요.", "lo ?= lo_weak->get( )."]
-  ]]],
-  n: ["CL_ABAP_SOFT_REFERENCE는 메모리가 부족해질 때까지 객체를 살려 두는 소프트 참조용이지만, 지금은 약한 참조와 똑같이 구현돼 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["메서드", [
+      ["CONSTRUCTOR( oref )", "가리킬 객체 참조를 받아 약한 참조를 만들어요.", "NEW cl_abap_weak_reference( lo )"],
+      ["GET( )", "가리키는 객체 참조를 돌려줘요. 이미 지워졌으면 빈 참조예요.", "lo ?= lo_weak->get( )."]
+    ]]
+  ],
+  n: [
+    "CL_ABAP_SOFT_REFERENCE는 메모리가 부족해질 때까지 객체를 살려 두는 소프트 참조용이지만, 지금은 약한 참조와 똑같이 구현돼 있어요."
+  ]
 },
 "구조체 종류 (flat·nested·deep)": {
   lvl: "기본", pre: ["TYPES BEGIN OF", "DATA BEGIN OF"],
@@ -198,31 +203,33 @@ Object.assign(DETAIL, {
   ]
 },
 "보조 테이블 키 (secondary key)": {
-  src: ["abenitab_key_secondary_update.htm", "abenitab_key_secondary_usage.htm", "abenitab_key_secondary_restrict.htm"],
-  p: [
-    "보조 키는 UNIQUE|NON-UNIQUE SORTED KEY 이름 COMPONENTS ... 또는 UNIQUE HASHED KEY 이름 COMPONENTS ...로 정의해요. 정렬 보조 키마다 보조 인덱스가 하나씩 생겨요.",
-    "쓰는 곳: 키 접근은 WITH [TABLE] KEY 키이름, 인덱스 접근은 USING KEY 키이름, 테이블 식은 itab[ KEY 키이름 ... ]이에요. 보조 키는 이름을 적어야만 쓰이고, 저절로 고르지 않아요.",
-    "갱신: 줄을 넣거나 지우면 UNIQUE 보조 키는 바로 갱신돼요(direct update). NON-UNIQUE 보조 키는 다음에 그 키를 직접 쓸 때 갱신돼요(lazy update). 고유성이 깨지면 잡을 수 있는 예외나 실행 오류가 나요.",
-    "기존 줄의 키 필드를 필드 심볼이나 참조로 바꾸면 보조 키 관리는 다음 사용 때 갱신돼요."
+  lvl: "심화", pre: [],
+  p: ["보조 키는 UNIQUE|NON-UNIQUE SORTED KEY 이름 COMPONENTS ... 또는 UNIQUE HASHED KEY 이름 COMPONENTS ...로 정의해요. 정렬 보조 키마다 보조 인덱스가 하나씩 생겨요.", "쓰는 곳: 키 접근은 WITH [TABLE] KEY 키이름, 인덱스 접근은 USING KEY 키이름, 테이블 식은 itab[ KEY 키이름 ... ]이에요. 보조 키는 이름을 적어야만 쓰이고, 저절로 고르지 않아요.", "갱신: 줄을 넣거나 지우면 UNIQUE 보조 키는 바로 갱신돼요(direct update). NON-UNIQUE 보조 키는 다음에 그 키를 직접 쓸 때 갱신돼요(lazy update). 고유성이 깨지면 잡을 수 있는 예외나 실행 오류가 나요.", "기존 줄의 키 필드를 필드 심볼이나 참조로 바꾸면 보조 키 관리는 다음 사용 때 갱신돼요."],
+  g: [
+    ["선언과 사용", [
+      ["WITH UNIQUE HASHED KEY k COMPONENTS c1", "해시 보조 키 (항상 UNIQUE)", ""],
+      ["WITH UNIQUE SORTED KEY k COMPONENTS c1", "고유 정렬 보조 키", ""],
+      ["WITH NON-UNIQUE SORTED KEY k COMPONENTS c1", "고유하지 않은 정렬 보조 키", ""],
+      ["READ TABLE itab WITH KEY k COMPONENTS c1 = v", "보조 키로 한 줄 읽기", ""],
+      ["LOOP AT itab ... USING KEY k", "보조 키 순서·인덱스로 반복", ""],
+      ["itab[ KEY k c1 = v ]", "테이블 식에서 보조 키 사용", ""]
+    ], ["모양", "의미", "비고"]],
+    ["쓰기 좋은 경우·주의", [
+      ["좋은 경우", "한 번 크게 만들고 거의 바꾸지 않으면서 여러 기준으로 자주 읽는 큰 테이블이에요.", ""],
+      ["해시 보조 키", "컴포넌트를 너무 많이 넣지 않아요. 많으면 정렬 키가 나아요.", ""],
+      ["STANDARD + 보조 키로 DELETE", "보조 키로 지워도 기본 인덱스 항목을 순서대로 찾아야 해서 최적화되지 않아요.", ""],
+      ["작은 테이블", "특정 컴포넌트의 고유성을 보장하려고 쓸 수는 있어요.", ""]
+    ], ["항목", "설명", "비고"]]
   ],
-  g: [["선언과 사용", [
-    ["WITH UNIQUE HASHED KEY k COMPONENTS c1", "해시 보조 키 (항상 UNIQUE)", ""],
-    ["WITH UNIQUE SORTED KEY k COMPONENTS c1", "고유 정렬 보조 키", ""],
-    ["WITH NON-UNIQUE SORTED KEY k COMPONENTS c1", "고유하지 않은 정렬 보조 키", ""],
-    ["READ TABLE itab WITH KEY k COMPONENTS c1 = v", "보조 키로 한 줄 읽기", ""],
-    ["LOOP AT itab ... USING KEY k", "보조 키 순서·인덱스로 반복", ""],
-    ["itab[ KEY k c1 = v ]", "테이블 식에서 보조 키 사용", ""],
-    ["itab[ KEY k INDEX n ]", "정렬 보조 키의 n번째 줄", ""]
-  ], ["모양", "의미", "비고"]],
-  ["쓰기 좋은 경우·주의", [
-    ["좋은 경우", "한 번 크게 만들고 거의 바꾸지 않으면서 여러 기준으로 자주 읽는 큰 테이블이에요.", ""],
-    ["해시 보조 키", "컴포넌트를 너무 많이 넣지 않아요. 많으면 정렬 키가 나아요.", ""],
-    ["STANDARD + 보조 키로 DELETE", "보조 키로 지워도 기본 인덱스 항목을 순서대로 찾아야 해서 최적화되지 않아요.", ""],
-    ["작은 테이블", "특정 컴포넌트의 고유성을 보장하려고 쓸 수는 있어요.", ""]
-  ], ["항목", "설명", "비고"]]],
   n: [
     "보조 키가 있는 테이블은 몇몇 위치에서 못 써요. SUBMIT WITH의 rspar·range_tab, FIND/REPLACE IN TABLE, SPLIT INTO TABLE, 동적 SQL 조각(SELECT 목록, WHERE 등)에는 보조 키 없는 STANDARD 테이블만 돼요. RFC의 TABLES 파라미터에도 보조 키가 없어야 해요.",
-    "보조 키 관리 비용이 있으니, 자주 바뀌는 테이블에는 신중하게 써요."
+    "보조 키 관리 비용이 있으니, 자주 바뀌는 테이블에는 신중하게 써요.",
+    "나머지 옵션과 주의는 [[보조 테이블 키 (secondary key), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenitab_key_secondary_update.htm",
+    "abenitab_key_secondary_usage.htm",
+    "abenitab_key_secondary_restrict.htm"
   ]
 },
 "키 중복 처리 (unique·non-unique)": {
@@ -243,17 +250,20 @@ Object.assign(DETAIL, {
   ]
 },
 "인터널 테이블 메모리 (INITIAL SIZE, 줄 관리 비용)": {
-  src: ["abenitab_key_memory.htm"],
-  p: [
-    "초기 메모리 요구량은 테이블 타입의 속성이지만 기술 속성은 아니라서 호환성에 영향을 주지 않아요.",
-    "첫 블록은 줄을 넣기 전에 잡혀요. 부족하면 두 배씩 늘리는 방식으로 블록을 더 잡다가, 어느 한계를 넘으면 8~16KB 고정 크기 블록으로 받아요.",
-    "CLEAR로 테이블을 비워도 초기 메모리는 돌려주지 않아요. 전부 돌려주려면 FREE를 써요."
+  lvl: "심화", pre: [],
+  p: ["초기 메모리 요구량은 테이블 타입의 속성이지만 기술 속성은 아니라서 호환성에 영향을 주지 않아요.", "첫 블록은 줄을 넣기 전에 잡혀요. 부족하면 두 배씩 늘리는 방식으로 블록을 더 잡다가, 어느 한계를 넘으면 8~16KB 고정 크기 블록으로 받아요.", "CLEAR로 테이블을 비워도 초기 메모리는 돌려주지 않아요. 전부 돌려주려면 FREE를 써요."],
+  g: [
+    ["줄마다 드는 관리 메모리 (평균)", [
+      ["테이블 인덱스", "줄당 약 6바이트. 논리 순서와 물리 순서가 같으면 0이에요.", "STANDARD, SORTED, 정렬 보조 키"],
+      ["해시 관리", "줄당 약 18바이트. DELETE나 SORT를 한 뒤에는 약 30바이트예요.", "HASHED, 해시 보조 키"]
+    ], ["관리 방식", "추가 메모리", "쓰는 곳"]]
   ],
-  g: [["줄마다 드는 관리 메모리 (평균)", [
-    ["테이블 인덱스", "줄당 약 6바이트. 논리 순서와 물리 순서가 같으면 0이에요.", "STANDARD, SORTED, 정렬 보조 키"],
-    ["해시 관리", "줄당 약 18바이트. DELETE나 SORT를 한 뒤에는 약 30바이트예요.", "HASHED, 해시 보조 키"]
-  ], ["관리 방식", "추가 메모리", "쓰는 곳"]]],
-  n: ["INITIAL SIZE는 보통 필요 없어요. 줄이 적은 중첩(테이블 안의 테이블) 테이블에서 메모리를 아낄 때만 의미가 있어요."]
+  n: [
+    "INITIAL SIZE는 보통 필요 없어요. 줄이 적은 중첩(테이블 안의 테이블) 테이블에서 메모리를 아낄 때만 의미가 있어요."
+  ],
+  src: [
+    "abenitab_key_memory.htm"
+  ]
 },
 "deep 데이터 객체 메모리 (공유·최대 크기)": {
   src: ["abenmemory_consumption_1.htm", "abenmemory_consumption_2.htm", "abenmemory_consumption_3.htm", "abenmemory_consumption_4.htm"],

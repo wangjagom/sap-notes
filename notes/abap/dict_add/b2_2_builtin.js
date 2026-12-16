@@ -7,8 +7,8 @@ D.push(
 ["me (자기 참조)","abenme.htm","oo",0,"인스턴스 메서드 안에서 자동으로 쓸 수 있는 지역 참조 변수예요. 지금 메서드를 실행 중인 객체 자신을 가리켜요. 값을 바꿀 수 없는 상수처럼 다뤄요.","METHOD set_carrid.\n  me->mv_carrid = iv_carrid.   \" 속성과 파라미터 이름이 비슷할 때\n  lcl_log=>add( me ).          \" 자기 자신을 넘기기\nENDMETHOD.",""],
 ["내장 함수 문법·숨김","abenbuilt_in_functions_syntax.htm","expr",0,"내장 함수를 부르는 두 가지 모양(이름 없는 인수 하나, 이름 붙은 인수 여러 개)과, 같은 이름의 메서드가 있을 때 함수가 가려지는 규칙이에요.","DATA(lv_len) = strlen( lv_text ).                   \" 이름 없는 인수\nDATA(lv_sub) = substring( val = lv_text off = 2 len = 3 ).  \" 이름 있는 인수",""],
 ["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA gt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\ngt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(gv_s) = CONV string( 42 ).\nDATA(gv_t) = COND #( WHEN lines( gt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
-["피연산자 위치 (읽기·쓰기)","abenoperands_data_objects.htm","asg",0,"문장에서 데이터 객체가 놓이는 자리는 값을 읽는 읽기 위치와 값을 바꾸는 쓰기 위치로 나뉘어요. 읽기 위치에는 리터럴·상수·식도 오지만, 쓰기 위치에는 바꿀 수 있는 데이터 객체만 와요.","DATA lv_text TYPE c LENGTH 10.\n\nlv_text = 'ABAP'.          \" 왼쪽: 쓰기 위치, 오른쪽: 읽기 위치\nlv_text+4(3) = '7.5'.      \" 오프셋/길이도 쓰기 위치에 올 수 있어요\nDATA(lv_up) = to_upper( lv_text ).  \" 함수는 읽기 위치",""],
-["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","ls_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
+["피연산자 위치 (읽기·쓰기)","abenoperands_data_objects.htm","asg",0,"문장에서 데이터 객체가 놓이는 자리는 값을 읽는 읽기 위치와 값을 바꾸는 쓰기 위치로 나뉘어요. 읽기 위치에는 리터럴·상수·식도 오지만, 쓰기 위치에는 바꿀 수 있는 데이터 객체만 와요.","DATA gv_text TYPE c LENGTH 10.\n\ngv_text = 'ABAP'.          \" 왼쪽: 쓰기 위치, 오른쪽: 읽기 위치\ngv_text+4(3) = '7.5'.      \" 오프셋/길이도 쓰기 위치에 올 수 있어요\nDATA(gv_up) = to_upper( gv_text ).  \" 함수는 읽기 위치",""],
+["컴포넌트 선택자 (- -> => ~ ->*)","abenoperands_names.htm","asg",0,"구조체·객체·클래스·인터페이스의 구성 요소를 부를 때 쓰는 기호예요. 구조체는 -, 객체는 ->, 클래스 정적 성분은 =>, 인터페이스 성분은 ~, 데이터 참조의 대상은 ->*로 불러요. 여러 개를 이어서(chaining) 쓸 수 있어요.","gs_flight-carrid = 'LH'.                \" 구조체 컴포넌트\nlo_flight->mv_seats = 10.               \" 인스턴스 속성\nlcl_flight=>gv_count += 1.              \" 정적 속성\nlo_flight->lif_print~print( ).          \" 인터페이스 메서드\nlr_data->* = 5.                         \" 데이터 참조 대상\nlo_plan->get_flight( )->ms_data-carrid = 'AA'.  \" 이어 쓰기",""],
 ["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA gv_date TYPE d VALUE '20261204'.\n\nDATA(gv_year)  = gv_date(4).      \" 2026\nDATA(gv_month) = gv_date+4(2).    \" 12\ngv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
 ["! (이름 이스케이프)","abennames_escaping.htm","asg",0,"이름 앞에 !를 붙이면 그 단어를 ABAP 예약어가 아니라 피연산자 이름으로 읽어요. 예약어와 같은 이름의 파라미터·변수를 구별할 때 써요.","METHODS set\n  IMPORTING !value TYPE i\n            !data  TYPE string.",""],
 ["피연산자 지정 방법 (정적·괄호 동적)","abenoperands_specifying.htm","test",0,"피연산자 이름을 적는 방법은 세 가지예요. 이름을 직접 적는 정적 지정, 괄호 안 데이터 객체의 내용을 이름으로 쓰는 동적 지정 (name), 그리고 문장마다 정한 특별한 동적 지정이에요.","DATA lv_tab TYPE string VALUE `SCARR`.\nDATA lt_rows TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nSELECT * FROM (lv_tab) INTO TABLE @lt_rows.     \" 동적 테이블 이름\nSORT lt_rows BY ('CARRNAME').                   \" 동적 컴포넌트 이름",""],
@@ -144,36 +144,53 @@ Object.assign(DETAIL, {
   ]
 },
 "피연산자 위치 (읽기·쓰기)": {
-  src: ["abenoperands.htm", "abendata_objects_usage_reading.htm", "abendata_objects_usage_writing.htm"],
-  g: [["읽기 위치에 올 수 있는 것", [
-    ["리터럴, 상수, 변수", "이름, 필드 심볼 <fs>, 완전한 타입의 데이터 참조 dref->*", ""],
-    ["텍스트 심볼", "text-idf (idf는 세 글자 ID)", "text-001"],
-    ["오프셋/길이", "글자형·바이트형의 부분", "lv+2(3)"],
-    ["테이블 본문", "itab[] (헤더 줄이 있는 옛 테이블 구별용)", ""],
-    ["함수·식", "내장 함수, 함수형 메서드, 생성자 식, 테이블 식, 계산식", ""]
-  ], ["항목", "설명", "예"]],
-  ["쓰기 위치에 올 수 있는 것", [
-    ["바꿀 수 있는 데이터 객체", "변수, 필드 심볼, dref->* (리터럴, 상수, 텍스트 심볼, 바꿀 수 없는 형식 파라미터는 안 돼요)", ""],
-    ["오프셋/길이", "flat 글자형·바이트형의 부분", "lv+4(2) = '01'."],
-    ["선언식", "DATA( ), FINAL( ), FIELD-SYMBOL( )", ""],
-    ["쓸 수 있는 식", "NEW class( )->attr, CAST type( )->dobj, 테이블 식 itab[ ... ]", "lt[ 1 ]-seatsocc = 0."]
-  ], ["항목", "설명", "예"]]]
+  lvl: "심화", pre: [],
+  g: [
+    ["읽기 위치에 올 수 있는 것", [
+      ["리터럴, 상수, 변수", "이름, 필드 심볼 <fs>, 완전한 타입의 데이터 참조 dref->*", ""],
+      ["텍스트 심볼", "text-idf (idf는 세 글자 ID)", "text-001"],
+      ["오프셋/길이", "글자형·바이트형의 부분", "lv+2(3)"],
+      ["테이블 본문", "itab[] (헤더 줄이 있는 옛 테이블 구별용)", ""],
+      ["함수·식", "내장 함수, 함수형 메서드, 생성자 식, 테이블 식, 계산식", ""]
+    ], ["항목", "설명", "예"]],
+    ["쓰기 위치에 올 수 있는 것", [
+      ["바꿀 수 있는 데이터 객체", "변수, 필드 심볼, dref->* (리터럴, 상수, 텍스트 심볼, 바꿀 수 없는 형식 파라미터는 안 돼요)", ""],
+      ["오프셋/길이", "flat 글자형·바이트형의 부분", "lv+4(2) = '01'."],
+      ["선언식", "DATA( ), FINAL( ), FIELD-SYMBOL( )", ""],
+      ["쓸 수 있는 식", "NEW class( )->attr, CAST type( )->dobj, 테이블 식 itab[ ... ]", "lt[ 1 ]-seatsocc = 0."]
+    ], ["항목", "설명", "예"]]
+  ],
+  src: [
+    "abenoperands.htm",
+    "abendata_objects_usage_reading.htm",
+    "abendata_objects_usage_writing.htm"
+  ]
 },
 "컴포넌트 선택자 (- -> => ~ ->*)": {
-  src: ["abenstructure_component_selector.htm", "abenobject_component_selector.htm", "abenclass_component_selector.htm", "abeninterface_component_selector.htm", "abendereferencing_operator.htm", "abencomponent_chaining_selector.htm"],
-  g: [["선택자", [
-    ["struct-comp", "구조체 컴포넌트. 왼쪽에는 구조체, 구조체를 돌려주는 메서드 호출, 테이블 식이 올 수 있어요.", "ls_f-carrid"],
-    ["ref->comp", "객체(또는 데이터 참조가 가리키는 구조체)의 컴포넌트. 왼쪽은 참조 변수나 참조를 돌려주는 식이에요.", "lo->mv_a, lr_struc->carrid"],
-    ["class=>comp", "클래스의 정적 컴포넌트. 인스턴스가 없어도 돼요. 인터페이스의 타입·상수도 intf=>로 불러요.", "lcl_a=>gv_cnt"],
-    ["intf~comp", "클래스 안에서 구현한 인터페이스 컴포넌트", "lo->lif_a~run( )"],
-    ["dref->*", "데이터 참조가 가리키는 데이터 객체 전체", "lr_i->* = 1."],
-    ["ref->(name)", "동적 컴포넌트 이름 (ASSIGN 등)", "ASSIGN lo->('MV_A') TO <fs>."]
-  ], ["모양", "의미", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["선택자", [
+      ["struct-comp", "구조체 컴포넌트. 왼쪽에는 구조체, 구조체를 돌려주는 메서드 호출, 테이블 식이 올 수 있어요.", "gs_f-carrid"],
+      ["ref->comp", "객체(또는 데이터 참조가 가리키는 구조체)의 컴포넌트. 왼쪽은 참조 변수나 참조를 돌려주는 식이에요.", "lo->mv_a, lr_struc->carrid"],
+      ["class=>comp", "클래스의 정적 컴포넌트. 인스턴스가 없어도 돼요. 인터페이스의 타입·상수도 intf=>로 불러요.", "lcl_a=>gv_cnt"],
+      ["intf~comp", "클래스 안에서 구현한 인터페이스 컴포넌트", "lo->lif_a~run( )"],
+      ["dref->*", "데이터 참조가 가리키는 데이터 객체 전체", "lr_i->* = 1."],
+      ["ref->(name)", "동적 컴포넌트 이름 (ASSIGN 등)", "ASSIGN lo->('MV_A') TO <fs>."]
+    ], ["모양", "의미", "예"]]
+  ],
   n: [
     "이어 쓰기 규칙: - 왼쪽 전체는 구조체여야 하고, -> 왼쪽 전체는 참조 변수여야 하고, =>는 이름 맨 앞에 한 번만 올 수 있어요.",
     "빈 참조에 ->*를 쓰면 잡을 수 없는 실행 오류 DATREF_NOT_ASSIGNED가 나요. ASSIGN에서는 예외가 아니라 sy-subrc로 알려줘요.",
     "제네릭 data 참조의 ->*는 대부분 위치에 쓸 수 있지만, DEFAULT 값, 테이블 컴포넌트, 인덱스 테이블을 기대하는 자리에는 못 써요.",
     "인터페이스 컴포넌트는 가능하면 클래스 참조의 intf~comp보다 인터페이스 참조 변수로 부르는 게 가이드라인이에요."
+  ],
+  src: [
+    "abenstructure_component_selector.htm",
+    "abenobject_component_selector.htm",
+    "abenclass_component_selector.htm",
+    "abeninterface_component_selector.htm",
+    "abendereferencing_operator.htm",
+    "abencomponent_chaining_selector.htm"
   ]
 },
 "오프셋/길이 (dobj+off(len))": {
@@ -195,12 +212,17 @@ Object.assign(DETAIL, {
   ]
 },
 "! (이름 이스케이프)": {
-  g: [["규칙", [
-    ["!name", "name을 피연산자로 읽어요.", "!value"],
-    ["체인 앞", "!는 이어 쓴 이름의 맨 앞에만 붙일 수 있어요. 선택자 뒤 컴포넌트 앞에는 못 붙여요.", "!struc-comp"],
-    ["문장 첫 단어", "키워드로 시작하는 문장의 첫 단어에는 효과가 없어요.", ""]
-  ]]],
-  n: ["메서드 파라미터 선언에서 가장 많이 봐요. 이클립스(ADT)의 자동 생성 코드가 파라미터 앞에 !를 붙여요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["!name", "name을 피연산자로 읽어요.", "!value"],
+      ["체인 앞", "!는 이어 쓴 이름의 맨 앞에만 붙일 수 있어요. 선택자 뒤 컴포넌트 앞에는 못 붙여요.", "!struc-comp"],
+      ["문장 첫 단어", "키워드로 시작하는 문장의 첫 단어에는 효과가 없어요.", ""]
+    ]]
+  ],
+  n: [
+    "메서드 파라미터 선언에서 가장 많이 봐요. 이클립스(ADT)의 자동 생성 코드가 파라미터 앞에 !를 붙여요."
+  ]
 },
 "피연산자 지정 방법 (정적·괄호 동적)": {
   g: [["세 가지 방법", [

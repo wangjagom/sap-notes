@@ -60,10 +60,13 @@ Object.assign(DETAIL, {
   ]
 },
 "CLASS, LOCAL FRIENDS": {
-  g: [["모양", [
-    ["CLASS gcl DEFINITION LOCAL FRIENDS c1 i1 ...", "지역 클래스·인터페이스를 전역 클래스 gcl의 친구로 지정해요. 적어도 하나는 적어야 해요.", ""],
-    ["CLASS c1 DEFINITION DEFERRED.", "친구로 지정할 지역 클래스를 먼저 알려 둬요.", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["CLASS gcl DEFINITION LOCAL FRIENDS c1 i1 ...", "지역 클래스·인터페이스를 전역 클래스 gcl의 친구로 지정해요. 적어도 하나는 적어야 해요.", ""],
+      ["CLASS c1 DEFINITION DEFERRED.", "친구로 지정할 지역 클래스를 먼저 알려 둬요.", ""]
+    ]]
+  ],
   n: [
     "이 문장은 클래스 풀(전역 클래스)의 지역 include(테스트 include, 지역 타입 include)에서만 써요.",
     "지역 클래스가 자기 선언부에서부터 전역 클래스의 모든 성분을 써야 하면, CLASS ... DEFERRED로 먼저 등록하고 이 문장을 앞쪽에 둬요."
@@ -134,11 +137,14 @@ Object.assign(DETAIL, {
   ]
 },
 "METHODS, DEFAULT IGNORE·FAIL": {
-  g: [["동작", [
-    ["DEFAULT IGNORE", "구현이 없으면 빈 메서드처럼 동작해요. 값 전달 출력 파라미터는 초기화돼서 돌아가요.", ""],
-    ["DEFAULT FAIL", "구현이 없으면 CX_SY_DYN_CALL_ILLEGAL_METHOD 예외가 나고, 처리하지 않으면 실행 오류 CALL_METHOD_NOT_IMPLEMENTED예요.", ""],
-    ["쓸 수 있는 메서드", "인터페이스의 인스턴스·정적 메서드와 이벤트 핸들러. 생성자와 테스트 메서드는 안 돼요.", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["동작", [
+      ["DEFAULT IGNORE", "구현이 없으면 빈 메서드처럼 동작해요. 값 전달 출력 파라미터는 초기화돼서 돌아가요.", ""],
+      ["DEFAULT FAIL", "구현이 없으면 CX_SY_DYN_CALL_ILLEGAL_METHOD 예외가 나고, 처리하지 않으면 실행 오류 CALL_METHOD_NOT_IMPLEMENTED예요.", ""],
+      ["쓸 수 있는 메서드", "인터페이스의 인스턴스·정적 메서드와 이벤트 핸들러. 생성자와 테스트 메서드는 안 돼요.", ""]
+    ]]
+  ],
   n: [
     "BAdI 인터페이스 메서드에도 써요. DEFAULT IGNORE는 CALL BADI의 기본 동작과 같아요.",
     "상속 경로에서 구현이 없으면 기본 동작이 적용돼요. 하위 클래스에서 선택 메서드를 REDEFINITION했다면 직접 구현도 하는 게 좋아요."
@@ -201,19 +207,22 @@ Object.assign(DETAIL, {
   ]
 },
 "INTERFACES, 구현 옵션 (ABSTRACT METHODS, DATA VALUES ...)": {
-  src: ["abapinterfaces_ifac.htm"],
-  p: [
-    "구현하면 인터페이스 성분이 클래스의 공개 성분이 되고 intf~comp라는 이름을 가져요. 클래스는 인터페이스 메서드를 모두 구현해야 해요. 다만 DEFAULT 선택 메서드, ABSTRACT METHODS로 지정한 메서드, 테스트 클래스의 PARTIALLY IMPLEMENTED는 예외예요.",
-    "합성 인터페이스(다른 인터페이스를 INTERFACES로 포함한 인터페이스)를 구현하면, 포함된 인터페이스도 모두 같은 높이에서 구현돼요. 성분은 자기를 선언한 인터페이스 이름으로 불러요(intf1~intf2~comp처럼 겹쳐 쓰지 않아요).",
-    "인터페이스 안에서 INTERFACES를 쓰면 합성 인터페이스가 돼요. 이때는 추가 옵션을 쓸 수 없어요."
+  lvl: "심화", pre: [],
+  p: ["구현하면 인터페이스 성분이 클래스의 공개 성분이 되고 intf~comp라는 이름을 가져요. 클래스는 인터페이스 메서드를 모두 구현해야 해요. 다만 DEFAULT 선택 메서드, ABSTRACT METHODS로 지정한 메서드, 테스트 클래스의 PARTIALLY IMPLEMENTED는 예외예요.", "합성 인터페이스(다른 인터페이스를 INTERFACES로 포함한 인터페이스)를 구현하면, 포함된 인터페이스도 모두 같은 높이에서 구현돼요. 성분은 자기를 선언한 인터페이스 이름으로 불러요(intf1~intf2~comp처럼 겹쳐 쓰지 않아요).", "인터페이스 안에서 INTERFACES를 쓰면 합성 인터페이스가 돼요. 이때는 추가 옵션을 쓸 수 없어요."],
+  g: [
+    ["추가 문법", [
+      ["ABSTRACT METHODS m1 m2", "지정한 인터페이스 메서드를 추상으로 만들어요. 클래스가 ABSTRACT여야 해요.", ""],
+      ["FINAL METHODS m1 m2", "지정한 메서드를 최종으로 만들어요.", ""],
+      ["ALL METHODS ABSTRACT|FINAL", "모든 인터페이스 메서드를 추상 또는 최종으로 만들어요.", ""],
+      ["DATA VALUES a1 = v1", "인터페이스 속성의 처음 값을 정해요. 상수는 안 돼요.", ""],
+      ["PARTIALLY IMPLEMENTED", "테스트 클래스(FOR TESTING)에서만. 구현하지 않은 메서드를 부르면 예외가 나요.", "테스트 더블"]
+    ]]
   ],
-  g: [["추가 문법", [
-    ["ABSTRACT METHODS m1 m2", "지정한 인터페이스 메서드를 추상으로 만들어요. 클래스가 ABSTRACT여야 해요.", ""],
-    ["FINAL METHODS m1 m2", "지정한 메서드를 최종으로 만들어요.", ""],
-    ["ALL METHODS ABSTRACT|FINAL", "모든 인터페이스 메서드를 추상 또는 최종으로 만들어요.", ""],
-    ["DATA VALUES a1 = v1", "인터페이스 속성의 처음 값을 정해요. 상수는 안 돼요.", ""],
-    ["PARTIALLY IMPLEMENTED", "테스트 클래스(FOR TESTING)에서만. 구현하지 않은 메서드를 부르면 예외가 나요.", "테스트 더블"]
-  ]]],
-  n: ["상위 클래스가 이미 구현한 인터페이스는 다시 구현할 수 없어요."]
+  n: [
+    "상위 클래스가 이미 구현한 인터페이스는 다시 구현할 수 없어요."
+  ],
+  src: [
+    "abapinterfaces_ifac.htm"
+  ]
 }
 });
