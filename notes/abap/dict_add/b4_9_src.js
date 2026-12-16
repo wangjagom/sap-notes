@@ -69,7 +69,6 @@ N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_
 
 
 
-N("SET UPDATE TASK LOCAL", "sy-subrc: 0 켜짐, 1 이미 일반 업데이트 모듈을 등록해서 못 켬. VB2(낮은 우선순위) 모듈에는 효과가 없어요.", "로컬 업데이트는 별도 업데이트 세션이 아니라 지금 ABAP 세션의 새 내부 세션에서 돌아요.");
 
 
 })();

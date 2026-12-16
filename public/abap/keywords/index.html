@@ -4307,7 +4307,19 @@ Object.assign(DETAIL, {
     "MEDIAN, STDDEV, VAR, CORR, STRING_AGG, AVG AS, ALLOW_PRECISION_LOSS 같은 나머지 함수는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)]]를 봐요."
   ]
 },
-"SET UPDATE TASK LOCAL": { g: [["옵션", [["SET UPDATE TASK LOCAL.", "이후 IN UPDATE TASK 함수를 COMMIT WORK 때 같은 작업 안에서 바로 실행해요.", ""]]]], n: ["SAP LUW마다 다시 써야 해요."] },
+"SET UPDATE TASK LOCAL": {
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["SET UPDATE TASK LOCAL.", "이후 IN UPDATE TASK 함수를 COMMIT WORK 때 같은 작업 안에서 바로 실행해요.", ""]
+    ]]
+  ],
+  n: [
+    "SAP LUW마다 다시 써야 해요.",
+    "sy-subrc: 0 켜짐, 1 이미 일반 업데이트 모듈을 등록해서 못 켬. VB2(낮은 우선순위) 모듈에는 효과가 없어요.",
+    "로컬 업데이트는 별도 업데이트 세션이 아니라 지금 ABAP 세션의 새 내부 세션에서 돌아요."
+  ]
+},
 "WITH (공통 테이블 식)": {
   lvl: "기본", pre: [],
   g: [
@@ -16036,6 +16048,113 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 15: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["ABAP SQL 엄격 모드 (Strict Mode), 세부","abenabap_sql_strict_modes.htm","sql",0,"ABAP SQL 엄격 모드 (Strict Mode)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["ABAP SQL: 작업 영역 규칙, 세부","abenabap_sql_wa.htm","sql",0,"ABAP SQL: 작업 영역 규칙의 나머지 옵션과 주의를 모아 둬요.","",""],
+["CL_ABAP_DBFEATURES, 세부","abencl_abap_dbfeatures.htm","sql",0,"CL_ABAP_DBFEATURES의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...), 세부","abensql_string_func.htm","sql",0,"SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...), 세부","abensql_date_time_conversions.htm","sql",0,"SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...), 세부","abensql_agg_func.htm","sql",0,"SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["UNION, INTERSECT, EXCEPT, 세부","abapunion.htm","sql",0,"UNION, INTERSECT, EXCEPT의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SQL 계층 (CDS 계층, HIERARCHY 생성기), 세부","abenselect_hierarchy.htm","sql",0,"SQL 계층 (CDS 계층, HIERARCHY 생성기)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["SELECT, 대입 규칙 (결과 → ABAP 타입), 세부","abenselect_into_conversion.htm","sql",0,"SELECT, 대입 규칙 (결과 → ABAP 타입)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"ABAP SQL 엄격 모드 (Strict Mode), 세부": {
+  lvl: "심화", pre: ["ABAP SQL 엄격 모드 (Strict Mode)"],
+  g: [
+    ["릴리스별 엄격 모드를 켜는 기능 (대표) (이어서)", [
+      ["7.54", "윈도 식, STRING_AGG, INDICATORS, NEW, USING CLIENTS, UUID, LEAD·LAG, 집계 식을 SQL 식 피연산자로", ""],
+      ["7.55", "ALLOW_PRECISION_LOSS, NULLS FIRST/LAST, MEDIAN·STDDEV 등, TO_CLOB·TO_BLOB, 타입 리터럴, 정규식 함수, UPDATE FROM의 set indicators", ""],
+      ["7.56", "INITCAP, EXTRACT_YEAR 등 새 날짜 함수, 새 CAST, INTERSECT·EXCEPT, UNIT_CONVERSION, sql_null", ""],
+      ["7.57", "새 조건 없음 (7.56 규칙 그대로)", ""],
+      ["7.58", "조건 오른쪽 SQL 식, 낱말로 쓴 카디널리티, 조인 카디널리티, PRIVILEGED ACCESS", ""]
+    ], ["릴리스", "이 기능을 쓰면 엄격 모드", "더해지는 규칙"]]
+  ]
+},
+"ABAP SQL: 작업 영역 규칙, 세부": {
+  lvl: "심화", pre: ["ABAP SQL: 작업 영역 규칙"],
+  g: [
+    ["일반 작업 영역 규칙 (이어서)", [
+      ["쓰기 값 범위", "숫자 범위, 문자열 최대 길이(dbmaxlen로 확인), 올바른 DATN·TIMN·UTCLONG 값이어야 해요", ""]
+    ]]
+  ]
+},
+"CL_ABAP_DBFEATURES, 세부": {
+  lvl: "심화", pre: ["CL_ABAP_DBFEATURES"],
+  g: [
+    ["ABAP SQL 기능 상수 (대표) (이어서)", [
+      ["ITABS_IN_FROM_CLAUSE", "FROM @itab을 DB에서 처리", ""],
+      ["LIMIT_IN_SUBSELECT_OR_CTE", "서브쿼리의 ORDER BY, UP TO, OFFSET", ""],
+      ["MODIFY_FROM_SELECT", "MODIFY의 서브쿼리 원본", ""],
+      ["ORDER_BY_NULLS_FIRST_LAST", "ORDER BY ... NULLS FIRST/LAST", ""],
+      ["WINDOWING", "윈도 식(OVER)", ""]
+    ], ["상수", "기능", "예"]]
+  ]
+},
+"SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...), 세부": {
+  lvl: "심화", pre: ["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)"],
+  g: [
+    ["정규식 (PCRE, 7.55~)", [
+      ["LIKE_REGEXPR( pcre = p, value = s )", "맞으면 1, 아니면 0", ""],
+      ["OCCURRENCES_REGEXPR( pcre = p, value = s )", "맞는 횟수", ""],
+      ["LOCATE_REGEXPR, LOCATE_REGEXPR_AFTER", "맞는 부분의 시작·끝 다음 위치", ""],
+      ["REPLACE_REGEXPR( pcre = p, value = s, with = w )", "맞는 부분 바꾸기 (start 파라미터는 7.56)", ""],
+      ["SUBSTRING_REGEXPR( pcre = p, value = s )", "맞는 부분 꺼내기 (7.56)", ""]
+    ]]
+  ]
+},
+"SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...), 세부": {
+  lvl: "심화", pre: ["SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)"],
+  g: [
+    ["함수 (이어서)", [
+      ["TIMS_TO_TIMN / TIMS_FROM_TIMN", "TIMS ↔ TIMN", ""]
+    ]]
+  ]
+},
+"SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...), 세부": {
+  lvl: "심화", pre: ["SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)"],
+  g: [
+    ["함수 (이어서)", [
+      ["STRING_AGG( e[, sep] [ORDER BY ...] )", "글자를 구분자로 이어요 (7.54)", "STRING_AGG( connid, ',' )"],
+      ["PRODUCT( col )", "곱. 집계 식으로는 못 쓰고 다른 곳(CDS 등)용", ""],
+      ["GROUPING( col )", "GROUPING SETS에서 그 컬럼이 묶음에 안 들어갔으면 1", ""],
+      ["ALLOW_PRECISION_LOSS( SUM( ... ) )", "정확도를 조금 버리고 빠르게 (지금은 SUM만, 7.55)", ""]
+    ], ["함수", "뜻", "예"]]
+  ]
+},
+"UNION, INTERSECT, EXCEPT, 세부": {
+  lvl: "심화", pre: ["UNION, INTERSECT, EXCEPT"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "OPEN CURSOR, WITH의 CTE 정의, 서브쿼리, INSERT ... FROM ( SELECT ... )에서도 쓸 수 있어요.", ""],
+      ["주의 2", "ABAP SQL Engine이 처리하지 못해서 버퍼를 건너뛰어요. 묶을 수 있는 SELECT 개수는 DB마다 한계가 있어요.", ""]
+    ]]
+  ]
+},
+"SQL 계층 (CDS 계층, HIERARCHY 생성기), 세부": {
+  lvl: "심화", pre: ["SQL 계층 (CDS 계층, HIERARCHY 생성기)"],
+  g: [
+    ["HIERARCHY 생성기 옵션 (이어서)", [
+      ["MULTIPLE PARENTS NOT ALLOWED | LEAVES ONLY | ALLOWED", "부모가 여럿인 노드 처리", ""],
+      ["ORPHANS IGNORE | ERROR | ROOT", "부모가 없는 노드(고아) 처리", ""],
+      ["CYCLES ERROR | BREAKUP", "순환 처리", ""],
+      ["LOAD BULK | INCREMENTAL", "계층 만드는 방식", ""],
+      ["GENERATE SPANTREE", "노드마다 경로 하나만 남긴 신장 트리", ""]
+    ]]
+  ]
+},
+"SELECT, 대입 규칙 (결과 → ABAP 타입), 세부": {
+  lvl: "심화", pre: ["SELECT, 대입 규칙 (결과 → ABAP 타입)"],
+  g: [
+    ["넣을 수 있는 타입 (이어서)", [
+      ["DATS, DATN / TIMS, TIMN / UTCLONG", "d / t / utclong", ""]
+    ], ["결과 컬럼 타입", "ABAP 타입", "비고"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -16606,21 +16725,21 @@ Object.assign(DETAIL, {
 D.push(
 ["ABAP-Managed Database Objects","abenabap_managed_db_objects.htm","sql",0,"ABAP 쪽 도구(ABAP Dictionary, ABAP CDS, AMDP)로 만들고 관리하는 DB 객체예요. Transparent Table, DDIC View, CDS 엔티티, AMDP 프로시저가 여기에 들어가요. ABAP SQL, AMDP, Native SQL 세 가지로 접근할 수 있는데 ABAP SQL이 기본이에요.","\" 기본: ABAP SQL로 접근해요\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(gt_carr).\n\n\" AMDP 프로시저는 메서드 호출로 불러요\nlcl_amdp=>get_flights( EXPORTING iv_carrid = 'LH'\n                       IMPORTING et_flight = DATA(gt_flight) ).",""],
 ["ABAP SQL 개요","abenabap_sql.htm","sql",0,"ABAP 문장으로 쓰는 SQL이에요. DB 종류에 맞는 SQL로 바꿔 보내고, 클라이언트 조건이나 CDS 접근 제어 같은 ABAP 전용 부분을 끼워 넣어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\n\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE carrid = @gv_carrid\n  INTO TABLE @DATA(gt_flight).\n\nUPDATE zflight_copy SET seatsocc = seatsocc + 1   \" zflight_copy는 예시 Z 테이블이에요\n  WHERE carrid = @gv_carrid AND connid = @gv_connid.",""],
-["ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)","abenabap_sql_client_handling.htm","sql",0,"ABAP SQL은 클라이언트 컬럼(MANDT)을 알아서 처리해요(implicit client handling). 읽을 때는 지금 클라이언트 조건을 몰래 붙이고, 쓸 때는 클라이언트 값을 지금 클라이언트로 채워요. 다른 클라이언트를 다뤄야 할 때만 USING CLIENT / USING [ALL] CLIENTS [IN]으로 바꿔요.","\" 클라이언트 100의 데이터 읽기\nSELECT carrid, carrname\n  FROM scarr USING CLIENT '100'\n  INTO TABLE @DATA(lt_carr).\n\n\" 범위 테이블에 든 클라이언트 모두\nSELECT carrid FROM scarr\n  USING CLIENTS IN @lr_client\n  INTO TABLE @DATA(lt_any).",""],
+["ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)","abenabap_sql_client_handling.htm","sql",0,"ABAP SQL은 클라이언트 컬럼(MANDT)을 알아서 처리해요(implicit client handling). 읽을 때는 지금 클라이언트 조건을 몰래 붙이고, 쓸 때는 클라이언트 값을 지금 클라이언트로 채워요. 다른 클라이언트를 다뤄야 할 때만 USING CLIENT / USING [ALL] CLIENTS [IN]으로 바꿔요.","\" 클라이언트 100의 데이터 읽기\nSELECT carrid, carrname\n  FROM scarr USING CLIENT '100'\n  INTO TABLE @DATA(gt_carr).\n\n\" 범위 테이블에 든 클라이언트 모두\nSELECT carrid FROM scarr\n  USING CLIENTS IN @lr_client\n  INTO TABLE @DATA(gt_any).",""],
 ["ABAP SQL: NULL 값","abenabap_sql_null_values.htm","sql",0,"NULL은 DB가 '값이 정해지지 않음'을 나타내는 특별한 값이에요. ABAP 변수에는 NULL이 없어서, 결과를 변수에 넣을 때 타입의 초깃값으로 바뀌어요. 외부 조인, 집계 함수, SQL 식에서 생길 수 있어요.","SELECT c~carrid, p~connid\n  FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  WHERE p~connid IS NULL          \" 노선이 없는 항공사\n  INTO TABLE @DATA(gt_no_conn).\n\nSELECT carrid, coalesce( currcode, 'EUR' ) AS curr\n  FROM scarr INTO TABLE @DATA(gt_curr).",""],
-["ABAP SQL Engine","abenabap_sql_engine.htm","sql",0,"DB가 아니라 애플리케이션 서버 메모리에서 SQL을 처리하는 부분이에요. 테이블 버퍼에 있는 데이터와 SELECT ... FROM @itab로 읽는 인터널 테이블을 처리해요. 지원하지 않는 문법을 쓰면 버퍼를 건너뛰거나 인터널 테이블을 DB로 보내요.","\" 인터널 테이블을 SQL로 읽기 (ABAP SQL Engine이 처리)\nSELECT carrid, connid, upper( cityfrom ) AS city\n  FROM @lt_spfli AS s\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_lh).",""],
-["테이블 버퍼링 (Table Buffering)","abensap_puffering.htm","sql",0,"자주 읽고 거의 안 바뀌는 테이블을 애플리케이션 서버의 공유 메모리(테이블 버퍼)에 담아 두는 기능이에요. ABAP SQL로 읽을 때 버퍼에 있으면 DB에 가지 않아서 50~500배 빨라질 수 있어요. 버퍼링 여부와 종류는 테이블(또는 View)의 기술 설정에서 정해요.","\" scarr처럼 버퍼링된 테이블: 키 전체를 = 로 주면 버퍼에서 읽어요\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = @lv_carrid\n  INTO @DATA(lv_name).",""],
-["SELECT, BYPASSING BUFFER","abapselect_bypassing_buffer.htm","sql",0,"버퍼링된 테이블이라도 버퍼를 보지 않고 DB에서 바로 읽어요. 방금 바뀐 최신 값을 꼭 봐야 할 때 써요.","SELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr)\n  BYPASSING BUFFER.",""],
-["SELECT, PRIVILEGED ACCESS","abapselect_privileged_access.htm","sql",0,"이 SELECT에서 읽는 모든 CDS 엔티티의 CDS 접근 제어(CDS role 조건)를 끄는 옵션이에요. 다른 ABAP 옵션보다 앞에 써요. 7.58에서 새로 생겨서 쓰면 엄격 모드로 검사해요.","SELECT FROM demo_cds_view\n  FIELDS *\n  INTO TABLE @DATA(lt_all)\n  PRIVILEGED ACCESS.",""],
-["ABAP SQL: CONNECTION (DB 연결 지정)","abapselect_connection.htm","sql",0,"ABAP SQL 문장을 표준 연결 대신 다른 DB 연결(보조 연결이나 서비스 연결)에서 실행해요. SELECT, OPEN CURSOR와 INSERT, UPDATE, MODIFY, DELETE에 쓸 수 있어요.","\" DBCON에 등록된 보조 연결\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr)\n  CONNECTION ('ZSEC_DB').\n\n\" 표준 DB에 대한 서비스 연결 (별도 DB LUW)\nINSERT zlog FROM @ls_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').",""],
-["ABAP SQL 엄격 모드 (Strict Mode)","abenabap_sql_strict_modes.htm","sql",0,"새 릴리스의 ABAP SQL 기능을 하나라도 쓰면 그 문장 전체를 더 엄격하게 검사하는 규칙이에요. 예를 들어 @ 호스트 변수를 쓰면 7.40 SP05 엄격 모드가 되어, 모든 호스트 변수에 @를 붙이고 목록을 쉼표로 나눠야 해요. 경고였던 것이 오류가 돼요.","\" @를 하나라도 쓰면 엄격 모드: 모든 변수에 @, 쉼표 목록\nSELECT carrid, connid          \" 쉼표 필수\n  FROM spfli\n  WHERE carrid = @lv_carrid    \" @ 필수\n  INTO TABLE @DATA(lt_conn).   \" INTO는 맨 끝 (7.40 SP08)",""],
-["ABAP SQL: 작업 영역 규칙","abenabap_sql_wa.htm","sql",0,"SELECT·FETCH(CORRESPONDING FIELDS 없이)와 INSERT·UPDATE·MODIFY·DELETE에 쓰는 작업 영역(wa)과 인터널 테이블 줄 타입이 지켜야 할 규칙이에요. 깊은(deep) 타입이 아니어야 하고, DB 구조보다 짧으면 안 되며, 조각(fragment) 모양이 맞아야 해요.","\" DB 테이블과 같은 타입으로 선언하면 규칙을 항상 지켜요\nDATA ls_carr TYPE scarr.\nls_carr = VALUE #( carrid = 'ZZ' carrname = 'Demo Air' currcode = 'EUR' ).\nINSERT scarr FROM @ls_carr.",""],
+["ABAP SQL Engine","abenabap_sql_engine.htm","sql",0,"DB가 아니라 애플리케이션 서버 메모리에서 SQL을 처리하는 부분이에요. 테이블 버퍼에 있는 데이터와 SELECT ... FROM @itab로 읽는 인터널 테이블을 처리해요. 지원하지 않는 문법을 쓰면 버퍼를 건너뛰거나 인터널 테이블을 DB로 보내요.","\" 인터널 테이블을 SQL로 읽기 (ABAP SQL Engine이 처리)\nSELECT carrid, connid, upper( cityfrom ) AS city\n  FROM @gt_spfli AS s\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(gt_lh).",""],
+["테이블 버퍼링 (Table Buffering)","abensap_puffering.htm","sql",0,"자주 읽고 거의 안 바뀌는 테이블을 애플리케이션 서버의 공유 메모리(테이블 버퍼)에 담아 두는 기능이에요. ABAP SQL로 읽을 때 버퍼에 있으면 DB에 가지 않아서 50~500배 빨라질 수 있어요. 버퍼링 여부와 종류는 테이블(또는 View)의 기술 설정에서 정해요.","\" scarr처럼 버퍼링된 테이블: 키 전체를 = 로 주면 버퍼에서 읽어요\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = @gv_carrid\n  INTO @DATA(gv_name).",""],
+["SELECT, BYPASSING BUFFER","abapselect_bypassing_buffer.htm","sql",0,"버퍼링된 테이블이라도 버퍼를 보지 않고 DB에서 바로 읽어요. 방금 바뀐 최신 값을 꼭 봐야 할 때 써요.","SELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(gt_carr)\n  BYPASSING BUFFER.",""],
+["SELECT, PRIVILEGED ACCESS","abapselect_privileged_access.htm","sql",0,"이 SELECT에서 읽는 모든 CDS 엔티티의 CDS 접근 제어(CDS role 조건)를 끄는 옵션이에요. 다른 ABAP 옵션보다 앞에 써요. 7.58에서 새로 생겨서 쓰면 엄격 모드로 검사해요.","SELECT FROM demo_cds_view\n  FIELDS *\n  INTO TABLE @DATA(gt_all)\n  PRIVILEGED ACCESS.",""],
+["ABAP SQL: CONNECTION (DB 연결 지정)","abapselect_connection.htm","sql",0,"ABAP SQL 문장을 표준 연결 대신 다른 DB 연결(보조 연결이나 서비스 연결)에서 실행해요. SELECT, OPEN CURSOR와 INSERT, UPDATE, MODIFY, DELETE에 쓸 수 있어요.","\" DBCON에 등록된 보조 연결\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(gt_carr)\n  CONNECTION ('ZSEC_DB').\n\n\" 표준 DB에 대한 서비스 연결 (별도 DB LUW)\nINSERT zlog FROM @gs_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').",""],
+["ABAP SQL 엄격 모드 (Strict Mode)","abenabap_sql_strict_modes.htm","sql",0,"새 릴리스의 ABAP SQL 기능을 하나라도 쓰면 그 문장 전체를 더 엄격하게 검사하는 규칙이에요. 예를 들어 @ 호스트 변수를 쓰면 7.40 SP05 엄격 모드가 되어, 모든 호스트 변수에 @를 붙이고 목록을 쉼표로 나눠야 해요. 경고였던 것이 오류가 돼요.","\" @를 하나라도 쓰면 엄격 모드: 모든 변수에 @, 쉼표 목록\nSELECT carrid, connid          \" 쉼표 필수\n  FROM spfli\n  WHERE carrid = @gv_carrid    \" @ 필수\n  INTO TABLE @DATA(gt_conn).   \" INTO는 맨 끝 (7.40 SP08)",""],
+["ABAP SQL: 작업 영역 규칙","abenabap_sql_wa.htm","sql",0,"SELECT·FETCH(CORRESPONDING FIELDS 없이)와 INSERT·UPDATE·MODIFY·DELETE에 쓰는 작업 영역(wa)과 인터널 테이블 줄 타입이 지켜야 할 규칙이에요. 깊은(deep) 타입이 아니어야 하고, DB 구조보다 짧으면 안 되며, 조각(fragment) 모양이 맞아야 해요.","\" DB 테이블과 같은 타입으로 선언하면 규칙을 항상 지켜요\nDATA gs_carr TYPE scarr.\ngs_carr = VALUE #( carrid = 'ZZ' carrname = 'Demo Air' currcode = 'EUR' ).\nINSERT scarr FROM @gs_carr.",""],
 ["ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)","abenabap_sql_exceptions.htm","sql",0,"ABAP SQL 문장에서 날 수 있는 예외 클래스예요. DB 오류는 CX_SY_OPEN_SQL_DB, 동적 SQL 문법·의미 오류는 CX_SY_DYNAMIC_OSQL_ERROR의 하위 클래스, DB가 지원하지 않는 기능은 CX_SY_SQL_UNSUPPORTED_FEATURE로 잡아요.","TRY.\n    INSERT scarr FROM @gs_carr.\n  CATCH cx_sy_open_sql_db INTO DATA(gx_db).\n    MESSAGE gx_db->get_text( ) TYPE 'I'.\nENDTRY.\n\nTRY.\n    SELECT (gv_fields) FROM (gv_table)\n      INTO TABLE @gt_any.\n  CATCH cx_sy_dynamic_osql_error INTO DATA(gx_dyn).\nENDTRY.",""],
-["%_HINTS (DB 힌트)","abenabap_sql_db_hints.htm","sql",0,"DB 옵티마이저에 넘기는 힌트를 ABAP SQL 문장 끝에 붙여요. 힌트 앞에 어떤 DB용인지(HDB, ORACLE, MSSQLNT ...)를 써요. 테이블 버퍼에서 읽으면 힌트는 무시돼요.","SELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = @lv_city\n  INTO TABLE @DATA(lt_conn)\n  %_HINTS HDB 'NO_CS_JOIN'.",""],
-["SELECT, EXTENDED RESULT","abapselect_extended_result.htm","sql",0,"INTO 절에 CL_OSQL_EXTENDED_RESULT 객체를 주면 쿼리의 추가 정보(확장 결과)를 받아요. 지금은 SAP HANA Cached View의 캐시에서 읽었는지 확인하는 데 써요.","DATA(lo_ext) = NEW cl_osql_extended_result( iv_cached_view = abap_true ).\n\nSELECT carrid, COUNT( * ) AS cnt\n  FROM sflight\n  GROUP BY carrid\n  INTO TABLE @DATA(lt_cnt)\n  EXTENDED RESULT @lo_ext.",""],
+["%_HINTS (DB 힌트)","abenabap_sql_db_hints.htm","sql",0,"DB 옵티마이저에 넘기는 힌트를 ABAP SQL 문장 끝에 붙여요. 힌트 앞에 어떤 DB용인지(HDB, ORACLE, MSSQLNT ...)를 써요. 테이블 버퍼에서 읽으면 힌트는 무시돼요.","SELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = @gv_city\n  INTO TABLE @DATA(gt_conn)\n  %_HINTS HDB 'NO_CS_JOIN'.",""],
+["SELECT, EXTENDED RESULT","abapselect_extended_result.htm","sql",0,"INTO 절에 CL_OSQL_EXTENDED_RESULT 객체를 주면 쿼리의 추가 정보(확장 결과)를 받아요. 지금은 SAP HANA Cached View의 캐시에서 읽었는지 확인하는 데 써요.","DATA(lo_ext) = NEW cl_osql_extended_result( iv_cached_view = abap_true ).\n\nSELECT carrid, COUNT( * ) AS cnt\n  FROM sflight\n  GROUP BY carrid\n  INTO TABLE @DATA(gt_cnt)\n  EXTENDED RESULT @lo_ext.",""],
 ["CL_OSQL_REPLACE","abencl_osql_replace.htm","sql",0,"ABAP Unit 테스트 중에 ABAP SQL이 읽고 쓰는 테이블을 다른 테이블(테스트용 복사본)로 바꿔 주는 시스템 클래스예요. 테스트 클래스 안에서만 쓸 수 있어요.","\" 테스트 클래스 안에서\ncl_osql_replace=>activate_replacement(\n  replacement_table = VALUE #( ( source = 'SCARR' target = 'ZSCARR_TEST' ) ) ).\n\n\" 이제 SELECT ... FROM scarr 는 zscarr_test를 읽어요\n\ncl_osql_replace=>activate_replacement( ).   \" 빈 표 = 바꾸기 끝",""],
-["CL_ABAP_DBFEATURES","abencl_abap_dbfeatures.htm","sql",0,"지금 DB(또는 지정한 DB 연결)가 어떤 기능을 지원하는지 USE_FEATURES 메서드로 물어보는 시스템 클래스예요. 그룹핑 셋, 윈도 식, 계층, INDICATORS처럼 DB마다 다른 기능을 쓰기 전에 확인해요.","IF cl_abap_dbfeatures=>use_features(\n     requested_features = VALUE #( ( cl_abap_dbfeatures=>grouping_sets ) ) ).\n  SELECT carrid, connid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY GROUPING SETS ( ( carrid ), ( carrid, connid ) )\n    INTO TABLE @DATA(lt_sum).\nENDIF.",""],
-["ABAP SQL 성능 규칙","abenabap_sql_perfo.htm","sql",0,"DB 읽기를 빠르게 하는 기본 원칙이에요. 읽는 줄 수와 컬럼을 줄이고, 읽는 횟수를 줄이고(묶음 처리, LOOP 안 SELECT 금지), 버퍼를 쓰고, 인덱스를 타게 써요.","\" 나쁜 예: LOOP 안에서 SELECT\n\" 좋은 예: JOIN 한 번으로\nSELECT f~carrid, f~connid, f~fldate, c~carrname\n  FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  WHERE f~fldate >= @sy-datum\n  INTO TABLE @DATA(lt_list).",""]
+["CL_ABAP_DBFEATURES","abencl_abap_dbfeatures.htm","sql",0,"지금 DB(또는 지정한 DB 연결)가 어떤 기능을 지원하는지 USE_FEATURES 메서드로 물어보는 시스템 클래스예요. 그룹핑 셋, 윈도 식, 계층, INDICATORS처럼 DB마다 다른 기능을 쓰기 전에 확인해요.","IF cl_abap_dbfeatures=>use_features(\n     requested_features = VALUE #( ( cl_abap_dbfeatures=>grouping_sets ) ) ).\n  SELECT carrid, connid, SUM( seatsocc ) AS occ\n    FROM sflight\n    GROUP BY GROUPING SETS ( ( carrid ), ( carrid, connid ) )\n    INTO TABLE @DATA(gt_sum).\nENDIF.",""],
+["ABAP SQL 성능 규칙","abenabap_sql_perfo.htm","sql",0,"DB 읽기를 빠르게 하는 기본 원칙이에요. 읽는 줄 수와 컬럼을 줄이고, 읽는 횟수를 줄이고(묶음 처리, LOOP 안 SELECT 금지), 버퍼를 쓰고, 인덱스를 타게 써요.","\" 나쁜 예: LOOP 안에서 SELECT\n\" 좋은 예: JOIN 한 번으로\nSELECT f~carrid, f~connid, f~fldate, c~carrname\n  FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  WHERE f~fldate >= @sy-datum\n  INTO TABLE @DATA(gt_list).",""]
 );
 
 Object.assign(DETAIL, {
@@ -16674,13 +16793,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)": {
-  src: ["abapselect_client.htm", "abapiumd_client.htm"],
-  p: [
-    "ABAP 사용자는 로그온한 클라이언트의 데이터만 봐야 해요. 그래서 ABAP SQL은 클라이언트 종속 테이블에 접근할 때 클라이언트 컬럼을 특별하게 다뤄요. ① SELECT, UPDATE SET, DELETE FROM의 WHERE에 클라이언트 컬럼을 쓸 수 없고, 대신 '클라이언트 = sy-mandt' 조건이 몰래 붙어요. ② 클라이언트 종속 테이블끼리 조인하면 클라이언트 컬럼끼리 같다는 ON 조건이 붙어요. ③ wa, itab, 서브쿼리로 쓰는 INSERT·UPDATE·MODIFY·DELETE는 원본의 클라이언트 값을 무시하고 지금 클라이언트 값을 넣어요.",
-    "USING CLIENT clnt는 '그 클라이언트로 로그온한 것처럼' 바꿔요. USING CLIENTS IN @range_tab / CLIENTS IN T000 / ALL CLIENTS는 여러 클라이언트를 한꺼번에 다뤄요(조건이 '같다'에서 범위로 바뀌어요). 어느 경우든 조인의 클라이언트 ON 조건은 그대로 남아요.",
-    "SELECT에서 USING은 FROM 절의 데이터 소스 바로 뒤(조인이면 마지막 ON 뒤)에 한 번만 써요. 조인 전체와 WHERE의 서브쿼리에 같이 적용돼요. WITH의 서브쿼리나 UNION 등으로 묶인 쿼리에서는 따로 바꿀 수 있어요.",
-    "쓰기 문장에서는 두 경우를 나눠요. FROM 뒤에 원본(wa, itab, 서브쿼리)을 줄 때는 USING CLIENT 또는 CLIENT SPECIFIED(원본의 클라이언트 값을 그대로 씀)를, UPDATE SET·DELETE FROM처럼 WHERE를 쓰는 형태에서는 USING CLIENT 또는 USING [ALL] CLIENTS [IN]을 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP 사용자는 로그온한 클라이언트의 데이터만 봐야 해요. 그래서 ABAP SQL은 클라이언트 종속 테이블에 접근할 때 클라이언트 컬럼을 특별하게 다뤄요. ① SELECT, UPDATE SET, DELETE FROM의 WHERE에 클라이언트 컬럼을 쓸 수 없고, 대신 '클라이언트 = sy-mandt' 조건이 몰래 붙어요. ② 클라이언트 종속 테이블끼리 조인하면 클라이언트 컬럼끼리 같다는 ON 조건이 붙어요. ③ wa, itab, 서브쿼리로 쓰는 INSERT·UPDATE·MODIFY·DELETE는 원본의 클라이언트 값을 무시하고 지금 클라이언트 값을 넣어요.", "USING CLIENT clnt는 '그 클라이언트로 로그온한 것처럼' 바꿔요. USING CLIENTS IN @range_tab / CLIENTS IN T000 / ALL CLIENTS는 여러 클라이언트를 한꺼번에 다뤄요(조건이 '같다'에서 범위로 바뀌어요). 어느 경우든 조인의 클라이언트 ON 조건은 그대로 남아요.", "SELECT에서 USING은 FROM 절의 데이터 소스 바로 뒤(조인이면 마지막 ON 뒤)에 한 번만 써요. 조인 전체와 WHERE의 서브쿼리에 같이 적용돼요. WITH의 서브쿼리나 UNION 등으로 묶인 쿼리에서는 따로 바꿀 수 있어요.", "쓰기 문장에서는 두 경우를 나눠요. FROM 뒤에 원본(wa, itab, 서브쿼리)을 줄 때는 USING CLIENT 또는 CLIENT SPECIFIED(원본의 클라이언트 값을 그대로 씀)를, UPDATE SET·DELETE FROM처럼 WHERE를 쓰는 형태에서는 USING CLIENT 또는 USING [ALL] CLIENTS [IN]을 써요."],
   g: [
     ["SELECT의 클라이언트 옵션", [
       ["USING CLIENT clnt", "지금 클라이언트 대신 clnt의 데이터를 읽어요", "FROM scarr USING CLIENT '100'"],
@@ -16700,6 +16814,10 @@ Object.assign(DETAIL, {
     "응용 프로그램에서는 클라이언트를 넘나드는 접근을 하지 않는 것이 원칙이에요. sy-mandt를 직접 쓸 일도 거의 없어요.",
     "가능한 클라이언트 ID는 T000에 있지만 ABAP SQL이 이를 검사하지는 않아요.",
     "Native SQL과 AMDP는 클라이언트 처리를 하지 않아요. 클라이언트 조건을 직접 써야 해요."
+  ],
+  src: [
+    "abapselect_client.htm",
+    "abapiumd_client.htm"
   ]
 },
 "ABAP SQL: NULL 값": {
@@ -16719,12 +16837,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL Engine": {
-  src: ["abensql_engine_restr.htm", "abensql_engine_expr.htm"],
-  p: [
-    "ABAP SQL Engine은 ABAP SQL 인터페이스의 한 부분이에요. 테이블 버퍼의 데이터와 SELECT ... FROM @itab의 인터널 테이블을 메모리에서 처리하고, DB에서 처리한 것과 같은 결과를 내요(버퍼의 NULL도 NULL로 다뤄요).",
-    "처리하지 못하는 문장이면: 버퍼 접근은 버퍼를 건너뛰고 DB에서 읽어요. FROM @itab은 인터널 테이블이 하나뿐이면 필요한 컬럼만 DB의 임시 테이블로 보내 DB에서 처리해요(일부 DB만 지원, 문법 경고는 프라그마 ##itab_db_select로 숨겨요). 인터널 테이블이 둘 이상이면 실행할 수 없어서 문법 오류나 예외가 나요.",
-    "ABAP SQL Engine에서 SQL 식 처리 중 예외가 나면 CX_SY_OPEN_SQL_DB로 감싸고, 원래 예외 클래스 이름은 PREVIOUS에 들어가요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["ABAP SQL Engine은 ABAP SQL 인터페이스의 한 부분이에요. 테이블 버퍼의 데이터와 SELECT ... FROM @itab의 인터널 테이블을 메모리에서 처리하고, DB에서 처리한 것과 같은 결과를 내요(버퍼의 NULL도 NULL로 다뤄요).", "처리하지 못하는 문장이면: 버퍼 접근은 버퍼를 건너뛰고 DB에서 읽어요. FROM @itab은 인터널 테이블이 하나뿐이면 필요한 컬럼만 DB의 임시 테이블로 보내 DB에서 처리해요(일부 DB만 지원, 문법 경고는 프라그마 ##itab_db_select로 숨겨요). 인터널 테이블이 둘 이상이면 실행할 수 없어서 문법 오류나 예외가 나요.", "ABAP SQL Engine에서 SQL 식 처리 중 예외가 나면 CX_SY_OPEN_SQL_DB로 감싸고, 원래 예외 클래스 이름은 PREVIOUS에 들어가요."],
   g: [
     ["처리하지 못하는 것 (DB로 가거나 버퍼를 건너뜀)", [
       ["서브쿼리, UNION/INTERSECT/EXCEPT, GROUPING SETS", "WITH의 공통 테이블 식은 인터널 테이블만 쓸 때는 돼요", ""],
@@ -16745,16 +16859,15 @@ Object.assign(DETAIL, {
   n: [
     "DB와 결과가 다를 수 있는 점: SSTRING 뒤 공백, DECFLOAT16 계산(Engine은 16자리, ABAP 계산 타입은 34자리), DF16_DEC·DF34_DEC(Engine은 10진 부동소수, DB는 팩 숫자 계산).",
     "버퍼 효과를 보려면 [[테이블 버퍼링 (Table Buffering)]]의 제한도 같이 지켜야 해요."
+  ],
+  src: [
+    "abensql_engine_restr.htm",
+    "abensql_engine_expr.htm"
   ]
 },
 "테이블 버퍼링 (Table Buffering)": {
-  src: ["abenbuffer_type.htm", "abenbuffer_single_buffering.htm", "abenbuffer_generic_buffering.htm", "abenbuffer_complete_buffering.htm", "abenbuffer_synchro.htm", "abenbuffer_memory.htm", "abenbuffer_restrictions.htm"],
-  p: [
-    "버퍼링할 수 있는 것: DDIC DB 테이블(Transparent Table만), DDIC DB View, CDS View 엔티티, CDS DDIC-based View(Obsolete). 버퍼링 종류는 DDIC 객체는 기술 설정에서, CDS View 엔티티는 'CDS entity buffer' 튜닝 객체에서 정해요.",
-    "읽을 때: 지금 AS 인스턴스의 버퍼에 데이터가 있으면 버퍼에서 읽고, 없으면 DB에서 읽어 버퍼에 올려요. 버퍼 데이터 처리는 [[ABAP SQL Engine]]이 해요. 쓸 때: DB를 바로 바꾸고 버퍼 동기화를 시작해요.",
-    "동기화: 쓰기를 한 인스턴스의 버퍼는 바로 무효화돼요(로그 테이블 DDLOG에 기록). 커밋 전까지 그 인스턴스의 읽기는 DB로 가요. 다른 인스턴스는 정해진 간격(기본 2분, 프로필 파라미터 rdisp/bufreftime)마다 DDLOG를 읽어 자기 버퍼를 무효화해요. 그 사이에는 옛 데이터를 읽을 수 있어요.",
-    "버퍼는 각 인스턴스의 공유 메모리에 있어요. 관리 구조, 테이블 이름 목록, 데이터 영역(인터널 테이블 모양)으로 되어 있고, 테이블 이름을 찾은 뒤 이진 검색으로 데이터를 찾아요. 단일 레코드·일반 버퍼링은 '없는 줄'이라는 정보도 기억해서 같은 키로 다시 DB에 가지 않아요. 버퍼 상태는 버퍼 모니터(ST02)로 봐요."
-  ],
+  lvl: "심화", pre: ["ABAP SQL Engine"],
+  p: ["버퍼링할 수 있는 것: DDIC DB 테이블(Transparent Table만), DDIC DB View, CDS View 엔티티, CDS DDIC-based View(Obsolete). 버퍼링 종류는 DDIC 객체는 기술 설정에서, CDS View 엔티티는 'CDS entity buffer' 튜닝 객체에서 정해요.", "읽을 때: 지금 AS 인스턴스의 버퍼에 데이터가 있으면 버퍼에서 읽고, 없으면 DB에서 읽어 버퍼에 올려요. 버퍼 데이터 처리는 [[ABAP SQL Engine]]이 해요. 쓸 때: DB를 바로 바꾸고 버퍼 동기화를 시작해요.", "동기화: 쓰기를 한 인스턴스의 버퍼는 바로 무효화돼요(로그 테이블 DDLOG에 기록). 커밋 전까지 그 인스턴스의 읽기는 DB로 가요. 다른 인스턴스는 정해진 간격(기본 2분, 프로필 파라미터 rdisp/bufreftime)마다 DDLOG를 읽어 자기 버퍼를 무효화해요. 그 사이에는 옛 데이터를 읽을 수 있어요.", "버퍼는 각 인스턴스의 공유 메모리에 있어요. 관리 구조, 테이블 이름 목록, 데이터 영역(인터널 테이블 모양)으로 되어 있고, 테이블 이름을 찾은 뒤 이진 검색으로 데이터를 찾아요. 단일 레코드·일반 버퍼링은 '없는 줄'이라는 정보도 기억해서 같은 키로 다시 DB에 가지 않아요. 버퍼 상태는 버퍼 모니터(ST02)로 봐요."],
   g: [
     ["버퍼링 종류", [
       ["단일 레코드 버퍼링 (Single Record)", "실제로 읽은 줄만 올려요. 공간은 적게 들지만 DB 접근이 많아요. PK 전체를 AND로 묶은 = 조건이어야 버퍼를 써요", "SELECT SINGLE ... WHERE 키 전체"],
@@ -16780,62 +16893,102 @@ Object.assign(DETAIL, {
     "다른 인스턴스의 버퍼는 최대 동기화 간격만큼 옛 값일 수 있어요. 최신 값이 꼭 필요하면 [[SELECT, BYPASSING BUFFER]]를 써요.",
     "Global Temporary Table은 버퍼링할 수 없어요. 키 길이는 900바이트까지 돼요.",
     "클라이언트 종속 테이블에 전체 버퍼링을 켜면 안에서는 클라이언트 컬럼을 일반 키로 한 일반 버퍼링이 돼요."
+  ],
+  src: [
+    "abenbuffer_type.htm",
+    "abenbuffer_single_buffering.htm",
+    "abenbuffer_generic_buffering.htm",
+    "abenbuffer_complete_buffering.htm",
+    "abenbuffer_synchro.htm",
+    "abenbuffer_memory.htm",
+    "abenbuffer_restrictions.htm"
   ]
 },
 "SELECT, BYPASSING BUFFER": {
-  src: ["abapselect_additions.htm"],
-  g: [["SELECT의 ABAP 전용 옵션 (abap_options)", [
-    ["PRIVILEGED ACCESS", "CDS 접근 제어를 꺼요. 다른 옵션보다 앞에 써요", "... INTO TABLE @lt PRIVILEGED ACCESS"],
-    ["UP TO n ROWS, OFFSET o", "결과 줄 수 제한, 앞부분 건너뛰기", "UP TO 10 ROWS OFFSET 20"],
-    ["BYPASSING BUFFER", "테이블 버퍼를 건너뛰고 DB에서 읽어요", "BYPASSING BUFFER"],
-    ["CONNECTION con|(con_syntax)", "다른 DB 연결에서 실행", "CONNECTION ('ZSEC')"]
-  ]]],
-  n: ["INTO 절을 맨 끝에 두는 형태(7.50 엄격 모드부터 필수)에서는 이 옵션들을 INTO 뒤에 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["SELECT의 ABAP 전용 옵션 (abap_options)", [
+      ["PRIVILEGED ACCESS", "CDS 접근 제어를 꺼요. 다른 옵션보다 앞에 써요", "... INTO TABLE @lt PRIVILEGED ACCESS"],
+      ["UP TO n ROWS, OFFSET o", "결과 줄 수 제한, 앞부분 건너뛰기", "UP TO 10 ROWS OFFSET 20"],
+      ["BYPASSING BUFFER", "테이블 버퍼를 건너뛰고 DB에서 읽어요", "BYPASSING BUFFER"],
+      ["CONNECTION con|(con_syntax)", "다른 DB 연결에서 실행", "CONNECTION ('ZSEC')"]
+    ]]
+  ],
+  n: [
+    "INTO 절을 맨 끝에 두는 형태(7.50 엄격 모드부터 필수)에서는 이 옵션들을 INTO 뒤에 써요."
+  ],
+  src: [
+    "abapselect_additions.htm"
+  ]
 },
 "SELECT, PRIVILEGED ACCESS": {
-  g: [["옵션", [
-    ["PRIVILEGED ACCESS", "SELECT 전체의 CDS 접근 제어를 꺼요. 경로 식으로 닿는 엔티티도 포함해요", "... INTO TABLE @lt PRIVILEGED ACCESS."],
-    ["FROM cds WITH PRIVILEGED ACCESS", "FROM 절의 엔티티 하나만 꺼요. PRIVILEGED ACCESS와 같이 쓸 수 없어요", "FROM demo_cds WITH PRIVILEGED ACCESS"]
-  ]]],
-  n: ["CLIENT SPECIFIED와 같이 쓸 수 없어요. USING CLIENT, CLIENTS와는 같이 쓸 수 있어요.", "업데이트 함수 모듈 안에서는 접근 제어가 꺼지지 않은 CDS 엔티티마다 PRIVILEGED ACCESS나 WITH PRIVILEGED ACCESS를 꼭 써야 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["옵션", [
+      ["PRIVILEGED ACCESS", "SELECT 전체의 CDS 접근 제어를 꺼요. 경로 식으로 닿는 엔티티도 포함해요", "... INTO TABLE @lt PRIVILEGED ACCESS."],
+      ["FROM cds WITH PRIVILEGED ACCESS", "FROM 절의 엔티티 하나만 꺼요. PRIVILEGED ACCESS와 같이 쓸 수 없어요", "FROM demo_cds WITH PRIVILEGED ACCESS"]
+    ]]
+  ],
+  n: [
+    "CLIENT SPECIFIED와 같이 쓸 수 없어요. USING CLIENT, CLIENTS와는 같이 쓸 수 있어요.",
+    "업데이트 함수 모듈 안에서는 접근 제어가 꺼지지 않은 CDS 엔티티마다 PRIVILEGED ACCESS나 WITH PRIVILEGED ACCESS를 꼭 써야 해요."
+  ]
 },
 "ABAP SQL: CONNECTION (DB 연결 지정)": {
-  src: ["abapiumd_conn.htm"],
-  p: [
-    "con은 정적으로 쓰고, (con_syntax)는 c나 string 변수·리터럴로 실행 중에 정해요. 이름은 안에서 대문자로 바뀌어요.",
-    "보조 연결은 이미 지금 내부 세션에서 열려 있으면 그 DB LUW에서 쓰고, 아니면 work process의 공유 연결로 열거나 다시 써요. 같은 내부 세션 안에서 같은 연결 이름을 쓰는 ABAP SQL은 모두 같은 연결을 써요."
+  lvl: "심화", pre: ["COMMIT CONNECTION", "ROLLBACK CONNECTION"],
+  p: ["con은 정적으로 쓰고, (con_syntax)는 c나 string 변수·리터럴로 실행 중에 정해요. 이름은 안에서 대문자로 바뀌어요.", "보조 연결은 이미 지금 내부 세션에서 열려 있으면 그 DB LUW에서 쓰고, 아니면 work process의 공유 연결로 열거나 다시 써요. 같은 내부 세션 안에서 같은 연결 이름을 쓰는 ABAP SQL은 모두 같은 연결을 써요."],
+  g: [
+    ["지정할 수 있는 연결", [
+      ["default / DEFAULT", "지금 work process의 표준 연결", "CONNECTION default"],
+      ["보조 연결 이름", "DBCON 테이블의 CON_NAME에 있는 이름. 그 연결의 DB 사용자 스키마에 접근해요", "CONNECTION ('ZSEC_DB')"],
+      ["서비스 연결 R/3*이름", "표준 DB에 대한 별도 연결. 이름은 R/3* + 대문자·숫자 26자 이내", "CONNECTION ('R/3*LOG')"],
+      ["EXEC SQL CONNECT TO ... AS 이름", "Native SQL에서 붙인 별명(대문자)", ""]
+    ]]
   ],
-  g: [["지정할 수 있는 연결", [
-    ["default / DEFAULT", "지금 work process의 표준 연결", "CONNECTION default"],
-    ["보조 연결 이름", "DBCON 테이블의 CON_NAME에 있는 이름. 그 연결의 DB 사용자 스키마에 접근해요", "CONNECTION ('ZSEC_DB')"],
-    ["서비스 연결 R/3*이름", "표준 DB에 대한 별도 연결. 이름은 R/3* + 대문자·숫자 26자 이내", "CONNECTION ('R/3*LOG')"],
-    ["EXEC SQL CONNECT TO ... AS 이름", "Native SQL에서 붙인 별명(대문자)", ""]
-  ]]],
-  n: ["보조 연결·서비스 연결은 표준 연결과 DB LUW가 따로예요. [[COMMIT CONNECTION]]이나 [[ROLLBACK CONNECTION]]으로 따로 확정·취소해요.", "보조 연결의 테이블은 ABAP Dictionary에 같은 이름으로 정의돼 있어야 ABAP SQL로 쓸 수 있어요. 자세한 내용은 [[DB 연결 (Database Connections)]]을 봐요."]
+  n: [
+    "보조 연결·서비스 연결은 표준 연결과 DB LUW가 따로예요. [[COMMIT CONNECTION]]이나 [[ROLLBACK CONNECTION]]으로 따로 확정·취소해요.",
+    "보조 연결의 테이블은 ABAP Dictionary에 같은 이름으로 정의돼 있어야 ABAP SQL로 쓸 수 있어요. 자세한 내용은 [[DB 연결 (Database Connections)]]을 봐요."
+  ],
+  src: [
+    "abapiumd_conn.htm"
+  ]
 },
 "ABAP SQL 엄격 모드 (Strict Mode)": {
-  src: ["abenabap_sql_strictmode_740_sp05.htm", "abenabap_sql_strictmode_740_sp08.htm", "abenabap_sql_strictmode_750.htm", "abenabap_sql_strictmode_751.htm", "abenabap_sql_strictmode_752.htm", "abenabap_sql_strictmode_753.htm", "abenabap_sql_strictmode_754.htm", "abenabap_sql_strictmode_755.htm", "abenabap_sql_strictmode_756.htm", "abenabap_sql_strictmode_757.htm", "abenabap_sql_strictmode_758.htm"],
-  p: [
-    "7.40 SP02부터 새 SQL 파서가 쓰여요(SP05부터 모든 ABAP SQL 문장). 이와 별도로 7.40 SP05부터 '엄격 모드'가 생겼어요. 어떤 릴리스의 새 기능을 하나라도 쓰면 그 문장에 그 릴리스의 엄격 모드가 적용되고, 높은 릴리스의 엄격 모드는 낮은 릴리스의 규칙을 모두 포함해요.",
-    "공통 규칙: 문법 경고가 오류로 바뀌어요. 목록은 쉼표로 나누고, 모든 호스트 변수에 @를 붙여요(SP05). INTO 절은 맨 끝에 써요(SP08 기능, 7.50 규칙). 그 밖에 릴리스마다 몇 가지 규칙이 더해져요."
+  lvl: "심화", pre: [],
+  p: ["7.40 SP02부터 새 SQL 파서가 쓰여요(SP05부터 모든 ABAP SQL 문장). 이와 별도로 7.40 SP05부터 '엄격 모드'가 생겼어요. 어떤 릴리스의 새 기능을 하나라도 쓰면 그 문장에 그 릴리스의 엄격 모드가 적용되고, 높은 릴리스의 엄격 모드는 낮은 릴리스의 규칙을 모두 포함해요.", "공통 규칙: 문법 경고가 오류로 바뀌어요. 목록은 쉼표로 나누고, 모든 호스트 변수에 @를 붙여요(SP05). INTO 절은 맨 끝에 써요(SP08 기능, 7.50 규칙). 그 밖에 릴리스마다 몇 가지 규칙이 더해져요."],
+  g: [
+    ["릴리스별 엄격 모드를 켜는 기능 (대표)", [
+      ["7.40 SP05", "쉼표 목록, @ 호스트 변수, SQL 식, USING CLIENT, RIGHT OUTER JOIN, CDS 엔티티 SELECT", "규칙: 쉼표·@ 필수, 경고 → 오류"],
+      ["7.40 SP08", "dbtab~*, @DATA( ) 인라인 선언, CASE, GROUP BY의 SQL 식, INTO를 맨 끝에", ""],
+      ["7.50", "UNION, 호스트 식 @( ), 왼쪽 SQL 식, FIELDS 절, CDS 테이블 함수", "규칙: INTO 맨 끝 등"],
+      ["7.51", "WITH, OFFSET, CROSS JOIN, LEFT·CONCAT_WITH_SPACE·INSTR·RPAD·LOWER·UPPER, DIVISION, DATS_ 함수, AVG AS, EXTENDED RESULT", "규칙: UP TO·PACKAGE SIZE는 b, s, i, int8만, 0 리터럴 금지예요."],
+      ["7.52", "FROM @itab, BINTOHEX·HEXTOBIN, 경로 식 파라미터·필터, WITH PRIVILEGED ACCESS", ""],
+      ["7.53", "IS INITIAL, 계층 데이터, GROUPING SETS, MODIFY 서브쿼리, TSTMP_·시간대 함수", ""]
+    ], ["릴리스", "이 기능을 쓰면 엄격 모드", "더해지는 규칙"]]
   ],
-  g: [["릴리스별 엄격 모드를 켜는 기능 (대표)", [
-    ["7.40 SP05", "쉼표 목록, @ 호스트 변수, SQL 식, USING CLIENT, RIGHT OUTER JOIN, CDS 엔티티 SELECT", "규칙: 쉼표·@ 필수, 경고 → 오류"],
-    ["7.40 SP08", "dbtab~*, @DATA( ) 인라인 선언, CASE, GROUP BY의 SQL 식, INTO를 맨 끝에", ""],
-    ["7.50", "UNION, 호스트 식 @( ), 왼쪽 SQL 식, FIELDS 절, CDS 테이블 함수", "규칙: INTO 맨 끝 등"],
-    ["7.51", "WITH, OFFSET, CROSS JOIN, LEFT·CONCAT_WITH_SPACE·INSTR·RPAD·LOWER·UPPER, DIVISION, DATS_ 함수, AVG AS, EXTENDED RESULT", "규칙: UP TO·PACKAGE SIZE는 b, s, i, int8만, 0 리터럴 금지예요."],
-    ["7.52", "FROM @itab, BINTOHEX·HEXTOBIN, 경로 식 파라미터·필터, WITH PRIVILEGED ACCESS", ""],
-    ["7.53", "IS INITIAL, 계층 데이터, GROUPING SETS, MODIFY 서브쿼리, TSTMP_·시간대 함수", ""],
-    ["7.54", "윈도 식, STRING_AGG, INDICATORS, NEW, USING CLIENTS, UUID, LEAD·LAG, 집계 식을 SQL 식 피연산자로", ""],
-    ["7.55", "ALLOW_PRECISION_LOSS, NULLS FIRST/LAST, MEDIAN·STDDEV 등, TO_CLOB·TO_BLOB, 타입 리터럴, 정규식 함수, UPDATE FROM의 set indicators", ""],
-    ["7.56", "INITCAP, EXTRACT_YEAR 등 새 날짜 함수, 새 CAST, INTERSECT·EXCEPT, UNIT_CONVERSION, sql_null", ""],
-    ["7.57", "새 조건 없음 (7.56 규칙 그대로)", ""],
-    ["7.58", "조건 오른쪽 SQL 식, 낱말로 쓴 카디널리티, 조인 카디널리티, PRIVILEGED ACCESS", ""]
-  ], ["릴리스", "이 기능을 쓰면 엄격 모드", "더해지는 규칙"]]],
-  n: ["새 코드는 늘 7.58 모양(쉼표, @, INTO 맨 끝)으로 쓰면 엄격 모드를 신경 쓸 일이 거의 없어요."],
-  chk: ["릴리스별 '추가 규칙' 목록은 원문이 길어서 대표만 적었어요. 오류가 나면 원문 각 페이지의 Rules 부분을 확인해요."]
+  n: [
+    "새 코드는 늘 7.58 모양(쉼표, @, INTO 맨 끝)으로 쓰면 엄격 모드를 신경 쓸 일이 거의 없어요.",
+    "나머지 옵션과 주의는 [[ABAP SQL 엄격 모드 (Strict Mode), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "릴리스별 '추가 규칙' 목록은 원문이 길어서 대표만 적었어요. 오류가 나면 원문 각 페이지의 Rules 부분을 확인해요."
+  ],
+  src: [
+    "abenabap_sql_strictmode_740_sp05.htm",
+    "abenabap_sql_strictmode_740_sp08.htm",
+    "abenabap_sql_strictmode_750.htm",
+    "abenabap_sql_strictmode_751.htm",
+    "abenabap_sql_strictmode_752.htm",
+    "abenabap_sql_strictmode_753.htm",
+    "abenabap_sql_strictmode_754.htm",
+    "abenabap_sql_strictmode_755.htm",
+    "abenabap_sql_strictmode_756.htm",
+    "abenabap_sql_strictmode_757.htm",
+    "abenabap_sql_strictmode_758.htm"
+  ]
 },
 "ABAP SQL: 작업 영역 규칙": {
+  lvl: "심화", pre: [],
   g: [
     ["일반 작업 영역 규칙", [
       ["깊은 타입 금지", "string, 참조 같은 깊은 성분이 없어야 해요 (LOB 핸들 구조는 따로)", ""],
@@ -16843,11 +16996,14 @@ Object.assign(DETAIL, {
       ["길이·정렬", "DB 구조보다 짧으면 안 되고 정렬(alignment)이 맞아야 해요. DELETE는 PK 길이만 맞으면 돼요", ""],
       ["구조체", "조각(fragment) 모양이 DB 구조와 같아야 해요", ""],
       ["기본 타입(비구조체)", "글자형·평평해야 하고 DB 컬럼도 모두 글자형·평평해야 해요", ""],
-      ["string 성분이나 STRING·RAWSTRING·SSTRING·GEOM_EWKB 컬럼", "작업 영역이 DB 구조와 호환돼야 해요", ""],
-      ["쓰기 값 범위", "숫자 범위, 문자열 최대 길이(dbmaxlen로 확인), 올바른 DATN·TIMN·UTCLONG 값이어야 해요", ""]
+      ["string 성분이나 STRING·RAWSTRING·SSTRING·GEOM_EWKB 컬럼", "작업 영역이 DB 구조와 호환돼야 해요", ""]
     ]]
   ],
-  n: ["CDS 엔티티를 SELECT *로 읽을 때는 작업 영역에 string이 있다고 보고 검사해요.", "LOB 핸들 구조(리더 스트림·로케이터 참조를 성분으로 가진 구조)의 규칙은 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터)]]를 봐요."]
+  n: [
+    "CDS 엔티티를 SELECT *로 읽을 때는 작업 영역에 string이 있다고 보고 검사해요.",
+    "LOB 핸들 구조(리더 스트림·로케이터 참조를 성분으로 가진 구조)의 규칙은 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터)]]를 봐요.",
+    "나머지 옵션과 주의는 [[ABAP SQL: 작업 영역 규칙, 세부]]에 모아 뒀어요."
+  ]
 },
 "ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)": {
   lvl: "기본", pre: [],
@@ -16870,59 +17026,91 @@ Object.assign(DETAIL, {
   ]
 },
 "%_HINTS (DB 힌트)": {
-  g: [["DB 지정어", [
-    ["HDB", "SAP HANA DB", "%_HINTS HDB 'hint'"],
-    ["ORACLE", "Oracle DB", ""],
-    ["MSSQLNT", "Microsoft SQL Server", ""],
-    ["DB6 / DB2 / AS400", "IBM DB2 UDB / IBM DB2 / IBM System i", ""],
-    ["ADABAS / SYBASE", "SAP MaxDB / Sybase ASE", ""]
-  ], ["지정어", "DB", "예"]]],
-  n: ["쓸 수 있는 곳: SELECT의 절 뒤(메인 쿼리·서브쿼리), UPDATE·DELETE의 WHERE 뒤.", "힌트는 글자형 리터럴이나 호스트 변수로 줘요. 같은 DB를 여러 번 써도 되고 빈 힌트는 무시돼요. 어떤 힌트가 있는지는 각 DB 문서를 봐야 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["DB 지정어", [
+      ["HDB", "SAP HANA DB", "%_HINTS HDB 'hint'"],
+      ["ORACLE", "Oracle DB", ""],
+      ["MSSQLNT", "Microsoft SQL Server", ""],
+      ["DB6 / DB2 / AS400", "IBM DB2 UDB / IBM DB2 / IBM System i", ""],
+      ["ADABAS / SYBASE", "SAP MaxDB / Sybase ASE", ""]
+    ], ["지정어", "DB", "예"]]
+  ],
+  n: [
+    "쓸 수 있는 곳: SELECT의 절 뒤(메인 쿼리·서브쿼리), UPDATE·DELETE의 WHERE 뒤.",
+    "힌트는 글자형 리터럴이나 호스트 변수로 줘요. 같은 DB를 여러 번 써도 되고 빈 힌트는 무시돼요. 어떤 힌트가 있는지는 각 DB 문서를 봐야 해요."
+  ]
 },
 "SELECT, EXTENDED RESULT": {
-  src: ["abencl_osql_extended_result.htm"],
-  g: [["사용 규칙", [
-    ["EXTENDED RESULT @oref", "INTO 절에 써요. oref는 CL_OSQL_EXTENDED_RESULT 타입 참조이고 미리 객체를 만들어 둬야 해요", "NEW cl_osql_extended_result( iv_cached_view = abap_true )"],
-    ["채워지는 때", "처음 DB에 접근할 때. SELECT 반복은 반복에 들어갈 때 한 번, 커서는 첫 FETCH에서 한 번", ""],
-    ["값 읽기", "문장이 끝난 뒤 인스턴스 메서드로 읽어요. 결과가 없거나 잘못되면 CX_OSQL_EXTENDED_RESULT", ""]
-  ]]],
-  n: ["SELECT, WITH, FETCH의 INTO 절에서 쓸 수 있어요. 자세한 HANA 설명은 [[ABAP과 SAP HANA]]를 봐요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["사용 규칙", [
+      ["EXTENDED RESULT @oref", "INTO 절에 써요. oref는 CL_OSQL_EXTENDED_RESULT 타입 참조이고 미리 객체를 만들어 둬야 해요", "NEW cl_osql_extended_result( iv_cached_view = abap_true )"],
+      ["채워지는 때", "처음 DB에 접근할 때. SELECT 반복은 반복에 들어갈 때 한 번, 커서는 첫 FETCH에서 한 번", ""],
+      ["값 읽기", "문장이 끝난 뒤 인스턴스 메서드로 읽어요. 결과가 없거나 잘못되면 CX_OSQL_EXTENDED_RESULT", ""]
+    ]]
+  ],
+  n: [
+    "SELECT, WITH, FETCH의 INTO 절에서 쓸 수 있어요. 자세한 HANA 설명은 [[ABAP과 SAP HANA]]를 봐요."
+  ],
+  src: [
+    "abencl_osql_extended_result.htm"
+  ]
 },
 "CL_OSQL_REPLACE": {
-  src: ["abencl_osql.htm"],
-  g: [["ACTIVATE_REPLACEMENT 파라미터", [
-    ["REPLACEMENT_TABLE", "3칸 표: SOURCE(원래 데이터 소스), TARGET(바꿀 DB 객체), SCHEMA(비우면 ABAP DB 스키마)", "( source = 'SCARR' target = 'ZSCARR_T' )"],
-    ["FLG_DML", "abap_false: 읽기(쿼리)만 바꿔요 / abap_true: 쓰기 대상도 바꿔요", "flg_dml = abap_true"],
-    ["FLG_SURVIVE_SUBMIT", "abap_true면 SUBMIT, CALL TRANSACTION, CALL DIALOG로 부른 프로그램에도 적용", ""]
-  ], ["파라미터", "뜻", "예"]]],
-  n: ["바꿀 대상은 원래 객체와 구조가 같아야 해요. 다르면 DB마다 결과가 다르고 예외가 날 수 있어요.", "바꾸기는 내부 세션이 끝나거나 다시 호출할 때까지 유지돼요. 빈 표를 넘기면 끝나요.", "ABAP SQL 시스템 클래스는 셋이에요: CL_OSQL_EXTENDED_RESULT([[SELECT, EXTENDED RESULT]]), CL_OSQL_REPLACE, [[CL_ABAP_DBFEATURES]]."],
-  chk: ["바꾸기를 지원하지 않는 데이터 소스·문장 목록(원문 Restrictions)은 서버에서 확인해요."]
+  lvl: "심화", pre: ["SELECT, EXTENDED RESULT"],
+  g: [
+    ["ACTIVATE_REPLACEMENT 파라미터", [
+      ["REPLACEMENT_TABLE", "3칸 표: SOURCE(원래 데이터 소스), TARGET(바꿀 DB 객체), SCHEMA(비우면 ABAP DB 스키마)", "( source = 'SCARR' target = 'ZSCARR_T' )"],
+      ["FLG_DML", "abap_false: 읽기(쿼리)만 바꿔요 / abap_true: 쓰기 대상도 바꿔요", "flg_dml = abap_true"],
+      ["FLG_SURVIVE_SUBMIT", "abap_true면 SUBMIT, CALL TRANSACTION, CALL DIALOG로 부른 프로그램에도 적용", ""]
+    ], ["파라미터", "뜻", "예"]]
+  ],
+  n: [
+    "바꿀 대상은 원래 객체와 구조가 같아야 해요. 다르면 DB마다 결과가 다르고 예외가 날 수 있어요.",
+    "바꾸기는 내부 세션이 끝나거나 다시 호출할 때까지 유지돼요. 빈 표를 넘기면 끝나요.",
+    "ABAP SQL 시스템 클래스는 셋이에요: CL_OSQL_EXTENDED_RESULT([[SELECT, EXTENDED RESULT]]), CL_OSQL_REPLACE, [[CL_ABAP_DBFEATURES]]."
+  ],
+  chk: [
+    "바꾸기를 지원하지 않는 데이터 소스·문장 목록(원문 Restrictions)은 서버에서 확인해요."
+  ],
+  src: [
+    "abencl_osql.htm"
+  ]
 },
 "CL_ABAP_DBFEATURES": {
-  g: [["ABAP SQL 기능 상수 (대표)", [
-    ["AMDP_TABLE_FUNCTION", "CDS 테이블 함수 접근", ""],
-    ["CTE_IN_CORRELATED_SUBQUERIES", "상관 서브쿼리 안의 공통 테이블 식", ""],
-    ["EXTERNAL_VIEWS", "DDIC External View(SAP HANA View) 접근", ""],
-    ["GROUPING_SETS", "GROUP BY GROUPING SETS", ""],
-    ["HIERARCHIES", "계층 데이터를 데이터 소스로", ""],
-    ["INDICATORS", "SELECT의 INDICATORS", ""],
-    ["ITABS_IN_FROM_CLAUSE", "FROM @itab을 DB에서 처리", ""],
-    ["LIMIT_IN_SUBSELECT_OR_CTE", "서브쿼리의 ORDER BY, UP TO, OFFSET", ""],
-    ["MODIFY_FROM_SELECT", "MODIFY의 서브쿼리 원본", ""],
-    ["ORDER_BY_NULLS_FIRST_LAST", "ORDER BY ... NULLS FIRST/LAST", ""],
-    ["WINDOWING", "윈도 식(OVER)", ""]
-  ], ["상수", "기능", "예"]]],
-  n: ["표에 없는 값을 넘기면 CX_ABAP_INVALID_PARAM_VALUE 예외가 나요.", "HANA 전용 기능 대부분은 이제 이 클래스로 관리하지 않고 문법 경고도 없어요. 보조 연결로 비 HANA DB에 보내면 예외가 나요.", "DDIC용 상수(키 필드 120개, 긴 키 등)도 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["ABAP SQL 기능 상수 (대표)", [
+      ["AMDP_TABLE_FUNCTION", "CDS 테이블 함수 접근", ""],
+      ["CTE_IN_CORRELATED_SUBQUERIES", "상관 서브쿼리 안의 공통 테이블 식", ""],
+      ["EXTERNAL_VIEWS", "DDIC External View(SAP HANA View) 접근", ""],
+      ["GROUPING_SETS", "GROUP BY GROUPING SETS", ""],
+      ["HIERARCHIES", "계층 데이터를 데이터 소스로", ""],
+      ["INDICATORS", "SELECT의 INDICATORS", ""]
+    ], ["상수", "기능", "예"]]
+  ],
+  n: [
+    "표에 없는 값을 넘기면 CX_ABAP_INVALID_PARAM_VALUE 예외가 나요.",
+    "HANA 전용 기능 대부분은 이제 이 클래스로 관리하지 않고 문법 경고도 없어요. 보조 연결로 비 HANA DB에 보내면 예외가 나요.",
+    "DDIC용 상수(키 필드 120개, 긴 키 등)도 있어요.",
+    "나머지 옵션과 주의는 [[CL_ABAP_DBFEATURES, 세부]]에 모아 뒀어요."
+  ]
 },
 "ABAP SQL 성능 규칙": {
-  g: [["다섯 가지 규칙", [
-    ["읽는 줄 수 줄이기", "WHERE 조건으로 꼭 필요한 줄만 가져와요", "WHERE fldate >= @sy-datum"],
-    ["데이터 양 줄이기", "필요한 컬럼만, 집계·SQL 식으로 DB에서 미리 줄여요", "SELECT carrid, SUM( seatsocc )"],
-    ["읽는 횟수 줄이기", "묶음 처리. LOOP 안 SELECT 대신 JOIN, View, 서브쿼리, FOR ALL ENTRIES", "INNER JOIN"],
-    ["로컬 버퍼 쓰기", "같은 데이터를 두 번 읽지 않아요. 테이블 버퍼, Shared Objects", "버퍼링된 Customizing 테이블"],
-    ["인덱스로 찾기", "선택에 도움이 되는 보조 인덱스를 만들고 그 필드로 조건을 걸어요", ""]
-  ], ["규칙", "방법", "예"]]],
-  n: ["같은 데이터를 여러 순서로 정렬해야 하면 DB에서 여러 번 읽지 말고 ABAP에서 SORT해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["다섯 가지 규칙", [
+      ["읽는 줄 수 줄이기", "WHERE 조건으로 꼭 필요한 줄만 가져와요", "WHERE fldate >= @sy-datum"],
+      ["데이터 양 줄이기", "필요한 컬럼만, 집계·SQL 식으로 DB에서 미리 줄여요", "SELECT carrid, SUM( seatsocc )"],
+      ["읽는 횟수 줄이기", "묶음 처리. LOOP 안 SELECT 대신 JOIN, View, 서브쿼리, FOR ALL ENTRIES", "INNER JOIN"],
+      ["로컬 버퍼 쓰기", "같은 데이터를 두 번 읽지 않아요. 테이블 버퍼, Shared Objects", "버퍼링된 Customizing 테이블"],
+      ["인덱스로 찾기", "선택에 도움이 되는 보조 인덱스를 만들고 그 필드로 조건을 걸어요", ""]
+    ], ["규칙", "방법", "예"]]
+  ],
+  n: [
+    "같은 데이터를 여러 순서로 정렬해야 하면 DB에서 여러 번 읽지 말고 ABAP에서 SORT해요."
+  ]
 }
 });
 
@@ -16930,23 +17118,23 @@ Object.assign(DETAIL, {
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
 ["ABAP SQL: 피연산자 (col, 리터럴, @dobj, @( ))","abensql_operands.htm","sql",0,"ABAP SQL 문장에 쓰는 가장 작은 값이에요. DB 컬럼(col), 리터럴, 호스트 변수(@dobj), 호스트 식(@( 식 ))이 있어요. 컬럼과 타입 리터럴은 DB에서 값이 정해지고, 나머지는 ABAP에서 DB로 넘겨요.","SELECT FROM spfli\n  FIELDS carrid, connid, 'X' AS flag          \" 컬럼, 리터럴\n  WHERE carrid = @gv_carrid                   \" 호스트 변수\n    AND distance > @( gv_min * 2 )            \" 호스트 식\n  INTO TABLE @DATA(gt_conn)\n  UP TO @( lines( gt_limit ) ) ROWS.",""],
-["ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)","abenabap_sql_typed_literals.htm","sql",0,"Dictionary 타입 이름 뒤에 백쿼트로 값을 쓴 리터럴이에요. ABAP 변환 없이 그 타입 그대로 DB에 넘어가서 계산돼요. 7.55부터 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE fldate >= DATS`20260101`\n    AND price  >  DEC`500.00`\n  INTO TABLE @DATA(lt_flight).",""],
+["ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)","abenabap_sql_typed_literals.htm","sql",0,"Dictionary 타입 이름 뒤에 백쿼트로 값을 쓴 리터럴이에요. ABAP 변환 없이 그 타입 그대로 DB에 넘어가서 계산돼요. 7.55부터 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE fldate >= DATS`20260101`\n    AND price  >  DEC`500.00`\n  INTO TABLE @DATA(gt_flight).",""],
 ["ABAP SQL: SQL 식 (sql_exp)","abapsql_expr.htm","sql",0,"DB에서 계산하는 식이에요. 기본 식(컬럼·리터럴·호스트 변수), 내장 함수, 산술식, CAST, 문자열 식 &&, CASE, 집계 식, 윈도 식, NULL 식이 있어요. SELECT 목록, 조건 왼쪽, GROUP BY, ORDER BY 등에 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         seatsmax - seatsocc                 AS free,\n         CAST( price AS D34N )               AS price_df,\n         CASE WHEN seatsocc >= seatsmax THEN 'FULL' ELSE 'OPEN' END AS status\n  INTO TABLE @DATA(gt_result).",""],
 ["SQL 산술식 (+ - * /)","abensql_arith.htm","sql",0,"SQL 식끼리 더하기·빼기·곱하기·나누기를 DB에서 해요. 피연산자 타입에 따라 정수식, 소수식(DEC), 10진 부동소수식, 이진 부동소수식으로 나뉘고, / 는 부동소수식에서만 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         seatsmax - seatsocc          AS free,          \" 정수식\n         price * 2                    AS double_price,  \" 소수식\n         div( seatsocc, 10 )          AS tens           \" 정수 나눗셈은 함수로\n  INTO TABLE @DATA(gt_calc).",""],
 ["CAST (SQL 식)","abensql_cast.htm","sql",0,"SQL 식의 값을 다른 Dictionary 타입으로 바꿔요. 바꿀 수 있는 타입 조합은 정해져 있고, 범위를 넘으면 CX_SY_OPEN_SQL_DB 예외가 나요.","SELECT FROM sflight\n  FIELDS carrid,\n         CAST( seatsocc AS CHAR( 10 ) )   AS occ_text,\n         CAST( price AS DEC( 15, 0 ) )    AS price_int,\n         CAST( fldate AS DATN )           AS fldate_n\n  INTO TABLE @DATA(gt_cast).",""],
-["&& (SQL 문자열 식)","abensql_string.htm","sql",0,"SQL 안에서 글자를 이어 붙여요. 결과는 CHAR이고 255자를 넘으면 안 돼요. 뒤 공백은 보통 잘려요.","SELECT FROM spfli\n  FIELDS carrid && '-' && connid AS flight_id,\n         cityfrom, cityto\n  INTO TABLE @DATA(lt_id).",""],
+["&& (SQL 문자열 식)","abensql_string.htm","sql",0,"SQL 안에서 글자를 이어 붙여요. 결과는 CHAR이고 255자를 넘으면 안 돼요. 뒤 공백은 보통 잘려요.","SELECT FROM spfli\n  FIELDS carrid && '-' && connid AS flight_id,\n         cityfrom, cityto\n  INTO TABLE @DATA(gt_id).",""],
 ["CASE (SQL 식)","abensql_case.htm","sql",0,"SQL 안에서 조건에 따라 다른 값을 내요. 값을 비교하는 단순 CASE와 조건을 검사하는 복합 CASE가 있어요. 맞는 것이 없고 ELSE도 없으면 NULL이에요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         CASE carrid WHEN 'LH' THEN 'Lufthansa'\n                     WHEN 'AA' THEN 'American'\n                     ELSE 'Other' END AS name,\n         CASE WHEN seatsocc = 0        THEN 'EMPTY'\n              WHEN seatsocc < seatsmax THEN 'OPEN'\n              ELSE 'FULL' END AS status\n  INTO TABLE @DATA(gt_case).",""],
-["SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)","abensql_arith_func.htm","sql",0,"DB에서 계산하는 숫자 함수예요. ABS, CEIL, FLOOR, DIV, DIVISION, MOD, ROUND가 있어요. 괄호 안쪽에 공백을 꼭 넣어요.","SELECT FROM sflight\n  FIELDS carrid,\n         div( seatsocc, 10 )             AS tens,\n         mod( seatsocc, 10 )             AS rest,\n         division( price, 3, 2 )         AS third,\n         round( price, 0 )               AS rounded\n  INTO TABLE @DATA(lt_num).",""],
-["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)","abensql_string_func.htm","sql",0,"DB에서 글자를 다루는 함수예요. 잇기, 자르기, 찾기, 바꾸기, 대소문자, 채우기·다듬기, 정규식(PCRE) 함수가 있어요.","SELECT FROM scarr\n  FIELDS carrid,\n         upper( carrname )                       AS name_up,\n         concat_with_space( carrid, carrname, 1 ) AS label,\n         substring( url, 1, 10 )                  AS url10,\n         replace_regexpr( pcre = '\\.com$', value = url, with = '' ) AS host\n  INTO TABLE @DATA(lt_txt).",""],
+["SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)","abensql_arith_func.htm","sql",0,"DB에서 계산하는 숫자 함수예요. ABS, CEIL, FLOOR, DIV, DIVISION, MOD, ROUND가 있어요. 괄호 안쪽에 공백을 꼭 넣어요.","SELECT FROM sflight\n  FIELDS carrid,\n         div( seatsocc, 10 )             AS tens,\n         mod( seatsocc, 10 )             AS rest,\n         division( price, 3, 2 )         AS third,\n         round( price, 0 )               AS rounded\n  INTO TABLE @DATA(gt_num).",""],
+["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)","abensql_string_func.htm","sql",0,"DB에서 글자를 다루는 함수예요. 잇기, 자르기, 찾기, 바꾸기, 대소문자, 채우기·다듬기, 정규식(PCRE) 함수가 있어요.","SELECT FROM scarr\n  FIELDS carrid,\n         upper( carrname )                       AS name_up,\n         concat_with_space( carrid, carrname, 1 ) AS label,\n         substring( url, 1, 10 )                  AS url10,\n         replace_regexpr( pcre = '\\.com$', value = url, with = '' ) AS host\n  INTO TABLE @DATA(gt_txt).",""],
 ["COALESCE (SQL)","abensql_coalesce.htm","sql",0,"인수 중에서 NULL이 아닌 첫 값을 돌려줘요. 모두 NULL이면 NULL이에요. 외부 조인에서 빈 값을 기본값으로 바꿀 때 써요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid,\n         coalesce( p~connid, '0000' ) AS connid\n  INTO TABLE @DATA(gt_conn).",""],
-["UUID( ) (SQL)","abensql_uuid.htm","sql",0,"읽는 줄마다 새 UUID(RAW 길이 16)를 만들어요. 7.54부터 있어요.","SELECT FROM scarr\n  FIELDS uuid( ) AS id, carrid\n  INTO TABLE @DATA(lt_ids).",""],
-["SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)","abensql_type_conv_func.htm","sql",0,"바이트 값과 16진 글자를 서로 바꾸거나(BINTOHEX, HEXTOBIN), 긴 값을 LOB 타입으로 바꾸거나(TO_CLOB, TO_BLOB), 지오메트리 값을 GeoJSON 글자로 바꿔요(AS_GEO_JSON).","SELECT FROM demo_raw\n  FIELDS bintohex( raw16 ) AS hex,\n         hextobin( char32 ) AS raw\n  INTO TABLE @DATA(lt_hex).",""],
-["UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)","abensql_curr_unit_conv_func.htm","sql",0,"DB에서 수량 단위와 통화를 바꿔요. 단위는 T006 계열, 통화와 환율은 TCUR 계열 Customizing을 써요. 파라미터는 이름 = 값 모양이에요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         currency_conversion( amount             = price,\n                              source_currency    = currency,\n                              target_currency    = 'EUR',\n                              exchange_rate_date = fldate,\n                              on_error = @sql_currency_conversion=>c_on_error-set_to_null )\n           AS price_eur\n  INTO TABLE @DATA(lt_eur).",""],
-["SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)","abensql_date_func.htm","sql",0,"DB에서 날짜와 시각을 계산해요. 어떤 날짜 타입에도 쓰는 일반 함수(IS_VALID, EXTRACT_YEAR, ADD_DAYS ...)와 DATS·DATN·TIMS 전용 함수가 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         dats_add_days( fldate, 7 )                AS next_week,\n         dats_days_between( fldate, @sy-datum )    AS days_ago,\n         extract_month( fldate )                   AS month,\n         dayname( fldate )                         AS day_name\n  INTO TABLE @DATA(lt_date).",""],
-["SQL 타임스탬프·시간대 함수 (UTCL_, TSTMP_, ABAP_USER_TIMEZONE)","abensql_timestamp_func.htm","sql",0,"UTCLONG과 TIMESTAMP(DEC 15) 값을 다루는 함수와, 시스템·사용자 시간대를 읽는 함수예요.","SELECT FROM demo_ts\n  FIELDS id,\n         utcl_current( )                           AS now,\n         utcl_seconds_between( utcl1, utcl2 )      AS secs,\n         tstmp_add_seconds( tstmp   = ts,\n                            seconds = CAST( 3600 AS DEC( 15, 0 ) ),\n                            on_error = @sql_tstmp_add_seconds=>fail ) AS ts_plus1h,\n         abap_user_timezone( )                      AS user_tz\n  INTO TABLE @DATA(lt_ts).",""],
-["SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)","abensql_date_time_conversions.htm","sql",0,"타임스탬프와 날짜·시각 사이, 그리고 옛 타입(DATS, TIMS, TIMESTAMPL)과 새 타입(DATN, TIMN, UTCLONG) 사이를 DB에서 바꿔요.","SELECT FROM demo_ts\n  FIELDS id,\n         tstmp_to_dats( tstmp = ts, tzone = @lv_tz ) AS local_date,\n         tstmp_to_tims( tstmp = ts, tzone = @lv_tz ) AS local_time,\n         dats_to_datn( dats = d )                   AS d_new\n  INTO TABLE @DATA(lt_conv).",""],
-["SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)","abensql_agg_func.htm","sql",0,"집계 식에 쓰는 모든 함수예요. AVG, SUM, MIN, MAX, COUNT 말고도 MEDIAN, STDDEV, VAR, CORR, CORR_SPEARMAN, STRING_AGG, GROUPING, ALLOW_PRECISION_LOSS가 있어요.","SELECT FROM sflight\n  FIELDS carrid,\n         AVG( price AS DEC( 15, 2 ) )             AS avg_price,\n         MEDIAN( seatsocc )                       AS med_occ,\n         STRING_AGG( connid, ',' ORDER BY connid ) AS conns,\n         ALLOW_PRECISION_LOSS( SUM( price ) )     AS sum_price\n  GROUP BY carrid\n  INTO TABLE @DATA(lt_agg).",""],
-["SQL 윈도 식 (OVER, ROW_NUMBER, RANK ...)","abapselect_over.htm","sql",0,"결과 줄을 그룹(창, window)으로 나눠 줄마다 계산 값을 붙여요. GROUP BY와 달리 줄 수가 줄지 않아요. 순위(ROW_NUMBER, RANK), 앞뒤 줄 값(LEAD, LAG), 누적 합계 같은 것을 구해요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc,\n         ROW_NUMBER( ) OVER( PARTITION BY carrid ORDER BY seatsocc DESCENDING ) AS rn,\n         SUM( seatsocc ) OVER( PARTITION BY carrid )                           AS carr_total,\n         LAG( seatsocc ) OVER( PARTITION BY carrid, connid ORDER BY fldate )    AS prev_occ\n  INTO TABLE @DATA(lt_win).",""],
+["UUID( ) (SQL)","abensql_uuid.htm","sql",0,"읽는 줄마다 새 UUID(RAW 길이 16)를 만들어요. 7.54부터 있어요.","SELECT FROM scarr\n  FIELDS uuid( ) AS id, carrid\n  INTO TABLE @DATA(gt_ids).",""],
+["SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)","abensql_type_conv_func.htm","sql",0,"바이트 값과 16진 글자를 서로 바꾸거나(BINTOHEX, HEXTOBIN), 긴 값을 LOB 타입으로 바꾸거나(TO_CLOB, TO_BLOB), 지오메트리 값을 GeoJSON 글자로 바꿔요(AS_GEO_JSON).","SELECT FROM demo_raw\n  FIELDS bintohex( raw16 ) AS hex,\n         hextobin( char32 ) AS raw\n  INTO TABLE @DATA(gt_hex).",""],
+["UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)","abensql_curr_unit_conv_func.htm","sql",0,"DB에서 수량 단위와 통화를 바꿔요. 단위는 T006 계열, 통화와 환율은 TCUR 계열 Customizing을 써요. 파라미터는 이름 = 값 모양이에요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         currency_conversion( amount             = price,\n                              source_currency    = currency,\n                              target_currency    = 'EUR',\n                              exchange_rate_date = fldate,\n                              on_error = @sql_currency_conversion=>c_on_error-set_to_null )\n           AS price_eur\n  INTO TABLE @DATA(gt_eur).",""],
+["SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)","abensql_date_func.htm","sql",0,"DB에서 날짜와 시각을 계산해요. 어떤 날짜 타입에도 쓰는 일반 함수(IS_VALID, EXTRACT_YEAR, ADD_DAYS ...)와 DATS·DATN·TIMS 전용 함수가 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         dats_add_days( fldate, 7 )                AS next_week,\n         dats_days_between( fldate, @sy-datum )    AS days_ago,\n         extract_month( fldate )                   AS month,\n         dayname( fldate )                         AS day_name\n  INTO TABLE @DATA(gt_date).",""],
+["SQL 타임스탬프·시간대 함수 (UTCL_, TSTMP_, ABAP_USER_TIMEZONE)","abensql_timestamp_func.htm","sql",0,"UTCLONG과 TIMESTAMP(DEC 15) 값을 다루는 함수와, 시스템·사용자 시간대를 읽는 함수예요.","SELECT FROM demo_ts\n  FIELDS id,\n         utcl_current( )                           AS now,\n         utcl_seconds_between( utcl1, utcl2 )      AS secs,\n         tstmp_add_seconds( tstmp   = ts,\n                            seconds = CAST( 3600 AS DEC( 15, 0 ) ),\n                            on_error = @sql_tstmp_add_seconds=>fail ) AS ts_plus1h,\n         abap_user_timezone( )                      AS user_tz\n  INTO TABLE @DATA(gt_ts).",""],
+["SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)","abensql_date_time_conversions.htm","sql",0,"타임스탬프와 날짜·시각 사이, 그리고 옛 타입(DATS, TIMS, TIMESTAMPL)과 새 타입(DATN, TIMN, UTCLONG) 사이를 DB에서 바꿔요.","SELECT FROM demo_ts\n  FIELDS id,\n         tstmp_to_dats( tstmp = ts, tzone = @gv_tz ) AS local_date,\n         tstmp_to_tims( tstmp = ts, tzone = @gv_tz ) AS local_time,\n         dats_to_datn( dats = d )                   AS d_new\n  INTO TABLE @DATA(gt_conv).",""],
+["SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)","abensql_agg_func.htm","sql",0,"집계 식에 쓰는 모든 함수예요. AVG, SUM, MIN, MAX, COUNT 말고도 MEDIAN, STDDEV, VAR, CORR, CORR_SPEARMAN, STRING_AGG, GROUPING, ALLOW_PRECISION_LOSS가 있어요.","SELECT FROM sflight\n  FIELDS carrid,\n         AVG( price AS DEC( 15, 2 ) )             AS avg_price,\n         MEDIAN( seatsocc )                       AS med_occ,\n         STRING_AGG( connid, ',' ORDER BY connid ) AS conns,\n         ALLOW_PRECISION_LOSS( SUM( price ) )     AS sum_price\n  GROUP BY carrid\n  INTO TABLE @DATA(gt_agg).",""],
+["SQL 윈도 식 (OVER, ROW_NUMBER, RANK ...)","abapselect_over.htm","sql",0,"결과 줄을 그룹(창, window)으로 나눠 줄마다 계산 값을 붙여요. GROUP BY와 달리 줄 수가 줄지 않아요. 순위(ROW_NUMBER, RANK), 앞뒤 줄 값(LEAD, LAG), 누적 합계 같은 것을 구해요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc,\n         ROW_NUMBER( ) OVER( PARTITION BY carrid ORDER BY seatsocc DESCENDING ) AS rn,\n         SUM( seatsocc ) OVER( PARTITION BY carrid )                           AS carr_total,\n         LAG( seatsocc ) OVER( PARTITION BY carrid, connid ORDER BY fldate )    AS prev_occ\n  INTO TABLE @DATA(gt_win).",""],
 ["ABAP SQL: 조건 (sql_cond)","abenasql_cond.htm","sql",0,"ABAP SQL의 논리식이에요. 관계식(=, BETWEEN, LIKE, IN, IS NULL, EXISTS ...)을 AND, OR, NOT, 괄호로 묶어요. WHERE, HAVING, ON과 UPDATE·DELETE의 WHERE에 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE ( carrid = 'LH' OR carrid = 'UA' )\n    AND fldate BETWEEN @gv_from AND @gv_to\n    AND NOT seatsocc >= seatsmax\n  INTO TABLE @DATA(gt_flight).",""],
 ["SQL 조건: 비교 연산자, ALL / ANY / SOME","abenwhere_logexp_compare.htm","sql",0,"두 값을 =, <>, <, >, <=, >= 로 비교하거나, 서브쿼리 결과와 비교해요. 서브쿼리가 여러 줄이면 ALL(모두), ANY·SOME(하나라도)를 붙여요.","\" 가장 많이 탄 항공편\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE seatsocc = ( SELECT MAX( seatsocc ) FROM sflight )\n  INTO TABLE @DATA(gt_max).\n\n\" 모든 LH 편보다 많이 탄 편\nSELECT FROM sflight FIELDS carrid, connid\n  WHERE seatsocc > ALL ( SELECT seatsocc FROM sflight WHERE carrid = 'LH' )\n  INTO TABLE @DATA(gt_more).",""],
 ["SQL 조건: LIKE ... ESCAPE","abenwhere_logexp_like.htm","sql",0,"글자 패턴으로 비교해요. %는 아무 글자열(빈 것 포함), _는 아무 한 글자예요. 대소문자를 구분해요. %나 _ 자체를 찾으려면 ESCAPE로 이스케이프 문자를 정해요.","SELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrname LIKE 'L%'\n  INTO TABLE @DATA(gt_l).\n\nSELECT FROM zdoc FIELDS name\n  WHERE name LIKE '%#_v2' ESCAPE '#'     \" '_v2'로 끝나는 이름\n  INTO TABLE @DATA(gt_v2).",""],
@@ -16955,8 +17143,8 @@ D.push(
 ["SQL 조건: IN @range_tab (셀렉션 테이블)","abenwhere_logexp_seltab.htm","sql",0,"범위 테이블(SELECT-OPTIONS, RANGE OF)의 조건을 그대로 SQL 조건으로 써요. 테이블이 비어 있으면 조건은 항상 참이에요.","SELECT-OPTIONS so_carr FOR scarr-carrid.\n\nSELECT FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrid IN @so_carr\n  INTO TABLE @DATA(gt_carr).",""],
 ["SQL 조건: 동적 조건 (cond_syntax)","abenwhere_logexp_dynamic.htm","sql",0,"조건을 글자 변수(또는 글자 테이블)에 담아 실행 중에 정해요. 변수가 비어 있으면 참이에요. 문법이 틀리면 CX_SY_DYNAMIC_OSQL_ERROR가 나요.","DATA(gv_where) = |carrid = '{ escape( val = gv_carr format = cl_abap_format=>e_sql_lit ) }'|.\n\nTRY.\n    SELECT FROM spfli FIELDS carrid, connid\n      WHERE (gv_where)\n      INTO TABLE @DATA(gt_conn).\n  CATCH cx_sy_dynamic_osql_error.\nENDTRY.",""],
 ["SQL 서브쿼리 (subquery_clauses)","abenwhere_logexp_subquery.htm","sql",0,"조건 안에 넣는 SELECT예요. 비교(ALL/ANY/SOME), EXISTS, IN에서 써요. 바깥 컬럼을 참조하면 상관 서브쿼리(correlated)가 돼요. 한 문장에 SELECT는 50개까지예요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  WHERE c~carrid IN ( SELECT carrid FROM spfli\n                        WHERE cityfrom = 'FRANKFURT' )\n  INTO TABLE @DATA(gt_carr).",""],
-["SQL 경로 식 (\\_assoc)","abenabap_sql_path.htm","sql",0,"CDS 연관(association)이나 CTE 연관을 \\_이름으로 따라가며 다른 엔티티의 필드를 읽어요. 컴파일할 때 조인으로 바뀌어요. [ ]에 카디널리티, 조인 종류, 필터 조건을 줄 수 있어요.","SELECT FROM demo_cds_assoc_scarr AS c\n  FIELDS c~carrid,\n         \\_spfli[ (*) WHERE cityfrom = 'FRANKFURT' ]-connid AS connid\n  INTO TABLE @DATA(lt_conn).",""],
-["SQL 파라미터 전달 (CDS 입력 파라미터)","abenabap_sql_parameters.htm","sql",0,"입력 파라미터가 있는 CDS 엔티티를 FROM이나 경로 식에서 쓸 때 ( 이름 = 값, ... )으로 값을 넘겨요.","SELECT FROM demo_cds_param_view( p_date = @sy-datum, p_carr = 'LH' )\n  FIELDS *\n  INTO TABLE @DATA(lt_rows).",""]
+["SQL 경로 식 (\\_assoc)","abenabap_sql_path.htm","sql",0,"CDS 연관(association)이나 CTE 연관을 \\_이름으로 따라가며 다른 엔티티의 필드를 읽어요. 컴파일할 때 조인으로 바뀌어요. [ ]에 카디널리티, 조인 종류, 필터 조건을 줄 수 있어요.","SELECT FROM demo_cds_assoc_scarr AS c\n  FIELDS c~carrid,\n         \\_spfli[ (*) WHERE cityfrom = 'FRANKFURT' ]-connid AS connid\n  INTO TABLE @DATA(gt_conn).",""],
+["SQL 파라미터 전달 (CDS 입력 파라미터)","abenabap_sql_parameters.htm","sql",0,"입력 파라미터가 있는 CDS 엔티티를 FROM이나 경로 식에서 쓸 때 ( 이름 = 값, ... )으로 값을 넘겨요.","SELECT FROM demo_cds_param_view( pa_date = @sy-datum, pa_carr = 'LH' )\n  FIELDS *\n  INTO TABLE @DATA(gt_rows).",""]
 );
 
 Object.assign(DETAIL, {
@@ -16994,14 +17182,17 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)": {
-  g: [["종류", [
-    ["숫자", "INT1`` INT2`` INT4`` INT8``, DEC``, DECFLOAT16/34``, FLTP``", "INT4`-12`, DEC`1.50`"],
-    ["글자", "CHAR``, SSTRING``, STRING``", "CHAR`LH`"],
-    ["바이트", "RAW``, RAWSTRING``", "RAW`0A1B`"],
-    ["특별한 글자형", "NUMC``, CLNT``, LANG``", "NUMC`0400`, LANG`E`"],
-    ["날짜·시각", "DATS``, DATN``, TIMS``, TIMN``, UTCLONG``", "DATS`20261204`"],
-    ["금액·수량", "CURR``, CUKY``, QUAN``, UNIT``", "CUKY`EUR`"]
-  ], ["분류", "타입", "예"]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["종류", [
+      ["숫자", "INT1`` INT2`` INT4`` INT8``, DEC``, DECFLOAT16/34``, FLTP``", "INT4`-12`, DEC`1.50`"],
+      ["글자", "CHAR``, SSTRING``, STRING``", "CHAR`LH`"],
+      ["바이트", "RAW``, RAWSTRING``", "RAW`0A1B`"],
+      ["특별한 글자형", "NUMC``, CLNT``, LANG``", "NUMC`0400`, LANG`E`"],
+      ["날짜·시각", "DATS``, DATN``, TIMS``, TIMN``, UTCLONG``", "DATS`20261204`"],
+      ["금액·수량", "CURR``, CUKY``, QUAN``, UNIT``", "CUKY`EUR`"]
+    ], ["분류", "타입", "예"]]
+  ],
   n: [
     "LCHR, LRAW, GEOM_EWKB, PREC, ACCP, DF16_SCL, DF34_SCL에는 타입 리터럴이 없어요.",
     "그 타입이 받아들이는 값만 쓸 수 있어요. 리터럴 연산자 &로 이을 때 타입 이름은 맨 앞에 한 번만 써요: INT8`123` & `456`.",
@@ -17093,13 +17284,20 @@ Object.assign(DETAIL, {
   ]
 },
 "&& (SQL 문자열 식)": {
-  g: [["피연산자 규칙", [
-    ["리터럴", "비어 있지 않은 c 타입 글자 리터럴", "'-'"],
-    ["호스트 변수·식", "ABAP 타입 c", "@lv_sep"],
-    ["컬럼", "CHAR, CLNT, CUKY, LANG, UNIT", "carrid"],
-    ["결과", "CHAR, 최대 255자. c나 string에 넣을 수 있어요", ""]
-  ]]],
-  n: ["뒤 공백은 잘려요. 다만 CONSTANTS 상수와 공백만으로 된 글자 리터럴은 공백 하나를 남겨요.", "피연산자 하나라도 NULL이면 결과도 NULL이에요.", "버퍼를 건너뛰어요. 공백을 넣어 잇고 싶으면 CONCAT_WITH_SPACE를 써요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["피연산자 규칙", [
+      ["리터럴", "비어 있지 않은 c 타입 글자 리터럴", "'-'"],
+      ["호스트 변수·식", "ABAP 타입 c", "@gv_sep"],
+      ["컬럼", "CHAR, CLNT, CUKY, LANG, UNIT", "carrid"],
+      ["결과", "CHAR, 최대 255자. c나 string에 넣을 수 있어요", ""]
+    ]]
+  ],
+  n: [
+    "뒤 공백은 잘려요. 다만 CONSTANTS 상수와 공백만으로 된 글자 리터럴은 공백 하나를 남겨요.",
+    "피연산자 하나라도 NULL이면 결과도 NULL이에요.",
+    "버퍼를 건너뛰어요. 공백을 넣어 잇고 싶으면 CONCAT_WITH_SPACE를 써요."
+  ]
 },
 "CASE (SQL 식)": {
   lvl: "기본", pre: [],
@@ -17123,18 +17321,27 @@ Object.assign(DETAIL, {
   ]
 },
 "SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)": {
-  g: [["함수", [
-    ["ABS( x )", "절댓값. 결과 타입은 인수 타입", "abs( -5 ) → 5"],
-    ["CEIL( x ), FLOOR( x )", "올림, 내림 정수. 인수는 DECFLOAT나 소수 있는 DEC·CURR·QUAN", "ceil( price )"],
-    ["DIV( a, b )", "정수 나눗셈(반올림). 부호는 두 인수 부호로 정해요. 정수·소수 없는 DEC만", "div( 7, 2 )"],
-    ["DIVISION( a, b, dec )", "나눈 값을 dec 자리로 반올림. 결과 DEC (7.51)", "division( price, 3, 2 )"],
-    ["MOD( a, b )", "정수 나머지(양수나 음수)", "mod( 7, 3 ) → 1"],
-    ["ROUND( x, pos )", "pos > 0이면 소수 pos 자리, 0 이하면 정수 쪽 자리에서 반올림", "round( price, 0 )"]
-  ], ["함수", "뜻", "예"]]],
-  n: ["ABS, CEIL, DIV, FLOOR, MOD는 ABAP SQL Engine이 처리할 수 있어서 버퍼를 건너뛰지 않아요. DIVISION과 ROUND는 건너뛰어요.", "DIV, MOD에서 b가 0이면 예외가 나요."],
-  chk: ["ROUND의 정확한 반올림 방식과 결과 타입 규칙은 원문 표에서 다시 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["함수", [
+      ["ABS( x )", "절댓값. 결과 타입은 인수 타입", "abs( -5 ) → 5"],
+      ["CEIL( x ), FLOOR( x )", "올림, 내림 정수. 인수는 DECFLOAT나 소수 있는 DEC·CURR·QUAN", "ceil( price )"],
+      ["DIV( a, b )", "정수 나눗셈(반올림). 부호는 두 인수 부호로 정해요. 정수·소수 없는 DEC만", "div( 7, 2 )"],
+      ["DIVISION( a, b, dec )", "나눈 값을 dec 자리로 반올림. 결과 DEC (7.51)", "division( price, 3, 2 )"],
+      ["MOD( a, b )", "정수 나머지(양수나 음수)", "mod( 7, 3 ) → 1"],
+      ["ROUND( x, pos )", "pos > 0이면 소수 pos 자리, 0 이하면 정수 쪽 자리에서 반올림", "round( price, 0 )"]
+    ], ["함수", "뜻", "예"]]
+  ],
+  n: [
+    "ABS, CEIL, DIV, FLOOR, MOD는 ABAP SQL Engine이 처리할 수 있어서 버퍼를 건너뛰지 않아요. DIVISION과 ROUND는 건너뛰어요.",
+    "DIV, MOD에서 b가 0이면 예외가 나요."
+  ],
+  chk: [
+    "ROUND의 정확한 반올림 방식과 결과 타입 규칙은 원문 표에서 다시 확인해요."
+  ]
 },
 "SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)": {
+  lvl: "심화", pre: [],
   g: [
     ["잇기·자르기", [
       ["CONCAT( a, b )", "a와 b를 이어요 (뒤 공백 무시)", "concat( carrid, connid )"],
@@ -17152,17 +17359,16 @@ Object.assign(DETAIL, {
     ["채우기·다듬기", [
       ["LPAD( s, len, src ), RPAD( s, len, src )", "길이 len이 되게 왼쪽·오른쪽을 src로 채워요", "lpad( connid, 6, '0' )"],
       ["LTRIM( s, char ), RTRIM( s, char )", "앞·뒤의 char 글자를 지워요", "ltrim( connid, '0' )"]
-    ]],
-    ["정규식 (PCRE, 7.55~)", [
-      ["LIKE_REGEXPR( pcre = p, value = s )", "맞으면 1, 아니면 0", ""],
-      ["OCCURRENCES_REGEXPR( pcre = p, value = s )", "맞는 횟수", ""],
-      ["LOCATE_REGEXPR, LOCATE_REGEXPR_AFTER", "맞는 부분의 시작·끝 다음 위치", ""],
-      ["REPLACE_REGEXPR( pcre = p, value = s, with = w )", "맞는 부분 바꾸기 (start 파라미터는 7.56)", ""],
-      ["SUBSTRING_REGEXPR( pcre = p, value = s )", "맞는 부분 꺼내기 (7.56)", ""]
     ]]
   ],
-  n: ["CONCAT, CONCAT_WITH_SPACE, LEFT, LENGTH, LOWER, RIGHT, UPPER, SUBSTRING은 ABAP SQL Engine이 처리해요.", "인수 타입 제한(CHAR, SSTRING, NUMC ...)과 결과 길이 규칙은 함수마다 달라요."],
-  chk: ["정규식 함수의 선택 파라미터(occurrence, case_sensitive, group 등) 전체 목록은 원문에서 확인해요."]
+  n: [
+    "CONCAT, CONCAT_WITH_SPACE, LEFT, LENGTH, LOWER, RIGHT, UPPER, SUBSTRING은 ABAP SQL Engine이 처리해요.",
+    "인수 타입 제한(CHAR, SSTRING, NUMC ...)과 결과 길이 규칙은 함수마다 달라요.",
+    "나머지 옵션과 주의는 [[SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "정규식 함수의 선택 파라미터(occurrence, case_sensitive, group 등) 전체 목록은 원문에서 확인해요."
+  ]
 },
 "COALESCE (SQL)": {
   lvl: "기본", pre: [],
@@ -17178,23 +17384,37 @@ Object.assign(DETAIL, {
   ]
 },
 "UUID( ) (SQL)": {
-  g: [["규칙", [
-    ["UUID( )", "인수 없음. 줄마다 다른 RAW(16) 값", "uuid( ) AS id"]
-  ]]],
-  n: ["INSERT ... FROM ( SELECT uuid( ), ... )처럼 서브쿼리로 키를 만들 때 쓸 수 있어요.", "UUID를 쓰면 7.54 엄격 모드로 검사해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["UUID( )", "인수 없음. 줄마다 다른 RAW(16) 값", "uuid( ) AS id"]
+    ]]
+  ],
+  n: [
+    "INSERT ... FROM ( SELECT uuid( ), ... )처럼 서브쿼리로 키를 만들 때 쓸 수 있어요.",
+    "UUID를 쓰면 7.54 엄격 모드로 검사해요."
+  ]
 },
 "SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)": {
-  src: ["abensql_geo_conv_func.htm"],
-  g: [["함수", [
-    ["BINTOHEX( raw )", "RAW 값을 16진 글자(CHAR, 길이 2배)로", "bintohex( raw16 )"],
-    ["HEXTOBIN( char )", "16진 글자를 RAW로 (짝수 길이)", "hextobin( char32 )"],
-    ["TO_CLOB( s )", "SSTRING 등 글자 값을 STRING(CLOB)으로 (7.55)", ""],
-    ["TO_BLOB( raw )", "RAW 값을 RAWSTRING(BLOB)으로 (7.55)", ""],
-    ["AS_GEO_JSON( geom )", "GEOM_EWKB 지오메트리를 GeoJSON 글자로 (7.55)", ""]
-  ]]],
-  chk: ["각 함수의 인수 타입·길이 제한은 원문 표에서 확인해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["함수", [
+      ["BINTOHEX( raw )", "RAW 값을 16진 글자(CHAR, 길이 2배)로", "bintohex( raw16 )"],
+      ["HEXTOBIN( char )", "16진 글자를 RAW로 (짝수 길이)", "hextobin( char32 )"],
+      ["TO_CLOB( s )", "SSTRING 등 글자 값을 STRING(CLOB)으로 (7.55)", ""],
+      ["TO_BLOB( raw )", "RAW 값을 RAWSTRING(BLOB)으로 (7.55)", ""],
+      ["AS_GEO_JSON( geom )", "GEOM_EWKB 지오메트리를 GeoJSON 글자로 (7.55)", ""]
+    ]]
+  ],
+  chk: [
+    "각 함수의 인수 타입·길이 제한은 원문 표에서 확인해요."
+  ],
+  src: [
+    "abensql_geo_conv_func.htm"
+  ]
 },
 "UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)": {
+  lvl: "심화", pre: [],
   g: [
     ["UNIT_CONVERSION 파라미터", [
       ["quantity", "바꿀 수량 (QUAN, DEC 등)", "quantity = menge"],
@@ -17211,11 +17431,16 @@ Object.assign(DETAIL, {
       ["client, on_error", "클라이언트, 오류 처리 (실패·NULL·원래 값)", ""]
     ], ["파라미터", "뜻", "예"]]
   ],
-  n: ["UNIT_CONVERSION은 7.56부터예요.", "on_error 값은 클래스 SQL_CURRENCY_CONVERSION, SQL_UNIT_CONVERSION 같은 상수로 줘요."],
-  chk: ["on_error 상수 클래스 이름과 각 파라미터의 기본값은 서버의 원문 표에서 확인해요."]
+  n: [
+    "UNIT_CONVERSION은 7.56부터예요.",
+    "on_error 값은 클래스 SQL_CURRENCY_CONVERSION, SQL_UNIT_CONVERSION 같은 상수로 줘요."
+  ],
+  chk: [
+    "on_error 상수 클래스 이름과 각 파라미터의 기본값은 서버의 원문 표에서 확인해요."
+  ]
 },
 "SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)": {
-  src: ["abensql_time_func.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["일반 함수 (DATS, DATN, TIMS, TIMN, UTCLONG에 다 써요, 7.56)", [
       ["IS_VALID( x )", "올바른 날짜·시각이면 1", ""],
@@ -17232,11 +17457,18 @@ Object.assign(DETAIL, {
       ["DATN_DAYS_BETWEEN, DATN_ADD_DAYS, DATN_ADD_MONTHS", "DATN 전용 (7.55)", ""]
     ]]
   ],
-  n: ["DATS 함수들은 잘못된 날짜를 받으면 DB에 따라 오류가 나거나 NULL이에요. 먼저 IS_VALID로 걸러요."],
-  chk: ["잘못된 입력일 때의 결과(NULL, 예외, 0)는 함수마다 달라요. 원문 표에서 확인해요."]
+  n: [
+    "DATS 함수들은 잘못된 날짜를 받으면 DB에 따라 오류가 나거나 NULL이에요. 먼저 IS_VALID로 걸러요."
+  ],
+  chk: [
+    "잘못된 입력일 때의 결과(NULL, 예외, 0)는 함수마다 달라요. 원문 표에서 확인해요."
+  ],
+  src: [
+    "abensql_time_func.htm"
+  ]
 },
 "SQL 타임스탬프·시간대 함수 (UTCL_, TSTMP_, ABAP_USER_TIMEZONE)": {
-  src: ["abensql_timezone_func.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["UTCLONG", [
       ["UTCL_CURRENT( )", "지금 UTC 타임스탬프 (UTCLONG)", ""],
@@ -17254,23 +17486,36 @@ Object.assign(DETAIL, {
       ["ABAP_USER_TIMEZONE( [user =][, client =][, on_error =] )", "사용자 시간대 (USR02)", ""]
     ]]
   ],
-  n: ["on_error는 SQL_TSTMP_ADD_SECONDS 같은 클래스의 상수로 줘요(fail, set_to_null 등)."],
-  chk: ["on_error 상수 클래스 이름은 함수마다 달라요. 원문에서 확인해요."]
+  n: [
+    "on_error는 SQL_TSTMP_ADD_SECONDS 같은 클래스의 상수로 줘요(fail, set_to_null 등)."
+  ],
+  chk: [
+    "on_error 상수 클래스 이름은 함수마다 달라요. 원문에서 확인해요."
+  ],
+  src: [
+    "abensql_timezone_func.htm"
+  ]
 },
 "SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...)": {
-  g: [["함수", [
-    ["TSTMP_TO_DATS( tstmp =, tzone = ... )", "타임스탬프 → 그 시간대의 날짜", ""],
-    ["TSTMP_TO_TIMS( tstmp =, tzone = ... )", "타임스탬프 → 그 시간대의 시각", ""],
-    ["TSTMP_TO_DST( tstmp =, tzone = ... )", "그 시각이 서머타임이면 'X'", ""],
-    ["DATS_TIMS_TO_TSTMP( date =, time =, tzone = ... )", "날짜+시각+시간대 → 타임스탬프", ""],
-    ["TSTMPL_TO_UTCL / TSTMPL_FROM_UTCL", "긴 타임스탬프(DEC 21,7) ↔ UTCLONG", ""],
-    ["DATS_TO_DATN / DATS_FROM_DATN", "DATS ↔ DATN", ""],
-    ["TIMS_TO_TIMN / TIMS_FROM_TIMN", "TIMS ↔ TIMN", ""]
-  ]]],
-  n: ["선택 파라미터: client(시간대 Customizing 클라이언트), on_error(오류 처리), on_initial(초깃값 처리), on_null(NULL 처리).", "새 타입 쪽 함수(…_TO_DATN, …_TO_UTCL 등)는 7.55부터예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["함수", [
+      ["TSTMP_TO_DATS( tstmp =, tzone = ... )", "타임스탬프 → 그 시간대의 날짜", ""],
+      ["TSTMP_TO_TIMS( tstmp =, tzone = ... )", "타임스탬프 → 그 시간대의 시각", ""],
+      ["TSTMP_TO_DST( tstmp =, tzone = ... )", "그 시각이 서머타임이면 'X'", ""],
+      ["DATS_TIMS_TO_TSTMP( date =, time =, tzone = ... )", "날짜+시각+시간대 → 타임스탬프", ""],
+      ["TSTMPL_TO_UTCL / TSTMPL_FROM_UTCL", "긴 타임스탬프(DEC 21,7) ↔ UTCLONG", ""],
+      ["DATS_TO_DATN / DATS_FROM_DATN", "DATS ↔ DATN", ""]
+    ]]
+  ],
+  n: [
+    "선택 파라미터: client(시간대 Customizing 클라이언트), on_error(오류 처리), on_initial(초깃값 처리), on_null(NULL 처리).",
+    "새 타입 쪽 함수(…_TO_DATN, …_TO_UTCL 등)는 7.55부터예요.",
+    "나머지 옵션과 주의는 [[SQL 날짜·시간 변환 함수 (TSTMP_TO_DATS, DATS_TO_DATN ...), 세부]]에 모아 뒀어요."
+  ]
 },
 "SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)": {
-  src: ["abapselect_avg_as.htm", "abapselect_allow_precision_loss.htm"],
+  lvl: "심화", pre: ["SELECT, 집계 함수"],
   g: [
     ["함수", [
       ["AVG( [DISTINCT] col [AS dtype] )", "평균. AS로 결과 타입 지정 (DEC( l, d ), CURR, QUAN, D16N, D34N, FLTP)", "AVG( price AS DEC( 15, 2 ) )"],
@@ -17278,21 +17523,22 @@ Object.assign(DETAIL, {
       ["COUNT( * ), COUNT( [DISTINCT] sql_exp )", "줄 수, NULL이 아닌 값 수", ""],
       ["MEDIAN( sql_exp )", "중앙값 (7.55)", ""],
       ["STDDEV, VAR( sql_exp )", "표준편차, 분산 (7.55)", ""],
-      ["CORR, CORR_SPEARMAN( e1, e2 )", "상관계수 (7.55)", ""],
-      ["STRING_AGG( e[, sep] [ORDER BY ...] )", "글자를 구분자로 이어요 (7.54)", "STRING_AGG( connid, ',' )"],
-      ["PRODUCT( col )", "곱. 집계 식으로는 못 쓰고 다른 곳(CDS 등)용", ""],
-      ["GROUPING( col )", "GROUPING SETS에서 그 컬럼이 묶음에 안 들어갔으면 1", ""],
-      ["ALLOW_PRECISION_LOSS( SUM( ... ) )", "정확도를 조금 버리고 빠르게 (지금은 SUM만, 7.55)", ""]
+      ["CORR, CORR_SPEARMAN( e1, e2 )", "상관계수 (7.55)", ""]
     ], ["함수", "뜻", "예"]]
   ],
   n: [
     "AVG AS: col은 INT1~INT8, DEC, CURR, QUAN, FLTP여야 해요. 대상 타입은 원본 값 범위를 모두 담아야 하고(INT4면 정수 10자리 이상), FLTP는 FLTP에만 써요. 정확히 못 나타내면 반올림해요.",
     "집계 식은 SELECT 목록과 HAVING에만 써요. 인수로 AVG와 GROUPING은 컬럼만, 나머지는 SQL 식도 돼요.",
-    "결과가 대상 변수보다 크면 예외가 나요. 기본 설명은 [[SELECT, 집계 함수]]를 봐요."
+    "결과가 대상 변수보다 크면 예외가 나요. 기본 설명은 [[SELECT, 집계 함수]]를 봐요.",
+    "나머지 옵션과 주의는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapselect_avg_as.htm",
+    "abapselect_allow_precision_loss.htm"
   ]
 },
 "SQL 윈도 식 (OVER, ROW_NUMBER, RANK ...)": {
-  src: ["abensql_win_func.htm"],
+  lvl: "심화", pre: ["CL_ABAP_DBFEATURES"],
   order: "win_func OVER( [PARTITION BY 식, ...] [ORDER BY col [ASCENDING|DESCENDING], ... [ROWS BETWEEN 시작 AND 끝]] )",
   g: [
     ["OVER 안의 옵션", [
@@ -17309,7 +17555,13 @@ Object.assign(DETAIL, {
       ["FIRST_VALUE / LAST_VALUE( col )", "창의 첫·마지막 값 (7.55)", ""]
     ]]
   ],
-  n: ["윈도 식은 SELECT 목록에서만 써요. 집계 식을 윈도 함수의 인수로 넣을 수 있어요(GROUP BY와 같이).", "DB가 지원해야 해요. [[CL_ABAP_DBFEATURES]]의 WINDOWING으로 확인해요."]
+  n: [
+    "윈도 식은 SELECT 목록에서만 써요. 집계 식을 윈도 함수의 인수로 넣을 수 있어요(GROUP BY와 같이).",
+    "DB가 지원해야 해요. [[CL_ABAP_DBFEATURES]]의 WINDOWING으로 확인해요."
+  ],
+  src: [
+    "abensql_win_func.htm"
+  ]
 },
 "ABAP SQL: 조건 (sql_cond)": {
   lvl: "기본", pre: [],
@@ -17466,7 +17718,7 @@ Object.assign(DETAIL, {
   ]
 },
 "SQL 경로 식 (\\_assoc)": {
-  src: ["abenabap_sql_path_filter.htm", "abenabap_sql_path_restrictions.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["경로 식의 속성 [ ... ]", [
       ["카디널리티 (낱말)", "ONE TO ONE, ONE TO MANY, MANY TO ONE, EXACT ONE TO ... 등 (7.58, 권장)", "\\_spfli[ MANY TO ONE ]"],
@@ -17481,15 +17733,25 @@ Object.assign(DETAIL, {
     "FROM 절에서 카디널리티가 1보다 큰 경로를 쓰면 SELECT 목록에도 같은 경로를 써야 해요.",
     "INTO CORRESPONDING이나 @DATA( )를 쓰면 경로 식 컬럼에 AS 별칭을 붙여야 해요.",
     "ORDER BY PRIMARY KEY와 같이 쓸 수 없고, 클라이언트 컬럼을 ON 조건에 쓰는 연관, 대체 객체가 있는 대상은 안 돼요."
+  ],
+  src: [
+    "abenabap_sql_path_filter.htm",
+    "abenabap_sql_path_restrictions.htm"
   ]
 },
 "SQL 파라미터 전달 (CDS 입력 파라미터)": {
-  g: [["규칙", [
-    ["( p1 = a1, p2 = a2 )", "리터럴, 호스트 변수(@), 호스트 식을 넘겨요", "( p_date = @sy-datum )"],
-    ["@Environment.systemField #SYSTEM_...", "생략하면 시스템 값(날짜, 시각, 언어, 사용자)을 자동으로 넘겨요", ""],
-    ["@Environment.systemField #CLIENT", "넘기면 안 돼요. 지금 클라이언트(또는 USING CLIENT 값)를 자동으로 넘겨요", ""]
-  ]]],
-  n: ["FROM 절의 CDS 엔티티 뒤와 경로 식의 연관 뒤에 써요.", "넘기는 값은 파라미터 타입으로 값을 잃지 않고 바뀔 수 있어야 해요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["( p1 = a1, p2 = a2 )", "리터럴, 호스트 변수(@), 호스트 식을 넘겨요", "( pa_date = @sy-datum )"],
+      ["@Environment.systemField #SYSTEM_...", "생략하면 시스템 값(날짜, 시각, 언어, 사용자)을 자동으로 넘겨요", ""],
+      ["@Environment.systemField #CLIENT", "넘기면 안 돼요. 지금 클라이언트(또는 USING CLIENT 값)를 자동으로 넘겨요", ""]
+    ]]
+  ],
+  n: [
+    "FROM 절의 CDS 엔티티 뒤와 경로 식의 연관 뒤에 써요.",
+    "넘기는 값은 파라미터 타입으로 값을 잃지 않고 바뀔 수 있어야 해요."
+  ]
 }
 });
 
@@ -17498,18 +17760,18 @@ Object.assign(DETAIL, {
 D.push(
 ["SELECT 절 구성 (mainquery_clauses)","abapselect_mainquery.htm","sql",0,"단독 SELECT 문장의 메인 쿼리에 쓰는 절과 옵션 전체예요. SINGLE, FROM, FIELDS(또는 SELECT 목록), FOR ALL ENTRIES, WHERE, GROUP BY, HAVING, ORDER BY, INTO, ABAP 옵션 순서로 써요.","SELECT FROM sflight\n  FIELDS carrid, connid, SUM( seatsocc ) AS occ\n  WHERE fldate >= @sy-datum\n  GROUP BY carrid, connid\n  HAVING SUM( seatsocc ) > 100\n  ORDER BY occ DESCENDING\n  INTO TABLE @DATA(gt_sum)\n  UP TO 10 ROWS.",""],
 ["ENDSELECT (SELECT 반복)","abapendselect.htm","sql",0,"INTO TABLE 없이 여러 줄을 읽는 SELECT는 반복(SELECT 루프)이 되고 ENDSELECT로 닫아요. 줄마다(또는 PACKAGE SIZE 묶음마다) 한 번씩 반복 본문이 실행돼요.","SELECT carrid, connid, fldate\n  FROM sflight\n  WHERE carrid = 'LH'\n  INTO @DATA(gs_flight).\n  \" 줄마다 실행 (sy-dbcnt = 지금까지 읽은 줄 수)\nENDSELECT.\nIF sy-subrc <> 0.\n  \" 한 줄도 없었어요\nENDIF.",""],
-["UNION, INTERSECT, EXCEPT","abapunion.htm","sql",0,"여러 쿼리의 결과를 집합처럼 합쳐요. UNION은 합집합, INTERSECT는 교집합, EXCEPT는 차집합이에요. 기본은 중복을 없애고(DISTINCT), UNION ALL은 중복도 남겨요.","SELECT FROM spfli FIELDS carrid, cityfrom AS city\n  WHERE carrid = 'LH'\nUNION\nSELECT FROM spfli FIELDS carrid, cityto AS city\n  WHERE carrid = 'LH'\nORDER BY city\nINTO TABLE @DATA(lt_cities).",""],
+["UNION, INTERSECT, EXCEPT","abapunion.htm","sql",0,"여러 쿼리의 결과를 집합처럼 합쳐요. UNION은 합집합, INTERSECT는 교집합, EXCEPT는 차집합이에요. 기본은 중복을 없애고(DISTINCT), UNION ALL은 중복도 남겨요.","SELECT FROM spfli FIELDS carrid, cityfrom AS city\n  WHERE carrid = 'LH'\nUNION\nSELECT FROM spfli FIELDS carrid, cityto AS city\n  WHERE carrid = 'LH'\nORDER BY city\nINTO TABLE @DATA(gt_cities).",""],
 ["SELECT, FROM (데이터 소스)","abapfrom_clause.htm","sql",0,"어디서 읽을지 정해요. DB 테이블, View, CDS 엔티티, 인터널 테이블(@itab) 등을 하나 쓰거나 JOIN으로 묶어요.","SELECT FROM scarr AS c\n  FIELDS c~carrid, c~carrname\n  INTO TABLE @DATA(gt_carr).\n\nDATA(gv_tab) = `SPFLI`.\nSELECT FROM (gv_tab)\n  FIELDS carrid, connid\n  INTO TABLE @DATA(gt_any).",""],
 ["SELECT, FROM @itab","abapselect_itab.htm","sql",0,"인터널 테이블을 DB 테이블처럼 SELECT의 데이터 소스로 써요. 별칭(AS)이 꼭 필요해요. ABAP SQL Engine이 처리할 수 있으면 메모리에서, 아니면 DB 임시 테이블로 옮겨서 처리해요.","SELECT FROM @gt_spfli AS s\n  INNER JOIN scarr AS c ON c~carrid = s~carrid\n  FIELDS s~carrid, s~connid, c~carrname\n  INTO TABLE @DATA(gt_join).",""],
 ["SELECT, 선택 목록 (FIELDS, DISTINCT, *, AS)","abapselect_clause.htm","sql",0,"결과의 컬럼을 정해요. *는 모든 컬럼, 소스~*는 그 소스의 모든 컬럼이에요. 아니면 SQL 식을 쉼표로 나열하고 AS로 별칭을 붙여요.","SELECT DISTINCT carrid, cityfrom\n  FROM spfli\n  INTO TABLE @DATA(gt_a).\n\nSELECT FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  FIELDS f~*, c~carrname AS name\n  INTO TABLE @DATA(gt_b).",""],
-["SQL 계층 (CDS 계층, HIERARCHY 생성기)","abenselect_hierarchy.htm","sql",0,"부모-자식 관계(계층 연관)로 만든 계층 데이터를 FROM에서 읽어요. CDS 계층, HIERARCHY( ... ) 생성기, CTE 계층 세 가지가 있고, 결과에 HIERARCHY_LEVEL 같은 계층 컬럼이 붙어요.","SELECT FROM HIERARCHY(\n         SOURCE demo_cds_parent_child\n         CHILD TO PARENT ASSOCIATION _parent\n         START WHERE parent IS INITIAL\n         SIBLINGS ORDER BY id )\n  FIELDS id, parent, hierarchy_level, hierarchy_rank\n  INTO TABLE @DATA(lt_tree).",""],
-["SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)","abenselect_hierarchy_navigators.htm","sql",0,"SQL 계층에서 시작 노드의 자손, 조상, 형제를 고르거나(노드 탐색기), 자손·조상 값을 집계해요(집계 탐색기). FROM 절에 데이터 소스로 써요.","SELECT FROM HIERARCHY_DESCENDANTS(\n         SOURCE demo_cds_simple_tree( p_id = 1 )\n         START WHERE id = 2\n         DISTANCE FROM 1 TO 2 )\n  FIELDS id, parent, hierarchy_distance\n  INTO TABLE @DATA(lt_desc).",""],
-["WITH, HIERARCHY (CTE 계층)","abapwith_hierarchy.htm","sql",0,"공통 테이블 식(CTE)을 SQL 계층으로 내보내요. 그 CTE의 서브쿼리는 SQL 계층 하나만 읽어야 하고, 뒤 쿼리에서 계층처럼(탐색기의 SOURCE 등) 쓸 수 있어요.","WITH +tree AS (\n  SELECT FROM demo_cds_simple_tree( p_id = 1 )\n    FIELDS id, parent )\n  WITH HIERARCHY demo_cds_simple_tree\nSELECT FROM HIERARCHY_DESCENDANTS( SOURCE +tree START WHERE id = 1 )\n  FIELDS id, parent\n  INTO TABLE @DATA(lt_rows).",""],
-["WITH, ASSOCIATIONS (CTE 연관)","abapwith_associations.htm","sql",0,"공통 테이블 식에 연관(association)을 붙여 내보내요. 기존 CDS 연관을 경로 식으로 다시 내보내거나, JOIN ... AS _이름 ON ...으로 새 CTE 연관을 정의해요. 뒤 쿼리에서 경로 식으로 따라갈 수 있어요.","WITH +carr AS ( SELECT FROM scarr FIELDS carrid, carrname )\n  WITH ASSOCIATIONS (\n    JOIN TO MANY spfli AS _conn ON +carr~carrid = _conn~carrid )\nSELECT FROM +carr\n  FIELDS carrname, \\_conn-connid AS connid\n  INTO TABLE @DATA(lt_conn).",""],
-["GROUP BY GROUPING SETS, GROUPING( )","abapgrouping_sets_clause.htm","sql",0,"한 SELECT에서 여러 묶음 기준(grouping set)으로 따로 집계해 한 결과로 합쳐요. UNION으로 여러 번 쓰는 것보다 짧고 빨라요. GROUPING( col )으로 그 컬럼이 집계되었는지(1) 알 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         SUM( seatsocc )   AS occ,\n         GROUPING( connid ) AS is_total\n  GROUP BY GROUPING SETS ( ( carrid, connid ), ( carrid ), ( ) )\n  INTO TABLE @DATA(lt_sum).",""],
-["SELECT, INTO 대상 (@DATA, @FINAL, NEW)","abapselect_into_target.htm","sql",0,"INTO 절의 대상을 쓰는 네 가지 방법이에요. 미리 선언한 변수(@dobj), 인라인 선언(@DATA, @FINAL), 새 익명 데이터 객체를 만들고 참조를 받기(NEW @dref, NEW @DATA(dref))예요.","SELECT FROM scarr\n  FIELDS carrid, carrname\n  INTO TABLE @DATA(lt_carr).          \" 인라인\n\nSELECT SINGLE FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrid = 'LH'\n  INTO NEW @DATA(lr_carr).            \" 익명 객체 참조\nWRITE lr_carr->carrname.",""],
-["SELECT, INDICATORS (NULL 표시자)","abapselect_indicators.htm","sql",0,"결과의 어느 컬럼이 NULL이었는지 표시자로 받아요. 대상 구조에 표시자용 하위 구조(STRUCTURE)나 바이트 필드(BITFIELD)를 두고 INDICATORS로 지정해요. 7.54부터예요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid, p~connid\n  INTO TABLE @DATA(lt_rows)\n  INDICATORS NULL STRUCTURE null_ind.\n\nLOOP AT lt_rows INTO DATA(ls_row) WHERE null_ind-connid = 'X'.\n  \" 노선이 없는 항공사\nENDLOOP.",""],
-["SELECT, 대입 규칙 (결과 → ABAP 타입)","abenselect_into_conversion.htm","sql",0,"SELECT·WITH·FETCH가 결과 컬럼을 ABAP 변수에 넣을 때의 규칙이에요. 어떤 Dictionary 타입을 어떤 ABAP 타입에 넣을 수 있는지와, 길이가 다를 때 자르고 채우는 방법을 정해요.","DATA lv_name TYPE c LENGTH 10.\n\nSELECT SINGLE carrname        \" CHAR 20\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @lv_name.              \" 오른쪽이 잘려요",""]
+["SQL 계층 (CDS 계층, HIERARCHY 생성기)","abenselect_hierarchy.htm","sql",0,"부모-자식 관계(계층 연관)로 만든 계층 데이터를 FROM에서 읽어요. CDS 계층, HIERARCHY( ... ) 생성기, CTE 계층 세 가지가 있고, 결과에 HIERARCHY_LEVEL 같은 계층 컬럼이 붙어요.","SELECT FROM HIERARCHY(\n         SOURCE demo_cds_parent_child\n         CHILD TO PARENT ASSOCIATION _parent\n         START WHERE parent IS INITIAL\n         SIBLINGS ORDER BY id )\n  FIELDS id, parent, hierarchy_level, hierarchy_rank\n  INTO TABLE @DATA(gt_tree).",""],
+["SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)","abenselect_hierarchy_navigators.htm","sql",0,"SQL 계층에서 시작 노드의 자손, 조상, 형제를 고르거나(노드 탐색기), 자손·조상 값을 집계해요(집계 탐색기). FROM 절에 데이터 소스로 써요.","SELECT FROM HIERARCHY_DESCENDANTS(\n         SOURCE demo_cds_simple_tree( p_id = 1 )\n         START WHERE id = 2\n         DISTANCE FROM 1 TO 2 )\n  FIELDS id, parent, hierarchy_distance\n  INTO TABLE @DATA(gt_desc).",""],
+["WITH, HIERARCHY (CTE 계층)","abapwith_hierarchy.htm","sql",0,"공통 테이블 식(CTE)을 SQL 계층으로 내보내요. 그 CTE의 서브쿼리는 SQL 계층 하나만 읽어야 하고, 뒤 쿼리에서 계층처럼(탐색기의 SOURCE 등) 쓸 수 있어요.","WITH +tree AS (\n  SELECT FROM demo_cds_simple_tree( p_id = 1 )\n    FIELDS id, parent )\n  WITH HIERARCHY demo_cds_simple_tree\nSELECT FROM HIERARCHY_DESCENDANTS( SOURCE +tree START WHERE id = 1 )\n  FIELDS id, parent\n  INTO TABLE @DATA(gt_rows).",""],
+["WITH, ASSOCIATIONS (CTE 연관)","abapwith_associations.htm","sql",0,"공통 테이블 식에 연관(association)을 붙여 내보내요. 기존 CDS 연관을 경로 식으로 다시 내보내거나, JOIN ... AS _이름 ON ...으로 새 CTE 연관을 정의해요. 뒤 쿼리에서 경로 식으로 따라갈 수 있어요.","WITH +carr AS ( SELECT FROM scarr FIELDS carrid, carrname )\n  WITH ASSOCIATIONS (\n    JOIN TO MANY spfli AS _conn ON +carr~carrid = _conn~carrid )\nSELECT FROM +carr\n  FIELDS carrname, \\_conn-connid AS connid\n  INTO TABLE @DATA(gt_conn).",""],
+["GROUP BY GROUPING SETS, GROUPING( )","abapgrouping_sets_clause.htm","sql",0,"한 SELECT에서 여러 묶음 기준(grouping set)으로 따로 집계해 한 결과로 합쳐요. UNION으로 여러 번 쓰는 것보다 짧고 빨라요. GROUPING( col )으로 그 컬럼이 집계되었는지(1) 알 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         SUM( seatsocc )   AS occ,\n         GROUPING( connid ) AS is_total\n  GROUP BY GROUPING SETS ( ( carrid, connid ), ( carrid ), ( ) )\n  INTO TABLE @DATA(gt_sum).",""],
+["SELECT, INTO 대상 (@DATA, @FINAL, NEW)","abapselect_into_target.htm","sql",0,"INTO 절의 대상을 쓰는 네 가지 방법이에요. 미리 선언한 변수(@dobj), 인라인 선언(@DATA, @FINAL), 새 익명 데이터 객체를 만들고 참조를 받기(NEW @dref, NEW @DATA(dref))예요.","SELECT FROM scarr\n  FIELDS carrid, carrname\n  INTO TABLE @DATA(gt_carr).          \" 인라인\n\nSELECT SINGLE FROM scarr\n  FIELDS carrid, carrname\n  WHERE carrid = 'LH'\n  INTO NEW @DATA(lr_carr).            \" 익명 객체 참조\nWRITE lr_carr->carrname.",""],
+["SELECT, INDICATORS (NULL 표시자)","abapselect_indicators.htm","sql",0,"결과의 어느 컬럼이 NULL이었는지 표시자로 받아요. 대상 구조에 표시자용 하위 구조(STRUCTURE)나 바이트 필드(BITFIELD)를 두고 INDICATORS로 지정해요. 7.54부터예요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid, p~connid\n  INTO TABLE @DATA(gt_rows)\n  INDICATORS NULL STRUCTURE null_ind.\n\nLOOP AT gt_rows INTO DATA(gs_row) WHERE null_ind-connid = 'X'.\n  \" 노선이 없는 항공사\nENDLOOP.",""],
+["SELECT, 대입 규칙 (결과 → ABAP 타입)","abenselect_into_conversion.htm","sql",0,"SELECT·WITH·FETCH가 결과 컬럼을 ABAP 변수에 넣을 때의 규칙이에요. 어떤 Dictionary 타입을 어떤 ABAP 타입에 넣을 수 있는지와, 길이가 다를 때 자르고 채우는 방법을 정해요.","DATA gv_name TYPE c LENGTH 10.\n\nSELECT SINGLE carrname        \" CHAR 20\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @gv_name.              \" 오른쪽이 잘려요",""]
 );
 
 Object.assign(DETAIL, {
@@ -17565,7 +17827,7 @@ Object.assign(DETAIL, {
   ]
 },
 "UNION, INTERSECT, EXCEPT": {
-  src: ["abapunion_clause.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["연산자", [
       ["UNION [DISTINCT]", "합집합. 중복 줄은 하나만", ""],
@@ -17585,8 +17847,10 @@ Object.assign(DETAIL, {
     "단독 문장에서 ORDER BY, INTO, abap_options는 마지막 쿼리 뒤에 써요. ORDER BY PRIMARY KEY는 안 되고, ORDER BY 컬럼은 모든 SELECT에 같은 이름으로 있어야 해요(~ 없이).",
     "INTO CORRESPONDING이나 @DATA( )를 쓰면 모든 SELECT의 컬럼 이름이 맞아야 해요. 이름은 첫 SELECT 것을 써요.",
     "결과는 항상 여러 줄이라 SINGLE을 못 쓰고, 지금은 UP TO, OFFSET도 쓸 수 없어요.",
-    "OPEN CURSOR, WITH의 CTE 정의, 서브쿼리, INSERT ... FROM ( SELECT ... )에서도 쓸 수 있어요.",
-    "ABAP SQL Engine이 처리하지 못해서 버퍼를 건너뛰어요. 묶을 수 있는 SELECT 개수는 DB마다 한계가 있어요."
+    "나머지 옵션과 주의는 [[UNION, INTERSECT, EXCEPT, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapunion_clause.htm"
   ]
 },
 "SELECT, FROM (데이터 소스)": {
@@ -17664,7 +17928,7 @@ Object.assign(DETAIL, {
   ]
 },
 "SQL 계층 (CDS 계층, HIERARCHY 생성기)": {
-  src: ["abenselect_hierarchy_data.htm", "abenselect_cds_hierarchy.htm", "abenselect_hierarchy_generator.htm", "abenselect_cte_hierarchy.htm", "abenddddl_hierarchy.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["SQL 계층 종류", [
       ["cds_hierarchy[( 파라미터 )]", "DEFINE HIERARCHY로 정의한 CDS 계층", "FROM demo_cds_simple_tree( p_id = 1 )"],
@@ -17677,12 +17941,7 @@ Object.assign(DETAIL, {
       ["PERIOD FROM f1 TO f2 VALID FROM a TO b", "기간이 있는 계층에서 유효 기간 노드만", ""],
       ["START WHERE cond", "루트 노드 조건 (필수)", "START WHERE parent IS INITIAL"],
       ["SIBLINGS ORDER BY f [ASC|DESC]", "형제 노드 순서", ""],
-      ["DEPTH n", "루트부터 몇 단계까지", ""],
-      ["MULTIPLE PARENTS NOT ALLOWED | LEAVES ONLY | ALLOWED", "부모가 여럿인 노드 처리", ""],
-      ["ORPHANS IGNORE | ERROR | ROOT", "부모가 없는 노드(고아) 처리", ""],
-      ["CYCLES ERROR | BREAKUP", "순환 처리", ""],
-      ["LOAD BULK | INCREMENTAL", "계층 만드는 방식", ""],
-      ["GENERATE SPANTREE", "노드마다 경로 하나만 남긴 신장 트리", ""]
+      ["DEPTH n", "루트부터 몇 단계까지", ""]
     ]],
     ["계층 컬럼", [
       ["HIERARCHY_RANK (INT8)", "노드 고유 번호", ""],
@@ -17693,11 +17952,24 @@ Object.assign(DETAIL, {
       ["NODE_ID, PARENT_ID (SSTRING 1333)", "연관 대상 필드를 이은 내부 키", ""]
     ], ["컬럼", "뜻", "비고"]]
   ],
-  n: ["계층 데이터는 DB가 지원해야 해요(HIERARCHIES). 7.53 엄격 모드가 되고, 버퍼를 건너뛰어요.", "계층 컬럼은 * 나 ~* 로는 읽히지 않아요. 필요하면 이름으로 적어요."],
-  chk: ["PARENT_ID, VALID_FROM 같은 나머지 계층 컬럼과 LOAD 옵션 세부 내용은 원문 표에서 확인해요."]
+  n: [
+    "계층 데이터는 DB가 지원해야 해요(HIERARCHIES). 7.53 엄격 모드가 되고, 버퍼를 건너뛰어요.",
+    "계층 컬럼은 * 나 ~* 로는 읽히지 않아요. 필요하면 이름으로 적어요.",
+    "나머지 옵션과 주의는 [[SQL 계층 (CDS 계층, HIERARCHY 생성기), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "PARENT_ID, VALID_FROM 같은 나머지 계층 컬럼과 LOAD 옵션 세부 내용은 원문 표에서 확인해요."
+  ],
+  src: [
+    "abenselect_hierarchy_data.htm",
+    "abenselect_cds_hierarchy.htm",
+    "abenselect_hierarchy_generator.htm",
+    "abenselect_cte_hierarchy.htm",
+    "abenddddl_hierarchy.htm"
+  ]
 },
 "SQL 계층 탐색기 (HIERARCHY_DESCENDANTS ...)": {
-  src: ["abenselect_hierarchy_node_navis.htm", "abenselect_hierarchy_agg_navis.htm", "abenselect_hierarchy_desc_agg.htm", "abenselect_hierarchy_ancs_agg.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["노드 탐색기", [
       ["HIERARCHY_DESCENDANTS( SOURCE h START WHERE c [DISTANCE [FROM n1] [TO n2]] )", "시작 노드의 자손(자기 포함). 컬럼 HIERARCHY_DISTANCE", ""],
@@ -17711,33 +17983,53 @@ Object.assign(DETAIL, {
       ["HIERARCHY_ANCESTORS_AGGREGATE( SOURCE h [START WHERE c] MEASURES ... [WHERE c] )", "시작 노드부터 그 노드까지 조상 경로 값을 집계", ""]
     ]]
   ],
-  n: ["탐색기는 SQL 계층의 연관을 그대로 노출해요.", "MEASURES에 쓸 수 있는 집계 함수는 정해져 있어요(COUNT, SUM, MIN, MAX, STRING_AGG 등)."],
-  chk: ["MEASURES에 쓸 수 있는 집계 함수 목록과 WITH SUBTOTAL 등 추가 줄의 정확한 모양은 원문에서 확인해요."]
+  n: [
+    "탐색기는 SQL 계층의 연관을 그대로 노출해요.",
+    "MEASURES에 쓸 수 있는 집계 함수는 정해져 있어요(COUNT, SUM, MIN, MAX, STRING_AGG 등)."
+  ],
+  chk: [
+    "MEASURES에 쓸 수 있는 집계 함수 목록과 WITH SUBTOTAL 등 추가 줄의 정확한 모양은 원문에서 확인해요."
+  ],
+  src: [
+    "abenselect_hierarchy_node_navis.htm",
+    "abenselect_hierarchy_agg_navis.htm",
+    "abenselect_hierarchy_desc_agg.htm",
+    "abenselect_hierarchy_ancs_agg.htm"
+  ]
 },
 "WITH, HIERARCHY (CTE 계층)": {
-  g: [["규칙", [
-    ["WITH HIERARCHY 이름", "서브쿼리가 읽는 SQL 계층의 이름이나 별칭. HIERARCHY( ) 생성기는 별칭 필수예요.", ""],
-    ["WITH HIERARCHY (hierarchy_syntax)", "동적. 비어 있으면 계층으로 내보내지 않아요", ""],
-    ["서브쿼리", "데이터 소스는 SQL 계층 하나만", ""],
-    ["결과 컬럼", "계층 컬럼이 붙어요. SELECT 목록에 계층 컬럼과 같은 이름 금지예요.", ""]
-  ]]]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["WITH HIERARCHY 이름", "서브쿼리가 읽는 SQL 계층의 이름이나 별칭. HIERARCHY( ) 생성기는 별칭 필수예요.", ""],
+      ["WITH HIERARCHY (hierarchy_syntax)", "동적. 비어 있으면 계층으로 내보내지 않아요", ""],
+      ["서브쿼리", "데이터 소스는 SQL 계층 하나만", ""],
+      ["결과 컬럼", "계층 컬럼이 붙어요. SELECT 목록에 계층 컬럼과 같은 이름 금지예요.", ""]
+    ]]
+  ]
 },
 "WITH, ASSOCIATIONS (CTE 연관)": {
-  src: ["abapwith_associations_using.htm", "abapwith_associations_defining.htm"],
-  g: [["모양", [
-    ["WITH ASSOCIATIONS ( 경로 [AS 별칭] [REDIRECTED TO +cte VIA 대상] )", "기존 CDS·CTE 연관을 경로 끝에서 다시 내보내요. REDIRECTED로 대상을 다른 CTE로 돌려요", ""],
-    ["WITH ASSOCIATIONS ( JOIN [TO ONE|MANY] 대상 AS _이름 ON 조건 )", "새 CTE 연관을 정의해요 (7.54)", "JOIN TO MANY spfli AS _conn ON ..."],
-    ["WITH ASSOCIATIONS (assoc_syntax)", "동적 지정", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["WITH ASSOCIATIONS ( 경로 [AS 별칭] [REDIRECTED TO +cte VIA 대상] )", "기존 CDS·CTE 연관을 경로 끝에서 다시 내보내요. REDIRECTED로 대상을 다른 CTE로 돌려요", ""],
+      ["WITH ASSOCIATIONS ( JOIN [TO ONE|MANY] 대상 AS _이름 ON 조건 )", "새 CTE 연관을 정의해요 (7.54)", "JOIN TO MANY spfli AS _conn ON ..."],
+      ["WITH ASSOCIATIONS (assoc_syntax)", "동적 지정", ""]
+    ]]
+  ],
   n: [
     "CTE 연관을 경로 식으로 쓰면 FROM 뒤에서는 INNER JOIN, 컬럼 지정에서는 LEFT OUTER JOIN으로 바뀌어요.",
     "ON 조건에서 연관 대상 필드는 _이름~필드, 원본 필드는 +cte~필드로 써요(이름이 겹칠 때 필수).",
     "연관의 ON 조건에 쓰인 원본 필드는 모두 CTE의 SELECT 목록에 있어야 해요.",
     "내보낸 연관은 뒤의 CTE에서 다시 내보내거나, HIERARCHY 생성기의 계층 연관으로 쓸 수 있어요."
+  ],
+  src: [
+    "abapwith_associations_using.htm",
+    "abapwith_associations_defining.htm"
   ]
 },
 "GROUP BY GROUPING SETS, GROUPING( )": {
-  src: ["abengrouping_function.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["모양", [
       ["GROUPING SETS ( ( a, b ), ( a ), ( ) )", "묶음 기준 세 개를 따로 집계해 합쳐요. ( )는 전체 합계", ""],
@@ -17750,15 +18042,21 @@ Object.assign(DETAIL, {
     "집계된 컬럼 자리에는 NULL이 들어가요. 원래 NULL이었는지 집계 때문인지 GROUPING( )으로 구별해요.",
     "GROUPING( )은 SELECT 목록과 HAVING에서, GROUPING SETS가 있을 때만 써요. 인수 컬럼은 GROUP BY에 있어야 해요.",
     "정렬이 필요하면 ORDER BY를 써요(PRIMARY KEY도 돼요). DB가 지원해야 해요(GROUPING_SETS). 7.53 엄격 모드."
+  ],
+  src: [
+    "abengrouping_function.htm"
   ]
 },
 "SELECT, INTO 대상 (@DATA, @FINAL, NEW)": {
-  g: [["모양", [
-    ["@dobj", "미리 선언한 변수, 구조, 인터널 테이블", "INTO @ls_carr"],
-    ["@DATA(dobj) | @FINAL(dobj)", "인라인 선언. 결과 컬럼으로 타입이 정해져요", "INTO TABLE @DATA(lt)"],
-    ["NEW @dref", "익명 데이터 객체를 만들고 참조 변수 dref가 가리켜요", "INTO NEW @lr"],
-    ["NEW @DATA(dref) | @FINAL(dref)", "참조 변수도 인라인 선언", "INTO TABLE NEW @DATA(lr_tab)"]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["@dobj", "미리 선언한 변수, 구조, 인터널 테이블", "INTO @gs_carr"],
+      ["@DATA(dobj) | @FINAL(dobj)", "인라인 선언. 결과 컬럼으로 타입이 정해져요", "INTO TABLE @DATA(lt)"],
+      ["NEW @dref", "익명 데이터 객체를 만들고 참조 변수 dref가 가리켜요", "INTO NEW @lr"],
+      ["NEW @DATA(dref) | @FINAL(dref)", "참조 변수도 인라인 선언", "INTO TABLE NEW @DATA(lr_tab)"]
+    ]]
+  ],
   n: [
     "@DATA로 만든 인터널 테이블은 빈 키(empty key)의 표준 테이블이에요. 컬럼 이름은 컬럼 이름이나 별칭이에요.",
     "목록 ( a, b )에는 네 모양을 섞어 쓸 수 있어요. 구조·테이블 하나에는 하나만 골라요.",
@@ -17766,12 +18064,15 @@ Object.assign(DETAIL, {
   ]
 },
 "SELECT, INDICATORS (NULL 표시자)": {
-  g: [["모양", [
-    ["INDICATORS [NOT] NULL STRUCTURE null_ind", "대상 구조의 하위 구조 null_ind에 컬럼마다 표시. 성분은 c(1) 또는 x(1)", ""],
-    ["INDICATORS [NOT] NULL BITFIELD null_ind", "바이트 필드 하나에 컬럼마다 1비트", ""],
-    ["INDICATORS (indicator_syntax)", "동적 지정", ""],
-    ["NULL / NOT NULL", "NULL이면 표시 / NULL이 아니면 표시", ""]
-  ]]],
+  lvl: "심화", pre: ["CL_ABAP_DBFEATURES"],
+  g: [
+    ["모양", [
+      ["INDICATORS [NOT] NULL STRUCTURE null_ind", "대상 구조의 하위 구조 null_ind에 컬럼마다 표시. 성분은 c(1) 또는 x(1)", ""],
+      ["INDICATORS [NOT] NULL BITFIELD null_ind", "바이트 필드 하나에 컬럼마다 1비트", ""],
+      ["INDICATORS (indicator_syntax)", "동적 지정", ""],
+      ["NULL / NOT NULL", "NULL이면 표시 / NULL이 아니면 표시", ""]
+    ]]
+  ],
   n: [
     "대상은 구조나 구조 줄의 인터널 테이블이어야 해요.",
     "CORRESPONDING이 없으면 표시자 하위 구조는 대상의 마지막 성분이어야 해요. CORRESPONDING이 있으면 어디든 되지만 결과 컬럼 이름과 겹치면 안 돼요.",
@@ -17780,6 +18081,7 @@ Object.assign(DETAIL, {
   ]
 },
 "SELECT, 대입 규칙 (결과 → ABAP 타입)": {
+  lvl: "심화", pre: ["ABAP SQL: 작업 영역 규칙"],
   g: [
     ["넣을 수 있는 타입", [
       ["CHAR, CLNT, CUKY, LANG, SSTRING, STRING, UNIT", "c, string", ""],
@@ -17787,8 +18089,7 @@ Object.assign(DETAIL, {
       ["RAW, RAWSTRING, GEOM_EWKB", "x, xstring", ""],
       ["INT1~INT8, DEC, CURR, QUAN, PREC", "(b, s,) i, int8, p, f", ""],
       ["FLTP", "f", ""],
-      ["DECFLOAT16 / DECFLOAT34 계열", "decfloat16 / decfloat34", ""],
-      ["DATS, DATN / TIMS, TIMN / UTCLONG", "d / t / utclong", ""]
+      ["DECFLOAT16 / DECFLOAT34 계열", "decfloat16 / decfloat34", ""]
     ], ["결과 컬럼 타입", "ABAP 타입", "비고"]],
     ["넣는 방법", [
       ["c, x 대상", "왼쪽부터. 짧으면 오른쪽이 잘리고, 길면 공백·0x00으로 채워요", ""],
@@ -17798,57 +18099,73 @@ Object.assign(DETAIL, {
       ["NULL", "타입 초깃값", ""]
     ]]
   ],
-  n: ["이 규칙은 * 로 모든 컬럼을 CORRESPONDING 없이 wa에 넣을 때는 쓰지 않아요(그때는 [[ABAP SQL: 작업 영역 규칙]]).", "열거형 변수에는 넣을 수 없어요. LOB를 참조 변수에 넣는 규칙은 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터)]]를 봐요."]
+  n: [
+    "이 규칙은 * 로 모든 컬럼을 CORRESPONDING 없이 wa에 넣을 때는 쓰지 않아요(그때는 [[ABAP SQL: 작업 영역 규칙]]).",
+    "열거형 변수에는 넣을 수 없어요. LOB를 참조 변수에 넣는 규칙은 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터)]]를 봐요.",
+    "나머지 옵션과 주의는 [[SELECT, 대입 규칙 (결과 → ABAP 타입), 세부]]에 모아 뒀어요."
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 4: DB 접근(ABAP SQL)·파일 (4) 쓰기, LOB 핸들 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP SQL 쓰기: 대상 (target, 동적 테이블 이름)","abapiumd_target.htm","sql",0,"INSERT, UPDATE, MODIFY, DELETE가 바꿀 DB 테이블(또는 DDIC Table View)을 정해요. 이름을 정적으로 쓰거나 괄호 안 변수로 실행 중에 정하고, 뒤에 클라이언트 옵션을 붙일 수 있어요.","DATA(lv_tab) = `ZLOG`.\n\nINSERT (lv_tab) FROM @ls_log.\n\nDELETE FROM (lv_tab)\n  WHERE created_on < @lv_limit.",""],
-["UPDATE dbtab, SET 식 (col = f, col = col + f)","abapupdate_set_expression.htm","sql",0,"UPDATE ... SET 뒤에 쓰는 변경 식이에요. 값을 넣거나(col = f), 지금 값에 더하거나 빼요(col = col + f, col = col - f). 쉼표로 여러 개를 쓰고, 컬럼 하나는 한 번만 써요.","UPDATE sflight\n  SET seatsocc = seatsocc + @lv_booked,\n      price    = @lv_new_price\n  WHERE carrid = @lv_carrid\n    AND connid = @lv_connid\n    AND fldate = @lv_date.",""],
-["UPDATE dbtab, SET INDICATORS","abapupdate_set_indicator.htm","sql",0,"UPDATE FROM wa/itab로 고칠 때 모든 필드를 덮어쓰지 않고, 표시(X)한 필드만 바꿔요. 원본 구조의 마지막 성분에 컬럼마다 표시용 성분을 가진 하위 구조(set_ind)를 둬요. 7.55부터예요.","TYPES ty_upd TYPE sflight WITH INDICATORS set_ind TYPE abap_bool.\nDATA ls_upd TYPE ty_upd.\n\nls_upd = CORRESPONDING #( ls_flight ).\nls_upd-price = '999.00'.\nls_upd-set_ind-price = abap_true.        \" price만 바꿔요\n\nUPDATE sflight FROM @ls_upd INDICATORS SET STRUCTURE set_ind.",""],
-["INSERT, MODIFY dbtab FROM ( SELECT ... )","abapinsert_from_select.htm","sql",0,"서브쿼리 결과를 바로 DB 테이블에 넣거나(INSERT) 넣고 고쳐요(MODIFY). 데이터를 ABAP으로 가져오지 않아서 빨라요.","INSERT zsflight_copy FROM (\n  SELECT FROM sflight\n    FIELDS carrid, connid, fldate, seatsocc\n    WHERE fldate < @lv_limit ).\n\nMODIFY zcarr_sum FROM (\n  SELECT FROM sflight\n    FIELDS carrid, SUM( seatsocc ) AS occ\n    GROUP BY carrid ).",""],
+["ABAP SQL 쓰기: 대상 (target, 동적 테이블 이름)","abapiumd_target.htm","sql",0,"INSERT, UPDATE, MODIFY, DELETE가 바꿀 DB 테이블(또는 DDIC Table View)을 정해요. 이름을 정적으로 쓰거나 괄호 안 변수로 실행 중에 정하고, 뒤에 클라이언트 옵션을 붙일 수 있어요.","DATA(gv_tab) = `ZLOG`.\n\nINSERT (gv_tab) FROM @gs_log.\n\nDELETE FROM (gv_tab)\n  WHERE created_on < @gv_limit.",""],
+["UPDATE dbtab, SET 식 (col = f, col = col + f)","abapupdate_set_expression.htm","sql",0,"UPDATE ... SET 뒤에 쓰는 변경 식이에요. 값을 넣거나(col = f), 지금 값에 더하거나 빼요(col = col + f, col = col - f). 쉼표로 여러 개를 쓰고, 컬럼 하나는 한 번만 써요.","UPDATE sflight\n  SET seatsocc = seatsocc + @gv_booked,\n      price    = @gv_new_price\n  WHERE carrid = @gv_carrid\n    AND connid = @gv_connid\n    AND fldate = @gv_date.",""],
+["UPDATE dbtab, SET INDICATORS","abapupdate_set_indicator.htm","sql",0,"UPDATE FROM wa/itab로 고칠 때 모든 필드를 덮어쓰지 않고, 표시(X)한 필드만 바꿔요. 원본 구조의 마지막 성분에 컬럼마다 표시용 성분을 가진 하위 구조(set_ind)를 둬요. 7.55부터예요.","TYPES ty_upd TYPE sflight WITH INDICATORS set_ind TYPE abap_bool.\nDATA gs_upd TYPE ty_upd.\n\ngs_upd = CORRESPONDING #( gs_flight ).\ngs_upd-price = '999.00'.\ngs_upd-set_ind-price = abap_true.        \" price만 바꿔요\n\nUPDATE sflight FROM @gs_upd INDICATORS SET STRUCTURE set_ind.",""],
+["INSERT, MODIFY dbtab FROM ( SELECT ... )","abapinsert_from_select.htm","sql",0,"서브쿼리 결과를 바로 DB 테이블에 넣거나(INSERT) 넣고 고쳐요(MODIFY). 데이터를 ABAP으로 가져오지 않아서 빨라요.","INSERT zsflight_copy FROM (\n  SELECT FROM sflight\n    FIELDS carrid, connid, fldate, seatsocc\n    WHERE fldate < @gv_limit ).\n\nMODIFY zcarr_sum FROM (\n  SELECT FROM sflight\n    FIELDS carrid, SUM( seatsocc ) AS occ\n    GROUP BY carrid ).",""],
 ["ABAP SQL: LOB 핸들 (스트리밍·로케이터)","abenstreams_locators.htm","sql",0,"STRING, RAWSTRING 같은 큰 값(LOB)을 통째로 옮기지 않고 조금씩 읽고 쓰는 방법이에요. 리더·라이터 스트림은 조각 단위로 처리하고, 로케이터는 DB에 있는 LOB의 일부나 길이를 바로 알아내요.","DATA lo_reader TYPE REF TO cl_abap_db_x_reader.\n\nSELECT SINGLE picture\n  FROM demo_blob_table\n  WHERE name = @lv_name\n  INTO @lo_reader.\n\nWHILE lo_reader->data_available( ).\n  DATA(lv_part) = lo_reader->read( 1000 ).\nENDWHILE.\nlo_reader->close( ).",""],
 ["INSERT, UPDATE, MODIFY dbtab: LOB 핸들 (라이터 스트림)","abenium_lob.htm","sql",0,"INSERT, UPDATE, MODIFY에서 LOB 컬럼을 라이터 스트림으로 조금씩 쓰거나, 로케이터로 다른 LOB를 DB 안에서 복사해요.","DATA lo_writer TYPE REF TO cl_abap_db_c_writer.\n\nUPDATE demo_lob_table SET clob1 = @lo_writer WHERE key1 = 'A'.\nlo_writer->write( `첫 조각` ).\nlo_writer->write( `둘째 조각` ).\nlo_writer->close( ).",""]
 );
 
 Object.assign(DETAIL, {
 "ABAP SQL 쓰기: 대상 (target, 동적 테이블 이름)": {
-  src: ["abenabap_sql_writing.htm"],
-  p: [
-    "쓰기 문장은 [[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]예요. 모두 대상 뒤에 클라이언트 옵션([[ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)]])과 연결 옵션([[ABAP SQL: CONNECTION (DB 연결 지정)]])을 붙일 수 있어요.",
-    "쓰기는 지금 DB LUW 안에서 바로 실행돼요. 확정은 [[COMMIT WORK]], 취소는 [[ROLLBACK WORK]]로 해요. 여러 화면에 걸친 변경은 [[CALL FUNCTION ... IN UPDATE TASK]]로 모아서 실행해요.",
-    "RAP의 BDEF 파생 타입으로 만든 구조·테이블을 쓸 때는 끝에 MAPPING FROM ENTITY를 붙여 컬럼 이름을 매핑해요."
+  lvl: "심화", pre: ["INSERT dbtab", "UPDATE", "MODIFY dbtab"],
+  p: ["쓰기 문장은 [[INSERT dbtab]], [[UPDATE]], [[MODIFY dbtab]], [[DELETE dbtab]]예요. 모두 대상 뒤에 클라이언트 옵션([[ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)]])과 연결 옵션([[ABAP SQL: CONNECTION (DB 연결 지정)]])을 붙일 수 있어요.", "쓰기는 지금 DB LUW 안에서 바로 실행돼요. 확정은 [[COMMIT WORK]], 취소는 [[ROLLBACK WORK]]로 해요. 여러 화면에 걸친 변경은 [[CALL FUNCTION ... IN UPDATE TASK]]로 모아서 실행해요.", "RAP의 BDEF 파생 타입으로 만든 구조·테이블을 쓸 때는 끝에 MAPPING FROM ENTITY를 붙여 컬럼 이름을 매핑해요."],
+  g: [
+    ["대상", [
+      ["dbtab", "ABAP Dictionary의 DB 테이블", "INSERT scarr FROM @ls"],
+      ["view", "DB 테이블 하나만 참조하고 변경이 허용된 DDIC Table View. External View, CDS 엔티티는 안 돼요", ""],
+      ["(target_syntax)", "글자 변수나 글자 테이블로 이름 지정. 대소문자 상관없음. 오류는 CX_SY_DYNAMIC_OSQL_ERROR", "UPDATE (gv_tab) FROM @ls"],
+      ["MAPPING FROM ENTITY", "BDEF 파생 타입 구조·테이블의 필드를 매핑해요", "INSERT ztab FROM @ls MAPPING FROM ENTITY"]
+    ]]
   ],
-  g: [["대상", [
-    ["dbtab", "ABAP Dictionary의 DB 테이블", "INSERT scarr FROM @ls"],
-    ["view", "DB 테이블 하나만 참조하고 변경이 허용된 DDIC Table View. External View, CDS 엔티티는 안 돼요", ""],
-    ["(target_syntax)", "글자 변수나 글자 테이블로 이름 지정. 대소문자 상관없음. 오류는 CX_SY_DYNAMIC_OSQL_ERROR", "UPDATE (lv_tab) FROM @ls"],
-    ["MAPPING FROM ENTITY", "BDEF 파생 타입 구조·테이블의 필드를 매핑해요", "INSERT ztab FROM @ls MAPPING FROM ENTITY"]
-  ]]],
-  n: ["View는 키 필드가 앞에 모여 있는 것만 쓸 수 있어요.", "동적 테이블 이름은 외부 입력을 그대로 쓰지 말고 CL_ABAP_DYN_PRG로 검사해요."]
+  n: [
+    "View는 키 필드가 앞에 모여 있는 것만 쓸 수 있어요.",
+    "동적 테이블 이름은 외부 입력을 그대로 쓰지 말고 CL_ABAP_DYN_PRG로 검사해요."
+  ],
+  src: [
+    "abenabap_sql_writing.htm"
+  ]
 },
 "UPDATE dbtab, SET 식 (col = f, col = col + f)": {
-  g: [["모양", [
-    ["col = f", "값 넣기. f는 리터럴, 호스트 변수·식, 내장 함수, CAST, 같은 테이블의 다른 컬럼(dbtab~comp)", "price = @lv_price"],
-    ["col = col + f / col = col - f", "지금 값에 더하기·빼기 (숫자 컬럼)", "seatsocc = seatsocc + 1"],
-    ["(expr_syntax)", "변경 식을 동적으로", "SET (lv_set)"],
-    ["col = @lo_writer / @lo_locator", "LOB 컬럼에 라이터 스트림·로케이터", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["col = f", "값 넣기. f는 리터럴, 호스트 변수·식, 내장 함수, CAST, 같은 테이블의 다른 컬럼(dbtab~comp)", "price = @gv_price"],
+      ["col = col + f / col = col - f", "지금 값에 더하기·빼기 (숫자 컬럼)", "seatsocc = seatsocc + 1"],
+      ["(expr_syntax)", "변경 식을 동적으로", "SET (gv_set)"],
+      ["col = @lo_writer / @lo_locator", "LOB 컬럼에 라이터 스트림·로케이터", ""]
+    ]]
+  ],
   n: [
     "WHERE를 안 쓰면 테이블(지금 클라이언트)의 모든 줄이 바뀌어요.",
     "f를 컬럼 타입으로 바꿀 때 값을 잃으면 안 돼요. 변환 오류는 잡을 수 없는 예외가 될 수 있어요. 더하기·빼기로 범위를 넘으면 DB 오류(CX_SY_OPEN_SQL_DB)예요.",
     "클라이언트 컬럼과 PK 필드도 SET으로 바꿀 수는 있지만, 바꾼 결과가 중복 키면 sy-subrc = 4예요."
   ],
-  chk: ["PK 필드를 SET으로 바꿀 때의 정확한 제한은 원문에서 확인해요."]
+  chk: [
+    "PK 필드를 SET으로 바꿀 때의 정확한 제한은 원문에서 확인해요."
+  ]
 },
 "UPDATE dbtab, SET INDICATORS": {
-  g: [["모양", [
-    ["INDICATORS SET STRUCTURE set_ind", "set_ind에서 X(c) 또는 0x01(x)로 표시한 필드만 바꿔요", ""],
-    ["INDICATORS NOT SET STRUCTURE set_ind", "반대: 표시한 필드만 빼고 바꿔요", ""],
-    ["INDICATORS (indicator_syntax)", "동적 지정", ""]
-  ]]],
+  lvl: "심화", pre: [],
+  g: [
+    ["모양", [
+      ["INDICATORS SET STRUCTURE set_ind", "set_ind에서 X(c) 또는 0x01(x)로 표시한 필드만 바꿔요", ""],
+      ["INDICATORS NOT SET STRUCTURE set_ind", "반대: 표시한 필드만 빼고 바꿔요", ""],
+      ["INDICATORS (indicator_syntax)", "동적 지정", ""]
+    ]]
+  ],
   n: [
     "set_ind는 원본 구조의 마지막 성분이어야 하고, DB 테이블 컬럼마다 c(1)이나 x(1) 성분이 하나씩 있어야 해요. 키 필드 자리도 있어야 하지만 키에는 효과가 없어요.",
     "TYPES ... WITH INDICATORS로 이런 구조를 쉽게 만들어요.",
@@ -17857,20 +18174,25 @@ Object.assign(DETAIL, {
   ]
 },
 "INSERT, MODIFY dbtab FROM ( SELECT ... )": {
+  lvl: "심화", pre: [],
   order: "{ FROM 소스 FIELDS 목록 | 목록 FROM 소스 } [WHERE] [GROUP BY] [HAVING] [ORDER BY [UP TO n ROWS [OFFSET o]]] [%_HINTS] [PRIVILEGED ACCESS]",
-  g: [["규칙", [
-    ["컬럼 수", "클라이언트 컬럼을 빼고 PK 컬럼 수 이상, 대상 컬럼 수 이하", ""],
-    ["컬럼 대응", "위치대로 대상 컬럼에 들어가요. 타입이 맞아야 해요", ""],
-    ["클라이언트 종속 대상", "서브쿼리의 소스 중 하나는 클라이언트 종속이어야 해요", ""],
-    ["USING [ALL] CLIENTS [IN] (서브쿼리)", "이때는 INSERT/MODIFY에 CLIENT SPECIFIED를 꼭 써야 해요", ""],
-    ["기본·USING CLIENT (서브쿼리)", "SELECT 목록 첫 컬럼으로 클라이언트 컬럼을 쓰지 않아요", ""]
-  ]]],
+  g: [
+    ["규칙", [
+      ["컬럼 수", "클라이언트 컬럼을 빼고 PK 컬럼 수 이상, 대상 컬럼 수 이하", ""],
+      ["컬럼 대응", "위치대로 대상 컬럼에 들어가요. 타입이 맞아야 해요", ""],
+      ["클라이언트 종속 대상", "서브쿼리의 소스 중 하나는 클라이언트 종속이어야 해요", ""],
+      ["USING [ALL] CLIENTS [IN] (서브쿼리)", "이때는 INSERT/MODIFY에 CLIENT SPECIFIED를 꼭 써야 해요", ""],
+      ["기본·USING CLIENT (서브쿼리)", "SELECT 목록 첫 컬럼으로 클라이언트 컬럼을 쓰지 않아요", ""]
+    ]]
+  ],
   n: [
     "INSERT는 중복 키가 생기면 CX_SY_OPEN_SQL_DB 예외가 나요.",
     "MODIFY FROM 서브쿼리는 DB가 지원해야 해요(MODIFY_FROM_SELECT). 7.53 엄격 모드.",
     "서브쿼리에서 대상 테이블 자신을 읽을 수 있는지는 DB에 따라 달라요."
   ],
-  chk: ["대상 테이블을 서브쿼리에서 읽을 때의 정확한 제한은 원문에서 확인해요."]
+  chk: [
+    "대상 테이블을 서브쿼리에서 읽을 때의 정확한 제한은 원문에서 확인해요."
+  ]
 },
 "ABAP SQL: LOB 핸들 (스트리밍·로케이터)": {
   src: ["abenabap_sql_streaming.htm", "abenlocators.htm", "abenlob_interfaces.htm", "abenselect_into_lob_handles.htm", "abapselect_creating.htm"],
@@ -18802,7 +19124,6 @@ N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_
 
 
 
-N("SET UPDATE TASK LOCAL", "sy-subrc: 0 켜짐, 1 이미 일반 업데이트 모듈을 등록해서 못 켬. VB2(낮은 우선순위) 모듈에는 효과가 없어요.", "로컬 업데이트는 별도 업데이트 세션이 아니라 지금 ABAP 세션의 새 내부 세션에서 돌아요.");
 
 
 })();
