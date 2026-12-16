@@ -1,10 +1,10 @@
 // ===== 원본 전체 묶음 4: DB 접근(ABAP SQL)·파일 (1) ABAP SQL 기본, 클라이언트, 버퍼, 엄격 모드, 시스템 클래스 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP-Managed Database Objects","abenabap_managed_db_objects.htm","sql",0,"ABAP 쪽 도구(ABAP Dictionary, ABAP CDS, AMDP)로 만들고 관리하는 DB 객체예요. Transparent Table, DDIC View, CDS 엔티티, AMDP 프로시저가 여기에 들어가요. ABAP SQL, AMDP, Native SQL 세 가지로 접근할 수 있는데 ABAP SQL이 기본이에요.","\" 기본: ABAP SQL로 접근해요\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr).\n\n\" AMDP 프로시저는 메서드 호출로 불러요\nlcl_amdp=>get_flights( EXPORTING iv_carrid = 'LH'\n                       IMPORTING et_flight = DATA(lt_flight) ).",""],
+["ABAP-Managed Database Objects","abenabap_managed_db_objects.htm","sql",0,"ABAP 쪽 도구(ABAP Dictionary, ABAP CDS, AMDP)로 만들고 관리하는 DB 객체예요. Transparent Table, DDIC View, CDS 엔티티, AMDP 프로시저가 여기에 들어가요. ABAP SQL, AMDP, Native SQL 세 가지로 접근할 수 있는데 ABAP SQL이 기본이에요.","\" 기본: ABAP SQL로 접근해요\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(gt_carr).\n\n\" AMDP 프로시저는 메서드 호출로 불러요\nlcl_amdp=>get_flights( EXPORTING iv_carrid = 'LH'\n                       IMPORTING et_flight = DATA(gt_flight) ).",""],
 ["ABAP SQL 개요","abenabap_sql.htm","sql",0,"ABAP 문장으로 쓰는 SQL이에요. DB 종류에 맞는 SQL로 바꿔 보내고, 클라이언트 조건이나 CDS 접근 제어 같은 ABAP 전용 부분을 끼워 넣어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\n\nSELECT FROM sflight\n  FIELDS carrid, connid, fldate, seatsocc\n  WHERE carrid = @gv_carrid\n  INTO TABLE @DATA(gt_flight).\n\nUPDATE zflight_copy SET seatsocc = seatsocc + 1   \" zflight_copy는 예시 Z 테이블이에요\n  WHERE carrid = @gv_carrid AND connid = @gv_connid.",""],
 ["ABAP SQL: 클라이언트 처리 (USING CLIENT, CLIENTS)","abenabap_sql_client_handling.htm","sql",0,"ABAP SQL은 클라이언트 컬럼(MANDT)을 알아서 처리해요(implicit client handling). 읽을 때는 지금 클라이언트 조건을 몰래 붙이고, 쓸 때는 클라이언트 값을 지금 클라이언트로 채워요. 다른 클라이언트를 다뤄야 할 때만 USING CLIENT / USING [ALL] CLIENTS [IN]으로 바꿔요.","\" 클라이언트 100의 데이터 읽기\nSELECT carrid, carrname\n  FROM scarr USING CLIENT '100'\n  INTO TABLE @DATA(lt_carr).\n\n\" 범위 테이블에 든 클라이언트 모두\nSELECT carrid FROM scarr\n  USING CLIENTS IN @lr_client\n  INTO TABLE @DATA(lt_any).",""],
-["ABAP SQL: NULL 값","abenabap_sql_null_values.htm","sql",0,"NULL은 DB가 '값이 정해지지 않음'을 나타내는 특별한 값이에요. ABAP 변수에는 NULL이 없어서, 결과를 변수에 넣을 때 타입의 초깃값으로 바뀌어요. 외부 조인, 집계 함수, SQL 식에서 생길 수 있어요.","SELECT c~carrid, p~connid\n  FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  WHERE p~connid IS NULL          \" 노선이 없는 항공사\n  INTO TABLE @DATA(lt_no_conn).\n\nSELECT carrid, coalesce( currcode, 'EUR' ) AS curr\n  FROM scarr INTO TABLE @DATA(lt_curr).",""],
+["ABAP SQL: NULL 값","abenabap_sql_null_values.htm","sql",0,"NULL은 DB가 '값이 정해지지 않음'을 나타내는 특별한 값이에요. ABAP 변수에는 NULL이 없어서, 결과를 변수에 넣을 때 타입의 초깃값으로 바뀌어요. 외부 조인, 집계 함수, SQL 식에서 생길 수 있어요.","SELECT c~carrid, p~connid\n  FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  WHERE p~connid IS NULL          \" 노선이 없는 항공사\n  INTO TABLE @DATA(gt_no_conn).\n\nSELECT carrid, coalesce( currcode, 'EUR' ) AS curr\n  FROM scarr INTO TABLE @DATA(gt_curr).",""],
 ["ABAP SQL Engine","abenabap_sql_engine.htm","sql",0,"DB가 아니라 애플리케이션 서버 메모리에서 SQL을 처리하는 부분이에요. 테이블 버퍼에 있는 데이터와 SELECT ... FROM @itab로 읽는 인터널 테이블을 처리해요. 지원하지 않는 문법을 쓰면 버퍼를 건너뛰거나 인터널 테이블을 DB로 보내요.","\" 인터널 테이블을 SQL로 읽기 (ABAP SQL Engine이 처리)\nSELECT carrid, connid, upper( cityfrom ) AS city\n  FROM @lt_spfli AS s\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_lh).",""],
 ["테이블 버퍼링 (Table Buffering)","abensap_puffering.htm","sql",0,"자주 읽고 거의 안 바뀌는 테이블을 애플리케이션 서버의 공유 메모리(테이블 버퍼)에 담아 두는 기능이에요. ABAP SQL로 읽을 때 버퍼에 있으면 DB에 가지 않아서 50~500배 빨라질 수 있어요. 버퍼링 여부와 종류는 테이블(또는 View)의 기술 설정에서 정해요.","\" scarr처럼 버퍼링된 테이블: 키 전체를 = 로 주면 버퍼에서 읽어요\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = @lv_carrid\n  INTO @DATA(lv_name).",""],
 ["SELECT, BYPASSING BUFFER","abapselect_bypassing_buffer.htm","sql",0,"버퍼링된 테이블이라도 버퍼를 보지 않고 DB에서 바로 읽어요. 방금 바뀐 최신 값을 꼭 봐야 할 때 써요.","SELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr)\n  BYPASSING BUFFER.",""],
@@ -12,7 +12,7 @@ D.push(
 ["ABAP SQL: CONNECTION (DB 연결 지정)","abapselect_connection.htm","sql",0,"ABAP SQL 문장을 표준 연결 대신 다른 DB 연결(보조 연결이나 서비스 연결)에서 실행해요. SELECT, OPEN CURSOR와 INSERT, UPDATE, MODIFY, DELETE에 쓸 수 있어요.","\" DBCON에 등록된 보조 연결\nSELECT carrid, carrname\n  FROM scarr\n  INTO TABLE @DATA(lt_carr)\n  CONNECTION ('ZSEC_DB').\n\n\" 표준 DB에 대한 서비스 연결 (별도 DB LUW)\nINSERT zlog FROM @ls_log CONNECTION ('R/3*LOG').\nCOMMIT CONNECTION ('R/3*LOG').",""],
 ["ABAP SQL 엄격 모드 (Strict Mode)","abenabap_sql_strict_modes.htm","sql",0,"새 릴리스의 ABAP SQL 기능을 하나라도 쓰면 그 문장 전체를 더 엄격하게 검사하는 규칙이에요. 예를 들어 @ 호스트 변수를 쓰면 7.40 SP05 엄격 모드가 되어, 모든 호스트 변수에 @를 붙이고 목록을 쉼표로 나눠야 해요. 경고였던 것이 오류가 돼요.","\" @를 하나라도 쓰면 엄격 모드: 모든 변수에 @, 쉼표 목록\nSELECT carrid, connid          \" 쉼표 필수\n  FROM spfli\n  WHERE carrid = @lv_carrid    \" @ 필수\n  INTO TABLE @DATA(lt_conn).   \" INTO는 맨 끝 (7.40 SP08)",""],
 ["ABAP SQL: 작업 영역 규칙","abenabap_sql_wa.htm","sql",0,"SELECT·FETCH(CORRESPONDING FIELDS 없이)와 INSERT·UPDATE·MODIFY·DELETE에 쓰는 작업 영역(wa)과 인터널 테이블 줄 타입이 지켜야 할 규칙이에요. 깊은(deep) 타입이 아니어야 하고, DB 구조보다 짧으면 안 되며, 조각(fragment) 모양이 맞아야 해요.","\" DB 테이블과 같은 타입으로 선언하면 규칙을 항상 지켜요\nDATA ls_carr TYPE scarr.\nls_carr = VALUE #( carrid = 'ZZ' carrname = 'Demo Air' currcode = 'EUR' ).\nINSERT scarr FROM @ls_carr.",""],
-["ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)","abenabap_sql_exceptions.htm","sql",0,"ABAP SQL 문장에서 날 수 있는 예외 클래스예요. DB 오류는 CX_SY_OPEN_SQL_DB, 동적 SQL 문법·의미 오류는 CX_SY_DYNAMIC_OSQL_ERROR의 하위 클래스, DB가 지원하지 않는 기능은 CX_SY_SQL_UNSUPPORTED_FEATURE로 잡아요.","TRY.\n    INSERT scarr FROM @ls_carr.\n  CATCH cx_sy_open_sql_db INTO DATA(lx_db).\n    MESSAGE lx_db->get_text( ) TYPE 'I'.\nENDTRY.\n\nTRY.\n    SELECT (lv_fields) FROM (lv_table)\n      INTO TABLE @lt_any.\n  CATCH cx_sy_dynamic_osql_error INTO DATA(lx_dyn).\nENDTRY.",""],
+["ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)","abenabap_sql_exceptions.htm","sql",0,"ABAP SQL 문장에서 날 수 있는 예외 클래스예요. DB 오류는 CX_SY_OPEN_SQL_DB, 동적 SQL 문법·의미 오류는 CX_SY_DYNAMIC_OSQL_ERROR의 하위 클래스, DB가 지원하지 않는 기능은 CX_SY_SQL_UNSUPPORTED_FEATURE로 잡아요.","TRY.\n    INSERT scarr FROM @gs_carr.\n  CATCH cx_sy_open_sql_db INTO DATA(gx_db).\n    MESSAGE gx_db->get_text( ) TYPE 'I'.\nENDTRY.\n\nTRY.\n    SELECT (gv_fields) FROM (gv_table)\n      INTO TABLE @gt_any.\n  CATCH cx_sy_dynamic_osql_error INTO DATA(gx_dyn).\nENDTRY.",""],
 ["%_HINTS (DB 힌트)","abenabap_sql_db_hints.htm","sql",0,"DB 옵티마이저에 넘기는 힌트를 ABAP SQL 문장 끝에 붙여요. 힌트 앞에 어떤 DB용인지(HDB, ORACLE, MSSQLNT ...)를 써요. 테이블 버퍼에서 읽으면 힌트는 무시돼요.","SELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = @lv_city\n  INTO TABLE @DATA(lt_conn)\n  %_HINTS HDB 'NO_CS_JOIN'.",""],
 ["SELECT, EXTENDED RESULT","abapselect_extended_result.htm","sql",0,"INTO 절에 CL_OSQL_EXTENDED_RESULT 객체를 주면 쿼리의 추가 정보(확장 결과)를 받아요. 지금은 SAP HANA Cached View의 캐시에서 읽었는지 확인하는 데 써요.","DATA(lo_ext) = NEW cl_osql_extended_result( iv_cached_view = abap_true ).\n\nSELECT carrid, COUNT( * ) AS cnt\n  FROM sflight\n  GROUP BY carrid\n  INTO TABLE @DATA(lt_cnt)\n  EXTENDED RESULT @lo_ext.",""],
 ["CL_OSQL_REPLACE","abencl_osql_replace.htm","sql",0,"ABAP Unit 테스트 중에 ABAP SQL이 읽고 쓰는 테이블을 다른 테이블(테스트용 복사본)로 바꿔 주는 시스템 클래스예요. 테스트 클래스 안에서만 쓸 수 있어요.","\" 테스트 클래스 안에서\ncl_osql_replace=>activate_replacement(\n  replacement_table = VALUE #( ( source = 'SCARR' target = 'ZSCARR_TEST' ) ) ).\n\n\" 이제 SELECT ... FROM scarr 는 zscarr_test를 읽어요\n\ncl_osql_replace=>activate_replacement( ).   \" 빈 표 = 바꾸기 끝",""],
@@ -22,20 +22,30 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABAP-Managed Database Objects": {
-  src: ["abenabap_language_external_data.htm", "abendb_access.htm", "abenabap_managed_db_objects_oview.htm", "abenabap_managed_db_objects_access.htm", "abenabap_managed_db_objects_asql.htm", "abenabap_managed_db_objects_amdp.htm", "abenabap_managed_db_objects_nsql.htm", "abendatabase_access_recomm.htm"],
-  p: [
-    "외부 데이터(external data)는 내부 세션 밖에 저장된 데이터예요. 원문은 이것을 세 갈래로 나눠요: DB 접근, 데이터 클러스터([[EXPORT]], [[IMPORT]]), 파일 인터페이스([[OPEN DATASET]]).",
-    "AS ABAP의 모든 데이터는 표준 DB의 ABAP DB 스키마에 있어요. 그 안의 테이블, View, 프로시저는 DB 도구가 아니라 ABAP 도구로 만들어요. Transparent Table은 DB에서도 이름과 PK가 같고, 인덱스도 만들어지지만 필드 순서는 DB와 다를 수 있어요. DDIC View와 CDS View는 DB에서 SQL View(CREATE VIEW)로, AMDP 메서드는 DB 프로시저나 함수로 만들어져요.",
-    "접근 방법은 세 가지예요. ① [[ABAP SQL 개요]]: DB 종류와 거의 상관없고, 클라이언트 처리·버퍼·CDS 접근 제어·테이블 로그를 모두 지원해요. ② AMDP: SAP HANA 전용 SQLScript로 짜요. ③ Native SQL(ADBC, EXEC SQL): DB 고유 SQL을 그대로 보내요. ABAP 쪽 기능(클라이언트 처리, 버퍼 등)은 거의 쓸 수 없어요.",
-    "기본 규칙: ABAP-managed 객체는 ABAP 프로그램이 DB 인터페이스를 통해서만 써야 해요. DB 안에서 직접(SAP HANA View 등에서) 쓰면 릴리스를 올릴 때 이름이나 구조가 바뀌어 깨질 수 있어요. ABAP SQL을 먼저 쓰고, ABAP SQL로 안 되는 HANA 기능이 필요할 때 AMDP를, 그것도 안 될 때만 Native SQL을 써요."
+  lvl: "기본", pre: ["ABAP SQL 개요"],
+  p: ["외부 데이터(external data)는 내부 세션 밖에 저장된 데이터예요. 원문은 이것을 세 갈래로 나눠요: DB 접근, 데이터 클러스터([[EXPORT]], [[IMPORT]]), 파일 인터페이스([[OPEN DATASET]]).", "AS ABAP의 모든 데이터는 표준 DB의 ABAP DB 스키마에 있어요. 그 안의 테이블, View, 프로시저는 DB 도구가 아니라 ABAP 도구로 만들어요. Transparent Table은 DB에서도 이름과 PK가 같고, 인덱스도 만들어지지만 필드 순서는 DB와 다를 수 있어요. DDIC View와 CDS View는 DB에서 SQL View(CREATE VIEW)로, AMDP 메서드는 DB 프로시저나 함수로 만들어져요.", "접근 방법은 세 가지예요. ① [[ABAP SQL 개요]]: DB 종류와 거의 상관없고, 클라이언트 처리·버퍼·CDS 접근 제어·테이블 로그를 모두 지원해요. ② AMDP: SAP HANA 전용 SQLScript로 짜요. ③ Native SQL(ADBC, EXEC SQL): DB 고유 SQL을 그대로 보내요. ABAP 쪽 기능(클라이언트 처리, 버퍼 등)은 거의 쓸 수 없어요.", "기본 규칙: ABAP-managed 객체는 ABAP 프로그램이 DB 인터페이스를 통해서만 써야 해요. DB 안에서 직접(SAP HANA View 등에서) 쓰면 릴리스를 올릴 때 이름이나 구조가 바뀌어 깨질 수 있어요. ABAP SQL을 먼저 쓰고, ABAP SQL로 안 되는 HANA 기능이 필요할 때 AMDP를, 그것도 안 될 때만 Native SQL을 써요."],
+  g: [
+    ["접근 방법 비교 (원문 표 요약)", [
+      ["ABAP SQL", "DB 독립, ABAP 타입 변환, 클라이언트 처리, 버퍼, 테이블 로그, CDS 엔티티 모두 지원", "SELECT ... FROM scarr"],
+      ["AMDP", "의존 규칙·Data Aging 지원, ABAP 타입 매핑 지원. DB 연결은 제한적, 클라이언트 처리·버퍼 없어요.", "METHOD ... BY DATABASE PROCEDURE"],
+      ["ABAP-managed Native SQL", "ADBC, EXEC SQL. 타입 매핑 제한적, 필드 순서·DDL 보호 없어요.", "cl_sql_statement"],
+      ["Non-ABAP-managed Native SQL", "DB 도구로 직접 접근. ABAP 쪽 보장 없어요.", "쓰지 말 것"]
+    ], ["방법", "특징", "예"]]
   ],
-  g: [["접근 방법 비교 (원문 표 요약)", [
-    ["ABAP SQL", "DB 독립, ABAP 타입 변환, 클라이언트 처리, 버퍼, 테이블 로그, CDS 엔티티 모두 지원", "SELECT ... FROM scarr"],
-    ["AMDP", "의존 규칙·Data Aging 지원, ABAP 타입 매핑 지원. DB 연결은 제한적, 클라이언트 처리·버퍼 없어요.", "METHOD ... BY DATABASE PROCEDURE"],
-    ["ABAP-managed Native SQL", "ADBC, EXEC SQL. 타입 매핑 제한적, 필드 순서·DDL 보호 없어요.", "cl_sql_statement"],
-    ["Non-ABAP-managed Native SQL", "DB 도구로 직접 접근. ABAP 쪽 보장 없어요.", "쓰지 말 것"]
-  ], ["방법", "특징", "예"]]],
-  n: ["Native SQL과 AMDP는 클라이언트 컬럼을 자동으로 처리하지 않아요. 클라이언트 조건을 직접 넣어야 해요.", "AMDP는 지금 SAP HANA DB에서만 돼요."]
+  n: [
+    "Native SQL과 AMDP는 클라이언트 컬럼을 자동으로 처리하지 않아요. 클라이언트 조건을 직접 넣어야 해요.",
+    "AMDP는 지금 SAP HANA DB에서만 돼요."
+  ],
+  src: [
+    "abenabap_language_external_data.htm",
+    "abendb_access.htm",
+    "abenabap_managed_db_objects_oview.htm",
+    "abenabap_managed_db_objects_access.htm",
+    "abenabap_managed_db_objects_asql.htm",
+    "abenabap_managed_db_objects_amdp.htm",
+    "abenabap_managed_db_objects_nsql.htm",
+    "abendatabase_access_recomm.htm"
+  ]
 },
 "ABAP SQL 개요": {
   lvl: "기본", pre: ["SELECT"],
@@ -90,20 +100,20 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: NULL 값": {
-  p: [
-    "NULL은 타입의 초깃값과 달라요. ABAP SQL에서 NULL은 IS NULL 조건, sql_null 식, null 표시자(INDICATORS), coalesce 함수, 날짜·시간 변환 함수의 on_null 파라미터로 다뤄요.",
-    "DB에 NULL이 생기는 경우: DB에 따라 빈 문자열을 NULL로 저장할 때, 이미 데이터가 있는 테이블에 컬럼을 추가할 때(초깃값 플래그를 켜면 막을 수 있어요). SELECT 결과에서는 집계 함수, 외부 조인, SQL 식에서 생겨요.",
-    "결과를 ABAP 변수에 넣을 때 NULL은 초깃값으로 바뀌어요. 하지만 GROUP BY, ORDER BY 안에서와 ABAP SQL Engine(버퍼, FROM @itab)에서는 NULL 그대로 다뤄요.",
-    "ABAP SQL의 쓰기 문장은 보통 NULL을 만들지 않아요(일부 컬럼만 가진 View에 쓸 때는 예외). PK 필드에는 NULL을 넣을 수 없어요. Native SQL과 AMDP에서도 ABAP으로 넘어오는 NULL은 초깃값이 돼요."
+  lvl: "기본", pre: [],
+  p: ["NULL은 타입의 초깃값과 달라요. ABAP SQL에서 NULL은 IS NULL 조건, sql_null 식, null 표시자(INDICATORS), coalesce 함수, 날짜·시간 변환 함수의 on_null 파라미터로 다뤄요.", "DB에 NULL이 생기는 경우: DB에 따라 빈 문자열을 NULL로 저장할 때, 이미 데이터가 있는 테이블에 컬럼을 추가할 때(초깃값 플래그를 켜면 막을 수 있어요). SELECT 결과에서는 집계 함수, 외부 조인, SQL 식에서 생겨요.", "결과를 ABAP 변수에 넣을 때 NULL은 초깃값으로 바뀌어요. 하지만 GROUP BY, ORDER BY 안에서와 ABAP SQL Engine(버퍼, FROM @itab)에서는 NULL 그대로 다뤄요.", "ABAP SQL의 쓰기 문장은 보통 NULL을 만들지 않아요(일부 컬럼만 가진 View에 쓸 때는 예외). PK 필드에는 NULL을 넣을 수 없어요. Native SQL과 AMDP에서도 ABAP으로 넘어오는 NULL은 초깃값이 돼요."],
+  g: [
+    ["NULL 다루는 방법", [
+      ["IS [NOT] NULL", "컬럼이나 식이 NULL인지 검사", "WHERE p~connid IS NULL"],
+      ["coalesce( a, b )", "a가 NULL이면 b", "coalesce( p~connid, '0000' )"],
+      ["INDICATORS NULL STRUCTURE", "결과 컬럼이 NULL이었는지 표시자로 받기", "INTO @ls INDICATORS NULL STRUCTURE null_ind"],
+      ["sql_null", "NULL 값을 직접 쓰는 특수 식 (7.56)", "CASE WHEN ... THEN NULL END"],
+      ["on_null 파라미터", "날짜·시간 변환 함수에서 NULL일 때 동작", "dats_to_datn( dats = fldate on_null = ... )"]
+    ]]
   ],
-  g: [["NULL 다루는 방법", [
-    ["IS [NOT] NULL", "컬럼이나 식이 NULL인지 검사", "WHERE p~connid IS NULL"],
-    ["coalesce( a, b )", "a가 NULL이면 b", "coalesce( p~connid, '0000' )"],
-    ["INDICATORS NULL STRUCTURE", "결과 컬럼이 NULL이었는지 표시자로 받기", "INTO @ls INDICATORS NULL STRUCTURE null_ind"],
-    ["sql_null", "NULL 값을 직접 쓰는 특수 식 (7.56)", "CASE WHEN ... THEN NULL END"],
-    ["on_null 파라미터", "날짜·시간 변환 함수에서 NULL일 때 동작", "dats_to_datn( dats = fldate on_null = ... )"]
-  ]]],
-  n: ["비교식(=, <> ...)의 한쪽이 NULL이면 결과는 참도 거짓도 아닌 '알 수 없음'이에요. 그래서 WHERE col <> 'X'는 col이 NULL인 줄을 고르지 않아요."]
+  n: [
+    "비교식(=, <> ...)의 한쪽이 NULL이면 결과는 참도 거짓도 아닌 '알 수 없음'이에요. 그래서 WHERE col <> 'X'는 col이 NULL인 줄을 고르지 않아요."
+  ]
 },
 "ABAP SQL Engine": {
   src: ["abensql_engine_restr.htm", "abensql_engine_expr.htm"],
@@ -237,11 +247,12 @@ Object.assign(DETAIL, {
   n: ["CDS 엔티티를 SELECT *로 읽을 때는 작업 영역에 string이 있다고 보고 검사해요.", "LOB 핸들 구조(리더 스트림·로케이터 참조를 성분으로 가진 구조)의 규칙은 [[ABAP SQL: LOB 핸들 (스트리밍·로케이터)]]를 봐요."]
 },
 "ABAP SQL: 예외 (CX_SY_OPEN_SQL_DB 등)": {
+  lvl: "기본", pre: [],
   g: [
     ["잡을 수 있는 예외", [
       ["CX_SY_OPEN_SQL_DB", "DB 오류 전반 (DBIF_RSQL_SQL_ERROR), 커서 오류, 대상 길이 불일치 등", "INSERT 중복 키를 FROM TABLE로 넣을 때"],
-      ["CX_SY_DYNAMIC_OSQL_SEMANTICS", "동적 SQL의 의미 오류: 없는 테이블·컬럼 이름, 모호한 이름, 숫자가 아닌 컬럼의 SUM/AVG, LOB 컬럼 정렬·집계·DISTINCT 등", "FROM (lv_tab)에 없는 이름"],
-      ["CX_SY_DYNAMIC_OSQL_SYNTAX", "동적 SQL 문법 오류: 파싱 오류, BETWEEN 뒤 AND 없음, 괄호 오류, 모르는 집계 함수 등", "WHERE (lv_cond)의 문법 오류"],
+      ["CX_SY_DYNAMIC_OSQL_SEMANTICS", "동적 SQL의 의미 오류: 없는 테이블·컬럼 이름, 모호한 이름, 숫자가 아닌 컬럼의 SUM/AVG, LOB 컬럼 정렬·집계·DISTINCT 등", "FROM (gv_tab)에 없는 이름"],
+      ["CX_SY_DYNAMIC_OSQL_SYNTAX", "동적 SQL 문법 오류: 파싱 오류, BETWEEN 뒤 AND 없음, 괄호 오류, 모르는 집계 함수 등", "WHERE (gv_cond)의 문법 오류"],
       ["CX_SY_SQL_UNSUPPORTED_FEATURE", "지금 DB가 지원하지 않는 기능을 썼어요", "보조 연결의 비 HANA DB에 HANA 전용 기능"]
     ], ["예외 클래스", "원인", "예"]],
     ["잡을 수 없는 오류 (대표)", [
@@ -251,7 +262,9 @@ Object.assign(DETAIL, {
       ["DBIF_RSQL_BUFFER_ERROR", "테이블 버퍼 접근 오류", ""]
     ]]
   ],
-  n: ["CX_SY_DYNAMIC_OSQL_SEMANTICS와 CX_SY_DYNAMIC_OSQL_SYNTAX는 둘 다 CX_SY_DYNAMIC_OSQL_ERROR의 하위 클래스라서 한 번에 잡을 수 있어요."]
+  n: [
+    "CX_SY_DYNAMIC_OSQL_SEMANTICS와 CX_SY_DYNAMIC_OSQL_SYNTAX는 둘 다 CX_SY_DYNAMIC_OSQL_ERROR의 하위 클래스라서 한 번에 잡을 수 있어요."
+  ]
 },
 "%_HINTS (DB 힌트)": {
   g: [["DB 지정어", [

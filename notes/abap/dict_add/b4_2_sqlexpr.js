@@ -1,13 +1,13 @@
 // ===== 원본 전체 묶음 4: DB 접근(ABAP SQL)·파일 (2) SQL 피연산자, SQL 식, 내장 함수, 조건, 경로 식 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP SQL: 피연산자 (col, 리터럴, @dobj, @( ))","abensql_operands.htm","sql",0,"ABAP SQL 문장에 쓰는 가장 작은 값이에요. DB 컬럼(col), 리터럴, 호스트 변수(@dobj), 호스트 식(@( 식 ))이 있어요. 컬럼과 타입 리터럴은 DB에서 값이 정해지고, 나머지는 ABAP에서 DB로 넘겨요.","SELECT FROM spfli\n  FIELDS carrid, connid, 'X' AS flag          \" 컬럼, 리터럴\n  WHERE carrid = @lv_carrid                   \" 호스트 변수\n    AND distance > @( lv_min * 2 )            \" 호스트 식\n  INTO TABLE @DATA(lt_conn)\n  UP TO @( lines( lt_limit ) ) ROWS.",""],
+["ABAP SQL: 피연산자 (col, 리터럴, @dobj, @( ))","abensql_operands.htm","sql",0,"ABAP SQL 문장에 쓰는 가장 작은 값이에요. DB 컬럼(col), 리터럴, 호스트 변수(@dobj), 호스트 식(@( 식 ))이 있어요. 컬럼과 타입 리터럴은 DB에서 값이 정해지고, 나머지는 ABAP에서 DB로 넘겨요.","SELECT FROM spfli\n  FIELDS carrid, connid, 'X' AS flag          \" 컬럼, 리터럴\n  WHERE carrid = @gv_carrid                   \" 호스트 변수\n    AND distance > @( gv_min * 2 )            \" 호스트 식\n  INTO TABLE @DATA(gt_conn)\n  UP TO @( lines( gt_limit ) ) ROWS.",""],
 ["ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)","abenabap_sql_typed_literals.htm","sql",0,"Dictionary 타입 이름 뒤에 백쿼트로 값을 쓴 리터럴이에요. ABAP 변환 없이 그 타입 그대로 DB에 넘어가서 계산돼요. 7.55부터 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate\n  WHERE fldate >= DATS`20260101`\n    AND price  >  DEC`500.00`\n  INTO TABLE @DATA(lt_flight).",""],
-["ABAP SQL: SQL 식 (sql_exp)","abapsql_expr.htm","sql",0,"DB에서 계산하는 식이에요. 기본 식(컬럼·리터럴·호스트 변수), 내장 함수, 산술식, CAST, 문자열 식 &&, CASE, 집계 식, 윈도 식, NULL 식이 있어요. SELECT 목록, 조건 왼쪽, GROUP BY, ORDER BY 등에 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         seatsmax - seatsocc                 AS free,\n         CAST( price AS D34N )               AS price_df,\n         CASE WHEN seatsocc >= seatsmax THEN 'FULL' ELSE 'OPEN' END AS status\n  INTO TABLE @DATA(lt_result).",""],
-["SQL 산술식 (+ - * /)","abensql_arith.htm","sql",0,"SQL 식끼리 더하기·빼기·곱하기·나누기를 DB에서 해요. 피연산자 타입에 따라 정수식, 소수식(DEC), 10진 부동소수식, 이진 부동소수식으로 나뉘고, / 는 부동소수식에서만 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         seatsmax - seatsocc          AS free,          \" 정수식\n         price * 2                    AS double_price,  \" 소수식\n         div( seatsocc, 10 )          AS tens           \" 정수 나눗셈은 함수로\n  INTO TABLE @DATA(lt_calc).",""],
-["CAST (SQL 식)","abensql_cast.htm","sql",0,"SQL 식의 값을 다른 Dictionary 타입으로 바꿔요. 바꿀 수 있는 타입 조합은 정해져 있고, 범위를 넘으면 CX_SY_OPEN_SQL_DB 예외가 나요.","SELECT FROM sflight\n  FIELDS carrid,\n         CAST( seatsocc AS CHAR( 10 ) )   AS occ_text,\n         CAST( price AS DEC( 15, 0 ) )    AS price_int,\n         CAST( fldate AS DATN )           AS fldate_n\n  INTO TABLE @DATA(lt_cast).",""],
+["ABAP SQL: SQL 식 (sql_exp)","abapsql_expr.htm","sql",0,"DB에서 계산하는 식이에요. 기본 식(컬럼·리터럴·호스트 변수), 내장 함수, 산술식, CAST, 문자열 식 &&, CASE, 집계 식, 윈도 식, NULL 식이 있어요. SELECT 목록, 조건 왼쪽, GROUP BY, ORDER BY 등에 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         seatsmax - seatsocc                 AS free,\n         CAST( price AS D34N )               AS price_df,\n         CASE WHEN seatsocc >= seatsmax THEN 'FULL' ELSE 'OPEN' END AS status\n  INTO TABLE @DATA(gt_result).",""],
+["SQL 산술식 (+ - * /)","abensql_arith.htm","sql",0,"SQL 식끼리 더하기·빼기·곱하기·나누기를 DB에서 해요. 피연산자 타입에 따라 정수식, 소수식(DEC), 10진 부동소수식, 이진 부동소수식으로 나뉘고, / 는 부동소수식에서만 쓸 수 있어요.","SELECT FROM sflight\n  FIELDS carrid, connid, fldate,\n         seatsmax - seatsocc          AS free,          \" 정수식\n         price * 2                    AS double_price,  \" 소수식\n         div( seatsocc, 10 )          AS tens           \" 정수 나눗셈은 함수로\n  INTO TABLE @DATA(gt_calc).",""],
+["CAST (SQL 식)","abensql_cast.htm","sql",0,"SQL 식의 값을 다른 Dictionary 타입으로 바꿔요. 바꿀 수 있는 타입 조합은 정해져 있고, 범위를 넘으면 CX_SY_OPEN_SQL_DB 예외가 나요.","SELECT FROM sflight\n  FIELDS carrid,\n         CAST( seatsocc AS CHAR( 10 ) )   AS occ_text,\n         CAST( price AS DEC( 15, 0 ) )    AS price_int,\n         CAST( fldate AS DATN )           AS fldate_n\n  INTO TABLE @DATA(gt_cast).",""],
 ["&& (SQL 문자열 식)","abensql_string.htm","sql",0,"SQL 안에서 글자를 이어 붙여요. 결과는 CHAR이고 255자를 넘으면 안 돼요. 뒤 공백은 보통 잘려요.","SELECT FROM spfli\n  FIELDS carrid && '-' && connid AS flight_id,\n         cityfrom, cityto\n  INTO TABLE @DATA(lt_id).",""],
-["CASE (SQL 식)","abensql_case.htm","sql",0,"SQL 안에서 조건에 따라 다른 값을 내요. 값을 비교하는 단순 CASE와 조건을 검사하는 복합 CASE가 있어요. 맞는 것이 없고 ELSE도 없으면 NULL이에요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         CASE carrid WHEN 'LH' THEN 'Lufthansa'\n                     WHEN 'AA' THEN 'American'\n                     ELSE 'Other' END AS name,\n         CASE WHEN seatsocc = 0        THEN 'EMPTY'\n              WHEN seatsocc < seatsmax THEN 'OPEN'\n              ELSE 'FULL' END AS status\n  INTO TABLE @DATA(lt_case).",""],
+["CASE (SQL 식)","abensql_case.htm","sql",0,"SQL 안에서 조건에 따라 다른 값을 내요. 값을 비교하는 단순 CASE와 조건을 검사하는 복합 CASE가 있어요. 맞는 것이 없고 ELSE도 없으면 NULL이에요.","SELECT FROM sflight\n  FIELDS carrid, connid,\n         CASE carrid WHEN 'LH' THEN 'Lufthansa'\n                     WHEN 'AA' THEN 'American'\n                     ELSE 'Other' END AS name,\n         CASE WHEN seatsocc = 0        THEN 'EMPTY'\n              WHEN seatsocc < seatsmax THEN 'OPEN'\n              ELSE 'FULL' END AS status\n  INTO TABLE @DATA(gt_case).",""],
 ["SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)","abensql_arith_func.htm","sql",0,"DB에서 계산하는 숫자 함수예요. ABS, CEIL, FLOOR, DIV, DIVISION, MOD, ROUND가 있어요. 괄호 안쪽에 공백을 꼭 넣어요.","SELECT FROM sflight\n  FIELDS carrid,\n         div( seatsocc, 10 )             AS tens,\n         mod( seatsocc, 10 )             AS rest,\n         division( price, 3, 2 )         AS third,\n         round( price, 0 )               AS rounded\n  INTO TABLE @DATA(lt_num).",""],
 ["SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)","abensql_string_func.htm","sql",0,"DB에서 글자를 다루는 함수예요. 잇기, 자르기, 찾기, 바꾸기, 대소문자, 채우기·다듬기, 정규식(PCRE) 함수가 있어요.","SELECT FROM scarr\n  FIELDS carrid,\n         upper( carrname )                       AS name_up,\n         concat_with_space( carrid, carrname, 1 ) AS label,\n         substring( url, 1, 10 )                  AS url10,\n         replace_regexpr( pcre = '\\.com$', value = url, with = '' ) AS host\n  INTO TABLE @DATA(lt_txt).",""],
 ["COALESCE (SQL)","abensql_coalesce.htm","sql",0,"인수 중에서 NULL이 아닌 첫 값을 돌려줘요. 모두 NULL이면 NULL이에요. 외부 조인에서 빈 값을 기본값으로 바꿀 때 써요.","SELECT FROM scarr AS c\n  LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid\n  FIELDS c~carrid,\n         coalesce( p~connid, '0000' ) AS connid\n  INTO TABLE @DATA(lt_conn).",""],
@@ -33,20 +33,14 @@ D.push(
 
 Object.assign(DETAIL, {
 "ABAP SQL: 피연산자 (col, 리터럴, @dobj, @( ))": {
-  src: ["abenabap_sql_operands.htm", "abenabap_sql_columns.htm", "abenabap_sql_literals.htm", "abenabap_sql_untyped_literals.htm", "abenabap_sql_host_variables.htm", "abenabap_sql_host_expressions.htm", "abensql_operand_positions_oview.htm"],
-  p: [
-    "컬럼은 이름만 쓰거나, 데이터 소스나 별칭과 ~를 붙여 써요(c~carrid). 경로 식 뒤에 -요소로도 써요(\\_spfli-connid).",
-    "호스트 변수는 프로그램의 변수, 상수, 필드 심볼, 역참조한 참조 변수예요. 이름 앞에 @를 붙이고, @를 쓰면 엄격 모드로 검사해요. 읽는 자리의 값은 문장 실행 전에 DB로 넘어가고, 쓰는 자리(INTO)의 값은 실행 뒤에 받아요.",
-    "호스트 식 @( expr )은 ABAP 식(계산, 메서드 호출, 생성자 식)을 넣는 자리예요. SQL 식 자리 말고도 UP TO n, PACKAGE SIZE n, 조건 오른쪽(LIKE·IN 제외), CDS 파라미터, 쓰기 문장의 wa·itab, UPDATE SET 오른쪽에 쓸 수 있어요. 왼쪽부터 차례로 계산해요.",
-    "리터럴은 @ 없이 써요. 타입 없는 리터럴('LH', 100)과 [[ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)]]이 있어요. 타입 없는 리터럴은 자리에 따라 SQL 식으로 다루거나 호스트 변수처럼 다뤄요.",
-    "ABAP 값이 SQL 식 자리에 들어가면 Dictionary 타입으로 바뀌어 DB 규칙대로 계산돼요(i → INT4, p → DEC, c → CHAR, string → STRING, d → DATS, t → TIMS ...). SQL 식이 아닌 자리에서는 ABAP 변환 규칙을 따르고 값을 잃지 않아야(lossless) 해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["컬럼은 이름만 쓰거나, 데이터 소스나 별칭과 ~를 붙여 써요(c~carrid). 경로 식 뒤에 -요소로도 써요(\\_spfli-connid).", "호스트 변수는 프로그램의 변수, 상수, 필드 심볼, 역참조한 참조 변수예요. 이름 앞에 @를 붙이고, @를 쓰면 엄격 모드로 검사해요. 읽는 자리의 값은 문장 실행 전에 DB로 넘어가고, 쓰는 자리(INTO)의 값은 실행 뒤에 받아요.", "호스트 식 @( expr )은 ABAP 식(계산, 메서드 호출, 생성자 식)을 넣는 자리예요. SQL 식 자리 말고도 UP TO n, PACKAGE SIZE n, 조건 오른쪽(LIKE·IN 제외), CDS 파라미터, 쓰기 문장의 wa·itab, UPDATE SET 오른쪽에 쓸 수 있어요. 왼쪽부터 차례로 계산해요.", "리터럴은 @ 없이 써요. 타입 없는 리터럴('LH', 100)과 [[ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)]]이 있어요. 타입 없는 리터럴은 자리에 따라 SQL 식으로 다루거나 호스트 변수처럼 다뤄요.", "ABAP 값이 SQL 식 자리에 들어가면 Dictionary 타입으로 바뀌어 DB 규칙대로 계산돼요(i → INT4, p → DEC, c → CHAR, string → STRING, d → DATS, t → TIMS ...). SQL 식이 아닌 자리에서는 ABAP 변환 규칙을 따르고 값을 잃지 않아야(lossless) 해요."],
   g: [
     ["피연산자 종류", [
       ["col", "데이터 소스의 컬럼", "carrid, c~carrid"],
       ["타입 없는 리터럴", "'...' 글자, 숫자. @ 없이", "WHERE carrid = 'LH'"],
-      ["@dobj", "호스트 변수·상수", "WHERE carrid = @lv_carr"],
-      ["@( expr )", "호스트 식", "@( to_upper( lv_carr ) )"]
+      ["@dobj", "호스트 변수·상수", "WHERE carrid = @gv_carr"],
+      ["@( expr )", "호스트 식", "@( to_upper( gv_carr ) )"]
     ]],
     ["자리별로 쓸 수 있는 것 (요약)", [
       ["SELECT 목록 col_spec", "모든 SQL 식", ""],
@@ -57,7 +51,19 @@ Object.assign(DETAIL, {
       ["ORDER BY", "컬럼과 SELECT 목록의 별칭", ""]
     ], ["자리", "피연산자", "비고"]]
   ],
-  n: ["@는 프로그램 속성 '고정 소수점 산술'이 켜진 프로그램에서만 쓸 수 있어요.", "호스트 식은 동적 토큰 안에서 쓸 수 없고, ABAP 열거형 값도 쓸 수 없어요(CDS 열거형은 돼요)."]
+  n: [
+    "@는 프로그램 속성 '고정 소수점 산술'이 켜진 프로그램에서만 쓸 수 있어요.",
+    "호스트 식은 동적 토큰 안에서 쓸 수 없고, ABAP 열거형 값도 쓸 수 없어요(CDS 열거형은 돼요)."
+  ],
+  src: [
+    "abenabap_sql_operands.htm",
+    "abenabap_sql_columns.htm",
+    "abenabap_sql_literals.htm",
+    "abenabap_sql_untyped_literals.htm",
+    "abenabap_sql_host_variables.htm",
+    "abenabap_sql_host_expressions.htm",
+    "abensql_operand_positions_oview.htm"
+  ]
 },
 "ABAP SQL: 타입 리터럴 (INT4`…`, DATS`…`)": {
   g: [["종류", [
@@ -75,14 +81,8 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP SQL: SQL 식 (sql_exp)": {
-  src: ["abensql_elem.htm", "abensql_exp_parentheses.htm", "abensql_null.htm", "abensql_builtin_func.htm", "abenabap_sql_builtin_functions.htm", "abenabap_sql_functions.htm", "abenabap_sql_special_functions.htm", "abenabap_sql_conversion_functions.htm", "abenabap_sql_date_time_functions.htm"],
-  p: [
-    "SQL 식은 DB로 넘어가 계산되고 결과만 돌아와요. 피연산자도 다시 SQL 식일 수 있어요(중첩). 바깥 식의 타입이 결과 타입을 정해요.",
-    "괄호 ( )로 계산 순서를 정해요. 여는 괄호 뒤와 닫는 괄호 앞에 공백이 있어야 해요.",
-    "NULL 식(sql_null, 7.56)은 NULL 값 자체를 써요. 타입은 쓰인 자리로 정해져요(CASE의 ELSE NULL, CAST( NULL AS ... ) 등).",
-    "내장 함수는 ABAP Dictionary가 관리하는 DB 함수예요. 숫자·문자열·COALESCE·UUID 같은 SQL 함수와, 모든 DB에 원래 있지는 않아서 SAP가 제공하는 특수 함수(변환, 날짜·시간)로 나뉘어요.",
-    "[[ABAP SQL Engine]]이 처리할 수 없는 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab는 DB로 옮겨야 해요."
-  ],
+  lvl: "기본", pre: [],
+  p: ["SQL 식은 DB로 넘어가 계산되고 결과만 돌아와요. 피연산자도 다시 SQL 식일 수 있어요(중첩). 바깥 식의 타입이 결과 타입을 정해요.", "괄호 ( )로 계산 순서를 정해요. 여는 괄호 뒤와 닫는 괄호 앞에 공백이 있어야 해요.", "NULL 식(sql_null, 7.56)은 NULL 값 자체를 써요. 타입은 쓰인 자리로 정해져요(CASE의 ELSE NULL, CAST( NULL AS ... ) 등).", "내장 함수는 ABAP Dictionary가 관리하는 DB 함수예요. 숫자·문자열·COALESCE·UUID 같은 SQL 함수와, 모든 DB에 원래 있지는 않아서 SAP가 제공하는 특수 함수(변환, 날짜·시간)로 나뉘어요.", "[[ABAP SQL Engine]]이 처리할 수 없는 SQL 식을 쓰면 테이블 버퍼를 건너뛰고, FROM @itab는 DB로 옮겨야 해요."],
   g: [
     ["SQL 식 종류", [
       ["sql_elem", "컬럼, 리터럴, 호스트 변수·식", "seatsocc"],
@@ -90,10 +90,7 @@ Object.assign(DETAIL, {
       ["sql_arith", "산술식", "seatsmax - seatsocc"],
       ["sql_cast", "타입 바꾸기", "CAST( x AS CHAR( 10 ) )"],
       ["sql_string", "글자 잇기 &&", "carrid && connid"],
-      ["sql_case", "CASE", "CASE WHEN ... END"],
-      ["sql_agg", "집계 식", "SUM( seatsocc )"],
-      ["sql_win", "윈도 식", "RANK( ) OVER( ... )"],
-      ["sql_null", "NULL", "ELSE NULL"]
+      ["sql_case", "CASE", "CASE WHEN ... END"]
     ]],
     ["기본 식에서 ABAP 타입 → Dictionary 타입", [
       ["b, s, i, int8", "INT1, INT2, INT4, INT8", ""],
@@ -104,19 +101,40 @@ Object.assign(DETAIL, {
       ["d, t, utclong", "DATS, TIMS, UTCLONG", ""]
     ], ["ABAP 타입", "Dictionary 타입", "비고"]]
   ],
-  n: ["기본 SQL 식에서 타입 없는 리터럴은 c와 i만 돼요. 문자열 리터럴(`...`)과 빈 글자 리터럴은 안 돼요(빈 CHAR``는 돼요)."]
+  n: [
+    "기본 SQL 식에서 타입 없는 리터럴은 c와 i만 돼요. 문자열 리터럴(`...`)과 빈 글자 리터럴은 안 돼요(빈 CHAR``는 돼요).",
+    "나머지 옵션과 주의는 [[ABAP SQL: SQL 식 (sql_exp), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abensql_elem.htm",
+    "abensql_exp_parentheses.htm",
+    "abensql_null.htm",
+    "abensql_builtin_func.htm",
+    "abenabap_sql_builtin_functions.htm",
+    "abenabap_sql_functions.htm",
+    "abenabap_sql_special_functions.htm",
+    "abenabap_sql_conversion_functions.htm",
+    "abenabap_sql_date_time_functions.htm"
+  ]
 },
 "SQL 산술식 (+ - * /)": {
-  g: [["식 종류", [
-    ["정수식", "INT1~INT8, 소수 없는 DEC·CURR·QUAN. / 금지. 결과 INT4, INT8 또는 31자리 DEC", "seatsmax - seatsocc"],
-    ["소수식", "소수 있는 DEC·CURR·QUAN이 하나라도. / 금지. 결과 DEC 31자리, 소수 최대 14", "price * 2"],
-    ["10진 부동소수식", "DECFLOAT16/34가 하나라도. / 가능. 결과 DECFLOAT16/34", "CAST( price AS D34N ) / 3"],
-    ["이진 부동소수식", "모두 FLTP. / 가능해요.", "CAST( price AS FLTP ) / 3"]
-  ], ["종류", "조건과 결과", "예"]]],
-  n: ["* 와 / 가 + 와 - 보다 먼저예요. 같은 순위는 왼쪽부터 계산해요.", "범위를 넘거나 0으로 나누면 CX_SY_OPEN_SQL_DB 예외가 나요. 동적으로 쓴 소수식이 범위를 넘을 수 있으면 CX_SY_DYNAMIC_OSQL_SEMANTICS예요.", "정수 나눗셈은 [[SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)]]의 DIV, 소수 자리를 정한 나눗셈은 DIVISION을 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["식 종류", [
+      ["정수식", "INT1~INT8, 소수 없는 DEC·CURR·QUAN. / 금지. 결과 INT4, INT8 또는 31자리 DEC", "seatsmax - seatsocc"],
+      ["소수식", "소수 있는 DEC·CURR·QUAN이 하나라도. / 금지. 결과 DEC 31자리, 소수 최대 14", "price * 2"],
+      ["10진 부동소수식", "DECFLOAT16/34가 하나라도. / 가능. 결과 DECFLOAT16/34", "CAST( price AS D34N ) / 3"],
+      ["이진 부동소수식", "모두 FLTP. / 가능해요.", "CAST( price AS FLTP ) / 3"]
+    ], ["종류", "조건과 결과", "예"]]
+  ],
+  n: [
+    "* 와 / 가 + 와 - 보다 먼저예요. 같은 순위는 왼쪽부터 계산해요.",
+    "범위를 넘거나 0으로 나누면 CX_SY_OPEN_SQL_DB 예외가 나요. 동적으로 쓴 소수식이 범위를 넘을 수 있으면 CX_SY_DYNAMIC_OSQL_SEMANTICS예요.",
+    "정수 나눗셈은 [[SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)]]의 DIV, 소수 자리를 정한 나눗셈은 DIVISION을 써요."
+  ]
 },
 "CAST (SQL 식)": {
-  src: ["abensql_cast_rules.htm"],
+  lvl: "기본", pre: [],
   g: [
     ["대상 타입 (dtype)", [
       ["숫자", "INT1, INT2, INT4, INT8, DEC( len, dec ), D16N, D34N, FLTP", "CAST( x AS DEC( 10, 2 ) )"],
@@ -134,8 +152,17 @@ Object.assign(DETAIL, {
       ["DATS ↔ DATN, TIMS ↔ TIMN", "옛 타입과 새 타입 사이", ""]
     ], ["원본 → 대상", "규칙", "예"]]
   ],
-  n: ["len, dec에는 b, s, i, int8 타입 리터럴이나 상수만 써요. 안 쓰면 원본 식의 길이를 써요.", "CAST( NULL AS ... )는 길이가 가변인 타입이면 길이를 꼭 써요.", "원본과 대상이 기술적으로 같으면 변환 없이 그대로 옮겨요."],
-  chk: ["타입 조합 표(x, z, - 표시)의 전체 내용은 원문 표를 확인해요. z 표시 조합의 조건도 원문에서 확인 필요해요."]
+  n: [
+    "len, dec에는 b, s, i, int8 타입 리터럴이나 상수만 써요. 안 쓰면 원본 식의 길이를 써요.",
+    "CAST( NULL AS ... )는 길이가 가변인 타입이면 길이를 꼭 써요.",
+    "원본과 대상이 기술적으로 같으면 변환 없이 그대로 옮겨요."
+  ],
+  chk: [
+    "타입 조합 표(x, z, - 표시)의 전체 내용은 원문 표를 확인해요. z 표시 조합의 조건도 원문에서 확인 필요해요."
+  ],
+  src: [
+    "abensql_cast_rules.htm"
+  ]
 },
 "&& (SQL 문자열 식)": {
   g: [["피연산자 규칙", [
@@ -147,18 +174,24 @@ Object.assign(DETAIL, {
   n: ["뒤 공백은 잘려요. 다만 CONSTANTS 상수와 공백만으로 된 글자 리터럴은 공백 하나를 남겨요.", "피연산자 하나라도 NULL이면 결과도 NULL이에요.", "버퍼를 건너뛰어요. 공백을 넣어 잇고 싶으면 CONCAT_WITH_SPACE를 써요."]
 },
 "CASE (SQL 식)": {
-  src: ["abensql_simple_case.htm", "abensql_searched_case.htm"],
-  g: [["두 가지 모양", [
-    ["CASE sql_exp WHEN v1 THEN r1 ... [ELSE r] END", "단순 CASE: 값을 차례로 비교해요. 비교 타입이 맞아야 해요", "CASE carrid WHEN 'LH' THEN ..."],
-    ["CASE WHEN cond1 THEN r1 ... [ELSE r] END", "복합 CASE: 조건을 차례로 검사해요", "CASE WHEN seatsocc = 0 THEN ..."],
-    ["ELSE 생략", "맞는 것이 없으면 NULL", ""],
-    ["ELSE NULL", "NULL을 명시해요 (sql_null)", ""]
-  ]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["두 가지 모양", [
+      ["CASE sql_exp WHEN v1 THEN r1 ... [ELSE r] END", "단순 CASE: 값을 차례로 비교해요. 비교 타입이 맞아야 해요", "CASE carrid WHEN 'LH' THEN ..."],
+      ["CASE WHEN cond1 THEN r1 ... [ELSE r] END", "복합 CASE: 조건을 차례로 검사해요", "CASE WHEN seatsocc = 0 THEN ..."],
+      ["ELSE 생략", "맞는 것이 없으면 NULL", ""],
+      ["ELSE NULL", "NULL을 명시해요 (sql_null)", ""]
+    ]]
+  ],
   n: [
     "결과들(r1, r2 ...)은 공통 타입이 있어야 해요. 결과 타입은 값 범위가 가장 큰 타입이에요. 맞지 않으면 정적으로는 문법 오류, 동적으로는 CX_SY_DYNAMIC_OSQL_SEMANTICS예요.",
     "STRING, RAWSTRING, LCHR, LRAW, GEOM_EWKB 같은 타입은 단순 CASE의 피연산자·결과로 쓸 수 없어요.",
     "복합 CASE를 조건 안에서 쓸 때는 클라이언트 컬럼을 WHEN 조건에 쓸 수 없어요.",
     "DB가 처리할 때 WHEN의 계산 순서가 보장되지 않을 수 있어요. ABAP SQL Engine은 순서를 지켜요."
+  ],
+  src: [
+    "abensql_simple_case.htm",
+    "abensql_searched_case.htm"
   ]
 },
 "SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)": {

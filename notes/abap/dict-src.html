@@ -304,10 +304,10 @@ const D = [
 ["AT PF","abapat_pfnn.htm","list",1,"리스트에서 기능 키(PF01~PF24)를 눌렀을 때 실행되던 옛 이벤트예요.","","AT USER-COMMAND"],
 ["AT SELECTION-SCREEN","abapat_selection-screen.htm","sel",0,"셀렉션 스크린에서 사용자가 입력한 뒤 실행되는 이벤트 블록이에요. 입력값 검사, F4 도움말, 화면 속성 변경을 여기서 해요.","PARAMETERS pa_carr TYPE s_carr_id.\n\nAT SELECTION-SCREEN ON pa_carr.\n  \" 한 필드 검사\nAT SELECTION-SCREEN ON VALUE-REQUEST FOR pa_carr.\n  \" F4 도움말\nAT SELECTION-SCREEN OUTPUT.\n  \" 화면이 뜨기 직전 속성 변경",""],
 ["AT USER-COMMAND","abapat_user-command.htm","list",0,"리스트 화면에서 사용자가 버튼이나 메뉴로 기능 코드를 실행했을 때의 이벤트 블록이에요.","AT USER-COMMAND.\n  CASE sy-ucomm.\n    WHEN 'REFRESH'. ...\n  ENDCASE.",""],
-["AUTHORITY-CHECK","abapauthority-check.htm","auth",0,"현재 사용자가 권한 객체의 권한을 가졌는지 확인해요. sy-subrc가 0이면 권한이 있어요.","AUTHORITY-CHECK OBJECT 'S_CARRID'\n  ID 'CARRID' FIELD lv_carrid\n  ID 'ACTVT'  FIELD '03'.\nIF sy-subrc <> 0. ... ENDIF.",""],
+["AUTHORITY-CHECK","abapauthority-check.htm","auth",0,"현재 사용자가 권한 객체의 권한을 가졌는지 확인해요. sy-subrc가 0이면 권한이 있어요.","AUTHORITY-CHECK OBJECT 'S_CARRID'\n  ID 'CARRID' FIELD gv_carrid\n  ID 'ACTVT'  FIELD '03'.\nIF sy-subrc <> 0. ... ENDIF.",""],
 ["BACK","abapback.htm","list",0,"리스트 출력 위치를 현재 블록이나 페이지의 처음 줄로 되돌려요.","",""],
 ["BREAK-POINT","abapbreak-point.htm","test",0,"실행을 멈추고 디버거를 열어요. 운영으로 옮기기 전에는 지워야 해요.","BREAK-POINT.",""],
-["CALL BADI","abapcall_badi.htm","enh",0,"GET BADI로 얻은 BAdI 객체의 메서드를 호출해요.","GET BADI lo_badi.\nCALL BADI lo_badi->check EXPORTING iv_carrid = lv_carrid.",""],
+["CALL BADI","abapcall_badi.htm","enh",0,"GET BADI로 얻은 BAdI 객체의 메서드를 호출해요.","GET BADI lo_badi.\nCALL BADI lo_badi->check EXPORTING iv_carrid = gv_carrid.",""],
 ["CALL CUSTOMER-FUNCTION","abapcall_customer-function.htm","enh",1,"예전 방식의 고객 출구(customer exit) 함수를 호출해요.","","BAdI(GET BADI, CALL BADI)"],
 ["CALL DATABASE PROCEDURE","abapcall_database_procedure.htm","sql",1,"SAP HANA 저장소의 프로시저를 프록시로 호출하던 옛 방식이에요.","","AMDP 메서드"],
 ["CALL DIALOG","abapcall_dialog.htm","call",1,"대화 모듈을 호출하던 옛 명령이에요.","","CALL TRANSACTION이나 메서드"],
@@ -329,7 +329,7 @@ const D = [
 ["CLASS-METHODS","abapclass-methods.htm","oo",0,"정적 메서드를 선언해요. 객체 없이 클래스=>메서드( ) 형태로 불러요.","CLASS-METHODS get_carrier_name\n  IMPORTING iv_carrid TYPE s_carr_id\n  RETURNING VALUE(rv_name) TYPE s_carrname.",""],
 ["CLASS-POOL","abapclass-pool.htm","prog",0,"전역 클래스(SE24) 프로그램의 첫 문장이에요. 시스템이 자동으로 만들어요.","",""],
 ["CLEAR","abapclear.htm","asg",0,"변수를 타입의 초기값으로 되돌려요. 인터널 테이블에 쓰면 모든 줄이 지워져요.","DATA gv_count  TYPE i VALUE 5.\nDATA gs_flight TYPE sflight.\nDATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nCLEAR gv_count.\nCLEAR gs_flight.\nCLEAR gt_flight.",""],
-["CLOSE CURSOR","abapclose_cursor.htm","sql",0,"OPEN CURSOR로 연 DB 커서를 닫아요.","CLOSE CURSOR @lv_cursor.",""],
+["CLOSE CURSOR","abapclose_cursor.htm","sql",0,"OPEN CURSOR로 연 DB 커서를 닫아요.","CLOSE CURSOR @gv_cursor.",""],
 ["CLOSE DATASET","abapclose_dataset.htm","file",0,"애플리케이션 서버의 파일을 닫아요.","CLOSE DATASET lv_file.",""],
 ["COLLECT","abapcollect.htm","it",0,"키 값이 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 추가해요. 항목별 합계를 만들 때 써요.","COLLECT gs_sum INTO gt_sum.",""],
 ["COMMIT CONNECTION","abapcommit_rollback_connection.htm","sql",0,"지정한 DB 연결 하나에 대해서만 변경을 확정해요.","",""],
@@ -382,7 +382,7 @@ const D = [
 ["EXIT FROM STEP-LOOP","abapexit_step-loop.htm","dyn",0,"화면의 스텝 루프 처리를 끝내요.","",""],
 ["EXPORT","abapexport_data_cluster.htm","file",0,"데이터를 묶어서 ABAP 메모리, DB, 공유 메모리 같은 곳에 저장해요. IMPORT로 다시 읽어요.","EXPORT flights = lt_flight TO MEMORY ID 'ZFLIGHT'.",""],
 ["EXTRACT","abapextract.htm","it",1,"추출 데이터셋에 줄을 쓰던 옛 명령이에요.","","인터널 테이블"],
-["FETCH","abapfetch.htm","sql",0,"열린 DB 커서에서 다음 줄(또는 묶음)을 읽어요. 큰 데이터를 나눠 읽을 때 써요.","FETCH NEXT CURSOR @lv_cursor\n  INTO TABLE @lt_book PACKAGE SIZE 1000.",""],
+["FETCH","abapfetch.htm","sql",0,"열린 DB 커서에서 다음 줄(또는 묶음)을 읽어요. 큰 데이터를 나눠 읽을 때 써요.","FETCH NEXT CURSOR @gv_cursor\n  INTO TABLE @gt_book PACKAGE SIZE 1000.",""],
 ["FIELD-GROUPS","abapfield-groups.htm","it",1,"추출 데이터셋용 필드 그룹을 선언하던 옛 명령이에요.","",""],
 ["FIELD-SYMBOLS","abapfield-symbols.htm","d",0,"필드 심볼(다른 데이터를 가리키는 변수)을 선언해요. 값을 복사하지 않고 원래 데이터를 직접 읽고 바꿀 때 써요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nFIELD-SYMBOLS <gs_flight> TYPE sflight.\nSELECT * FROM sflight INTO TABLE @gt_flight.\nLOOP AT gt_flight ASSIGNING <gs_flight>.\n  <gs_flight>-price = <gs_flight>-price * '1.1'.\nENDLOOP.","ASSIGNING FIELD-SYMBOL(<gs_flight>)처럼 쓰는 자리에서 바로 선언하는 형태도 많이 써요. [[FIELD-SYMBOL( ) 인라인]]을 봐요."],
 ["FIELDS","abapfields.htm","d",1,"필드를 프로그램에 알리던 옛 명령이에요.","",""],
@@ -463,7 +463,7 @@ const D = [
 ["NEW-SECTION","abapnew-section.htm","list",1,"인쇄 구역을 나누던 옛 명령이에요.","",""],
 ["NODES","abapnodes.htm","sql",1,"논리 DB 노드를 선언하던 옛 명령이에요.","",""],
 ["ON CHANGE OF","abapon.htm","flow",1,"값이 바뀌었을 때만 실행하던 옛 제어문이에요.","","AT NEW 또는 이전 값과 IF로 비교"],
-["OPEN CURSOR","abapopen_cursor.htm","sql",0,"큰 SELECT 결과를 나눠 읽기 위해 DB 커서를 열어요. FETCH로 읽고 CLOSE CURSOR로 닫아요.","OPEN CURSOR @DATA(lv_cursor) FOR\n  SELECT * FROM sbook WHERE carrid = @lv_carrid.",""],
+["OPEN CURSOR","abapopen_cursor.htm","sql",0,"큰 SELECT 결과를 나눠 읽기 위해 DB 커서를 열어요. FETCH로 읽고 CLOSE CURSOR로 닫아요.","OPEN CURSOR @DATA(gv_cursor) FOR\n  SELECT * FROM sbook WHERE carrid = @gv_carrid.",""],
 ["OPEN DATASET","abapopen_dataset.htm","file",0,"애플리케이션 서버의 파일을 열어요. 읽기·쓰기·추가 모드와 인코딩을 정해요.","OPEN DATASET lv_file FOR INPUT IN TEXT MODE ENCODING DEFAULT.",""],
 ["OVERLAY","abapoverlay.htm","str",0,"한 글자의 빈칸 자리를 다른 글자의 같은 위치 문자로 채워요.","",""],
 ["PACK","abappack.htm","asg",1,"글자를 숫자형으로 바꾸던 옛 명령이에요.","","대입 연산자 ="],
@@ -504,7 +504,7 @@ const D = [
 ["SELECT","abapselect.htm","sql",0,"DB 테이블에서 필요한 필드와 줄을 읽어요. 읽은 결과는 변수나 인터널 테이블(여러 줄을 담는 변수)에 넣어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nSELECT * FROM sflight\n  WHERE carrid = 'LH'\n  ORDER BY fldate\n  INTO TABLE @gt_flight.","INTO TABLE @DATA(gt_flight)처럼 그 자리에서 바로 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["SELECT SINGLE","abapselect_single.htm","sql",0,"조건에 맞는 줄 하나만 읽어요. PK 전체를 조건으로 주는 게 좋아요.","DATA gv_carrid   TYPE s_carr_id VALUE 'LH'.\nDATA gv_carrname TYPE s_carrname.\n\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = @gv_carrid\n  INTO @gv_carrname.","INTO @DATA(gv_carrname)처럼 그 자리에서 바로 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["SELECT, JOIN","abapselect_join.htm","sql",0,"두 테이블 이상을 조건으로 연결해서 한 번에 읽어요. 필드 이름 앞에 테이블 별칭과 ~를 붙여요.","PARAMETERS pa_carr TYPE s_carr_id.\n\nSELECT f~carrid, c~carrname, f~connid, f~fldate\n  FROM sflight AS f\n  INNER JOIN scarr AS c ON c~carrid = f~carrid\n  WHERE f~carrid = @pa_carr\n  INTO TABLE @DATA(gt_result).",""],
-["SELECT, FOR ALL ENTRIES","abenwhere_all_entries.htm","sql",0,"인터널 테이블의 각 줄 값을 조건으로 써서 읽어요. 테이블이 비어 있으면 조건이 무시되어 전체를 읽으니 먼저 비었는지 확인해요.","IF lt_flight IS NOT INITIAL.\n  SELECT carrid, connid, fldate, bookid\n    FROM sbook\n    FOR ALL ENTRIES IN @lt_flight\n    WHERE carrid = @lt_flight-carrid\n      AND connid = @lt_flight-connid\n    INTO TABLE @DATA(lt_book).\nENDIF.",""],
+["SELECT, FOR ALL ENTRIES","abenwhere_all_entries.htm","sql",0,"인터널 테이블의 각 줄 값을 조건으로 써서 읽어요. 테이블이 비어 있으면 조건이 무시되어 전체를 읽으니 먼저 비었는지 확인해요.","IF gt_flight IS NOT INITIAL.\n  SELECT carrid, connid, fldate, bookid\n    FROM sbook\n    FOR ALL ENTRIES IN @gt_flight\n    WHERE carrid = @gt_flight-carrid\n      AND connid = @gt_flight-connid\n    INTO TABLE @DATA(gt_book).\nENDIF.",""],
 ["SELECT, WHERE","abapwhere.htm","sql",0,"SELECT에서 읽을 줄의 조건을 정해요. AND, OR, BETWEEN, LIKE, IN 셀렉션 테이블을 쓸 수 있어요.","DATA gs_flight TYPE sflight.\nDATA gt_flight TYPE STANDARD TABLE OF sflight.\nSELECT-OPTIONS so_carr FOR gs_flight-carrid.\nPARAMETERS: pa_from TYPE d,\n            pa_to   TYPE d.\n\nSELECT * FROM sflight\n  WHERE carrid IN @so_carr\n    AND fldate BETWEEN @pa_from AND @pa_to\n  INTO TABLE @gt_flight.",""],
 ["SELECT, GROUP BY","abapgroupby_clause.htm","sql",0,"같은 값끼리 묶어 합계·개수 같은 집계를 내요. 집계하지 않는 필드는 모두 GROUP BY에 적어요.","TYPES: BEGIN OF ty_sum,\n         carrid TYPE s_carr_id,\n         cnt    TYPE i,\n         occ    TYPE i,\n       END OF ty_sum.\nDATA gt_sum TYPE STANDARD TABLE OF ty_sum WITH EMPTY KEY.\n\nSELECT carrid, COUNT(*) AS cnt, SUM( seatsocc ) AS occ\n  FROM sflight\n  GROUP BY carrid\n  INTO TABLE @gt_sum.","INTO TABLE @DATA(gt_sum)처럼 그 자리에서 선언하면 TYPES와 DATA를 따로 쓰지 않아도 돼요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["SELECT, HAVING","abaphaving_clause.htm","sql",0,"GROUP BY로 묶은 결과에 조건을 걸어요.","HAVING SUM( seatsocc ) > 100",""],
@@ -514,9 +514,9 @@ const D = [
 ["SELECT, 집계 함수","abapselect_aggregate.htm","sql",0,"COUNT, SUM, AVG, MIN, MAX로 여러 줄을 한 값으로 모아요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_max    TYPE sflight-price.\n\nSELECT MAX( price ) FROM sflight\n  WHERE carrid = @gv_carrid\n  INTO @gv_max.","INTO @DATA(gv_max)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["SELECT-OPTIONS","abapselect-options.htm","sel",0,"셀렉션 스크린에 범위 입력 필드(여러 값, 범위, 제외 조건)를 만들어요. SELECT의 WHERE에서 IN으로 써요.","DATA gv_carrid TYPE s_carr_id.\nDATA gt_scarr TYPE STANDARD TABLE OF scarr.\n\nSELECT-OPTIONS so_carr FOR gv_carrid.\n\nSTART-OF-SELECTION.\n  SELECT * FROM scarr\n    WHERE carrid IN @so_carr\n    INTO TABLE @gt_scarr.","INTO TABLE @DATA(gt_scarr)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["SELECTION-SCREEN","abapselection-screen.htm","sel",0,"셀렉션 스크린의 배치(블록, 줄, 빈 줄, 주석, 버튼)를 정해요.","SELECTION-SCREEN SKIP 1.\nSELECTION-SCREEN COMMENT 1(20) TEXT-c01.   \" c01은 텍스트 요소에서 만든 예시 ID예요",""],
-["SELECTION-SCREEN, BEGIN OF (화면)","abapselection-screen_definition.htm","sel",0,"번호가 있는 별도의 셀렉션 스크린을 정의해요. CALL SELECTION-SCREEN으로 띄워요.","SELECTION-SCREEN BEGIN OF SCREEN 500 AS WINDOW.\n  PARAMETERS p_date TYPE s_date.\nSELECTION-SCREEN END OF SCREEN 500.",""],
+["SELECTION-SCREEN, BEGIN OF (화면)","abapselection-screen_definition.htm","sel",0,"번호가 있는 별도의 셀렉션 스크린을 정의해요. CALL SELECTION-SCREEN으로 띄워요.","SELECTION-SCREEN BEGIN OF SCREEN 500 AS WINDOW.\n  PARAMETERS pa_date TYPE so_date.\nSELECTION-SCREEN END OF SCREEN 500.",""],
 ["SELECTION-SCREEN, BLOCK","abapselection-screen_block.htm","sel",0,"입력 필드를 테두리와 제목이 있는 묶음으로 감싸요.","SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-t01.   \" t01은 텍스트 요소에서 만든 예시 ID예요\n  PARAMETERS pa_carr TYPE s_carr_id.\nSELECTION-SCREEN END OF BLOCK b1.",""],
-["SELECTION-SCREEN, LINE","abapselection-screen_line.htm","sel",0,"여러 요소를 한 줄에 나란히 놓아요.","SELECTION-SCREEN BEGIN OF LINE.\n  SELECTION-SCREEN COMMENT 1(10) TEXT-c01.\n  PARAMETERS p_from TYPE s_date.\nSELECTION-SCREEN END OF LINE.",""],
+["SELECTION-SCREEN, LINE","abapselection-screen_line.htm","sel",0,"여러 요소를 한 줄에 나란히 놓아요.","SELECTION-SCREEN BEGIN OF LINE.\n  SELECTION-SCREEN COMMENT 1(10) TEXT-c01.\n  PARAMETERS pa_from TYPE so_date.\nSELECTION-SCREEN END OF LINE.",""],
 ["SELECTION-SCREEN, TABBED BLOCK","abapselection-screen_tabbed.htm","sel",0,"셀렉션 스크린에 탭이 있는 영역을 만들어요.","",""],
 ["SELECTION-SCREEN TAB","abapselection-screen_tabbed.htm","sel",0,"탭 영역 안의 탭 하나를 정의해요.","",""],
 ["SELECTION-SCREEN INCLUDE","abapselection-screen_include.htm","sel",0,"다른 셀렉션 스크린의 요소를 가져와 넣어요.","",""],
@@ -738,17 +738,18 @@ const DETAIL = {
   ]
 },
 "SELECT, FOR ALL ENTRIES": {
+  lvl: "기본", pre: [],
   g: [
     ["어떤 줄?", [
-      ["FOR ALL ENTRIES IN @itab", "인터널 테이블의 줄마다 WHERE 조건을 만들어 결과를 합쳐요.", "FOR ALL ENTRIES IN @lt_flight"],
-      ["WHERE 필드 = @itab-필드", "조건에 인터널 테이블의 필드를 써요.", "WHERE carrid = @lt_flight-carrid AND connid = @lt_flight-connid"]
+      ["FOR ALL ENTRIES IN @itab", "인터널 테이블의 줄마다 WHERE 조건을 만들어 결과를 합쳐요.", "FOR ALL ENTRIES IN @gt_flight"],
+      ["WHERE 필드 = @itab-필드", "조건에 인터널 테이블의 필드를 써요.", "WHERE carrid = @gt_flight-carrid AND connid = @gt_flight-connid"]
     ]]
   ],
   n: [
     "인터널 테이블이 비어 있으면 WHERE 조건 전체가 무시되어 DB 테이블의 모든 줄을 읽어요. 반드시 IS NOT INITIAL로 먼저 확인해요. (출처: abenwhere_all_entries.htm)",
     "결과에서 완전히 같은 줄은 하나만 남아요. 줄이 사라지지 않게 키 필드를 모두 읽어요.",
     "ORDER BY는 PRIMARY KEY 형태로만, 테이블 하나를 읽을 때만 쓸 수 있어요. (출처: abenwhere_all_entries.htm)",
-    "인터널 테이블의 중복 줄은 미리 지워 두면 DB 부담이 줄어요."
+    "나머지 옵션과 주의는 [[SELECT, FOR ALL ENTRIES, 세부]]에 모아 뒀어요."
   ]
 },
 "READ TABLE itab": {
@@ -3289,12 +3290,17 @@ Object.assign(DETAIL, {
   n: ["AT LINE-SELECTION 같은 리스트 이벤트 안에서 써요."]
 },
 "CALL SELECTION-SCREEN": {
-  g: [["옵션", [
-    ["CALL SELECTION-SCREEN 번호.", "따로 정의한 셀렉션 스크린을 띄워요.", ""],
-    ["... STARTING AT x y [ENDING AT x y]", "팝업으로 띄워요.", ""],
-    ["... USING SELECTION-SET '변형'", "변형 값을 채워서 띄워요.", ""]
-  ]]],
-  n: ["사용자가 실행하면 sy-subrc 0, 취소하면 4예요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CALL SELECTION-SCREEN 번호.", "따로 정의한 셀렉션 스크린을 띄워요.", ""],
+      ["... STARTING AT x y [ENDING AT x y]", "팝업으로 띄워요.", ""],
+      ["... USING SELECTION-SET '변형'", "변형 값을 채워서 띄워요.", ""]
+    ]]
+  ],
+  n: [
+    "사용자가 실행하면 sy-subrc 0, 취소하면 4예요."
+  ]
 },
 "INITIALIZATION": {
   lvl: "기본", pre: ["PARAMETERS", "REPORT"],
@@ -3334,44 +3340,104 @@ Object.assign(DETAIL, {
   ]
 },
 "SELECTION-SCREEN, BEGIN OF (화면)": {
-  g: [["옵션", [
-    ["BEGIN OF SCREEN 번호 [TITLE 제목].", "번호가 있는 셀렉션 스크린을 정의해요.", ""],
-    ["... AS WINDOW", "팝업 창 모양으로 만들어요.", ""],
-    ["... AS SUBSCREEN", "다른 화면에 넣을 서브스크린으로 만들어요. 탭 블록에 써요.", ""],
-    ["END OF SCREEN 번호.", "정의를 끝내요.", ""]
-  ]]],
-  n: ["기본 셀렉션 스크린 번호는 1000이에요. 다른 번호를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF SCREEN 번호 [TITLE 제목].", "번호가 있는 셀렉션 스크린을 정의해요.", ""],
+      ["... AS WINDOW", "팝업 창 모양으로 만들어요.", ""],
+      ["... AS SUBSCREEN", "다른 화면에 넣을 서브스크린으로 만들어요. 탭 블록에 써요.", ""],
+      ["END OF SCREEN 번호.", "정의를 끝내요.", ""]
+    ]],
+    ["TITLE과 AS WINDOW 자세히", [
+      ["TITLE title", "8자 이하 이름이면 c 70 전역 변수가 생기고, TEXT-idf면 텍스트 심볼을 써요. 없으면 프로그램 제목이에요.", "TITLE TEXT-t01"],
+      ["AS WINDOW", "CALL SELECTION-SCREEN ... STARTING AT으로 모달 대화 상자로 띄워요. 경고·오류 메시지도 대화 상자로 보여요.", ""],
+      ["AS SUBSCREEN [NO INTERVALS] [NESTING LEVEL n]", "서브스크린으로 만들어요.", "SELECTION-SCREEN, AS SUBSCREEN 항목"]
+    ], ["옵션", "하는 일", "예"]]
+  ],
+  n: [
+    "기본 셀렉션 스크린 번호는 1000이에요. 다른 번호를 써요."
+  ],
+  src: [
+    "abapselection-screen_normal.htm"
+  ]
 },
 "SELECTION-SCREEN, LINE": {
-  g: [["옵션", [
-    ["BEGIN OF LINE. ... END OF LINE.", "요소를 한 줄에 나란히 놓아요.", ""],
-    ["(안에서) COMMENT, POSITION, PARAMETERS ...", "줄 안의 요소예요.", ""]
-  ]]],
-  n: ["한 줄 안에서는 파라미터의 선택 텍스트가 나오지 않아요. COMMENT로 직접 이름표를 넣어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF LINE. ... END OF LINE.", "요소를 한 줄에 나란히 놓아요.", ""],
+      ["(안에서) COMMENT, POSITION, PARAMETERS ...", "줄 안의 요소예요.", ""]
+    ]]
+  ],
+  n: [
+    "한 줄 안에서는 파라미터의 선택 텍스트가 나오지 않아요. COMMENT로 직접 이름표를 넣어요."
+  ]
 },
 "SELECTION-SCREEN, TABBED BLOCK": {
-  g: [["옵션", [
-    ["BEGIN OF TABBED BLOCK 이름 FOR n LINES.", "n줄 높이의 탭 영역을 만들어요.", ""],
-    ["TAB (길이) 이름 USER-COMMAND 코드 [DEFAULT SCREEN 번호].", "탭 하나를 만들고, 그 탭에 보여 줄 서브스크린을 정해요.", ""],
-    ["END OF BLOCK 이름.", "탭 영역을 닫아요.", ""]
-  ]]],
-  n: ["각 탭 내용은 SELECTION-SCREEN BEGIN OF SCREEN 번호 AS SUBSCREEN으로 따로 만들어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["BEGIN OF TABBED BLOCK 이름 FOR n LINES.", "n줄 높이의 탭 영역을 만들어요.", ""],
+      ["TAB (길이) 이름 USER-COMMAND 코드 [DEFAULT SCREEN 번호].", "탭 하나를 만들고, 그 탭에 보여 줄 서브스크린을 정해요.", ""],
+      ["END OF BLOCK 이름.", "탭 영역을 닫아요.", ""]
+    ]]
+  ],
+  n: [
+    "각 탭 내용은 SELECTION-SCREEN BEGIN OF SCREEN 번호 AS SUBSCREEN으로 따로 만들어요."
+  ]
 },
 "SELECTION-SCREEN TAB": {
-  g: [["옵션", [["SELECTION-SCREEN TAB (길이) 이름 USER-COMMAND 코드 [DEFAULT SCREEN 번호].", "탭 영역 안의 탭 하나를 정의해요.", ""]]]],
-  n: ["탭 글자는 INITIALIZATION에서 이름 변수에 넣어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["SELECTION-SCREEN TAB (길이) 이름 USER-COMMAND 코드 [DEFAULT SCREEN 번호].", "탭 영역 안의 탭 하나를 정의해요.", ""]
+    ]]
+  ],
+  n: [
+    "탭 글자는 INITIALIZATION에서 이름 변수에 넣어요."
+  ]
 },
 "SELECTION-SCREEN INCLUDE": {
-  g: [["옵션", [
-    ["SELECTION-SCREEN INCLUDE PARAMETERS p / SELECT-OPTIONS s / BLOCKS b ...", "다른 셀렉션 스크린에 정의한 요소를 가져와요.", ""]
-  ]]],
-  n: []
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["SELECTION-SCREEN INCLUDE PARAMETERS p / SELECT-OPTIONS s / BLOCKS b ...", "다른 셀렉션 스크린에 정의한 요소를 가져와요.", ""]
+    ]],
+    ["하위 형태 (원본 전체)", [
+      ["INCLUDE PARAMETERS para [OBLIGATORY [OFF]] [MODIF ID m]", "앞 셀렉션 스크린의 파라미터를 다시 보여 줘요. OFF로 원래의 OBLIGATORY를 끌 수 있어요.", ""],
+      ["INCLUDE SELECT-OPTIONS selcrit [OBLIGATORY [OFF]] [NO INTERVALS [OFF]] [NO-EXTENSION [OFF]] [MODIF ID m]", "선택 기준을 다시 보여 줘요.", ""],
+      ["INCLUDE COMMENT [/][pos](len) text [FOR FIELD sel] [MODIF ID m]", "앞에서 이름으로 만든 COMMENT를 다시 써요. 텍스트 심볼은 안 돼요.", ""],
+      ["INCLUDE PUSHBUTTON [/][pos](len) text [USER-COMMAND fcode] [MODIF ID m]", "앞에서 만든 버튼을 다시 써요. USER-COMMAND가 없으면 원래 기능 코드예요.", ""],
+      ["INCLUDE BLOCKS block", "앞에서 만든 블록(탭 블록 포함)을 같은 구조로 다시 만들어요.", ""],
+      ["... ID id", "논리 DB 셀렉션 include에서만 써요.", ""]
+    ], ["모양", "하는 일", "참고"]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abapselection-screen_include_param.htm",
+    "abapselection-screen_include_selop.htm",
+    "abapselection-screen_include_comnt.htm",
+    "abapselection-screen_include_pushb.htm",
+    "abapselection-screen_include_block.htm"
+  ]
 }
 });
 
 // 묶음 4: SQL, 파일·클러스터, 문자열, 식·함수, 텍스트, 테스트, 개선, 외부 연동, 권한
 Object.assign(DETAIL, {
-"CLOSE CURSOR": { g: [["옵션", [["CLOSE CURSOR @커서.", "열린 DB 커서를 닫아요.", ""]]]], n: ["다 읽었으면 꼭 닫아요. 열린 커서 수에는 한도가 있어요."] },
+"CLOSE CURSOR": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CLOSE CURSOR @커서.", "열린 DB 커서를 닫아요.", ""]
+    ]]
+  ],
+  n: [
+    "다 읽었으면 꼭 닫아요. 열린 커서 수에는 한도가 있어요."
+  ]
+},
 "COMMIT CONNECTION": { g: [["옵션", [["COMMIT CONNECTION 연결이름.", "지정한 DB 연결만 확정해요. 기본 연결은 default예요.", ""]]]], n: ["SAP LUW와 상관없이 DB 커밋만 해요."] },
 "COMMIT WORK": {
   lvl: "입문", pre: ["INSERT dbtab", "UPDATE"],
@@ -3390,19 +3456,48 @@ Object.assign(DETAIL, {
 },
 "EXEC SQL": { g: [["구성", [["EXEC SQL. 네이티브SQL ENDEXEC.", "DB 고유 SQL을 실행해요. ABAP 변수는 :변수로 써요.", ""]]]], n: ["DB마다 문법이 달라서 이식성이 없어요. 꼭 필요하면 ADBC(CL_SQL_STATEMENT)나 AMDP를 먼저 생각해요."] },
 "FETCH": {
-  g: [["어디서 어디로?", [
-    ["FETCH NEXT CURSOR @c INTO @wa", "다음 한 줄을 읽어요.", ""],
-    ["... INTO TABLE @itab PACKAGE SIZE n", "다음 n줄을 테이블로 읽어요(기존 내용은 지워짐).", ""],
-    ["... APPENDING TABLE @itab PACKAGE SIZE n", "다음 n줄을 뒤에 붙여요.", ""]
-  ]]],
-  n: ["더 읽을 줄이 없으면 sy-subrc가 4예요. DO ... FETCH ... IF sy-subrc <> 0. EXIT. ENDIF. ENDDO. 모양으로 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["어디서 어디로?", [
+      ["FETCH NEXT CURSOR @c INTO @wa", "다음 한 줄을 읽어요.", ""],
+      ["... INTO TABLE @itab PACKAGE SIZE n", "다음 n줄을 테이블로 읽어요(기존 내용은 지워짐).", ""],
+      ["... APPENDING TABLE @itab PACKAGE SIZE n", "다음 n줄을 뒤에 붙여요.", ""]
+    ]],
+    ["sy-subrc, sy-dbcnt", [
+      ["sy-subrc = 0", "한 줄 이상 꺼냈어요", ""],
+      ["sy-subrc = 4", "꺼낸 줄이 없어요 (끝). 대상은 바뀌지 않아요", ""],
+      ["sy-dbcnt", "이 커서에서 지금까지 꺼낸 줄 수", ""]
+    ]]
+  ],
+  n: [
+    "더 읽을 줄이 없으면 sy-subrc가 4예요. DO ... FETCH ... IF sy-subrc <> 0. EXIT. ENDIF. ENDDO. 모양으로 써요.",
+    "열리지 않은 커서면 CX_SY_OPEN_SQL_DB예요. 같은 커서의 여러 FETCH에서 CORRESPONDING FIELDS는 모두 쓰거나 모두 안 써야 하고 대상 타입도 같아야 해요.",
+    "FETCH에서는 NEW 없이 인라인 선언을 못 하고, LOB 핸들도 만들 수 없어요."
+  ]
 },
 "OPEN CURSOR": {
-  g: [["옵션", [
-    ["OPEN CURSOR @DATA(c) FOR SELECT ...", "SELECT 결과를 나눠 읽기 위한 커서를 열어요.", ""],
-    ["OPEN CURSOR WITH HOLD @c FOR ...", "DB 커밋 뒤에도 커서를 유지해요.", ""]
-  ]]],
-  n: ["수십만 줄 이상을 메모리 부담 없이 처리할 때 써요. 일반 실습은 INTO TABLE로 충분해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["OPEN CURSOR @DATA(c) FOR SELECT ...", "SELECT 결과를 나눠 읽기 위한 커서를 열어요.", ""],
+      ["OPEN CURSOR WITH HOLD @c FOR ...", "DB 커밋 뒤에도 커서를 유지해요.", ""]
+    ]],
+    ["규칙", [
+      ["커서 변수", "타입 cursor 변수나 @DATA(c). @FINAL은 안 돼요. 이미 열린 커서는 다시 못 열어요", ""],
+      ["동시에 열 수 있는 수", "ABAP SQL 커서 최대 17개. 넘으면 DBSQL_TOO_MANY_OPEN_CURSOR", ""],
+      ["닫히는 때", "CLOSE CURSOR, 그리고 첫 FETCH 뒤의 DB 커밋·롤백", ""],
+      ["WITH HOLD", "Native SQL DB 커밋(COMMIT CONNECTION 등)에도 안 닫혀요. 표준 DB에서만, CONNECTION과 같이 못 써요. COMMIT WORK·ROLLBACK WORK는 늘 닫아요", ""],
+      ["메인 쿼리", "SINGLE을 뺀 SELECT의 모든 절. WITH를 쓰면 FOR ALL ENTRIES는 안 돼요", ""]
+    ]]
+  ],
+  n: [
+    "수십만 줄 이상을 메모리 부담 없이 처리할 때 써요. 일반 실습은 INTO TABLE로 충분해요.",
+    "커서 변수를 다른 변수에 대입하거나 파라미터로 넘기면 같은 DB 커서를 같은 위치에서 가리켜요.",
+    "OPEN CURSOR가 엄격 모드면 그 커서의 FETCH도 엄격 모드로 검사해요."
+  ],
+  src: [
+    "abapopen_cursor_mainquery.htm"
+  ]
 },
 "ROLLBACK CONNECTION": { g: [["옵션", [["ROLLBACK CONNECTION 연결이름.", "지정한 DB 연결의 변경을 취소해요.", ""]]]], n: [] },
 "ROLLBACK WORK": {
@@ -3467,7 +3562,17 @@ Object.assign(DETAIL, {
     "GROUPING SETS와 GROUPING( )은 [[GROUP BY GROUPING SETS, GROUPING( )]]에, 집계 함수 전체는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)]]에 있어요."
   ]
 },
-"SELECT, HAVING": { g: [["옵션", [["HAVING 집계조건", "GROUP BY 결과에 조건을 걸어요. WHERE는 묶기 전, HAVING은 묶은 뒤예요.", "HAVING SUM( seatsocc ) > 100"]]]], n: [] },
+"SELECT, HAVING": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["HAVING 집계조건", "GROUP BY 결과에 조건을 걸어요. WHERE는 묶기 전, HAVING은 묶은 뒤예요.", "HAVING SUM( seatsocc ) > 100"]
+    ]]
+  ],
+  n: [
+    "HAVING 왼쪽에는 집계 식과 GROUP BY의 컬럼, 오른쪽에는 기본 피연산자와 집계 식을 써요. GROUP BY 없이 HAVING을 쓰면 결과 전체가 한 묶음이에요."
+  ]
+},
 "SELECT, ORDER BY": {
   lvl: "입문", pre: ["SELECT, INTO", "SELECT, WHERE"],
   g: [
@@ -3550,8 +3655,30 @@ Object.assign(DETAIL, {
 },
 "SET UPDATE TASK LOCAL": { g: [["옵션", [["SET UPDATE TASK LOCAL.", "이후 IN UPDATE TASK 함수를 COMMIT WORK 때 같은 작업 안에서 바로 실행해요.", ""]]]], n: ["SAP LUW마다 다시 써야 해요."] },
 "WITH (공통 테이블 식)": {
-  g: [["구성", [["WITH +이름 AS ( SELECT ... ) SELECT ... FROM +이름 ...", "임시 결과에 +이름을 붙이고 이어지는 SELECT에서 테이블처럼 써요.", ""]]]],
-  n: ["이름은 +로 시작해요. 같은 WITH 안에서 여러 개를 쉼표로 이어 정의할 수 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["구성", [
+      ["WITH +이름 AS ( SELECT ... ) SELECT ... FROM +이름 ...", "임시 결과에 +이름을 붙이고 이어지는 SELECT에서 테이블처럼 써요.", ""]
+    ]],
+    ["더 있는 옵션", [
+      ["+cte( name1, name2, ... ) AS ( SELECT ... )", "CTE 결과 컬럼 이름을 직접 정해요", "WITH +c( id, name ) AS ( ... )"],
+      ["... WITH HIERARCHY h", "CTE를 SQL 계층으로 내보내요", "WITH, HIERARCHY (CTE 계층)"],
+      ["... WITH ASSOCIATIONS ( ... )", "CTE에 연관을 붙여요", "WITH, ASSOCIATIONS (CTE 연관)"],
+      ["ENDWITH", "메인 쿼리가 SELECT 반복이 되면 ENDWITH로 닫아요", ""],
+      ["OPEN CURSOR ... FOR WITH ...", "커서의 메인 쿼리에서도 써요", ""]
+    ]]
+  ],
+  n: [
+    "이름은 +로 시작해요. 같은 WITH 안에서 여러 개를 쉼표로 이어 정의할 수 있어요.",
+    "CTE 이름은 +로 시작하고 30자까지예요. 앞에서 정의한 CTE만 뒤에서 쓸 수 있고, 정의한 CTE는 모두 어딘가에서 써야 해요.",
+    "메인 쿼리에는 FOR ALL ENTRIES를 못 쓰고, CTE 결과에는 클라이언트 컬럼이 없어서 USING·CLIENT SPECIFIED를 못 써요.",
+    "서브쿼리의 ORDER BY·UP TO는 DB가 지원해야 해요(아니면 CX_SY_SQL_UNSUPPORTED_FEATURE)."
+  ],
+  src: [
+    "abapwith_subquery.htm",
+    "abapwith_mainquery.htm",
+    "abapendwith.htm"
+  ]
 },
 "CLOSE DATASET": { g: [["옵션", [["CLOSE DATASET 파일.", "서버 파일을 닫아요.", ""]]]], n: ["프로그램이 끝나면 자동으로 닫히지만 명시적으로 닫아요."] },
 "DELETE DATASET": { g: [["옵션", [["DELETE DATASET 파일.", "서버 파일을 지워요. 성공하면 sy-subrc 0이에요.", ""]]]], n: ["파일 경로는 논리 파일 이름(FILE)과 권한 검사로 보호해요."] },
@@ -3832,11 +3959,32 @@ Object.assign(DETAIL, {
 "SYNTAX-CHECK": { g: [["옵션", [["SYNTAX-CHECK FOR itab MESSAGE m LINE l WORD w [PROGRAM p] ...", "소스 테이블의 문법을 검사해요.", ""]]]], n: [] },
 "TEST-INJECTION": { g: [["옵션", [["TEST-INJECTION 이름. ... END-TEST-INJECTION.", "테스트 클래스 안에서, TEST-SEAM 자리에 대신 넣을 코드를 정해요.", ""]]]], n: [] },
 "TEST-SEAM": { g: [["옵션", [["TEST-SEAM 이름. ... END-TEST-SEAM.", "운영 코드에서 테스트 때 바꿀 수 있는 구역을 표시해요.", ""]]]], n: ["가능하면 인터페이스와 테스트 더블로 바꿔 끼우는 설계가 더 좋아요."] },
-"CALL BADI": { g: [["옵션", [["CALL BADI 참조->메서드 EXPORTING ... IMPORTING ...", "BAdI 구현의 메서드를 불러요. 구현이 여러 개면 모두 불려요.", ""]]]], n: ["구현이 하나도 없으면 아무 일도 일어나지 않아요(대체 구현이 있으면 그것이 불려요)."] },
+"CALL BADI": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CALL BADI 참조->메서드 EXPORTING ... IMPORTING ...", "BAdI 구현의 메서드를 불러요. 구현이 여러 개면 모두 불려요.", ""]
+    ]]
+  ],
+  n: [
+    "구현이 하나도 없으면 아무 일도 일어나지 않아요(대체 구현이 있으면 그것이 불려요)."
+  ]
+},
 "ENHANCEMENT": { g: [["옵션", [["ENHANCEMENT 번호 이름. ... ENDENHANCEMENT.", "개선 구현 코드를 감싸요. 편집기가 자동으로 만들어요.", ""]]]], n: [] },
 "ENHANCEMENT-POINT": { g: [["옵션", [["ENHANCEMENT-POINT 이름 SPOTS 스폿 [STATIC] [INCLUDE BOUND].", "코드를 끼워 넣을 수 있는 자리를 표시해요.", ""]]]], n: [] },
 "ENHANCEMENT-SECTION": { g: [["옵션", [["ENHANCEMENT-SECTION 이름 SPOTS 스폿. ... END-ENHANCEMENT-SECTION.", "구현이 있으면 이 구역 전체가 구현 코드로 바뀌어요.", ""]]]], n: [] },
-"GET BADI": { g: [["옵션", [["GET BADI 참조 [FILTERS f = v ...].", "BAdI 객체를 얻어요. 필터 값으로 구현을 골라요.", ""], ["GET BADI 참조 TYPE (이름) ...", "BAdI 이름을 실행 중에 정해요.", ""]]]], n: ["단일 사용 BAdI에 구현이 없으면 CX_BADI_NOT_IMPLEMENTED 예외가 나요."] },
+"GET BADI": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["GET BADI 참조 [FILTERS f = v ...].", "BAdI 객체를 얻어요. 필터 값으로 구현을 골라요.", ""],
+      ["GET BADI 참조 TYPE (이름) ...", "BAdI 이름을 실행 중에 정해요.", ""]
+    ]]
+  ],
+  n: [
+    "단일 사용 BAdI에 구현이 없으면 CX_BADI_NOT_IMPLEMENTED 예외가 나요."
+  ]
+},
 "CALL METHOD, OLE": { g: [["옵션", [["CALL METHOD OF 객체 '메서드' [= 결과] [EXPORTING #1 = a ...].", "OLE 메서드를 불러요.", ""]]]], n: ["새 코드에서 엑셀은 ABAP2XLSX 같은 방식이나 CSV 다운로드를 더 많이 써요."] },
 "CALL TRANSFORMATION": { g: [["옵션", [["CALL TRANSFORMATION 이름|id", "변환 프로그램을 정해요. id는 기본 변환(asXML)이에요.", ""], ["SOURCE 이름 = 데이터 ... | SOURCE XML 변수", "입력이에요.", ""], ["RESULT XML 변수 | RESULT 이름 = 데이터 ...", "출력이에요.", ""], ["OPTIONS ...", "들여쓰기 등 세부 설정이에요.", ""]]]], n: ["JSON은 RESULT XML에 cl_sxml_string_writer=>create( if_sxml=>co_xt_json ) 같은 writer를 써요. 간단한 경우 /UI2/CL_JSON도 많이 써요."] },
 "CREATE OBJECT, OLE": { g: [["옵션", [["CREATE OBJECT 객체 '응용프로그램.클래스'.", "OLE 객체를 만들어요.", ""]]]], n: ["SAP GUI for Windows에서만 동작해요."] },
@@ -3845,14 +3993,22 @@ Object.assign(DETAIL, {
 "RECEIVE": { g: [["옵션", [["RECEIVE RESULTS FROM FUNCTION '함수' IMPORTING ... TABLES ... EXCEPTIONS ...", "비동기 RFC 콜백 안에서 결과를 받아요.", ""]]]], n: [] },
 "SET PROPERTY, OLE": { g: [["옵션", [["SET PROPERTY OF 객체 '속성' = 값.", "OLE 속성 값을 바꿔요.", ""]]]], n: [] },
 "AUTHORITY-CHECK": {
-  g: [["옵션", [
-    ["AUTHORITY-CHECK OBJECT '객체'", "검사할 권한 객체예요(SU21에서 확인).", ""],
-    ["ID '필드' FIELD 값", "권한 필드와 검사할 값이에요. 객체의 필드를 모두 적어요.", ""],
-    ["ID '필드' DUMMY", "그 필드는 검사하지 않아요.", ""],
-    ["FOR USER 사용자", "다른 사용자의 권한을 검사해요.", ""]
-  ]]],
-  n: ["sy-subrc 0이면 권한이 있어요. 4는 권한 없음, 12는 해당 객체 권한이 아예 없음이에요.", "ACTVT 값: 01 생성, 02 변경, 03 조회가 많이 쓰여요."],
-  chk: ["sy-subrc 값별 정확한 뜻은 원문 abapauthority-check.htm에서 확인해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["AUTHORITY-CHECK OBJECT '객체'", "검사할 권한 객체예요(SU21에서 확인).", ""],
+      ["ID '필드' FIELD 값", "권한 필드와 검사할 값이에요. 객체의 필드를 모두 적어요.", ""],
+      ["ID '필드' DUMMY", "그 필드는 검사하지 않아요.", ""],
+      ["FOR USER 사용자", "다른 사용자의 권한을 검사해요.", ""]
+    ]]
+  ],
+  n: [
+    "sy-subrc 0이면 권한이 있어요. 4는 권한 없음, 12는 해당 객체 권한이 아예 없음이에요.",
+    "ACTVT 값: 01 생성, 02 변경, 03 조회가 많이 쓰여요."
+  ],
+  chk: [
+    "sy-subrc 값별 정확한 뜻은 원문 abapauthority-check.htm에서 확인해요."
+  ]
 }
 });
 
@@ -4421,16 +4577,16 @@ V("SELECT, FOR ALL ENTRIES",
     WHERE carrid = gt_spfli-carrid
       AND connid = gt_spfli-connid.
 ENDIF.`,
-`IF lt_spfli IS NOT INITIAL.
+`IF gt_spfli IS NOT INITIAL.
   SELECT carrid, connid, fldate, seatsocc
     FROM sflight
-    FOR ALL ENTRIES IN @lt_spfli
-    WHERE carrid = @lt_spfli-carrid
-      AND connid = @lt_spfli-connid
-    INTO TABLE @DATA(lt_flight).
+    FOR ALL ENTRIES IN @gt_spfli
+    WHERE carrid = @gt_spfli-carrid
+      AND connid = @gt_spfli-connid
+    INTO TABLE @DATA(gt_flight).
 ENDIF.`,
 ["기준 테이블이 비어 있으면 WHERE 전체가 무시되어 모든 줄을 읽어요. 그래서 비었는지 먼저 확인해요. 이 점은 신문법도 같아요.", "결과에서 완전히 같은 줄은 하나로 합쳐져요."],
-["기준 테이블 이름과 필드 앞에 @를 붙여요.", "7.52부터는 FROM @lt_spfli AS s처럼 인터널 테이블을 JOIN 대상으로 쓰는 방법도 있어요."],
+["기준 테이블 이름과 필드 앞에 @를 붙여요.", "7.52부터는 FROM @gt_spfli AS s처럼 인터널 테이블을 JOIN 대상으로 쓰는 방법도 있어요."],
 "7.40 SP05부터");
 
 V("SELECT, UP TO n ROWS",
@@ -4502,7 +4658,7 @@ ENDIF.`,
   SELECT p~carrid, p~connid, p~cityfrom, p~cityto
     FROM spfli AS p
     INNER JOIN +free AS f ON f~carrid = p~carrid AND f~connid = p~connid
-    INTO TABLE @DATA(lt_conn).`,
+    INTO TABLE @DATA(gt_conn).`,
 ["구문법에는 WITH가 없어서, 중간 결과를 인터널 테이블에 받은 뒤 다시 SELECT해요."],
 ["WITH로 중간 결과(+이름)를 SQL 안에서 만들고 바로 JOIN해요. DB를 한 번만 다녀와요."],
 "7.51부터");

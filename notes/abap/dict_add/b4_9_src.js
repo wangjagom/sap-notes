@@ -18,38 +18,14 @@ const G = (k, g) => { if (DETAIL[k]) (DETAIL[k].g = DETAIL[k].g || []).push(g); 
 const N = (k, ...t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(...t); else console.warn('no DETAIL', k); };
 
 
-N("SELECT, FOR ALL ENTRIES", "중복 줄은 DB나 AS ABAP에서 지워져요. 결과에 PK 전체를 넣지 않으면 서로 다른 줄이 하나로 합쳐질 수 있어요.", "인터널 테이블이 비면 클라이언트 조건까지 포함해 WHERE 전체가 무시돼요(USING ALL CLIENTS면 모든 클라이언트를 읽어요).", "JOIN, 서브쿼리, FROM @itab로 바꿀 수 있는지 먼저 생각해요.");
-
-
-N("SELECT, HAVING", "HAVING 왼쪽에는 집계 식과 GROUP BY의 컬럼, 오른쪽에는 기본 피연산자와 집계 식을 써요. GROUP BY 없이 HAVING을 쓰면 결과 전체가 한 묶음이에요.");
 
 
 
 
-G("WITH (공통 테이블 식)", ["더 있는 옵션", [
-  ["+cte( name1, name2, ... ) AS ( SELECT ... )", "CTE 결과 컬럼 이름을 직접 정해요", "WITH +c( id, name ) AS ( ... )"],
-  ["... WITH HIERARCHY h", "CTE를 SQL 계층으로 내보내요", "WITH, HIERARCHY (CTE 계층)"],
-  ["... WITH ASSOCIATIONS ( ... )", "CTE에 연관을 붙여요", "WITH, ASSOCIATIONS (CTE 연관)"],
-  ["ENDWITH", "메인 쿼리가 SELECT 반복이 되면 ENDWITH로 닫아요", ""],
-  ["OPEN CURSOR ... FOR WITH ...", "커서의 메인 쿼리에서도 써요", ""]
-]]);
-N("WITH (공통 테이블 식)", "CTE 이름은 +로 시작하고 30자까지예요. 앞에서 정의한 CTE만 뒤에서 쓸 수 있고, 정의한 CTE는 모두 어딘가에서 써야 해요.", "메인 쿼리에는 FOR ALL ENTRIES를 못 쓰고, CTE 결과에는 클라이언트 컬럼이 없어서 USING·CLIENT SPECIFIED를 못 써요.", "서브쿼리의 ORDER BY·UP TO는 DB가 지원해야 해요(아니면 CX_SY_SQL_UNSUPPORTED_FEATURE).");
 
-G("OPEN CURSOR", ["규칙", [
-  ["커서 변수", "타입 cursor 변수나 @DATA(c). @FINAL은 안 돼요. 이미 열린 커서는 다시 못 열어요", ""],
-  ["동시에 열 수 있는 수", "ABAP SQL 커서 최대 17개. 넘으면 DBSQL_TOO_MANY_OPEN_CURSOR", ""],
-  ["닫히는 때", "CLOSE CURSOR, 그리고 첫 FETCH 뒤의 DB 커밋·롤백", ""],
-  ["WITH HOLD", "Native SQL DB 커밋(COMMIT CONNECTION 등)에도 안 닫혀요. 표준 DB에서만, CONNECTION과 같이 못 써요. COMMIT WORK·ROLLBACK WORK는 늘 닫아요", ""],
-  ["메인 쿼리", "SINGLE을 뺀 SELECT의 모든 절. WITH를 쓰면 FOR ALL ENTRIES는 안 돼요", ""]
-]]);
-N("OPEN CURSOR", "커서 변수를 다른 변수에 대입하거나 파라미터로 넘기면 같은 DB 커서를 같은 위치에서 가리켜요.", "OPEN CURSOR가 엄격 모드면 그 커서의 FETCH도 엄격 모드로 검사해요.");
 
-G("FETCH", ["sy-subrc, sy-dbcnt", [
-  ["sy-subrc = 0", "한 줄 이상 꺼냈어요", ""],
-  ["sy-subrc = 4", "꺼낸 줄이 없어요 (끝). 대상은 바뀌지 않아요", ""],
-  ["sy-dbcnt", "이 커서에서 지금까지 꺼낸 줄 수", ""]
-]]);
-N("FETCH", "열리지 않은 커서면 CX_SY_OPEN_SQL_DB예요. 같은 커서의 여러 FETCH에서 CORRESPONDING FIELDS는 모두 쓰거나 모두 안 써야 하고 대상 타입도 같아야 해요.", "FETCH에서는 NEW 없이 인라인 선언을 못 하고, LOB 핸들도 만들 수 없어요.");
+
+
 
 
 

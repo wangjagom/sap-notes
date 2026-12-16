@@ -31,20 +31,7 @@ const G = (k, g) => { if (DETAIL[k] && DETAIL[k].g) DETAIL[k].g.push(g); };
 const N = (k, t) => { if (DETAIL[k]) (DETAIL[k].n = DETAIL[k].n || []).push(t); };
 
 
-G("SELECTION-SCREEN, BEGIN OF (화면)", ["TITLE과 AS WINDOW 자세히", [
-  ["TITLE title", "8자 이하 이름이면 c 70 전역 변수가 생기고, TEXT-idf면 텍스트 심볼을 써요. 없으면 프로그램 제목이에요.", "TITLE TEXT-t01"],
-  ["AS WINDOW", "CALL SELECTION-SCREEN ... STARTING AT으로 모달 대화 상자로 띄워요. 경고·오류 메시지도 대화 상자로 보여요.", ""],
-  ["AS SUBSCREEN [NO INTERVALS] [NESTING LEVEL n]", "서브스크린으로 만들어요.", "SELECTION-SCREEN, AS SUBSCREEN 항목"]
-], ["옵션", "하는 일", "예"]]);
 
-G("SELECTION-SCREEN INCLUDE", ["하위 형태 (원본 전체)", [
-  ["INCLUDE PARAMETERS para [OBLIGATORY [OFF]] [MODIF ID m]", "앞 셀렉션 스크린의 파라미터를 다시 보여 줘요. OFF로 원래의 OBLIGATORY를 끌 수 있어요.", ""],
-  ["INCLUDE SELECT-OPTIONS selcrit [OBLIGATORY [OFF]] [NO INTERVALS [OFF]] [NO-EXTENSION [OFF]] [MODIF ID m]", "선택 기준을 다시 보여 줘요.", ""],
-  ["INCLUDE COMMENT [/][pos](len) text [FOR FIELD sel] [MODIF ID m]", "앞에서 이름으로 만든 COMMENT를 다시 써요. 텍스트 심볼은 안 돼요.", ""],
-  ["INCLUDE PUSHBUTTON [/][pos](len) text [USER-COMMAND fcode] [MODIF ID m]", "앞에서 만든 버튼을 다시 써요. USER-COMMAND가 없으면 원래 기능 코드예요.", ""],
-  ["INCLUDE BLOCKS block", "앞에서 만든 블록(탭 블록 포함)을 같은 구조로 다시 만들어요.", ""],
-  ["... ID id", "논리 DB 셀렉션 include에서만 써요.", ""]
-], ["모양", "하는 일", "참고"]]);
 
 
 G("READ LINE", ["result 자세히", [
