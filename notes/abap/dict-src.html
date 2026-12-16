@@ -330,7 +330,7 @@ const D = [
 ["CLASS-POOL","abapclass-pool.htm","prog",0,"전역 클래스(SE24) 프로그램의 첫 문장이에요. 시스템이 자동으로 만들어요.","",""],
 ["CLEAR","abapclear.htm","asg",0,"변수를 타입의 초기값으로 되돌려요. 인터널 테이블에 쓰면 모든 줄이 지워져요.","DATA gv_count  TYPE i VALUE 5.\nDATA gs_flight TYPE sflight.\nDATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nCLEAR gv_count.\nCLEAR gs_flight.\nCLEAR gt_flight.",""],
 ["CLOSE CURSOR","abapclose_cursor.htm","sql",0,"OPEN CURSOR로 연 DB 커서를 닫아요.","CLOSE CURSOR @gv_cursor.",""],
-["CLOSE DATASET","abapclose_dataset.htm","file",0,"애플리케이션 서버의 파일을 닫아요.","CLOSE DATASET lv_file.",""],
+["CLOSE DATASET","abapclose_dataset.htm","file",0,"애플리케이션 서버의 파일을 닫아요.","CLOSE DATASET gv_file.",""],
 ["COLLECT","abapcollect.htm","it",0,"키 값이 같은 줄이 있으면 숫자 필드를 더하고, 없으면 새 줄로 추가해요. 항목별 합계를 만들 때 써요.","COLLECT gs_sum INTO gt_sum.",""],
 ["COMMIT CONNECTION","abapcommit_rollback_connection.htm","sql",0,"지정한 DB 연결 하나에 대해서만 변경을 확정해요.","",""],
 ["COMMIT WORK","abapcommit.htm","sql",0,"지금까지 한 DB 변경을 확정해요. AND WAIT를 붙이면 업데이트 작업이 끝날 때까지 기다려요.","\" INSERT, UPDATE 같은 DB 변경 문장 뒤에 써요\nCOMMIT WORK.\nCOMMIT WORK AND WAIT.",""],
@@ -355,7 +355,7 @@ const D = [
 ["DATA, OCCURS","abapdata_occurs.htm","it",1,"헤더 라인이 달린 인터널 테이블을 만들던 옛 형태예요.","DATA lt_flight TYPE sflight OCCURS 0 WITH HEADER LINE.","DATA lt_flight TYPE STANDARD TABLE OF sflight WITH EMPTY KEY."],
 ["DEFINE","abapdefine.htm","prog",0,"매크로(코드 조각에 이름 붙이기)를 정의해요. 디버깅이 어려워서 가이드라인은 쓰지 말라고 권해요.","","메서드"],
 ["DELETE dbtab","abapdelete_dbtab.htm","sql",0,"DB 테이블에서 줄을 지워요. 조건으로 여러 줄, 또는 구조체의 키로 한 줄을 지워요.","DATA gs_book   TYPE zbook_copy.   \" zbook_copy는 예시 Z 테이블이에요\nDATA gv_carrid TYPE s_carr_id VALUE 'LH'.\n\nDELETE FROM zbook_copy WHERE carrid = @gv_carrid.\nDELETE zbook_copy FROM @gs_book.",""],
-["DELETE DATASET","abapdelete_dataset.htm","file",0,"애플리케이션 서버의 파일을 지워요.","DELETE DATASET lv_file.",""],
+["DELETE DATASET","abapdelete_dataset.htm","file",0,"애플리케이션 서버의 파일을 지워요.","DELETE DATASET gv_file.",""],
 ["DELETE FROM (데이터 클러스터)","abapdelete_cluster.htm","file",0,"EXPORT로 저장한 데이터 클러스터를 지워요.","DELETE FROM MEMORY ID 'ZFLIGHT'.",""],
 ["DELETE itab","abapdelete_itab.htm","it",0,"인터널 테이블에서 줄을 지워요. 순번, 키, 조건으로 고를 수 있어요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nDELETE gt_flight INDEX 1.\nDELETE gt_flight WHERE seatsocc = 0.",""],
 ["DELETE ADJACENT DUPLICATES","abapdelete_duplicates.htm","it",0,"바로 붙어 있는 중복 줄을 지워요. 먼저 같은 기준으로 SORT해야 모든 중복이 지워져요.","SORT gt_flight BY carrid connid.\nDELETE ADJACENT DUPLICATES FROM gt_flight COMPARING carrid connid.",""],
@@ -464,7 +464,7 @@ const D = [
 ["NODES","abapnodes.htm","sql",1,"논리 DB 노드를 선언하던 옛 명령이에요.","",""],
 ["ON CHANGE OF","abapon.htm","flow",1,"값이 바뀌었을 때만 실행하던 옛 제어문이에요.","","AT NEW 또는 이전 값과 IF로 비교"],
 ["OPEN CURSOR","abapopen_cursor.htm","sql",0,"큰 SELECT 결과를 나눠 읽기 위해 DB 커서를 열어요. FETCH로 읽고 CLOSE CURSOR로 닫아요.","OPEN CURSOR @DATA(gv_cursor) FOR\n  SELECT * FROM sbook WHERE carrid = @gv_carrid.",""],
-["OPEN DATASET","abapopen_dataset.htm","file",0,"애플리케이션 서버의 파일을 열어요. 읽기·쓰기·추가 모드와 인코딩을 정해요.","OPEN DATASET lv_file FOR INPUT IN TEXT MODE ENCODING DEFAULT.",""],
+["OPEN DATASET","abapopen_dataset.htm","file",0,"애플리케이션 서버의 파일을 열어요. 읽기·쓰기·추가 모드와 인코딩을 정해요.","OPEN DATASET gv_file FOR INPUT IN TEXT MODE ENCODING DEFAULT.",""],
 ["OVERLAY","abapoverlay.htm","str",0,"한 글자의 빈칸 자리를 다른 글자의 같은 위치 문자로 채워요.","",""],
 ["PACK","abappack.htm","asg",1,"글자를 숫자형으로 바꾸던 옛 명령이에요.","","대입 연산자 ="],
 ["PARAMETERS","abapparameters.htm","sel",0,"셀렉션 스크린(프로그램 실행 전에 뜨는 입력 화면)에 값 하나를 받는 입력 필드를 만들어요.","PARAMETERS pa_carr TYPE s_carr_id OBLIGATORY DEFAULT 'LH'.\n\nSTART-OF-SELECTION.\n  WRITE: / '항공사:', pa_carr.",""],
@@ -479,7 +479,7 @@ const D = [
 ["RAISE EXCEPTION","abapraise_exception.htm","exc",0,"클래스 기반 예외를 발생시켜요. TRY ... CATCH로 받아요.","RAISE EXCEPTION TYPE zcx_flight_error.\nRAISE EXCEPTION NEW zcx_flight_error( ).",""],
 ["RAISE SHORTDUMP","abapraise_shortdump.htm","exc",0,"예외 객체를 넘기며 프로그램을 실행 오류(덤프)로 끝내요.","",""],
 ["RANGES","abapranges.htm","d",1,"범위 테이블을 헤더 라인과 함께 만들던 옛 명령이에요.","RANGES r_carr FOR scarr-carrid.","DATA r_carr TYPE RANGE OF s_carr_id."],
-["READ DATASET","abapread_dataset.htm","file",0,"열린 서버 파일에서 한 줄(또는 정한 길이)을 읽어요.","READ DATASET lv_file INTO lv_line.",""],
+["READ DATASET","abapread_dataset.htm","file",0,"열린 서버 파일에서 한 줄(또는 정한 길이)을 읽어요.","READ DATASET gv_file INTO gv_line.",""],
 ["READ LINE","abapread_line.htm","list",0,"이미 출력된 리스트 줄을 읽어요.","",""],
 ["READ REPORT","abapread_report.htm","test",0,"프로그램 소스 코드를 인터널 테이블로 읽어요.","",""],
 ["READ TABLE dbtab","abapread_table_dbtab.htm","sql",1,"DB 테이블을 키로 읽던 옛 형태예요.","","SELECT SINGLE"],
@@ -491,7 +491,7 @@ const D = [
 ["REFRESH, FROM","abaprefresh_obsolete.htm","sql",1,"DB 테이블로 인터널 테이블을 채우던 옛 형태예요.","","SELECT ... INTO TABLE"],
 ["REJECT","abapreject.htm","sql",1,"논리 DB 처리에서 쓰던 옛 명령이에요.","",""],
 ["REPLACE","abapreplace.htm","str",0,"글자 안의 문자열(또는 정규식)을 다른 글자로 바꿔요.","DATA gv_text TYPE string VALUE `2026-12-24`.\n\nREPLACE ALL OCCURRENCES OF '-' IN gv_text WITH `/`.","replace( ) 함수"],
-["REPLACE substring WITH","abapreplace_pattern.htm","str",0,"처음 찾은 문자열 하나를 바꾸는 짧은 형태예요.","REPLACE 'LH' WITH 'AA' INTO lv_text.",""],
+["REPLACE substring WITH","abapreplace_pattern.htm","str",0,"처음 찾은 문자열 하나를 바꾸는 짧은 형태예요.","REPLACE 'LH' WITH 'AA' INTO gv_text.",""],
 ["REPORT","abapreport.htm","prog",0,"실행 프로그램의 첫 문장이에요. 리스트 형식과 기본 메시지 클래스를 정할 수 있어요.","REPORT zflight_list NO STANDARD PAGE HEADING\n                    LINE-SIZE 120\n                    MESSAGE-ID zflight.   \" zflight_list, zflight는 예시 이름이에요",""],
 ["RESERVE","abapreserve.htm","list",0,"남은 줄이 부족하면 리스트에 새 페이지를 시작해요.","",""],
 ["RESUME","abapresume.htm","exc",0,"다시 시작할 수 있는(RESUMABLE) 예외를 처리한 뒤 예외가 난 자리로 돌아가요.","",""],
@@ -569,7 +569,7 @@ const D = [
 ["TEST-INJECTION","abaptest-injection.htm","test",0,"테스트 실행 때 TEST-SEAM 자리에 대신 넣을 코드를 정해요.","",""],
 ["TEST-SEAM","abaptest-seam.htm","test",0,"ABAP Unit 테스트에서 다른 코드로 바꿀 수 있는 자리를 표시해요.","",""],
 ["TOP-OF-PAGE","abaptop-of-page.htm","list",0,"리스트 새 페이지가 시작될 때 실행되는 이벤트 블록이에요. 머리글을 찍을 때 써요.","TOP-OF-PAGE.\n  WRITE: / 'Carrier', 20 'Flight'.\n  ULINE.",""],
-["TRANSFER","abaptransfer.htm","file",0,"열린 서버 파일에 데이터를 써요.","TRANSFER lv_line TO lv_file.",""],
+["TRANSFER","abaptransfer.htm","file",0,"열린 서버 파일에 데이터를 써요.","TRANSFER gv_line TO gv_file.",""],
 ["TRANSLATE","abaptranslate.htm","str",0,"글자를 대문자나 소문자로 바꾸거나, 정한 규칙대로 문자를 바꿔요.","DATA gv_text TYPE string VALUE `lufthansa`.\n\nTRANSLATE gv_text TO UPPER CASE.","to_upper( ) 함수"],
 ["TRUNCATE DATASET","abaptruncate.htm","file",0,"서버 파일을 정한 위치에서 잘라요.","",""],
 ["TRY","abaptry.htm","exc",0,"예외가 날 수 있는 코드를 감싸고, CATCH에서 예외를 받아 처리해요. CLEANUP은 정리 작업에 써요.","DATA gv_occ   TYPE i VALUE 70.\nDATA gv_max   TYPE i.\nDATA gv_rate  TYPE i.\nDATA gx_error TYPE REF TO cx_sy_zerodivide.\n\nTRY.\n    gv_rate = gv_occ * 100 / gv_max.\n  CATCH cx_sy_zerodivide INTO gx_error.\n    MESSAGE gx_error->get_text( ) TYPE 'I'.\nENDTRY.","CATCH cx_sy_zerodivide INTO DATA(gx_error)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
@@ -618,11 +618,11 @@ const D = [
 ["FIELD-SYMBOL( ) 인라인","abenfield-symbol_inline.htm","d",0,"필드 심볼을 쓰는 자리에서 바로 선언해요.","LOOP AT lt_flight ASSIGNING FIELD-SYMBOL(<ls_flight>).\nENDLOOP.",""],
 ["IS INITIAL","abenlogexp_initial.htm","flow",0,"변수가 초기값(빈칸, 0, 빈 테이블)인지 확인해요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nIF gt_flight IS INITIAL.\n  WRITE 'No data'.\nENDIF.",""],
 ["IS BOUND","abenlogexp_bound.htm","flow",0,"참조 변수가 실제 객체(데이터)를 가리키는지 확인해요.","IF lo_alv IS BOUND.\nENDIF.",""],
-["IS ASSIGNED","abenlogexp_assigned.htm","flow",0,"필드 심볼이 데이터에 연결되어 있는지 확인해요.","IF <ls_flight> IS ASSIGNED.\nENDIF.",""],
-["BETWEEN","abenlogexp_between.htm","flow",0,"값이 두 값 사이(양 끝 포함)에 있는지 확인해요.","IF lv_date BETWEEN lv_from AND lv_to.\nENDIF.",""],
-["IN (셀렉션 테이블)","abenlogexp_select_option.htm","flow",0,"값이 SELECT-OPTIONS나 범위 테이블 조건에 맞는지 확인해요.","IF ls_flight-carrid IN s_carr.\nENDIF.",""],
+["IS ASSIGNED","abenlogexp_assigned.htm","flow",0,"필드 심볼이 데이터에 연결되어 있는지 확인해요.","IF <gs_flight> IS ASSIGNED.\nENDIF.",""],
+["BETWEEN","abenlogexp_between.htm","flow",0,"값이 두 값 사이(양 끝 포함)에 있는지 확인해요.","IF gv_date BETWEEN gv_from AND gv_to.\nENDIF.",""],
+["IN (셀렉션 테이블)","abenlogexp_select_option.htm","flow",0,"값이 SELECT-OPTIONS나 범위 테이블 조건에 맞는지 확인해요.","IF gs_flight-carrid IN so_carr.\nENDIF.",""],
 ["비교 연산자 = <> < > <= >=","abenlogexp_comp.htm","flow",0,"두 값을 비교해요. EQ, NE, LT, GT, LE, GE로도 쓸 수 있어요.","DATA gv_price TYPE s_price VALUE 600.\n\nIF gv_price >= 500.\n  WRITE 'Expensive'.\nENDIF.",""],
-["CO CN CA NA CS NS CP NP","abenlogexp_strings.htm","flow",0,"글자 내용을 비교해요. 예를 들어 CS는 포함 여부(대소문자 무시), CP는 * 패턴 일치예요.","IF lv_city CP 'FRANK*'.\nENDIF.",""],
+["CO CN CA NA CS NS CP NP","abenlogexp_strings.htm","flow",0,"글자 내용을 비교해요. 예를 들어 CS는 포함 여부(대소문자 무시), CP는 * 패턴 일치예요.","IF gv_city CP 'FRANK*'.\nENDIF.",""],
 ["AND OR NOT","abenlogexp_and.htm","flow",0,"조건을 이어 붙이거나 뒤집어요. 괄호로 우선순위를 정해요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_class  TYPE s_class   VALUE 'C'.\n\nIF gv_carrid = 'LH' AND ( gv_class = 'C' OR gv_class = 'F' ).\n  WRITE 'LH business or first'.\nENDIF.",""],
 ["xsdbool( ), boolc( )","abenboole_functions.htm","expr",0,"조건 결과를 참('X')·거짓(' ') 값으로 바꿔 변수에 넣어요.","DATA(lv_full) = xsdbool( lv_free = 0 ).",""],
 ["문자열 함수 모음","abenstring_functions.htm","str",0,"strlen, to_upper, to_lower, condense, substring, replace, find, segment, shift_left 같은 문자열 함수 목록이에요.","DATA(lv_len)   = strlen( lv_text ).\nDATA(lv_upper) = to_upper( lv_text ).",""],
@@ -2223,12 +2223,21 @@ Object.assign(DETAIL, {
   src: ["abapwhen.htm", "abapendcase.htm"]
 },
 "CASE TYPE OF": {
-  g: [["구성", [
-    ["CASE TYPE OF 참조.", "참조 변수가 가리키는 객체의 실제 클래스를 봐요.", ""],
-    ["WHEN TYPE 클래스 [INTO 변수].", "그 클래스(또는 하위 클래스)이면 실행하고, 그 타입으로 바꾼 참조를 받아요.", "WHEN TYPE cx_sy_zerodivide INTO DATA(lx_div)."],
-    ["WHEN OTHERS.", "나머지 경우예요.", ""]
-  ]]],
-  n: ["예외 객체를 종류별로 다르게 처리할 때 유용해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["구성", [
+      ["CASE TYPE OF 참조.", "참조 변수가 가리키는 객체의 실제 클래스를 봐요.", ""],
+      ["WHEN TYPE 클래스 [INTO 변수].", "그 클래스(또는 하위 클래스)이면 실행하고, 그 타입으로 바꾼 참조를 받아요.", "WHEN TYPE cx_sy_zerodivide INTO DATA(gx_div)."],
+      ["WHEN OTHERS.", "나머지 경우예요.", ""]
+    ]]
+  ],
+  n: [
+    "예외 객체를 종류별로 다르게 처리할 때 유용해요.",
+    "WHEN TYPE class INTO target으로 맞는 타입의 참조를 바로 받을 수 있어요. 정적으로 절대 맞을 수 없는 타입을 적으면 문법 오류예요."
+  ],
+  src: [
+    "abapwhen_type.htm"
+  ]
 },
 "CHECK": {
   lvl: "기본", pre: ["IF", "LOOP AT itab"],
@@ -2285,13 +2294,23 @@ Object.assign(DETAIL, {
   ]
 },
 "WAIT": {
-  g: [["옵션", [
-    ["WAIT UP TO n SECONDS.", "n초 기다려요.", ""],
-    ["WAIT FOR ASYNCHRONOUS TASKS UNTIL 조건 [UP TO n SECONDS].", "비동기 RFC 결과를 기다려요.", ""],
-    ["WAIT FOR MESSAGING CHANNELS UNTIL 조건", "ABAP 메시징 채널 메시지를 기다려요.", ""]
-  ]]],
-  n: ["WAIT는 DB 커밋을 일으킬 수 있어요. 대화형 프로그램에서는 조심해서 써요."],
-  chk: ["WAIT가 DB 커밋을 일으키는 조건은 원문 abapwait_up_to.htm에서 확인해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["WAIT UP TO n SECONDS.", "n초 기다려요.", ""],
+      ["WAIT FOR ASYNCHRONOUS TASKS UNTIL 조건 [UP TO n SECONDS].", "비동기 RFC 결과를 기다려요.", ""],
+      ["WAIT FOR MESSAGING CHANNELS UNTIL 조건", "ABAP 메시징 채널 메시지를 기다려요.", ""]
+    ]]
+  ],
+  n: [
+    "WAIT는 DB 커밋을 일으킬 수 있어요. 대화형 프로그램에서는 조심해서 써요."
+  ],
+  chk: [
+    "WAIT가 DB 커밋을 일으키는 조건은 원문 abapwait_up_to.htm에서 확인해요."
+  ],
+  src: [
+    "abenwait.htm"
+  ]
 },
 "WHILE": {
   lvl: "입문", pre: ["IF", "+=, -=, *=, /= (계산 대입)"],
@@ -2325,24 +2344,52 @@ Object.assign(DETAIL, {
   ]
 },
 "IS BOUND": {
-  g: [["옵션", [["참조 IS [NOT] BOUND", "참조 변수가 살아 있는 객체(데이터)를 가리키면 참이에요.", ""]]]],
-  n: ["객체를 만들기 전에 메서드를 부르면 덤프(CX_SY_REF_IS_INITIAL)가 나요. 확신이 없으면 IS BOUND로 확인해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["참조 IS [NOT] BOUND", "참조 변수가 살아 있는 객체(데이터)를 가리키면 참이에요.", ""]
+    ]]
+  ],
+  n: [
+    "객체를 만들기 전에 메서드를 부르면 덤프(CX_SY_REF_IS_INITIAL)가 나요. 확신이 없으면 IS BOUND로 확인해요."
+  ]
 },
 "IS ASSIGNED": {
-  g: [["옵션", [["<fs> IS [NOT] ASSIGNED", "필드 심볼이 데이터에 연결되어 있으면 참이에요.", ""]]]],
-  n: ["READ TABLE ... ASSIGNING은 못 찾아도 오류가 없어요. sy-subrc나 IS ASSIGNED로 확인 후 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["<fs> IS [NOT] ASSIGNED", "필드 심볼이 데이터에 연결되어 있으면 참이에요.", ""]
+    ]]
+  ],
+  n: [
+    "READ TABLE ... ASSIGNING은 못 찾아도 오류가 없어요. sy-subrc나 IS ASSIGNED로 확인 후 써요."
+  ]
 },
 "BETWEEN": {
-  g: [["옵션", [["a [NOT] BETWEEN b AND c", "a가 b 이상 c 이하이면 참이에요.", "IF lv_date BETWEEN '20260101' AND '20261231'."]]]],
-  n: ["양 끝 값을 포함해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["a [NOT] BETWEEN b AND c", "a가 b 이상 c 이하이면 참이에요.", "IF gv_date BETWEEN '20260101' AND '20261231'."]
+    ]]
+  ],
+  n: [
+    "양 끝 값을 포함해요."
+  ]
 },
 "IN (셀렉션 테이블)": {
-  g: [["옵션", [
-    ["a [NOT] IN 범위테이블", "범위 테이블 조건에 맞으면 참이에요.", "IF ls_flight-carrid IN s_carr."],
-    ["a IN ( 값1, 값2 )", "값 목록 중 하나와 같으면 참이에요(7.58 ABAP 조건식).", "IF lv_class IN ( 'C', 'F' )."]
-  ]]],
-  n: ["범위 테이블이 비어 있으면 항상 참이에요."],
-  chk: ["값 목록 IN ( ... ) 형태가 7.58 ABAP 조건식(IF)에서 쓸 수 있는지 서버에서 확인해요. SQL WHERE에서는 쓸 수 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["a [NOT] IN 범위테이블", "범위 테이블 조건에 맞으면 참이에요.", "IF gs_flight-carrid IN so_carr."],
+      ["a IN ( 값1, 값2 )", "값 목록 중 하나와 같으면 참이에요(7.58 ABAP 조건식).", "IF gv_class IN ( 'C', 'F' )."]
+    ]]
+  ],
+  n: [
+    "범위 테이블이 비어 있으면 항상 참이에요."
+  ],
+  chk: [
+    "값 목록 IN ( ... ) 형태가 7.58 ABAP 조건식(IF)에서 쓸 수 있는지 서버에서 확인해요. SQL WHERE에서는 쓸 수 있어요."
+  ]
 },
 "비교 연산자 = <> < > <= >=": {
   lvl: "입문", pre: ["DATA"],
@@ -2375,13 +2422,19 @@ Object.assign(DETAIL, {
   src: ["abenlogexp_any_operand.htm"]
 },
 "CO CN CA NA CS NS CP NP": {
-  g: [["연산자", [
-    ["CO / CN", "왼쪽 글자가 오른쪽 문자들로만 이뤄졌는지 / 아닌지예요.", "IF lv_num CO '0123456789'."],
-    ["CA / NA", "오른쪽 문자 중 하나라도 들어 있는지 / 하나도 없는지예요.", ""],
-    ["CS / NS", "오른쪽 문자열을 포함하는지 / 안 하는지예요. 대소문자를 구분하지 않아요.", "IF lv_city CS 'frank'."],
-    ["CP / NP", "패턴에 맞는지 / 안 맞는지예요. *는 여러 글자, +는 한 글자예요.", "IF lv_city CP 'FRANK*'."]
-  ]]],
-  n: ["결과로 sy-fdpos에 위치가 들어가요.", "CP에서 *, + 글자 자체를 찾으려면 앞에 #을 붙여요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["연산자", [
+      ["CO / CN", "왼쪽 글자가 오른쪽 문자들로만 이뤄졌는지 / 아닌지예요.", "IF gv_num CO '0123456789'."],
+      ["CA / NA", "오른쪽 문자 중 하나라도 들어 있는지 / 하나도 없는지예요.", ""],
+      ["CS / NS", "오른쪽 문자열을 포함하는지 / 안 하는지예요. 대소문자를 구분하지 않아요.", "IF gv_city CS 'frank'."],
+      ["CP / NP", "패턴에 맞는지 / 안 맞는지예요. *는 여러 글자, +는 한 글자예요.", "IF gv_city CP 'FRANK*'."]
+    ]]
+  ],
+  n: [
+    "결과로 sy-fdpos에 위치가 들어가요.",
+    "CP에서 *, + 글자 자체를 찾으려면 앞에 #을 붙여요."
+  ]
 },
 "AND OR NOT": {
   lvl: "입문", pre: ["비교 연산자 = <> < > <= >=", "IF"],
@@ -2514,18 +2567,45 @@ Object.assign(DETAIL, {
   ]
 },
 "RAISE (클래식 예외)": {
-  g: [["옵션", [["RAISE 예외이름.", "함수 모듈이나 메서드의 EXCEPTIONS에 정의한 예외를 내요.", "RAISE not_found."]]]],
-  n: ["부른 쪽이 EXCEPTIONS로 받지 않으면 덤프가 나요.", "새 코드는 클래스 기반 예외(RAISE EXCEPTION)를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["RAISE 예외이름.", "함수 모듈이나 메서드의 EXCEPTIONS에 정의한 예외를 내요.", "RAISE not_found."]
+    ]]
+  ],
+  n: [
+    "부른 쪽이 EXCEPTIONS로 받지 않으면 덤프가 나요.",
+    "새 코드는 클래스 기반 예외(RAISE EXCEPTION)를 써요."
+  ]
 },
 "RAISE EXCEPTION": {
-  g: [["옵션", [
-    ["RAISE EXCEPTION TYPE 클래스 [EXPORTING ...]", "예외 객체를 만들면서 내요.", "RAISE EXCEPTION TYPE zcx_flight EXPORTING textid = zcx_flight=>not_found."],
-    ["RAISE EXCEPTION NEW 클래스( ... )", "NEW로 만든 객체를 내요.", ""],
-    ["RAISE EXCEPTION 객체", "이미 만든 예외 객체를 내요.", ""],
-    ["RAISE RESUMABLE EXCEPTION ...", "다시 시작할 수 있는 예외로 내요.", ""],
-    ["... MESSAGE ID ... NUMBER ...", "메시지 클래스의 메시지를 예외 문장으로 써요.", ""]
-  ]]],
-  n: ["메서드 선언에 RAISING으로 적어야 하는 예외(CX_STATIC_CHECK 하위)가 있어요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["RAISE EXCEPTION TYPE 클래스 [EXPORTING ...]", "예외 객체를 만들면서 내요.", "RAISE EXCEPTION TYPE zcx_flight EXPORTING textid = zcx_flight=>not_found."],
+      ["RAISE EXCEPTION NEW 클래스( ... )", "NEW로 만든 객체를 내요.", ""],
+      ["RAISE EXCEPTION 객체", "이미 만든 예외 객체를 내요.", ""],
+      ["RAISE RESUMABLE EXCEPTION ...", "다시 시작할 수 있는 예외로 내요.", ""],
+      ["... MESSAGE ID ... NUMBER ...", "메시지 클래스의 메시지를 예외 문장으로 써요.", ""]
+    ]],
+    ["더 자세한 모양 (묶음 2 보충)", [
+      ["RAISE EXCEPTION TYPE cx EXPORTING p1 = a1", "예외 객체를 만들며 생성자 파라미터를 넘겨요.", ""],
+      ["RAISE EXCEPTION oref", "이미 만든 예외 객체를 다시 일으켜요. 새 객체를 만들지 않아요.", "RAISE EXCEPTION lx."],
+      ["RAISE RESUMABLE EXCEPTION ...", "재개 가능한 예외. CATCH BEFORE UNWIND + RESUME으로 이어 갈 수 있어요.", ""],
+      ["... MESSAGE tn(id) [WITH v1 ... v4]", "T100 메시지를 예외 객체에 연결해요. IF_T100_DYN_MSG(또는 IF_T100_MESSAGE) 구현 필요", "MESSAGE e001(zmsg)"],
+      ["... MESSAGE ID mid TYPE mtype NUMBER num", "메시지를 동적으로 지정", ""],
+      ["... USING MESSAGE", "sy-msgid, sy-msgno, sy-msgty, sy-msgv1~4의 현재 메시지를 그대로 연결해요.", "옛 예외를 감쌀 때"]
+    ]]
+  ],
+  n: [
+    "메서드 선언에 RAISING으로 적어야 하는 예외(CX_STATIC_CHECK 하위)가 있어요.",
+    "MESSAGE를 쓰면 생성자의 TEXTID를 넘기면 안 돼요. 메시지 속성은 생성자 실행 뒤에 채워져요.",
+    "같은 처리 블록에서 비클래스 예외(RAISE 예외이름, MESSAGE ... RAISING)와 섞어 쓸 수 없어요."
+  ],
+  src: [
+    "abapraise_exception_class.htm",
+    "abapraise_exception_message.htm"
+  ]
 },
 "RAISE SHORTDUMP": {
   g: [["옵션", [["RAISE SHORTDUMP TYPE 클래스 / NEW 클래스( )", "예외 객체를 담아 실행 오류로 프로그램을 끝내요.", ""]]]],
@@ -2769,12 +2849,31 @@ Object.assign(DETAIL, {
   ]
 },
 "CLASS-POOL": {
-  g: [["옵션", [["CLASS-POOL [MESSAGE-ID id].", "전역 클래스 프로그램의 첫 문장이에요.", ""]]]],
-  n: ["SE24·ADT가 자동으로 만들어요. 직접 쓰지 않아요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CLASS-POOL [MESSAGE-ID id].", "전역 클래스 프로그램의 첫 문장이에요.", ""]
+    ]]
+  ],
+  n: [
+    "SE24·ADT가 자동으로 만들어요. 직접 쓰지 않아요."
+  ]
 },
 "DEFINE": {
-  g: [["옵션", [["DEFINE 이름. ... &1 ... &9 ... END-OF-DEFINITION.", "매크로를 정의해요. &1~&9 자리에 인자가 들어가요.", ""]]]],
-  n: ["디버거에서 한 줄씩 볼 수 없어서 가이드라인은 매크로를 쓰지 말고 메서드를 쓰라고 해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["DEFINE 이름. ... &1 ... &9 ... END-OF-DEFINITION.", "매크로를 정의해요. &1~&9 자리에 인자가 들어가요.", ""]
+    ]]
+  ],
+  n: [
+    "디버거에서 한 줄씩 볼 수 없어서 가이드라인은 매크로를 쓰지 말고 메서드를 쓰라고 해요."
+  ],
+  src: [
+    "abapend-of-definition.htm",
+    "abenmacro_include.htm",
+    "abenabap_macros.htm"
+  ]
 },
 "FUNCTION": {
   lvl: "기본", pre: ["CALL FUNCTION"],
@@ -2793,8 +2892,15 @@ Object.assign(DETAIL, {
   ]
 },
 "FUNCTION-POOL": {
-  g: [["옵션", [["FUNCTION-POOL 이름 [MESSAGE-ID id].", "함수 그룹의 첫 문장이에요(TOP 인클루드).", ""]]]],
-  n: ["함수 그룹의 전역 데이터는 TOP 인클루드에 두고, 그룹 안 함수들이 같이 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["FUNCTION-POOL 이름 [MESSAGE-ID id].", "함수 그룹의 첫 문장이에요(TOP 인클루드).", ""]
+    ]]
+  ],
+  n: [
+    "함수 그룹의 전역 데이터는 TOP 인클루드에 두고, 그룹 안 함수들이 같이 써요."
+  ]
 },
 "INCLUDE": {
   lvl: "기본", pre: ["REPORT"],
@@ -2815,12 +2921,26 @@ Object.assign(DETAIL, {
   src: ["abenabap_language_includes.htm", "abenabap_language_include.htm"]
 },
 "INTERFACE-POOL": {
-  g: [["옵션", [["INTERFACE-POOL.", "전역 인터페이스 프로그램의 첫 문장이에요.", ""]]]],
-  n: ["자동으로 만들어져요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["INTERFACE-POOL.", "전역 인터페이스 프로그램의 첫 문장이에요.", ""]
+    ]]
+  ],
+  n: [
+    "자동으로 만들어져요."
+  ]
 },
 "LOAD-OF-PROGRAM": {
-  g: [["옵션", [["LOAD-OF-PROGRAM.", "프로그램이 처음 메모리에 올라갈 때 한 번 실행돼요.", ""]]]],
-  n: ["실행 프로그램에서는 보통 INITIALIZATION을 써요. 함수 그룹이나 모듈 풀 초기화에 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["LOAD-OF-PROGRAM.", "프로그램이 처음 메모리에 올라갈 때 한 번 실행돼요.", ""]
+    ]]
+  ],
+  n: [
+    "실행 프로그램에서는 보통 INITIALIZATION을 써요. 함수 그룹이나 모듈 풀 초기화에 써요."
+  ]
 },
 "PROGRAM": {
   lvl: "기본", pre: ["REPORT"],
@@ -2872,8 +2992,15 @@ Object.assign(DETAIL, {
   ]
 },
 "TYPE-POOL": {
-  g: [["옵션", [["TYPE-POOL 이름.", "타입 그룹 프로그램의 첫 문장이에요.", ""]]]],
-  n: ["새로 만들기보다는 클래스·인터페이스의 공개 타입과 상수를 써요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["TYPE-POOL 이름.", "타입 그룹 프로그램의 첫 문장이에요.", ""]
+    ]]
+  ],
+  n: [
+    "새로 만들기보다는 클래스·인터페이스의 공개 타입과 상수를 써요."
+  ]
 },
 "시스템 필드 sy-": {
   lvl: "입문", pre: ["DATA", "IF"],
@@ -3751,8 +3878,30 @@ Object.assign(DETAIL, {
     "abapendwith.htm"
   ]
 },
-"CLOSE DATASET": { g: [["옵션", [["CLOSE DATASET 파일.", "서버 파일을 닫아요.", ""]]]], n: ["프로그램이 끝나면 자동으로 닫히지만 명시적으로 닫아요."] },
-"DELETE DATASET": { g: [["옵션", [["DELETE DATASET 파일.", "서버 파일을 지워요. 성공하면 sy-subrc 0이에요.", ""]]]], n: ["파일 경로는 논리 파일 이름(FILE)과 권한 검사로 보호해요."] },
+"CLOSE DATASET": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["CLOSE DATASET 파일.", "서버 파일을 닫아요.", ""]
+    ]]
+  ],
+  n: [
+    "프로그램이 끝나면 자동으로 닫히지만 명시적으로 닫아요.",
+    "닫기 실패는 CX_SY_FILE_CLOSE예요. 열리지 않은 파일을 닫아도 오류는 아니에요."
+  ]
+},
+"DELETE DATASET": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["DELETE DATASET 파일.", "서버 파일을 지워요. 성공하면 sy-subrc 0이에요.", ""]
+    ]]
+  ],
+  n: [
+    "파일 경로는 논리 파일 이름(FILE)과 권한 검사로 보호해요.",
+    "sy-subrc: 0 지움, 4 못 지움. 권한은 S_DATASET(삭제 활동)으로 검사하고 없으면 CX_SY_FILE_AUTHORITY예요. 열린 파일은 CX_SY_FILE_OPEN."
+  ]
+},
 "DELETE FROM (데이터 클러스터)": {
   g: [["어디서?", [
     ["DELETE FROM MEMORY ID 아이디", "ABAP 메모리의 클러스터를 지워요.", ""],
@@ -3786,6 +3935,7 @@ Object.assign(DETAIL, {
 },
 "IMPORT DIRECTORY": { g: [["옵션", [["IMPORT DIRECTORY INTO itab FROM DATABASE 테이블(영역) ID 아이디.", "DB 클러스터에 저장된 항목 목록을 읽어요.", ""]]]], n: [] },
 "OPEN DATASET": {
+  lvl: "기본", pre: [],
   g: [
     ["열기 모드", [
       ["FOR INPUT", "읽기용으로 열어요.", ""],
@@ -3794,17 +3944,58 @@ Object.assign(DETAIL, {
       ["FOR UPDATE", "읽고 고치기용으로 열어요.", ""]
     ]],
     ["형식", [
-      ["IN TEXT MODE ENCODING DEFAULT|UTF-8|NON-UNICODE", "글자 파일로 열어요. 인코딩을 꼭 정해요.", "OPEN DATASET lv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8."],
+      ["IN TEXT MODE ENCODING DEFAULT|UTF-8|NON-UNICODE", "글자 파일로 열어요. 인코딩을 꼭 정해요.", "OPEN DATASET gv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8."],
       ["IN BINARY MODE", "바이너리로 열어요.", ""],
       ["IN LEGACY TEXT MODE ...", "예전 코드페이지 파일을 열어요.", ""],
       ["MESSAGE 변수", "실패 이유(OS 메시지)를 받아요.", ""]
+    ]],
+    ["더 있는 옵션", [
+      ["FOR INPUT", "읽기. 파일이 없으면 sy-subrc = 8", ""],
+      ["FOR OUTPUT", "쓰기. 있으면 내용을 지우고, 없으면 만들어요. 읽기도 돼요", ""],
+      ["FOR APPENDING", "끝에 붙이기. 없으면 만들어요. READ DATASET은 sy-subrc = 4", ""],
+      ["FOR UPDATE", "기존 내용 고치기. 없으면 sy-subrc = 8", ""],
+      ["AT POSITION pos", "파일 시작부터 pos 바이트 위치에서 열어요", ""],
+      ["MESSAGE msg", "열기 실패 때 OS 메시지를 받아요 (늘 쓰기 권장)", "MESSAGE DATA(gv_msg)"]
     ]]
   ],
-  n: ["애플리케이션 서버의 파일이에요. 내 PC 파일은 CL_GUI_FRONTEND_SERVICES를 써요.", "열기에 실패하면 sy-subrc가 8이에요."]
+  n: [
+    "애플리케이션 서버의 파일이에요. 내 PC 파일은 CL_GUI_FRONTEND_SERVICES를 써요.",
+    "열기에 실패하면 sy-subrc가 8이에요.",
+    "예외: 이미 열린 파일 CX_SY_FILE_OPEN, 권한 없음 CX_SY_FILE_AUTHORITY, 코드 페이지 CX_SY_CODEPAGE_CONVERTER_INIT·CX_SY_CONVERSION_CODEPAGE, 파이프 미지원 CX_SY_PIPES_NOT_SUPPORTED.",
+    "나머지 옵션과 주의는 [[OPEN DATASET, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapopen_dataset_access.htm",
+    "abapopen_dataset_position.htm",
+    "abapopen_dataset_error_handling.htm"
+  ]
 },
-"READ DATASET": { g: [["옵션", [["READ DATASET 파일 INTO 변수 [MAXIMUM LENGTH n] [ACTUAL LENGTH m].", "한 줄(또는 정한 길이)을 읽어요.", ""]]]], n: ["파일 끝이면 sy-subrc가 4예요. DO ... READ DATASET ... IF sy-subrc <> 0. EXIT. ENDIF. ENDDO. 모양으로 읽어요."] },
+"READ DATASET": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["READ DATASET 파일 INTO 변수 [MAXIMUM LENGTH n] [ACTUAL LENGTH m].", "한 줄(또는 정한 길이)을 읽어요.", ""]
+    ]]
+  ],
+  n: [
+    "파일 끝이면 sy-subrc가 4예요. DO ... READ DATASET ... IF sy-subrc <> 0. EXIT. ENDIF. ENDDO. 모양으로 읽어요.",
+    "sy-subrc: 텍스트는 0 줄 끝까지 읽음, 4 파일 끝 뒤를 읽으려 함. 바이너리는 0 다 채움(또는 정확히 끝), 4 끝에 닿아 덜 채움.",
+    "예외: CX_SY_FILE_OPEN_MODE(안 열렸거나 FOR APPENDING), CX_SY_FILE_IO, CX_SY_CONVERSION_CODEPAGE."
+  ]
+},
 "SET DATASET": { g: [["옵션", [["SET DATASET 파일 [POSITION n|END OF FILE] [ATTRIBUTES ...].", "읽기·쓰기 위치나 속성을 바꿔요.", ""]]]], n: [] },
-"TRANSFER": { g: [["옵션", [["TRANSFER 변수 TO 파일 [LENGTH n] [NO END OF LINE].", "열린 파일에 써요. 텍스트 모드면 줄 끝 문자가 붙어요.", ""]]]], n: ["먼저 OPEN DATASET ... FOR OUTPUT|APPENDING으로 열어야 해요."] },
+"TRANSFER": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["TRANSFER 변수 TO 파일 [LENGTH n] [NO END OF LINE].", "열린 파일에 써요. 텍스트 모드면 줄 끝 문자가 붙어요.", ""]
+    ]]
+  ],
+  n: [
+    "먼저 OPEN DATASET ... FOR OUTPUT|APPENDING으로 열어야 해요.",
+    "열리지 않은 파일이면 문장이 파일을 자동으로 열지 않고 CX_SY_FILE_OPEN_MODE예요. 그 밖의 예외: CX_SY_FILE_IO, CX_SY_FILE_AUTHORITY, CX_SY_CONVERSION_CODEPAGE, CX_SY_TOO_MANY_FILES."
+  ]
+},
 "TRUNCATE DATASET": { g: [["옵션", [["TRUNCATE DATASET 파일 AT CURRENT POSITION | AT POSITION n.", "파일을 그 위치에서 잘라요.", ""]]]], n: [] },
 "CONDENSE": {
   lvl: "입문", pre: ["DATA"],
@@ -3821,7 +4012,17 @@ Object.assign(DETAIL, {
 "CONVERT TEXT": { g: [["옵션", [["CONVERT TEXT 글자 INTO SORTABLE CODE 변수.", "언어 규칙에 맞게 정렬할 수 있는 바이트 값으로 바꿔요.", ""]]]], n: ["보통은 SORT ... AS TEXT로 충분해요."] },
 "GET BIT": { g: [["옵션", [["GET BIT n OF 바이트값 INTO 변수.", "n번째 비트(0 또는 1)를 읽어요.", ""]]]], n: [] },
 "OVERLAY": { g: [["옵션", [["OVERLAY a WITH b [USING 문자].", "a의 공백(또는 정한 문자) 자리를 b의 같은 위치 문자로 채워요.", ""]]]], n: [] },
-"REPLACE substring WITH": { g: [["옵션", [["REPLACE 찾을값 WITH 새값 INTO 변수 [LENGTH n].", "처음 찾은 하나만 바꾸는 짧은 모양이에요.", ""]]]], n: ["새 코드에서는 REPLACE [FIRST|ALL] OCCURRENCES OF ... IN ... WITH ... 모양을 써요."] },
+"REPLACE substring WITH": {
+  lvl: "기본", pre: [],
+  g: [
+    ["옵션", [
+      ["REPLACE 찾을값 WITH 새값 INTO 변수 [LENGTH n].", "처음 찾은 하나만 바꾸는 짧은 모양이에요.", ""]
+    ]]
+  ],
+  n: [
+    "새 코드에서는 REPLACE [FIRST|ALL] OCCURRENCES OF ... IN ... WITH ... 모양을 써요."
+  ]
+},
 "SET BIT": { g: [["옵션", [["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]]]], n: [] },
 "SHIFT": {
   lvl: "입문", pre: [],
@@ -4868,17 +5069,17 @@ ENDTRY.`,
 "");
 
 V("RAISE EXCEPTION",
-`DATA lx_err TYPE REF TO lcx_not_found.
-CREATE OBJECT lx_err.
-RAISE EXCEPTION lx_err.
+`DATA gx_err TYPE REF TO lcx_not_found.
+CREATE OBJECT gx_err.
+RAISE EXCEPTION gx_err.
 
 RAISE EXCEPTION TYPE lcx_not_found
   EXPORTING carrid = iv_carr.`,
 `RAISE EXCEPTION NEW lcx_not_found( carrid = iv_carr ).
 
 " 식 안에서 바로 발생시키기
-DATA(lv_name) = COND string( WHEN ls_scarr IS NOT INITIAL
-                             THEN ls_scarr-carrname
+DATA(gv_name) = COND string( WHEN gs_scarr IS NOT INITIAL
+                             THEN gs_scarr-carrname
                              ELSE THROW lcx_not_found( carrid = iv_carr ) ).`,
 ["RAISE EXCEPTION TYPE 클래스 EXPORTING ...은 지금도 쓰는 형태예요."],
 ["NEW로 예외 객체를 만들며 바로 발생시킬 수 있어요. COND, SWITCH 안에서는 THROW를 써요."],

@@ -119,23 +119,11 @@ G("NEW #( )", ["파라미터 모양 (묶음 2 보충)", [
 N("NEW #( )", "NEW로 만든 결과를 같은 참조 변수에 대입하면, 식이 끝날 때까지 원래 참조를 식 안에서 쓸 수 있어요.");
 
 
-G("RAISE EXCEPTION", ["더 자세한 모양 (묶음 2 보충)", [
-  ["RAISE EXCEPTION TYPE cx EXPORTING p1 = a1", "예외 객체를 만들며 생성자 파라미터를 넘겨요.", ""],
-  ["RAISE EXCEPTION oref", "이미 만든 예외 객체를 다시 일으켜요. 새 객체를 만들지 않아요.", "RAISE EXCEPTION lx."],
-  ["RAISE RESUMABLE EXCEPTION ...", "재개 가능한 예외. CATCH BEFORE UNWIND + RESUME으로 이어 갈 수 있어요.", ""],
-  ["... MESSAGE tn(id) [WITH v1 ... v4]", "T100 메시지를 예외 객체에 연결해요. IF_T100_DYN_MSG(또는 IF_T100_MESSAGE) 구현 필요", "MESSAGE e001(zmsg)"],
-  ["... MESSAGE ID mid TYPE mtype NUMBER num", "메시지를 동적으로 지정", ""],
-  ["... USING MESSAGE", "sy-msgid, sy-msgno, sy-msgty, sy-msgv1~4의 현재 메시지를 그대로 연결해요.", "옛 예외를 감쌀 때"]
-]]);
-N("RAISE EXCEPTION",
-  "MESSAGE를 쓰면 생성자의 TEXTID를 넘기면 안 돼요. 메시지 속성은 생성자 실행 뒤에 채워져요.",
-  "같은 처리 블록에서 비클래스 예외(RAISE 예외이름, MESSAGE ... RAISING)와 섞어 쓸 수 없어요.");
 
 G("RAISE SHORTDUMP", ["메시지 연결 (묶음 2 보충)", [
   ["RAISE SHORTDUMP TYPE cx MESSAGE tn(id) WITH ...", "short dump에 보일 메시지를 연결해요. 문법은 RAISE EXCEPTION ... MESSAGE와 같아요.", ""],
   ["RAISE SHORTDUMP oref", "기존 예외 객체로. 이 모양에는 MESSAGE를 못 붙여요.", ""]
 ]]);
 
-N("CASE TYPE OF", "WHEN TYPE class INTO target으로 맞는 타입의 참조를 바로 받을 수 있어요. 정적으로 절대 맞을 수 없는 타입을 적으면 문법 오류예요.");
 N("REDUCE #( )", "제네릭 파라미터에 REDUCE #( )를 넘기면 INIT 뒤 첫 선언의 타입을 쓰고, 맞지 않으면 csequence → string, numeric → decfloat34 같은 규칙으로 정해요.");
 })();

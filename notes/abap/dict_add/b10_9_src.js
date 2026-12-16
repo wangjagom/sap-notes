@@ -26,21 +26,29 @@ Object.assign(DETAIL, {
 });
 
 D.push(
-["소스 코드 모듈 (인클루드 프로그램, 매크로 삽입)", "abenabap_language_includes.htm", "prog", 0,
- "프로그램 소스를 처리 블록 분해와 별개로 나누는 방법이에요. 인클루드 프로그램은 큰 프로그램을 Repository 객체 여러 개로 나누고, 매크로는 프로그램 안 소스 일부를 재사용해요. 매크로는 이름을 문장의 첫 단어로 써서 삽입해요.",
- "DEFINE add_line.\n  APPEND VALUE #( carrid = &1 connid = &2 ) TO &3.\nEND-OF-DEFINITION.\n\nDATA lt_keys TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.\nadd_line 'LH' '0400' lt_keys.        \" 매크로 삽입 (자리 표시자가 글자 그대로 바뀌어요)",
- "정의와 삽입 문법은 [[DEFINE]], 인클루드 문장은 [[INCLUDE]], 사용 규칙은 [[가이드라인: 모듈화 단위 2 (외부 호출, 프로시저 끝내기, 이벤트 블록, 매크로)]]를 봐요."]
+["소스 코드 모듈 (인클루드 프로그램, 매크로 삽입)","abenabap_language_includes.htm","prog",0,"프로그램 소스를 처리 블록 분해와 별개로 나누는 방법이에요. 인클루드 프로그램은 큰 프로그램을 Repository 객체 여러 개로 나누고, 매크로는 프로그램 안 소스 일부를 재사용해요. 매크로는 이름을 문장의 첫 단어로 써서 삽입해요.","DEFINE add_line.\n  APPEND VALUE #( carrid = &1 connid = &2 ) TO &3.\nEND-OF-DEFINITION.\n\nDATA gt_keys TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.\nadd_line 'LH' '0400' gt_keys.        \" 매크로 삽입 (자리 표시자가 글자 그대로 바뀌어요)","정의와 삽입 문법은 [[DEFINE]], 인클루드 문장은 [[INCLUDE]], 사용 규칙은 [[가이드라인: 모듈화 단위 2 (외부 호출, 프로시저 끝내기, 이벤트 블록, 매크로)]]를 봐요."]
 );
 Object.assign(DETAIL, {
 "소스 코드 모듈 (인클루드 프로그램, 매크로 삽입)": {
- src: ["abenabap_language_includes.htm", "abenabap_language_include.htm", "abenabap_macros.htm", "abapend-of-definition.htm", "abenmacro_include.htm"],
- g: [["인클루드 프로그램과 매크로", [
-   ["인클루드 프로그램", "ABAP 소스를 개별 Repository 객체로 나눠요. 프로그램 속성의 프로그램 유형을 include program으로 만들어요. 프로그램 시작 문장이 없어도 되고 컴파일러 없이 단독으로 생성할 수 없어요. INCLUDE 문장으로 컴파일 단위에 포함시켜요. 완전한 문장을 담아야 하고 다른 인클루드를 포함할 수 있지만 자기 자신은 포함하지 못해요. 완전한 처리 블록을 담을 필요는 없어요.", "전역 선언부용 톱 인클루드(top include)가 따로 있어요. 클래스 풀, 함수 풀 같은 마스터 프로그램은 ABAP Workbench가 인클루드로 자동 구성해요."],
-   ["매크로", "DEFINE과 END-OF-DEFINITION 사이에 정의하거나 DB 테이블 TRMAC에 저장해요. 이름을 쓰는 것으로 삽입해요. END-OF-DEFINITION은 DEFINE으로 시작한 매크로 정의를 닫아요.", "매크로는 예외적일 때만 써요."],
-   ["매크로 삽입 (macro p1 p2 ... .)", "매크로 이름이 ABAP 키워드 자리인 문장의 첫 단어로 있으면 그 내용이 그 위치에 삽입돼요. 매크로 안에는 DEFINE, END-OF-DEFINITION, 프로그램 시작 문장을 뺀 완전한 문장만 들어갈 수 있고 처리 블록 경계에 구속되지 않아요. 자리 표시자 &1~&9에는 ABAP 단어나 오퍼랜드 p1, p2, ...를 차례로 넘기고 글자 그대로 바꿔 넣어요(리터럴 내용 말고는 대문자로 바뀌어요).", "컴파일러는 같은 컴파일 단위의 앞쪽 소스, 쓸 수 있는 타입 풀, DB 테이블 TRMAC 순으로 매크로를 찾아요. 프로그램의 로컬 매크로가 타입 풀의 같은 이름 매크로를 가려요. 매크로는 다른 매크로를 삽입할 수 있지만 자기 자신은 안 돼요."]
- ], ["항목", "내용", "참고"]]],
- n: ["전역 클래스에서는 매크로를 전용 인클루드 프로그램에서 정의하고 찾아요.",
-     "매크로 이름으로 TRMAC나 타입 풀에 새 매크로를 정의하지 않아요(가이드라인)."]
+  lvl: "기본", pre: ["DEFINE", "INCLUDE"],
+  g: [
+    ["인클루드 프로그램과 매크로", [
+      ["인클루드 프로그램", "ABAP 소스를 개별 Repository 객체로 나눠요. 프로그램 속성의 프로그램 유형을 include program으로 만들어요. 프로그램 시작 문장이 없어도 되고 컴파일러 없이 단독으로 생성할 수 없어요. INCLUDE 문장으로 컴파일 단위에 포함시켜요. 완전한 문장을 담아야 하고 다른 인클루드를 포함할 수 있지만 자기 자신은 포함하지 못해요. 완전한 처리 블록을 담을 필요는 없어요.", "전역 선언부용 톱 인클루드(top include)가 따로 있어요. 클래스 풀, 함수 풀 같은 마스터 프로그램은 ABAP Workbench가 인클루드로 자동 구성해요."],
+      ["매크로", "DEFINE과 END-OF-DEFINITION 사이에 정의하거나 DB 테이블 TRMAC에 저장해요. 이름을 쓰는 것으로 삽입해요. END-OF-DEFINITION은 DEFINE으로 시작한 매크로 정의를 닫아요.", "매크로는 예외적일 때만 써요."],
+      ["매크로 삽입 (macro p1 p2 ... .)", "매크로 이름이 ABAP 키워드 자리인 문장의 첫 단어로 있으면 그 내용이 그 위치에 삽입돼요. 매크로 안에는 DEFINE, END-OF-DEFINITION, 프로그램 시작 문장을 뺀 완전한 문장만 들어갈 수 있고 처리 블록 경계에 구속되지 않아요. 자리 표시자 &1~&9에는 ABAP 단어나 오퍼랜드 p1, p2, ...를 차례로 넘기고 글자 그대로 바꿔 넣어요(리터럴 내용 말고는 대문자로 바뀌어요).", "컴파일러는 같은 컴파일 단위의 앞쪽 소스, 쓸 수 있는 타입 풀, DB 테이블 TRMAC 순으로 매크로를 찾아요. 프로그램의 로컬 매크로가 타입 풀의 같은 이름 매크로를 가려요. 매크로는 다른 매크로를 삽입할 수 있지만 자기 자신은 안 돼요."]
+    ], ["항목", "내용", "참고"]]
+  ],
+  n: [
+    "전역 클래스에서는 매크로를 전용 인클루드 프로그램에서 정의하고 찾아요.",
+    "매크로 이름으로 TRMAC나 타입 풀에 새 매크로를 정의하지 않아요(가이드라인)."
+  ],
+  src: [
+    "abenabap_language_includes.htm",
+    "abenabap_language_include.htm",
+    "abenabap_macros.htm",
+    "abapend-of-definition.htm",
+    "abenmacro_include.htm"
+  ]
 },
 });
 

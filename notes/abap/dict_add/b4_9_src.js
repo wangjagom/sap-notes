@@ -62,26 +62,10 @@ G("IMPORT DIRECTORY", ["결과 itab (구조 CDIR)", [
 N("FREE MEMORY", "ID 없는 FREE MEMORY(ABAP 메모리의 모든 클러스터 삭제)는 Obsolete예요. ID가 필수인 DELETE FROM MEMORY ID가 안전해요.");
 N("DELETE FROM (데이터 클러스터)", "sy-subrc: 0 찾아서 지움, 4 못 찾음. DB 삭제 중 SQL 오류는 CX_SY_EXPIMP_DB_SQL_ERROR예요.");
 
-G("OPEN DATASET", ["더 있는 옵션", [
-  ["FOR INPUT", "읽기. 파일이 없으면 sy-subrc = 8", ""],
-  ["FOR OUTPUT", "쓰기. 있으면 내용을 지우고, 없으면 만들어요. 읽기도 돼요", ""],
-  ["FOR APPENDING", "끝에 붙이기. 없으면 만들어요. READ DATASET은 sy-subrc = 4", ""],
-  ["FOR UPDATE", "기존 내용 고치기. 없으면 sy-subrc = 8", ""],
-  ["AT POSITION pos", "파일 시작부터 pos 바이트 위치에서 열어요", ""],
-  ["MESSAGE msg", "열기 실패 때 OS 메시지를 받아요 (늘 쓰기 권장)", "MESSAGE DATA(lv_msg)"],
-  ["IGNORING CONVERSION ERRORS", "코드 페이지 변환 오류 예외를 막아요", ""],
-  ["REPLACEMENT CHARACTER rc", "못 바꾼 글자를 rc로", ""],
-  ["sy-subrc", "0 열림 / 8 OS가 못 열었어요", ""]
-]]);
-N("OPEN DATASET", "예외: 이미 열린 파일 CX_SY_FILE_OPEN, 권한 없음 CX_SY_FILE_AUTHORITY, 코드 페이지 CX_SY_CODEPAGE_CONVERTER_INIT·CX_SY_CONVERSION_CODEPAGE, 파이프 미지원 CX_SY_PIPES_NOT_SUPPORTED.", "인코딩·줄바꿈·LEGACY 모드는 [[OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지]], FILTER·TYPE은 [[OPEN DATASET, TYPE / FILTER (OS 옵션)]], 권한은 [[파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)]]를 봐요.");
 
-N("READ DATASET", "sy-subrc: 텍스트는 0 줄 끝까지 읽음, 4 파일 끝 뒤를 읽으려 함. 바이너리는 0 다 채움(또는 정확히 끝), 4 끝에 닿아 덜 채움.", "예외: CX_SY_FILE_OPEN_MODE(안 열렸거나 FOR APPENDING), CX_SY_FILE_IO, CX_SY_CONVERSION_CODEPAGE.");
-N("TRANSFER", "열리지 않은 파일이면 문장이 파일을 자동으로 열지 않고 CX_SY_FILE_OPEN_MODE예요. 그 밖의 예외: CX_SY_FILE_IO, CX_SY_FILE_AUTHORITY, CX_SY_CONVERSION_CODEPAGE, CX_SY_TOO_MANY_FILES.");
 N("GET DATASET", "예외: CX_SY_FILE_OPEN_MODE(안 열림), CX_SY_FILE_POSITION(위치 못 읽음), CX_SY_CONVERSION_OVERFLOW(pos가 작음).");
 N("SET DATASET", "POSITION END OF FILE로 끝으로 가요. 예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, 코드 페이지 관련.");
 N("TRUNCATE DATASET", "예외: CX_SY_FILE_OPEN_MODE, CX_SY_FILE_POSITION, CX_SY_FILE_TRUNCATE, CX_SY_FILE_AUTHORITY.");
-N("CLOSE DATASET", "닫기 실패는 CX_SY_FILE_CLOSE예요. 열리지 않은 파일을 닫아도 오류는 아니에요.");
-N("DELETE DATASET", "sy-subrc: 0 지움, 4 못 지움. 권한은 S_DATASET(삭제 활동)으로 검사하고 없으면 CX_SY_FILE_AUTHORITY예요. 열린 파일은 CX_SY_FILE_OPEN.");
 
 
 

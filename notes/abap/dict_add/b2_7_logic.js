@@ -1,9 +1,9 @@
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (7) 논리식·비교 규칙·술어 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["논리식 (log_exp)","abenlogexp.htm","flow",0,"참 또는 거짓을 내는 조건식이에요. 비교식·술어식·술어 함수·술어 메서드 호출 같은 관계식 하나이거나, 그것들을 NOT, AND, OR, EQUIV와 괄호로 묶은 식이에요. IF, WHILE, CHECK, COND, WHERE 같은 곳에 써요.","IF ( lv_carrid = 'LH' OR lv_carrid = 'AA' )\n   AND lv_price BETWEEN 100 AND 900\n   AND lo_flight IS BOUND\n   AND NOT line_exists( lt_block[ connid = lv_connid ] ).\n  ...\nENDIF.",""],
+["논리식 (log_exp)","abenlogexp.htm","flow",0,"참 또는 거짓을 내는 조건식이에요. 비교식·술어식·술어 함수·술어 메서드 호출 같은 관계식 하나이거나, 그것들을 NOT, AND, OR, EQUIV와 괄호로 묶은 식이에요. IF, WHILE, CHECK, COND, WHERE 같은 곳에 써요.","IF ( gv_carrid = 'LH' OR gv_carrid = 'AA' )\n   AND gv_price BETWEEN 100 AND 900\n   AND lo_flight IS BOUND\n   AND NOT line_exists( gt_block[ connid = gv_connid ] ).\n  ...\nENDIF.",""],
 ["EQUIV (논리 동치)","abenlogexp_equiv.htm","flow",0,"두 논리식이 둘 다 참이거나 둘 다 거짓이면 참이 되는 연산자예요. NOT과 함께 쓰면 '하나만 참'인 XOR이 돼요. 우선순위는 NOT > AND > OR > EQUIV 순이에요.","IF lv_is_member = abap_true EQUIV lv_has_card = abap_true.\n  \" 둘 다 참이거나 둘 다 거짓\nENDIF.\n\nIF NOT ( lv_a > 0 EQUIV lv_b > 0 ).\n  \" 둘 중 하나만 양수 (XOR)\nENDIF.",""],
-["비교 규칙 (비교 타입)","abenlogexp_rules.htm","flow",0,"타입이 다른 두 기본 피연산자를 비교할 때, 어떤 '비교 타입'으로 바꿔서 비교할지 정한 규칙이에요. 숫자끼리는 범위가 큰 숫자 타입, 숫자와 글자는 숫자 타입, 글자끼리는 길이를 맞춘 글자 비교가 기본이에요.","DATA lv_c TYPE c LENGTH 5 VALUE '00012'.\nDATA lv_i TYPE i VALUE 12.\nDATA lv_s TYPE string VALUE `AB`.\n\nIF lv_c = lv_i.   \" 비교 타입 i → 참\nENDIF.\nIF lv_s = 'AB  '. \" c의 뒤 공백 무시 → 참\nENDIF.",""],
+["비교 규칙 (비교 타입)","abenlogexp_rules.htm","flow",0,"타입이 다른 두 기본 피연산자를 비교할 때, 어떤 '비교 타입'으로 바꿔서 비교할지 정한 규칙이에요. 숫자끼리는 범위가 큰 숫자 타입, 숫자와 글자는 숫자 타입, 글자끼리는 길이를 맞춘 글자 비교가 기본이에요.","DATA gv_c TYPE c LENGTH 5 VALUE '00012'.\nDATA gv_i TYPE i VALUE 12.\nDATA gv_s TYPE string VALUE `AB`.\n\nIF gv_c = gv_i.   \" 비교 타입 i → 참\nENDIF.\nIF gv_s = 'AB  '. \" c의 뒤 공백 무시 → 참\nENDIF.",""],
 ["비교 규칙 (참조·구조체·열거형·테이블)","abenlogexp_rules_operands_struc.htm","flow",0,"기본 타입이 아닌 피연산자의 비교 규칙이에요. 참조는 같은 대상을 가리키면 같고, 구조체는 컴포넌트별로, 인터널 테이블은 줄 수부터 비교한 뒤 줄별로, 열거형은 같은 열거형끼리만 비교해요.","IF lo_a = lo_b.                 \" 같은 객체를 가리키나\nENDIF.\nIF ls_flight1 = ls_flight2.     \" 컴포넌트 전부 같나\nENDIF.\nIF lt_old <> lt_new.            \" 테이블 내용 비교\nENDIF.\nIF lv_status = ty_status-open.  \" 같은 열거형끼리\nENDIF.",""],
 ["BYTE-CO, BYTE-CN, BYTE-CA ... (바이트 비교)","abenlogexp_bytes.htm","flow",0,"바이트형(x, xstring) 피연산자끼리 '들어 있나'를 따지는 비교 연산자예요. 글자형의 CO, CA, CS와 같은 뜻을 바이트 단위로 해요. 결과에 따라 sy-fdpos에 위치나 길이가 들어가요.","DATA lv_x   TYPE xstring VALUE '0A0B0C'.\nDATA lv_set TYPE xstring VALUE '0A0B'.\n\nIF lv_x BYTE-CA lv_set.\n  \" 0A나 0B 중 하나라도 있어요. sy-fdpos = 0\nENDIF.\nIF lv_x BYTE-CO lv_set.\nELSE.\n  \" 0C가 있어서 거짓. sy-fdpos = 2\nENDIF.",""],
 ["O, Z, M (비트 패턴 비교)","abenlogexp_bitmasks.htm","flow",0,"바이트형 왼쪽 피연산자의 비트를 오른쪽 비트 마스크와 비교해요. O는 마스크의 1 비트가 모두 1인지, Z는 모두 0인지, M은 1과 0이 섞였는지 확인해요.","CONSTANTS lc_read  TYPE x LENGTH 1 VALUE '01'.\nCONSTANTS lc_write TYPE x LENGTH 1 VALUE '02'.\nDATA lv_flags TYPE x LENGTH 1 VALUE '03'.\n\nIF lv_flags O lc_read.     \" 읽기 비트가 켜져 있음\nENDIF.\nIF lv_flags Z lc_write.    \" 쓰기 비트가 꺼져 있음 → 거짓\nENDIF.",""],
@@ -16,31 +16,38 @@ D.push(
 
 Object.assign(DETAIL, {
 "논리식 (log_exp)": {
-  src: ["abenabap_flow_logic.htm", "abenlogical_expr_func.htm", "abenlogexp_boole.htm", "abenlogexp_bracket.htm", "abenpredicate.htm"],
-  p: [
-    "관계식(rel_exp)의 종류: 비교식(=, <, BETWEEN, IN, CO ...), 술어식(IS INITIAL, IS BOUND, IS ASSIGNED, IS SUPPLIED, IS INSTANCE OF), 술어 함수(contains, matches, line_exists), 술어 메서드 호출이에요.",
-    "대부분의 관계식 피연산자 자리는 일반 식 위치라서 데이터 객체, 내장 함수, 함수형 메서드, 계산식, 생성자 식, 테이블 식을 쓸 수 있어요.",
-    "ABAP에는 진짜 불리언 타입이 없어요. 논리식의 결과를 변수에 담으려면 [[xsdbool( ), boolc( )]]로 abap_bool 값으로 바꿔요."
-  ],
+  lvl: "기본", pre: [],
   order: "우선순위: ( ) > NOT > AND > OR > EQUIV",
-  g: [["불리언 연산자", [
-    ["NOT log_exp", "참·거짓을 뒤집어요. 가장 강하게 묶여요.", "NOT lv IS INITIAL"],
-    ["log_exp AND log_exp", "둘 다 참이면 참", ""],
-    ["log_exp OR log_exp", "하나라도 참이면 참", ""],
-    ["log_exp EQUIV log_exp", "참·거짓이 같으면 참", ""],
-    ["( log_exp )", "괄호로 우선순위를 바꿔요. 괄호 앞뒤에 공백이 있어야 해요.", "( a OR b ) AND c"]
-  ], ["모양", "의미", "예"]],
-  ["쓰는 곳", [
-    ["제어 문장", "IF, ELSEIF, WHILE, CHECK, ASSERT", ""],
-    ["조건 식", "COND #( WHEN log_exp THEN ... )", ""],
-    ["불리언 함수", "xsdbool( log_exp )", ""],
-    ["인터널 테이블 WHERE", "LOOP AT ... WHERE log_exp, DELETE ... WHERE ...", ""]
-  ], ["위치", "예", "비고"]]],
+  p: ["관계식(rel_exp)의 종류: 비교식(=, <, BETWEEN, IN, CO ...), 술어식(IS INITIAL, IS BOUND, IS ASSIGNED, IS SUPPLIED, IS INSTANCE OF), 술어 함수(contains, matches, line_exists), 술어 메서드 호출이에요.", "대부분의 관계식 피연산자 자리는 일반 식 위치라서 데이터 객체, 내장 함수, 함수형 메서드, 계산식, 생성자 식, 테이블 식을 쓸 수 있어요.", "ABAP에는 진짜 불리언 타입이 없어요. 논리식의 결과를 변수에 담으려면 [[xsdbool( ), boolc( )]]로 abap_bool 값으로 바꿔요."],
+  g: [
+    ["불리언 연산자", [
+      ["NOT log_exp", "참·거짓을 뒤집어요. 가장 강하게 묶여요.", "NOT lv IS INITIAL"],
+      ["log_exp AND log_exp", "둘 다 참이면 참", ""],
+      ["log_exp OR log_exp", "하나라도 참이면 참", ""],
+      ["log_exp EQUIV log_exp", "참·거짓이 같으면 참", ""],
+      ["( log_exp )", "괄호로 우선순위를 바꿔요. 괄호 앞뒤에 공백이 있어야 해요.", "( a OR b ) AND c"]
+    ], ["모양", "의미", "예"]],
+    ["쓰는 곳", [
+      ["제어 문장", "IF, ELSEIF, WHILE, CHECK, ASSERT", ""],
+      ["조건 식", "COND #( WHEN log_exp THEN ... )", ""],
+      ["불리언 함수", "xsdbool( log_exp )", ""],
+      ["인터널 테이블 WHERE", "LOOP AT ... WHERE log_exp, DELETE ... WHERE ...", ""]
+    ], ["위치", "예", "비고"]]
+  ],
   n: [
     "AND와 OR를 섞을 때는 괄호로 뜻을 분명하게 적어요.",
     "AND로 이은 식은 앞에서 거짓이 나오면 뒤를 계산하지 않을 수 있지만, 그 동작에 기대는 코드는 피하는 게 좋아요."
   ],
-  chk: ["논리식 평가의 단락 평가(short-circuit) 보장 여부는 abenlogexp_boole.htm 원문을 다시 확인해요."]
+  chk: [
+    "논리식 평가의 단락 평가(short-circuit) 보장 여부는 abenlogexp_boole.htm 원문을 다시 확인해요."
+  ],
+  src: [
+    "abenabap_flow_logic.htm",
+    "abenlogical_expr_func.htm",
+    "abenlogexp_boole.htm",
+    "abenlogexp_bracket.htm",
+    "abenpredicate.htm"
+  ]
 },
 "EQUIV (논리 동치)": {
   src: ["abenlogexp_not.htm", "abenlogexp_or.htm"],
@@ -57,33 +64,44 @@ Object.assign(DETAIL, {
   ]
 },
 "비교 규칙 (비교 타입)": {
-  src: ["abenlogexp_op.htm", "abenlogexp_compare_all.htm", "abenlogexp_rules_operands.htm", "abencomparison_type.htm", "abenlogexp_rules_operands_dobj.htm", "abenlogexp_numeric.htm", "abenlogexp_character.htm", "abenlogexp_byte.htm", "abenlogexp_date_time.htm", "abenlogexp_rules_expressions.htm", "abenlogexp_rules_expr_arith.htm", "abenlogexp_rules_expr_char.htm", "abenlogexp_rules_expr_bit.htm"],
-  p: [
-    "호환되지 않는 기본 피연산자를 비교하면, 비교 타입이 아닌 쪽을 비교 타입으로 변환한 뒤 비교해요. 비교 타입은 내장 ABAP 타입 중 하나예요.",
-    "계산식도 비교의 피연산자가 될 수 있어요. 산술식은 산술식의 계산 타입과 다른 쪽 타입으로, 문자열 식은 string으로, 비트 식은 x 계열로 비교 타입을 정해요."
+  lvl: "기본", pre: ["비교 연산자 = <> < > <= >=", "CO CN CA NA CS NS CP NP"],
+  p: ["호환되지 않는 기본 피연산자를 비교하면, 비교 타입이 아닌 쪽을 비교 타입으로 변환한 뒤 비교해요. 비교 타입은 내장 ABAP 타입 중 하나예요.", "계산식도 비교의 피연산자가 될 수 있어요. 산술식은 산술식의 계산 타입과 다른 쪽 타입으로, 문자열 식은 string으로, 비트 식은 x 계열로 비교 타입을 정해요."],
+  g: [
+    ["비교 타입 정하기 (대표)", [
+      ["decfloat가 끼면", "decfloat34", ""],
+      ["숫자끼리 (decfloat 없음)", "f > p > int8 > i > s > b 중 큰 쪽", "i와 p → p"],
+      ["숫자 ↔ c, string, n", "숫자 쪽 타입. 단, i·s·b는 i, p와는 31자리 p", "'00012' = 12 → 참"],
+      ["c ↔ c, string", "글자 비교. 짧은 c 쪽 뒤에 공백을 붙여 길이를 맞춰요.", ""],
+      ["n ↔ n", "글자 비교(길이 맞춤 시 앞에 0)", ""],
+      ["n ↔ c, string", "p 타입으로 비교해요(n이 숫자 문자열일 때).", ""]
+    ], ["조합", "비교 타입", "예"]],
+    ["비교 타입별 규칙", [
+      ["숫자", "숫자 값을 비교해요. f는 반올림 오차 때문에 같음 비교가 위험해요. decfloat는 자리 수(scale, precision)를 보지 않아요.", ""],
+      ["글자", "현재 코드 페이지의 이진 표현으로 비교해요. 언어별 정렬 순서(locale)는 쓰지 않아요.", "CONVERT TEXT로 locale 순서"],
+      ["바이트", "바이트 값을 앞에서부터 비교해요.", ""],
+      ["날짜·시각", "유효한 값이면 앞뒤 순서가 시간 순서와 같아요.", ""]
+    ], ["비교 타입", "규칙", "비고"]]
   ],
-  g: [["비교 타입 정하기 (대표)", [
-    ["decfloat가 끼면", "decfloat34", ""],
-    ["숫자끼리 (decfloat 없음)", "f > p > int8 > i > s > b 중 큰 쪽", "i와 p → p"],
-    ["숫자 ↔ c, string, n", "숫자 쪽 타입. 단, i·s·b는 i, p와는 31자리 p", "'00012' = 12 → 참"],
-    ["c ↔ c, string", "글자 비교. 짧은 c 쪽 뒤에 공백을 붙여 길이를 맞춰요.", ""],
-    ["n ↔ n", "글자 비교(길이 맞춤 시 앞에 0)", ""],
-    ["n ↔ c, string", "p 타입으로 비교해요(n이 숫자 문자열일 때).", ""],
-    ["x ↔ x, xstring", "바이트 비교. 짧은 x에 16진 00을 붙여요.", ""],
-    ["d ↔ d, t ↔ t", "날짜·시각 그대로", ""],
-    ["d, t ↔ 숫자", "숫자 타입(날짜는 날 수, 시각은 초)", ""],
-    ["utclong ↔ utclong", "타임스탬프끼리만 돼요. 다른 타입과는 비교할 수 없어요.", ""]
-  ], ["조합", "비교 타입", "예"]],
-  ["비교 타입별 규칙", [
-    ["숫자", "숫자 값을 비교해요. f는 반올림 오차 때문에 같음 비교가 위험해요. decfloat는 자리 수(scale, precision)를 보지 않아요.", ""],
-    ["글자", "현재 코드 페이지의 이진 표현으로 비교해요. 언어별 정렬 순서(locale)는 쓰지 않아요.", "CONVERT TEXT로 locale 순서"],
-    ["바이트", "바이트 값을 앞에서부터 비교해요.", ""],
-    ["날짜·시각", "유효한 값이면 앞뒤 순서가 시간 순서와 같아요.", ""]
-  ], ["비교 타입", "규칙", "비고"]]],
   n: [
     "string과 c를 비교하면 c의 뒤 공백은 무시되지만 string의 뒤 공백은 남아요. `A ` = 'A'는 거짓일 수 있어요.",
     "변환할 수 없는 값(숫자가 아닌 글자를 숫자와 비교)이면 예외가 나요.",
-    "일반 비교 연산자 =, <> 등은 [[비교 연산자 = <> < > <= >=]], 글자형 전용은 [[CO CN CA NA CS NS CP NP]]에 있어요."
+    "일반 비교 연산자 =, <> 등은 [[비교 연산자 = <> < > <= >=]], 글자형 전용은 [[CO CN CA NA CS NS CP NP]]에 있어요.",
+    "나머지 옵션과 주의는 [[비교 규칙 (비교 타입), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenlogexp_op.htm",
+    "abenlogexp_compare_all.htm",
+    "abenlogexp_rules_operands.htm",
+    "abencomparison_type.htm",
+    "abenlogexp_rules_operands_dobj.htm",
+    "abenlogexp_numeric.htm",
+    "abenlogexp_character.htm",
+    "abenlogexp_byte.htm",
+    "abenlogexp_date_time.htm",
+    "abenlogexp_rules_expressions.htm",
+    "abenlogexp_rules_expr_arith.htm",
+    "abenlogexp_rules_expr_char.htm",
+    "abenlogexp_rules_expr_bit.htm"
   ]
 },
 "비교 규칙 (참조·구조체·열거형·테이블)": {
@@ -176,18 +194,23 @@ Object.assign(DETAIL, {
   n: ["맞는 부분을 꺼내려면 match( ) 함수나 FIND ... PCRE를 써요."]
 },
 "술어 메서드 호출 (if lo->is_ok( ))": {
-  src: ["abenpredicate_expressions.htm"],
-  g: [["술어식 종류 (IS ...)", [
-    ["IS INITIAL", "초기값인지", "IS INITIAL"],
-    ["IS BOUND", "참조가 유효한지", "IS BOUND"],
-    ["IS ASSIGNED", "필드 심볼이 연결됐는지", "IS ASSIGNED"],
-    ["IS SUPPLIED", "선택 파라미터를 받았는지", "IS SUPPLIED"],
-    ["IS INSTANCE OF", "객체 타입 검사", "IS INSTANCE OF"],
-    ["meth( )", "술어 메서드 호출 = meth( ) IS NOT INITIAL", ""]
-  ], ["술어", "검사", "더 보기"]]],
+  lvl: "기본", pre: [],
+  g: [
+    ["술어식 종류 (IS ...)", [
+      ["IS INITIAL", "초기값인지", "IS INITIAL"],
+      ["IS BOUND", "참조가 유효한지", "IS BOUND"],
+      ["IS ASSIGNED", "필드 심볼이 연결됐는지", "IS ASSIGNED"],
+      ["IS SUPPLIED", "선택 파라미터를 받았는지", "IS SUPPLIED"],
+      ["IS INSTANCE OF", "객체 타입 검사", "IS INSTANCE OF"],
+      ["meth( )", "술어 메서드 호출 = meth( ) IS NOT INITIAL", ""]
+    ], ["술어", "검사", "더 보기"]]
+  ],
   n: [
     "반환값 타입이 abap_bool인 '술어 메서드'(is_..., has_...)가 술어 메서드 호출에 가장 잘 맞아요.",
     "반환값이 abap_bool이 아닌 메서드도 쓸 수 있지만, 'abap_false가 아니면 참'이 아니라 '초기값이 아니면 참'이라는 점을 기억해요. 예를 들어 ' '가 아닌 'N'을 돌려주면 참이에요."
+  ],
+  src: [
+    "abenpredicate_expressions.htm"
   ]
 }
 });

@@ -10,7 +10,7 @@ D.push(
 ["ABAP 문장 구조 (토큰, 키워드, 마침표)","abenabap_statements.htm","prog",0,"ABAP 문장은 ABAP 단어, 피연산자, 연산자 같은 토큰으로 이뤄지고 마침표(.)로 끝나요. 토큰 사이는 공백이나 줄바꿈으로 나누고, 대소문자를 가리지 않아요.","DELETE gt_flight WHERE carrid = 'LH'\n                   AND ( seatsocc < 10 OR seatsocc > 300 ).\n\" 키워드 DELETE, 추가어 WHERE, 연산자 = < > AND OR,\n\" 피연산자 gt_flight carrid seatsocc, 괄호",""],
 ["체인 문장 (: ,)","abenchained_statements.htm","prog",0,"앞부분이 같은 문장 여러 개를 하나로 묶는 표기예요. 같은 앞부분을 한 번 쓰고 콜론(:), 나머지 부분은 쉼표(,)로 나누고 마침표로 끝내요. 실행은 따로 쓴 문장과 똑같아요.","DATA: gv_carrid TYPE s_carr_id,\n      gv_connid TYPE s_conn_id.\n\nTYPES: BEGIN OF ty_key,\n         carrid TYPE s_carr_id,\n         connid TYPE s_conn_id,\n       END OF ty_key.",""],
 ["피연산자 위치 (읽기·쓰기, 피연산자 타입)", "abenoperand_positions.htm", "prog", 0, "문장에서 피연산자가 오는 자리예요. 값을 읽기만 하는 읽기 위치와 값을 바꾸는 쓰기 위치가 있고, 자리마다 기대하는 타입(피연산자 타입)이 있어요. 타입이 다르면 변환 규칙으로 바꾸고, 못 바꾸면 오류예요.", "DATA lv_text TYPE string.\nlv_text = 42.              \" 쓰기 위치 lv_text, 읽기 위치 42 → 변환\nDO lines( lt_flight ) TIMES. \" 숫자 식 위치\nENDDO.", ""],
-["선언 위치 (인라인 선언을 쓸 수 있는 곳)", "abendeclaration_positions.htm", "prog", 0, "DATA(var), FINAL(var), FIELD-SYMBOL(<fs>)로 인라인 선언을 할 수 있는 쓰기 위치예요. 피연산자 타입을 완전히 알 수 있고 값을 읽지 않고 통째로 덮어쓰는 자리만 해당해요.", "DATA(lv_count) = lines( lt_flight ).\nSELECT * FROM scarr INTO TABLE @DATA(lt_carr).\nREAD TABLE lt_carr INTO DATA(ls_carr) INDEX 1.\nLOOP AT lt_carr ASSIGNING FIELD-SYMBOL(<ls_c>).\nENDLOOP.\nFIND `LH` IN lv_text MATCH OFFSET DATA(lv_off).", ""],
+["선언 위치 (인라인 선언을 쓸 수 있는 곳)","abendeclaration_positions.htm","prog",0,"DATA(var), FINAL(var), FIELD-SYMBOL(<fs>)로 인라인 선언을 할 수 있는 쓰기 위치예요. 피연산자 타입을 완전히 알 수 있고 값을 읽지 않고 통째로 덮어쓰는 자리만 해당해요.","DATA(gv_count) = lines( gt_flight ).\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\nREAD TABLE gt_carr INTO DATA(gs_carr) INDEX 1.\nLOOP AT gt_carr ASSIGNING FIELD-SYMBOL(<gs_c>).\nENDLOOP.\nFIND `LH` IN gv_text MATCH OFFSET DATA(gv_off).",""],
 ["식 위치 (일반·숫자·글자·타임스탬프·함수형)", "abengeneral_expression_positions.htm", "prog", 0, "읽기 위치 가운데 함수나 식을 직접 쓸 수 있는 자리예요. 자리 종류에 따라 쓸 수 있는 식이 달라요. 일반 식 위치가 가장 넓고, 함수형 위치는 함수형 메서드·생성자 식·테이블 식 정도만 돼요.", "lv_total = lv_a + lv_b * 2.                      \" 일반 식 위치\nDO lines( lt_flight ) TIMES. ENDDO.              \" 숫자 식 위치\nFIND PCRE `(` && lv_sub && `)+` IN lv_text.      \" 글자 식 위치\nLOOP AT lo_api->get_flights( ) INTO DATA(ls_f).  \" 함수형 위치\nENDLOOP.", ""],
 ["주석 (*, \")","abencomment.htm","prog",0,"소스를 읽는 사람을 위한 설명이에요. 컴파일러는 무시해요. 줄 맨 앞의 *는 그 줄 전체를, 어디서든 \"는 그 뒤 끝까지를 주석으로 만들어요.","*----------------------------------------------------------*\n* 항공편 좌석 점유율 계산\n*----------------------------------------------------------*\nDATA gs_flight TYPE sflight.\nDATA gv_rate   TYPE p DECIMALS 2.   \" 백분율\n\n\" 좌석이 0이면 나누지 않아요 (0으로 나누기 방지)\nIF gs_flight-seatsmax > 0.\n  gv_rate = gs_flight-seatsocc * 100 / gs_flight-seatsmax.\nENDIF.  \" seatsmax > 0",""],
 ["ABAP Doc (\"!)", "abendoccomment.htm", "prog", 0, "선언 바로 앞에 \"!로 시작하는 주석을 달면 ADT가 HTML 문서로 바꿔 보여 줘요. @parameter, @raising, @exception으로 파라미터와 예외를 설명하고, 일부 HTML 태그로 서식을 넣어요.", "\"! 항공편 좌석을 예약해요\n\"! @parameter iv_carrid | 항공사 코드\n\"! @parameter iv_connid | 노선 번호\n\"! @parameter rv_ok     | 예약되면 abap_true\n\"! @raising zcx_no_seat | 빈 좌석이 없을 때\nMETHODS book\n  IMPORTING iv_carrid    TYPE s_carr_id\n            iv_connid    TYPE s_conn_id\n  RETURNING VALUE(rv_ok) TYPE abap_bool\n  RAISING   zcx_no_seat.", ""],
@@ -500,115 +500,35 @@ Object.assign(DETAIL, {
  ]
 },
 "선언 위치 (인라인 선언을 쓸 수 있는 곳)": {
- "src": [
-  "abenresult_positions.htm"
- ],
- "g": [
-  [
-   "DATA·FINAL 선언 위치",
-   [
-    [
-     "대입 왼쪽",
-     "lhs = ... 의 lhs",
-     "FINAL(lv) = 1."
-    ],
-    [
-     "단독 메서드 호출의 출력",
-     "IMPORTING, RECEIVING 실제 파라미터예요. 대입 오른쪽이나 식 안의 메서드 호출에서는 안 돼요.",
-     "lo->get( IMPORTING ev = DATA(lv) )."
-    ],
-    [
-     "예외 받기",
-     "CATCH ... INTO, CLEANUP INTO",
-     "CATCH cx_root INTO DATA(lx)."
-    ],
-    [
-     "문자열 처리 결과",
-     "FIND·REPLACE의 MATCH/REPLACEMENT COUNT·OFFSET·LENGTH, RESULTS, SUBMATCHES, CONCATENATE INTO, SPLIT INTO, CONVERT TEXT INTO SORTABLE CODE, GET BIT INTO",
-     ""
-    ],
-    [
-     "타임스탬프 결과",
-     "CONVERT UTCLONG ... INTO, CONVERT ... INTO UTCLONG, GET TIME STAMP, CONVERT TIME STAMP",
-     ""
-    ],
-    [
-     "인터널 테이블",
-     "READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY의 [REFERENCE] INTO, FIND/REPLACE IN TABLE 결과",
-     ""
-    ],
-    [
-     "ABAP SQL",
-     "SELECT ... INTO (elem1, ...), INTO wa, INTO TABLE itab, OPEN CURSOR dbcur(DATA만, FINAL 안 됨)",
-     ""
-    ],
-    [
-     "그 밖",
-     "DESCRIBE, GET PARAMETER, GET PF-STATUS, GET REFERENCE, GET RUN TIME, GET TIME FIELD, LOOP AT SCREEN INTO, MESSAGE INTO, READ DATASET LENGTH, GET DATASET, CALL TRANSFORMATION RESULT XML, GENERATE SUBROUTINE POOL, RAP 응답 파라미터",
-     ""
-    ]
-   ],
-   [
-    "자리",
-    "문장",
-    "예"
-   ]
+  lvl: "기본", pre: ["DATA( ) 인라인 선언"],
+  g: [
+    ["DATA·FINAL 선언 위치", [
+      ["대입 왼쪽", "lhs = ... 의 lhs", "FINAL(lv) = 1."],
+      ["단독 메서드 호출의 출력", "IMPORTING, RECEIVING 실제 파라미터예요. 대입 오른쪽이나 식 안의 메서드 호출에서는 안 돼요.", "lo->get( IMPORTING ev = DATA(lv) )."],
+      ["예외 받기", "CATCH ... INTO, CLEANUP INTO", "CATCH cx_root INTO DATA(lx)."],
+      ["문자열 처리 결과", "FIND·REPLACE의 MATCH/REPLACEMENT COUNT·OFFSET·LENGTH, RESULTS, SUBMATCHES, CONCATENATE INTO, SPLIT INTO, CONVERT TEXT INTO SORTABLE CODE, GET BIT INTO", ""],
+      ["타임스탬프 결과", "CONVERT UTCLONG ... INTO, CONVERT ... INTO UTCLONG, GET TIME STAMP, CONVERT TIME STAMP", ""],
+      ["인터널 테이블", "READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY의 [REFERENCE] INTO, FIND/REPLACE IN TABLE 결과", ""]
+    ], ["자리", "문장", "예"]],
+    ["FIELD-SYMBOL 선언 위치", [
+      ["ASSIGN ... TO <fs>", "메모리 영역을 필드 심볼에 연결하는 모든 자리예요.", "ASSIGN lv TO FIELD-SYMBOL(<fs>)."],
+      ["인터널 테이블 ASSIGNING", "READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY", ""]
+    ], ["자리", "설명", "예"]],
+    ["결과 위치 (쓰기 가능한 식)", [
+      ["메서드 호출의 출력·입출력·반환값 실제 파라미터", "", ""],
+      ["대입 왼쪽", "테이블 식에 바로 쓸 수 있어요.", "gt_num[ 2 ] = 10."],
+      ["ASSIGN mem_area TO, ASSIGN COMPONENT ... OF STRUCTURE struc", "", ""],
+      ["LET 식의 지역 필드 심볼 오른쪽, CLEAR dobj, SET BIT의 byte_string", "", ""]
+    ], ["자리", "설명", "예"]]
   ],
-  [
-   "FIELD-SYMBOL 선언 위치",
-   [
-    [
-     "ASSIGN ... TO <fs>",
-     "메모리 영역을 필드 심볼에 연결하는 모든 자리예요.",
-     "ASSIGN lv TO FIELD-SYMBOL(<fs>)."
-    ],
-    [
-     "인터널 테이블 ASSIGNING",
-     "READ TABLE, LOOP AT, INSERT, COLLECT, APPEND, MODIFY",
-     ""
-    ]
-   ],
-   [
-    "자리",
-    "설명",
-    "예"
-   ]
+  n: [
+    "식 안에는 선언 위치가 없어요. 함수형 메서드 호출의 출력 파라미터에도 인라인 선언을 못 해요.",
+    "선언 방법은 [[DATA( ) 인라인 선언]], [[FINAL( ) 인라인 불변 변수]], [[FIELD-SYMBOL( ) 인라인]]을 봐요.",
+    "나머지 옵션과 주의는 [[선언 위치 (인라인 선언을 쓸 수 있는 곳), 세부]]에 모아 뒀어요."
   ],
-  [
-   "결과 위치 (쓰기 가능한 식)",
-   [
-    [
-     "메서드 호출의 출력·입출력·반환값 실제 파라미터",
-     "",
-     ""
-    ],
-    [
-     "대입 왼쪽",
-     "테이블 식에 바로 쓸 수 있어요.",
-     "lt_num[ 2 ] = 10."
-    ],
-    [
-     "ASSIGN mem_area TO, ASSIGN COMPONENT ... OF STRUCTURE struc",
-     "",
-     ""
-    ],
-    [
-     "LET 식의 지역 필드 심볼 오른쪽, CLEAR dobj, SET BIT의 byte_string",
-     "",
-     ""
-    ]
-   ],
-   [
-    "자리",
-    "설명",
-    "예"
-   ]
+  src: [
+    "abenresult_positions.htm"
   ]
- ],
- "n": [
-  "식 안에는 선언 위치가 없어요. 함수형 메서드 호출의 출력 파라미터에도 인라인 선언을 못 해요.",
-  "선언 방법은 [[DATA( ) 인라인 선언]], [[FINAL( ) 인라인 불변 변수]], [[FIELD-SYMBOL( ) 인라인]]을 봐요."
- ]
 },
 "식 위치 (일반·숫자·글자·타임스탬프·함수형)": {
  "src": [
@@ -917,339 +837,117 @@ Object.assign(DETAIL, {
   ]
 },
 "ABAP 프로그램 유형": {
- "src": [
-  "abenabap_program_layout.htm",
-  "abenabap_program_statement.htm"
- ],
- "g": [
-  [
-   "프로그램 유형",
-   [
-    [
-     "클래스 풀 (CLASS-POOL)",
-     "실행: 공개 메서드 호출, 객체 트랜잭션. 전역 클래스 하나와 지역 클래스·인터페이스, TYPES·CONSTANTS. 처리 블록은 메서드만. 화면 없음, 텍스트 풀 있어요.",
-     ""
-    ],
-    [
-     "인터페이스 풀 (INTERFACE-POOL)",
-     "실행 없음. 전역 인터페이스 하나. 처리 블록·화면·텍스트 풀 없어요.",
-     ""
-    ],
-    [
-     "함수 그룹 (FUNCTION-POOL)",
-     "실행: CALL FUNCTION, 트랜잭션으로 화면. 모든 선언. 리포팅 이벤트 말고 모든 처리 블록. 화면·텍스트 풀 있어요.",
-     ""
-    ],
-    [
-     "실행 프로그램 (REPORT)",
-     "실행: SUBMIT, 트랜잭션으로 화면·셀렉션 화면. 모든 선언. 함수 모듈 말고 모든 처리 블록. 화면·텍스트 풀 있어요.",
-     ""
-    ],
-    [
-     "모듈 풀 (PROGRAM)",
-     "실행: 트랜잭션으로 화면. 모든 선언. 함수 모듈과 리포팅 이벤트 말고 모든 처리 블록. 화면·텍스트 풀 있어요.",
-     "새로 만들지 않아요"
-    ],
-    [
-     "서브루틴 풀 (PROGRAM)",
-     "실행: 지역 프로시저(서브루틴, 메서드) 외부 호출. LOAD-OF-PROGRAM, 서브루틴, 메서드. 화면 없음, 텍스트 풀 있어요.",
-     ""
-    ],
-    [
-     "타입 그룹 (TYPE-POOL)",
-     "실행 없음. TYPES, CONSTANTS만. 처리 블록·화면·텍스트 풀 없어요.",
-     "새로 만들지 않아요"
-    ]
-   ],
-   [
-    "유형 (시작 문장)",
-    "실행·내용",
-    "참고"
-   ]
+  lvl: "기본", pre: [],
+  g: [
+    ["프로그램 유형", [
+      ["클래스 풀 (CLASS-POOL)", "실행: 공개 메서드 호출, 객체 트랜잭션. 전역 클래스 하나와 지역 클래스·인터페이스, TYPES·CONSTANTS. 처리 블록은 메서드만. 화면 없음, 텍스트 풀 있어요.", ""],
+      ["인터페이스 풀 (INTERFACE-POOL)", "실행 없음. 전역 인터페이스 하나. 처리 블록·화면·텍스트 풀 없어요.", ""],
+      ["함수 그룹 (FUNCTION-POOL)", "실행: CALL FUNCTION, 트랜잭션으로 화면. 모든 선언. 리포팅 이벤트 말고 모든 처리 블록. 화면·텍스트 풀 있어요.", ""],
+      ["실행 프로그램 (REPORT)", "실행: SUBMIT, 트랜잭션으로 화면·셀렉션 화면. 모든 선언. 함수 모듈 말고 모든 처리 블록. 화면·텍스트 풀 있어요.", ""],
+      ["모듈 풀 (PROGRAM)", "실행: 트랜잭션으로 화면. 모든 선언. 함수 모듈과 리포팅 이벤트 말고 모든 처리 블록. 화면·텍스트 풀 있어요.", "새로 만들지 않아요"],
+      ["서브루틴 풀 (PROGRAM)", "실행: 지역 프로시저(서브루틴, 메서드) 외부 호출. LOAD-OF-PROGRAM, 서브루틴, 메서드. 화면 없음, 텍스트 풀 있어요.", ""]
+    ], ["유형 (시작 문장)", "실행·내용", "참고"]],
+    ["프로그램 구조", [
+      ["프로그램 시작 문장", "프로그램의 첫 문장이에요. 하나만 있어요. 첫 문장으로 INCLUDE도 되지만 풀어 놓은 뒤에는 시작 문장이 첫자리에 와야 해요.", "REPORT zdemo."],
+      ["전역 선언부", "시작 문장 뒤, 프로그램 전체에서 보이는 타입·데이터·클래스 선언부·인터페이스예요. 앞에서 선언한 것만 참조할 수 있어요.", ""],
+      ["처리 블록", "모듈화 문장으로 정의한 블록이에요. 프로시저만 지역 데이터를 가져요. 블록의 순서는 실행과 상관없어요.", "METHOD ... ENDMETHOD"]
+    ], ["부분", "설명", "예"]]
   ],
-  [
-   "프로그램 구조",
-   [
-    [
-     "프로그램 시작 문장",
-     "프로그램의 첫 문장이에요. 하나만 있어요. 첫 문장으로 INCLUDE도 되지만 풀어 놓은 뒤에는 시작 문장이 첫자리에 와야 해요.",
-     "REPORT zdemo."
-    ],
-    [
-     "전역 선언부",
-     "시작 문장 뒤, 프로그램 전체에서 보이는 타입·데이터·클래스 선언부·인터페이스예요. 앞에서 선언한 것만 참조할 수 있어요.",
-     ""
-    ],
-    [
-     "처리 블록",
-     "모듈화 문장으로 정의한 블록이에요. 프로시저만 지역 데이터를 가져요. 블록의 순서는 실행과 상관없어요.",
-     "METHOD ... ENDMETHOD"
-    ]
-   ],
-   [
-    "부분",
-    "설명",
-    "예"
-   ]
+  n: [
+    "시작 문장과 프로그램 속성의 유형 연결이 강제되지는 않지만 표의 짝을 지켜요. FUNCTION-POOL, CLASS-POOL, INTERFACE-POOL, TYPE-POOL은 도구가 만들게 두고 손으로 쓰지 않아요.",
+    "메서드 안에서는 옛 문법 대부분이 문법 오류예요.",
+    "어떤 유형을 고를지는 [[가이드라인: ABAP Objects와 프로그램 유형·속성]]을 봐요.",
+    "나머지 옵션과 주의는 [[ABAP 프로그램 유형, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_program_layout.htm",
+    "abenabap_program_statement.htm"
   ]
- ],
- "n": [
-  "시작 문장과 프로그램 속성의 유형 연결이 강제되지는 않지만 표의 짝을 지켜요. FUNCTION-POOL, CLASS-POOL, INTERFACE-POOL, TYPE-POOL은 도구가 만들게 두고 손으로 쓰지 않아요.",
-  "메서드 안에서는 옛 문법 대부분이 문법 오류예요.",
-  "어떤 유형을 고를지는 [[가이드라인: ABAP Objects와 프로그램 유형·속성]]을 봐요."
- ]
 },
 "처리 블록과 모듈화 (프로시저, 다이얼로그 모듈, 이벤트 블록)": {
- "src": [
-  "abenabap_language_procedures.htm",
-  "abenevent_blocks.htm",
-  "abenprogram_constructor.htm",
-  "abenabap_processing_blocks.htm",
-  "abenabap_screen_events.htm",
-  "abendialog_module.htm",
-  "abenabap_methods.htm"
- ],
- "p": [
-  "처리 블록 사이나 뒤에 있는 실행 문장은 어느 블록에도 속하지 않아 실행될 수 없어요. 문법 검사가 오류로 알려 줘요. 반면 그 자리의 선언 문장은 전역 선언이 되어 뒤의 블록에서 보여요.",
-  "AT SELECTION-SCREEN ...과 GET ...은 내부적으로 프로시저로 구현돼서 지역 데이터를 가질 수 있어요. 다른 이벤트 블록의 선언은 전역이에요.",
-  "이벤트 블록은 여러 번 써도 돼요(AT SELECTION-SCREEN, GET 제외). 그러면 나온 순서대로 모두 실행해요. 확장 검사가 경고해요. 이벤트 블록이 끝날 때마다 NEW-LINE이 암시적으로 실행돼요."
- ],
- "g": [
-  [
-   "처리 블록 종류",
-   [
-    [
-     "프로시저",
-     "파라미터 인터페이스와 지역 데이터가 있는 블록이에요. 메서드, 함수 모듈, 서브루틴(옛)이에요.",
-     "METHOD ... ENDMETHOD"
-    ],
-    [
-     "다이얼로그 모듈",
-     "화면(dynpro) 흐름 로직에서 불러요. 지역 데이터가 없어서 안의 선언은 전역이 돼요.",
-     "MODULE ... ENDMODULE"
-    ],
-    [
-     "이벤트 블록",
-     "실행 환경의 이벤트가 나면 실행돼요. 이벤트 키워드로 시작하고 다음 처리 블록에서 끝나요(닫는 문장 없음). 지역 데이터가 없어요.",
-     "START-OF-SELECTION."
-    ]
-   ],
-   [
-    "종류",
-    "특징",
-    "예"
-   ]
+  lvl: "기본", pre: ["INITIALIZATION", "INCLUDE", "DEFINE"],
+  p: ["처리 블록 사이나 뒤에 있는 실행 문장은 어느 블록에도 속하지 않아 실행될 수 없어요. 문법 검사가 오류로 알려 줘요. 반면 그 자리의 선언 문장은 전역 선언이 되어 뒤의 블록에서 보여요.", "AT SELECTION-SCREEN ...과 GET ...은 내부적으로 프로시저로 구현돼서 지역 데이터를 가질 수 있어요. 다른 이벤트 블록의 선언은 전역이에요.", "이벤트 블록은 여러 번 써도 돼요(AT SELECTION-SCREEN, GET 제외). 그러면 나온 순서대로 모두 실행해요. 확장 검사가 경고해요. 이벤트 블록이 끝날 때마다 NEW-LINE이 암시적으로 실행돼요."],
+  g: [
+    ["처리 블록 종류", [
+      ["프로시저", "파라미터 인터페이스와 지역 데이터가 있는 블록이에요. 메서드, 함수 모듈, 서브루틴(옛)이에요.", "METHOD ... ENDMETHOD"],
+      ["다이얼로그 모듈", "화면(dynpro) 흐름 로직에서 불러요. 지역 데이터가 없어서 안의 선언은 전역이 돼요.", "MODULE ... ENDMODULE"],
+      ["이벤트 블록", "실행 환경의 이벤트가 나면 실행돼요. 이벤트 키워드로 시작하고 다음 처리 블록에서 끝나요(닫는 문장 없음). 지역 데이터가 없어요.", "START-OF-SELECTION."]
+    ], ["종류", "특징", "예"]],
+    ["이벤트 종류", [
+      ["프로그램 생성자", "LOAD-OF-PROGRAM: 프로그램이 내부 세션에 올라갈 때예요. 클래스 풀·인터페이스 풀 말고 모든 유형에 있어요.", ""],
+      ["리포팅 이벤트", "INITIALIZATION, START-OF-SELECTION, GET(옛), END-OF-SELECTION(옛)이에요. SUBMIT으로 시작한 실행 프로그램에서만 정해진 순서로 나요.", ""],
+      ["셀렉션 화면·리스트 이벤트", "AT SELECTION-SCREEN ..., AT LINE-SELECTION, TOP-OF-PAGE 등이에요. 화면 처리 중 일어나는 일을 ABAP 이벤트로 바꿔 프로그램에서 바로 처리해요.", ""]
+    ], ["이벤트", "언제", "참고"]]
   ],
-  [
-   "이벤트 종류",
-   [
-    [
-     "프로그램 생성자",
-     "LOAD-OF-PROGRAM: 프로그램이 내부 세션에 올라갈 때예요. 클래스 풀·인터페이스 풀 말고 모든 유형에 있어요.",
-     ""
-    ],
-    [
-     "리포팅 이벤트",
-     "INITIALIZATION, START-OF-SELECTION, GET(옛), END-OF-SELECTION(옛)이에요. SUBMIT으로 시작한 실행 프로그램에서만 정해진 순서로 나요.",
-     ""
-    ],
-    [
-     "셀렉션 화면·리스트 이벤트",
-     "AT SELECTION-SCREEN ..., AT LINE-SELECTION, TOP-OF-PAGE 등이에요. 화면 처리 중 일어나는 일을 ABAP 이벤트로 바꿔 프로그램에서 바로 처리해요.",
-     ""
-    ]
-   ],
-   [
-    "이벤트",
-    "언제",
-    "참고"
-   ]
+  n: [
+    "이벤트 블록과 다이얼로그 모듈에는 일을 직접 쓰지 말고 메서드를 불러요([[가이드라인: 모듈화 단위 2 (외부 호출, 프로시저 끝내기, 이벤트 블록, 매크로)]]).",
+    "프로그램 생성자에서는 전역 데이터 초기화만 해요. 사용자와 주고받는 일은 [[INITIALIZATION]]에서 해요. 클래스 풀에는 프로그램 생성자 대신 정적 생성자를 써요.",
+    "소스 코드를 나누는 방법(인클루드, 매크로)은 처리 블록과 상관없어요. [[INCLUDE]], [[DEFINE]]을 봐요."
+  ],
+  src: [
+    "abenabap_language_procedures.htm",
+    "abenevent_blocks.htm",
+    "abenprogram_constructor.htm",
+    "abenabap_processing_blocks.htm",
+    "abenabap_screen_events.htm",
+    "abendialog_module.htm",
+    "abenabap_methods.htm"
   ]
- ],
- "n": [
-  "이벤트 블록과 다이얼로그 모듈에는 일을 직접 쓰지 말고 메서드를 불러요([[가이드라인: 모듈화 단위 2 (외부 호출, 프로시저 끝내기, 이벤트 블록, 매크로)]]).",
-  "프로그램 생성자에서는 전역 데이터 초기화만 해요. 사용자와 주고받는 일은 [[INITIALIZATION]]에서 해요. 클래스 풀에는 프로그램 생성자 대신 정적 생성자를 써요.",
-  "소스 코드를 나누는 방법(인클루드, 매크로)은 처리 블록과 상관없어요. [[INCLUDE]], [[DEFINE]]을 봐요."
- ]
 },
 "프로시저 파라미터 인터페이스 (값 전달·참조 전달)": {
- "p": [
-  "값 전달 문자열과 인터널 테이블은 대입처럼 공유(sharing)가 일어나서, 경우에 따라 값 전달의 성능 손해가 줄어들어요.",
-  "함수, 계산식, 생성자 식, 테이블 식을 실제 파라미터로 넘기면 형식 파라미터가 참조 전달이어도 항상 값으로 넘어가요. 리터럴은 타입 검사가 덜 엄격해요.",
-  "타입 검사는 전달 방식과 상관없이 참조 전달 기준으로 해요. 그래서 특수한 참조 변수를 일반 타입 CHANGING 값 파라미터에 넘길 수 없어요.",
-  "예외는 RAISING(클래스 기반, 모든 프로시저)과 EXCEPTIONS(클래식, 메서드·함수 모듈)로 선언해요."
- ],
- "g": [
-  [
-   "전달 방식 비교",
-   [
-    [
-     "참조 전달",
-     "실제 파라미터 자체를 넘겨요. 지역 복사본이 없어서 빨라요. IMPORTING 참조 파라미터는 바꿀 수 없어요(서브루틴 USING만 예외).",
-     "IMPORTING iv TYPE ..."
-    ],
-    [
-     "값 전달 VALUE( )",
-     "지역 복사본을 만들어요. 출력·반환값은 시작할 때 초기화되고, 프로시저가 오류 없이 끝나야 실제 파라미터에 넘어가요.",
-     "EXPORTING VALUE(ev) TYPE ..."
-    ],
-    [
-     "참조 전달 출력 파라미터",
-     "입출력처럼 동작해요. 값을 쓰기 전에 읽으면 호출 쪽의 현재 값이 보여요.",
-     "먼저 CLEAR ev."
-    ],
-    [
-     "오류로 끝날 때",
-     "참조 전달 실제 파라미터는 그때까지 바뀐 값이 남아요. 값 전달은 아무것도 넘기지 않아요.",
-     ""
-    ]
-   ],
-   [
-    "구분",
-    "동작",
-    "예"
-   ]
+  lvl: "기본", pre: ["METHODS"],
+  p: ["값 전달 문자열과 인터널 테이블은 대입처럼 공유(sharing)가 일어나서, 경우에 따라 값 전달의 성능 손해가 줄어들어요.", "함수, 계산식, 생성자 식, 테이블 식을 실제 파라미터로 넘기면 형식 파라미터가 참조 전달이어도 항상 값으로 넘어가요. 리터럴은 타입 검사가 덜 엄격해요.", "타입 검사는 전달 방식과 상관없이 참조 전달 기준으로 해요. 그래서 특수한 참조 변수를 일반 타입 CHANGING 값 파라미터에 넘길 수 없어요.", "예외는 RAISING(클래스 기반, 모든 프로시저)과 EXCEPTIONS(클래식, 메서드·함수 모듈)로 선언해요."],
+  g: [
+    ["전달 방식 비교", [
+      ["참조 전달", "실제 파라미터 자체를 넘겨요. 지역 복사본이 없어서 빨라요. IMPORTING 참조 파라미터는 바꿀 수 없어요(서브루틴 USING만 예외).", "IMPORTING iv TYPE ..."],
+      ["값 전달 VALUE( )", "지역 복사본을 만들어요. 출력·반환값은 시작할 때 초기화되고, 프로시저가 오류 없이 끝나야 실제 파라미터에 넘어가요.", "EXPORTING VALUE(ev) TYPE ..."],
+      ["참조 전달 출력 파라미터", "입출력처럼 동작해요. 값을 쓰기 전에 읽으면 호출 쪽의 현재 값이 보여요.", "먼저 CLEAR ev."],
+      ["오류로 끝날 때", "참조 전달 실제 파라미터는 그때까지 바뀐 값이 남아요. 값 전달은 아무것도 넘기지 않아요.", ""]
+    ], ["구분", "동작", "예"]],
+    ["값 전달이 꼭 필요한 곳", [
+      ["함수형 메서드 반환값", "RETURNING은 항상 VALUE( )예요.", ""],
+      ["이벤트 출력 파라미터", "EVENTS ... EXPORTING VALUE( )", ""],
+      ["RFC 함수 모듈, 업데이트 함수 모듈", "모든 파라미터가 값 전달이에요(TABLES는 암시적으로).", ""]
+    ], ["대상", "규칙", "참고"]]
   ],
-  [
-   "값 전달이 꼭 필요한 곳",
-   [
-    [
-     "함수형 메서드 반환값",
-     "RETURNING은 항상 VALUE( )예요.",
-     ""
-    ],
-    [
-     "이벤트 출력 파라미터",
-     "EVENTS ... EXPORTING VALUE( )",
-     ""
-    ],
-    [
-     "RFC 함수 모듈, 업데이트 함수 모듈",
-     "모든 파라미터가 값 전달이에요(TABLES는 암시적으로).",
-     ""
-    ]
-   ],
-   [
-    "대상",
-    "규칙",
-    "참고"
-   ]
+  n: [
+    "읽기만 하면 IMPORTING, 쓰기만 하면 EXPORTING·RETURNING, 둘 다면 CHANGING을 써요. 작은 데이터(100바이트 이하 정도)는 값 전달로 안전하게, 큰 데이터는 참조 전달로 빠르게 해요([[가이드라인: 모듈화 단위 1 (함수 모듈·서브루틴, 파라미터)]]).",
+    "선언 문법은 [[METHODS]]를 봐요."
   ]
- ],
- "n": [
-  "읽기만 하면 IMPORTING, 쓰기만 하면 EXPORTING·RETURNING, 둘 다면 CHANGING을 써요. 작은 데이터(100바이트 이하 정도)는 값 전달로 안전하게, 큰 데이터는 참조 전달로 빠르게 해요([[가이드라인: 모듈화 단위 1 (함수 모듈·서브루틴, 파라미터)]]).",
-  "선언 문법은 [[METHODS]]를 봐요."
- ]
 },
 "함수 모듈 인터페이스 (Function Builder)": {
- "src": [
-  "abenabap_functions.htm",
-  "abenfunction_parameters.htm",
-  "abapendfunction.htm"
- ],
- "g": [
-  [
-   "파라미터 종류",
-   [
-    [
-     "IMPORTING",
-     "입력이에요. 필수 파라미터는 호출할 때 꼭 넘겨요. 참조 전달이면 함수 안에서 못 바꿔요.",
-     ""
-    ],
-    [
-     "EXPORTING",
-     "출력이에요. 항상 선택이에요. 값 전달이면 오류 없이 끝나야 넘어가요. 참조 전달이면 시작할 때 초기화되지 않아요.",
-     ""
-    ],
-    [
-     "CHANGING",
-     "입출력이에요. 시작할 때 값을 받고 끝날 때 돌려줘요.",
-     ""
-    ],
-    [
-     "TABLES",
-     "옛 테이블 파라미터예요. 참조 전달만 돼요.",
-     "쓰지 않아요"
-    ]
-   ],
-   [
-    "종류",
-    "동작",
-    "참고"
-   ]
+  lvl: "기본", pre: ["CALL FUNCTION"],
+  g: [
+    ["파라미터 종류", [
+      ["IMPORTING", "입력이에요. 필수 파라미터는 호출할 때 꼭 넘겨요. 참조 전달이면 함수 안에서 못 바꿔요.", ""],
+      ["EXPORTING", "출력이에요. 항상 선택이에요. 값 전달이면 오류 없이 끝나야 넘어가요. 참조 전달이면 시작할 때 초기화되지 않아요.", ""],
+      ["CHANGING", "입출력이에요. 시작할 때 값을 받고 끝날 때 돌려줘요.", ""],
+      ["TABLES", "옛 테이블 파라미터예요. 참조 전달만 돼요.", "쓰지 않아요"]
+    ], ["종류", "동작", "참고"]],
+    ["파라미터 속성", [
+      ["VALUE(p) / REFERENCE(p)", "값 전달 / 참조 전달이에요. 이름만 쓰면 참조 전달이에요.", "VALUE(iv_carrid)"],
+      ["TYPE [REF TO] type", "DDIC 타입, 내장 타입, 전역 클래스 공개 타입만 써요(인터페이스가 시스템 전체에 공개되므로). 유일하게 권장하는 방식이에요.", "TYPE s_carr_id"],
+      ["LIKE / STRUCTURE", "옛 타입 지정이에요.", "쓰지 않아요"],
+      ["타입 없음", "완전 제네릭 any로 정해져요.", ""],
+      ["OPTIONAL", "IMPORTING, CHANGING, TABLES를 선택으로 만들어요. 안 넘기면 타입에 맞는 초기값이에요.", ""],
+      ["DEFAULT def", "IMPORTING, CHANGING에 대체 값을 줘요.", "DEFAULT 'LH'"]
+    ], ["속성", "뜻", "예"]],
+    ["예외", [
+      ["RAISING exc", "클래스 기반 예외를 선언해요. CX_STATIC_CHECK·CX_DYNAMIC_CHECK는 꼭 선언해야 하고, 어기면 CX_SY_NO_HANDLER예요. CX_NO_CHECK는 암시적으로 선언돼요.", ""],
+      ["RESUMABLE(exc)", "재개 가능한 예외로 전파해요. 상위 클래스를 재개 가능으로 하면 함께 쓴 하위 클래스도 그래야 해요.", ""],
+      ["EXCEPTIONS exc", "클래식 예외예요. RAISE나 MESSAGE ... RAISING으로 내요. 호출 쪽에서 EXCEPTIONS로 받지 않으면 실행 오류예요.", ""]
+    ], ["문법", "설명", "참고"]]
   ],
-  [
-   "파라미터 속성",
-   [
-    [
-     "VALUE(p) / REFERENCE(p)",
-     "값 전달 / 참조 전달이에요. 이름만 쓰면 참조 전달이에요.",
-     "VALUE(iv_carrid)"
-    ],
-    [
-     "TYPE [REF TO] type",
-     "DDIC 타입, 내장 타입, 전역 클래스 공개 타입만 써요(인터페이스가 시스템 전체에 공개되므로). 유일하게 권장하는 방식이에요.",
-     "TYPE s_carr_id"
-    ],
-    [
-     "LIKE / STRUCTURE",
-     "옛 타입 지정이에요.",
-     "쓰지 않아요"
-    ],
-    [
-     "타입 없음",
-     "완전 제네릭 any로 정해져요.",
-     ""
-    ],
-    [
-     "OPTIONAL",
-     "IMPORTING, CHANGING, TABLES를 선택으로 만들어요. 안 넘기면 타입에 맞는 초기값이에요.",
-     ""
-    ],
-    [
-     "DEFAULT def",
-     "IMPORTING, CHANGING에 대체 값을 줘요.",
-     "DEFAULT 'LH'"
-    ]
-   ],
-   [
-    "속성",
-    "뜻",
-    "예"
-   ]
+  n: [
+    "RAISING을 쓴 함수 모듈에서는 CATCH SYSTEM-EXCEPTIONS를 못 쓰고, EXCEPTIONS를 정의한 함수 모듈에서는 RAISE EXCEPTION·THROW를 못 써요. 한 가지만 골라요.",
+    "함수 안에서 선택 파라미터를 받았는지는 [[IS SUPPLIED]]로 확인해요.",
+    "REFERENCE( ) 표시는 7.31 이후 고친 함수 모듈에만 보여요.",
+    "나머지 옵션과 주의는 [[함수 모듈 인터페이스 (Function Builder), 세부]]에 모아 뒀어요."
   ],
-  [
-   "예외",
-   [
-    [
-     "RAISING exc",
-     "클래스 기반 예외를 선언해요. CX_STATIC_CHECK·CX_DYNAMIC_CHECK는 꼭 선언해야 하고, 어기면 CX_SY_NO_HANDLER예요. CX_NO_CHECK는 암시적으로 선언돼요.",
-     ""
-    ],
-    [
-     "RESUMABLE(exc)",
-     "재개 가능한 예외로 전파해요. 상위 클래스를 재개 가능으로 하면 함께 쓴 하위 클래스도 그래야 해요.",
-     ""
-    ],
-    [
-     "EXCEPTIONS exc",
-     "클래식 예외예요. RAISE나 MESSAGE ... RAISING으로 내요. 호출 쪽에서 EXCEPTIONS로 받지 않으면 실행 오류예요.",
-     ""
-    ]
-   ],
-   [
-    "문법",
-    "설명",
-    "참고"
-   ]
+  src: [
+    "abenabap_functions.htm",
+    "abenfunction_parameters.htm",
+    "abapendfunction.htm"
   ]
- ],
- "n": [
-  "RAISING을 쓴 함수 모듈에서는 CATCH SYSTEM-EXCEPTIONS를 못 쓰고, EXCEPTIONS를 정의한 함수 모듈에서는 RAISE EXCEPTION·THROW를 못 써요. 한 가지만 골라요.",
-  "함수 안에서 선택 파라미터를 받았는지는 [[IS SUPPLIED]]로 확인해요.",
-  "REFERENCE( ) 표시는 7.31 이후 고친 함수 모듈에만 보여요.",
-  "ADT의 인터페이스 정의는 ABAP 의사 문법이라 일반 문법 검사 대상이 아니에요.",
-  "새 개발에서는 함수 모듈에 기능을 직접 넣지 말고 메서드를 불러요. 호출은 [[CALL FUNCTION]]을 봐요."
- ]
 }
 });

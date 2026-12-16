@@ -465,11 +465,8 @@ Object.assign(DETAIL, {
   ]
 },
 "F1 필드 도움말·F4 입력 도움말 (화면)": {
-  src: ["abenabap_dynpros_field_help.htm", "abenabap_dynpros_value_help.htm", "abenabap_dynpros_value_help_auto.htm", "abenabap_dynpros_value_help_dynp.htm", "abenabap_dynpros_value_help_mod.htm"],
-  p: [
-    "F4 입력 도움말은 세 단계가 있고 뒤로 갈수록 우선해요: ① DDIC 도움말(Search Help, Check Table, 고정값, 달력·시계) ② 화면 필드에 직접 붙인 Search Help ③ POV 대화 모듈. 될 수 있으면 DDIC Search Help(필요하면 Search Help Exit)를 쓰고, 모듈은 마지막 수단으로 써요.",
-    "F1은 DDIC에서 가져온 필드라면 Data Element 문서가 자동으로 나와요. 화면·프로그램별 보충 문서(supplementary documentation)는 POH의 FIELD ... WITH로 보여 줘요. DDIC에서 만든 보충 문서를 화면 필드에 이으려면 테이블 THLPF에 줄을 넣어요."
-  ],
+  lvl: "기본", pre: ["AT SELECTION-SCREEN"],
+  p: ["F4 입력 도움말은 세 단계가 있고 뒤로 갈수록 우선해요: ① DDIC 도움말(Search Help, Check Table, 고정값, 달력·시계) ② 화면 필드에 직접 붙인 Search Help ③ POV 대화 모듈. 될 수 있으면 DDIC Search Help(필요하면 Search Help Exit)를 쓰고, 모듈은 마지막 수단으로 써요.", "F1은 DDIC에서 가져온 필드라면 Data Element 문서가 자동으로 나와요. 화면·프로그램별 보충 문서(supplementary documentation)는 POH의 FIELD ... WITH로 보여 줘요. DDIC에서 만든 보충 문서를 화면 필드에 이으려면 테이블 THLPF에 줄을 넣어요."],
   g: [
     ["DDIC 입력 도움말 우선순위 (낮음 → 높음)", [
       ["달력·시계 도움말", "다른 도움말이 없는 DATS·TIMS 필드에 나와요.", ""],
@@ -493,6 +490,13 @@ Object.assign(DETAIL, {
     "FIELD 문장의 옛 추가 옵션 VALUES·SELECT로 만드는 화면 입력 도움말은 쓰지 말아요.",
     "POH·POV 모듈에서는 화면 필드 값이 자동으로 오지 않아요. 같은 필드에 FIELD가 여럿이면 첫 번째만 실행돼요.",
     "셀렉션 스크린에서는 [[AT SELECTION-SCREEN]] ON HELP-REQUEST / ON VALUE-REQUEST로 같은 일을 해요."
+  ],
+  src: [
+    "abenabap_dynpros_field_help.htm",
+    "abenabap_dynpros_value_help.htm",
+    "abenabap_dynpros_value_help_auto.htm",
+    "abenabap_dynpros_value_help_dynp.htm",
+    "abenabap_dynpros_value_help_mod.htm"
   ]
 },
 "드롭다운 리스트 박스 (VRM_SET_VALUES)": {
@@ -513,11 +517,8 @@ Object.assign(DETAIL, {
   ]
 },
 "화면 속성 동적 변경 (SCREEN 구조)": {
-  src: ["abenscreen.htm"],
-  p: [
-    "PBO 처음에 모든 화면 요소 속성은 Screen Painter의 고정 값으로 돌아가요. 그래서 바꾼 속성은 그 한 번의 화면 표시에만 적용돼요. PAI에서 [[MODIFY SCREEN]]을 실행해도 다음 화면 표시에는 영향이 없어요.",
-    "active 성분은 Screen Painter 속성이 없는 특별한 성분이에요. 0으로 바꾸면 input 0, output 0, invisible 1이 한꺼번에 되고, 그 뒤 세 성분을 바꾸는 것은 무시돼요. 반대로 input 0, output 0, invisible 1로 만들면 active가 0이 돼요."
-  ],
+  lvl: "기본", pre: ["AT SELECTION-SCREEN", "MODIFY SCREEN"],
+  p: ["PBO 처음에 모든 화면 요소 속성은 Screen Painter의 고정 값으로 돌아가요. 그래서 바꾼 속성은 그 한 번의 화면 표시에만 적용돼요. PAI에서 [[MODIFY SCREEN]]을 실행해도 다음 화면 표시에는 영향이 없어요.", "active 성분은 Screen Painter 속성이 없는 특별한 성분이에요. 0으로 바꾸면 input 0, output 0, invisible 1이 한꺼번에 되고, 그 뒤 세 성분을 바꾸는 것은 무시돼요. 반대로 input 0, output 0, invisible 1로 만들면 active가 0이 돼요."],
   g: [
     ["SCREEN 구조 성분", [
       ["name (c 132)", "화면 요소 이름이에요.", ""],
@@ -525,13 +526,7 @@ Object.assign(DETAIL, {
       ["required", "0 일반, 1 필수, 2 권장(필수처럼 보이지만 검사 안 함)이에요.", ""],
       ["input / output", "입력 가능 / 값 표시예요.", ""],
       ["intensified", "강조해서 보여요.", ""],
-      ["invisible", "값을 감춰요(입력은 *로 보여요). active와 함께 쓰면 요소를 숨겨요.", ""],
-      ["length (x 1)", "보이는 길이(VisLg)예요.", ""],
-      ["active", "1 활성, 0 비활성(숨김)이에요.", ""],
-      ["display_3d", "테두리(3D 틀)를 보여요.", ""],
-      ["value_help", "0 없음, 1 커서가 있을 때만, 2 항상 F4 버튼을 보여요.", ""],
-      ["request", "PAI에 입력이 있으면 1이에요. PBO에서 1로 넣으면 입력이 있는 것처럼 ON REQUEST 모듈이 불려요.", ""],
-      ["values_in_combo", "드롭다운 목록 값이 있는지예요.", ""]
+      ["invisible", "값을 감춰요(입력은 *로 보여요). active와 함께 쓰면 요소를 숨겨요.", ""]
     ], ["성분", "뜻", "참고"]],
     ["active·input·output·invisible 조합", [
       ["1 1 1 0", "보이고 값도 보이고 입력할 수 있어요(고정으로 출력 전용이면 입력 불가).", ""],
@@ -544,8 +539,14 @@ Object.assign(DETAIL, {
   n: [
     "SCREEN 구조는 LOOP AT SCREEN INTO wa와 MODIFY SCREEN FROM wa에서만 써요. 옛 짧은 형태(헤더 줄처럼 쓰는 내장 screen)는 쓰지 말아요.",
     "Screen Painter의 '필드 선택(field selection)' 기능으로도 속성을 바꿀 수 있어요.",
-    "셀렉션 스크린에서는 [[AT SELECTION-SCREEN]] OUTPUT에서 같은 방법으로 바꿔요."
+    "셀렉션 스크린에서는 [[AT SELECTION-SCREEN]] OUTPUT에서 같은 방법으로 바꿔요.",
+    "나머지 옵션과 주의는 [[화면 속성 동적 변경 (SCREEN 구조), 세부]]에 모아 뒀어요."
   ],
-  chk: ["조합 표는 원문 표를 줄여 정리했어요. 고정 속성(출력 전용 등)에 따른 세부 차이는 원문 표를 확인해요."]
+  chk: [
+    "조합 표는 원문 표를 줄여 정리했어요. 고정 속성(출력 전용 등)에 따른 세부 차이는 원문 표를 확인해요."
+  ],
+  src: [
+    "abenscreen.htm"
+  ]
 }
 });

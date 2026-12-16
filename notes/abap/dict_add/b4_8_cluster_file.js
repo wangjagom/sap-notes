@@ -5,7 +5,7 @@ D.push(
 ["Export/Import 테이블 (INDX 형식)","abenexport_data_cluster_indx.htm","file",0,"EXPORT ... TO DATABASE / SHARED MEMORY / SHARED BUFFER에 쓰는, 정해진 구조의 DB 테이블이에요. MANDT, RELID(영역 2자리), ID 키 필드, (SRTF2), 사용자 필드, CLUSTD(클러스터 데이터) 순서로 만들어요. SAP 표준 예로 INDX가 있어요.","\" 한 줄 형식 테이블 zindx_blob: MANDT, RELID, SRTFD, (사용자 필드), CLUSTD (RAWSTRING)\nDATA ls_wa TYPE zindx_blob.\nls_wa-created_by = sy-uname.\n\nEXPORT result = lt_result\n  TO DATABASE zindx_blob(zr) FROM ls_wa ID 'REPORT_2026'.\n\nIMPORT result = lt_result\n  FROM DATABASE zindx_blob(zr) TO ls_wa ID 'REPORT_2026'.",""],
 ["IMPORT, 변환 옵션 (ACCEPTING PADDING ...)","abapimport_conversion.htm","file",0,"저장할 때와 타입이 조금 다른 변수로 데이터 클러스터를 읽을 수 있게 해 주는 옵션이에요. 더 긴 필드(PADDING), 더 짧은 구조(TRUNCATION), 구조 경계 무시, 코드 페이지 변환 오류 무시 등이 있어요.","IMPORT data = ls_new_struc\n  FROM DATABASE zindx_blob(zr) ID 'OLD_DATA'\n  ACCEPTING PADDING\n  ACCEPTING TRUNCATION\n  IGNORING CONVERSION ERRORS REPLACEMENT CHARACTER '#'.",""],
 ["CL_ABAP_EXPIMP_UTILITIES","abencl_abap_expimp.htm","file",0,"데이터 클러스터 문장을 보완하는 시스템 클래스예요. ID나 영역을 일부만 알 때 전체 키 찾기, 일부 키로 여러 클러스터 지우기, 릴리스별 내부 형식 바꾸기, DATA BUFFER에서 읽을 때 대상 객체를 동적으로 만들기를 해요.","DATA(lt_objects) = cl_abap_expimp_utilities=>dbuf_import_create_data( dbuf = lv_xstr ).\n\" 클러스터 안의 이름과 새로 만든 데이터 객체 참조 목록",""],
-["ABAP 파일 인터페이스","abenabap_language_files.htm","file",0,"애플리케이션 서버(AS 인스턴스가 도는 호스트)의 파일을 다루는 문장 묶음이에요. OPEN DATASET으로 열고 TRANSFER로 쓰고 READ DATASET으로 읽고 CLOSE DATASET으로 닫아요. 사용자 PC(프레젠테이션 서버)의 파일은 CL_GUI_FRONTEND_SERVICES를 써요.","DATA(lv_file) = `/tmp/zflights.txt`.\nOPEN DATASET lv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nIF sy-subrc = 0.\n  LOOP AT lt_flight INTO DATA(ls_f).\n    TRANSFER |{ ls_f-carrid };{ ls_f-connid };{ ls_f-fldate }| TO lv_file.\n  ENDLOOP.\n  CLOSE DATASET lv_file.\nENDIF.",""],
+["ABAP 파일 인터페이스","abenabap_language_files.htm","file",0,"애플리케이션 서버(AS 인스턴스가 도는 호스트)의 파일을 다루는 문장 묶음이에요. OPEN DATASET으로 열고 TRANSFER로 쓰고 READ DATASET으로 읽고 CLOSE DATASET으로 닫아요. 사용자 PC(프레젠테이션 서버)의 파일은 CL_GUI_FRONTEND_SERVICES를 써요.","DATA(gv_file) = `/tmp/zflights.txt`.\nOPEN DATASET gv_file FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nIF sy-subrc = 0.\n  LOOP AT gt_flight INTO DATA(gs_f).\n    TRANSFER |{ gs_f-carrid };{ gs_f-connid };{ gs_f-fldate }| TO gv_file.\n  ENDLOOP.\n  CLOSE DATASET gv_file.\nENDIF.",""],
 ["물리·논리 파일 이름 (FILE_GET_NAME)","abenfile_interface_naming.htm","file",0,"파일 인터페이스는 OS의 실제 경로(물리 파일 이름)로 파일을 열어요. 운영체제와 상관없고 안전하게 쓰려면 트랜잭션 FILE(클라이언트 무관)이나 SF01(클라이언트 종속)에 논리 파일 이름·경로를 정의하고 FILE_GET_NAME으로 물리 이름을 얻어요.","DATA lv_phys TYPE c LENGTH 255.\n\nCALL FUNCTION 'FILE_GET_NAME'\n  EXPORTING\n    logical_filename = 'Z_FLIGHT_EXPORT'\n  IMPORTING\n    file_name        = lv_phys\n  EXCEPTIONS\n    file_not_found   = 1\n    OTHERS           = 2.\nIF sy-subrc = 0.\n  OPEN DATASET lv_phys FOR OUTPUT IN TEXT MODE ENCODING UTF-8.\nENDIF.",""],
 ["파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)","abendataset_auth.htm","file",0,"OPEN DATASET과 DELETE DATASET은 권한 객체 S_DATASET(프로그램, 파일 이름, 활동)을 자동으로 검사해요. 테이블 SPTH와 권한 객체 S_PATH로 경로별 접근도 막을 수 있어요. 외부에서 받은 파일 이름은 FILE_VALIDATE_NAME 등으로 검사해서 디렉터리 순회(directory traversal)를 막아요.","CALL FUNCTION 'AUTHORITY_CHECK_DATASET'\n  EXPORTING\n    activity         = sabc_act_read\n    filename         = lv_file\n  EXCEPTIONS\n    no_authority     = 1\n    activity_unknown = 2\n    OTHERS           = 3.\nIF sy-subrc <> 0.\n  MESSAGE '파일 읽기 권한이 없어요' TYPE 'E'.\nENDIF.",""],
 ["OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지","abapopen_dataset_mode.htm","file",0,"파일을 여는 모드(BINARY, TEXT, LEGACY BINARY, LEGACY TEXT)와 그에 딸린 옵션이에요. TEXT MODE는 ENCODING(UTF-8, DEFAULT, NON-UNICODE)과 줄바꿈 WITH ... LINEFEED를, LEGACY 모드는 바이트 순서(BIG/LITTLE ENDIAN)와 CODE PAGE를 정해요.","OPEN DATASET lv_file FOR OUTPUT\n  IN TEXT MODE ENCODING UTF-8 WITH BYTE-ORDER MARK\n  WITH WINDOWS LINEFEED.\n\nOPEN DATASET lv_old FOR INPUT\n  IN LEGACY TEXT MODE BIG ENDIAN CODE PAGE '1100'.",""],
@@ -96,34 +96,44 @@ Object.assign(DETAIL, {
   chk: ["메서드 이름·파라미터(dbuf 등)는 서버의 클래스 문서에서 확인해요."]
 },
 "ABAP 파일 인터페이스": {
-  src: ["abenfile_interface_statements.htm", "abenfile_interface_locking.htm", "abencl_abap_file_utilities.htm"],
-  p: [
-    "문장: [[OPEN DATASET]], [[TRANSFER]], [[READ DATASET]], [[GET DATASET]], [[SET DATASET]], [[TRUNCATE DATASET]], [[CLOSE DATASET]], [[DELETE DATASET]].",
-    "파일 잠금 기능은 없어요. 여러 프로그램이 같은 파일에 동시에 쓰면 결과를 알 수 없으니 SAP 잠금이나 UUID 같은 유일한 파일 이름을 써요. 여러 AS 인스턴스에서는 OS 버퍼 때문에 SAP 잠금으로도 충돌이 날 수 있어요.",
-    "CL_ABAP_FILE_UTILITIES의 정적 메서드는 호스트의 파일 정보를 알려 주고, UTF-8 BOM이 있는 파일을 만들어요."
+  lvl: "기본", pre: ["OPEN DATASET", "TRANSFER", "READ DATASET"],
+  p: ["문장: [[OPEN DATASET]], [[TRANSFER]], [[READ DATASET]], [[GET DATASET]], [[SET DATASET]], [[TRUNCATE DATASET]], [[CLOSE DATASET]], [[DELETE DATASET]].", "파일 잠금 기능은 없어요. 여러 프로그램이 같은 파일에 동시에 쓰면 결과를 알 수 없으니 SAP 잠금이나 UUID 같은 유일한 파일 이름을 써요. 여러 AS 인스턴스에서는 OS 버퍼 때문에 SAP 잠금으로도 충돌이 날 수 있어요.", "CL_ABAP_FILE_UTILITIES의 정적 메서드는 호스트의 파일 정보를 알려 주고, UTF-8 BOM이 있는 파일을 만들어요."],
+  g: [
+    ["문장 흐름", [
+      ["OPEN DATASET", "열기 (접근 방식, 모드, 위치)", "FOR INPUT IN TEXT MODE ENCODING UTF-8"],
+      ["TRANSFER / READ DATASET", "쓰기 / 읽기", "TRANSFER lv TO gv_file."],
+      ["GET DATASET / SET DATASET", "위치·속성 읽기 / 바꾸기", "GET DATASET f POSITION p."],
+      ["TRUNCATE DATASET", "지금 위치나 지정 위치에서 자르기", ""],
+      ["CLOSE DATASET / DELETE DATASET", "닫기 / 지우기", ""]
+    ]]
   ],
-  g: [["문장 흐름", [
-    ["OPEN DATASET", "열기 (접근 방식, 모드, 위치)", "FOR INPUT IN TEXT MODE ENCODING UTF-8"],
-    ["TRANSFER / READ DATASET", "쓰기 / 읽기", "TRANSFER lv TO lv_file."],
-    ["GET DATASET / SET DATASET", "위치·속성 읽기 / 바꾸기", "GET DATASET f POSITION p."],
-    ["TRUNCATE DATASET", "지금 위치나 지정 위치에서 자르기", ""],
-    ["CLOSE DATASET / DELETE DATASET", "닫기 / 지우기", ""]
-  ]]],
-  n: ["파일은 AS 인스턴스의 호스트에 있어요. 여러 호스트로 된 시스템에서는 공유 파일 시스템이 없으면 인스턴스마다 다른 파일이에요."]
+  n: [
+    "파일은 AS 인스턴스의 호스트에 있어요. 여러 호스트로 된 시스템에서는 공유 파일 시스템이 없으면 인스턴스마다 다른 파일이에요."
+  ],
+  src: [
+    "abenfile_interface_statements.htm",
+    "abenfile_interface_locking.htm",
+    "abencl_abap_file_utilities.htm"
+  ]
 },
 "물리·논리 파일 이름 (FILE_GET_NAME)": {
-  g: [["방법", [
-    ["물리 파일 이름", "OS 경로 + 파일 이름. 절대 경로가 아니면 프로필 파라미터 DIR_HOME 기준. 같은 프로그램에서 한 파일을 두 번 열 수 없어요", "/usr/sap/trans/data.txt"],
-    ["논리 파일 이름 (FILE)", "클라이언트 무관. 운영체제별 물리 이름에 연결", "Z_FLIGHT_EXPORT"],
-    ["논리 파일 이름 (SF01)", "클라이언트 종속", ""],
-    ["FILE_GET_NAME", "논리 이름 → 물리 이름 (또는 디렉터리)", ""],
-    ["FILE_LOGFILE_ALIAS_PBO / _PAI / _F4", "SAP GUI 화면에서 논리 파일 이름 입력 칸(목록, 검사, F4 도움말)", ""],
-    ["FILE_VALIDATE_NAME", "물리 이름이 논리 파일 이름·경로 규칙에 맞는지 검사", ""]
-  ]]],
-  n: ["같은 호스트의 여러 AS 인스턴스는 DIR_HOME이 다를 수 있어요. 공유하려면 경로를 명시해요."]
+  lvl: "기본", pre: [],
+  g: [
+    ["방법", [
+      ["물리 파일 이름", "OS 경로 + 파일 이름. 절대 경로가 아니면 프로필 파라미터 DIR_HOME 기준. 같은 프로그램에서 한 파일을 두 번 열 수 없어요", "/usr/sap/trans/data.txt"],
+      ["논리 파일 이름 (FILE)", "클라이언트 무관. 운영체제별 물리 이름에 연결", "Z_FLIGHT_EXPORT"],
+      ["논리 파일 이름 (SF01)", "클라이언트 종속", ""],
+      ["FILE_GET_NAME", "논리 이름 → 물리 이름 (또는 디렉터리)", ""],
+      ["FILE_LOGFILE_ALIAS_PBO / _PAI / _F4", "SAP GUI 화면에서 논리 파일 이름 입력 칸(목록, 검사, F4 도움말)", ""],
+      ["FILE_VALIDATE_NAME", "물리 이름이 논리 파일 이름·경로 규칙에 맞는지 검사", ""]
+    ]]
+  ],
+  n: [
+    "같은 호스트의 여러 AS 인스턴스는 DIR_HOME이 다를 수 있어요. 공유하려면 경로를 명시해요."
+  ]
 },
 "파일 접근 권한 (S_DATASET, SPTH, 파일 이름 검사)": {
-  src: ["abenfile_interface_authority.htm", "abendataset_auth_self.htm"],
+  lvl: "기본", pre: [],
   g: [
     ["자동 검사", [
       ["OS 권한", "AS 인스턴스를 띄운 OS 사용자가 파일·디렉터리 권한을 가져야 해요. 없으면 sy-subrc ≠ 0", ""],
@@ -138,8 +148,16 @@ Object.assign(DETAIL, {
       ["직접 만든 검사", "..이나 절대 경로 같은 디렉터리 순회 문자열을 막아요", ""]
     ]]
   ],
-  n: ["외부(API, 화면)에서 받은 파일 이름을 그대로 OPEN DATASET에 쓰면 디렉터리 순회 공격 위험이 있어요."],
-  chk: ["AUTHORITY_CHECK_DATASET의 파라미터 이름과 활동 상수(SABC_ACT_READ 등)는 서버의 함수 모듈 문서에서 확인해요."]
+  n: [
+    "외부(API, 화면)에서 받은 파일 이름을 그대로 OPEN DATASET에 쓰면 디렉터리 순회 공격 위험이 있어요."
+  ],
+  chk: [
+    "AUTHORITY_CHECK_DATASET의 파라미터 이름과 활동 상수(SABC_ACT_READ 등)는 서버의 함수 모듈 문서에서 확인해요."
+  ],
+  src: [
+    "abenfile_interface_authority.htm",
+    "abendataset_auth_self.htm"
+  ]
 },
 "OPEN DATASET, 인코딩·줄바꿈·엔디언·코드 페이지": {
   src: ["abapopen_dataset_encoding.htm", "abapopen_dataset_linefeed.htm", "abapopen_dataset_endian.htm", "abapopen_dataset_code_page.htm"],
