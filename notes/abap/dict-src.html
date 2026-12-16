@@ -291,7 +291,7 @@ const CATS = {
 };
 // [키워드, 원문 파일, 분류, 쓰지 말 것(1), 설명, 기본 형태, 대신 쓸 것]
 const D = [
-["ADD","abapadd.htm","asg",1,"변수에 값을 더하는 옛 명령이에요.","ADD 1 TO lv_count.","lv_count += 1."],
+["ADD","abapadd.htm","asg",1,"변수에 값을 더하는 옛 명령이에요.","ADD 1 TO gv_count.","gv_count += 1."],
 ["ADD-CORRESPONDING","abapadd-corresponding.htm","asg",1,"두 구조체에서 이름이 같은 숫자 필드끼리 더하는 옛 명령이에요.","","필드마다 + 연산을 직접 써요."],
 ["ADD, THEN, UNTIL","abapadd_sequences.htm","asg",1,"메모리에 나란히 놓인 필드들을 차례로 더하는 옛 명령이에요.","","인터널 테이블과 LOOP, 또는 REDUCE를 써요."],
 ["ALIASES","abapaliases.htm","oo",0,"인터페이스의 구성 요소에 클래스 안에서 쓸 짧은 별명을 붙여요.","ALIASES get_price FOR lif_flight~get_price.",""],
@@ -335,7 +335,7 @@ const D = [
 ["COMMIT CONNECTION","abapcommit_rollback_connection.htm","sql",0,"지정한 DB 연결 하나에 대해서만 변경을 확정해요.","",""],
 ["COMMIT WORK","abapcommit.htm","sql",0,"지금까지 한 DB 변경을 확정해요. AND WAIT를 붙이면 업데이트 작업이 끝날 때까지 기다려요.","\" INSERT, UPDATE 같은 DB 변경 문장 뒤에 써요\nCOMMIT WORK.\nCOMMIT WORK AND WAIT.",""],
 ["COMMUNICATION","abapcommunication.htm","ext",1,"CPI-C로 다른 시스템과 통신하던 옛 명령이에요.","","RFC"],
-["COMPUTE","abapcompute.htm","asg",1,"계산식 앞에 붙이던 옛 키워드예요. 빼도 결과가 같아요.","COMPUTE lv_total = lv_a + lv_b.","lv_total = lv_a + lv_b."],
+["COMPUTE","abapcompute.htm","asg",1,"계산식 앞에 붙이던 옛 키워드예요. 빼도 결과가 같아요.","COMPUTE gv_total = gv_a + gv_b.","gv_total = gv_a + gv_b."],
 ["CONCATENATE","abapconcatenate.htm","str",0,"여러 글자를 이어 붙여 한 변수에 넣어요. 구분 문자를 넣을 수 있어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\nDATA gv_key    TYPE string.\n\nCONCATENATE gv_carrid gv_connid INTO gv_key SEPARATED BY '-'.","문자열 템플릿 |{ gv_carrid }-{ gv_connid }|도 많이 써요. [[| | (문자열 템플릿)]]을 봐요."],
 ["CONDENSE","abapcondense.htm","str",0,"글자 사이의 연속 공백을 하나로 줄이고 앞 공백을 없애요. NO-GAPS를 붙이면 공백을 모두 없애요.","DATA gv_text TYPE string VALUE `  Frankfurt   am   Main `.\n\nCONDENSE gv_text.\nCONDENSE gv_text NO-GAPS.",""],
 ["CONSTANTS","abapconstants.htm","d",0,"바꿀 수 없는 값(상수)을 만들어요. VALUE가 꼭 있어야 해요.","CONSTANTS gc_carrid TYPE s_carr_id VALUE 'LH'.\n\nWRITE gc_carrid.",""],
@@ -365,7 +365,7 @@ const D = [
 ["DESCRIBE LIST","abapdescribe_list.htm","list",0,"만든 리스트의 줄 수, 페이지 수 같은 속성을 알아내요.","",""],
 ["DESCRIBE TABLE","abapdescribe_table.htm","it",0,"인터널 테이블의 줄 수 같은 속성을 알아내요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gv_lines  TYPE i.\n\nDESCRIBE TABLE gt_flight LINES gv_lines.","LINES DATA(gv_lines)처럼 그 자리에서 선언하는 형태도 많이 써요. 줄 수만 필요하면 lines( gt_flight )가 더 짧아요. [[DATA( ) 인라인 선언]], [[lines( )]]를 봐요."],
 ["DETAIL","abapdetail.htm","list",1,"리스트 출력 형식 옛 명령이에요.","","FORMAT"],
-["DIVIDE","abapsubtract_multiply_divide.htm","asg",1,"변수를 나누는 옛 명령이에요.","DIVIDE lv_a BY 2.","lv_a /= 2."],
+["DIVIDE","abapsubtract_multiply_divide.htm","asg",1,"변수를 나누는 옛 명령이에요.","DIVIDE gv_a BY 2.","gv_a /= 2."],
 ["DIVIDE-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 나누는 옛 명령이에요.","","필드마다 / 연산"],
 ["DO","abapdo.htm","flow",0,"정한 횟수만큼, 또는 EXIT를 만날 때까지 반복해요. 현재 회차는 sy-index에 들어 있어요.","DO 5 TIMES.\n  WRITE / sy-index.\nENDDO.",""],
 ["EDITOR-CALL","abapeditor-call_for_report.htm","test",1,"프로그램 편집기를 띄우던 옛 명령이에요.","",""],
@@ -456,7 +456,7 @@ const D = [
 ["MOVE","abapmove.htm","asg",1,"값을 옮기던 옛 명령이에요. 지금은 대입 연산자 =를 써요.","MOVE gv_price TO gv_total.","gv_total = gv_price."],
 ["MOVE PERCENTAGE","abapmove_percentage.htm","asg",1,"글자의 일부 비율만 옮기던 옛 명령이에요.","","substring 함수"],
 ["MOVE-CORRESPONDING","abapmove-corresponding.htm","asg",0,"두 구조체(또는 인터널 테이블)에서 이름이 같은 필드끼리 값을 옮겨요. 이름이 다른 필드는 그대로 둬요.","DATA gs_flight TYPE sflight.\nDATA: BEGIN OF gs_out,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF gs_out.\n\nMOVE-CORRESPONDING gs_flight TO gs_out.","gs_out = CORRESPONDING #( gs_flight )."],
-["MULTIPLY","abapsubtract_multiply_divide.htm","asg",1,"변수에 곱하는 옛 명령이에요.","MULTIPLY lv_a BY 2.","lv_a *= 2."],
+["MULTIPLY","abapsubtract_multiply_divide.htm","asg",1,"변수에 곱하는 옛 명령이에요.","MULTIPLY gv_a BY 2.","gv_a *= 2."],
 ["MULTIPLY-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 곱하는 옛 명령이에요.","","필드마다 * 연산"],
 ["NEW-LINE","abapnew-line.htm","list",0,"리스트의 다음 출력을 새 줄에서 시작해요.","WRITE 'LH'.\nNEW-LINE.\nWRITE 'AA'.",""],
 ["NEW-PAGE","abapnew-page.htm","list",0,"리스트에 새 페이지를 시작해요. 페이지 길이나 머리글 설정도 바꿀 수 있어요.","NEW-PAGE.",""],

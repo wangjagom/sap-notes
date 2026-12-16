@@ -457,7 +457,7 @@ const CATS = {
 };
 // [키워드, 원문 파일, 분류, 쓰지 말 것(1), 설명, 기본 형태, 대신 쓸 것]
 const D = [
-["ADD","abapadd.htm","asg",1,"변수에 값을 더하는 옛 명령이에요.","ADD 1 TO lv_count.","lv_count += 1."],
+["ADD","abapadd.htm","asg",1,"변수에 값을 더하는 옛 명령이에요.","ADD 1 TO gv_count.","gv_count += 1."],
 ["ADD-CORRESPONDING","abapadd-corresponding.htm","asg",1,"두 구조체에서 이름이 같은 숫자 필드끼리 더하는 옛 명령이에요.","","필드마다 + 연산을 직접 써요."],
 ["ADD, THEN, UNTIL","abapadd_sequences.htm","asg",1,"메모리에 나란히 놓인 필드들을 차례로 더하는 옛 명령이에요.","","인터널 테이블과 LOOP, 또는 REDUCE를 써요."],
 ["ALIASES","abapaliases.htm","oo",0,"인터페이스의 구성 요소에 클래스 안에서 쓸 짧은 별명을 붙여요.","ALIASES get_price FOR lif_flight~get_price.",""],
@@ -501,7 +501,7 @@ const D = [
 ["COMMIT CONNECTION","abapcommit_rollback_connection.htm","sql",0,"지정한 DB 연결 하나에 대해서만 변경을 확정해요.","",""],
 ["COMMIT WORK","abapcommit.htm","sql",0,"지금까지 한 DB 변경을 확정해요. AND WAIT를 붙이면 업데이트 작업이 끝날 때까지 기다려요.","\" INSERT, UPDATE 같은 DB 변경 문장 뒤에 써요\nCOMMIT WORK.\nCOMMIT WORK AND WAIT.",""],
 ["COMMUNICATION","abapcommunication.htm","ext",1,"CPI-C로 다른 시스템과 통신하던 옛 명령이에요.","","RFC"],
-["COMPUTE","abapcompute.htm","asg",1,"계산식 앞에 붙이던 옛 키워드예요. 빼도 결과가 같아요.","COMPUTE lv_total = lv_a + lv_b.","lv_total = lv_a + lv_b."],
+["COMPUTE","abapcompute.htm","asg",1,"계산식 앞에 붙이던 옛 키워드예요. 빼도 결과가 같아요.","COMPUTE gv_total = gv_a + gv_b.","gv_total = gv_a + gv_b."],
 ["CONCATENATE","abapconcatenate.htm","str",0,"여러 글자를 이어 붙여 한 변수에 넣어요. 구분 문자를 넣을 수 있어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\nDATA gv_key    TYPE string.\n\nCONCATENATE gv_carrid gv_connid INTO gv_key SEPARATED BY '-'.","문자열 템플릿 |{ gv_carrid }-{ gv_connid }|도 많이 써요. [[| | (문자열 템플릿)]]을 봐요."],
 ["CONDENSE","abapcondense.htm","str",0,"글자 사이의 연속 공백을 하나로 줄이고 앞 공백을 없애요. NO-GAPS를 붙이면 공백을 모두 없애요.","DATA gv_text TYPE string VALUE `  Frankfurt   am   Main `.\n\nCONDENSE gv_text.\nCONDENSE gv_text NO-GAPS.",""],
 ["CONSTANTS","abapconstants.htm","d",0,"바꿀 수 없는 값(상수)을 만들어요. VALUE가 꼭 있어야 해요.","CONSTANTS gc_carrid TYPE s_carr_id VALUE 'LH'.\n\nWRITE gc_carrid.",""],
@@ -531,7 +531,7 @@ const D = [
 ["DESCRIBE LIST","abapdescribe_list.htm","list",0,"만든 리스트의 줄 수, 페이지 수 같은 속성을 알아내요.","",""],
 ["DESCRIBE TABLE","abapdescribe_table.htm","it",0,"인터널 테이블의 줄 수 같은 속성을 알아내요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\nDATA gv_lines  TYPE i.\n\nDESCRIBE TABLE gt_flight LINES gv_lines.","LINES DATA(gv_lines)처럼 그 자리에서 선언하는 형태도 많이 써요. 줄 수만 필요하면 lines( gt_flight )가 더 짧아요. [[DATA( ) 인라인 선언]], [[lines( )]]를 봐요."],
 ["DETAIL","abapdetail.htm","list",1,"리스트 출력 형식 옛 명령이에요.","","FORMAT"],
-["DIVIDE","abapsubtract_multiply_divide.htm","asg",1,"변수를 나누는 옛 명령이에요.","DIVIDE lv_a BY 2.","lv_a /= 2."],
+["DIVIDE","abapsubtract_multiply_divide.htm","asg",1,"변수를 나누는 옛 명령이에요.","DIVIDE gv_a BY 2.","gv_a /= 2."],
 ["DIVIDE-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 나누는 옛 명령이에요.","","필드마다 / 연산"],
 ["DO","abapdo.htm","flow",0,"정한 횟수만큼, 또는 EXIT를 만날 때까지 반복해요. 현재 회차는 sy-index에 들어 있어요.","DO 5 TIMES.\n  WRITE / sy-index.\nENDDO.",""],
 ["EDITOR-CALL","abapeditor-call_for_report.htm","test",1,"프로그램 편집기를 띄우던 옛 명령이에요.","",""],
@@ -622,7 +622,7 @@ const D = [
 ["MOVE","abapmove.htm","asg",1,"값을 옮기던 옛 명령이에요. 지금은 대입 연산자 =를 써요.","MOVE gv_price TO gv_total.","gv_total = gv_price."],
 ["MOVE PERCENTAGE","abapmove_percentage.htm","asg",1,"글자의 일부 비율만 옮기던 옛 명령이에요.","","substring 함수"],
 ["MOVE-CORRESPONDING","abapmove-corresponding.htm","asg",0,"두 구조체(또는 인터널 테이블)에서 이름이 같은 필드끼리 값을 옮겨요. 이름이 다른 필드는 그대로 둬요.","DATA gs_flight TYPE sflight.\nDATA: BEGIN OF gs_out,\n        carrid TYPE s_carr_id,\n        connid TYPE s_conn_id,\n      END OF gs_out.\n\nMOVE-CORRESPONDING gs_flight TO gs_out.","gs_out = CORRESPONDING #( gs_flight )."],
-["MULTIPLY","abapsubtract_multiply_divide.htm","asg",1,"변수에 곱하는 옛 명령이에요.","MULTIPLY lv_a BY 2.","lv_a *= 2."],
+["MULTIPLY","abapsubtract_multiply_divide.htm","asg",1,"변수에 곱하는 옛 명령이에요.","MULTIPLY gv_a BY 2.","gv_a *= 2."],
 ["MULTIPLY-CORRESPONDING","abapadd-corresponding.htm","asg",1,"구조체의 같은 이름 필드끼리 곱하는 옛 명령이에요.","","필드마다 * 연산"],
 ["NEW-LINE","abapnew-line.htm","list",0,"리스트의 다음 출력을 새 줄에서 시작해요.","WRITE 'LH'.\nNEW-LINE.\nWRITE 'AA'.",""],
 ["NEW-PAGE","abapnew-page.htm","list",0,"리스트에 새 페이지를 시작해요. 페이지 길이나 머리글 설정도 바꿀 수 있어요.","NEW-PAGE.",""],
@@ -17712,6 +17712,136 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 25: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup), 세부","abenabp_saver_methods.htm","rap",0,"RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 핸들러·세이버 메서드 안의 제한, 세부","abapinvalid_stmts_in_rap_methods.htm","rap",0,"RAP: 핸들러·세이버 메서드 안의 제한의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답), 세부","abapeml_response.htm","rap",0,"RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: MODIFY ENTITIES, 세부","abapmodify_entity_entities.htm","rap",0,"RAP: MODIFY ENTITIES의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR, 세부","abaptype_table_for.htm","rap",0,"RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft), 세부","abapderived_types_keys_id.htm","rap",0,"RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...), 세부","abapderived_types_info.htm","rap",0,"RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 기타 성분 (%control, %data, %target, %param, %action ...), 세부","abapderived_types_misc.htm","rap",0,"RAP: 기타 성분 (%control, %data, %target, %param, %action ...)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR, 세부","abaprap_system_classes.htm","rap",0,"RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 구현 규칙 (RAP BO Contract), 세부","abaprap_impl_rules.htm","rap",0,"RAP: 구현 규칙 (RAP BO Contract)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup), 세부": {
+  lvl: "심화", pre: ["RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)"],
+  g: [
+    ["세이버 메서드 (이어서)", [
+      ["cleanup", "선택. late save 마지막. 버퍼 비우기. DB 저장 뒤나 ROLLBACK ENTITIES 때. 파라미터 없음. 읽기만 하고 COMMIT ENTITIES를 하면 cleanup만 불려요", ""],
+      ["map_messages", "선택. foreign entity가 메시지를 돌려줄 때 그 메시지를 이 BO 맥락으로 매핑하거나 지워요. reported(LATE)", ""]
+    ], ["메서드", "설명", "비고"]]
+  ]
+},
+"RAP: 핸들러·세이버 메서드 안의 제한, 세부": {
+  lvl: "심화", pre: ["RAP: 핸들러·세이버 메서드 안의 제한"],
+  g: [
+    ["핸들러 메서드 (이어서)", [
+      ["업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋", "모든 핸들러에서 금지예요.", ""],
+      ["IF_ABAP_TX_MODIFY API", "CUD, determination on modify·on save, action만", ""],
+      ["IF_ABAP_TX_FUNCTIONAL, IF_ABAP_TX_READ API", "모두 허용", ""],
+      ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_SAVE API", "모두 금지", ""]
+    ], ["문장·동작", "허용 범위", "비고"]],
+    ["세이버 메서드 (이어서)", [
+      ["키 변환(CONVERT KEY)", "save/save_modified만", ""],
+      ["암묵적 DB 커밋", "finalize, check_before_save, cleanup, cleanup_finalize만", ""],
+      ["권한 검사, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋, IF_ABAP_TX_SURFACE API", "모두 금지", ""]
+    ], ["문장·동작", "허용 범위", "비고"]]
+  ]
+},
+"RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답), 세부": {
+  lvl: "심화", pre: ["RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)"],
+  g: [
+    ["PRIVILEGED", [
+      ["MODIFY ENTITY PRIVILEGED bdef / READ ENTITY PRIVILEGED bdef", "짧은 형태", ""],
+      ["MODIFY|READ ENTITIES OF bdef PRIVILEGED ENTITY ...", "긴 형태", ""],
+      ["MODIFY|READ ENTITIES PRIVILEGED OPERATIONS ...", "동적 형태", ""],
+      ["GET PERMISSIONS PRIVILEGED ...", "세 형태 모두", ""],
+      ["전제", "BDEF에 with privileged mode ...", ""]
+    ], ["문법", "설명", "비고"]],
+    ["주의 더 보기", [
+      ["주의 1", "핸들러가 privileged 모드로 도는지는 cl_abap_behv_aux=>get_current_context( IMPORTING privileged = DATA(gv_priv) )로 알 수 있어요([[RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR]]).", ""]
+    ]]
+  ]
+},
+"RAP: MODIFY ENTITIES, 세부": {
+  lvl: "심화", pre: ["RAP: MODIFY ENTITIES"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "association을 통한 update·delete는 안 돼요. draft에서는 %is_draft = if_abap_behv=>mk-on이면 draft 인스턴스가 만들어져요.", ""],
+      ["주의 2", "%cid_ref로 인스턴스를 확실히 가리키면 키를 생략할 수 있어요. create에는 관심이 없어도 %cid를 지정하는 것이 좋아요(early·late numbering에서는 사실상 필수).", ""],
+      ["주의 3", "권한, feature control, 잠금, ETag, precheck 때문에 변경이 거부될 수 있어요.", ""]
+    ]]
+  ]
+},
+"RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR, 세부": {
+  lvl: "심화", pre: ["RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR"],
+  g: [
+    ["TABLE FOR / STRUCTURE FOR 변형 (이어서)", [
+      ["FUNCTION IMPORT / FUNCTION RESULT bdef~function", "함수 입력·결과", ""],
+      ["KEY OF bdef", "키만(잠금, delete 등)", ""],
+      ["DETERMINATION bdef~det / VALIDATION bdef~val", "determination·validation 핸들러 입력", ""],
+      ["[INSTANCE] AUTHORIZATION KEY|RESULT, [INSTANCE] FEATURES KEY|RESULT bdef[~group]", "권한·feature 핸들러", ""],
+      ["PERMISSIONS KEY bdef", "GET PERMISSIONS 키", ""],
+      ["CHANGE bdef", "save_modified의 create·update 안 테이블", ""]
+    ], ["변형", "용도", "비고"]],
+    ["TABLE FOR / STRUCTURE FOR 변형 (이어서)", [
+      ["EVENT bdef~evt", "이벤트 payload", ""],
+      ["FAILED | MAPPED | REPORTED [EARLY|LATE] bdef", "응답 안의 엔티티별 테이블", ""],
+      ["HIERARCHY bdef", "abstract BDEF with hierarchy의 계층 타입", ""]
+    ], ["변형", "용도", "비고"]]
+  ]
+},
+"RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft), 세부": {
+  lvl: "심화", pre: ["RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)"],
+  g: [
+    ["키 성분 (이어서)", [
+      ["%pre", "%tmp + %pid. MAPPED LATE에서 임시 → 최종 키 매핑", ""]
+    ], ["성분", "의미", "예"]]
+  ]
+},
+"RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...), 세부": {
+  lvl: "심화", pre: ["RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)"],
+  g: [
+    ["성분 (이어서)", [
+      ["%other", "REPORTED. 특정 엔티티와 무관한 static transition message. STANDARD TABLE OF REF TO IF_ABAP_BEHV_MESSAGE", ""],
+      ["%own", "RESPONSE FOR REPORTED LATE. BDEF의 모든 자기 엔티티(TYPE TABLE FOR REPORTED LATE)", ""],
+      ["%foreign", "RESPONSE FOR REPORTED LATE. map_messages에서 foreign entity 메시지 모음", ""]
+    ], ["성분", "의미", "예"]]
+  ]
+},
+"RAP: 기타 성분 (%control, %data, %target, %param, %action ...), 세부": {
+  lvl: "심화", pre: ["RAP: 기타 성분 (%control, %data, %target, %param, %action ...)"],
+  g: [
+    ["성분 (이어서)", [
+      ["%field", "필드 특성이 있는 필드마다 ABP_BEHV_FEATURE 값", ""],
+      ["%features", "feature control 정보를 돌려줄 때(예: %features-%update)", ""],
+      ["%op", "표준·비표준 동작·association 성분 묶음. 메시지·권한에서 어떤 동작 관련인지(예: %op-%create)", ""],
+      ["%perm", "PERMISSIONS RESULT의 권한 묶음", ""]
+    ], ["성분", "의미", "예"]]
+  ]
+},
+"RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR, 세부": {
+  lvl: "심화", pre: ["RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR"],
+  g: [
+    ["CL_ABAP_BEHVDESCR (일부) (이어서)", [
+      ["GET_CONTRACTS", "API 분류", ""]
+    ], ["메서드", "하는 일", "비고"]]
+  ]
+},
+"RAP: 구현 규칙 (RAP BO Contract), 세부": {
+  lvl: "심화", pre: ["RAP: 구현 규칙 (RAP BO Contract)"],
+  g: [
+    ["계약 위반 예 (이어서)", [
+      ["불필요·모호한 요청", "바뀌는 필드 없는 update, 같은 인스턴스의 중복 update·delete, 액션·함수 중복 실행", ""],
+      ["augment 잘못 사용", "원래 요청의 필드를 덮어쓰지 않기(%control 중복 금지). 새 인스턴스는 RELATING으로 원래 인스턴스와 연결", ""]
+    ], ["위반", "규칙", "비고"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -26519,29 +26649,49 @@ Object.assign(DETAIL, {
   ]
 },
 "RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)": {
-  src: ["abaphandler_meth_global_auth.htm", "abaphandler_meth_features.htm", "abaphandler_meth_global_features.htm"],
-  g: [["문법", [
-    ["FOR [INSTANCE] AUTHORIZATION IMPORTING keys REQUEST req FOR bdef RESULT res", "인스턴스 권한. keys: TYPE TABLE FOR AUTHORIZATION KEY, req: TYPE STRUCTURE FOR AUTHORIZATION REQUEST, res: TYPE TABLE FOR AUTHORIZATION RESULT. CHANGING failed, reported", ""],
-    ["FOR GLOBAL AUTHORIZATION IMPORTING REQUEST req FOR bdef RESULT res", "global 권한. req: TYPE STRUCTURE FOR GLOBAL AUTHORIZATION REQUEST, res: TYPE STRUCTURE FOR GLOBAL AUTHORIZATION RESULT. CHANGING reported만", ""],
-    ["FOR [INSTANCE] FEATURES IMPORTING keys REQUEST req FOR bdef RESULT res", "인스턴스 feature control. keys: TYPE TABLE FOR INSTANCE FEATURES KEY, req: TYPE STRUCTURE FOR INSTANCE FEATURES REQUEST, res: TYPE TABLE FOR INSTANCE FEATURES RESULT. CHANGING failed, reported", ""],
-    ["FOR GLOBAL FEATURES IMPORTING REQUEST req FOR bdef RESULT res", "global feature control. req·res: TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST/RESULT. CHANGING reported만", ""]
-  ], ["문법", "파라미터", "비고"]]],
-  n: ["INSTANCE는 생략할 수 있어요. 결과에는 %update, %delete, %action-이름, %field-이름, %assoc-이름 같은 성분에 if_abap_behv=>auth-allowed/unauthorized, if_abap_behv=>fc-o-enabled/disabled, fc-f-read_only 같은 값을 넣어요([[RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)]]).", "BDEF 쪽은 [[RAP BDL: authorization master / dependent]], [[RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)]]에서 봐요."],
-  chk: ["결과 성분 값의 상수 이름(if_abap_behv=>auth-..., fc-o-..., fc-f-...)은 키워드 문서의 핸들러 페이지에 나오지 않아요. 인터페이스 IF_ABAP_BEHV에서 확인이 필요해요."]
+  lvl: "심화", pre: ["RAP BDL: authorization master / dependent", "RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)"],
+  g: [
+    ["문법", [
+      ["FOR [INSTANCE] AUTHORIZATION IMPORTING keys REQUEST req FOR bdef RESULT res", "인스턴스 권한. keys: TYPE TABLE FOR AUTHORIZATION KEY, req: TYPE STRUCTURE FOR AUTHORIZATION REQUEST, res: TYPE TABLE FOR AUTHORIZATION RESULT. CHANGING failed, reported", ""],
+      ["FOR GLOBAL AUTHORIZATION IMPORTING REQUEST req FOR bdef RESULT res", "global 권한. req: TYPE STRUCTURE FOR GLOBAL AUTHORIZATION REQUEST, res: TYPE STRUCTURE FOR GLOBAL AUTHORIZATION RESULT. CHANGING reported만", ""],
+      ["FOR [INSTANCE] FEATURES IMPORTING keys REQUEST req FOR bdef RESULT res", "인스턴스 feature control. keys: TYPE TABLE FOR INSTANCE FEATURES KEY, req: TYPE STRUCTURE FOR INSTANCE FEATURES REQUEST, res: TYPE TABLE FOR INSTANCE FEATURES RESULT. CHANGING failed, reported", ""],
+      ["FOR GLOBAL FEATURES IMPORTING REQUEST req FOR bdef RESULT res", "global feature control. req·res: TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST/RESULT. CHANGING reported만", ""]
+    ], ["문법", "파라미터", "비고"]]
+  ],
+  n: [
+    "INSTANCE는 생략할 수 있어요. 결과에는 %update, %delete, %action-이름, %field-이름, %assoc-이름 같은 성분에 if_abap_behv=>auth-allowed/unauthorized, if_abap_behv=>fc-o-enabled/disabled, fc-f-read_only 같은 값을 넣어요([[RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)]]).",
+    "BDEF 쪽은 [[RAP BDL: authorization master / dependent]], [[RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)]]에서 봐요."
+  ],
+  chk: [
+    "결과 성분 값의 상수 이름(if_abap_behv=>auth-..., fc-o-..., fc-f-...)은 키워드 문서의 핸들러 페이지에 나오지 않아요. 인터페이스 IF_ABAP_BEHV에서 확인이 필요해요."
+  ],
+  src: [
+    "abaphandler_meth_global_auth.htm",
+    "abaphandler_meth_features.htm",
+    "abaphandler_meth_global_features.htm"
+  ]
 },
 "RAP: 핸들러 메서드 FOR LOCK, FOR NUMBERING, FOR PRECHECK": {
-  src: ["abaphandler_meth_numbering.htm", "abaphandler_meth_precheck.htm"],
-  g: [["문법", [
-    ["FOR LOCK IMPORTING keys FOR LOCK bdef", "modify 전에 자동 호출. keys: TYPE TABLE FOR KEY OF. CHANGING failed, reported", ""],
-    ["FOR NUMBERING IMPORTING entities FOR CREATE bdef", "early numbering. EML create 때 암묵적 호출. entities: TYPE TABLE FOR CREATE. CHANGING failed, reported, mapped(새 키를 %cid와 함께)", ""],
-    ["FOR PRECHECK IMPORTING entities FOR CREATE|UPDATE|DELETE bdef", "precheck. 실패한 인스턴스를 failed·reported에 넣으면 버퍼에 가지 않아요", ""],
-    ["FOR PRECHECK ... FOR CREATE bdef\\_assoc", "create by association precheck", ""],
-    ["FOR PRECHECK ... FOR ACTION bdef~action [REQUEST req]", "액션 precheck", ""]
-  ], ["문법", "설명", "비고"]]],
-  n: ["FOR LOCK에서는 보통 DDIC 잠금 객체(ENQUEUE_...)를 써요. lock dependent 엔티티의 잠금 요청은 lock master로 넘어가요([[RAP BDL: lock master / lock dependent]])."]
+  lvl: "심화", pre: ["RAP BDL: lock master / lock dependent"],
+  g: [
+    ["문법", [
+      ["FOR LOCK IMPORTING keys FOR LOCK bdef", "modify 전에 자동 호출. keys: TYPE TABLE FOR KEY OF. CHANGING failed, reported", ""],
+      ["FOR NUMBERING IMPORTING entities FOR CREATE bdef", "early numbering. EML create 때 암묵적 호출. entities: TYPE TABLE FOR CREATE. CHANGING failed, reported, mapped(새 키를 %cid와 함께)", ""],
+      ["FOR PRECHECK IMPORTING entities FOR CREATE|UPDATE|DELETE bdef", "precheck. 실패한 인스턴스를 failed·reported에 넣으면 버퍼에 가지 않아요", ""],
+      ["FOR PRECHECK ... FOR CREATE bdef\\_assoc", "create by association precheck", ""],
+      ["FOR PRECHECK ... FOR ACTION bdef~action [REQUEST req]", "액션 precheck", ""]
+    ], ["문법", "설명", "비고"]]
+  ],
+  n: [
+    "FOR LOCK에서는 보통 DDIC 잠금 객체(ENQUEUE_...)를 써요. lock dependent 엔티티의 잠금 요청은 lock master로 넘어가요([[RAP BDL: lock master / lock dependent]])."
+  ],
+  src: [
+    "abaphandler_meth_numbering.htm",
+    "abaphandler_meth_precheck.htm"
+  ]
 },
 "RAP: 세이버 클래스 (CL_ABAP_BEHAVIOR_SAVER, CL_ABAP_BEHAVIOR_SAVER_FAILED)": {
-  src: ["abenabp_saver_class.htm", "abenabp_cl_abap_beh_saver_failed.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["시나리오별 메서드", [
       ["unmanaged", "save(필수), adjust_numbers(late numbering일 때 필수), finalize, check_before_save, map_messages, cleanup, cleanup_finalize(선택)", ""],
@@ -26560,24 +26710,46 @@ Object.assign(DETAIL, {
       ["오류가 나면", "RAP 트랜잭션이 불일치 상태. 소비자는 COMMIT ENTITIES 긴 형태로 응답을 받고, 계속 EML을 쓰려면 ROLLBACK ENTITIES 필요(아니면 CX_SADL_DUMP_APPL_MODEL_ERROR)", ""]
     ], ["항목", "내용", "비고"]]
   ],
-  n: ["기본 원칙: 실패는 late save가 아니라 early save에서 찾아야 해요. CL_ABAP_BEHAVIOR_SAVER_FAILED는 여러 BO가 관련될 때 데이터 불일치 위험이 있어서 예외적으로만 써요."]
+  n: [
+    "기본 원칙: 실패는 late save가 아니라 early save에서 찾아야 해요. CL_ABAP_BEHAVIOR_SAVER_FAILED는 여러 BO가 관련될 때 데이터 불일치 위험이 있어서 예외적으로만 써요."
+  ],
+  src: [
+    "abenabp_saver_class.htm",
+    "abenabp_cl_abap_beh_saver_failed.htm"
+  ]
 },
 "RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)": {
-  src: ["abensaver_finalize.htm", "abensaver_check_before_save.htm", "abensaver_adjust_numbers.htm", "abensaver_method_save.htm", "abaprap_saver_meth_save_modified.htm", "abensaver_method_cleanup.htm", "abapsaver_class_cleanup_finalize.htm", "abensaver_map_messages.htm"],
+  lvl: "심화", pre: ["RAP: 세이버 클래스 (CL_ABAP_BEHAVIOR_SAVER, CL_ABAP_BEHAVIOR_SAVER_FAILED)"],
   order: "finalize → check_before_save → (오류: cleanup_finalize) → adjust_numbers → save / save_modified → cleanup",
-  g: [["세이버 메서드", [
-    ["finalize", "선택. early save 첫 메서드. 트랜잭션의 모든 BO에 대한 마지막 계산·변경. managed는 determination on save가 여기서. failed·reported(LATE). failed면 중단 → cleanup_finalize → 상호작용 단계로", ""],
-    ["check_before_save", "선택. early save. 버퍼 일관성 검사. managed는 validation이 여기서. failed면 중단 → cleanup_finalize. 오류 없으면(기본 클래스) 되돌릴 수 없는 지점", ""],
-    ["cleanup_finalize", "선택. early save. 파라미터 없음. finalize·check_before_save에 문제가 있을 때만 불려 버퍼를 비우고 다른 BO 변경도 되돌려요", ""],
-    ["adjust_numbers", "late numbering이면 필수. late save. 임시 키·식별자(%pid 등)를 유일한 최종 키로 바꿔 mapped(TYPE RESPONSE FOR MAPPED LATE)에. reported", ""],
-    ["save", "unmanaged에서 필수. late save. 버퍼 전체(cross-BO 인스턴스 포함)를 DB에. 앞 메서드가 모두 성공했을 때만. reported", ""],
-    ["save_modified", "managed + additional/unmanaged save에서 필수(save는 못 씀). IMPORTING create·update(TYPE REQUEST FOR CHANGE), delete(TYPE REQUEST FOR DELETE). reported", ""],
-    ["cleanup", "선택. late save 마지막. 버퍼 비우기. DB 저장 뒤나 ROLLBACK ENTITIES 때. 파라미터 없음. 읽기만 하고 COMMIT ENTITIES를 하면 cleanup만 불려요", ""],
-    ["map_messages", "선택. foreign entity가 메시지를 돌려줄 때 그 메시지를 이 BO 맥락으로 매핑하거나 지워요. reported(LATE)", ""]
-  ], ["메서드", "설명", "비고"]]],
-  n: ["late save 메서드(adjust_numbers, save, save_modified)에는 기본으로 failed가 없어요. 트랜잭션을 멈춰야 하면 런타임 오류가 나요. 예외 상황에는 [[RAP: 세이버 클래스 (CL_ABAP_BEHAVIOR_SAVER, CL_ABAP_BEHAVIOR_SAVER_FAILED)]]의 SAVER_FAILED를 써요.", "같은 ABAP 세션에서 여러 RAP 트랜잭션이 돌 수 있으니 저장 뒤에는 버퍼를 비워요(cleanup). managed에서는 provider가 하고, unmanaged와 and cleanup을 쓴 경우는 직접 구현해요.", "business event는 save나 save_modified에서 [[RAP: RAISE ENTITY EVENT]]로 일으키는 것을 추천해요."]
+  g: [
+    ["세이버 메서드", [
+      ["finalize", "선택. early save 첫 메서드. 트랜잭션의 모든 BO에 대한 마지막 계산·변경. managed는 determination on save가 여기서. failed·reported(LATE). failed면 중단 → cleanup_finalize → 상호작용 단계로", ""],
+      ["check_before_save", "선택. early save. 버퍼 일관성 검사. managed는 validation이 여기서. failed면 중단 → cleanup_finalize. 오류 없으면(기본 클래스) 되돌릴 수 없는 지점", ""],
+      ["cleanup_finalize", "선택. early save. 파라미터 없음. finalize·check_before_save에 문제가 있을 때만 불려 버퍼를 비우고 다른 BO 변경도 되돌려요", ""],
+      ["adjust_numbers", "late numbering이면 필수. late save. 임시 키·식별자(%pid 등)를 유일한 최종 키로 바꿔 mapped(TYPE RESPONSE FOR MAPPED LATE)에. reported", ""],
+      ["save", "unmanaged에서 필수. late save. 버퍼 전체(cross-BO 인스턴스 포함)를 DB에. 앞 메서드가 모두 성공했을 때만. reported", ""],
+      ["save_modified", "managed + additional/unmanaged save에서 필수(save는 못 씀). IMPORTING create·update(TYPE REQUEST FOR CHANGE), delete(TYPE REQUEST FOR DELETE). reported", ""]
+    ], ["메서드", "설명", "비고"]]
+  ],
+  n: [
+    "late save 메서드(adjust_numbers, save, save_modified)에는 기본으로 failed가 없어요. 트랜잭션을 멈춰야 하면 런타임 오류가 나요. 예외 상황에는 [[RAP: 세이버 클래스 (CL_ABAP_BEHAVIOR_SAVER, CL_ABAP_BEHAVIOR_SAVER_FAILED)]]의 SAVER_FAILED를 써요.",
+    "같은 ABAP 세션에서 여러 RAP 트랜잭션이 돌 수 있으니 저장 뒤에는 버퍼를 비워요(cleanup). managed에서는 provider가 하고, unmanaged와 and cleanup을 쓴 경우는 직접 구현해요.",
+    "business event는 save나 save_modified에서 [[RAP: RAISE ENTITY EVENT]]로 일으키는 것을 추천해요.",
+    "나머지 옵션과 주의는 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abensaver_finalize.htm",
+    "abensaver_check_before_save.htm",
+    "abensaver_adjust_numbers.htm",
+    "abensaver_method_save.htm",
+    "abaprap_saver_meth_save_modified.htm",
+    "abensaver_method_cleanup.htm",
+    "abapsaver_class_cleanup_finalize.htm",
+    "abensaver_map_messages.htm"
+  ]
 },
 "RAP: 핸들러·세이버 메서드 안의 제한": {
+  lvl: "심화", pre: ["Controlled SAP LUW (CL_ABAP_TX)"],
   p: ["원문 표를 요약했어요. 핸들러 열: augment, feature control, precheck, 권한, 잠금, 읽기, CUD, determination on modify, determination on save, validation, function, action. 세이버 열: finalize, check_before_save, cleanup, cleanup_finalize, adjust_numbers, save/save_modified, map_messages."],
   g: [
     ["핸들러 메서드", [
@@ -26586,11 +26758,7 @@ Object.assign(DETAIL, {
       ["EML SET LOCKS", "잠금, CUD, determination on modify·on save, action에서 허용", ""],
       ["enqueue 잠금", "augment 말고 모두 허용", ""],
       ["권한 검사", "determination on save, validation 말고 모두 허용", ""],
-      ["이벤트 일으키기, 키 변환(CONVERT KEY)", "모든 핸들러에서 금지예요.", ""],
-      ["업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋", "모든 핸들러에서 금지예요.", ""],
-      ["IF_ABAP_TX_MODIFY API", "CUD, determination on modify·on save, action만", ""],
-      ["IF_ABAP_TX_FUNCTIONAL, IF_ABAP_TX_READ API", "모두 허용", ""],
-      ["IF_ABAP_TX_SURFACE, IF_ABAP_TX_SAVE API", "모두 금지", ""]
+      ["이벤트 일으키기, 키 변환(CONVERT KEY)", "모든 핸들러에서 금지예요.", ""]
     ], ["문장·동작", "허용 범위", "비고"]],
     ["세이버 메서드", [
       ["EML READ, ABAP SQL SELECT, IF_ABAP_TX_FUNCTIONAL·READ API", "모두 허용", ""],
@@ -26598,46 +26766,67 @@ Object.assign(DETAIL, {
       ["EML MODIFY, IF_ABAP_TX_MODIFY API", "finalize, cleanup_finalize만", ""],
       ["SET LOCKS", "finalize만", ""],
       ["enqueue 잠금", "finalize, check_before_save, adjust_numbers, save만", ""],
-      ["이벤트 일으키기, 업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, IF_ABAP_TX_SAVE API", "adjust_numbers, save/save_modified만", ""],
-      ["키 변환(CONVERT KEY)", "save/save_modified만", ""],
-      ["암묵적 DB 커밋", "finalize, check_before_save, cleanup, cleanup_finalize만", ""],
-      ["권한 검사, COMMIT/ROLLBACK WORK·ENTITIES, 명시적 DB 커밋, IF_ABAP_TX_SURFACE API", "모두 금지", ""]
+      ["이벤트 일으키기, 업데이트·백그라운드 함수 모듈, 표준 연결 DB 변경, PERFORM ON COMMIT/ROLLBACK, IF_ABAP_TX_SAVE API", "adjust_numbers, save/save_modified만", ""]
     ], ["문장·동작", "허용 범위", "비고"]]
   ],
-  n: ["API 분류 IF_ABAP_TX_*와 단계별 제한은 [[Controlled SAP LUW (CL_ABAP_TX)]]와 같은 개념이에요."]
+  n: [
+    "API 분류 IF_ABAP_TX_*와 단계별 제한은 [[Controlled SAP LUW (CL_ABAP_TX)]]와 같은 개념이에요.",
+    "나머지 옵션과 주의는 [[RAP: 핸들러·세이버 메서드 안의 제한, 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP: IN LOCAL MODE": {
-  src: ["abeneml_in_abp.htm"],
-  g: [["규칙", [
-    ["쓸 수 있는 문장", "READ ENTITY/ENTITIES, MODIFY ENTITY/ENTITIES", ""],
-    ["건너뛰는 것", "feature control, 권한 검사", ""],
-    ["쓸 수 있는 곳", "그 BO의 구현 클래스(Behavior Pool)와 거기서 부르는 클래스(기존 코드 등). 정적으로 참조 못 하는 재사용 코드는 ADT 경고가 나지만 구현 클래스를 거쳐 불리면 런타임에 문제없어요", ""],
-    ["short dump", "재사용 코드를 BO 구현 밖(예: 리포트)에서 부르거나 그 사이 다른 BO가 끼어들 때", ""],
-    ["BAdI", "IN LOCAL MODE 금지. Behavior Pool에서만 쓰세요", ""],
-    ["확장", "원래 BO와 확장 BO는 서로 local mode를 쓸 수 없어요", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["제공자 전용 EML은 IN LOCAL MODE, MODIFY AUGMENTING, AUTHORITY-CHECK DISABLE, RAISE ENTITY EVENT예요.", "READ에 REPORTED를 지정하면 지정한 키의 인스턴스와 composition 자식의 state message까지 돌아와 느려져요. 소비자 요청에서는 %state_area에 %STATE 표시가 오고, IN LOCAL MODE로 읽으면 원래 %state_area 값을 볼 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["쓸 수 있는 문장", "READ ENTITY/ENTITIES, MODIFY ENTITY/ENTITIES", ""],
+      ["건너뛰는 것", "feature control, 권한 검사", ""],
+      ["쓸 수 있는 곳", "그 BO의 구현 클래스(Behavior Pool)와 거기서 부르는 클래스(기존 코드 등). 정적으로 참조 못 하는 재사용 코드는 ADT 경고가 나지만 구현 클래스를 거쳐 불리면 런타임에 문제없어요", ""],
+      ["short dump", "재사용 코드를 BO 구현 밖(예: 리포트)에서 부르거나 그 사이 다른 BO가 끼어들 때", ""],
+      ["BAdI", "IN LOCAL MODE 금지. Behavior Pool에서만 쓰세요", ""],
+      ["확장", "원래 BO와 확장 BO는 서로 local mode를 쓸 수 없어요", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "제공자 전용 EML은 IN LOCAL MODE, MODIFY AUGMENTING, AUTHORITY-CHECK DISABLE, RAISE ENTITY EVENT예요.",
+    "READ에 REPORTED를 지정하면 지정한 키의 인스턴스와 composition 자식의 state message까지 돌아와 느려져요. 소비자 요청에서는 %state_area에 %STATE 표시가 오고, IN LOCAL MODE로 읽으면 원래 %state_area 값을 볼 수 있어요."
+  ],
+  src: [
+    "abeneml_in_abp.htm"
+  ]
 },
 "RAP: MODIFY AUGMENTING ENTITY, ENTITIES": {
-  g: [["문법", [
-    ["MODIFY AUGMENTING ENTITY bdef operations", "짧은 형태. bdef는 projection된 루트 BO의 전체 이름(alias 불가)", ""],
-    ["MODIFY AUGMENTING ENTITIES OF bdef ENTITY e1 operations ...", "긴 형태. e1, e2는 루트의 composition tree 엔티티", ""],
-    ["RELATING TO orig BY rela", "원래 요청에 없는 새 인스턴스를 원래 인스턴스와 연결해 응답을 맞춰요", ""],
-    ["operations", "모든 표준 동작과 action", ""]
-  ]]],
-  n: ["FAILED, MAPPED, REPORTED를 쓸 수 없어요.", "원래 요청의 필드를 덮어쓰면 안 돼요. 같은 인스턴스·필드의 %control이 원래 요청과 보강 요청 둘 다에 켜져 있으면 안 돼요.", "BDEF 쪽은 [[RAP BDL: augment (Projection BDEF)]]에서 봐요."]
+  lvl: "심화", pre: ["RAP BDL: augment (Projection BDEF)"],
+  g: [
+    ["문법", [
+      ["MODIFY AUGMENTING ENTITY bdef operations", "짧은 형태. bdef는 projection된 루트 BO의 전체 이름(alias 불가)", ""],
+      ["MODIFY AUGMENTING ENTITIES OF bdef ENTITY e1 operations ...", "긴 형태. e1, e2는 루트의 composition tree 엔티티", ""],
+      ["RELATING TO orig BY rela", "원래 요청에 없는 새 인스턴스를 원래 인스턴스와 연결해 응답을 맞춰요", ""],
+      ["operations", "모든 표준 동작과 action", ""]
+    ]]
+  ],
+  n: [
+    "FAILED, MAPPED, REPORTED를 쓸 수 없어요.",
+    "원래 요청의 필드를 덮어쓰면 안 돼요. 같은 인스턴스·필드의 %control이 원래 요청과 보강 요청 둘 다에 켜져 있으면 안 돼요.",
+    "BDEF 쪽은 [[RAP BDL: augment (Projection BDEF)]]에서 봐요."
+  ]
 },
 "RAP: AUTHORITY-CHECK DISABLE BEGIN CONTEXT": {
-  g: [["규칙", [
-    ["BEGIN CONTEXT bdef~ctx", "BDEF bdef의 컨텍스트 ctx를 켜요", ""],
-    ["켜져 있는 범위", "END까지 또는 문장 블록을 벗어날 때(RETURN, RAISE 등)까지. 그 사이 불린 모든 메서드·함수에 적용", ""],
-    ["중첩", "가능. 켜진 모든 컨텍스트의 권한 객체 합집합이 꺼져요", ""],
-    ["쓸 수 있는 곳", "Behavior Pool. 그 BDEF가 스택에 있어야 하고, 7.57부터는 컨텍스트를 정의한 BDEF의 구현 클래스에서만", ""],
-    ["암묵적 활성화", "BDEF의 for disable ( ... )로 등록하면 해당 핸들러에 이 블록이 자동 생성돼요", ""]
-  ]]],
-  n: ["BDEF 쪽은 [[RAP BDL: define authorization context]]에서 봐요. 일반 권한 검사 문법은 [[AUTHORITY-CHECK]]예요."]
+  lvl: "심화", pre: ["RAP BDL: define authorization context", "AUTHORITY-CHECK"],
+  g: [
+    ["규칙", [
+      ["BEGIN CONTEXT bdef~ctx", "BDEF bdef의 컨텍스트 ctx를 켜요", ""],
+      ["켜져 있는 범위", "END까지 또는 문장 블록을 벗어날 때(RETURN, RAISE 등)까지. 그 사이 불린 모든 메서드·함수에 적용", ""],
+      ["중첩", "가능. 켜진 모든 컨텍스트의 권한 객체 합집합이 꺼져요", ""],
+      ["쓸 수 있는 곳", "Behavior Pool. 그 BDEF가 스택에 있어야 하고, 7.57부터는 컨텍스트를 정의한 BDEF의 구현 클래스에서만", ""],
+      ["암묵적 활성화", "BDEF의 for disable ( ... )로 등록하면 해당 핸들러에 이 블록이 자동 생성돼요", ""]
+    ]]
+  ],
+  n: [
+    "BDEF 쪽은 [[RAP BDL: define authorization context]]에서 봐요. 일반 권한 검사 문법은 [[AUTHORITY-CHECK]]예요."
+  ]
 },
 "RAP: SET ENTITIES ... BLOCKED / UNBLOCKED": {
+  lvl: "심화", pre: [],
   g: [
     ["규칙", [
       ["root_ent", "RAP BO 루트 엔티티 전체 이름. 그 BO의 Behavior Pool에서만. 자식, abstract·interface·projection 루트, 확장은 안 돼요.", ""],
@@ -26651,45 +26840,52 @@ Object.assign(DETAIL, {
       ["4", "상태가 바뀌지 않았어요", ""]
     ], ["값", "의미", "비고"]]
   ],
-  chk: ["create/read by association과 관련된 힌트(원문 끝부분)는 다 확인하지 못했어요."]
+  chk: [
+    "create/read by association과 관련된 힌트(원문 끝부분)는 다 확인하지 못했어요."
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 8: RAP 비즈니스 오브젝트 (6) ABAP EML: READ/MODIFY/COMMIT/ROLLBACK ENTITIES, GET PERMISSIONS, SET LOCKS =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["RAP: ABAP EML 개요","abeneml.htm","rap",0,"ABAP EML(Entity Manipulation Language)은 RAP BO와 BO interface에 접근하는 ABAP 문장 묶음이에요. transactional buffer를 읽고(READ ENTITIES) 바꾸고(MODIFY ENTITIES) 저장을 시작해요(COMMIT ENTITIES). 피연산자는 BDEF derived type으로 맞춤 제작된 인터널 테이블이에요.","\" 1) 읽기\nREAD ENTITIES OF zi_travel\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = lv_id ) )\n  RESULT DATA(lt_travel) FAILED DATA(ls_rf).\n\n\" 2) 바꾸기(버퍼)\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel EXECUTE acceptTravel FROM VALUE #( ( TravelId = lv_id ) )\n  FAILED DATA(ls_mf) REPORTED DATA(ls_mr).\n\n\" 3) 저장\nCOMMIT ENTITIES.\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
-["RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)","abapeml_response.htm","rap",0,"EML 문장들이 함께 쓰는 피연산자예요. 입력 인스턴스 테이블(fields_tab), 결과 테이블(RESULT), 응답 파라미터(FAILED, MAPPED, REPORTED), 권한 검사를 건너뛰는 PRIVILEGED가 있어요.","MODIFY ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel\n  CREATE FIELDS ( CustomerId BeginDate EndDate )\n  WITH VALUE #( ( %cid = 'T1' CustomerId = '000042'\n                  BeginDate = '20270101' EndDate = '20270110' ) )\n  MAPPED   DATA(ls_mapped)     \" %cid → 새 키\n  FAILED   DATA(ls_failed)     \" 실패한 인스턴스 (%fail-cause)\n  REPORTED DATA(ls_reported).  \" 메시지 (%msg)\n\nLOOP AT ls_reported-travel INTO DATA(ls_rep).\n  DATA(lv_text) = ls_rep-%msg->if_message~get_text( ).\nENDLOOP.",""],
-["RAP: MODIFY ENTITIES","abapmodify_entity_entities.htm","rap",0,"RAP BO 인스턴스를 바꾸는 EML 문장이에요. CREATE, CREATE BY \\_assoc, UPDATE, DELETE, EXECUTE(액션)를 transactional buffer에 실행해요. 짧은 형태(MODIFY ENTITY), 긴 형태(MODIFY ENTITIES OF), 동적 형태(OPERATIONS)가 있어요. DB에 남기려면 COMMIT ENTITIES가 필요해요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId BeginDate ) WITH VALUE #(\n      ( %cid = 'T1' CustomerId = '000042' BeginDate = '20270101' ) )\n    CREATE BY \\_Booking FIELDS ( CarrierId ConnectionId FlightDate ) WITH VALUE #(\n      ( %cid_ref = 'T1'\n        %target  = VALUE #( ( %cid = 'B1' CarrierId = 'LH'\n                              ConnectionId = '0400' FlightDate = '20270101' ) ) ) )\n  ENTITY Travel\n    UPDATE FIELDS ( Description ) WITH VALUE #( ( TravelId = lv_old Description = 'Changed' ) )\n    DELETE FROM VALUE #( ( TravelId = lv_del ) )\n  MAPPED DATA(ls_mapped) FAILED DATA(ls_failed) REPORTED DATA(ls_reported).\n\nCOMMIT ENTITIES.",""],
-["RAP: READ ENTITIES","abapread_entity_entities.htm","rap",0,"RAP BO 인스턴스를 읽는 EML 문장이에요. 직접 읽기, read by association(BY \\_assoc), 함수 실행(EXECUTE)이 있고 결과는 늘 RESULT로 받아요. DB 값에 아직 저장되지 않은 지금 트랜잭션의 변경까지 더한 현재 상태를 돌려줘요.","READ ENTITIES OF zi_travel\n  ENTITY Travel\n    FIELDS ( CustomerId Status ) WITH VALUE #( ( TravelId = lv_id ) )\n    RESULT DATA(lt_travel)\n  ENTITY Travel\n    BY \\_Booking ALL FIELDS WITH VALUE #( ( TravelId = lv_id ) )\n    RESULT DATA(lt_booking) LINK DATA(lt_link)\n  ENTITY Travel\n    EXECUTE getTotalPrice FROM VALUE #( ( TravelId = lv_id ) )\n    RESULT DATA(lt_price)\n  FAILED DATA(ls_failed).",""],
-["RAP: COMMIT ENTITIES","abapcommit_entities.htm","rap",0,"RAP 저장 순서를 시작하고 RAP 트랜잭션을 끝내요. 버퍼의 모든 인스턴스를 저장하거나(전부 유효할 때) 하나도 저장하지 않아요. MODIFY가 있었다면 저장 순서 뒤 암묵적 COMMIT WORK가 실행돼요. sy-subrc로 결과를 알려 줘요.","\" 짧은 형태\nCOMMIT ENTITIES.\n\n\" 긴 형태: BO별 LATE 응답\nCOMMIT ENTITIES\n  RESPONSE OF zi_travel\n    FAILED   DATA(ls_failed_late)\n    REPORTED DATA(ls_reported_late).\nCASE sy-subrc.\n  WHEN 4. \" early save 실패: 버퍼는 남아요 → 고치거나 ROLLBACK ENTITIES\n  WHEN 8. \" late save 실패: 버퍼 비움 + ROLLBACK WORK → ROLLBACK ENTITIES 필요\nENDCASE.\n\n\" 시뮬레이션: early save만, COMMIT WORK 없음\nCOMMIT ENTITIES IN SIMULATION MODE.",""],
-["RAP: CONVERT KEY","abapconvert_key.htm","rap",0,"late numbering에서 임시 키(%pid 또는 %pre)로부터 최종 키를 얻어요. COMMIT ENTITIES BEGIN과 COMMIT ENTITIES END 사이에서만 쓸 수 있고, 테이블이 아니라 값 하나씩 바꿔요.","MODIFY ENTITIES OF zi_flight_ln\n  ENTITY Flight CREATE FIELDS ( CarrierId ) WITH VALUE #( ( %cid = 'F1' CarrierId = 'LH' ) )\n  MAPPED DATA(ls_mapped).\n\nCOMMIT ENTITIES BEGIN.\n  LOOP AT ls_mapped-flight INTO DATA(ls_map).\n    CONVERT KEY OF zi_flight_ln\n      FROM ls_map-%pid\n      TO DATA(ls_final_key).\n  ENDLOOP.\nCOMMIT ENTITIES END.",""],
-["RAP: ROLLBACK ENTITIES","abaprollback_entities.htm","rap",0,"지금 RAP 트랜잭션의 모든 변경(버퍼의 데이터 변경과 enqueue 잠금)을 되돌려요. 세이버 메서드 cleanup이 불려 버퍼가 비워지고, MODIFY가 있었다면 암묵적 ROLLBACK WORK도 실행돼요. 출력 파라미터는 없어요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status ) WITH VALUE #( ( TravelId = lv_id Status = 'X' ) )\n  FAILED DATA(ls_failed).\nIF ls_failed IS NOT INITIAL.\n  ROLLBACK ENTITIES.   \" 버퍼 비우기\n  RETURN.\nENDIF.\nCOMMIT ENTITIES.",""],
-["RAP: GET PERMISSIONS","abapget_permissions.htm","rap",0,"RAP BO의 권한(global·instance authorization)과 feature control(global·instance·static)을 미리 물어봐요. 해당 권한·기능 핸들러가 불리고, 결과에는 동작·필드·액션별로 허용 여부가 돌아와요.","DATA ls_request TYPE STRUCTURE FOR PERMISSIONS REQUEST zi_travel.\nls_request-%update = if_abap_behv=>mk-on.\nls_request-%action-acceptTravel = if_abap_behv=>mk-on.\nls_request-%field-Description = if_abap_behv=>mk-on.\n\nGET PERMISSIONS ONLY INSTANCE ENTITY zi_travel\n  FROM VALUE #( ( TravelId = lv_id ) )\n  REQUEST ls_request\n  RESULT DATA(ls_result)\n  FAILED DATA(ls_failed).\n\" ls_result-instances: 인스턴스별, ls_result-global: 전체",""],
-["RAP: SET LOCKS","abapset_locks.htm","rap",0,"RAP BO 인스턴스에 enqueue 잠금을 명시적으로 걸어요. 보통은 modify 때 프레임워크가 암묵적으로 잠그지만 미리 배타 잠금이 필요할 때 써요. 잠금은 RAP 트랜잭션 끝까지 유지되고, 이미 잠겨 있으면 FAILED에 cause locked가 와요.","SET LOCKS ENTITY zi_travel\n  FROM VALUE #( ( TravelId = lv_id ) )\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\nIF ls_failed-travel IS NOT INITIAL.\n  \" 다른 사용자가 잠금 중\nENDIF.",""],
+["RAP: ABAP EML 개요","abeneml.htm","rap",0,"ABAP EML(Entity Manipulation Language)은 RAP BO와 BO interface에 접근하는 ABAP 문장 묶음이에요. transactional buffer를 읽고(READ ENTITIES) 바꾸고(MODIFY ENTITIES) 저장을 시작해요(COMMIT ENTITIES). 피연산자는 BDEF derived type으로 맞춤 제작된 인터널 테이블이에요.","\" 1) 읽기\nREAD ENTITIES OF zi_travel\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = gv_id ) )\n  RESULT DATA(gt_travel) FAILED DATA(gs_rf).\n\n\" 2) 바꾸기(버퍼)\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel EXECUTE acceptTravel FROM VALUE #( ( TravelId = gv_id ) )\n  FAILED DATA(gs_mf) REPORTED DATA(gs_mr).\n\n\" 3) 저장\nCOMMIT ENTITIES.\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
+["RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)","abapeml_response.htm","rap",0,"EML 문장들이 함께 쓰는 피연산자예요. 입력 인스턴스 테이블(fields_tab), 결과 테이블(RESULT), 응답 파라미터(FAILED, MAPPED, REPORTED), 권한 검사를 건너뛰는 PRIVILEGED가 있어요.","MODIFY ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel\n  CREATE FIELDS ( CustomerId BeginDate EndDate )\n  WITH VALUE #( ( %cid = 'T1' CustomerId = '000042'\n                  BeginDate = '20270101' EndDate = '20270110' ) )\n  MAPPED   DATA(gs_mapped)     \" %cid → 새 키\n  FAILED   DATA(gs_failed)     \" 실패한 인스턴스 (%fail-cause)\n  REPORTED DATA(gs_reported).  \" 메시지 (%msg)\n\nLOOP AT gs_reported-travel INTO DATA(gs_rep).\n  DATA(gv_text) = gs_rep-%msg->if_message~get_text( ).\nENDLOOP.",""],
+["RAP: MODIFY ENTITIES","abapmodify_entity_entities.htm","rap",0,"RAP BO 인스턴스를 바꾸는 EML 문장이에요. CREATE, CREATE BY \\_assoc, UPDATE, DELETE, EXECUTE(액션)를 transactional buffer에 실행해요. 짧은 형태(MODIFY ENTITY), 긴 형태(MODIFY ENTITIES OF), 동적 형태(OPERATIONS)가 있어요. DB에 남기려면 COMMIT ENTITIES가 필요해요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId BeginDate ) WITH VALUE #(\n      ( %cid = 'T1' CustomerId = '000042' BeginDate = '20270101' ) )\n    CREATE BY \\_Booking FIELDS ( CarrierId ConnectionId FlightDate ) WITH VALUE #(\n      ( %cid_ref = 'T1'\n        %target  = VALUE #( ( %cid = 'B1' CarrierId = 'LH'\n                              ConnectionId = '0400' FlightDate = '20270101' ) ) ) )\n  ENTITY Travel\n    UPDATE FIELDS ( Description ) WITH VALUE #( ( TravelId = gv_old Description = 'Changed' ) )\n    DELETE FROM VALUE #( ( TravelId = gv_del ) )\n  MAPPED DATA(gs_mapped) FAILED DATA(gs_failed) REPORTED DATA(gs_reported).\n\nCOMMIT ENTITIES.",""],
+["RAP: READ ENTITIES","abapread_entity_entities.htm","rap",0,"RAP BO 인스턴스를 읽는 EML 문장이에요. 직접 읽기, read by association(BY \\_assoc), 함수 실행(EXECUTE)이 있고 결과는 늘 RESULT로 받아요. DB 값에 아직 저장되지 않은 지금 트랜잭션의 변경까지 더한 현재 상태를 돌려줘요.","READ ENTITIES OF zi_travel\n  ENTITY Travel\n    FIELDS ( CustomerId Status ) WITH VALUE #( ( TravelId = gv_id ) )\n    RESULT DATA(gt_travel)\n  ENTITY Travel\n    BY \\_Booking ALL FIELDS WITH VALUE #( ( TravelId = gv_id ) )\n    RESULT DATA(gt_booking) LINK DATA(gt_link)\n  ENTITY Travel\n    EXECUTE getTotalPrice FROM VALUE #( ( TravelId = gv_id ) )\n    RESULT DATA(gt_price)\n  FAILED DATA(gs_failed).",""],
+["RAP: COMMIT ENTITIES","abapcommit_entities.htm","rap",0,"RAP 저장 순서를 시작하고 RAP 트랜잭션을 끝내요. 버퍼의 모든 인스턴스를 저장하거나(전부 유효할 때) 하나도 저장하지 않아요. MODIFY가 있었다면 저장 순서 뒤 암묵적 COMMIT WORK가 실행돼요. sy-subrc로 결과를 알려 줘요.","\" 짧은 형태\nCOMMIT ENTITIES.\n\n\" 긴 형태: BO별 LATE 응답\nCOMMIT ENTITIES\n  RESPONSE OF zi_travel\n    FAILED   DATA(gs_failed_late)\n    REPORTED DATA(gs_reported_late).\nCASE sy-subrc.\n  WHEN 4. \" early save 실패: 버퍼는 남아요 → 고치거나 ROLLBACK ENTITIES\n  WHEN 8. \" late save 실패: 버퍼 비움 + ROLLBACK WORK → ROLLBACK ENTITIES 필요\nENDCASE.\n\n\" 시뮬레이션: early save만, COMMIT WORK 없음\nCOMMIT ENTITIES IN SIMULATION MODE.",""],
+["RAP: CONVERT KEY","abapconvert_key.htm","rap",0,"late numbering에서 임시 키(%pid 또는 %pre)로부터 최종 키를 얻어요. COMMIT ENTITIES BEGIN과 COMMIT ENTITIES END 사이에서만 쓸 수 있고, 테이블이 아니라 값 하나씩 바꿔요.","MODIFY ENTITIES OF zi_flight_ln\n  ENTITY Flight CREATE FIELDS ( CarrierId ) WITH VALUE #( ( %cid = 'F1' CarrierId = 'LH' ) )\n  MAPPED DATA(gs_mapped).\n\nCOMMIT ENTITIES BEGIN.\n  LOOP AT gs_mapped-flight INTO DATA(gs_map).\n    CONVERT KEY OF zi_flight_ln\n      FROM gs_map-%pid\n      TO DATA(gs_final_key).\n  ENDLOOP.\nCOMMIT ENTITIES END.",""],
+["RAP: ROLLBACK ENTITIES","abaprollback_entities.htm","rap",0,"지금 RAP 트랜잭션의 모든 변경(버퍼의 데이터 변경과 enqueue 잠금)을 되돌려요. 세이버 메서드 cleanup이 불려 버퍼가 비워지고, MODIFY가 있었다면 암묵적 ROLLBACK WORK도 실행돼요. 출력 파라미터는 없어요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status ) WITH VALUE #( ( TravelId = gv_id Status = 'X' ) )\n  FAILED DATA(gs_failed).\nIF gs_failed IS NOT INITIAL.\n  ROLLBACK ENTITIES.   \" 버퍼 비우기\n  RETURN.\nENDIF.\nCOMMIT ENTITIES.",""],
+["RAP: GET PERMISSIONS","abapget_permissions.htm","rap",0,"RAP BO의 권한(global·instance authorization)과 feature control(global·instance·static)을 미리 물어봐요. 해당 권한·기능 핸들러가 불리고, 결과에는 동작·필드·액션별로 허용 여부가 돌아와요.","DATA gs_request TYPE STRUCTURE FOR PERMISSIONS REQUEST zi_travel.\ngs_request-%update = if_abap_behv=>mk-on.\ngs_request-%action-acceptTravel = if_abap_behv=>mk-on.\ngs_request-%field-Description = if_abap_behv=>mk-on.\n\nGET PERMISSIONS ONLY INSTANCE ENTITY zi_travel\n  FROM VALUE #( ( TravelId = gv_id ) )\n  REQUEST gs_request\n  RESULT DATA(gs_result)\n  FAILED DATA(gs_failed).\n\" gs_result-instances: 인스턴스별, gs_result-global: 전체",""],
+["RAP: SET LOCKS","abapset_locks.htm","rap",0,"RAP BO 인스턴스에 enqueue 잠금을 명시적으로 걸어요. 보통은 modify 때 프레임워크가 암묵적으로 잠그지만 미리 배타 잠금이 필요할 때 써요. 잠금은 RAP 트랜잭션 끝까지 유지되고, 이미 잠겨 있으면 FAILED에 cause locked가 와요.","SET LOCKS ENTITY zi_travel\n  FROM VALUE #( ( TravelId = gv_id ) )\n  FAILED DATA(gs_failed)\n  REPORTED DATA(gs_reported).\nIF gs_failed-travel IS NOT INITIAL.\n  \" 다른 사용자가 잠금 중\nENDIF.",""],
 ["RAP: CREATE OBJECT ... FOR TESTING","abapcreate_object_for_testing.htm","rap",0,"ABAP Behavior Pool의 단위 테스트에서 핸들러 클래스 인스턴스를 만들어요. 핸들러 클래스는 원래 RAP 런타임만 인스턴스화할 수 있는데, FOR TESTING을 붙이면 테스트 클래스에서 만들 수 있어요.","CLASS ltc_travel DEFINITION FINAL FOR TESTING\n  DURATION SHORT RISK LEVEL HARMLESS.\n  PRIVATE SECTION.\n    CLASS-DATA go_cut TYPE REF TO lhc_travel.\n    CLASS-METHODS class_setup.\n    METHODS validate_dates FOR TESTING.\nENDCLASS.\nCLASS ltc_travel IMPLEMENTATION.\n  METHOD class_setup.\n    CREATE OBJECT go_cut FOR TESTING.\n  ENDMETHOD.\n  METHOD validate_dates.\n    \" 목 데이터로 go_cut->validateDates( ... ) 호출\n  ENDMETHOD.\nENDCLASS.",""]
 );
 
 Object.assign(DETAIL, {
 "RAP: ABAP EML 개요": {
-  src: ["abenabap_consume_rap_bos.htm", "abapcommon_eml_elements.htm"],
-  p: [
-    "EML은 모든 ABAP 프로그램에서 RAP BO를 소비할 때 쓰고, Behavior Pool 안에서 자기 BO를 구현할 때도 써요(제공자 전용 변형도 있어요: [[RAP: IN LOCAL MODE]], [[RAP: MODIFY AUGMENTING ENTITY, ENTITIES]]).",
-    "EML 문장을 실행하면 RAP 런타임 프레임워크가 BO 구현을 불러요. unmanaged BO나 managed BO의 unmanaged 부분은 Behavior Pool이, 나머지는 RAP provider 프레임워크가 구현이에요.",
-    "피연산자는 RAP BO와 데이터·결과·메시지를 주고받는 '메신저 테이블'이에요. 줄 타입이 BDEF에서 파생된 맞춤 타입이에요([[RAP: BDEF Derived Type 개요]])."
+  lvl: "심화", pre: ["RAP: IN LOCAL MODE", "RAP: MODIFY AUGMENTING ENTITY, ENTITIES"],
+  p: ["EML은 모든 ABAP 프로그램에서 RAP BO를 소비할 때 쓰고, Behavior Pool 안에서 자기 BO를 구현할 때도 써요(제공자 전용 변형도 있어요: [[RAP: IN LOCAL MODE]], [[RAP: MODIFY AUGMENTING ENTITY, ENTITIES]]).", "EML 문장을 실행하면 RAP 런타임 프레임워크가 BO 구현을 불러요. unmanaged BO나 managed BO의 unmanaged 부분은 Behavior Pool이, 나머지는 RAP provider 프레임워크가 구현이에요.", "피연산자는 RAP BO와 데이터·결과·메시지를 주고받는 '메신저 테이블'이에요. 줄 타입이 BDEF에서 파생된 맞춤 타입이에요([[RAP: BDEF Derived Type 개요]])."],
+  g: [
+    ["EML 문장", [
+      ["READ ENTITY / READ ENTITIES", "읽기, read by association, 함수", "핸들러 FOR READ"],
+      ["MODIFY ENTITY / MODIFY ENTITIES", "create, create by association, update, delete, action", "핸들러 FOR MODIFY"],
+      ["COMMIT ENTITIES", "저장 순서 시작", "세이버 메서드"],
+      ["ROLLBACK ENTITIES", "변경 되돌리기", "cleanup"],
+      ["GET PERMISSIONS", "권한·feature control 조회", "권한·기능 핸들러"],
+      ["SET LOCKS", "명시적 잠금", "FOR LOCK"]
+    ], ["문장", "하는 일", "불리는 구현"]]
   ],
-  g: [["EML 문장", [
-    ["READ ENTITY / READ ENTITIES", "읽기, read by association, 함수", "핸들러 FOR READ"],
-    ["MODIFY ENTITY / MODIFY ENTITIES", "create, create by association, update, delete, action", "핸들러 FOR MODIFY"],
-    ["COMMIT ENTITIES", "저장 순서 시작", "세이버 메서드"],
-    ["ROLLBACK ENTITIES", "변경 되돌리기", "cleanup"],
-    ["GET PERMISSIONS", "권한·feature control 조회", "권한·기능 핸들러"],
-    ["SET LOCKS", "명시적 잠금", "FOR LOCK"]
-  ], ["문장", "하는 일", "불리는 구현"]]],
-  n: ["EML 문장을 반복문 안에서 쓰지 말아요. DB 단건 접근이 많아져 느려져요. 필요한 데이터를 한 번에 읽고 한 번에 바꿔요.", "형태는 대부분 짧은 형태(ENTITY 하나), 긴 형태(ENTITIES OF 루트 + ENTITY 여러 개), 동적 형태(OPERATIONS 테이블) 세 가지예요."]
+  n: [
+    "EML 문장을 반복문 안에서 쓰지 말아요. DB 단건 접근이 많아져 느려져요. 필요한 데이터를 한 번에 읽고 한 번에 바꿔요.",
+    "형태는 대부분 짧은 형태(ENTITY 하나), 긴 형태(ENTITIES OF 루트 + ENTITY 여러 개), 동적 형태(OPERATIONS 테이블) 세 가지예요."
+  ],
+  src: [
+    "abenabap_consume_rap_bos.htm",
+    "abapcommon_eml_elements.htm"
+  ]
 },
 "RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)": {
-  src: ["abapeml_fields_tab.htm", "abapeml_privileged.htm", "abapeml_responses.htm", "abapeml_responses_dyn.htm", "abapeml_result.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["응답 파라미터", [
       ["FAILED failed_resp", "처리되지 못한 동작(인스턴스, %fail-cause). MODIFY, READ, COMMIT, GET PERMISSIONS, SET LOCKS", ""],
@@ -26697,7 +26893,7 @@ Object.assign(DETAIL, {
       ["REPORTED reported_resp", "메시지(%msg: REF TO if_abap_behv_message). MODIFY, READ, COMMIT, GET PERMISSIONS, SET LOCKS", ""],
       ["타입(짧은·긴 형태)", "TYPE RESPONSE FOR FAILED|MAPPED|REPORTED [EARLY|LATE]. 엔티티마다 인터널 테이블 성분이 있는 deep 구조. EARLY가 기본, LATE는 late numbering이나 COMMIT ENTITIES RESPONSE OF에서", "DATA ls TYPE RESPONSE FOR FAILED zi_travel."],
       ["타입(동적 형태)", "ABP_BEHV_RESPONSE_TAB(줄: root_name, entity_name, entries REF TO DATA)", ""],
-      ["인라인 선언", "DATA( ), FINAL( ) 가능해요.", "FAILED FINAL(ls_failed)"]
+      ["인라인 선언", "DATA( ), FINAL( ) 가능해요.", "FAILED FINAL(gs_failed)"]
     ], ["파라미터", "내용", "예"]],
     ["응답 테이블 성분", [
       ["FAILED", "%cid(LATE 제외), %key, %pky, %tky, %fail, %op, %create, %update, %delete, %action, %assoc (+ %pid, %is_draft)", ""],
@@ -26709,19 +26905,24 @@ Object.assign(DETAIL, {
       ["READ (함수 제외)", "TYPE TABLE FOR READ RESULT bdef[\\_assoc]. %data, %key, %pky, %tky", ""],
       ["READ ... EXECUTE 함수", "TYPE TABLE FOR FUNCTION RESULT bdef~function. %key, %param, %pky, %tky", ""],
       ["MODIFY ... EXECUTE 액션", "TYPE TABLE FOR ACTION RESULT bdef~action. %cid_ref, %key, %param, %pky, %tky. 액션에서는 선택, 나머지는 필수예요.", ""]
-    ], ["맥락", "타입과 성분", "비고"]],
-    ["PRIVILEGED", [
-      ["MODIFY ENTITY PRIVILEGED bdef / READ ENTITY PRIVILEGED bdef", "짧은 형태", ""],
-      ["MODIFY|READ ENTITIES OF bdef PRIVILEGED ENTITY ...", "긴 형태", ""],
-      ["MODIFY|READ ENTITIES PRIVILEGED OPERATIONS ...", "동적 형태", ""],
-      ["GET PERMISSIONS PRIVILEGED ...", "세 형태 모두", ""],
-      ["전제", "BDEF에 with privileged mode ...", ""]
-    ], ["문법", "설명", "비고"]]
+    ], ["맥락", "타입과 성분", "비고"]]
   ],
-  n: ["fields_tab은 BDEF derived type(TYPE TABLE FOR ...)의 인터널 테이블이고, 보통 VALUE #( ) 같은 생성 식으로 피연산자 위치에서 바로 만들어요.", "IN LOCAL MODE 없이 FAILED 없는 MODIFY는 경고예요(##EML_FAILED_MISSING_OK로 숨김). FAILED를 받아 오류 처리를 하세요.", "MODIFY AUGMENTING에는 응답 파라미터를 쓸 수 없어요.", "핸들러가 privileged 모드로 도는지는 cl_abap_behv_aux=>get_current_context( IMPORTING privileged = DATA(lv_priv) )로 알 수 있어요([[RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR]])."]
+  n: [
+    "fields_tab은 BDEF derived type(TYPE TABLE FOR ...)의 인터널 테이블이고, 보통 VALUE #( ) 같은 생성 식으로 피연산자 위치에서 바로 만들어요.",
+    "IN LOCAL MODE 없이 FAILED 없는 MODIFY는 경고예요(##EML_FAILED_MISSING_OK로 숨김). FAILED를 받아 오류 처리를 하세요.",
+    "MODIFY AUGMENTING에는 응답 파라미터를 쓸 수 없어요.",
+    "나머지 옵션과 주의는 [[RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapeml_fields_tab.htm",
+    "abapeml_privileged.htm",
+    "abapeml_responses.htm",
+    "abapeml_responses_dyn.htm",
+    "abapeml_result.htm"
+  ]
 },
 "RAP: MODIFY ENTITIES": {
-  src: ["abapmodify_entity_short.htm", "abapmodify_entities_long.htm", "abapmodify_entities_operations_dyn.htm", "abapmodify_entity_entities_op.htm", "abapmodify_entity_entities_fields.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["형태", [
       ["MODIFY ENTITY [IN LOCAL MODE|PRIVILEGED] entity operations [응답]", "짧은 형태. 엔티티 하나. 구현 클래스 밖에서는 루트 엔티티만(전체 이름, alias 불가). root\\\\node로 다른 노드 지정 가능", ""],
@@ -26742,10 +26943,22 @@ Object.assign(DETAIL, {
       ["AUTO FILL CID", "CREATE, CREATE BY(그리고 factory·static 액션). 비어 있는 %cid를 %abap_eml_cid__1 ...로 자동. %cid_ref로 참조할 것은 직접 지정. 쓰지 않을 때 이 접두사 값을 쓰면 런타임 오류 BEHAVIOR_RESERVED_PREFIX", "CREATE AUTO FILL CID FIELDS ( ... ) WITH ..."]
     ], ["문법", "규칙", "예"]]
   ],
-  n: ["MODIFY는 핸들러 FOR MODIFY를 불러요. 표준 동작은 결과를 돌려주지 않으니 바뀐 값은 READ로 다시 읽어요.", "제공자는 세이버 메서드 check_before_save, adjust_numbers, save, save_modified, cleanup과 읽기 전용 핸들러에서 MODIFY를 쓰면 안 돼요(상호작용 단계와 finalize에서만).", "%cid·%cid_ref로 서로 의존하는 요청은 순서가 중요해요. 독립 요청 사이에는 정해진 처리 순서가 없으니 순서가 필요하면 문장을 나눠요. 성능에는 묶어서 보내는 편이 좋아요.", "association을 통한 update·delete는 안 돼요. draft에서는 %is_draft = if_abap_behv=>mk-on이면 draft 인스턴스가 만들어져요.", "%cid_ref로 인스턴스를 확실히 가리키면 키를 생략할 수 있어요. create에는 관심이 없어도 %cid를 지정하는 것이 좋아요(early·late numbering에서는 사실상 필수).", "권한, feature control, 잠금, ETag, precheck 때문에 변경이 거부될 수 있어요."]
+  n: [
+    "MODIFY는 핸들러 FOR MODIFY를 불러요. 표준 동작은 결과를 돌려주지 않으니 바뀐 값은 READ로 다시 읽어요.",
+    "제공자는 세이버 메서드 check_before_save, adjust_numbers, save, save_modified, cleanup과 읽기 전용 핸들러에서 MODIFY를 쓰면 안 돼요(상호작용 단계와 finalize에서만).",
+    "%cid·%cid_ref로 서로 의존하는 요청은 순서가 중요해요. 독립 요청 사이에는 정해진 처리 순서가 없으니 순서가 필요하면 문장을 나눠요. 성능에는 묶어서 보내는 편이 좋아요.",
+    "나머지 옵션과 주의는 [[RAP: MODIFY ENTITIES, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapmodify_entity_short.htm",
+    "abapmodify_entities_long.htm",
+    "abapmodify_entities_operations_dyn.htm",
+    "abapmodify_entity_entities_op.htm",
+    "abapmodify_entity_entities_fields.htm"
+  ]
 },
 "RAP: READ ENTITIES": {
-  src: ["abapread_entity_short.htm", "abapread_entities_long.htm", "abapread_entities_operations.htm", "abapread_entity_entities_op.htm", "abapread_entity_entities_fields.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["형태", [
       ["READ ENTITY [IN LOCAL MODE|PRIVILEGED] entity operations [응답]", "짧은 형태. 자식도 직접 지정 가능(전체 이름, alias 불가). 읽기·association 읽기·함수 실행을 종류마다 하나씩", ""],
@@ -26763,10 +26976,23 @@ Object.assign(DETAIL, {
       ["ALL FIELDS WITH fields_tab", "모든 필드", ""]
     ], ["문법", "설명", "비고"]]
   ],
-  n: ["fields_tab에는 모든 키 필드를 넣어야 해요(아니면 실패). association 읽기는 대상의 모든 키 필드를 기본으로 돌려줘요.", "READ는 핸들러 FOR READ를 부르고 abstract BDEF 말고 define behavior for가 있는 엔티티에서 늘 가능해요.", "FULL 파라미터(대상 전체 필요 여부)는 동적 형태에서만 명시할 수 있어요. 짧은·긴 형태에서는 LINK·RESULT 요청으로 정해져요.", "REPORTED를 지정하면 state message까지 모아 느려지니 보통은 생략해요."]
+  n: [
+    "fields_tab에는 모든 키 필드를 넣어야 해요(아니면 실패). association 읽기는 대상의 모든 키 필드를 기본으로 돌려줘요.",
+    "READ는 핸들러 FOR READ를 부르고 abstract BDEF 말고 define behavior for가 있는 엔티티에서 늘 가능해요.",
+    "FULL 파라미터(대상 전체 필요 여부)는 동적 형태에서만 명시할 수 있어요. 짧은·긴 형태에서는 LINK·RESULT 요청으로 정해져요.",
+    "REPORTED를 지정하면 state message까지 모아 느려지니 보통은 생략해요."
+  ],
+  src: [
+    "abapread_entity_short.htm",
+    "abapread_entities_long.htm",
+    "abapread_entities_operations.htm",
+    "abapread_entity_entities_op.htm",
+    "abapread_entity_entities_fields.htm"
+  ]
 },
 "RAP: COMMIT ENTITIES": {
-  src: ["abapemlcommit_entities_short.htm", "abapemlcommit_entities_long.htm", "abapemlcommit_entities_dyn.htm", "abapemlcommit_entities_late.htm", "abapcommit_entities_simulation.htm"],
+  lvl: "심화", pre: ["COMMIT WORK", "SAP LUW"],
+  p: ["IN SIMULATION MODE 쓰임새: RAP가 아닌 애플리케이션이 SAP LUW를 COMMIT WORK로 끝내는 주인인데 그 안에 RAP BO가 끼어 있을 때, 먼저 RAP 쪽 저장이 문제없는지 시뮬레이션(sy-subrc = 0 확인)하고 나서 COMMIT WORK로 전체를 저장해요. 문제가 있으면 COMMIT WORK를 하지 않아요."],
   g: [
     ["형태", [
       ["COMMIT ENTITIES [IN SIMULATION MODE] [RESPONSES 응답]", "짧은 형태. 응답은 ABP_BEHV_RESPONSE_TAB", "COMMIT ENTITIES."],
@@ -26781,33 +27007,53 @@ Object.assign(DETAIL, {
       ["8", "late save(save, save_modified)에서 문제. 버퍼를 비우고 내부 ROLLBACK WORK. 계속하려면 ROLLBACK ENTITIES 필요(아니면 다음 modify에서 런타임 오류)", ""]
     ], ["값", "의미", "비고"]]
   ],
-  p: [
-    "IN SIMULATION MODE 쓰임새: RAP가 아닌 애플리케이션이 SAP LUW를 COMMIT WORK로 끝내는 주인인데 그 안에 RAP BO가 끼어 있을 때, 먼저 RAP 쪽 저장이 문제없는지 시뮬레이션(sy-subrc = 0 확인)하고 나서 COMMIT WORK로 전체를 저장해요. 문제가 있으면 COMMIT WORK를 하지 않아요."
+  n: [
+    "COMMIT ENTITIES는 소비자용이에요. Behavior Pool(제공자) 안에서는 쓸 수 없어요. OData 같은 기본 시나리오에서는 RAP transactional engine이 자동으로 해요.",
+    "COMMIT WORK도 저장 순서를 시작하지만 응답·키 변환 같은 기능 때문에 RAP에서는 COMMIT ENTITIES가 좋아요([[COMMIT WORK]]).",
+    "RAP가 트랜잭션 주인이면 COMMIT ENTITIES는 로컬 업데이트(실패하면 COMMIT WORK AND WAIT)를 강제해요. 비동기 업데이트는 없어요. RAP가 주인이 아닐 때(예: 단위 테스트)는 소비자가 고를 수 있어요([[SAP LUW]]).",
+    "읽기만 하고 COMMIT ENTITIES를 하면 세이버 메서드 cleanup만 불려요. sy-subrc를 확인하지 않으면 경고가 나요."
   ],
-  n: ["COMMIT ENTITIES는 소비자용이에요. Behavior Pool(제공자) 안에서는 쓸 수 없어요. OData 같은 기본 시나리오에서는 RAP transactional engine이 자동으로 해요.", "COMMIT WORK도 저장 순서를 시작하지만 응답·키 변환 같은 기능 때문에 RAP에서는 COMMIT ENTITIES가 좋아요([[COMMIT WORK]]).", "RAP가 트랜잭션 주인이면 COMMIT ENTITIES는 로컬 업데이트(실패하면 COMMIT WORK AND WAIT)를 강제해요. 비동기 업데이트는 없어요. RAP가 주인이 아닐 때(예: 단위 테스트)는 소비자가 고를 수 있어요([[SAP LUW]]).", "읽기만 하고 COMMIT ENTITIES를 하면 세이버 메서드 cleanup만 불려요. sy-subrc를 확인하지 않으면 경고가 나요."]
+  src: [
+    "abapemlcommit_entities_short.htm",
+    "abapemlcommit_entities_long.htm",
+    "abapemlcommit_entities_dyn.htm",
+    "abapemlcommit_entities_late.htm",
+    "abapcommit_entities_simulation.htm"
+  ]
 },
 "RAP: CONVERT KEY": {
-  g: [["문법 요소", [
-    ["CONVERT KEY OF bdef", "키를 바꿀 엔티티. 대량 데이터(테이블)가 아니라 값 하나씩", ""],
-    ["FROM pre_key", "임시 키. %pid와 호환", ""],
-    ["FROM TEMPORARY pre_key", "상호작용 단계에서 %pid 대신 %pre에 임시 키를 둔 경우. %pre와 호환", ""],
-    ["TO final_key", "최종 키. PK 타입과 호환. 인라인 선언 가능해요.", "TO DATA(ls_key)"]
-  ]]],
-  n: ["COMMIT ENTITIES BEGIN ... END 사이에서만 쓸 수 있어요([[RAP: COMMIT ENTITIES]]). 임시 키와 최종 키의 관계는 [[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]에서 봐요.", "핸들러에서는 쓸 수 없고 세이버 메서드 중에는 save/save_modified에서만 키 변환이 허용돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."]
+  lvl: "심화", pre: ["RAP: COMMIT ENTITIES", "RAP: 핸들러·세이버 메서드 안의 제한"],
+  g: [
+    ["문법 요소", [
+      ["CONVERT KEY OF bdef", "키를 바꿀 엔티티. 대량 데이터(테이블)가 아니라 값 하나씩", ""],
+      ["FROM pre_key", "임시 키. %pid와 호환", ""],
+      ["FROM TEMPORARY pre_key", "상호작용 단계에서 %pid 대신 %pre에 임시 키를 둔 경우. %pre와 호환", ""],
+      ["TO final_key", "최종 키. PK 타입과 호환. 인라인 선언 가능해요.", "TO DATA(gs_key)"]
+    ]]
+  ],
+  n: [
+    "COMMIT ENTITIES BEGIN ... END 사이에서만 쓸 수 있어요([[RAP: COMMIT ENTITIES]]). 임시 키와 최종 키의 관계는 [[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]에서 봐요.",
+    "핸들러에서는 쓸 수 없고 세이버 메서드 중에는 save/save_modified에서만 키 변환이 허용돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."
+  ]
 },
 "RAP: ROLLBACK ENTITIES": {
-  g: [["규칙", [
-    ["되돌리는 것", "버퍼의 데이터 변경(cleanup 호출)과 enqueue 잠금", ""],
-    ["ROLLBACK WORK", "MODIFY가 있었다면 암묵적으로", ""],
-    ["unmanaged, managed + unmanaged/additional save", "제공자가 이 일을 할 수 있게 구현해야 해요", ""],
-    ["파라미터", "응답·결과 없음", ""],
-    ["Behavior Pool 안", "쓸 수 없어요", ""],
-    ["OData 기본 시나리오", "RAP가 자동으로. 직접 만든 서비스·애플리케이션은 명시적으로", ""]
-  ]]],
-  n: ["validation 실패나 COMMIT ENTITIES의 sy-subrc = 8 뒤에 계속 EML을 쓰려면 ROLLBACK ENTITIES로 정리해요([[ROLLBACK WORK]])."]
+  lvl: "심화", pre: ["ROLLBACK WORK"],
+  g: [
+    ["규칙", [
+      ["되돌리는 것", "버퍼의 데이터 변경(cleanup 호출)과 enqueue 잠금", ""],
+      ["ROLLBACK WORK", "MODIFY가 있었다면 암묵적으로", ""],
+      ["unmanaged, managed + unmanaged/additional save", "제공자가 이 일을 할 수 있게 구현해야 해요", ""],
+      ["파라미터", "응답·결과 없음", ""],
+      ["Behavior Pool 안", "쓸 수 없어요", ""],
+      ["OData 기본 시나리오", "RAP가 자동으로. 직접 만든 서비스·애플리케이션은 명시적으로", ""]
+    ]]
+  ],
+  n: [
+    "validation 실패나 COMMIT ENTITIES의 sy-subrc = 8 뒤에 계속 EML을 쓰려면 ROLLBACK ENTITIES로 정리해요([[ROLLBACK WORK]])."
+  ]
 },
 "RAP: GET PERMISSIONS": {
-  src: ["abapget_permissions_short.htm", "abapget_permissions_long.htm", "abapget_permissions_dyn.htm", "abapget_permissions_only_clause.htm", "abapget_permissions_rules.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["형태", [
       ["GET PERMISSIONS [PRIVILEGED] [only] ENTITY e [FROM keys] REQUEST req RESULT res [응답]", "짧은 형태. e는 전체 이름. req: TYPE STRUCTURE FOR PERMISSIONS REQUEST(mk-on 01 / mk-off 00), res: TYPE STRUCTURE FOR PERMISSIONS RESULT(instances, global)", ""],
@@ -26829,49 +27075,74 @@ Object.assign(DETAIL, {
       ["돌려주지 않는 것", "권한과 관계없는 static 제어(virtual element, numbering:managed), internal 요소", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["대상: create, update, delete, create by association, 필드, 액션. projection의 virtual element는 static feature만 있어요.", "제공자 가이드라인: 권한·기능 핸들러는 받은 키가 실제 있는 인스턴스라고 가정하면 안 되고, 결과에 중복을 넣지 말아요."]
+  n: [
+    "대상: create, update, delete, create by association, 필드, 액션. projection의 virtual element는 static feature만 있어요.",
+    "제공자 가이드라인: 권한·기능 핸들러는 받은 키가 실제 있는 인스턴스라고 가정하면 안 되고, 결과에 중복을 넣지 말아요."
+  ],
+  src: [
+    "abapget_permissions_short.htm",
+    "abapget_permissions_long.htm",
+    "abapget_permissions_dyn.htm",
+    "abapget_permissions_only_clause.htm",
+    "abapget_permissions_rules.htm"
+  ]
 },
 "RAP: SET LOCKS": {
-  src: ["abapset_locks_entity.htm", "abapset_locks_of.htm", "abapset_locks_dyn.htm"],
-  g: [["형태", [
-    ["SET LOCKS ENTITY entity FROM inst [응답]", "짧은 형태. entity는 전체 이름. inst는 TYPE TABLE FOR KEY OF(또는 TYPE TABLE FOR LOCK)", ""],
-    ["SET LOCKS OF bdef ENTITY e1 FROM inst1 [ENTITY e2 FROM inst2 ...] [응답]", "긴 형태. bdef는 루트 전체 이름, e1은 alias 추천", ""],
-    ["SET LOCKS lock_tab [응답]", "동적 형태. ABP_BEHV_LOCKS_TAB, 응답은 ABP_BEHV_RESPONSE_TAB", ""]
-  ], ["문법", "설명", "비고"]]],
-  n: ["BDEF에서 루트는 lock master, 자식은 lock dependent예요. 자식을 잠그면 그 루트 인스턴스가 잠겨요([[RAP BDL: lock master / lock dependent]]).", "원문 힌트는 SET LOCKS를 핸들러 FOR LOCK과 FOR MODIFY에서만 쓸 수 있다고 해요. 제한 표에서는 잠금, CUD, determination, action 핸들러와 finalize에서 허용돼요."],
-  chk: ["원문 개요는 '소비자가 배타 잠금이 필요할 때 쓴다'고 하면서 힌트에서는 'FOR LOCK, FOR MODIFY 핸들러에서만 허용'이라고 해요. 일반 ABAP 프로그램(소비자)에서 SET LOCKS를 쓸 수 있는지 시스템에서 확인이 필요해요."]
+  lvl: "심화", pre: ["RAP BDL: lock master / lock dependent"],
+  g: [
+    ["형태", [
+      ["SET LOCKS ENTITY entity FROM inst [응답]", "짧은 형태. entity는 전체 이름. inst는 TYPE TABLE FOR KEY OF(또는 TYPE TABLE FOR LOCK)", ""],
+      ["SET LOCKS OF bdef ENTITY e1 FROM inst1 [ENTITY e2 FROM inst2 ...] [응답]", "긴 형태. bdef는 루트 전체 이름, e1은 alias 추천", ""],
+      ["SET LOCKS lock_tab [응답]", "동적 형태. ABP_BEHV_LOCKS_TAB, 응답은 ABP_BEHV_RESPONSE_TAB", ""]
+    ], ["문법", "설명", "비고"]]
+  ],
+  n: [
+    "BDEF에서 루트는 lock master, 자식은 lock dependent예요. 자식을 잠그면 그 루트 인스턴스가 잠겨요([[RAP BDL: lock master / lock dependent]]).",
+    "원문 힌트는 SET LOCKS를 핸들러 FOR LOCK과 FOR MODIFY에서만 쓸 수 있다고 해요. 제한 표에서는 잠금, CUD, determination, action 핸들러와 finalize에서 허용돼요."
+  ],
+  chk: [
+    "원문 개요는 '소비자가 배타 잠금이 필요할 때 쓴다'고 하면서 힌트에서는 'FOR LOCK, FOR MODIFY 핸들러에서만 허용'이라고 해요. 일반 ABAP 프로그램(소비자)에서 SET LOCKS를 쓸 수 있는지 시스템에서 확인이 필요해요."
+  ],
+  src: [
+    "abapset_locks_entity.htm",
+    "abapset_locks_of.htm",
+    "abapset_locks_dyn.htm"
+  ]
 },
 "RAP: CREATE OBJECT ... FOR TESTING": {
-  src: ["abenrpm_testing.htm"],
-  g: [["규칙", [
-    ["CREATE OBJECT oref FOR TESTING.", "RAP 전용 CREATE OBJECT 변형. 미리 선언한 참조 변수로 핸들러 클래스 객체 생성", ""],
-    ["용도", "ABAP behavior implementation 단위 테스트(목 데이터로 validation 등 호출)", ""],
-    ["위치", "Behavior Pool의 테스트 인클루드", ""]
-  ]]],
-  n: ["ABP 전체 테스트에는 CL_ABAP_BEHV_TEST도 쓸 수 있어요. 자세한 테스트 방법은 RAP 개발 가이드의 Test 절에 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["CREATE OBJECT oref FOR TESTING.", "RAP 전용 CREATE OBJECT 변형. 미리 선언한 참조 변수로 핸들러 클래스 객체 생성", ""],
+      ["용도", "ABAP behavior implementation 단위 테스트(목 데이터로 validation 등 호출)", ""],
+      ["위치", "Behavior Pool의 테스트 인클루드", ""]
+    ]]
+  ],
+  n: [
+    "ABP 전체 테스트에는 CL_ABAP_BEHV_TEST도 쓸 수 있어요. 자세한 테스트 방법은 RAP 개발 가이드의 Test 절에 있어요."
+  ],
+  src: [
+    "abenrpm_testing.htm"
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 8: RAP 비즈니스 오브젝트 (7) BDEF Derived Type과 % 성분 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["RAP: BDEF Derived Type 개요","abenrpm_derived_types.htm","rap",0,"BDEF derived type은 ABAP 런타임이 CDS 엔티티와 BDEF에서 자동으로 만들어 주는 RAP 전용 타입이에요. 소비자와 제공자가 주고받는 인터널 테이블·구조의 타입이고, 엔티티 필드 말고도 %로 시작하는 RAP 성분(%cid, %key, %control ...)이 붙어 있어요.","\" 명시적 선언 (전체 엔티티 이름, alias 불가)\nDATA lt_create TYPE TABLE FOR CREATE zi_travel.\nDATA ls_update TYPE STRUCTURE FOR UPDATE zi_travel.\nDATA ls_failed TYPE RESPONSE FOR FAILED zi_travel.\nTYPES tt_book  TYPE TABLE FOR CREATE zi_travel\\_Booking.\n\nlt_create = VALUE #( ( %cid = 'T1' CustomerId = '000042'\n                       %control-CustomerId = if_abap_behv=>mk-on ) ).\n\n\" 동적 생성\nDATA(lr_data) = cl_abap_behvdescr=>create_data(\n  '\\BDEF=ZI_TRAVEL\\ENTITY=ZI_TRAVEL\\TYPE=UPDATE' ).",""],
-["RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR","abaptype_table_for.htm","rap",0,"BDEF derived type의 인터널 테이블(TABLE FOR)과 그 줄 구조(STRUCTURE FOR)를 선언해요. 동작·용도마다 변형이 있고(CREATE, UPDATE, READ RESULT, ACTION IMPORT, FAILED ...), BDEF에 정의된 동작에 대해서만 쓸 수 있어요.","DATA lt_cr   TYPE TABLE FOR CREATE zi_travel.\nDATA lt_cba  TYPE TABLE FOR CREATE zi_travel\\_Booking.\nDATA lt_upd  TYPE TABLE FOR UPDATE zi_travel.\nDATA lt_del  TYPE TABLE FOR DELETE zi_travel.\nDATA lt_rd   TYPE TABLE FOR READ IMPORT zi_travel.\nDATA lt_res  TYPE TABLE FOR READ RESULT zi_travel.\nDATA lt_act  TYPE TABLE FOR ACTION IMPORT zi_travel~acceptTravel.\nDATA lt_keys TYPE TABLE FOR KEY OF zi_travel.\nDATA ls_req  TYPE STRUCTURE FOR PERMISSIONS REQUEST zi_travel.",""],
-["RAP: TYPE REQUEST FOR, TYPE RESPONSE FOR","abaptype_request_for.htm","rap",0,"REQUEST FOR CHANGE/DELETE는 세이버 메서드 save_modified의 create·update·delete 파라미터 타입이고, RESPONSE FOR FAILED/MAPPED/REPORTED [EARLY|LATE]는 응답 파라미터 타입(엔티티마다 테이블 성분이 있는 deep 구조)이에요.","DATA ls_failed   TYPE RESPONSE FOR FAILED zi_travel.        \" = EARLY\nDATA ls_rep_late TYPE RESPONSE FOR REPORTED LATE zi_travel.\nDATA ls_map_late TYPE RESPONSE FOR MAPPED LATE zi_flight_ln.\n\n\" save_modified 안 (암묵적 파라미터)\n\" create, update: TYPE REQUEST FOR CHANGE zi_travel\n\" delete        : TYPE REQUEST FOR DELETE zi_travel\nLOOP AT create-travel INTO DATA(ls_new).\n  ...\nENDLOOP.",""],
-["RAP: %cid, %cid_ref (Content ID)","abapderived_types_cid.htm","rap",0,"%cid는 아직 키가 없는 새 인스턴스를 한 EML 요청 안에서 가리키는 임시 문자열 ID(content ID)예요. 같은 요청의 다른 동작은 %cid_ref에 같은 값을 넣어 그 인스턴스를 참조해요. MAPPED에서 %cid와 실제 키(또는 %pid)가 짝지어져요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId ) WITH VALUE #( ( %cid = 'T1' CustomerId = '000042' ) )\n    EXECUTE acceptTravel FROM VALUE #( ( %cid_ref = 'T1' ) )   \" 키 대신 %cid_ref\n  MAPPED DATA(ls_mapped).\n\nDATA(lv_new_id) = ls_mapped-travel[ %cid = 'T1' ]-TravelId.",""],
-["RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)","abapderived_types_keys_id.htm","rap",0,"인스턴스를 가리키는 키 관련 성분이에요. %key는 PK 필드, %is_draft는 draft 표시, %pid는 late numbering의 임시 ID, %pky = %pid + %key, %tky = %pky + %is_draft(트랜잭션 키)예요. 가능하면 늘 %tky를 쓰는 것을 추천해요.","\" %tky로 쓰면 draft·late numbering이 생겨도 코드를 안 고쳐도 돼요\nREAD ENTITIES OF zi_travel IN LOCAL MODE\n  ENTITY Travel ALL FIELDS WITH CORRESPONDING #( keys )\n  RESULT DATA(lt_travel).\n\nMODIFY ENTITIES OF zi_travel IN LOCAL MODE\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( FOR t IN lt_travel ( %tky = t-%tky Status = 'A' ) ).\n\n\" draft 인스턴스 만들기\n\" ... WITH VALUE #( ( %cid = 'D1' %is_draft = if_abap_behv=>mk-on ... ) )",""],
-["RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)","abapderived_types_info.htm","rap",0,"응답 파라미터 FAILED·REPORTED에서 실패 원인과 메시지를 담는 성분이에요. %fail-cause(실패 원인), %msg(메시지 객체), %element(메시지가 가리키는 필드), %global, %state_area(state message), %path, %other, %own, %foreign이 있어요.","APPEND VALUE #( %tky        = ls_t-%tky\n                %fail-cause = if_abap_behv=>cause-unspecific ) TO failed-travel.\nAPPEND VALUE #( %tky        = ls_t-%tky\n                %state_area = 'VALIDATE_DATES'\n                %msg        = new_message( id = 'ZTRAVEL' number = '001'\n                                           severity = if_abap_behv_message=>severity-error )\n                %element-EndDate = if_abap_behv=>mk-on ) TO reported-travel.\n\n\" 자식 메시지는 %path로 부모와 연결\nAPPEND VALUE #( %tky = ls_b-%tky %msg = ...\n                %path-travel-%tky = ls_b-%tky ... ) TO reported-booking.",""],
-["RAP: 기타 성분 (%control, %data, %target, %param, %action ...)","abapderived_types_misc.htm","rap",0,"데이터와 동작 표시용 성분이에요. %data(키+데이터 필드), %control(어떤 필드를 주거나 요청했는지 01/00 표시), %target(create by association의 대상), %param(액션·함수 파라미터·결과), %action·%assoc·%field·%features·%create·%update·%delete·%op·%perm(동작·권한 표시)이 있어요.","\" FROM을 쓰면 %control을 직접 채워요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FROM VALUE #(\n    ( TravelId    = lv_id\n      Description = 'New'\n      %control-Description = if_abap_behv=>mk-on ) )\n  ENTITY Travel CREATE BY \\_Booking FROM VALUE #(\n    ( TravelId = lv_id\n      %target  = VALUE #( ( %cid = 'B1' CarrierId = 'LH'\n                            %control-CarrierId = if_abap_behv=>mk-on ) ) ) )\n  FAILED DATA(ls_failed).",""]
+["RAP: BDEF Derived Type 개요","abenrpm_derived_types.htm","rap",0,"BDEF derived type은 ABAP 런타임이 CDS 엔티티와 BDEF에서 자동으로 만들어 주는 RAP 전용 타입이에요. 소비자와 제공자가 주고받는 인터널 테이블·구조의 타입이고, 엔티티 필드 말고도 %로 시작하는 RAP 성분(%cid, %key, %control ...)이 붙어 있어요.","\" 명시적 선언 (전체 엔티티 이름, alias 불가)\nDATA gt_create TYPE TABLE FOR CREATE zi_travel.\nDATA gs_update TYPE STRUCTURE FOR UPDATE zi_travel.\nDATA gs_failed TYPE RESPONSE FOR FAILED zi_travel.\nTYPES tt_book  TYPE TABLE FOR CREATE zi_travel\\_Booking.\n\ngt_create = VALUE #( ( %cid = 'T1' CustomerId = '000042'\n                       %control-CustomerId = if_abap_behv=>mk-on ) ).\n\n\" 동적 생성\nDATA(lr_data) = cl_abap_behvdescr=>create_data(\n  '\\BDEF=ZI_TRAVEL\\ENTITY=ZI_TRAVEL\\TYPE=UPDATE' ).",""],
+["RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR","abaptype_table_for.htm","rap",0,"BDEF derived type의 인터널 테이블(TABLE FOR)과 그 줄 구조(STRUCTURE FOR)를 선언해요. 동작·용도마다 변형이 있고(CREATE, UPDATE, READ RESULT, ACTION IMPORT, FAILED ...), BDEF에 정의된 동작에 대해서만 쓸 수 있어요.","DATA gt_cr   TYPE TABLE FOR CREATE zi_travel.\nDATA gt_cba  TYPE TABLE FOR CREATE zi_travel\\_Booking.\nDATA gt_upd  TYPE TABLE FOR UPDATE zi_travel.\nDATA gt_del  TYPE TABLE FOR DELETE zi_travel.\nDATA gt_rd   TYPE TABLE FOR READ IMPORT zi_travel.\nDATA gt_res  TYPE TABLE FOR READ RESULT zi_travel.\nDATA gt_act  TYPE TABLE FOR ACTION IMPORT zi_travel~acceptTravel.\nDATA gt_keys TYPE TABLE FOR KEY OF zi_travel.\nDATA gs_req  TYPE STRUCTURE FOR PERMISSIONS REQUEST zi_travel.",""],
+["RAP: TYPE REQUEST FOR, TYPE RESPONSE FOR","abaptype_request_for.htm","rap",0,"REQUEST FOR CHANGE/DELETE는 세이버 메서드 save_modified의 create·update·delete 파라미터 타입이고, RESPONSE FOR FAILED/MAPPED/REPORTED [EARLY|LATE]는 응답 파라미터 타입(엔티티마다 테이블 성분이 있는 deep 구조)이에요.","DATA gs_failed   TYPE RESPONSE FOR FAILED zi_travel.        \" = EARLY\nDATA gs_rep_late TYPE RESPONSE FOR REPORTED LATE zi_travel.\nDATA gs_map_late TYPE RESPONSE FOR MAPPED LATE zi_flight_ln.\n\n\" save_modified 안 (암묵적 파라미터)\n\" create, update: TYPE REQUEST FOR CHANGE zi_travel\n\" delete        : TYPE REQUEST FOR DELETE zi_travel\nLOOP AT create-travel INTO DATA(gs_new).\n  ...\nENDLOOP.",""],
+["RAP: %cid, %cid_ref (Content ID)","abapderived_types_cid.htm","rap",0,"%cid는 아직 키가 없는 새 인스턴스를 한 EML 요청 안에서 가리키는 임시 문자열 ID(content ID)예요. 같은 요청의 다른 동작은 %cid_ref에 같은 값을 넣어 그 인스턴스를 참조해요. MAPPED에서 %cid와 실제 키(또는 %pid)가 짝지어져요.","MODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId ) WITH VALUE #( ( %cid = 'T1' CustomerId = '000042' ) )\n    EXECUTE acceptTravel FROM VALUE #( ( %cid_ref = 'T1' ) )   \" 키 대신 %cid_ref\n  MAPPED DATA(gs_mapped).\n\nDATA(gv_new_id) = gs_mapped-travel[ %cid = 'T1' ]-TravelId.",""],
+["RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)","abapderived_types_keys_id.htm","rap",0,"인스턴스를 가리키는 키 관련 성분이에요. %key는 PK 필드, %is_draft는 draft 표시, %pid는 late numbering의 임시 ID, %pky = %pid + %key, %tky = %pky + %is_draft(트랜잭션 키)예요. 가능하면 늘 %tky를 쓰는 것을 추천해요.","\" %tky로 쓰면 draft·late numbering이 생겨도 코드를 안 고쳐도 돼요\nREAD ENTITIES OF zi_travel IN LOCAL MODE\n  ENTITY Travel ALL FIELDS WITH CORRESPONDING #( keys )\n  RESULT DATA(gt_travel).\n\nMODIFY ENTITIES OF zi_travel IN LOCAL MODE\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( FOR t IN gt_travel ( %tky = t-%tky Status = 'A' ) ).\n\n\" draft 인스턴스 만들기\n\" ... WITH VALUE #( ( %cid = 'D1' %is_draft = if_abap_behv=>mk-on ... ) )",""],
+["RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)","abapderived_types_info.htm","rap",0,"응답 파라미터 FAILED·REPORTED에서 실패 원인과 메시지를 담는 성분이에요. %fail-cause(실패 원인), %msg(메시지 객체), %element(메시지가 가리키는 필드), %global, %state_area(state message), %path, %other, %own, %foreign이 있어요.","APPEND VALUE #( %tky        = gs_t-%tky\n                %fail-cause = if_abap_behv=>cause-unspecific ) TO failed-travel.\nAPPEND VALUE #( %tky        = gs_t-%tky\n                %state_area = 'VALIDATE_DATES'\n                %msg        = new_message( id = 'ZTRAVEL' number = '001'\n                                           severity = if_abap_behv_message=>severity-error )\n                %element-EndDate = if_abap_behv=>mk-on ) TO reported-travel.\n\n\" 자식 메시지는 %path로 부모와 연결\nAPPEND VALUE #( %tky = gs_b-%tky %msg = ...\n                %path-travel-%tky = gs_b-%tky ... ) TO reported-booking.",""],
+["RAP: 기타 성분 (%control, %data, %target, %param, %action ...)","abapderived_types_misc.htm","rap",0,"데이터와 동작 표시용 성분이에요. %data(키+데이터 필드), %control(어떤 필드를 주거나 요청했는지 01/00 표시), %target(create by association의 대상), %param(액션·함수 파라미터·결과), %action·%assoc·%field·%features·%create·%update·%delete·%op·%perm(동작·권한 표시)이 있어요.","\" FROM을 쓰면 %control을 직접 채워요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FROM VALUE #(\n    ( TravelId    = gv_id\n      Description = 'New'\n      %control-Description = if_abap_behv=>mk-on ) )\n  ENTITY Travel CREATE BY \\_Booking FROM VALUE #(\n    ( TravelId = gv_id\n      %target  = VALUE #( ( %cid = 'B1' CarrierId = 'LH'\n                            %control-CarrierId = if_abap_behv=>mk-on ) ) ) )\n  FAILED DATA(gs_failed).",""]
 );
 
 Object.assign(DETAIL, {
 "RAP: BDEF Derived Type 개요": {
-  src: ["abapderived_types_declaration.htm", "abapderived_types_comp.htm", "abapderived_types_secondary_keys.htm"],
-  p: [
-    "BDEF derived type은 RAP BO에 타입 안전하게 접근하고, 여러 인스턴스를 한 번에 처리(mass processing)하게 해 줘요. 제공자 메서드의 입력용(… FOR CREATE, FOR UPDATE)과 출력용(… FOR READ RESULT, FOR ACTION RESULT, FOR FAILED)으로 나눌 수 있어요.",
-    "엔티티 필드는 원래 줄 타입을 그대로 가지고, % 성분은 RAP용 맞춤 타입(ABAP Dictionary 타입이나 다른 % 성분)을 가져요. % 접두사는 CDS 엔티티 필드와 이름이 겹치지 않게 하려는 것이에요. %key, %data처럼 여러 열을 한 이름으로 묶는 component group도 있어요.",
-    "이 타입은 ABAP 컴파일러만 알아요. ADT에서 변수에 F2(요소 정보)를 누르면 성분을 볼 수 있고, 코드 완성이 % 성분을 제안해요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["BDEF derived type은 RAP BO에 타입 안전하게 접근하고, 여러 인스턴스를 한 번에 처리(mass processing)하게 해 줘요. 제공자 메서드의 입력용(… FOR CREATE, FOR UPDATE)과 출력용(… FOR READ RESULT, FOR ACTION RESULT, FOR FAILED)으로 나눌 수 있어요.", "엔티티 필드는 원래 줄 타입을 그대로 가지고, % 성분은 RAP용 맞춤 타입(ABAP Dictionary 타입이나 다른 % 성분)을 가져요. % 접두사는 CDS 엔티티 필드와 이름이 겹치지 않게 하려는 것이에요. %key, %data처럼 여러 열을 한 이름으로 묶는 component group도 있어요.", "이 타입은 ABAP 컴파일러만 알아요. ADT에서 변수에 F2(요소 정보)를 누르면 성분을 볼 수 있고, 코드 완성이 % 성분을 제안해요."],
   g: [
     ["선언 방법", [
       ["TYPE TABLE FOR ...", "인터널 테이블", "RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR 참고"],
@@ -26895,11 +27166,21 @@ Object.assign(DETAIL, {
       ["종류", "보조 키는 늘 sorted 키", ""]
     ], ["보조 키", "성분", "예"]]
   ],
-  n: ["성분 목록: 키 관련([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]], [[RAP: %cid, %cid_ref (Content ID)]]), 정보 처리([[RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)]]), 기타([[RAP: 기타 성분 (%control, %data, %target, %param, %action ...)]]).", "%pid는 late numbering에서만, %is_draft는 draft에서만 있는 것처럼 성분은 상황에 따라 달라요."],
-  chk: ["create_data( )의 파라미터 표와 절대 타입 문자열 전체 목록은 원문 표를 다 옮기지 않았어요."]
+  n: [
+    "성분 목록: 키 관련([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]], [[RAP: %cid, %cid_ref (Content ID)]]), 정보 처리([[RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)]]), 기타([[RAP: 기타 성분 (%control, %data, %target, %param, %action ...)]]).",
+    "%pid는 late numbering에서만, %is_draft는 draft에서만 있는 것처럼 성분은 상황에 따라 달라요."
+  ],
+  chk: [
+    "create_data( )의 파라미터 표와 절대 타입 문자열 전체 목록은 원문 표를 다 옮기지 않았어요."
+  ],
+  src: [
+    "abapderived_types_declaration.htm",
+    "abapderived_types_comp.htm",
+    "abapderived_types_secondary_keys.htm"
+  ]
 },
 "RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR": {
-  src: ["abaptype_structure_for.htm"],
+  lvl: "심화", pre: ["RAP: BDEF Derived Type 개요"],
   g: [
     ["TABLE FOR / STRUCTURE FOR 변형", [
       ["CREATE bdef [\\_assoc]", "create, create by association 입력. %cid, %control, %data, %key (+ %cid_ref, %target)", ""],
@@ -26907,16 +27188,7 @@ Object.assign(DETAIL, {
       ["READ IMPORT bdef [\\_assoc]", "읽기 입력(키, %control)", ""],
       ["READ RESULT bdef [\\_assoc]", "읽기 결과(%data, %key, %pky, %tky)", ""],
       ["READ LINK bdef\\_assoc", "association 읽기의 원본-대상 키 짝", ""],
-      ["ACTION IMPORT / ACTION RESULT bdef~action", "액션 입력(%cid, %cid_ref, %key, %param ...) / 결과(%param ...)", ""],
-      ["FUNCTION IMPORT / FUNCTION RESULT bdef~function", "함수 입력·결과", ""],
-      ["KEY OF bdef", "키만(잠금, delete 등)", ""],
-      ["DETERMINATION bdef~det / VALIDATION bdef~val", "determination·validation 핸들러 입력", ""],
-      ["[INSTANCE] AUTHORIZATION KEY|RESULT, [INSTANCE] FEATURES KEY|RESULT bdef[~group]", "권한·feature 핸들러", ""],
-      ["PERMISSIONS KEY bdef", "GET PERMISSIONS 키", ""],
-      ["CHANGE bdef", "save_modified의 create·update 안 테이블", ""],
-      ["EVENT bdef~evt", "이벤트 payload", ""],
-      ["FAILED | MAPPED | REPORTED [EARLY|LATE] bdef", "응답 안의 엔티티별 테이블", ""],
-      ["HIERARCHY bdef", "abstract BDEF with hierarchy의 계층 타입", ""]
+      ["ACTION IMPORT / ACTION RESULT bdef~action", "액션 입력(%cid, %cid_ref, %key, %param ...) / 결과(%param ...)", ""]
     ], ["변형", "용도", "비고"]],
     ["STRUCTURE FOR에만 있는 변형", [
       ["ACTION REQUEST / FUNCTION REQUEST", "selective 결과에서 요청 필드 표시", ""],
@@ -26930,11 +27202,20 @@ Object.assign(DETAIL, {
       ["bdef~action / ~function / ~group / ~det / ~valid / ~evt", "액션, 함수, 그룹, determination, validation, 이벤트(틸드)", ""]
     ], ["표기", "의미", "비고"]]
   ],
-  n: ["BDEF에 정의한 동작에 대해서만 타입이 생겨요. 예: create가 없으면 TYPE TABLE FOR CREATE를 쓸 수 없어요.", "테이블은 빈 기본 키의 standard table이고 대부분 보조 키가 있어요([[RAP: BDEF Derived Type 개요]])."],
-  chk: ["원문 표의 변형별 성분 목록 전체는 옮기지 않았어요. 각 변형의 정확한 성분은 ADT F2나 원문 표에서 확인해요."]
+  n: [
+    "BDEF에 정의한 동작에 대해서만 타입이 생겨요. 예: create가 없으면 TYPE TABLE FOR CREATE를 쓸 수 없어요.",
+    "테이블은 빈 기본 키의 standard table이고 대부분 보조 키가 있어요([[RAP: BDEF Derived Type 개요]]).",
+    "나머지 옵션과 주의는 [[RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR, 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "원문 표의 변형별 성분 목록 전체는 옮기지 않았어요. 각 변형의 정확한 성분은 ADT F2나 원문 표에서 확인해요."
+  ],
+  src: [
+    "abaptype_structure_for.htm"
+  ]
 },
 "RAP: TYPE REQUEST FOR, TYPE RESPONSE FOR": {
-  src: ["abaptype_response_for.htm"],
+  lvl: "심화", pre: ["RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)"],
   g: [
     ["REQUEST FOR", [
       ["REQUEST FOR CHANGE bdef", "save_modified의 create·update. with additional/unmanaged save이고 create/update가 허용된 엔티티마다 TYPE TABLE FOR CHANGE 성분", ""],
@@ -26948,27 +27229,35 @@ Object.assign(DETAIL, {
       ["LATE", "저장 순서(세이버 메서드, COMMIT ENTITIES RESPONSE OF). late numbering의 MAPPED LATE", ""]
     ], ["문법", "의미", "비고"]]
   ],
-  n: ["핸들러·세이버 메서드의 failed, mapped, reported는 TYPE data로 선언해도 런타임에는 이 타입을 가져요([[RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)]])."]
+  n: [
+    "핸들러·세이버 메서드의 failed, mapped, reported는 TYPE data로 선언해도 런타임에는 이 타입을 가져요([[RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)]])."
+  ],
+  src: [
+    "abaptype_response_for.htm"
+  ]
 },
 "RAP: %cid, %cid_ref (Content ID)": {
-  src: ["abapderived_types_cid_ref.htm"],
-  g: [["규칙", [
-    ["%cid", "타입 ABP_BEHV_CID 문자열. 한 EML 요청 안에서 유일, 그 요청에서만 유효. strict(2)에서는 사용 강제", ""],
-    ["지정", "관심이 없어도 지정 추천. early·late numbering에서는 필수. AUTO FILL CID로 자동 생성 가능해요.", ""],
-    ["%cid_ref", "같은 MODIFY 요청 안의 %cid를 같은 값으로 참조. 다른 요청의 %cid는 못 가리켜요. CREATE BY, UPDATE, DELETE, EXECUTE에서", ""],
-    ["%cid_ref가 있으면", "%key는 무시되고 생략 가능해요.", ""],
-    ["자동 생성 %cid", "%cid_ref로 참조할 수 없어요. 참조할 것은 직접 지정", ""],
-    ["MAPPED", "%cid → 실제 키(또는 %pid). 다음 요청부터는 매핑된 키를 써요", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["%cid는 보조 키 cid로 빠르게 찾을 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["%cid", "타입 ABP_BEHV_CID 문자열. 한 EML 요청 안에서 유일, 그 요청에서만 유효. strict(2)에서는 사용 강제", ""],
+      ["지정", "관심이 없어도 지정 추천. early·late numbering에서는 필수. AUTO FILL CID로 자동 생성 가능해요.", ""],
+      ["%cid_ref", "같은 MODIFY 요청 안의 %cid를 같은 값으로 참조. 다른 요청의 %cid는 못 가리켜요. CREATE BY, UPDATE, DELETE, EXECUTE에서", ""],
+      ["%cid_ref가 있으면", "%key는 무시되고 생략 가능해요.", ""],
+      ["자동 생성 %cid", "%cid_ref로 참조할 수 없어요. 참조할 것은 직접 지정", ""],
+      ["MAPPED", "%cid → 실제 키(또는 %pid). 다음 요청부터는 매핑된 키를 써요", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "%cid는 보조 키 cid로 빠르게 찾을 수 있어요."
+  ],
+  src: [
+    "abapderived_types_cid_ref.htm"
+  ]
 },
 "RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)": {
-  src: ["abapderived_types_keys_identifiers.htm", "abapderived_types_is_draft.htm", "abapderived_types_key.htm", "abapderived_types_pid.htm", "abapderived_types_pky.htm", "abapderived_types_pre.htm", "abapderived_types_tky.htm", "abapderived_types_tmp.htm"],
-  p: [
-    "PK는 CDS view entity에서 key로 지정한 필드로 이루어지고, 인스턴스를 유일하게 가리키며, create 뒤에는 바꿀 수 없어요. 같은 PK가 이미 DB에 있으면 저장이 거부돼요.",
-    "인스턴스는 instance identifier(PK 필드 + 관련 % 성분)나 content identifier(%cid), 또는 둘 다로 가리켜요. late numbering에서는 저장 직전에야 최종 키가 정해져서 그때까지 임시 키를 써요.",
-    "기본 원칙: 상호작용 단계에서 인스턴스는 늘 트랜잭션 키(%tky)로 유일하게 구별돼야 해요. %tky에는 그 시나리오에 필요한 성분이 모두 들어 있어요."
-  ],
+  lvl: "심화", pre: ["RAP: CONVERT KEY"],
+  p: ["PK는 CDS view entity에서 key로 지정한 필드로 이루어지고, 인스턴스를 유일하게 가리키며, create 뒤에는 바꿀 수 없어요. 같은 PK가 이미 DB에 있으면 저장이 거부돼요.", "인스턴스는 instance identifier(PK 필드 + 관련 % 성분)나 content identifier(%cid), 또는 둘 다로 가리켜요. late numbering에서는 저장 직전에야 최종 키가 정해져서 그때까지 임시 키를 써요.", "기본 원칙: 상호작용 단계에서 인스턴스는 늘 트랜잭션 키(%tky)로 유일하게 구별돼야 해요. %tky에는 그 시나리오에 필요한 성분이 모두 들어 있어요."],
   g: [
     ["키 성분", [
       ["%key", "PK 필드 묶음. 저장된 인스턴스 식별자. %control 안에서는 ABP_BEHV_FLAG", "ls-%key"],
@@ -26976,8 +27265,7 @@ Object.assign(DETAIL, {
       ["%pid", "late numbering의 임시 ID(ABP_BEHV_PID). create 핸들러에서 매기고 %cid ↔ %pid를 mapped에. adjust_numbers에서 최종 키로", ""],
       ["%pky", "%pid + %key. 생성부터 다음 저장까지 바뀌지 않는 식별자. late numbering이 아니면 %key와 같아요. %tky가 없는 맥락(일부 액션)에서 유용", ""],
       ["%tky", "%pky + %is_draft. 트랜잭션 키. draft·late numbering이 아니면 빈 성분은 비어 있을 뿐이라 늘 써도 돼요", "%tky = k-%tky"],
-      ["%tmp", "late numbering의 임시 키 값. adjust_numbers의 MAPPED LATE에서", ""],
-      ["%pre", "%tmp + %pid. MAPPED LATE에서 임시 → 최종 키 매핑", ""]
+      ["%tmp", "late numbering의 임시 키 값. adjust_numbers의 MAPPED LATE에서", ""]
     ], ["성분", "의미", "예"]],
     ["시나리오별 관계", [
       ["보통(early numbering, draft 없음)", "%key = %pky = %tky", ""],
@@ -26985,38 +27273,83 @@ Object.assign(DETAIL, {
       ["late numbering", "%pky = %pid + %key. adjust_numbers에서 %pre(%pid, %tmp) → %key", ""]
     ], ["시나리오", "관계", "비고"]]
   ],
-  n: ["%key 대신 %tky를 쓰면 나중에 draft로 바꿔도 코드를 많이 고치지 않아도 돼요.", "키 component group을 섞어 대입(wa-%tky = wa-%key)하거나 서로 다른 엔티티의 같은 group끼리 대입하면 타입 호환이 보장되지 않아 경고가 나요.", "COMMIT ENTITIES BEGIN … END 안의 [[RAP: CONVERT KEY]]로 %pid(또는 %pre)에서 최종 키를 얻어요."]
+  n: [
+    "%key 대신 %tky를 쓰면 나중에 draft로 바꿔도 코드를 많이 고치지 않아도 돼요.",
+    "키 component group을 섞어 대입(wa-%tky = wa-%key)하거나 서로 다른 엔티티의 같은 group끼리 대입하면 타입 호환이 보장되지 않아 경고가 나요.",
+    "COMMIT ENTITIES BEGIN … END 안의 [[RAP: CONVERT KEY]]로 %pid(또는 %pre)에서 최종 키를 얻어요.",
+    "나머지 옵션과 주의는 [[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapderived_types_keys_identifiers.htm",
+    "abapderived_types_is_draft.htm",
+    "abapderived_types_key.htm",
+    "abapderived_types_pid.htm",
+    "abapderived_types_pky.htm",
+    "abapderived_types_pre.htm",
+    "abapderived_types_tky.htm",
+    "abapderived_types_tmp.htm"
+  ]
 },
 "RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...)": {
-  src: ["abapderived_types_element.htm", "abapderived_types_fail.htm", "abapderived_types_foreign.htm", "abapderived_types_global.htm", "abapderived_types_msg.htm", "abapderived_types_other.htm", "abapderived_types_own.htm", "abapderived_types_path.htm", "abapderived_types_state_area.htm"],
-  g: [["성분", [
-    ["%fail", "FAILED [EARLY|LATE]. 구조. %fail-cause에 실패 원인(IF_ABAP_BEHV의 T_FAILINFO, 예: NOT_FOUND)", "%fail-cause = if_abap_behv=>cause-not_found"],
-    ["%msg", "REPORTED. TYPE REF TO IF_ABAP_BEHV_MESSAGE(IF_T100_DYN_MSG 포함). 직접 구현이 필요 없으면 상속된 new_message( ), new_message_with_text( )", ""],
-    ["%element", "REPORTED. 메시지가 가리키는 키·데이터 필드·association 표시(ABP_BEHV_FLAG). association을 표시하면 하위 인스턴스 전체", "%element-EndDate = if_abap_behv=>mk-on"],
-    ["%global", "REPORTED. global feature control·global 권한 메시지(인스턴스와 무관) 표시. ABP_BEHV_FLAG", ""],
-    ["%state_area", "REPORTED. string. 채우면 state message, 비우면 transition message. EML에서는 READ로만 state message를 받고 이때 %STATE가 와요", ""],
-    ["%path", "REPORTED. 자식 엔티티 메시지를 부모(와 루트)에 연결. 자식마다 채워야 해요", ""],
-    ["%other", "REPORTED. 특정 엔티티와 무관한 static transition message. STANDARD TABLE OF REF TO IF_ABAP_BEHV_MESSAGE", ""],
-    ["%own", "RESPONSE FOR REPORTED LATE. BDEF의 모든 자기 엔티티(TYPE TABLE FOR REPORTED LATE)", ""],
-    ["%foreign", "RESPONSE FOR REPORTED LATE. map_messages에서 foreign entity 메시지 모음", ""]
-  ], ["성분", "의미", "예"]]],
-  n: ["메시지 처리 자세한 규칙은 RAP 개발 가이드의 Messages 절에 있어요.", "state message는 인스턴스 상태에 묶여 남는 메시지(예: validation 오류), transition message는 요청 한 번에만 의미가 있는 메시지예요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["성분", [
+      ["%fail", "FAILED [EARLY|LATE]. 구조. %fail-cause에 실패 원인(IF_ABAP_BEHV의 T_FAILINFO, 예: NOT_FOUND)", "%fail-cause = if_abap_behv=>cause-not_found"],
+      ["%msg", "REPORTED. TYPE REF TO IF_ABAP_BEHV_MESSAGE(IF_T100_DYN_MSG 포함). 직접 구현이 필요 없으면 상속된 new_message( ), new_message_with_text( )", ""],
+      ["%element", "REPORTED. 메시지가 가리키는 키·데이터 필드·association 표시(ABP_BEHV_FLAG). association을 표시하면 하위 인스턴스 전체", "%element-EndDate = if_abap_behv=>mk-on"],
+      ["%global", "REPORTED. global feature control·global 권한 메시지(인스턴스와 무관) 표시. ABP_BEHV_FLAG", ""],
+      ["%state_area", "REPORTED. string. 채우면 state message, 비우면 transition message. EML에서는 READ로만 state message를 받고 이때 %STATE가 와요", ""],
+      ["%path", "REPORTED. 자식 엔티티 메시지를 부모(와 루트)에 연결. 자식마다 채워야 해요", ""]
+    ], ["성분", "의미", "예"]]
+  ],
+  n: [
+    "메시지 처리 자세한 규칙은 RAP 개발 가이드의 Messages 절에 있어요.",
+    "state message는 인스턴스 상태에 묶여 남는 메시지(예: validation 오류), transition message는 요청 한 번에만 의미가 있는 메시지예요.",
+    "나머지 옵션과 주의는 [[RAP: 정보 성분 (%fail, %msg, %element, %global, %state_area ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapderived_types_element.htm",
+    "abapderived_types_fail.htm",
+    "abapderived_types_foreign.htm",
+    "abapderived_types_global.htm",
+    "abapderived_types_msg.htm",
+    "abapderived_types_other.htm",
+    "abapderived_types_own.htm",
+    "abapderived_types_path.htm",
+    "abapderived_types_state_area.htm"
+  ]
 },
 "RAP: 기타 성분 (%control, %data, %target, %param, %action ...)": {
-  src: ["abapderived_types_action.htm", "abapderived_types_assoc.htm", "abapderived_types_control.htm", "abapderived_types_create.htm", "abapderived_types_data.htm", "abapderived_types_delete.htm", "abapderived_types_features.htm", "abapderived_types_field.htm", "abapderived_types_op.htm", "abapderived_types_param.htm", "abapderived_types_perm.htm", "abapderived_types_target.htm", "abapderived_types_update.htm"],
-  g: [["성분", [
-    ["%data", "모든 키(%key 포함)와 데이터 필드. 필드는 %data- 없이 바로 써도 돼요", "ls-CustomerId"],
-    ["%control", "키·데이터 필드마다 플래그(ABP_BEHV_FLAG): 제공한 필드(CREATE/UPDATE) 또는 요청한 필드(READ). FIELDS ( ) WITH 등은 자동, FROM은 직접 채워야", "%control-Status = if_abap_behv=>mk-on"],
-    ["%target", "create by association의 대상 인스턴스 표준 테이블(%cid, %key, %data, %control)", ""],
-    ["%param", "액션·함수의 파라미터/결과. result가 있으면 구현이 채워야(selective면 요청 필드만). Edit에서는 preserve_changes(abap_true면 draft가 이미 있을 때 거부, 기본 abap_false면 active로 덮어써 draft 변경을 잃어요)", ""],
-    ["%action, %assoc", "BDEF의 액션·association마다 플래그. feature control, 권한, 실패 응답에서", "%action-acceptTravel"],
-    ["%create, %update, %delete", "표준 동작 플래그. 권한·feature·실패 응답에서", ""],
-    ["%field", "필드 특성이 있는 필드마다 ABP_BEHV_FEATURE 값", ""],
-    ["%features", "feature control 정보를 돌려줄 때(예: %features-%update)", ""],
-    ["%op", "표준·비표준 동작·association 성분 묶음. 메시지·권한에서 어떤 동작 관련인지(예: %op-%create)", ""],
-    ["%perm", "PERMISSIONS RESULT의 권한 묶음", ""]
-  ], ["성분", "의미", "예"]]],
-  n: ["플래그 값은 if_abap_behv=>mk-on(01)과 mk-off(00)를 써요. [[RAP: MODIFY ENTITIES]]의 field_spec이 %control을 어떻게 채우는지도 함께 봐요."]
+  lvl: "심화", pre: ["RAP: MODIFY ENTITIES"],
+  g: [
+    ["성분", [
+      ["%data", "모든 키(%key 포함)와 데이터 필드. 필드는 %data- 없이 바로 써도 돼요", "ls-CustomerId"],
+      ["%control", "키·데이터 필드마다 플래그(ABP_BEHV_FLAG): 제공한 필드(CREATE/UPDATE) 또는 요청한 필드(READ). FIELDS ( ) WITH 등은 자동, FROM은 직접 채워야", "%control-Status = if_abap_behv=>mk-on"],
+      ["%target", "create by association의 대상 인스턴스 표준 테이블(%cid, %key, %data, %control)", ""],
+      ["%param", "액션·함수의 파라미터/결과. result가 있으면 구현이 채워야(selective면 요청 필드만). Edit에서는 preserve_changes(abap_true면 draft가 이미 있을 때 거부, 기본 abap_false면 active로 덮어써 draft 변경을 잃어요)", ""],
+      ["%action, %assoc", "BDEF의 액션·association마다 플래그. feature control, 권한, 실패 응답에서", "%action-acceptTravel"],
+      ["%create, %update, %delete", "표준 동작 플래그. 권한·feature·실패 응답에서", ""]
+    ], ["성분", "의미", "예"]]
+  ],
+  n: [
+    "플래그 값은 if_abap_behv=>mk-on(01)과 mk-off(00)를 써요. [[RAP: MODIFY ENTITIES]]의 field_spec이 %control을 어떻게 채우는지도 함께 봐요.",
+    "나머지 옵션과 주의는 [[RAP: 기타 성분 (%control, %data, %target, %param, %action ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapderived_types_action.htm",
+    "abapderived_types_assoc.htm",
+    "abapderived_types_control.htm",
+    "abapderived_types_create.htm",
+    "abapderived_types_data.htm",
+    "abapderived_types_delete.htm",
+    "abapderived_types_features.htm",
+    "abapderived_types_field.htm",
+    "abapderived_types_op.htm",
+    "abapderived_types_param.htm",
+    "abapderived_types_perm.htm",
+    "abapderived_types_target.htm",
+    "abapderived_types_update.htm"
+  ]
 }
 });
 
@@ -27025,14 +27358,14 @@ Object.assign(DETAIL, {
 D.push(
 ["RAP: 이벤트 핸들러 클래스 (CLASS ... FOR EVENTS OF, FOR ENTITY EVENT)","abenclass_for_events.htm","rap",0,"RAP Business Event를 같은 시스템에서 받아 처리(local consumption)하는 클래스예요. 글로벌 클래스에 FOR EVENTS OF 루트엔티티를 붙이고, CCIMP 인클루드에 CL_ABAP_BEHAVIOR_EVENT_HANDLER를 상속한 로컬 클래스를 만들어 METHODS ... FOR ENTITY EVENT로 핸들러 메서드를 정의해요. 비동기로 불려요.","CLASS zcl_travel_events DEFINITION PUBLIC ABSTRACT FINAL\n  FOR EVENTS OF zi_travel.\nENDCLASS.\nCLASS zcl_travel_events IMPLEMENTATION.\nENDCLASS.\n\n\" CCIMP 인클루드\nCLASS lhe_travel DEFINITION INHERITING FROM cl_abap_behavior_event_handler.\n  PRIVATE SECTION.\n    METHODS on_accepted FOR ENTITY EVENT\n      lt_accepted FOR Travel~travelAccepted.\nENDCLASS.\nCLASS lhe_travel IMPLEMENTATION.\n  METHOD on_accepted.\n    LOOP AT lt_accepted INTO DATA(ls_evt).\n      \" ls_evt-%key, ls_evt-%param\n    ENDLOOP.\n  ENDMETHOD.\nENDCLASS.",""],
 ["RAP: RAISE ENTITY EVENT","abapraise_entity_event.htm","rap",0,"RAP Business Event를 일으켜요. Behavior Pool에서만 쓸 수 있고, 이벤트는 루트 노드 수준이라 bdef는 RAP BO(확장이면 interface BDEF)의 이름이에요. tab은 TYPE TABLE FOR EVENT로, 루트 키(%key)와 파라미터(%param)를 담아요.","METHOD save_modified.\n  IF create-travel IS NOT INITIAL.\n    RAISE ENTITY EVENT zi_travel~travelCreated\n      FROM VALUE #( FOR c IN create-travel ( %key-TravelId = c-TravelId ) ).\n  ENDIF.\n  IF delete-travel IS NOT INITIAL.\n    RAISE ENTITY EVENT zi_travel~travelDeleted\n      FROM VALUE #( FOR d IN delete-travel\n                    ( %key-TravelId = d-TravelId\n                      %param      = VALUE #( Reason = 'DELETED' ) ) ).\n  ENDIF.\nENDMETHOD.",""],
-["RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)","abapeml_corresponding.htm","rap",0,"BDEF의 mapping for를 ABAP에서 쓰는 방법이에요. CORRESPONDING의 MAPPING FROM/TO ENTITY, USING/CHANGING CONTROL 변형, ABAP SQL 쓰기 문장의 MAPPING FROM ENTITY, %control·%element와 필드 이름 목록을 서로 바꾸는 SET FLAGS / SET NAMES가 있어요.","\" BDEF: mapping for zs_travel_legacy { TravelId = id; Description = descr; }\nDATA ls_legacy TYPE zs_travel_legacy.\nls_legacy = CORRESPONDING #( ls_upd MAPPING FROM ENTITY USING CONTROL ).\n\nDATA lt_result TYPE TABLE FOR READ RESULT zi_travel.\nlt_result = CORRESPONDING #( lt_legacy MAPPING TO ENTITY ).\n\n\" DB 테이블에 바로 (BDEF: mapping for ztravel ...)\nINSERT ztravel FROM TABLE @lt_create MAPPING FROM ENTITY.\nUPDATE ztravel FROM TABLE @lt_update\n  INDICATORS SET STRUCTURE %control MAPPING FROM ENTITY.",""],
-["RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR","abaprap_system_classes.htm","rap",0,"RAP 관련 시스템 클래스예요. CL_ABAP_BEHV_AUX는 지금 트랜잭션 단계, 핸들러·세이버 메서드의 맥락(privileged, projection·interface 경유 등), 메서드 종류를 알려 주고, CL_ABAP_BEHVDESCR는 BDEF derived type의 RTTI·RTTC(타입 정보 조회, 데이터 객체 생성)를 제공해요.","cl_abap_behv_aux=>get_current_context(\n  IMPORTING privileged     = DATA(lv_priv)\n            from_projection = DATA(lv_proj) ).\nDATA(lv_phase) = cl_abap_behv_aux=>get_current_phase( ).\n\nDATA(lr_upd) = cl_abap_behvdescr=>create_data(\n  '\\BDEF=ZI_TRAVEL\\ENTITY=ZI_TRAVEL\\TYPE=UPDATE' ).",""],
-["RAP: 구현 규칙 (RAP BO Contract)","abaprap_impl_rules.htm","rap",0,"RAP BO 계약(RAP BO contract)은 제공자와 소비자 구현이 지켜야 하는 규칙이에요. ABAP 계약 검사가 계약 위반과 Controlled SAP LUW의 단계별 금지 문장을 검사하고, 체크포인트 그룹 CC_STMT, CC_RAP_CONTRACT, CC_RAP_INTERNAL로 켜서 로그를 남기거나 런타임 오류를 낼 수 있어요.","\" 규칙을 지킨 소비자 코드 예\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId ) WITH VALUE #(\n      ( %cid = 'T1' CustomerId = '000042' ) )   \" %cid 늘 지정\n  MAPPED DATA(ls_mapped)\n  FAILED DATA(ls_failed)                       \" FAILED 받기\n  REPORTED DATA(ls_reported).\n\" readonly 필드는 바꾸지 않고, 같은 인스턴스를 두 번 update하지 않아요",""]
+["RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)","abapeml_corresponding.htm","rap",0,"BDEF의 mapping for를 ABAP에서 쓰는 방법이에요. CORRESPONDING의 MAPPING FROM/TO ENTITY, USING/CHANGING CONTROL 변형, ABAP SQL 쓰기 문장의 MAPPING FROM ENTITY, %control·%element와 필드 이름 목록을 서로 바꾸는 SET FLAGS / SET NAMES가 있어요.","\" BDEF: mapping for zs_travel_legacy { TravelId = id; Description = descr; }\nDATA gs_legacy TYPE zs_travel_legacy.\ngs_legacy = CORRESPONDING #( gs_upd MAPPING FROM ENTITY USING CONTROL ).\n\nDATA gt_result TYPE TABLE FOR READ RESULT zi_travel.\ngt_result = CORRESPONDING #( gt_legacy MAPPING TO ENTITY ).\n\n\" DB 테이블에 바로 (BDEF: mapping for ztravel ...)\nINSERT ztravel FROM TABLE @gt_create MAPPING FROM ENTITY.\nUPDATE ztravel FROM TABLE @gt_update\n  INDICATORS SET STRUCTURE %control MAPPING FROM ENTITY.",""],
+["RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR","abaprap_system_classes.htm","rap",0,"RAP 관련 시스템 클래스예요. CL_ABAP_BEHV_AUX는 지금 트랜잭션 단계, 핸들러·세이버 메서드의 맥락(privileged, projection·interface 경유 등), 메서드 종류를 알려 주고, CL_ABAP_BEHVDESCR는 BDEF derived type의 RTTI·RTTC(타입 정보 조회, 데이터 객체 생성)를 제공해요.","cl_abap_behv_aux=>get_current_context(\n  IMPORTING privileged     = DATA(gv_priv)\n            from_projection = DATA(gv_proj) ).\nDATA(gv_phase) = cl_abap_behv_aux=>get_current_phase( ).\n\nDATA(lr_upd) = cl_abap_behvdescr=>create_data(\n  '\\BDEF=ZI_TRAVEL\\ENTITY=ZI_TRAVEL\\TYPE=UPDATE' ).",""],
+["RAP: 구현 규칙 (RAP BO Contract)","abaprap_impl_rules.htm","rap",0,"RAP BO 계약(RAP BO contract)은 제공자와 소비자 구현이 지켜야 하는 규칙이에요. ABAP 계약 검사가 계약 위반과 Controlled SAP LUW의 단계별 금지 문장을 검사하고, 체크포인트 그룹 CC_STMT, CC_RAP_CONTRACT, CC_RAP_INTERNAL로 켜서 로그를 남기거나 런타임 오류를 낼 수 있어요.","\" 규칙을 지킨 소비자 코드 예\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel\n    CREATE FIELDS ( CustomerId ) WITH VALUE #(\n      ( %cid = 'T1' CustomerId = '000042' ) )   \" %cid 늘 지정\n  MAPPED DATA(gs_mapped)\n  FAILED DATA(gs_failed)                       \" FAILED 받기\n  REPORTED DATA(gs_reported).\n\" readonly 필드는 바꾸지 않고, 같은 인스턴스를 두 번 update하지 않아요",""]
 );
 
 Object.assign(DETAIL, {
 "RAP: 이벤트 핸들러 클래스 (CLASS ... FOR EVENTS OF, FOR ENTITY EVENT)": {
-  src: ["abenrap_events.htm", "abencl_abap_behavior_event_handler.htm", "abenmethod_for_entity_event.htm"],
+  lvl: "심화", pre: ["RAP BDL: event, managed event"],
   g: [
     ["구성", [
       ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR EVENTS OF bdef", "글로벌 이벤트 핸들러 클래스. bdef는 이벤트를 정의한 루트 엔티티나 이벤트를 노출한 interface BDEF. 암묵적 ABSTRACT, FINAL", ""],
@@ -27045,23 +27378,35 @@ Object.assign(DETAIL, {
       ["응답 파라미터", "없음(핸들러·세이버 메서드와 달라요)", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["이벤트 처리는 이벤트를 정의한 BO나 다른 BO의 구현이 아니에요. BO 하나에 이벤트 핸들러 클래스가 여러 개 있을 수 있어요.", "한 이벤트 핸들러 클래스 안에서 같은 이벤트를 두 번 처리할 수 없어요.", "핸들러 메서드는 RAISE ENTITY EVENT 뒤 같은 시스템에서 비동기로 처리돼요. BDEF 쪽은 [[RAP BDL: event, managed event]]에서 봐요."]
+  n: [
+    "이벤트 처리는 이벤트를 정의한 BO나 다른 BO의 구현이 아니에요. BO 하나에 이벤트 핸들러 클래스가 여러 개 있을 수 있어요.",
+    "한 이벤트 핸들러 클래스 안에서 같은 이벤트를 두 번 처리할 수 없어요.",
+    "핸들러 메서드는 RAISE ENTITY EVENT 뒤 같은 시스템에서 비동기로 처리돼요. BDEF 쪽은 [[RAP BDL: event, managed event]]에서 봐요."
+  ],
+  src: [
+    "abenrap_events.htm",
+    "abencl_abap_behavior_event_handler.htm",
+    "abenmethod_for_entity_event.htm"
+  ]
 },
 "RAP: RAISE ENTITY EVENT": {
-  g: [["규칙", [
-    ["bdef~evt", "bdef는 RAP BO 이름(interface를 쓰는 확장이면 interface BDEF 이름). evt는 BDEF나 BDEF 확장에 정의된 이벤트", ""],
-    ["FROM tab", "TYPE TABLE FOR EVENT. 늘 루트 키 %key, 파라미터가 있으면 %param", ""],
-    ["쓸 수 있는 곳", "Behavior Pool만. 세이버 메서드(save, save_modified)에서 일으키는 것을 추천. managed는 with additional save의 구현에서", ""],
-    ["Behavior Pool 밖에서 필요할 때", "Behavior Pool 글로벌 클래스에 로컬 클래스를 만들고 static 메서드로 감싸요", ""],
-    ["효과", "이벤트 핸들러 메서드 호출", ""]
-  ]]],
-  n: ["핸들러·세이버 제한 표에서 이벤트 일으키기는 adjust_numbers와 save/save_modified에서만 허용돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."]
+  lvl: "심화", pre: ["RAP: 핸들러·세이버 메서드 안의 제한"],
+  g: [
+    ["규칙", [
+      ["bdef~evt", "bdef는 RAP BO 이름(interface를 쓰는 확장이면 interface BDEF 이름). evt는 BDEF나 BDEF 확장에 정의된 이벤트", ""],
+      ["FROM tab", "TYPE TABLE FOR EVENT. 늘 루트 키 %key, 파라미터가 있으면 %param", ""],
+      ["쓸 수 있는 곳", "Behavior Pool만. 세이버 메서드(save, save_modified)에서 일으키는 것을 추천. managed는 with additional save의 구현에서", ""],
+      ["Behavior Pool 밖에서 필요할 때", "Behavior Pool 글로벌 클래스에 로컬 클래스를 만들고 static 메서드로 감싸요", ""],
+      ["효과", "이벤트 핸들러 메서드 호출", ""]
+    ]]
+  ],
+  n: [
+    "핸들러·세이버 제한 표에서 이벤트 일으키기는 adjust_numbers와 save/save_modified에서만 허용돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."
+  ]
 },
 "RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)": {
-  src: ["abapeml_type_mapping.htm", "abapmapping_from_entity.htm", "abapset_flags.htm", "abapset_names.htm"],
-  p: [
-    "unmanaged BO처럼 기존(비 RAP) 타입과 함수를 RAP에 끌어올 때, BDEF derived type과 기존 타입의 필드 이름이 다르거나 control 정보가 따로 있으면 type mapping이 필요해요. 매핑은 먼저 BDEF에 정의돼 있어야 해요([[RAP BDL: mapping for (Type Mapping)]])."
-  ],
+  lvl: "심화", pre: ["CORRESPONDING #( )", "RAP BDL: mapping for (Type Mapping)"],
+  p: ["unmanaged BO처럼 기존(비 RAP) 타입과 함수를 RAP에 끌어올 때, BDEF derived type과 기존 타입의 필드 이름이 다르거나 control 정보가 따로 있으면 type mapping이 필요해요. 매핑은 먼저 BDEF에 정의돼 있어야 해요([[RAP BDL: mapping for (Type Mapping)]])."],
   g: [
     ["CORRESPONDING 변형", [
       ["ntype = CORRESPONDING dtype|#( in_d MAPPING FROM ENTITY )", "입력 derived type(TABLE FOR UPDATE 등) → 기존 타입", ""],
@@ -27084,10 +27429,18 @@ Object.assign(DETAIL, {
       ["short dump", "TCHK_TYPE_LOAD(이름 타입 부적합), BEHAVIOR_FLAGS_NAMES_ERROR(derived type 쪽 타입 부적합, 매핑 없음)", ""]
     ], ["문법", "의미", "비고"]]
   ],
-  n: ["일반 CORRESPONDING 문법은 [[CORRESPONDING #( )]]에서 봐요."]
+  n: [
+    "일반 CORRESPONDING 문법은 [[CORRESPONDING #( )]]에서 봐요."
+  ],
+  src: [
+    "abapeml_type_mapping.htm",
+    "abapmapping_from_entity.htm",
+    "abapset_flags.htm",
+    "abapset_names.htm"
+  ]
 },
 "RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR": {
-  src: ["abaprap_cl_abap_behv_aux.htm", "abapcl_abap_behvdescr.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["CL_ABAP_BEHV_AUX", [
       ["GET_CURRENT_PHASE", "지금 단계: 상호작용 단계, early save, late save", ""],
@@ -27100,15 +27453,25 @@ Object.assign(DETAIL, {
       ["CREATE_DATA", "derived type 데이터 객체 생성(CRUD, action)", ""],
       ["GET_ABS_TYPENAME", "엔티티·동작의 절대 타입 이름", ""],
       ["SET_CONTROL_FLAG, GET_CONTROL_FLAG, GET_CONTROL_FIELDS", "%control 채우기·읽기", ""],
-      ["GET_FOREIGN_ENTITIES", "foreign entity와 alias", ""],
-      ["GET_CONTRACTS", "API 분류", ""]
+      ["GET_FOREIGN_ENTITIES", "foreign entity와 alias", ""]
     ], ["메서드", "하는 일", "비고"]]
   ],
-  n: ["early·late save 단계에서는 GET_CURRENT_CONTEXT의 from_projection 말고 다른 성분은 의미가 없어요.", "for_permissions로 modify 요청 처리 중 권한·feature control을 두 번 검사하지 않게 할 수 있어요.", "쓰임 예: interface BDEF로 접근하면 요청이 기반 BO로 바로 넘어가는데, 기반 BO 구현이 어떤 interface(또는 projection 확장 엔티티)를 통해 불렸는지 알고 싶을 때."],
-  chk: ["GET_CURRENT_CONTEXT의 출력 파라미터 전체 목록은 원문 표를 다 확인하지 못했어요. 클래스 문서에서 확인해요."]
+  n: [
+    "early·late save 단계에서는 GET_CURRENT_CONTEXT의 from_projection 말고 다른 성분은 의미가 없어요.",
+    "for_permissions로 modify 요청 처리 중 권한·feature control을 두 번 검사하지 않게 할 수 있어요.",
+    "쓰임 예: interface BDEF로 접근하면 요청이 기반 BO로 바로 넘어가는데, 기반 BO 구현이 어떤 interface(또는 projection 확장 엔티티)를 통해 불렸는지 알고 싶을 때.",
+    "나머지 옵션과 주의는 [[RAP: CL_ABAP_BEHV_AUX, CL_ABAP_BEHVDESCR, 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "GET_CURRENT_CONTEXT의 출력 파라미터 전체 목록은 원문 표를 다 확인하지 못했어요. 클래스 문서에서 확인해요."
+  ],
+  src: [
+    "abaprap_cl_abap_behv_aux.htm",
+    "abapcl_abap_behvdescr.htm"
+  ]
 },
 "RAP: 구현 규칙 (RAP BO Contract)": {
-  src: ["abenabap_rap_other.htm"],
+  lvl: "심화", pre: ["RAP: 핸들러·세이버 메서드 안의 제한", "Controlled SAP LUW (CL_ABAP_TX)"],
   g: [
     ["체크포인트 그룹", [
       ["CC_STMT", "Controlled SAP LUW 검사: 트랜잭션 단계별 금지 문장·동작", "BEHAVIOR_ILLEGAL_STATEMENT, BEHAVIOR_ILLEGAL_STMT_IN_CALL"],
@@ -27121,12 +27484,17 @@ Object.assign(DETAIL, {
       ["with additional implementation draft action의 잘못된 구현", "edit, discard, activate는 failed를 돌려주면 안 되고, edit, discard, activate, resume은 state message(%state_area)를 돌려주면 안 돼요", ""],
       ["잘못된 권한 검사", "권한 컨텍스트를 정의했다면 own 컨텍스트에 없거나 다른 컨텍스트로 꺼지지 않은 권한 객체 검사는 안 돼요", "BEHAVIOR_UNEXPECTED_AUTH_CHECK"],
       ["잘못된 임시 키 매핑", "소비자는 최종 키가 없는 임시 키의 매핑을 요청하면 안 돼요(세션 중 지운 인스턴스 등). 제공자는 실패하지 않은 모든 임시 키를 매핑해야 해요", ""],
-      ["static feature control 무시", "readonly 필드를 update하거나 mandatory 필드 없이 create하면 안 돼요", ""],
-      ["불필요·모호한 요청", "바뀌는 필드 없는 update, 같은 인스턴스의 중복 update·delete, 액션·함수 중복 실행", ""],
-      ["augment 잘못 사용", "원래 요청의 필드를 덮어쓰지 않기(%control 중복 금지). 새 인스턴스는 RELATING으로 원래 인스턴스와 연결", ""]
+      ["static feature control 무시", "readonly 필드를 update하거나 mandatory 필드 없이 create하면 안 돼요", ""]
     ], ["위반", "규칙", "비고"]]
   ],
-  n: ["체크포인트 그룹을 켜면 위반을 로그로 남기거나 런타임 오류로 만들 수 있어요(SAAB).", "단계별 금지 문장은 [[RAP: 핸들러·세이버 메서드 안의 제한]], 개념은 [[Controlled SAP LUW (CL_ABAP_TX)]]에서 봐요. 전체 계약은 RAP 개발 가이드의 RAP Business Object Contract 절에 있어요."]
+  n: [
+    "체크포인트 그룹을 켜면 위반을 로그로 남기거나 런타임 오류로 만들 수 있어요(SAAB).",
+    "단계별 금지 문장은 [[RAP: 핸들러·세이버 메서드 안의 제한]], 개념은 [[Controlled SAP LUW (CL_ABAP_TX)]]에서 봐요. 전체 계약은 RAP 개발 가이드의 RAP Business Object Contract 절에 있어요.",
+    "나머지 옵션과 주의는 [[RAP: 구현 규칙 (RAP BO Contract), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenabap_rap_other.htm"
+  ]
 }
 });
 
@@ -28539,7 +28907,6 @@ N("MOVE", "source에 생성자 식, 테이블 식, 계산식을 못 쓰고, dest
   "EXACT 없이 변환 예외를 처리하면 대상의 값은 정해지지 않아요. EXACT를 쓰면 source는 데이터 오브젝트만 되고, EXACT 없이는 함수형 메서드 호출과 일부 내장 함수도 source로 쓸 수 있어요.",
   "열거형(enumerated) 오브젝트에 MOVE EXACT나 EXACT 연산자를 쓰면 원래 안 되는 대입(숫자 값 대입)이 가능해져요.",
   "MOVE source ?TO destination은 destination ?= source와 같아요. 둘 다 참조 타입이어야 하고 ?TO는 다운캐스트를 허용하고 TO는 업캐스트만 허용해요.");
-N("COMPUTE", "옛 계산 문장은 모두 쓰지 않는 대신 계산식과 += -= *= /= 대입 연산자를 써요. COMPUTE, ADD, SUBTRACT, MULTIPLY, DIVIDE, 그리고 -CORRESPONDING, ADD ... THEN ... UNTIL이 이 장에 있어요.");
 N("SEARCH", "SEARCH를 FIND로 옮길 때 주의할 점: ENDING AT에 검색 대상 길이보다 큰 위치를 줄 수 있었지만 FIND의 SECTION OF에서는 예외가 나요. STARTING AT에 길이보다 큰 위치를 주면 SEARCH는 sy-subrc를 4로 두지만 FIND의 SECTION OF는 예외가 나요. STARTING AT에 위치 0을 주면 SEARCH는 sy-subrc 4이지만 FIND의 오프셋 -1은 예외예요. SEARCH는 못 찾아도 sy-fdpos를 채우지만 FIND는 sy-fdpos를 바꾸지 않으므로 FIND 뒤에 sy-fdpos를 평가하면 안 돼요. 문자열 함수로 옮기면 규칙이 또 달라서 함수 뒤에는 시스템 필드를 평가할 수 없어요.");
 N("DETAIL", "옛 서식 장에는 DETAIL(FORMAT INTENSIFIED OFF), SUMMARY(FORMAT INTENSIFIED ON), INPUT(FORMAT INPUT ON)이 있고 모두 클래스 안에서 금지예요.");
 N("SUMMING", "옛 계산 장에는 MINIMUM, MAXIMUM, SUMMING이 있어요. 각각 WRITE로 출력한 값의 최소(min_dobj), 최대(max_dobj), 합계(sum_dobj)를 암묵적 전역 변수에 모아요. 프로그램에서 한 번만 쓸 수 있고 클래스에서 금지예요. SUMMING은 숫자 오브젝트만 되고 숫자로 해석할 수 없거나 합계가 넘치면 잡을 수 없는 예외예요. 대체: nmin, nmax 내장 함수와 직접 계산.");
@@ -28623,6 +28990,18 @@ Object.assign(DETAIL["SE03"], {"lvl": "심화", "pre": ["SE09", "SE21"]});
 Object.assign(DETAIL["STMS"], {"lvl": "심화", "pre": ["SE09", "SE01"]});
 Object.assign(DETAIL["SPDD"], {"lvl": "심화", "pre": ["SE11"]});
 Object.assign(DETAIL["SPAU"], {"lvl": "심화", "pre": ["SPDD", "SNOTE"]});
+
+// ===== 묶음 25: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["ADD"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["ADD n TO 변수.", "변수에 n을 더해요.", "변수 += n."]]]], "n": []});
+Object.assign(DETAIL["ADD-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["ADD-CORRESPONDING s1 TO s2.", "이름이 같은 숫자 필드끼리 더해요.", "s2-f1 += s1-f1. (필드마다)"]]]], "n": []});
+Object.assign(DETAIL["ADD, THEN, UNTIL"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["ADD f1 THEN f2 UNTIL fn GIVING sum.", "메모리에 나란한 필드를 차례로 더해요.", "REDUCE #( INIT s = 0 FOR ... NEXT s = s + ... )"]]]], "n": []});
+Object.assign(DETAIL["ASSIGN, LOCAL COPY"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["ASSIGN LOCAL COPY OF ...", "서브루틴 안 지역 복사본이에요.", "지역 변수를 DATA로 만들어요."]]]], "n": []});
+Object.assign(DETAIL["COMPUTE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["COMPUTE x = 식.", "COMPUTE는 아무 효과가 없는 접두어예요.", "x = 식."]]]], "n": ["옛 계산 문장은 모두 쓰지 않는 대신 계산식과 += -= *= /= 대입 연산자를 써요. COMPUTE, ADD, SUBTRACT, MULTIPLY, DIVIDE, 그리고 -CORRESPONDING, ADD ... THEN ... UNTIL이 이 장에 있어요."]});
+Object.assign(DETAIL["DIVIDE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DIVIDE 변수 BY n.", "변수를 n으로 나눠요.", "변수 /= n."]]]], "n": []});
+Object.assign(DETAIL["DIVIDE-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["DIVIDE-CORRESPONDING s1 BY s2.", "이름이 같은 필드끼리 나눠요.", "s1-f1 /= s2-f1."]]]], "n": []});
+Object.assign(DETAIL["MOVE PERCENTAGE"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MOVE a TO b PERCENTAGE n.", "a의 앞 n%만 옮겨요.", "b = substring( val = a len = ... )."]]]], "n": []});
+Object.assign(DETAIL["MULTIPLY"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MULTIPLY 변수 BY n.", "변수에 n을 곱해요.", "변수 *= n."]]]], "n": []});
+Object.assign(DETAIL["MULTIPLY-CORRESPONDING"], {"lvl": "심화", "pre": [], "g": [["옛 형태와 지금 형태", [["MULTIPLY-CORRESPONDING s1 BY s2.", "이름이 같은 필드끼리 곱해요.", "s1-f1 *= s2-f1."]]]], "n": []});
 
 // ===== 묶음 4: 코드로 만들어지는 항목의 단계·선행 항목 =====
 Object.assign(DETAIL["SE11"], {"lvl": "입문", "pre": [], "g": [["자주 쓰는 메뉴·탭·버튼", [["생성 / 변경 / 표시", "첫 화면에서 객체를 새로 만들거나 열어요.", ""], ["표시↔변경", "Display 모드와 Change(Edit) 모드를 바꿔요.", "Ctrl+F1"], ["검사(Check)", "문법과 일관성을 검사해요.", "Ctrl+F2"], ["활성화(Activate)", "저장한 내용을 활성 버전으로 만들어요. 활성화해야 다른 프로그램에서 써요.", "Ctrl+F3"], ["Where-Used List", "이 객체를 쓰는 곳을 찾아요. 바꾸기 전에 영향 범위를 봐요.", "Ctrl+Shift+F3"], ["Technical Settings", "Data Class, Size Category, 버퍼링을 정해요. [[DDIC: 기술 설정 (Technical Settings)]]", ""]], ["메뉴·탭·버튼", "하는 일", "단축키"]], ["비슷한 코드와 차이", [["[[SE16]]", "SE16은 데이터를 보는 화면이에요. 테이블 정의는 SE11에서 바꿔요.", ""], ["[[SE14]]", "SE14는 DB 테이블 자체를 맞추거나 다시 만들어요. 정의 변경은 SE11에서 해요.", ""], ["[[SE80]]", "SE80에서도 DDIC 객체를 열 수 있어요. 패키지 단위로 볼 때 편해요.", ""]], ["코드", "차이"]]], "n": ["Field를 바꾼 뒤 활성화하면 DB 변환이 필요할 수 있어요. 데이터가 많으면 SE14에서 상태를 봐요.", "나머지 옵션과 주의는 [[SE11, 세부]]에 모아 뒀어요."]});
