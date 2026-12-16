@@ -12,8 +12,8 @@
 | 2 | 진도표 11~16장 (19개): LEAVE LIST-PROCESSING, 텍스트 심볼 (text-xxx), APPEND, MODIFY itab, DELETE itab, SORT itab, INSERT itab, TYPES, 테이블 타입, SELECT, JOIN, CALL SCREEN, MODULE, SET PF-STATUS, SET TITLEBAR, SET SCREEN, LEAVE SCREEN, LEAVE PROGRAM, dynpro: PROCESS (PBO, PAI, POH, POV), CALL FUNCTION, FUNCTION | 끝 |
 | 3 | 입문 36개 (목록: dict_plan.json 묶음 3) | 끝 |
 | 4 | 입문 35개 (목록: dict_plan.json 묶음 4) | 끝 |
-| 5~12 | 기본 319개 (묶음마다 40개 안팎, 목록: dict_plan.json) | 5 끝 |
-| 13~29 | 심화(옛 문법 172개는 심화의 뒤쪽) 695개 (묶음마다 40개 안팎, 목록: dict_plan.json) | |
+| 5~12 | 기본 319개 (묶음마다 40개 안팎, 목록: dict_plan.json) | 끝 |
+| 13~29 | 심화(옛 문법 172개는 심화의 뒤쪽) 695개 (묶음마다 40개 안팎, 목록: dict_plan.json) | 끝 |
 
 ## 기록
 
@@ -54,3 +54,4 @@
 | 2026-12-16 | 묶음 27 (41개, 단계별 항목) 구조 정리: lvl·pre 추가, gv_/gs_/gt_ 이름 정리, 길이·묶음 수 한도를 넘는 옵션은 '항목, 세부' 하위 항목으로 옮김(내용은 지우지 않음), 보충 파일의 병합된 호출 제거. 예제 실행·원문 대조는 하지 않음 | 묶음 28 |
 | 2026-12-16 | 묶음 28 (41개, 단계별 항목) 구조 정리: lvl·pre 추가, gv_/gs_/gt_ 이름 정리, 길이·묶음 수 한도를 넘는 옵션은 '항목, 세부' 하위 항목으로 옮김(내용은 지우지 않음), 보충 파일의 병합된 호출 제거. 예제 실행·원문 대조는 하지 않음 | 묶음 29 |
 | 2026-12-16 | 묶음 29 (39개, 단계별 항목) 구조 정리: lvl·pre 추가, gv_/gs_/gt_ 이름 정리, 길이·묶음 수 한도를 넘는 옵션은 '항목, 세부' 하위 항목으로 옮김(내용은 지우지 않음), 보충 파일의 병합된 호출 제거. 예제 실행·원문 대조는 하지 않음 | 묶음 30 |
+| 2026-12-16 | 묶음 6~29 마무리: 상세가 2,500자를 넘던 7개를 '항목, 세부'로 나눔, MESSAGE 선행 항목의 순환·단계 오류 수정, PARAMETERS 예제의 p_ 이름 정리(SUBMIT, SELECTION-SCREEN, LDB 등). 전체 1,379개(하위 항목 포함)에 lvl·pre가 들어갔고 선행 항목 단계 오류·한도 초과는 0 | 사용자가 dict-batch-2, 3, dict-batches-4plus를 확인한 뒤 /deploy로 main에 반영. 묶음 5~29는 구조 정리만 했으니 예제 실행·원문 대조는 따로 |

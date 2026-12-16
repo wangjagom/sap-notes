@@ -34,7 +34,7 @@ Object.assign(DETAIL, {
 });
 
 D.push(
-["ABAP Cloud: 버전별 언어 요소","abenrestricted_abap_elements.htm","gdl",0,"ABAP 언어 요소마다 Standard ABAP, ABAP for Cloud Development, ABAP for Key Users에서 쓸 수 있는지를 표로 정리한 원본 목록이에요. Standard ABAP은 모든 요소를 허용하고, 제한 버전은 일부만 허용해요.","\" ABAP for Cloud Development에서는 쓸 수 없는 예: 클래식 리스트, 선택 화면, 직접 파일 접근\n\" WRITE gv_text.\n\" PARAMETERS p_carrid TYPE s_carr_id.\n\" CALL TRANSACTION 'SE38'.\n\n\" 쓸 수 있는 예\nASSERT gv_seats >= 0.\nFINAL(gv_text) = |{ gv_seats } seats|.","릴리스 계약과 접근 규칙은 [[ABAP Cloud: 릴리스 계약 (C0~C4)]]를 봐요."]
+["ABAP Cloud: 버전별 언어 요소","abenrestricted_abap_elements.htm","gdl",0,"ABAP 언어 요소마다 Standard ABAP, ABAP for Cloud Development, ABAP for Key Users에서 쓸 수 있는지를 표로 정리한 원본 목록이에요. Standard ABAP은 모든 요소를 허용하고, 제한 버전은 일부만 허용해요.","\" ABAP for Cloud Development에서는 쓸 수 없는 예: 클래식 리스트, 선택 화면, 직접 파일 접근\n\" WRITE gv_text.\n\" PARAMETERS pa_carrid TYPE s_carr_id.\n\" CALL TRANSACTION 'SE38'.\n\n\" 쓸 수 있는 예\nASSERT gv_seats >= 0.\nFINAL(gv_text) = |{ gv_seats } seats|.","릴리스 계약과 접근 규칙은 [[ABAP Cloud: 릴리스 계약 (C0~C4)]]를 봐요."]
 );
 Object.assign(DETAIL, {
 "ABAP Cloud: 버전별 언어 요소": {
