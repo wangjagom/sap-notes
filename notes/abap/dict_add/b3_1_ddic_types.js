@@ -6,7 +6,7 @@ D.push(
 ["DDIC: Domain","abenddic_domains.htm","ddic",0,"기본 타입의 기술 속성(Built-in 타입, 길이, 소수 자리)과 값 범위(Fixed Value, 구간), 출력 속성을 정의하는 객체예요. Data Element만 Domain을 쓸 수 있고, 프로그램에서 TYPE 뒤에 Domain 이름을 직접 쓸 수는 없어요. 하나의 Domain을 여러 Data Element가 같이 써요.","\" Domain S_CLASS: CHAR 1, Fixed Value C / F / Y\n\" Data Element S_CLASS → Domain S_CLASS\nDATA gv_class TYPE s_class.   \" Domain이 아니라 Data Element를 써요\n\ngv_class = 'X'.   \" 프로그램 안에서는 값 범위를 검사하지 않아요",""],
 ["DDIC: Structure","abenddic_structures.htm","ddic",0,"여러 성분(필드)을 묶은 전역 구조체 타입이에요. 성분은 Data Element, Built-in 타입, 다른 Structure(하위 구조체), Table Type, 참조 타입이 될 수 있어요. 프로그램에서 TYPE으로 구조체 변수를 만들 때 써요.","\" SE11 → Data type → Structure ZS_FLIGHT_INFO\n\"   CARRID  S_CARR_ID\n\"   CONNID  S_CONN_ID\n\"   FLDATE  S_DATE\nDATA gs_info TYPE zs_flight_info.\n\nSELECT SINGLE carrid, connid, fldate\n  FROM sflight\n  INTO CORRESPONDING FIELDS OF @gs_info.",""],
 ["DDIC: Enhancement Category","abenddic_structures_enh_cat.htm","ddic",0,"SAP가 준 Structure나 Database Table을 나중에 Customizing Include·Append Structure로 늘릴 수 있는지, 늘린다면 어떤 타입만 되는지 정한 분류예요. 문법 검사가 이 분류를 보고 '나중에 확장되면 문제가 될 수 있는 코드'에 경고를 줘요.","\" SE11 메뉴: Extras → Enhancement Category\n\" DDIC DDL에서는\n@AbapCatalog.enhancement.category : #EXTENSIBLE_CHARACTER_NUMERIC\ndefine structure zs_demo {\n  carrid : s_carr_id;\n}",""],
-["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA ls_cust TYPE zs_customer.\n\nls_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(ls_addr) = ls_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
+["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA gs_cust TYPE zs_customer.\n\ngs_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(gs_addr) = gs_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
 ["DDIC DDL: DEFINE STRUCTURE","abenddicddl_define_structure.htm","ddic",0,"ADT(Eclipse)에서 DDIC Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 앞에 필수 애너테이션(짧은 설명, Enhancement Category)을 쓰고, { } 안에 성분과 INCLUDE를 세미콜론으로 나눠 적어요. SE11 화면에서 정하는 속성을 모두 쓸 수 있어요.","@EndUserText.label : 'Flight info'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\ndefine structure zs_flight_info {\n  carrid    : s_carr_id;\n  connid    : s_conn_id;\n  @Semantics.amount.currencyCode : 'zs_flight_info.currency'\n  price     : s_price;\n  currency  : s_currcode;\n  note      : abap.char(40);\n  addr      : include zs_address with suffix _ho;\n}",""],
 ["DDIC: Table Type","abenddic_table_types.htm","ddic",0,"인터널 테이블의 타입을 전역으로 정의한 DDIC 객체예요. 줄 타입, 테이블 종류(Standard/Sorted/Hashed 등), 테이블 키를 정해요. TYPES ... TABLE OF로 정할 수 있는 것과 똑같아요. 메서드·함수 모듈 파라미터 타입으로 많이 써요.","\" SE11 → Data type → Table Type ZTT_SPFLI\n\"   줄 타입 SPFLI, Sorted, 키 CARRID CONNID (Unique)\nDATA gt_spfli TYPE ztt_spfli.\n\nSELECT * FROM spfli INTO TABLE @gt_spfli.",""],
 ["DDIC: Type Pool","abenddic_type_groups.htm","ddic",1,"TYPE-POOL로 시작하는 DDIC 관리 프로그램이에요. 전역 타입·상수·매크로를 담아요. 이름은 5글자까지예요. 지금은 새로 만들지 않아요.","\" 기존 Type Pool 사용 (예: ABAP)\nDATA lv_flag TYPE abap_bool.\nlv_flag = abap_true.","새로 만들 때는 전역 클래스나 인터페이스의 PUBLIC SECTION에 TYPES와 CONSTANTS를 정의해요. 기존 Type Pool은 계속 쓸 수 있어요."]
@@ -135,7 +135,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Enhancement Category": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["분류 (SE11 / DDL 값)", [
       ["Not classified (#NOT_CLASSIFIED)", "분류 없음. 기존 객체 표시용이에요. 새 객체에는 쓰지 않아요", ""],
@@ -153,18 +153,17 @@ Object.assign(DETAIL, {
   n: [
     "확장 때문에 구조체의 조각(fragment) 모양이 바뀌면 대입·비교·오프셋 접근이 깨질 수 있어서 이 분류가 있어요.",
     "평평한 성분만 있어도 'deep'으로 분류하면, 나중에 깊은 성분이 붙을 것을 가정하고 경고해요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Include Structure": {
-  src: [],
-  p: [
-    "Include는 최대 9단계까지 겹칠 수 있어요. 포함된 필드는 여전히 원래 구조체 소속이라 그쪽에서만 고칠 수 있어요. 필요하면 포함된 필드를 '직접 필드'로 바꿔 연결을 끊을 수 있어요.",
-    "그룹 이름은 묶어서 부르는 별명일 뿐 이름 충돌을 풀어 주지 않아요. 접미사는 성분 이름을 실제로 바꿔요. 접미사를 쓰면 원래 성분 이름은 27글자까지만 돼요.",
-    "ABAP의 INCLUDE TYPE ... AS name RENAMING WITH SUFFIX와 같은 개념이에요. 다만 DDIC에서는 그룹 이름 없이 접미사만 줄 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Include는 최대 9단계까지 겹칠 수 있어요. 포함된 필드는 여전히 원래 구조체 소속이라 그쪽에서만 고칠 수 있어요. 필요하면 포함된 필드를 '직접 필드'로 바꿔 연결을 끊을 수 있어요.", "그룹 이름은 묶어서 부르는 별명일 뿐 이름 충돌을 풀어 주지 않아요. 접미사는 성분 이름을 실제로 바꿔요. 접미사를 쓰면 원래 성분 이름은 27글자까지만 돼요.", "ABAP의 INCLUDE TYPE ... AS name RENAMING WITH SUFFIX와 같은 개념이에요. 다만 DDIC에서는 그룹 이름 없이 접미사만 줄 수 있어요."],
   g: [
     ["Include 옵션", [
-      ["Group Name", "포함된 성분 전체를 한 이름으로 접근", "ls_week-monday"],
+      ["Group Name", "포함된 성분 전체를 한 이름으로 접근", "gs_week-monday"],
       ["Suffix (3글자)", "각 성분 이름 뒤에 붙여 충돌 방지", "WORK_MO"],
       ["Check Table / Search Help", "포함한 쪽에서 성분별로 더하거나 바꿀 수 있어요", ""],
       ["직접 필드로 바꾸기", "원래 구조체와 연결을 끊어요", ""]
@@ -175,14 +174,14 @@ Object.assign(DETAIL, {
     "그룹 이름은 MOVE-CORRESPONDING, SELECT INTO CORRESPONDING에서 무시되고, ABAP SQL 열 이름으로도 못 써요.",
     "SE11의 '성분 상속'(정의를 복사)과는 달라요. 복사는 원래 구조체와 연결이 없어요.",
     "CDS 엔티티는 Include로 넣을 수 없어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE STRUCTURE": {
-  src: ["abenddic_define_structure.htm", "abenddicddl_define_struct_props.htm", "abenddicddl_define_ext_annos.htm", "abenddicddl_define_struct_comps.htm", "abenddicddl_define_struct_cmpprps.htm", "abenddicddl_define_struct_valuhelp.htm", "abenddicddl_define_struct_incl.htm", "abenddicddl_define_struct_comp_ext.htm"],
-  p: [
-    "소스 코드 자체는 저장·이송되지 않아요. 열 때 시스템 테이블의 메타데이터로 소스를 만들어 보여 주고, 저장하면 소스에서 메타데이터를 뽑아 저장해요.",
-    "주석은 // 와 /* ... */ 를 쓸 수 있어요. Activation Type은 DEFINE STRUCTURE로 바꿀 수 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["소스 코드 자체는 저장·이송되지 않아요. 열 때 시스템 테이블의 메타데이터로 소스를 만들어 보여 주고, 저장하면 소스에서 메타데이터를 뽑아 저장해요.", "주석은 // 와 /* ... */ 를 쓸 수 있어요. Activation Type은 DEFINE STRUCTURE로 바꿀 수 없어요."],
   g: [
     ["필수 애너테이션 (structure_annos)", [
       ["@EndUserText.label : '...'", "구조체 짧은 설명(원래 언어)", "'Flight info'"],
@@ -194,10 +193,7 @@ Object.assign(DETAIL, {
       ["comp : REFERENCE TO any_type", "참조 성분", "ref : reference to cl_salv_table;"],
       ["comp : struct [BOXED]", "하위 구조체. BOXED면 Static Box", "addr : zs_address boxed;"],
       ["comp : table_type", "테이블 성분", "items : ztt_item;"],
-      ["KEY", "Key Field 표시(Lock Object용). 테이블에 포함되면 효과 없어요", "key carrid : s_carr_id;"],
-      ["NOT NULL", "초기값 플래그. 테이블에 포함될 때 의미가 있어요", ""],
-      ["WITH VALUE HELP sh WHERE p = struct.comp", "Search Help 연결. 모든 파라미터를 성분에 묶어요", ""],
-      ["WITH FOREIGN KEY ...", "Foreign Key(테이블에 포함될 때 의미)", ""]
+      ["KEY", "Key Field 표시(Lock Object용). 테이블에 포함되면 효과 없어요", "key carrid : s_carr_id;"]
     ], ["모양", "하는 일", "예"]],
     ["성분 애너테이션 (component_annos)", [
       ["@EndUserText.label", "성분 짧은 설명", ""],
@@ -205,22 +201,23 @@ Object.assign(DETAIL, {
       ["@AbapCatalog.textLanguage", "LANG 성분을 Text Language로 표시", ""],
       ["@Semantics.amount.currencyCode", "CURR 성분의 참조 CUKY 필드", "'zs_x.currency'"],
       ["@Semantics.quantity.unitOfMeasure", "QUAN 성분의 참조 UNIT 필드", "'zs_x.unit'"]
-    ], ["애너테이션", "하는 일", "예"]],
-    ["Include와 EXTEND", [
-      ["[group :] INCLUDE struct [WITH SUFFIX suf]", "Include Structure 넣기", "addr : include zs_address with suffix _ho;"],
-      ["EXTEND comp : value_help foreign_key", "포함된 성분의 Search Help·Foreign Key를 덮어써요. 둘 중 하나는 꼭 있어야 해요", ""]
-    ], ["모양", "하는 일", "예"]],
-    ["확장 애너테이션 (ext_annos, C0 릴리스용)", [
-      ["@AbapCatalog.enhancement.fieldSuffix", "확장 필드에 붙일 3글자 접미사. 고객·파트너 객체는 Y나 Z로 시작", "'ZFL'"],
-      ["@AbapCatalog.enhancement.quotaMaximumFields", "고객·파트너가 붙일 수 있는 필드 수(0~1000, 권장 100~560)", "200"],
-      ["@AbapCatalog.enhancement.quotaMaximumBytes", "붙일 수 있는 바이트 수(원본 합계 2^19-1 이하, 권장 1,000~56,000)", "10000"],
-      ["@AbapCatalog.enhancement.quotaShareCustomer / quotaSharePartner", "고객·파트너 몫(%). 합 100, 지금은 50으로 강제", "50"]
     ], ["애너테이션", "하는 일", "예"]]
   ],
   n: [
     "확장 애너테이션은 ADT에서만 관리할 수 있어요. SE11은 지원하지 않아요.",
     "필드 수 기술 한계: SAP_BASIS 테이블 750, Row Store 테이블 1000, Column Store 테이블 1500, Structure 9999.",
-    "같은 애너테이션을 DEFINE TABLE과 EXTEND TYPE에서도 써요([[DDIC DDL: DEFINE TABLE]], [[DDIC DDL: EXTEND TYPE]])."
+    "같은 애너테이션을 DEFINE TABLE과 EXTEND TYPE에서도 써요([[DDIC DDL: DEFINE TABLE]], [[DDIC DDL: EXTEND TYPE]]).",
+    "나머지 옵션과 주의는 [[DDIC DDL: DEFINE STRUCTURE, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_define_structure.htm",
+    "abenddicddl_define_struct_props.htm",
+    "abenddicddl_define_ext_annos.htm",
+    "abenddicddl_define_struct_comps.htm",
+    "abenddicddl_define_struct_cmpprps.htm",
+    "abenddicddl_define_struct_valuhelp.htm",
+    "abenddicddl_define_struct_incl.htm",
+    "abenddicddl_define_struct_comp_ext.htm"
   ]
 },
 "DDIC: Table Type": {

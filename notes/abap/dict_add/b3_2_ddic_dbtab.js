@@ -58,10 +58,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 기술 설정 (Technical Settings)": {
-  src: ["abenddic_database_tables_dat_type.htm", "abenddic_database_tables_siz_cat.htm", "abenddic_database_tables_protocol.htm", "abenddic_database_tables_storage.htm", "abenddic_database_tables_load_unit.htm", "abenddic_database_tables_act_type.htm"],
-  p: [
-    "Table Category와 Activation Type을 뺀 기술 설정은 테이블과 따로 활성화·이송되는 독립 객체예요. 의미 없는 조합은 ATC 검사가 오류로 알려 줘요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Table Category와 Activation Type을 뺀 기술 설정은 테이블과 따로 활성화·이송되는 독립 객체예요. 의미 없는 조합은 ATC 검사가 오류로 알려 줘요."],
   g: [
     ["Data Class (Oracle에서만 효과)", [
       ["APPL0", "마스터 데이터. 거의 안 바뀌어요", "주소, 거래처"],
@@ -79,26 +77,21 @@ Object.assign(DETAIL, {
       ["rec/client", "프로필 파라미터: ALL / 클라이언트 목록 / OFF", ""],
       ["제한", "한 줄이 16000바이트를 넘으면 안 돼요. 서브쿼리 INSERT 안 돼요.", ""],
       ["확인", "CL_DBI_UTILITIES=>IS_LOGGING_ON", ""]
-    ], ["항목", "내용", "예"]],
-    ["Storage Type (SAP HANA에서만)", [
-      ["Column Store", "분석용 데이터, 아주 많은 줄(압축), Full Text Index, HANA 전용 타입", "기본으로 권장"],
-      ["Row Store", "한 줄씩 자주 읽고 쓰는 테이블. GTT는 이것만 돼요", ""]
-    ], ["값", "언제", "예"]],
-    ["Load Unit (SAP HANA)", [
-      ["Column Preferred (기본)", "처음 만들 때만 적용. DB 쪽에서 바꿔도 불일치로 보지 않아요", ""],
-      ["Page Preferred", "NSE로 디스크 페이지에 두고 필요할 때 읽어요. 크고 덜 쓰는 테이블", ""],
-      ["Column / Page Enforced", "DDIC 값이 DB에 강제되고 일관성 검사도 해요", ""],
-      ["제한", "Page Loadable은 Row Store, GTT, Data Aging 테이블에 못 써요", ""]
-    ], ["값", "뜻", "예"]],
-    ["Activation Type", [
-      ["00", "SE11에서 활성화. 일반 업무 테이블은 항상 이것", ""],
-      ["01, 02, 10", "커널·런타임용 SAP 내부 테이블 전용", ""]
-    ], ["값", "뜻", "예"]]
+    ], ["항목", "내용", "예"]]
   ],
   n: [
     "Logging을 켜면 테이블 접근이 느려지고, 많은 테이블에서 켜면 로그 테이블에 잠금 경합이 생길 수 있어요.",
     "Size Category F4 도움말에서 지금 테이블 기준 줄 수 구간을 볼 수 있어요.",
-    "버퍼링은 [[DDIC: 테이블 버퍼링]]을 봐요."
+    "버퍼링은 [[DDIC: 테이블 버퍼링]]을 봐요.",
+    "나머지 옵션과 주의는 [[DDIC: 기술 설정 (Technical Settings), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_database_tables_dat_type.htm",
+    "abenddic_database_tables_siz_cat.htm",
+    "abenddic_database_tables_protocol.htm",
+    "abenddic_database_tables_storage.htm",
+    "abenddic_database_tables_load_unit.htm",
+    "abenddic_database_tables_act_type.htm"
   ]
 },
 "DDIC: 테이블 버퍼링": {

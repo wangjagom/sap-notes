@@ -13881,7 +13881,7 @@ D.push(
 ["DDIC: Domain","abenddic_domains.htm","ddic",0,"기본 타입의 기술 속성(Built-in 타입, 길이, 소수 자리)과 값 범위(Fixed Value, 구간), 출력 속성을 정의하는 객체예요. Data Element만 Domain을 쓸 수 있고, 프로그램에서 TYPE 뒤에 Domain 이름을 직접 쓸 수는 없어요. 하나의 Domain을 여러 Data Element가 같이 써요.","\" Domain S_CLASS: CHAR 1, Fixed Value C / F / Y\n\" Data Element S_CLASS → Domain S_CLASS\nDATA gv_class TYPE s_class.   \" Domain이 아니라 Data Element를 써요\n\ngv_class = 'X'.   \" 프로그램 안에서는 값 범위를 검사하지 않아요",""],
 ["DDIC: Structure","abenddic_structures.htm","ddic",0,"여러 성분(필드)을 묶은 전역 구조체 타입이에요. 성분은 Data Element, Built-in 타입, 다른 Structure(하위 구조체), Table Type, 참조 타입이 될 수 있어요. 프로그램에서 TYPE으로 구조체 변수를 만들 때 써요.","\" SE11 → Data type → Structure ZS_FLIGHT_INFO\n\"   CARRID  S_CARR_ID\n\"   CONNID  S_CONN_ID\n\"   FLDATE  S_DATE\nDATA gs_info TYPE zs_flight_info.\n\nSELECT SINGLE carrid, connid, fldate\n  FROM sflight\n  INTO CORRESPONDING FIELDS OF @gs_info.",""],
 ["DDIC: Enhancement Category","abenddic_structures_enh_cat.htm","ddic",0,"SAP가 준 Structure나 Database Table을 나중에 Customizing Include·Append Structure로 늘릴 수 있는지, 늘린다면 어떤 타입만 되는지 정한 분류예요. 문법 검사가 이 분류를 보고 '나중에 확장되면 문제가 될 수 있는 코드'에 경고를 줘요.","\" SE11 메뉴: Extras → Enhancement Category\n\" DDIC DDL에서는\n@AbapCatalog.enhancement.category : #EXTENSIBLE_CHARACTER_NUMERIC\ndefine structure zs_demo {\n  carrid : s_carr_id;\n}",""],
-["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA ls_cust TYPE zs_customer.\n\nls_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(ls_addr) = ls_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
+["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA gs_cust TYPE zs_customer.\n\ngs_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(gs_addr) = gs_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
 ["DDIC DDL: DEFINE STRUCTURE","abenddicddl_define_structure.htm","ddic",0,"ADT(Eclipse)에서 DDIC Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 앞에 필수 애너테이션(짧은 설명, Enhancement Category)을 쓰고, { } 안에 성분과 INCLUDE를 세미콜론으로 나눠 적어요. SE11 화면에서 정하는 속성을 모두 쓸 수 있어요.","@EndUserText.label : 'Flight info'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\ndefine structure zs_flight_info {\n  carrid    : s_carr_id;\n  connid    : s_conn_id;\n  @Semantics.amount.currencyCode : 'zs_flight_info.currency'\n  price     : s_price;\n  currency  : s_currcode;\n  note      : abap.char(40);\n  addr      : include zs_address with suffix _ho;\n}",""],
 ["DDIC: Table Type","abenddic_table_types.htm","ddic",0,"인터널 테이블의 타입을 전역으로 정의한 DDIC 객체예요. 줄 타입, 테이블 종류(Standard/Sorted/Hashed 등), 테이블 키를 정해요. TYPES ... TABLE OF로 정할 수 있는 것과 똑같아요. 메서드·함수 모듈 파라미터 타입으로 많이 써요.","\" SE11 → Data type → Table Type ZTT_SPFLI\n\"   줄 타입 SPFLI, Sorted, 키 CARRID CONNID (Unique)\nDATA gt_spfli TYPE ztt_spfli.\n\nSELECT * FROM spfli INTO TABLE @gt_spfli.",""],
 ["DDIC: Type Pool","abenddic_type_groups.htm","ddic",1,"TYPE-POOL로 시작하는 DDIC 관리 프로그램이에요. 전역 타입·상수·매크로를 담아요. 이름은 5글자까지예요. 지금은 새로 만들지 않아요.","\" 기존 Type Pool 사용 (예: ABAP)\nDATA lv_flag TYPE abap_bool.\nlv_flag = abap_true.","새로 만들 때는 전역 클래스나 인터페이스의 PUBLIC SECTION에 TYPES와 CONSTANTS를 정의해요. 기존 Type Pool은 계속 쓸 수 있어요."]
@@ -14010,7 +14010,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Enhancement Category": {
-  src: [],
+  lvl: "심화", pre: [],
   g: [
     ["분류 (SE11 / DDL 값)", [
       ["Not classified (#NOT_CLASSIFIED)", "분류 없음. 기존 객체 표시용이에요. 새 객체에는 쓰지 않아요", ""],
@@ -14028,18 +14028,17 @@ Object.assign(DETAIL, {
   n: [
     "확장 때문에 구조체의 조각(fragment) 모양이 바뀌면 대입·비교·오프셋 접근이 깨질 수 있어서 이 분류가 있어요.",
     "평평한 성분만 있어도 'deep'으로 분류하면, 나중에 깊은 성분이 붙을 것을 가정하고 경고해요."
+  ],
+  src: [
+
   ]
 },
 "DDIC: Include Structure": {
-  src: [],
-  p: [
-    "Include는 최대 9단계까지 겹칠 수 있어요. 포함된 필드는 여전히 원래 구조체 소속이라 그쪽에서만 고칠 수 있어요. 필요하면 포함된 필드를 '직접 필드'로 바꿔 연결을 끊을 수 있어요.",
-    "그룹 이름은 묶어서 부르는 별명일 뿐 이름 충돌을 풀어 주지 않아요. 접미사는 성분 이름을 실제로 바꿔요. 접미사를 쓰면 원래 성분 이름은 27글자까지만 돼요.",
-    "ABAP의 INCLUDE TYPE ... AS name RENAMING WITH SUFFIX와 같은 개념이에요. 다만 DDIC에서는 그룹 이름 없이 접미사만 줄 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Include는 최대 9단계까지 겹칠 수 있어요. 포함된 필드는 여전히 원래 구조체 소속이라 그쪽에서만 고칠 수 있어요. 필요하면 포함된 필드를 '직접 필드'로 바꿔 연결을 끊을 수 있어요.", "그룹 이름은 묶어서 부르는 별명일 뿐 이름 충돌을 풀어 주지 않아요. 접미사는 성분 이름을 실제로 바꿔요. 접미사를 쓰면 원래 성분 이름은 27글자까지만 돼요.", "ABAP의 INCLUDE TYPE ... AS name RENAMING WITH SUFFIX와 같은 개념이에요. 다만 DDIC에서는 그룹 이름 없이 접미사만 줄 수 있어요."],
   g: [
     ["Include 옵션", [
-      ["Group Name", "포함된 성분 전체를 한 이름으로 접근", "ls_week-monday"],
+      ["Group Name", "포함된 성분 전체를 한 이름으로 접근", "gs_week-monday"],
       ["Suffix (3글자)", "각 성분 이름 뒤에 붙여 충돌 방지", "WORK_MO"],
       ["Check Table / Search Help", "포함한 쪽에서 성분별로 더하거나 바꿀 수 있어요", ""],
       ["직접 필드로 바꾸기", "원래 구조체와 연결을 끊어요", ""]
@@ -14050,14 +14049,14 @@ Object.assign(DETAIL, {
     "그룹 이름은 MOVE-CORRESPONDING, SELECT INTO CORRESPONDING에서 무시되고, ABAP SQL 열 이름으로도 못 써요.",
     "SE11의 '성분 상속'(정의를 복사)과는 달라요. 복사는 원래 구조체와 연결이 없어요.",
     "CDS 엔티티는 Include로 넣을 수 없어요."
+  ],
+  src: [
+
   ]
 },
 "DDIC DDL: DEFINE STRUCTURE": {
-  src: ["abenddic_define_structure.htm", "abenddicddl_define_struct_props.htm", "abenddicddl_define_ext_annos.htm", "abenddicddl_define_struct_comps.htm", "abenddicddl_define_struct_cmpprps.htm", "abenddicddl_define_struct_valuhelp.htm", "abenddicddl_define_struct_incl.htm", "abenddicddl_define_struct_comp_ext.htm"],
-  p: [
-    "소스 코드 자체는 저장·이송되지 않아요. 열 때 시스템 테이블의 메타데이터로 소스를 만들어 보여 주고, 저장하면 소스에서 메타데이터를 뽑아 저장해요.",
-    "주석은 // 와 /* ... */ 를 쓸 수 있어요. Activation Type은 DEFINE STRUCTURE로 바꿀 수 없어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["소스 코드 자체는 저장·이송되지 않아요. 열 때 시스템 테이블의 메타데이터로 소스를 만들어 보여 주고, 저장하면 소스에서 메타데이터를 뽑아 저장해요.", "주석은 // 와 /* ... */ 를 쓸 수 있어요. Activation Type은 DEFINE STRUCTURE로 바꿀 수 없어요."],
   g: [
     ["필수 애너테이션 (structure_annos)", [
       ["@EndUserText.label : '...'", "구조체 짧은 설명(원래 언어)", "'Flight info'"],
@@ -14069,10 +14068,7 @@ Object.assign(DETAIL, {
       ["comp : REFERENCE TO any_type", "참조 성분", "ref : reference to cl_salv_table;"],
       ["comp : struct [BOXED]", "하위 구조체. BOXED면 Static Box", "addr : zs_address boxed;"],
       ["comp : table_type", "테이블 성분", "items : ztt_item;"],
-      ["KEY", "Key Field 표시(Lock Object용). 테이블에 포함되면 효과 없어요", "key carrid : s_carr_id;"],
-      ["NOT NULL", "초기값 플래그. 테이블에 포함될 때 의미가 있어요", ""],
-      ["WITH VALUE HELP sh WHERE p = struct.comp", "Search Help 연결. 모든 파라미터를 성분에 묶어요", ""],
-      ["WITH FOREIGN KEY ...", "Foreign Key(테이블에 포함될 때 의미)", ""]
+      ["KEY", "Key Field 표시(Lock Object용). 테이블에 포함되면 효과 없어요", "key carrid : s_carr_id;"]
     ], ["모양", "하는 일", "예"]],
     ["성분 애너테이션 (component_annos)", [
       ["@EndUserText.label", "성분 짧은 설명", ""],
@@ -14080,22 +14076,23 @@ Object.assign(DETAIL, {
       ["@AbapCatalog.textLanguage", "LANG 성분을 Text Language로 표시", ""],
       ["@Semantics.amount.currencyCode", "CURR 성분의 참조 CUKY 필드", "'zs_x.currency'"],
       ["@Semantics.quantity.unitOfMeasure", "QUAN 성분의 참조 UNIT 필드", "'zs_x.unit'"]
-    ], ["애너테이션", "하는 일", "예"]],
-    ["Include와 EXTEND", [
-      ["[group :] INCLUDE struct [WITH SUFFIX suf]", "Include Structure 넣기", "addr : include zs_address with suffix _ho;"],
-      ["EXTEND comp : value_help foreign_key", "포함된 성분의 Search Help·Foreign Key를 덮어써요. 둘 중 하나는 꼭 있어야 해요", ""]
-    ], ["모양", "하는 일", "예"]],
-    ["확장 애너테이션 (ext_annos, C0 릴리스용)", [
-      ["@AbapCatalog.enhancement.fieldSuffix", "확장 필드에 붙일 3글자 접미사. 고객·파트너 객체는 Y나 Z로 시작", "'ZFL'"],
-      ["@AbapCatalog.enhancement.quotaMaximumFields", "고객·파트너가 붙일 수 있는 필드 수(0~1000, 권장 100~560)", "200"],
-      ["@AbapCatalog.enhancement.quotaMaximumBytes", "붙일 수 있는 바이트 수(원본 합계 2^19-1 이하, 권장 1,000~56,000)", "10000"],
-      ["@AbapCatalog.enhancement.quotaShareCustomer / quotaSharePartner", "고객·파트너 몫(%). 합 100, 지금은 50으로 강제", "50"]
     ], ["애너테이션", "하는 일", "예"]]
   ],
   n: [
     "확장 애너테이션은 ADT에서만 관리할 수 있어요. SE11은 지원하지 않아요.",
     "필드 수 기술 한계: SAP_BASIS 테이블 750, Row Store 테이블 1000, Column Store 테이블 1500, Structure 9999.",
-    "같은 애너테이션을 DEFINE TABLE과 EXTEND TYPE에서도 써요([[DDIC DDL: DEFINE TABLE]], [[DDIC DDL: EXTEND TYPE]])."
+    "같은 애너테이션을 DEFINE TABLE과 EXTEND TYPE에서도 써요([[DDIC DDL: DEFINE TABLE]], [[DDIC DDL: EXTEND TYPE]]).",
+    "나머지 옵션과 주의는 [[DDIC DDL: DEFINE STRUCTURE, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_define_structure.htm",
+    "abenddicddl_define_struct_props.htm",
+    "abenddicddl_define_ext_annos.htm",
+    "abenddicddl_define_struct_comps.htm",
+    "abenddicddl_define_struct_cmpprps.htm",
+    "abenddicddl_define_struct_valuhelp.htm",
+    "abenddicddl_define_struct_incl.htm",
+    "abenddicddl_define_struct_comp_ext.htm"
   ]
 },
 "DDIC: Table Type": {
@@ -14201,10 +14198,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 기술 설정 (Technical Settings)": {
-  src: ["abenddic_database_tables_dat_type.htm", "abenddic_database_tables_siz_cat.htm", "abenddic_database_tables_protocol.htm", "abenddic_database_tables_storage.htm", "abenddic_database_tables_load_unit.htm", "abenddic_database_tables_act_type.htm"],
-  p: [
-    "Table Category와 Activation Type을 뺀 기술 설정은 테이블과 따로 활성화·이송되는 독립 객체예요. 의미 없는 조합은 ATC 검사가 오류로 알려 줘요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["Table Category와 Activation Type을 뺀 기술 설정은 테이블과 따로 활성화·이송되는 독립 객체예요. 의미 없는 조합은 ATC 검사가 오류로 알려 줘요."],
   g: [
     ["Data Class (Oracle에서만 효과)", [
       ["APPL0", "마스터 데이터. 거의 안 바뀌어요", "주소, 거래처"],
@@ -14222,26 +14217,21 @@ Object.assign(DETAIL, {
       ["rec/client", "프로필 파라미터: ALL / 클라이언트 목록 / OFF", ""],
       ["제한", "한 줄이 16000바이트를 넘으면 안 돼요. 서브쿼리 INSERT 안 돼요.", ""],
       ["확인", "CL_DBI_UTILITIES=>IS_LOGGING_ON", ""]
-    ], ["항목", "내용", "예"]],
-    ["Storage Type (SAP HANA에서만)", [
-      ["Column Store", "분석용 데이터, 아주 많은 줄(압축), Full Text Index, HANA 전용 타입", "기본으로 권장"],
-      ["Row Store", "한 줄씩 자주 읽고 쓰는 테이블. GTT는 이것만 돼요", ""]
-    ], ["값", "언제", "예"]],
-    ["Load Unit (SAP HANA)", [
-      ["Column Preferred (기본)", "처음 만들 때만 적용. DB 쪽에서 바꿔도 불일치로 보지 않아요", ""],
-      ["Page Preferred", "NSE로 디스크 페이지에 두고 필요할 때 읽어요. 크고 덜 쓰는 테이블", ""],
-      ["Column / Page Enforced", "DDIC 값이 DB에 강제되고 일관성 검사도 해요", ""],
-      ["제한", "Page Loadable은 Row Store, GTT, Data Aging 테이블에 못 써요", ""]
-    ], ["값", "뜻", "예"]],
-    ["Activation Type", [
-      ["00", "SE11에서 활성화. 일반 업무 테이블은 항상 이것", ""],
-      ["01, 02, 10", "커널·런타임용 SAP 내부 테이블 전용", ""]
-    ], ["값", "뜻", "예"]]
+    ], ["항목", "내용", "예"]]
   ],
   n: [
     "Logging을 켜면 테이블 접근이 느려지고, 많은 테이블에서 켜면 로그 테이블에 잠금 경합이 생길 수 있어요.",
     "Size Category F4 도움말에서 지금 테이블 기준 줄 수 구간을 볼 수 있어요.",
-    "버퍼링은 [[DDIC: 테이블 버퍼링]]을 봐요."
+    "버퍼링은 [[DDIC: 테이블 버퍼링]]을 봐요.",
+    "나머지 옵션과 주의는 [[DDIC: 기술 설정 (Technical Settings), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_database_tables_dat_type.htm",
+    "abenddic_database_tables_siz_cat.htm",
+    "abenddic_database_tables_protocol.htm",
+    "abenddic_database_tables_storage.htm",
+    "abenddic_database_tables_load_unit.htm",
+    "abenddic_database_tables_act_type.htm"
   ]
 },
 "DDIC: 테이블 버퍼링": {
@@ -17050,6 +17040,53 @@ Object.assign(DETAIL, {
     ["함수 모듈", [
       ["규칙", "언어 버전 ABAP for Cloud Development로만 릴리스할 수 있어요. 원격 호출 가능(RFC)이나 업데이트 함수 모듈을 일반 함수 모듈로 바꿀 수 없고 그 속성도 안정되게 유지해요. 파라미터는 바꾸지 않아요. 선택 파라미터는 추가할 수 있지만 필수로 바꿀 수 없고, 예외는 추가할 수 없고 클래스 기반이 아닌 예외는 삭제할 수 없어요.", ""]
     ], ["항목", "규칙", "참고"]]
+  ]
+}
+});
+
+// ===== 묶음 21: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["DDIC DDL: DEFINE STRUCTURE, 세부","abenddicddl_define_structure.htm","ddic",0,"DDIC DDL: DEFINE STRUCTURE의 나머지 옵션과 주의를 모아 둬요.","",""],
+["DDIC: 기술 설정 (Technical Settings), 세부","abenddic_database_tables_techspec.htm","ddic",0,"DDIC: 기술 설정 (Technical Settings)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"DDIC DDL: DEFINE STRUCTURE, 세부": {
+  lvl: "심화", pre: ["DDIC DDL: DEFINE STRUCTURE"],
+  g: [
+    ["Include와 EXTEND", [
+      ["[group :] INCLUDE struct [WITH SUFFIX suf]", "Include Structure 넣기", "addr : include zs_address with suffix _ho;"],
+      ["EXTEND comp : value_help foreign_key", "포함된 성분의 Search Help·Foreign Key를 덮어써요. 둘 중 하나는 꼭 있어야 해요", ""]
+    ], ["모양", "하는 일", "예"]],
+    ["확장 애너테이션 (ext_annos, C0 릴리스용)", [
+      ["@AbapCatalog.enhancement.fieldSuffix", "확장 필드에 붙일 3글자 접미사. 고객·파트너 객체는 Y나 Z로 시작", "'ZFL'"],
+      ["@AbapCatalog.enhancement.quotaMaximumFields", "고객·파트너가 붙일 수 있는 필드 수(0~1000, 권장 100~560)", "200"],
+      ["@AbapCatalog.enhancement.quotaMaximumBytes", "붙일 수 있는 바이트 수(원본 합계 2^19-1 이하, 권장 1,000~56,000)", "10000"],
+      ["@AbapCatalog.enhancement.quotaShareCustomer / quotaSharePartner", "고객·파트너 몫(%). 합 100, 지금은 50으로 강제", "50"]
+    ], ["애너테이션", "하는 일", "예"]],
+    ["성분 (component) (이어서)", [
+      ["NOT NULL", "초기값 플래그. 테이블에 포함될 때 의미가 있어요", ""],
+      ["WITH VALUE HELP sh WHERE p = struct.comp", "Search Help 연결. 모든 파라미터를 성분에 묶어요", ""],
+      ["WITH FOREIGN KEY ...", "Foreign Key(테이블에 포함될 때 의미)", ""]
+    ], ["모양", "하는 일", "예"]]
+  ]
+},
+"DDIC: 기술 설정 (Technical Settings), 세부": {
+  lvl: "심화", pre: ["DDIC: 기술 설정 (Technical Settings)"],
+  g: [
+    ["Storage Type (SAP HANA에서만)", [
+      ["Column Store", "분석용 데이터, 아주 많은 줄(압축), Full Text Index, HANA 전용 타입", "기본으로 권장"],
+      ["Row Store", "한 줄씩 자주 읽고 쓰는 테이블. GTT는 이것만 돼요", ""]
+    ], ["값", "언제", "예"]],
+    ["Load Unit (SAP HANA)", [
+      ["Column Preferred (기본)", "처음 만들 때만 적용. DB 쪽에서 바꿔도 불일치로 보지 않아요", ""],
+      ["Page Preferred", "NSE로 디스크 페이지에 두고 필요할 때 읽어요. 크고 덜 쓰는 테이블", ""],
+      ["Column / Page Enforced", "DDIC 값이 DB에 강제되고 일관성 검사도 해요", ""],
+      ["제한", "Page Loadable은 Row Store, GTT, Data Aging 테이블에 못 써요", ""]
+    ], ["값", "뜻", "예"]],
+    ["Activation Type", [
+      ["00", "SE11에서 활성화. 일반 업무 테이블은 항상 이것", ""],
+      ["01, 02, 10", "커널·런타임용 SAP 내부 테이블 전용", ""]
+    ], ["값", "뜻", "예"]]
   ]
 }
 });
@@ -27619,6 +27656,45 @@ Object.assign(DETAIL["SE19"], {"lvl": "심화", "pre": ["BAdI 개선 (정의·�
 Object.assign(DETAIL["SE20"], {"lvl": "심화", "pre": ["개선 프레임워크 (Enhancement Framework 개요)", "ENHANCEMENT-POINT", "ENHANCEMENT-SECTION"]});
 Object.assign(DETAIL["SMOD"], {"lvl": "심화", "pre": ["개선 프레임워크 (Enhancement Framework 개요)", "SE18"]});
 Object.assign(DETAIL["CMOD"], {"lvl": "심화", "pre": ["SMOD", "SE19"]});
+
+// ===== 묶음 21: 코드로 만들어지는 항목의 단계·선행 항목 =====
+Object.assign(DETAIL["SE36"], {"lvl": "심화", "pre": ["SE38"]});
+Object.assign(DETAIL["SM34"], {"lvl": "심화", "pre": ["DDIC: Maintenance View", "SM30"]});
+Object.assign(DETAIL["SNRO"], {"lvl": "심화", "pre": ["SAP 잠금 (ENQUEUE / DEQUEUE)", "COMMIT WORK", "SE11"]});
+Object.assign(DETAIL["SCDO"], {"lvl": "심화", "pre": ["DDIC: Data Element", "CALL FUNCTION ... IN UPDATE TASK", "SE11"]});
+Object.assign(DETAIL["SO10"], {"lvl": "심화", "pre": ["SMARTFORMS", "텍스트 풀 (텍스트 요소)", "SE61"]});
+Object.assign(DETAIL["SE71"], {"lvl": "심화", "pre": ["SO10", "SMARTFORMS"]});
+Object.assign(DETAIL["SEGW"], {"lvl": "심화", "pre": ["Service Binding (OData, InA, SQL Service)", "ICF (Internet Communication Framework, HTTP 서버·클라이언트)", "SE24"]});
+Object.assign(DETAIL["ST01"], {"lvl": "심화", "pre": ["AUTHORITY-CHECK", "권한 개념 (권한 필드·권한 객체·권한 프로파일)", "SU53"]});
+Object.assign(DETAIL["SAAB"], {"lvl": "심화", "pre": ["체크포인트 (ASSERT, BREAK-POINT, LOG-POINT, SAAB)", "ASSERT", "BREAK-POINT"]});
+Object.assign(DETAIL["SLG0"], {"lvl": "심화", "pre": ["SLG1", "MESSAGE"]});
+Object.assign(DETAIL["SU3"], {"lvl": "심화", "pre": ["GET PARAMETER", "SET PARAMETER", "언어 설정 (로그온 언어, 텍스트 환경 언어)"]});
+Object.assign(DETAIL["SU21"], {"lvl": "심화", "pre": ["AUTHORITY-CHECK", "권한 개념 (권한 필드·권한 객체·권한 프로파일)"]});
+Object.assign(DETAIL["SU24"], {"lvl": "심화", "pre": ["SU21", "AUTHORITY-CHECK"]});
+Object.assign(DETAIL["PFCG"], {"lvl": "심화", "pre": ["권한 개념 (권한 필드·권한 객체·권한 프로파일)", "AUTHORITY-CHECK", "SU24"]});
+Object.assign(DETAIL["SUIM"], {"lvl": "심화", "pre": ["권한 개념 (권한 필드·권한 객체·권한 프로파일)", "PFCG", "SU01"]});
+Object.assign(DETAIL["SM21"], {"lvl": "심화", "pre": ["ST22", "SLG1"]});
+Object.assign(DETAIL["SM50"], {"lvl": "심화", "pre": ["SM37"]});
+Object.assign(DETAIL["SM04"], {"lvl": "심화", "pre": ["SM50"]});
+Object.assign(DETAIL["SM59"], {"lvl": "심화", "pre": ["RFC Destination (SM59, NONE, SELF, BACK)", "CALL FUNCTION DESTINATION", "RFC 개요 (sRFC, aRFC, pRFC, bgRFC)"]});
+Object.assign(DETAIL["SM58"], {"lvl": "심화", "pre": ["RFC 개요 (sRFC, aRFC, pRFC, bgRFC)", "CALL FUNCTION DESTINATION", "SM59"]});
+Object.assign(DETAIL["SP02"], {"lvl": "심화", "pre": ["SP01", "NEW-PAGE PRINT ON (스풀 리스트)"]});
+Object.assign(DETAIL["SPAD"], {"lvl": "심화", "pre": ["SP01", "스풀 파라미터 (GET_PRINT_PARAMETERS)"]});
+Object.assign(DETAIL["CG3Y"], {"lvl": "심화", "pre": ["OPEN DATASET", "AL11"]});
+Object.assign(DETAIL["CG3Z"], {"lvl": "심화", "pre": ["OPEN DATASET", "AL11", "CG3Y"]});
+Object.assign(DETAIL["SICF"], {"lvl": "심화", "pre": ["ICF (Internet Communication Framework, HTTP 서버·클라이언트)", "SM59"]});
+Object.assign(DETAIL["SOAMANAGER"], {"lvl": "심화", "pre": ["ICF (Internet Communication Framework, HTTP 서버·클라이언트)", "SICF"]});
+Object.assign(DETAIL["/IWFND/MAINT_SERVICE"], {"lvl": "심화", "pre": ["SEGW", "Service Binding (OData, InA, SQL Service)", "SICF"]});
+Object.assign(DETAIL["/IWFND/ERROR_LOG"], {"lvl": "심화", "pre": ["/IWFND/MAINT_SERVICE", "SEGW", "ST22"]});
+Object.assign(DETAIL["WE02"], {"lvl": "심화", "pre": ["RFC 개요 (sRFC, aRFC, pRFC, bgRFC)"]});
+Object.assign(DETAIL["BD87"], {"lvl": "심화", "pre": ["WE02"]});
+Object.assign(DETAIL["SBWP"], {"lvl": "심화", "pre": []});
+Object.assign(DETAIL["SOST"], {"lvl": "심화", "pre": ["SBWP"]});
+Object.assign(DETAIL["SNOTE"], {"lvl": "심화", "pre": ["SE09"]});
+Object.assign(DETAIL["SE03"], {"lvl": "심화", "pre": ["SE09", "SE21"]});
+Object.assign(DETAIL["STMS"], {"lvl": "심화", "pre": ["SE09", "SE01"]});
+Object.assign(DETAIL["SPDD"], {"lvl": "심화", "pre": ["SE11"]});
+Object.assign(DETAIL["SPAU"], {"lvl": "심화", "pre": ["SPDD", "SNOTE"]});
 
 // ===== 묶음 4: 코드로 만들어지는 항목의 단계·선행 항목 =====
 Object.assign(DETAIL["SE11"], {"lvl": "입문", "pre": [], "g": [["자주 쓰는 메뉴·탭·버튼", [["생성 / 변경 / 표시", "첫 화면에서 객체를 새로 만들거나 열어요.", ""], ["표시↔변경", "Display 모드와 Change(Edit) 모드를 바꿔요.", "Ctrl+F1"], ["검사(Check)", "문법과 일관성을 검사해요.", "Ctrl+F2"], ["활성화(Activate)", "저장한 내용을 활성 버전으로 만들어요. 활성화해야 다른 프로그램에서 써요.", "Ctrl+F3"], ["Where-Used List", "이 객체를 쓰는 곳을 찾아요. 바꾸기 전에 영향 범위를 봐요.", "Ctrl+Shift+F3"], ["Technical Settings", "Data Class, Size Category, 버퍼링을 정해요. [[DDIC: 기술 설정 (Technical Settings)]]", ""]], ["메뉴·탭·버튼", "하는 일", "단축키"]], ["비슷한 코드와 차이", [["[[SE16]]", "SE16은 데이터를 보는 화면이에요. 테이블 정의는 SE11에서 바꿔요.", ""], ["[[SE14]]", "SE14는 DB 테이블 자체를 맞추거나 다시 만들어요. 정의 변경은 SE11에서 해요.", ""], ["[[SE80]]", "SE80에서도 DDIC 객체를 열 수 있어요. 패키지 단위로 볼 때 편해요.", ""]], ["코드", "차이"]]], "n": ["Field를 바꾼 뒤 활성화하면 DB 변환이 필요할 수 있어요. 데이터가 많으면 SE14에서 상태를 봐요.", "나머지 옵션과 주의는 [[SE11, 세부]]에 모아 뒀어요."]});
