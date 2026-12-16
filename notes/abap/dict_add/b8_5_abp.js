@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 8: RAP 비즈니스 오브젝트 (5) ABAP Behavior Pool: 핸들러·세이버 클래스, 제공자 전용 EML =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)","abenabap_for_rap_bos.htm","rap",0,"RAP BO의 데이터는 transactional buffer에 있고, 한 RAP 트랜잭션은 상호작용 단계(interaction phase: READ·MODIFY가 버퍼를 바꿈)와 저장 순서(save sequence: COMMIT ENTITIES로 시작해 버퍼를 DB에 저장)로 나뉘어요. 상호작용은 핸들러 클래스, 저장은 세이버 클래스가 맡아요.","\" 상호작용 단계: 버퍼만 바뀌어요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( ( TravelId = lv_id Status = 'A' ) )\n  FAILED DATA(ls_failed) REPORTED DATA(ls_reported).\n\n\" 저장 순서: finalize → check_before_save → adjust_numbers → save → cleanup\nCOMMIT ENTITIES RESPONSE OF zi_travel\n  FAILED DATA(ls_cfailed) REPORTED DATA(ls_creported).\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
+["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)","abenabap_for_rap_bos.htm","rap",0,"RAP BO의 데이터는 transactional buffer에 있고, 한 RAP 트랜잭션은 상호작용 단계(interaction phase: READ·MODIFY가 버퍼를 바꿈)와 저장 순서(save sequence: COMMIT ENTITIES로 시작해 버퍼를 DB에 저장)로 나뉘어요. 상호작용은 핸들러 클래스, 저장은 세이버 클래스가 맡아요.","\" 상호작용 단계: 버퍼만 바뀌어요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( ( TravelId = gv_id Status = 'A' ) )\n  FAILED DATA(gs_failed) REPORTED DATA(gs_reported).\n\n\" 저장 순서: finalize → check_before_save → adjust_numbers → save → cleanup\nCOMMIT ENTITIES RESPONSE OF zi_travel\n  FAILED DATA(gs_cfailed) REPORTED DATA(gs_creported).\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
 ["RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)","abapclass_for_behavior_of.htm","rap",0,"FOR BEHAVIOR OF bdef를 붙인 글로벌 클래스가 BDEF의 ABAP Behavior Pool(ABP)이에요. 글로벌 클래스 자체는 동작을 구현하지 않고, CCIMP 인클루드(Local Types)의 로컬 핸들러 클래스(상호작용 단계)와 세이버 클래스(저장 순서)가 구현해요.","\" 글로벌 클래스\nCLASS zbp_i_travel DEFINITION PUBLIC ABSTRACT FINAL\n  FOR BEHAVIOR OF zi_travel.\nENDCLASS.\nCLASS zbp_i_travel IMPLEMENTATION.\nENDCLASS.\n\n\" CCIMP 인클루드\nCLASS lhc_travel DEFINITION INHERITING FROM cl_abap_behavior_handler.\n  PRIVATE SECTION.\n    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION\n      IMPORTING REQUEST requested_authorizations FOR Travel RESULT result.\n    METHODS acceptTravel FOR MODIFY\n      IMPORTING keys FOR ACTION Travel~acceptTravel RESULT result.\nENDCLASS.\nCLASS lsc_zi_travel DEFINITION INHERITING FROM cl_abap_behavior_saver.\n  PROTECTED SECTION.\n    METHODS save_modified REDEFINITION.\nENDCLASS.",""],
 ["RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)","abapmethods_for_rap_behv.htm","rap",0,"핸들러 클래스는 ABP의 CCIMP 인클루드에서 CL_ABAP_BEHAVIOR_HANDLER를 상속하는 로컬 클래스예요. METHODS meth FOR MODIFY|READ|LOCK|... 모양으로 RAP 전용 핸들러 메서드를 선언하고, 파라미터는 BDEF derived type으로 자동 타입이 정해져요.","CLASS lhc_travel DEFINITION INHERITING FROM cl_abap_behavior_handler.\n  PRIVATE SECTION.\n    METHODS create FOR MODIFY\n      IMPORTING entities FOR CREATE Travel.\n    METHODS read FOR READ\n      IMPORTING keys FOR READ Travel RESULT result.\n    METHODS lock FOR LOCK\n      IMPORTING keys FOR LOCK Travel.\n    METHODS setStatusNew FOR DETERMINE ON MODIFY\n      IMPORTING keys FOR Travel~setStatusNew.\nENDCLASS.",""],
 ["RAP: 핸들러 메서드 FOR MODIFY, FOR READ","abaphandler_meth_modify.htm","rap",0,"FOR MODIFY는 create, create by association, update, delete, action(draft action 포함)과 projection의 augment를 처리하고, FOR READ는 read, read by association, function을 처리해요. 한 메서드에 여러 동작을 묶을 수도 있어요.","METHODS acceptTravel FOR MODIFY\n  IMPORTING keys FOR ACTION Travel~acceptTravel RESULT result.\n\nMETHOD acceptTravel.\n  MODIFY ENTITIES OF zi_travel IN LOCAL MODE\n    ENTITY Travel UPDATE FIELDS ( Status )\n    WITH VALUE #( FOR k IN keys ( %tky = k-%tky Status = 'A' ) ).\n  READ ENTITIES OF zi_travel IN LOCAL MODE\n    ENTITY Travel ALL FIELDS WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_travel).\n  result = VALUE #( FOR t IN lt_travel ( %tky = t-%tky %param = t ) ).\nENDMETHOD.",""],
@@ -19,13 +19,9 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)": {
-  p: [
-    "RAP BO 동작은 transactional buffer를 대상으로 동작하고 REST 원칙을 따라야 해요. managed BO는 provider가 버퍼를 제공·관리하고(managed transactional buffer, 비표준 동작에서는 EML로 접근), unmanaged BO는 Behavior Pool이 버퍼와 동작을 직접 제공해요(unmanaged transactional buffer, 구현 방법에 문법 제한은 없지만 소비자의 기대를 지켜야 해요).",
-    "RAP BO 소비자는 AS ABAP 밖의 요청을 처리하는 RAP 런타임 프레임워크(OData)이거나 ABAP EML을 쓰는 ABAP 프로그램이에요.",
-    "상호작용 단계에서는 READ·MODIFY 요청마다 핸들러 메서드가 불리고 결과가 버퍼에 쌓여요. COMMIT ENTITIES(또는 OData 요청의 끝)가 저장 순서를 시작해요. 저장 순서는 early save(finalize, check_before_save)와 late save(adjust_numbers, save/save_modified, cleanup)로 나뉘고, early save가 오류 없이 끝나면 되돌릴 수 없는 지점(point of no return)이에요.",
-    "RAP 트랜잭션은 [[Controlled SAP LUW (CL_ABAP_TX)]]의 modify 단계(상호작용·early save)와 save 단계(late save)에 대응해요. 그래서 각 메서드에서 쓸 수 있는 문장이 제한돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."
-  ],
+  lvl: "심화", pre: ["Controlled SAP LUW (CL_ABAP_TX)"],
   order: "상호작용 단계(READ/MODIFY: 핸들러) → COMMIT ENTITIES → finalize → check_before_save → (실패: cleanup_finalize → 상호작용 단계로) → adjust_numbers → save/save_modified → cleanup",
+  p: ["RAP BO 동작은 transactional buffer를 대상으로 동작하고 REST 원칙을 따라야 해요. managed BO는 provider가 버퍼를 제공·관리하고(managed transactional buffer, 비표준 동작에서는 EML로 접근), unmanaged BO는 Behavior Pool이 버퍼와 동작을 직접 제공해요(unmanaged transactional buffer, 구현 방법에 문법 제한은 없지만 소비자의 기대를 지켜야 해요).", "RAP BO 소비자는 AS ABAP 밖의 요청을 처리하는 RAP 런타임 프레임워크(OData)이거나 ABAP EML을 쓰는 ABAP 프로그램이에요.", "상호작용 단계에서는 READ·MODIFY 요청마다 핸들러 메서드가 불리고 결과가 버퍼에 쌓여요. COMMIT ENTITIES(또는 OData 요청의 끝)가 저장 순서를 시작해요. 저장 순서는 early save(finalize, check_before_save)와 late save(adjust_numbers, save/save_modified, cleanup)로 나뉘고, early save가 오류 없이 끝나면 되돌릴 수 없는 지점(point of no return)이에요.", "RAP 트랜잭션은 [[Controlled SAP LUW (CL_ABAP_TX)]]의 modify 단계(상호작용·early save)와 save 단계(late save)에 대응해요. 그래서 각 메서드에서 쓸 수 있는 문장이 제한돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."],
   g: [
     ["단계와 메서드", [
       ["상호작용 단계", "핸들러 메서드(FOR MODIFY, FOR READ, FOR LOCK, determination on modify ...)가 버퍼를 바꿔요", "MODIFY ENTITIES ..."],
@@ -33,30 +29,42 @@ Object.assign(DETAIL, {
       ["early save: check_before_save", "버퍼 일관성 검사. managed는 validation이 여기서", ""],
       ["early save 실패", "cleanup_finalize가 변경을 버리고 상호작용 단계로 돌아가요", ""],
       ["late save: adjust_numbers", "late numbering의 임시 키 → 최종 키", ""],
-      ["late save: save / save_modified", "버퍼를 DB에 저장", ""],
-      ["late save: cleanup", "버퍼 비우기. ROLLBACK ENTITIES 때도 불려요", ""]
+      ["late save: save / save_modified", "버퍼를 DB에 저장", ""]
     ], ["단계", "하는 일", "예"]],
     ["버퍼 종류", [
       ["managed transactional buffer", "managed provider가 제공·관리. Behavior Pool에서는 EML로 접근", ""],
       ["unmanaged transactional buffer", "Behavior Pool이 직접 구현(보통 로컬 클래스의 static 인터널 테이블)", ""]
     ], ["종류", "설명", "비고"]]
   ],
-  n: ["validation이 실패하면 저장 순서가 중단되고 버퍼는 남아요. 고치거나 [[RAP: ROLLBACK ENTITIES]]로 비워야 해요.", "EML 쪽 흐름은 [[RAP: ABAP EML 개요]], 세이버 메서드는 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]에서 봐요."]
+  n: [
+    "validation이 실패하면 저장 순서가 중단되고 버퍼는 남아요. 고치거나 [[RAP: ROLLBACK ENTITIES]]로 비워야 해요.",
+    "EML 쪽 흐름은 [[RAP: ABAP EML 개요]], 세이버 메서드는 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]에서 봐요.",
+    "나머지 옵션과 주의는 [[RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence), 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)": {
-  src: ["abenabap_provide_rap_bos.htm", "abenabap_behavior_pools.htm"],
-  g: [["규칙", [
-    ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR BEHAVIOR OF bdef", "글로벌 클래스를 bdef의 ABP로. 이름은 보통 BP_(고객은 ZBP_)로 시작", ""],
-    ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 안 돼요.", ""],
-    ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능해요.", ""],
-    ["CCIMP 인클루드", "핸들러 클래스(하나 이상, 상호작용 단계)와 세이버 클래스(하나, 저장 순서)", ""],
-    ["ABP 개수", "BDEF 하나에 여러 ABP 가능(구현 그룹 등)", ""],
-    ["단위 테스트", "CL_ABAP_BEHV_TEST", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["BDEF에 사용자 로직이 필요한 동작(비표준 동작, determination, validation 등)이 있으면 ABP가 필요해요([[RAP BDL: implementation in class ... unique]]).", "RAP BO 계약(RAP BO contract)을 지키도록 구현해야 해요. 자세한 가이드라인은 RAP 개발 가이드에 있어요([[RAP: 구현 규칙 (RAP BO Contract)]])."]
+  lvl: "심화", pre: ["RAP BDL: implementation in class ... unique"],
+  g: [
+    ["규칙", [
+      ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR BEHAVIOR OF bdef", "글로벌 클래스를 bdef의 ABP로. 이름은 보통 BP_(고객은 ZBP_)로 시작", ""],
+      ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 안 돼요.", ""],
+      ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능해요.", ""],
+      ["CCIMP 인클루드", "핸들러 클래스(하나 이상, 상호작용 단계)와 세이버 클래스(하나, 저장 순서)", ""],
+      ["ABP 개수", "BDEF 하나에 여러 ABP 가능(구현 그룹 등)", ""],
+      ["단위 테스트", "CL_ABAP_BEHV_TEST", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "BDEF에 사용자 로직이 필요한 동작(비표준 동작, determination, validation 등)이 있으면 ABP가 필요해요([[RAP BDL: implementation in class ... unique]]).",
+    "RAP BO 계약(RAP BO contract)을 지키도록 구현해야 해요. 자세한 가이드라인은 RAP 개발 가이드에 있어요([[RAP: 구현 규칙 (RAP BO Contract)]])."
+  ],
+  src: [
+    "abenabap_provide_rap_bos.htm",
+    "abenabap_behavior_pools.htm"
+  ]
 },
 "RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)": {
-  src: ["abenabp_handler_class.htm", "abenabp_cl_abap_beh_handler.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["핸들러 클래스", [
       ["INHERITING FROM cl_abap_behavior_handler", "CCIMP 인클루드의 로컬 클래스", ""],
@@ -81,10 +89,18 @@ Object.assign(DETAIL, {
       ["메서드 이름", "자유. 단 draft action(with additional implementation)과 augment 맥락의 이름은 정해져 있어요", ""]
     ], ["항목", "규칙", "예"]]
   ],
-  n: ["failed(%fail-cause), reported(%msg)를 채워 소비자에게 실패와 메시지를 알려 주는 것을 추천해요. 예: APPEND VALUE #( %tky = k-%tky %fail-cause = if_abap_behv=>cause-not_found ) TO failed-travel.", "ADT의 F2 도움말에 failed, reported, mapped 외의 CHANGING 파라미터가 보이는 경우도 있어요.", "FOR MODIFY 하나로 여러 엔티티·동작을 처리할 수 있지만, 읽기 쉽게 메서드를 나누는 것이 좋아요."]
+  n: [
+    "failed(%fail-cause), reported(%msg)를 채워 소비자에게 실패와 메시지를 알려 주는 것을 추천해요. 예: APPEND VALUE #( %tky = k-%tky %fail-cause = if_abap_behv=>cause-not_found ) TO failed-travel.",
+    "ADT의 F2 도움말에 failed, reported, mapped 외의 CHANGING 파라미터가 보이는 경우도 있어요.",
+    "FOR MODIFY 하나로 여러 엔티티·동작을 처리할 수 있지만, 읽기 쉽게 메서드를 나누는 것이 좋아요."
+  ],
+  src: [
+    "abenabp_handler_class.htm",
+    "abenabp_cl_abap_beh_handler.htm"
+  ]
 },
 "RAP: 핸들러 메서드 FOR MODIFY, FOR READ": {
-  src: ["abaphandler_meth_read.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["FOR MODIFY 변형", [
       ["FOR CREATE bdef", "생성. 입력 TYPE TABLE FOR CREATE. failed, reported, mapped", "IMPORTING entities FOR CREATE Travel"],
@@ -101,17 +117,33 @@ Object.assign(DETAIL, {
       ["CHANGING", "failed, reported (mapped 없음). failed·reported는 참조 전달 안 돼요.", ""]
     ], ["변형", "설명", "예"]]
   ],
-  n: ["unmanaged BO는 표준 동작과 association 동작도 FOR MODIFY에 구현해요. managed BO는 액션과 augment만 구현해요.", "변경 메서드에서 결과를 버퍼에 쓰고, 새 인스턴스의 %cid와 키를 mapped에 돌려줘요."],
-  chk: ["원문은 FOR ACTION의 REQUEST 파라미터 타입을 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST bdef~action으로 적고 있어요. 문서 오기일 수 있어 시스템에서 확인이 필요해요."]
+  n: [
+    "unmanaged BO는 표준 동작과 association 동작도 FOR MODIFY에 구현해요. managed BO는 액션과 augment만 구현해요.",
+    "변경 메서드에서 결과를 버퍼에 쓰고, 새 인스턴스의 %cid와 키를 mapped에 돌려줘요."
+  ],
+  chk: [
+    "원문은 FOR ACTION의 REQUEST 파라미터 타입을 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST bdef~action으로 적고 있어요. 문서 오기일 수 있어 시스템에서 확인이 필요해요."
+  ],
+  src: [
+    "abaphandler_meth_read.htm"
+  ]
 },
 "RAP: 핸들러 메서드 FOR DETERMINE, FOR VALIDATE": {
-  src: ["abaphandler_meth_validate.htm"],
-  g: [["문법", [
-    ["FOR DETERMINE ON MODIFY IMPORTING keys FOR bdef~det", "determination on modify. keys는 TYPE TABLE FOR DETERMINATION. CHANGING reported(TYPE RESPONSE FOR REPORTED)", ""],
-    ["FOR DETERMINE ON SAVE ...", "determination on save(저장 순서의 finalize 중)", ""],
-    ["FOR VALIDATE ON SAVE IMPORTING keys FOR bdef~val", "validation. keys는 TYPE TABLE FOR VALIDATION. CHANGING failed, reported", ""]
-  ], ["문법", "설명", "비고"]]],
-  n: ["validation 구현에서 EML MODIFY는 금지예요. determination은 MODIFY ENTITIES ... IN LOCAL MODE로 버퍼를 바꿔요.", "BDEF 쪽은 [[RAP BDL: determination]], [[RAP BDL: validation]]에서 봐요."]
+  lvl: "심화", pre: ["RAP BDL: determination", "RAP BDL: validation"],
+  g: [
+    ["문법", [
+      ["FOR DETERMINE ON MODIFY IMPORTING keys FOR bdef~det", "determination on modify. keys는 TYPE TABLE FOR DETERMINATION. CHANGING reported(TYPE RESPONSE FOR REPORTED)", ""],
+      ["FOR DETERMINE ON SAVE ...", "determination on save(저장 순서의 finalize 중)", ""],
+      ["FOR VALIDATE ON SAVE IMPORTING keys FOR bdef~val", "validation. keys는 TYPE TABLE FOR VALIDATION. CHANGING failed, reported", ""]
+    ], ["문법", "설명", "비고"]]
+  ],
+  n: [
+    "validation 구현에서 EML MODIFY는 금지예요. determination은 MODIFY ENTITIES ... IN LOCAL MODE로 버퍼를 바꿔요.",
+    "BDEF 쪽은 [[RAP BDL: determination]], [[RAP BDL: validation]]에서 봐요."
+  ],
+  src: [
+    "abaphandler_meth_validate.htm"
+  ]
 },
 "RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)": {
   src: ["abaphandler_meth_global_auth.htm", "abaphandler_meth_features.htm", "abaphandler_meth_global_features.htm"],

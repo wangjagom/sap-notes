@@ -16,11 +16,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP BDL: interface (Interface BDEF)": {
-  src: ["abenbdl_bo_interface_header.htm", "abenbdl_define_beh_interface.htm", "abenbdl_body_interface.htm", "abenbdl_field_interface.htm"],
-  p: [
-    "RAP BO 하나에 interface가 여러 개 있을 수 있어요. interface BDEF는 늘 CDS transactional interface 위에 만들고([[CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)]]), 그 위에 다시 projection 층(transactional query + projection BDEF)을 올릴 수 있어요. C0 계약으로 확장용 릴리스할 수도 있어요.",
-    "헤더는 기반 BO의 요소를 투영만 하고 새로 정의할 수는 없어요. Behavior Pool(implementation in class)을 지정할 수 없고, Strict Mode는 명시할 수 없지만 strict 검사가 자동으로 적용돼요."
-  ],
+  lvl: "심화", pre: ["CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)"],
+  p: ["RAP BO 하나에 interface가 여러 개 있을 수 있어요. interface BDEF는 늘 CDS transactional interface 위에 만들고([[CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)]]), 그 위에 다시 projection 층(transactional query + projection BDEF)을 올릴 수 있어요. C0 계약으로 확장용 릴리스할 수도 있어요.", "헤더는 기반 BO의 요소를 투영만 하고 새로 정의할 수는 없어요. Behavior Pool(implementation in class)을 지정할 수 없고, Strict Mode는 명시할 수 없지만 strict 검사가 자동으로 적용돼요."],
   g: [
     ["헤더", [
       ["interface;", "구현 타입(필수)", ""],
@@ -43,14 +40,20 @@ Object.assign(DETAIL, {
       ["early numbering, late numbering", "기반 것", ""]
     ], ["항목", "동작", "비고"]]
   ],
-  n: ["필드 특성 예: 기반이 mandatory:create면 interface가 readonly:update를 더할 수 있어요. 기반이 mandatory인데 interface가 readonly면 구문 오류예요.", "RAP BO 확장은 interface를 통해 하는 것을 추천해요([[RAP BDL: extension (Base BDEF Extension)]])."]
+  n: [
+    "필드 특성 예: 기반이 mandatory:create면 interface가 readonly:update를 더할 수 있어요. 기반이 mandatory인데 interface가 readonly면 구문 오류예요.",
+    "RAP BO 확장은 interface를 통해 하는 것을 추천해요([[RAP BDL: extension (Base BDEF Extension)]])."
+  ],
+  src: [
+    "abenbdl_bo_interface_header.htm",
+    "abenbdl_define_beh_interface.htm",
+    "abenbdl_body_interface.htm",
+    "abenbdl_field_interface.htm"
+  ]
 },
 "RAP BDL: projection (Projection BDEF)": {
-  src: ["abenbdl_bdef_projection_header.htm", "abenbdl_define_beh_projection.htm", "abenbdl_character_projection.htm", "abenbdl_body_projection.htm", "abenbdl_field_projection.htm", "abenbdl_nonstandard_projection.htm", "abenbdl_authorization_projection.htm"],
-  p: [
-    "projection BO를 만들려면 CDS 모델의 일부 또는 전체 노드에 projection view 층을 만들고, 루트 projection view에 projection BDEF를 만들어요([[CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)]]). Business Service는 보통 이 projection을 노출해요.",
-    "Behavior Pool은 필수가 아니에요. 재사용한 기능은 기반 BO 구현이 쓰이고, 새 액션·함수, augment, precheck가 있을 때만 필요해요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)"],
+  p: ["projection BO를 만들려면 CDS 모델의 일부 또는 전체 노드에 projection view 층을 만들고, 루트 projection view에 projection BDEF를 만들어요([[CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)]]). Business Service는 보통 이 projection을 노출해요.", "Behavior Pool은 필수가 아니에요. 재사용한 기능은 기반 BO 구현이 쓰이고, 새 액션·함수, augment, precheck가 있을 때만 필요해요."],
   g: [
     ["헤더", [
       ["projection;", "구현 타입(필수). CDS projection view 위에", ""],
@@ -58,8 +61,7 @@ Object.assign(DETAIL, {
       ["strict[(version)];", "기반 BO에도 같은 버전이 있어야", ""],
       ["extensible;", "Strict Mode 필수, 추가 옵션 없이", ""],
       ["with managed instance filter; use draft; use side effects;", "WHERE 검사, draft·side effects 재사용", ""],
-      ["with privileged mode disabling base context [and Ctx];", "privileged mode", ""],
-      ["foreign entity, define [own] authorization context", "기반과 같은 문법", ""]
+      ["with privileged mode disabling base context [and Ctx];", "privileged mode", ""]
     ], ["요소", "의미", "비고"]],
     ["엔티티 특성", [
       ["use etag", "기반 ETag 재사용. 엔티티마다 명시해야 하고, 없으면 낙관적 동시성 제어가 사라져요", ""],
@@ -74,17 +76,24 @@ Object.assign(DETAIL, {
       ["새 action / function", "기반과 같은 문법. 권한 옵션은 none, update(, global, instance). Behavior Pool 필요", ""],
       ["augment", "들어오는 요청 보강", ""],
       ["mapping for", "기반과 같음", ""]
-    ], ["요소", "규칙", "비고"]],
-    ["새 액션의 권한 옵션", [
-      ["authorization : none", "검사 제외", ""],
-      ["authorization : update", "기반 BDEF의 update 권한(기반의 global/instance 설정 그대로). projection 엔티티 특성에 authorization이 있어야", ""],
-      ["authorization : global / instance", "엔티티 수준 설정을 대체. 엔티티 수준 설정이 없어도 돼요. 핸들러 FOR GLOBAL/INSTANCE AUTHORIZATION", ""]
-    ], ["옵션", "의미", "비고"]]
+    ], ["요소", "규칙", "비고"]]
   ],
-  n: ["기반 동작의 권한 제어와 feature control은 use로 재사용할 때 자동으로 넘어와요."]
+  n: [
+    "기반 동작의 권한 제어와 feature control은 use로 재사용할 때 자동으로 넘어와요.",
+    "나머지 옵션과 주의는 [[RAP BDL: projection (Projection BDEF), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_bdef_projection_header.htm",
+    "abenbdl_define_beh_projection.htm",
+    "abenbdl_character_projection.htm",
+    "abenbdl_body_projection.htm",
+    "abenbdl_field_projection.htm",
+    "abenbdl_nonstandard_projection.htm",
+    "abenbdl_authorization_projection.htm"
+  ]
 },
 "RAP BDL: use (재사용)": {
-  src: ["abenbdl_redefine_param.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["use 대상", [
       ["use create | update [( augment, precheck )]", "표준 동작. augment·precheck는 projection만, Behavior Pool 필요", ""],
@@ -92,10 +101,7 @@ Object.assign(DETAIL, {
       ["use association _A { create [( augment, precheck )]; with draft; }", "association 동작", ""],
       ["use action [( precheck )] A", "action, draft action, determine action. 권한·feature control 자동 전달", "use action Edit;"],
       ["use function F", "함수", ""],
-      ["use draft", "draft 재사용(헤더). draft table, query, total etag는 자동. draft action은 projection에서 명시 추천(Strict Mode 필수), interface에서는 필수. association에 with draft", ""],
-      ["use etag", "ETag 재사용(엔티티마다)", ""],
-      ["use event E [as Alias]", "이벤트 재사용(interface만, projection은 불가)", ""],
-      ["use side effects", "side effects 재사용(헤더)", ""]
+      ["use draft", "draft 재사용(헤더). draft table, query, total etag는 자동. draft action은 projection에서 명시 추천(Strict Mode 필수), interface에서는 필수. association에 with draft", ""]
     ], ["문법", "의미", "예"]],
     ["action·function 재사용 옵션", [
       ["as ProjName", "projection에서 새 별칭", ""],
@@ -112,36 +118,54 @@ Object.assign(DETAIL, {
       ["대상", "action·function의 입력/출력, business event의 payload", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["재정의하지 않으면 기반 파라미터를 그대로 써요.", "projection BDEF에서도 ETag 필드 값은 modify 때마다 갱신되지만, use etag가 없으면 소비자의 ETag 비교가 이루어지지 않아요."],
-  chk: ["use etag가 없을 때의 정확한 동작은 원문 힌트 끝부분을 다 읽지 못했어요. 확인이 필요해요."]
+  n: [
+    "재정의하지 않으면 기반 파라미터를 그대로 써요.",
+    "projection BDEF에서도 ETag 필드 값은 modify 때마다 갱신되지만, use etag가 없으면 소비자의 ETag 비교가 이루어지지 않아요.",
+    "나머지 옵션과 주의는 [[RAP BDL: use (재사용), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "use etag가 없을 때의 정확한 동작은 원문 힌트 끝부분을 다 읽지 못했어요. 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_redefine_param.htm"
+  ]
 },
 "RAP BDL: augment (Projection BDEF)": {
-  g: [["augment 규칙", [
-    ["대상 동작", "create, update, create by association", ""],
-    ["원래 update 보강", "같은 인스턴스에 augmenting update", ""],
-    ["원래 create 보강", "같은 인스턴스에 augmenting create(update로 하면 기반 BO가 보강 안 된 create를 보고 거부할 수 있어요)", ""],
-    ["원래 create by association 보강", "같은 인스턴스에 augmenting create by association", ""],
-    ["이미 설정된 필드", "원래 요청에서 값을 준 필드는 바꿀 수 없고 런타임이 버려요. 비어 있던 필드만 더해요", ""],
-    ["readonly 필드", "augment는 외부 접근처럼 처리돼서 런타임 오류", ""],
-    ["잠금", "원래 인스턴스는 이미 잠겨 있어요. 새 인스턴스는 잠금을 시도하고 실패하면 projection 요청의 FAILED에 들어가고 기반 요청에서 빠져요", ""],
-    ["precheck와 함께", "projection precheck → projection augment → 기반 precheck 순서", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["augment는 projection BDEF에서만 쓸 수 있어요(interface BDEF, BDEF 확장에서는 불가)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["augment 규칙", [
+      ["대상 동작", "create, update, create by association", ""],
+      ["원래 update 보강", "같은 인스턴스에 augmenting update", ""],
+      ["원래 create 보강", "같은 인스턴스에 augmenting create(update로 하면 기반 BO가 보강 안 된 create를 보고 거부할 수 있어요)", ""],
+      ["원래 create by association 보강", "같은 인스턴스에 augmenting create by association", ""],
+      ["이미 설정된 필드", "원래 요청에서 값을 준 필드는 바꿀 수 없고 런타임이 버려요. 비어 있던 필드만 더해요", ""],
+      ["readonly 필드", "augment는 외부 접근처럼 처리돼서 런타임 오류", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "augment는 projection BDEF에서만 쓸 수 있어요(interface BDEF, BDEF 확장에서는 불가).",
+    "나머지 옵션과 주의는 [[RAP BDL: augment (Projection BDEF), 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: with managed instance filter": {
-  g: [["검사", [
-    ["검사하는 동작", "read, update, delete, 인스턴스 동작 실행, read by association, GET PERMISSIONS", ""],
-    ["불만족 인스턴스", "FAILED로 돌려주고 핸들러에 넘기지 않아요", ""],
-    ["검사 시점", "핸들러 호출 전, augment 뒤. augment로 요청을 WHERE에 맞게 고칠 수 있어요", ""],
-    ["update로 조건을 벗어난 인스턴스", "그 뒤 이 projection/interface로는 더 다룰 수 없어요", ""],
-    ["create, create by association", "managed provider가 WHERE를 평가하지 않아요. 제공자가 핸들러와 augment로 유효한 인스턴스만 만들게 보장해야 해요", ""],
-    ["active, draft", "둘 다 검사", ""],
-    ["WHERE 없는 엔티티", "효과 없음(WHERE를 추가하면 바로 검사 시작)", ""]
-  ], ["항목", "동작", "비고"]]],
-  n: ["이 옵션이 없으면 projection의 결과 집합에 없는 인스턴스도 읽고 바꿀 수 있어요. 7.58(7.93)에서 들어왔어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["검사", [
+      ["검사하는 동작", "read, update, delete, 인스턴스 동작 실행, read by association, GET PERMISSIONS", ""],
+      ["불만족 인스턴스", "FAILED로 돌려주고 핸들러에 넘기지 않아요", ""],
+      ["검사 시점", "핸들러 호출 전, augment 뒤. augment로 요청을 WHERE에 맞게 고칠 수 있어요", ""],
+      ["update로 조건을 벗어난 인스턴스", "그 뒤 이 projection/interface로는 더 다룰 수 없어요", ""],
+      ["create, create by association", "managed provider가 WHERE를 평가하지 않아요. 제공자가 핸들러와 augment로 유효한 인스턴스만 만들게 보장해야 해요", ""],
+      ["active, draft", "둘 다 검사", ""]
+    ], ["항목", "동작", "비고"]]
+  ],
+  n: [
+    "이 옵션이 없으면 projection의 결과 집합에 없는 인스턴스도 읽고 바꿀 수 있어요. 7.58(7.93)에서 들어왔어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: with managed instance filter, 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: abstract (Abstract BDEF)": {
-  src: ["abenbdl_bdef_abstract_header.htm", "abenbdl_define_beh_abstract.htm", "abenbdl_body_abstract.htm", "abenbdl_field_abstract.htm", "abenbdl_association_abstract.htm", "abenbdl_type_mapping_abstract.htm"],
+  lvl: "심화", pre: ["RAP BDL: parameter, result (액션·함수 파라미터)"],
   g: [
     ["헤더", [
       ["abstract;", "구현 타입(필수)", ""],
@@ -162,10 +186,21 @@ Object.assign(DETAIL, {
       ["deep mapping for DeepType [corresponding [extensible]]", "중첩·deep DDIC 타입으로. sub _Compos = PartnerSub;로 하위 성분 지정", ""]
     ], ["요소", "의미", "비고"]]
   ],
-  n: ["abstract BDEF를 파라미터로 쓰는 방법은 [[RAP BDL: parameter, result (액션·함수 파라미터)]]에서 봐요. C0 계약으로 확장용 릴리스할 수 있어요.", "계층 타입은 TYPE STRUCTURE FOR HIERARCHY, TYPE TABLE FOR HIERARCHY로 선언해요([[RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR]])."]
+  n: [
+    "abstract BDEF를 파라미터로 쓰는 방법은 [[RAP BDL: parameter, result (액션·함수 파라미터)]]에서 봐요. C0 계약으로 확장용 릴리스할 수 있어요.",
+    "계층 타입은 TYPE STRUCTURE FOR HIERARCHY, TYPE TABLE FOR HIERARCHY로 선언해요([[RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR]])."
+  ],
+  src: [
+    "abenbdl_bdef_abstract_header.htm",
+    "abenbdl_define_beh_abstract.htm",
+    "abenbdl_body_abstract.htm",
+    "abenbdl_field_abstract.htm",
+    "abenbdl_association_abstract.htm",
+    "abenbdl_type_mapping_abstract.htm"
+  ]
 },
 "RAP BDL: extensible (확장 허용)": {
-  src: ["abenbdl_extensibility_enabling.htm", "abenbdl_extensibility_enabling_m_u.htm", "abenbdl_ext_enabling_projection.htm", "abenbdl_ext_enabling_abstract.htm"],
+  lvl: "심화", pre: ["CDS: EXTEND VIEW ENTITY"],
   g: [
     ["헤더의 extensible", [
       ["extensible", "확장의 전제. 쓰면 엔티티 하나 이상이 extensible이어야 해요. foreign entity, disable 권한 컨텍스트 추가·full 컨텍스트 확장, 확장 노드 동작 정의를 허용", ""],
@@ -181,24 +216,25 @@ Object.assign(DETAIL, {
       ["mapping for P corresponding extensible", "확장 필드로 매핑 확장(corresponding과 함께만)", ""],
       ["determine action D extensible { }", "draft BO만. validation·determination 추가. internal이면 안 돼요.", ""],
       ["draft determine action Prepare extensible { }", "draft BO만. internal이면 안 돼요.", ""]
-    ], ["문법", "의미", "비고"]],
-    ["BDEF 종류별", [
-      ["managed", "헤더 추가 옵션까지 모두", ""],
-      ["projection", "extensible만(옵션 없음). 확장 필드 특성, action(권한·feature control·precheck), function, 기반 action·function·association 재사용, type mapping", ""],
-      ["abstract", "extensible만. 새 노드·scalar entity, 확장 필드 특성, association, type mapping. CDS abstract entity가 extensible일 필요 없어요.", ""],
-      ["interface", "헤더에만 extensible, Strict Mode 없어요.", ""],
-      ["unmanaged", "원문 extensible 페이지는 '지금은 managed만'이라고 해요. 확장 허용 페이지는 managed·unmanaged를 함께 다뤄요", ""]
-    ], ["BDEF", "규칙", "비고"]]
+    ], ["문법", "의미", "비고"]]
   ],
-  n: ["Strict Mode가 필수예요. 필드·노드 확장에는 데이터 모델(DDIC, CDS 엔티티)도 확장 가능해야 해요([[CDS: EXTEND VIEW ENTITY]])."],
-  chk: ["unmanaged BO에서 extensible 지원 범위가 원문 페이지마다 다르게 적혀 있어요(extensible: managed만 / Extensibility Enabling for Base BOs: managed | unmanaged). 실제 릴리스에서 확인이 필요해요."]
+  n: [
+    "Strict Mode가 필수예요. 필드·노드 확장에는 데이터 모델(DDIC, CDS 엔티티)도 확장 가능해야 해요([[CDS: EXTEND VIEW ENTITY]]).",
+    "나머지 옵션과 주의는 [[RAP BDL: extensible (확장 허용), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "unmanaged BO에서 extensible 지원 범위가 원문 페이지마다 다르게 적혀 있어요(extensible: managed만 / Extensibility Enabling for Base BOs: managed | unmanaged). 실제 릴리스에서 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_extensibility_enabling.htm",
+    "abenbdl_extensibility_enabling_m_u.htm",
+    "abenbdl_ext_enabling_projection.htm",
+    "abenbdl_ext_enabling_abstract.htm"
+  ]
 },
 "RAP BDL: extension (Base BDEF Extension)": {
-  src: ["abenbdl_extension.htm", "abenbdl_extensibility_managed_unm.htm", "abenbdl_using_interface.htm", "abenbdl_extension_header.htm", "abenbdl_in_class_unique_ext.htm", "abenbdl_privileged_mode_extension.htm", "abenbdl_group_extension.htm", "abenbdl_extend_own_auth_context.htm"],
-  p: [
-    "BDEF 확장은 managed, unmanaged, projection, abstract BDEF에 붙일 수 있는 전송 가능한 객체예요. 필드 확장, 동작 확장, 노드 확장이 가능해요. 용어: base BDEF는 managed·unmanaged BDEF, original은 확장되는 쪽의 요소를 말해요.",
-    "확장과 그 요소 이름은 원래 BDEF와 충돌하지 않도록 따로 네임스페이스를 써요. 고객 시스템에서는 Z나 ZZ 접두사를 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["BDEF 확장은 managed, unmanaged, projection, abstract BDEF에 붙일 수 있는 전송 가능한 객체예요. 필드 확장, 동작 확장, 노드 확장이 가능해요. 용어: base BDEF는 managed·unmanaged BDEF, original은 확장되는 쪽의 요소를 말해요.", "확장과 그 요소 이름은 원래 BDEF와 충돌하지 않도록 따로 네임스페이스를 써요. 고객 시스템에서는 Z나 ZZ 접두사를 써요."],
   g: [
     ["구성", [
       ["extension [using interface I][;]", "헤더(필수). 구성에 따라 ;가 필수이거나 금지예요.", ""],
@@ -206,9 +242,7 @@ Object.assign(DETAIL, {
       ["with privileged mode disabling Ctx;", "같은 확장 안의 disable 컨텍스트 하나", ""],
       ["foreign entity", "앞·뒤·사이 어디든. 같은 소프트웨어 컴포넌트의 엔티티만", ""],
       ["extend behavior for", "기존 엔티티 확장", "RAP BDL: extend behavior for (Entity Behavior Extension)"],
-      ["define behavior for", "확장 노드 동작", ""],
-      ["define authorization context / extend own authorization context { O; }", "disable 컨텍스트 추가 / full 컨텍스트에 권한 객체 추가(원래 BDEF에 full 컨텍스트가 있을 때만, 별도 허락 불필요)", ""],
-      ["group ... implementation in class", "확장도 그룹을 더할 수 있어요. 원래 그룹 하나를 확장할 수는 없어요", ""]
+      ["define behavior for", "확장 노드 동작", ""]
     ], ["요소", "의미", "비고"]],
     ["using interface", [
       ["using interface InterfaceBdef;", "헤더에. interface에 있는 엔티티만 확장 가능해요.", ""],
@@ -219,17 +253,29 @@ Object.assign(DETAIL, {
       ["관계", "서로 독립이고 서로를 외부 소비자로 봐요", ""],
       ["internal 동작", "구현한 ABP 안에서만. 원래 BDEF의 internal 동작은 확장할 수 없고, 확장의 internal 액션도 원래 BO에 안 보여요", ""],
       ["IN LOCAL MODE", "그 BO 자신에게만 권한. 원래 BO와 확장 BO는 서로 local mode를 쓸 수 없어요", ""]
-    ], ["항목", "규칙", "비고"]],
-    ["privileged mode와 확장", [
-      ["기반에 있고 확장에 없음", "PRIVILEGED EML 가능해요.", ""],
-      ["기반에 없고 확장에 있음", "가능하지만 경고(확장을 지우면 privileged 호출이 구문 오류)", ""]
-    ], ["상황", "결과", "비고"]]
+    ], ["항목", "규칙", "비고"]]
   ],
-  n: ["full 컨텍스트는 계약 검사가 평가해서 불완전하면 런타임 오류예요. 확장 구현이 새 권한 객체를 쓰면 extend own authorization context로 넣어요.", "BDEF 확장 자체는 다시 확장할 수 없어요."],
-  chk: ["확장 ABP의 필드 사용 규칙(원래 필드·확장 필드 접근)은 원문 끝부분을 다 확인하지 못했어요."]
+  n: [
+    "full 컨텍스트는 계약 검사가 평가해서 불완전하면 런타임 오류예요. 확장 구현이 새 권한 객체를 쓰면 extend own authorization context로 넣어요.",
+    "BDEF 확장 자체는 다시 확장할 수 없어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: extension (Base BDEF Extension), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "확장 ABP의 필드 사용 규칙(원래 필드·확장 필드 접근)은 원문 끝부분을 다 확인하지 못했어요."
+  ],
+  src: [
+    "abenbdl_extension.htm",
+    "abenbdl_extensibility_managed_unm.htm",
+    "abenbdl_using_interface.htm",
+    "abenbdl_extension_header.htm",
+    "abenbdl_in_class_unique_ext.htm",
+    "abenbdl_privileged_mode_extension.htm",
+    "abenbdl_group_extension.htm",
+    "abenbdl_extend_own_auth_context.htm"
+  ]
 },
 "RAP BDL: extend behavior for (Entity Behavior Extension)": {
-  src: ["abenbdl_entity_beh_extension.htm", "abenbdl_new_elem_ext.htm", "abenbdl_ext_elem_ext.htm", "abenbdl_determine_action_ext.htm", "abenbdl_draft_action_ext.htm", "abenbdl_type_mapping_ext.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["엔티티 확장 옵션", [
       ["implementation in class C unique", "이 엔티티 확장의 Behavior Pool", ""],
@@ -249,10 +295,21 @@ Object.assign(DETAIL, {
       ["extend mapping for P [control C] { ... }", "확장 필드로 매핑 확장", ""]
     ], ["문법", "규칙", "비고"]]
   ],
-  n: ["요소는 using interface가 있든 없든 더할 수 있어요.", "default factory action은 확장에서 정의할 수 없어요."]
+  n: [
+    "요소는 using interface가 있든 없든 더할 수 있어요.",
+    "default factory action은 확장에서 정의할 수 없어요."
+  ],
+  src: [
+    "abenbdl_entity_beh_extension.htm",
+    "abenbdl_new_elem_ext.htm",
+    "abenbdl_ext_elem_ext.htm",
+    "abenbdl_determine_action_ext.htm",
+    "abenbdl_draft_action_ext.htm",
+    "abenbdl_type_mapping_ext.htm"
+  ]
 },
 "RAP BDL: define behavior for (Extension Node)": {
-  src: ["abenbdl_ancestor_ext.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["보통 엔티티와 다른 점", [
       ["using CDSInterface", "확장 노드용 CDS transactional interface (using interface 아님)", ""],
@@ -267,10 +324,15 @@ Object.assign(DETAIL, {
       ["표시하면 안 되는 것", "같은 수준의 형제 엔티티, 직접 부모(CDS 정의로 알 수 있음)", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["확장 노드는 먼저 RAP 데이터 모델 확장으로 모델에 추가돼 있어야 해요. Behavior Pool을 지정하면 확장 ABP 규칙이 적용돼요."]
+  n: [
+    "확장 노드는 먼저 RAP 데이터 모델 확장으로 모델에 추가돼 있어야 해요. Behavior Pool을 지정하면 확장 ABP 규칙이 적용돼요."
+  ],
+  src: [
+    "abenbdl_ancestor_ext.htm"
+  ]
 },
 "RAP BDL: extension for projection / extension for abstract": {
-  src: ["abenbdl_extensibility_projection.htm", "abenbdl_extend_beh_proj.htm", "abenbdl_proj_ext_body.htm", "abenbdl_proj_ext_entity.htm", "abenbdl_extensibility_abstract.htm", "abenbdl_extension_for_abstract.htm"],
+  lvl: "심화", pre: ["RAP BDL: extensible (확장 허용)"],
   g: [
     ["projection 확장", [
       ["extension for projection [implementation in class C unique];", "헤더. 새 액션·함수가 있으면 ABP 필요(확장 ABP 규칙)", ""],
@@ -278,8 +340,7 @@ Object.assign(DETAIL, {
       ["extend behavior for E [implementation ...] [authorization (...)]", "기존 projection 엔티티 확장. authorization은 새 액션용", ""],
       ["필드 특성", "확장 필드에만 readonly, suppress, readonly:update. mandatory, modify, features:instance 안 돼요.", "field ( suppress ) zz_internal;"],
       ["use", "action, function, association 재사용. 같은 소프트웨어 컴포넌트의 확장 동작만(원래 base BDEF, projection 층 동작은 불가). augment 안 돼요.", ""],
-      ["define behavior for E", "확장 노드의 projection(augment 불가)", ""],
-      ["권한 컨텍스트", "disable 컨텍스트 추가, full 컨텍스트 확장", ""]
+      ["define behavior for E", "확장 노드의 projection(augment 불가)", ""]
     ], ["요소", "규칙", "예"]],
     ["abstract 확장", [
       ["extension for abstract;", "헤더", ""],
@@ -288,6 +349,17 @@ Object.assign(DETAIL, {
       ["scalar entity AbstractEntity field F;", "새 scalar entity", ""]
     ], ["요소", "의미", "비고"]]
   ],
-  n: ["projection·abstract BDEF도 먼저 extensible로 확장을 허락해야 해요([[RAP BDL: extensible (확장 허용)]]). 확장 수는 제한이 없고 확장은 다시 확장할 수 없어요."]
+  n: [
+    "projection·abstract BDEF도 먼저 extensible로 확장을 허락해야 해요([[RAP BDL: extensible (확장 허용)]]). 확장 수는 제한이 없고 확장은 다시 확장할 수 없어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: extension for projection / extension for abstract, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_extensibility_projection.htm",
+    "abenbdl_extend_beh_proj.htm",
+    "abenbdl_proj_ext_body.htm",
+    "abenbdl_proj_ext_entity.htm",
+    "abenbdl_extensibility_abstract.htm",
+    "abenbdl_extension_for_abstract.htm"
+  ]
 }
 });

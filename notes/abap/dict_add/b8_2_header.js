@@ -5,7 +5,7 @@ D.push(
 ["RAP BDL: implementation in class ... unique","abenbdl_in_class_unique.htm","rap",0,"BO의 동작을 구현할 ABAP Behavior Pool(글로벌 클래스)을 지정해요. 헤더, 엔티티, 구현 그룹 단위로 지정할 수 있고, unique는 각 동작이 정확히 한 번만 구현되도록 해요.","\" 헤더: 모든 엔티티 공통\nmanaged implementation in class zbp_i_travel unique;\n\n\" 엔티티별\ndefine behavior for ZI_Booking alias Booking\nimplementation in class zbp_i_booking unique\n...",""],
 ["RAP BDL: strict, strict(2)","abenbdl_strict.htm","rap",0,"BDEF Strict Mode를 켜요. 옛 문법 금지, 암묵적으로 있던 동작의 명시, 모범 사례 준수 같은 추가 구문 검사를 해요. 반드시 BDEF의 둘째 줄에 써요. strict(2)는 버전 1의 검사 전부에 RAP BO 계약 검사를 더해요.","managed implementation in class zbp_i_travel unique;\nstrict(2);              \" 둘째 줄\ndefine behavior for ZI_Travel alias Travel\npersistent table ztravel\nlock master\nauthorization master ( global )\n{\n  create; update; delete;\n  field ( readonly : update ) TravelId;\n}",""],
 ["RAP BDL: with draft","abenbdl_with_draft.htm","rap",0,"BO 전체에 Draft 처리를 켜요. 사용자가 변경을 임시 저장(draft)해 두고 나중에 이어서 편집할 수 있어요. draft 데이터 쓰기는 RAP transactional engine이 모두 처리하고, draft table과 total etag가 필요해요.","managed implementation in class zbp_i_travel unique;\nstrict(2);\nwith draft;\n\ndefine behavior for ZI_Travel alias Travel\npersistent table ztravel\ndraft table ztravel_d query ZI_TravelDraftQuery\nlock master\ntotal etag LastChangedAt\nauthorization master ( instance )\n{\n  create; update; delete;\n  association _Booking { create; with draft; }\n  draft action Edit;\n  draft action Activate optimized;\n  draft action Discard;\n  draft action Resume;\n  draft determine action Prepare;\n}",""],
-["RAP BDL: with privileged mode","abenbdl_privileged_mode.htm","rap",0,"BDEF Privileged Mode를 켜요. 이것이 있어야 소비자가 EML에 PRIVILEGED를 붙여 권한 검사를 건너뛰는 호출을 할 수 있어요. BDEF 종류마다 문법이 달라요.","\" managed / unmanaged\nmanaged implementation in class zbp_i_travel unique;\nstrict(2);\nwith privileged mode disabling zctx_travel;\n\ndefine authorization context zctx_travel\n{ 'Z_TRAVEL'; }\n\n\" 소비 쪽\nREAD ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = lv_id ) )\n  RESULT DATA(lt_travel).","with privileged mode;만 쓰는 형태는 managed·unmanaged에서 Obsolete예요. with privileged mode disabling을 써요"],
+["RAP BDL: with privileged mode","abenbdl_privileged_mode.htm","rap",0,"BDEF Privileged Mode를 켜요. 이것이 있어야 소비자가 EML에 PRIVILEGED를 붙여 권한 검사를 건너뛰는 호출을 할 수 있어요. BDEF 종류마다 문법이 달라요.","\" managed / unmanaged\nmanaged implementation in class zbp_i_travel unique;\nstrict(2);\nwith privileged mode disabling zctx_travel;\n\ndefine authorization context zctx_travel\n{ 'Z_TRAVEL'; }\n\n\" 소비 쪽\nREAD ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = gv_id ) )\n  RESULT DATA(gt_travel).","with privileged mode;만 쓰는 형태는 managed·unmanaged에서 Obsolete예요. with privileged mode disabling을 써요"],
 ["RAP BDL: foreign entity","abenbdl_foreign.htm","rap",0,"이 BO의 composition tree에 속하지 않은 다른 BO의 엔티티를 응답 구조(failed, reported 등)에 넣어요. 다른 BO를 호출해서 돌아온 메시지를 이 BO에서 받아 매핑할 수 있어요.","managed implementation in class zbp_i_travel unique;\nstrict(2);\nforeign entity ZI_Customer alias Customer;\n\ndefine behavior for ZI_Travel alias Travel\n...",""],
 ["RAP BDL: define behavior for","abenbdl_define_beh.htm","rap",0,"엔티티 하나의 동작 정의를 시작해요. 루트 엔티티의 정의는 반드시 있어야 하고, 자식은 선택이에요. 정의가 없는 엔티티는 트랜잭션 성격이 없어서 RAP에서 바꿀 수 없어요. 뒤에 특성들이 오고 { } 안에 본문이 와요.","define behavior for ZI_Travel alias Travel\nimplementation in class zbp_i_travel unique\npersistent table ztravel\nlock master\netag master LastChangedAt\nauthorization master ( instance )\n{\n  create; update; delete;\n  association _Booking { create; }\n}\n\ndefine behavior for ZI_Booking alias Booking\npersistent table zbooking\n( lock, authorization, etag ) dependent by _Travel\n{\n  update; delete;\n  association _Travel;\n  field ( readonly ) TravelId, BookingId;\n}",""],
 ["RAP BDL: with additional save / with unmanaged save","abenbdl_saving.htm","rap",0,"managed BO의 기본 저장 순서를 넓히거나(additional save) 끄고 직접 저장(unmanaged save)하게 하는 저장 옵션이에요. 둘 다 Behavior Pool의 세이버 클래스에서 save_modified를 다시 구현해야 해요.","\" 헤더에: BO 전체\nmanaged with additional save with full data\n  implementation in class zbp_i_travel unique;\n\n\" 엔티티 특성으로: 엔티티별\ndefine behavior for ZI_Travel alias Travel\nwith unmanaged save and cleanup\nlock master\n...",""],
@@ -131,6 +131,7 @@ Object.assign(DETAIL, {
   ]
 },
 "RAP BDL: with privileged mode": {
+  lvl: "심화", pre: [],
   g: [
     ["문법 (BDEF 종류별)", [
       ["with privileged mode disabling ContextName", "managed, unmanaged. PRIVILEGED EML 호출 때 같은 BDEF에 정의한 권한 컨텍스트(for disable) ContextName을 자동으로 끄기. 컨텍스트는 하나만", "with privileged mode disabling zctx_travel;"],
@@ -144,26 +145,31 @@ Object.assign(DETAIL, {
       ["빈 컨텍스트 + unmanaged", "핸들러 메서드에서 privileged 접근 처리 규칙을 직접 정의", ""]
     ], ["항목", "내용", "비고"]]
   ],
-  n: ["Behavior Pool 구현은 필요 없어요.", "for disable ( read | modify )로 핸들러 메서드 종류에 직접 등록한 컨텍스트는 그 핸들러 안에서만 켜지고, privileged mode disabling의 컨텍스트는 EML 문장 둘레 전체(프레임워크가 먼저 부르는 다른 핸들러 포함)에서 켜져요([[RAP BDL: define authorization context]]).", "EML 쪽 문법은 [[RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)]]에서 봐요."]
+  n: [
+    "Behavior Pool 구현은 필요 없어요.",
+    "for disable ( read | modify )로 핸들러 메서드 종류에 직접 등록한 컨텍스트는 그 핸들러 안에서만 켜지고, privileged mode disabling의 컨텍스트는 EML 문장 둘레 전체(프레임워크가 먼저 부르는 다른 핸들러 포함)에서 켜져요([[RAP BDL: define authorization context]]).",
+    "EML 쪽 문법은 [[RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)]]에서 봐요."
+  ]
 },
 "RAP BDL: foreign entity": {
-  g: [["규칙", [
-    ["foreign entity Name [alias Alias];", "헤더에 써요. 이 BO의 모든 노드 응답 구조에 들어가요. alias는 30자까지", ""],
-    ["여러 개", "가능", ""],
-    ["포함 범위", "지정한 엔티티만(다른 BO 전체가 아님)", ""],
-    ["메시지 매핑", "저장 순서(save sequence) 중에 매핑. 세이버 메서드 map_messages 재구현은 선택", ""],
-    ["cross-BO association의 대상", "자동으로 foreign entity가 돼요. without response로 끌 수 있어요", ""],
-    ["쓸 수 있는 BDEF", "managed, unmanaged, projection, interface", ""]
-  ]]],
-  n: ["예: 이 BO의 determination이 다른 BO의 동작을 부르고 그 BO가 메시지를 돌려줄 때, 다른 BO 엔티티를 foreign entity로 등록해 두면 메시지를 받아 바꿀 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["foreign entity Name [alias Alias];", "헤더에 써요. 이 BO의 모든 노드 응답 구조에 들어가요. alias는 30자까지", ""],
+      ["여러 개", "가능", ""],
+      ["포함 범위", "지정한 엔티티만(다른 BO 전체가 아님)", ""],
+      ["메시지 매핑", "저장 순서(save sequence) 중에 매핑. 세이버 메서드 map_messages 재구현은 선택", ""],
+      ["cross-BO association의 대상", "자동으로 foreign entity가 돼요. without response로 끌 수 있어요", ""],
+      ["쓸 수 있는 BDEF", "managed, unmanaged, projection, interface", ""]
+    ]]
+  ],
+  n: [
+    "예: 이 BO의 determination이 다른 BO의 동작을 부르고 그 BO가 메시지를 돌려줄 때, 다른 BO 엔티티를 foreign entity로 등록해 두면 메시지를 받아 바꿀 수 있어요."
+  ]
 },
 "RAP BDL: define behavior for": {
-  src: ["abenbdl_character.htm", "abenbdl_persistent_table.htm", "abenbdl_short_syntax.htm"],
-  p: [
-    "엔티티 동작 정의는 define behavior for 엔티티 [alias 별칭] [external 외부이름] [implementation in class ... unique] + 특성 + { 본문 }으로 이루어져요.",
-    "managed BO의 루트 엔티티는 CDS view entity(또는 Obsolete DDIC-based view)이고, unmanaged BO는 custom entity도 될 수 있어요(custom entity는 RAP unmanaged query의 데이터 모델).",
-    "특성(characteristics)은 엔티티마다 따로 정해요. 어떤 것은 필수이고 어떤 것은 선택이며, 순서가 중요한 것도 있어요(예: total etag는 lock master 바로 뒤). 각 특성은 한 번만 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["엔티티 동작 정의는 define behavior for 엔티티 [alias 별칭] [external 외부이름] [implementation in class ... unique] + 특성 + { 본문 }으로 이루어져요.", "managed BO의 루트 엔티티는 CDS view entity(또는 Obsolete DDIC-based view)이고, unmanaged BO는 custom entity도 될 수 있어요(custom entity는 RAP unmanaged query의 데이터 모델).", "특성(characteristics)은 엔티티마다 따로 정해요. 어떤 것은 필수이고 어떤 것은 선택이며, 순서가 중요한 것도 있어요(예: total etag는 lock master 바로 뒤). 각 특성은 한 번만 쓸 수 있어요."],
   g: [
     ["이름 관련 옵션", [
       ["alias AliasName", "30자까지. ABAP Dictionary에서 전역 유일할 필요가 없어 읽기 쉬운 이름. Behavior Pool 메서드 문법과 derived type에 보여요", "alias Travel"],
@@ -176,11 +182,7 @@ Object.assign(DETAIL, {
       ["with additional|unmanaged save ...", "저장 옵션(managed만)", ""],
       ["etag master|dependent, total etag", "낙관적 동시성 제어", ""],
       ["lock master|dependent", "비관적 동시성 제어(잠금)", ""],
-      ["authorization master|dependent", "권한 검사", ""],
-      ["(lock, authorization, etag) dependent by _assoc", "세 dependent를 한 줄로. 하나 이상 지정", "( lock, authorization, etag ) dependent by _Travel"],
-      ["early numbering", "키 값 early 채번(핸들러 FOR NUMBERING)", ""],
-      ["late numbering", "키 값 late 채번(세이버 adjust_numbers)", ""],
-      ["extensible", "이 엔티티의 BDEF 확장 허용", ""]
+      ["authorization master|dependent", "권한 검사", ""]
     ], ["특성", "의미", "예"]],
     ["persistent table 요구 사항", [
       ["ETag 필드", "테이블에 상태를 나타내는 필드(타임스탬프 등) 필요. CDS에 @Semantics.systemDateTime.localInstanceLastChangedAt: true면 프레임워크가 자동 갱신", ""],
@@ -190,9 +192,20 @@ Object.assign(DETAIL, {
       ["필드 이름이 다를 때", "CDS 필드와 테이블 필드 이름이 다르면 본문에 mapping for 필요", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["Strict Mode에서는 composition tree의 동작 정의에 빈틈이 있으면 안 돼요.", "managed BO에서는 DB 쓰기(DB LUW, COMMIT ENTITIES, ABAP SQL)를 프레임워크가 처리해요. projection BO는 persistent table을 자동으로 물려받아요.", "본문은 [[RAP BDL: Standard Operation (create, update, delete)]], [[RAP BDL: field (필드 특성)]]에서 봐요."]
+  n: [
+    "Strict Mode에서는 composition tree의 동작 정의에 빈틈이 있으면 안 돼요.",
+    "managed BO에서는 DB 쓰기(DB LUW, COMMIT ENTITIES, ABAP SQL)를 프레임워크가 처리해요. projection BO는 persistent table을 자동으로 물려받아요.",
+    "본문은 [[RAP BDL: Standard Operation (create, update, delete)]], [[RAP BDL: field (필드 특성)]]에서 봐요.",
+    "나머지 옵션과 주의는 [[RAP BDL: define behavior for, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_character.htm",
+    "abenbdl_persistent_table.htm",
+    "abenbdl_short_syntax.htm"
+  ]
 },
 "RAP BDL: with additional save / with unmanaged save": {
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["with additional save", "기본(managed) 저장에 단계를 더해요(변경 문서, 애플리케이션 로그 등). 세이버 클래스 구현 필요", "managed with additional save"],
@@ -205,9 +218,13 @@ Object.assign(DETAIL, {
       ["엔티티 특성", "엔티티마다 따로", ""]
     ], ["위치", "효과", "예"]]
   ],
-  n: ["managed BO에서만 쓸 수 있어요. 두 옵션 모두 세이버 메서드 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]의 save_modified 재구현이 필요해요.", "기본으로는 save_modified에 키 필드와 바뀐 필드 값만 넘어가요. with full data를 써도 %control은 여전히 바뀐 필드만 표시돼요. 모든 필드가 필요할 때 따로 READ를 하지 않아도 돼서 편해요."]
+  n: [
+    "managed BO에서만 쓸 수 있어요. 두 옵션 모두 세이버 메서드 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]의 save_modified 재구현이 필요해요.",
+    "기본으로는 save_modified에 키 필드와 바뀐 필드 값만 넘어가요. with full data를 써도 %control은 여전히 바뀐 필드만 표시돼요. 모든 필드가 필요할 때 따로 READ를 하지 않아도 돼서 편해요."
+  ]
 },
 "RAP BDL: etag (etag master, total etag)": {
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["etag master MasterField", "이 엔티티가 자기 ETag 필드를 가져요(active 데이터용)", "etag master LocalLastChangedAt"],
@@ -220,9 +237,14 @@ Object.assign(DETAIL, {
       ["ETag master 필드 읽기", "ETag를 쓰는 모든 엔티티에서 master 필드를 읽을 수 있어야 해요", ""]
     ], ["조건", "내용", "비고"]]
   ],
-  n: ["ETag 필드로는 타임스탬프, 해시 값 같이 데이터 버전을 정확히 나타내는 값을 써요.", "draft BO에서는 total etag와 etag master/dependent를 같이 쓰는 것을 추천하고, 목적이 달라서 서로 다른 필드를 써야 해요.", "RAP 프레임워크는 ETag·total ETag용 재사용 Data Element를 제공해요."]
+  n: [
+    "ETag 필드로는 타임스탬프, 해시 값 같이 데이터 버전을 정확히 나타내는 값을 써요.",
+    "draft BO에서는 total etag와 etag master/dependent를 같이 쓰는 것을 추천하고, 목적이 달라서 서로 다른 필드를 써야 해요.",
+    "RAP 프레임워크는 ETag·total ETag용 재사용 Data Element를 제공해요."
+  ]
 },
 "RAP BDL: lock master / lock dependent": {
+  lvl: "심화", pre: ["SAP 잠금 (ENQUEUE / DEQUEUE)"],
   g: [
     ["문법", [
       ["lock master", "이 엔티티가 잠금 주인. 지금은 루트만. managed는 프레임워크가 구현", "lock master"],
@@ -242,9 +264,14 @@ Object.assign(DETAIL, {
       ["projection", "기반 BO의 잠금을 자동 재사용", ""]
     ], ["BO", "규칙", "비고"]]
   ],
-  n: ["draft action Resume은 잠금 시간이 지난 draft를 재개할 때 persistent table 쪽 잠금을 다시 걸어요.", "EML [[RAP: SET LOCKS]]로 직접 잠글 수 있어요. 잠금은 전역 잠금 테이블에 있고 SM12로 관리해요([[SAP 잠금 (ENQUEUE / DEQUEUE)]])."]
+  n: [
+    "draft action Resume은 잠금 시간이 지난 draft를 재개할 때 persistent table 쪽 잠금을 다시 걸어요.",
+    "EML [[RAP: SET LOCKS]]로 직접 잠글 수 있어요. 잠금은 전역 잠금 테이블에 있고 SM12로 관리해요([[SAP 잠금 (ENQUEUE / DEQUEUE)]])."
+  ]
 },
 "RAP BDL: authorization master / dependent": {
+  lvl: "심화", pre: ["AUTHORITY-CHECK"],
+  p: ["authorization dependent 엔티티라도 그 엔티티의 액션, create가 가능한 cross-BO association, to-child가 아닌 create 가능 association은 그 엔티티의 Behavior Pool에 권한 메서드를 따로 구현해야 해요.", "authorization master가 부모가 아니면 본문에 association _AssocToAuthMaster { }를 명시해야 해요. 루트가 master면 동작이 있는 자식은 모두 dependent로 두는 것을 추천해요."],
   g: [
     ["엔티티 특성", [
       ["authorization master ( global )", "인스턴스와 무관한 검사(예: 사용자 역할). create, create by association, update, delete, static·instance action에 적용. 핸들러 FOR GLOBAL AUTHORIZATION", ""],
@@ -265,14 +292,12 @@ Object.assign(DETAIL, {
       ["projection", "기반 BO 권한 자동 상속. 새 액션·함수에는 새 권한 정의 가능해요.", ""]
     ], ["BO", "규칙", "비고"]]
   ],
-  p: [
-    "authorization dependent 엔티티라도 그 엔티티의 액션, create가 가능한 cross-BO association, to-child가 아닌 create 가능 association은 그 엔티티의 Behavior Pool에 권한 메서드를 따로 구현해야 해요.",
-    "authorization master가 부모가 아니면 본문에 association _AssocToAuthMaster { }를 명시해야 해요. 루트가 master면 동작이 있는 자식은 모두 dependent로 두는 것을 추천해요."
-  ],
-  n: ["권한 검사 구현은 보통 권한 객체와 [[AUTHORITY-CHECK]]로 해요. 핸들러는 [[RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)]]에서 봐요."]
+  n: [
+    "권한 검사 구현은 보통 권한 객체와 [[AUTHORITY-CHECK]]로 해요. 핸들러는 [[RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)]]에서 봐요."
+  ]
 },
 "RAP BDL: early numbering / late numbering": {
-  src: ["abenbdl_late_numbering.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["채번 방법 비교", [
       ["early numbering", "unmanaged early numbering. CREATE 직후 transactional buffer에 키가 있어요. 핸들러 FOR NUMBERING에 구현. 키 필드는 readonly", "managed BO, unmanaged+draft BO"],
@@ -286,7 +311,15 @@ Object.assign(DETAIL, {
       ["projection, interface", "기반 BDEF에서 자동 재사용", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["late numbering에서 저장 전까지는 임시 키(%pid 또는 %tmp)로 인스턴스를 가리키고, adjust_numbers가 mapped에 최종 키를 돌려줘요([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]).", "unmanaged BO에서는 late numbering과 draft를 함께 쓸 수 없다고 with draft 원문에 적혀 있지만, late numbering 원문의 사용 가능 목록에는 'unmanaged and draft-enabled'가 있어요."],
-  chk: ["unmanaged + draft + late numbering 지원 여부가 원문 두 페이지에서 서로 달라 보여요(with draft: 지원 안 함, late numbering: 사용 가능 목록에 있음). 실제 시스템 릴리스에서 확인이 필요해요."]
+  n: [
+    "late numbering에서 저장 전까지는 임시 키(%pid 또는 %tmp)로 인스턴스를 가리키고, adjust_numbers가 mapped에 최종 키를 돌려줘요([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]).",
+    "unmanaged BO에서는 late numbering과 draft를 함께 쓸 수 없다고 with draft 원문에 적혀 있지만, late numbering 원문의 사용 가능 목록에는 'unmanaged and draft-enabled'가 있어요."
+  ],
+  chk: [
+    "unmanaged + draft + late numbering 지원 여부가 원문 두 페이지에서 서로 달라 보여요(with draft: 지원 안 함, late numbering: 사용 가능 목록에 있음). 실제 시스템 릴리스에서 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_late_numbering.htm"
+  ]
 }
 });

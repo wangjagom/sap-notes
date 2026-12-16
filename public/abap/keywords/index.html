@@ -17545,6 +17545,173 @@ Object.assign(DETAIL, {
 }
 });
 
+// ===== 묶음 24: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
+D.push(
+["RAP BDL: define behavior for, 세부","abenbdl_define_beh.htm","rap",0,"RAP BDL: define behavior for의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: field (필드 특성), 세부","abenbdl_field_char.htm","rap",0,"RAP BDL: field (필드 특성)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: association (create by association, read by association), 세부","abenbdl_association.htm","rap",0,"RAP BDL: association (create by association, read by association)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: action, 세부","abenbdl_action.htm","rap",0,"RAP BDL: action의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: factory action, save action, 세부","abenbdl_action_factory.htm","rap",0,"RAP BDL: factory action, save action의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: determine action, 세부","abenbdl_determine_action.htm","rap",0,"RAP BDL: determine action의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization), 세부","abenbdl_operations_additions.htm","rap",0,"RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: projection (Projection BDEF), 세부","abenbdl_projection_bo.htm","rap",0,"RAP BDL: projection (Projection BDEF)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: use (재사용), 세부","abenbdl_use_projection.htm","rap",0,"RAP BDL: use (재사용)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: augment (Projection BDEF), 세부","abenbdl_augment_projection.htm","rap",0,"RAP BDL: augment (Projection BDEF)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: with managed instance filter, 세부","abenbdl_mngd_instance_check_proj.htm","rap",0,"RAP BDL: with managed instance filter의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: extensible (확장 허용), 세부","abenbdl_extensible.htm","rap",0,"RAP BDL: extensible (확장 허용)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: extension (Base BDEF Extension), 세부","abenbdl_extension_syntax.htm","rap",0,"RAP BDL: extension (Base BDEF Extension)의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP BDL: extension for projection / extension for abstract, 세부","abenbdl_extension_for_projection.htm","rap",0,"RAP BDL: extension for projection / extension for abstract의 나머지 옵션과 주의를 모아 둬요.","",""],
+["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence), 세부","abenabap_for_rap_bos.htm","rap",0,"RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)의 나머지 옵션과 주의를 모아 둬요.","",""]
+);
+Object.assign(DETAIL, {
+"RAP BDL: define behavior for, 세부": {
+  lvl: "심화", pre: ["RAP BDL: define behavior for"],
+  g: [
+    ["엔티티 특성 (이어서)", [
+      ["(lock, authorization, etag) dependent by _assoc", "세 dependent를 한 줄로. 하나 이상 지정", "( lock, authorization, etag ) dependent by _Travel"],
+      ["early numbering", "키 값 early 채번(핸들러 FOR NUMBERING)", ""],
+      ["late numbering", "키 값 late 채번(세이버 adjust_numbers)", ""],
+      ["extensible", "이 엔티티의 BDEF 확장 허용", ""]
+    ], ["특성", "의미", "예"]]
+  ]
+},
+"RAP BDL: field (필드 특성), 세부": {
+  lvl: "심화", pre: ["RAP BDL: field (필드 특성)"],
+  g: [
+    ["필드 특성 (이어서)", [
+      ["notrigger[ : warn]", "determination·validation의 트리거 조건에 쓸 수 없어요(쓰면 구문 오류, warn이면 경고). 확장 시나리오에서 유용. 정적", "field ( notrigger ) Description;"],
+      ["numbering : managed", "raw(16) UUID 키 필드를 create 때 자동 채움(managed internal numbering). managed BO만. 구현 불필요. readonly는 선택(안 붙이면 소비자도 값 지정 가능)", "field ( numbering : managed, readonly ) TravelUuid;"]
+    ], ["특성", "효과", "예"]]
+  ]
+},
+"RAP BDL: association (create by association, read by association), 세부": {
+  lvl: "심화", pre: ["RAP BDL: association (create by association, read by association)"],
+  g: [
+    ["문법 (이어서)", [
+      ["with draft;", "draft-enabled association. active에서 따라가면 active, draft에서 따라가면 draft 데이터", "association _Booking { create; with draft; }"]
+    ], ["문법", "의미", "예"]],
+    ["주의 더 보기", [
+      ["주의 1", "unmanaged는 핸들러 FOR MODIFY에 구현해요.", ""]
+    ]]
+  ]
+},
+"RAP BDL: action, 세부": {
+  lvl: "심화", pre: ["RAP BDL: action"],
+  g: [
+    ["non-factory 액션 문법 요소 (이어서)", [
+      ["InputParameter / OutputParameter", "parameter ..., result ...", ""]
+    ], ["요소", "의미", "비고"]]
+  ]
+},
+"RAP BDL: factory action, save action, 세부": {
+  lvl: "심화", pre: ["RAP BDL: factory action, save action"],
+  g: [
+    ["save action (이어서)", [
+      ["같은 세이버 메서드의 다른 save action에서 호출", "short dump", ""],
+      ["determine action으로 실행된 determination on save에서 호출", "상호작용 단계라서 short dump", ""]
+    ], ["문법·상황", "규칙", "비고"]]
+  ]
+},
+"RAP BDL: determine action, 세부": {
+  lvl: "심화", pre: ["RAP BDL: determine action"],
+  g: [
+    ["규칙 (이어서)", [
+      ["쓸 수 있는 BO", "managed, unmanaged+draft", ""]
+    ]]
+  ]
+},
+"RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization), 세부": {
+  lvl: "심화", pre: ["RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)"],
+  g: [
+    ["주의 더 보기", [
+      ["주의 1", "projection에서 precheck는 기반 것을 자동 재사용하고, 새로 정의할 수도 있어요. 둘 다 있으면 projection 것이 먼저, 기반 것이 나중에 불려요.", ""],
+      ["주의 2", "base BDEF 확장에서는 액션마다 권한 옵션을 따로 정해야 해요. 확장 액션의 권한이 원래 BO와 독립이어야 안정적이기 때문이에요.", ""]
+    ]]
+  ]
+},
+"RAP BDL: projection (Projection BDEF), 세부": {
+  lvl: "심화", pre: ["RAP BDL: projection (Projection BDEF)"],
+  g: [
+    ["새 액션의 권한 옵션", [
+      ["authorization : none", "검사 제외", ""],
+      ["authorization : update", "기반 BDEF의 update 권한(기반의 global/instance 설정 그대로). projection 엔티티 특성에 authorization이 있어야", ""],
+      ["authorization : global / instance", "엔티티 수준 설정을 대체. 엔티티 수준 설정이 없어도 돼요. 핸들러 FOR GLOBAL/INSTANCE AUTHORIZATION", ""]
+    ], ["옵션", "의미", "비고"]],
+    ["헤더 (이어서)", [
+      ["foreign entity, define [own] authorization context", "기반과 같은 문법", ""]
+    ], ["요소", "의미", "비고"]]
+  ]
+},
+"RAP BDL: use (재사용), 세부": {
+  lvl: "심화", pre: ["RAP BDL: use (재사용)"],
+  g: [
+    ["use 대상 (이어서)", [
+      ["use etag", "ETag 재사용(엔티티마다)", ""],
+      ["use event E [as Alias]", "이벤트 재사용(interface만, projection은 불가)", ""],
+      ["use side effects", "side effects 재사용(헤더)", ""]
+    ], ["문법", "의미", "예"]]
+  ]
+},
+"RAP BDL: augment (Projection BDEF), 세부": {
+  lvl: "심화", pre: ["RAP BDL: augment (Projection BDEF)"],
+  g: [
+    ["augment 규칙 (이어서)", [
+      ["잠금", "원래 인스턴스는 이미 잠겨 있어요. 새 인스턴스는 잠금을 시도하고 실패하면 projection 요청의 FAILED에 들어가고 기반 요청에서 빠져요", ""],
+      ["precheck와 함께", "projection precheck → projection augment → 기반 precheck 순서", ""]
+    ], ["항목", "규칙", "비고"]]
+  ]
+},
+"RAP BDL: with managed instance filter, 세부": {
+  lvl: "심화", pre: ["RAP BDL: with managed instance filter"],
+  g: [
+    ["검사 (이어서)", [
+      ["WHERE 없는 엔티티", "효과 없음(WHERE를 추가하면 바로 검사 시작)", ""]
+    ], ["항목", "동작", "비고"]]
+  ]
+},
+"RAP BDL: extensible (확장 허용), 세부": {
+  lvl: "심화", pre: ["RAP BDL: extensible (확장 허용)"],
+  g: [
+    ["BDEF 종류별", [
+      ["managed", "헤더 추가 옵션까지 모두", ""],
+      ["projection", "extensible만(옵션 없음). 확장 필드 특성, action(권한·feature control·precheck), function, 기반 action·function·association 재사용, type mapping", ""],
+      ["abstract", "extensible만. 새 노드·scalar entity, 확장 필드 특성, association, type mapping. CDS abstract entity가 extensible일 필요 없어요.", ""],
+      ["interface", "헤더에만 extensible, Strict Mode 없어요.", ""],
+      ["unmanaged", "원문 extensible 페이지는 '지금은 managed만'이라고 해요. 확장 허용 페이지는 managed·unmanaged를 함께 다뤄요", ""]
+    ], ["BDEF", "규칙", "비고"]]
+  ]
+},
+"RAP BDL: extension (Base BDEF Extension), 세부": {
+  lvl: "심화", pre: ["RAP BDL: extension (Base BDEF Extension)"],
+  g: [
+    ["privileged mode와 확장", [
+      ["기반에 있고 확장에 없음", "PRIVILEGED EML 가능해요.", ""],
+      ["기반에 없고 확장에 있음", "가능하지만 경고(확장을 지우면 privileged 호출이 구문 오류)", ""]
+    ], ["상황", "결과", "비고"]],
+    ["구성 (이어서)", [
+      ["define authorization context / extend own authorization context { O; }", "disable 컨텍스트 추가 / full 컨텍스트에 권한 객체 추가(원래 BDEF에 full 컨텍스트가 있을 때만, 별도 허락 불필요)", ""],
+      ["group ... implementation in class", "확장도 그룹을 더할 수 있어요. 원래 그룹 하나를 확장할 수는 없어요", ""]
+    ], ["요소", "의미", "비고"]]
+  ]
+},
+"RAP BDL: extension for projection / extension for abstract, 세부": {
+  lvl: "심화", pre: ["RAP BDL: extension for projection / extension for abstract"],
+  g: [
+    ["projection 확장 (이어서)", [
+      ["권한 컨텍스트", "disable 컨텍스트 추가, full 컨텍스트 확장", ""]
+    ], ["요소", "규칙", "예"]]
+  ]
+},
+"RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence), 세부": {
+  lvl: "심화", pre: ["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)"],
+  g: [
+    ["단계와 메서드 (이어서)", [
+      ["late save: cleanup", "버퍼 비우기. ROLLBACK ENTITIES 때도 불려요", ""]
+    ], ["단계", "하는 일", "예"]]
+  ]
+}
+});
+
 // ===== 묶음 4: 하위 항목 (본 항목이 길어져서 나눈 내용) =====
 D.push(
 ["| | (문자열 템플릿), 세부","abenstring_templates.htm","str",0,"| | (문자열 템플릿)의 나머지 옵션과 주의를 모아 둬요.","",""],
@@ -25046,7 +25213,7 @@ D.push(
 ["RAP BDL: implementation in class ... unique","abenbdl_in_class_unique.htm","rap",0,"BO의 동작을 구현할 ABAP Behavior Pool(글로벌 클래스)을 지정해요. 헤더, 엔티티, 구현 그룹 단위로 지정할 수 있고, unique는 각 동작이 정확히 한 번만 구현되도록 해요.","\" 헤더: 모든 엔티티 공통\nmanaged implementation in class zbp_i_travel unique;\n\n\" 엔티티별\ndefine behavior for ZI_Booking alias Booking\nimplementation in class zbp_i_booking unique\n...",""],
 ["RAP BDL: strict, strict(2)","abenbdl_strict.htm","rap",0,"BDEF Strict Mode를 켜요. 옛 문법 금지, 암묵적으로 있던 동작의 명시, 모범 사례 준수 같은 추가 구문 검사를 해요. 반드시 BDEF의 둘째 줄에 써요. strict(2)는 버전 1의 검사 전부에 RAP BO 계약 검사를 더해요.","managed implementation in class zbp_i_travel unique;\nstrict(2);              \" 둘째 줄\ndefine behavior for ZI_Travel alias Travel\npersistent table ztravel\nlock master\nauthorization master ( global )\n{\n  create; update; delete;\n  field ( readonly : update ) TravelId;\n}",""],
 ["RAP BDL: with draft","abenbdl_with_draft.htm","rap",0,"BO 전체에 Draft 처리를 켜요. 사용자가 변경을 임시 저장(draft)해 두고 나중에 이어서 편집할 수 있어요. draft 데이터 쓰기는 RAP transactional engine이 모두 처리하고, draft table과 total etag가 필요해요.","managed implementation in class zbp_i_travel unique;\nstrict(2);\nwith draft;\n\ndefine behavior for ZI_Travel alias Travel\npersistent table ztravel\ndraft table ztravel_d query ZI_TravelDraftQuery\nlock master\ntotal etag LastChangedAt\nauthorization master ( instance )\n{\n  create; update; delete;\n  association _Booking { create; with draft; }\n  draft action Edit;\n  draft action Activate optimized;\n  draft action Discard;\n  draft action Resume;\n  draft determine action Prepare;\n}",""],
-["RAP BDL: with privileged mode","abenbdl_privileged_mode.htm","rap",0,"BDEF Privileged Mode를 켜요. 이것이 있어야 소비자가 EML에 PRIVILEGED를 붙여 권한 검사를 건너뛰는 호출을 할 수 있어요. BDEF 종류마다 문법이 달라요.","\" managed / unmanaged\nmanaged implementation in class zbp_i_travel unique;\nstrict(2);\nwith privileged mode disabling zctx_travel;\n\ndefine authorization context zctx_travel\n{ 'Z_TRAVEL'; }\n\n\" 소비 쪽\nREAD ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = lv_id ) )\n  RESULT DATA(lt_travel).","with privileged mode;만 쓰는 형태는 managed·unmanaged에서 Obsolete예요. with privileged mode disabling을 써요"],
+["RAP BDL: with privileged mode","abenbdl_privileged_mode.htm","rap",0,"BDEF Privileged Mode를 켜요. 이것이 있어야 소비자가 EML에 PRIVILEGED를 붙여 권한 검사를 건너뛰는 호출을 할 수 있어요. BDEF 종류마다 문법이 달라요.","\" managed / unmanaged\nmanaged implementation in class zbp_i_travel unique;\nstrict(2);\nwith privileged mode disabling zctx_travel;\n\ndefine authorization context zctx_travel\n{ 'Z_TRAVEL'; }\n\n\" 소비 쪽\nREAD ENTITIES OF zi_travel PRIVILEGED\n  ENTITY Travel ALL FIELDS WITH VALUE #( ( TravelId = gv_id ) )\n  RESULT DATA(gt_travel).","with privileged mode;만 쓰는 형태는 managed·unmanaged에서 Obsolete예요. with privileged mode disabling을 써요"],
 ["RAP BDL: foreign entity","abenbdl_foreign.htm","rap",0,"이 BO의 composition tree에 속하지 않은 다른 BO의 엔티티를 응답 구조(failed, reported 등)에 넣어요. 다른 BO를 호출해서 돌아온 메시지를 이 BO에서 받아 매핑할 수 있어요.","managed implementation in class zbp_i_travel unique;\nstrict(2);\nforeign entity ZI_Customer alias Customer;\n\ndefine behavior for ZI_Travel alias Travel\n...",""],
 ["RAP BDL: define behavior for","abenbdl_define_beh.htm","rap",0,"엔티티 하나의 동작 정의를 시작해요. 루트 엔티티의 정의는 반드시 있어야 하고, 자식은 선택이에요. 정의가 없는 엔티티는 트랜잭션 성격이 없어서 RAP에서 바꿀 수 없어요. 뒤에 특성들이 오고 { } 안에 본문이 와요.","define behavior for ZI_Travel alias Travel\nimplementation in class zbp_i_travel unique\npersistent table ztravel\nlock master\netag master LastChangedAt\nauthorization master ( instance )\n{\n  create; update; delete;\n  association _Booking { create; }\n}\n\ndefine behavior for ZI_Booking alias Booking\npersistent table zbooking\n( lock, authorization, etag ) dependent by _Travel\n{\n  update; delete;\n  association _Travel;\n  field ( readonly ) TravelId, BookingId;\n}",""],
 ["RAP BDL: with additional save / with unmanaged save","abenbdl_saving.htm","rap",0,"managed BO의 기본 저장 순서를 넓히거나(additional save) 끄고 직접 저장(unmanaged save)하게 하는 저장 옵션이에요. 둘 다 Behavior Pool의 세이버 클래스에서 save_modified를 다시 구현해야 해요.","\" 헤더에: BO 전체\nmanaged with additional save with full data\n  implementation in class zbp_i_travel unique;\n\n\" 엔티티 특성으로: 엔티티별\ndefine behavior for ZI_Travel alias Travel\nwith unmanaged save and cleanup\nlock master\n...",""],
@@ -25172,6 +25339,7 @@ Object.assign(DETAIL, {
   ]
 },
 "RAP BDL: with privileged mode": {
+  lvl: "심화", pre: [],
   g: [
     ["문법 (BDEF 종류별)", [
       ["with privileged mode disabling ContextName", "managed, unmanaged. PRIVILEGED EML 호출 때 같은 BDEF에 정의한 권한 컨텍스트(for disable) ContextName을 자동으로 끄기. 컨텍스트는 하나만", "with privileged mode disabling zctx_travel;"],
@@ -25185,26 +25353,31 @@ Object.assign(DETAIL, {
       ["빈 컨텍스트 + unmanaged", "핸들러 메서드에서 privileged 접근 처리 규칙을 직접 정의", ""]
     ], ["항목", "내용", "비고"]]
   ],
-  n: ["Behavior Pool 구현은 필요 없어요.", "for disable ( read | modify )로 핸들러 메서드 종류에 직접 등록한 컨텍스트는 그 핸들러 안에서만 켜지고, privileged mode disabling의 컨텍스트는 EML 문장 둘레 전체(프레임워크가 먼저 부르는 다른 핸들러 포함)에서 켜져요([[RAP BDL: define authorization context]]).", "EML 쪽 문법은 [[RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)]]에서 봐요."]
+  n: [
+    "Behavior Pool 구현은 필요 없어요.",
+    "for disable ( read | modify )로 핸들러 메서드 종류에 직접 등록한 컨텍스트는 그 핸들러 안에서만 켜지고, privileged mode disabling의 컨텍스트는 EML 문장 둘레 전체(프레임워크가 먼저 부르는 다른 핸들러 포함)에서 켜져요([[RAP BDL: define authorization context]]).",
+    "EML 쪽 문법은 [[RAP: EML 공통 요소 (PRIVILEGED, fields_tab, RESULT, 응답)]]에서 봐요."
+  ]
 },
 "RAP BDL: foreign entity": {
-  g: [["규칙", [
-    ["foreign entity Name [alias Alias];", "헤더에 써요. 이 BO의 모든 노드 응답 구조에 들어가요. alias는 30자까지", ""],
-    ["여러 개", "가능", ""],
-    ["포함 범위", "지정한 엔티티만(다른 BO 전체가 아님)", ""],
-    ["메시지 매핑", "저장 순서(save sequence) 중에 매핑. 세이버 메서드 map_messages 재구현은 선택", ""],
-    ["cross-BO association의 대상", "자동으로 foreign entity가 돼요. without response로 끌 수 있어요", ""],
-    ["쓸 수 있는 BDEF", "managed, unmanaged, projection, interface", ""]
-  ]]],
-  n: ["예: 이 BO의 determination이 다른 BO의 동작을 부르고 그 BO가 메시지를 돌려줄 때, 다른 BO 엔티티를 foreign entity로 등록해 두면 메시지를 받아 바꿀 수 있어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["foreign entity Name [alias Alias];", "헤더에 써요. 이 BO의 모든 노드 응답 구조에 들어가요. alias는 30자까지", ""],
+      ["여러 개", "가능", ""],
+      ["포함 범위", "지정한 엔티티만(다른 BO 전체가 아님)", ""],
+      ["메시지 매핑", "저장 순서(save sequence) 중에 매핑. 세이버 메서드 map_messages 재구현은 선택", ""],
+      ["cross-BO association의 대상", "자동으로 foreign entity가 돼요. without response로 끌 수 있어요", ""],
+      ["쓸 수 있는 BDEF", "managed, unmanaged, projection, interface", ""]
+    ]]
+  ],
+  n: [
+    "예: 이 BO의 determination이 다른 BO의 동작을 부르고 그 BO가 메시지를 돌려줄 때, 다른 BO 엔티티를 foreign entity로 등록해 두면 메시지를 받아 바꿀 수 있어요."
+  ]
 },
 "RAP BDL: define behavior for": {
-  src: ["abenbdl_character.htm", "abenbdl_persistent_table.htm", "abenbdl_short_syntax.htm"],
-  p: [
-    "엔티티 동작 정의는 define behavior for 엔티티 [alias 별칭] [external 외부이름] [implementation in class ... unique] + 특성 + { 본문 }으로 이루어져요.",
-    "managed BO의 루트 엔티티는 CDS view entity(또는 Obsolete DDIC-based view)이고, unmanaged BO는 custom entity도 될 수 있어요(custom entity는 RAP unmanaged query의 데이터 모델).",
-    "특성(characteristics)은 엔티티마다 따로 정해요. 어떤 것은 필수이고 어떤 것은 선택이며, 순서가 중요한 것도 있어요(예: total etag는 lock master 바로 뒤). 각 특성은 한 번만 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["엔티티 동작 정의는 define behavior for 엔티티 [alias 별칭] [external 외부이름] [implementation in class ... unique] + 특성 + { 본문 }으로 이루어져요.", "managed BO의 루트 엔티티는 CDS view entity(또는 Obsolete DDIC-based view)이고, unmanaged BO는 custom entity도 될 수 있어요(custom entity는 RAP unmanaged query의 데이터 모델).", "특성(characteristics)은 엔티티마다 따로 정해요. 어떤 것은 필수이고 어떤 것은 선택이며, 순서가 중요한 것도 있어요(예: total etag는 lock master 바로 뒤). 각 특성은 한 번만 쓸 수 있어요."],
   g: [
     ["이름 관련 옵션", [
       ["alias AliasName", "30자까지. ABAP Dictionary에서 전역 유일할 필요가 없어 읽기 쉬운 이름. Behavior Pool 메서드 문법과 derived type에 보여요", "alias Travel"],
@@ -25217,11 +25390,7 @@ Object.assign(DETAIL, {
       ["with additional|unmanaged save ...", "저장 옵션(managed만)", ""],
       ["etag master|dependent, total etag", "낙관적 동시성 제어", ""],
       ["lock master|dependent", "비관적 동시성 제어(잠금)", ""],
-      ["authorization master|dependent", "권한 검사", ""],
-      ["(lock, authorization, etag) dependent by _assoc", "세 dependent를 한 줄로. 하나 이상 지정", "( lock, authorization, etag ) dependent by _Travel"],
-      ["early numbering", "키 값 early 채번(핸들러 FOR NUMBERING)", ""],
-      ["late numbering", "키 값 late 채번(세이버 adjust_numbers)", ""],
-      ["extensible", "이 엔티티의 BDEF 확장 허용", ""]
+      ["authorization master|dependent", "권한 검사", ""]
     ], ["특성", "의미", "예"]],
     ["persistent table 요구 사항", [
       ["ETag 필드", "테이블에 상태를 나타내는 필드(타임스탬프 등) 필요. CDS에 @Semantics.systemDateTime.localInstanceLastChangedAt: true면 프레임워크가 자동 갱신", ""],
@@ -25231,9 +25400,20 @@ Object.assign(DETAIL, {
       ["필드 이름이 다를 때", "CDS 필드와 테이블 필드 이름이 다르면 본문에 mapping for 필요", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["Strict Mode에서는 composition tree의 동작 정의에 빈틈이 있으면 안 돼요.", "managed BO에서는 DB 쓰기(DB LUW, COMMIT ENTITIES, ABAP SQL)를 프레임워크가 처리해요. projection BO는 persistent table을 자동으로 물려받아요.", "본문은 [[RAP BDL: Standard Operation (create, update, delete)]], [[RAP BDL: field (필드 특성)]]에서 봐요."]
+  n: [
+    "Strict Mode에서는 composition tree의 동작 정의에 빈틈이 있으면 안 돼요.",
+    "managed BO에서는 DB 쓰기(DB LUW, COMMIT ENTITIES, ABAP SQL)를 프레임워크가 처리해요. projection BO는 persistent table을 자동으로 물려받아요.",
+    "본문은 [[RAP BDL: Standard Operation (create, update, delete)]], [[RAP BDL: field (필드 특성)]]에서 봐요.",
+    "나머지 옵션과 주의는 [[RAP BDL: define behavior for, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_character.htm",
+    "abenbdl_persistent_table.htm",
+    "abenbdl_short_syntax.htm"
+  ]
 },
 "RAP BDL: with additional save / with unmanaged save": {
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["with additional save", "기본(managed) 저장에 단계를 더해요(변경 문서, 애플리케이션 로그 등). 세이버 클래스 구현 필요", "managed with additional save"],
@@ -25246,9 +25426,13 @@ Object.assign(DETAIL, {
       ["엔티티 특성", "엔티티마다 따로", ""]
     ], ["위치", "효과", "예"]]
   ],
-  n: ["managed BO에서만 쓸 수 있어요. 두 옵션 모두 세이버 메서드 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]의 save_modified 재구현이 필요해요.", "기본으로는 save_modified에 키 필드와 바뀐 필드 값만 넘어가요. with full data를 써도 %control은 여전히 바뀐 필드만 표시돼요. 모든 필드가 필요할 때 따로 READ를 하지 않아도 돼서 편해요."]
+  n: [
+    "managed BO에서만 쓸 수 있어요. 두 옵션 모두 세이버 메서드 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]의 save_modified 재구현이 필요해요.",
+    "기본으로는 save_modified에 키 필드와 바뀐 필드 값만 넘어가요. with full data를 써도 %control은 여전히 바뀐 필드만 표시돼요. 모든 필드가 필요할 때 따로 READ를 하지 않아도 돼서 편해요."
+  ]
 },
 "RAP BDL: etag (etag master, total etag)": {
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["etag master MasterField", "이 엔티티가 자기 ETag 필드를 가져요(active 데이터용)", "etag master LocalLastChangedAt"],
@@ -25261,9 +25445,14 @@ Object.assign(DETAIL, {
       ["ETag master 필드 읽기", "ETag를 쓰는 모든 엔티티에서 master 필드를 읽을 수 있어야 해요", ""]
     ], ["조건", "내용", "비고"]]
   ],
-  n: ["ETag 필드로는 타임스탬프, 해시 값 같이 데이터 버전을 정확히 나타내는 값을 써요.", "draft BO에서는 total etag와 etag master/dependent를 같이 쓰는 것을 추천하고, 목적이 달라서 서로 다른 필드를 써야 해요.", "RAP 프레임워크는 ETag·total ETag용 재사용 Data Element를 제공해요."]
+  n: [
+    "ETag 필드로는 타임스탬프, 해시 값 같이 데이터 버전을 정확히 나타내는 값을 써요.",
+    "draft BO에서는 total etag와 etag master/dependent를 같이 쓰는 것을 추천하고, 목적이 달라서 서로 다른 필드를 써야 해요.",
+    "RAP 프레임워크는 ETag·total ETag용 재사용 Data Element를 제공해요."
+  ]
 },
 "RAP BDL: lock master / lock dependent": {
+  lvl: "심화", pre: ["SAP 잠금 (ENQUEUE / DEQUEUE)"],
   g: [
     ["문법", [
       ["lock master", "이 엔티티가 잠금 주인. 지금은 루트만. managed는 프레임워크가 구현", "lock master"],
@@ -25283,9 +25472,14 @@ Object.assign(DETAIL, {
       ["projection", "기반 BO의 잠금을 자동 재사용", ""]
     ], ["BO", "규칙", "비고"]]
   ],
-  n: ["draft action Resume은 잠금 시간이 지난 draft를 재개할 때 persistent table 쪽 잠금을 다시 걸어요.", "EML [[RAP: SET LOCKS]]로 직접 잠글 수 있어요. 잠금은 전역 잠금 테이블에 있고 SM12로 관리해요([[SAP 잠금 (ENQUEUE / DEQUEUE)]])."]
+  n: [
+    "draft action Resume은 잠금 시간이 지난 draft를 재개할 때 persistent table 쪽 잠금을 다시 걸어요.",
+    "EML [[RAP: SET LOCKS]]로 직접 잠글 수 있어요. 잠금은 전역 잠금 테이블에 있고 SM12로 관리해요([[SAP 잠금 (ENQUEUE / DEQUEUE)]])."
+  ]
 },
 "RAP BDL: authorization master / dependent": {
+  lvl: "심화", pre: ["AUTHORITY-CHECK"],
+  p: ["authorization dependent 엔티티라도 그 엔티티의 액션, create가 가능한 cross-BO association, to-child가 아닌 create 가능 association은 그 엔티티의 Behavior Pool에 권한 메서드를 따로 구현해야 해요.", "authorization master가 부모가 아니면 본문에 association _AssocToAuthMaster { }를 명시해야 해요. 루트가 master면 동작이 있는 자식은 모두 dependent로 두는 것을 추천해요."],
   g: [
     ["엔티티 특성", [
       ["authorization master ( global )", "인스턴스와 무관한 검사(예: 사용자 역할). create, create by association, update, delete, static·instance action에 적용. 핸들러 FOR GLOBAL AUTHORIZATION", ""],
@@ -25306,14 +25500,12 @@ Object.assign(DETAIL, {
       ["projection", "기반 BO 권한 자동 상속. 새 액션·함수에는 새 권한 정의 가능해요.", ""]
     ], ["BO", "규칙", "비고"]]
   ],
-  p: [
-    "authorization dependent 엔티티라도 그 엔티티의 액션, create가 가능한 cross-BO association, to-child가 아닌 create 가능 association은 그 엔티티의 Behavior Pool에 권한 메서드를 따로 구현해야 해요.",
-    "authorization master가 부모가 아니면 본문에 association _AssocToAuthMaster { }를 명시해야 해요. 루트가 master면 동작이 있는 자식은 모두 dependent로 두는 것을 추천해요."
-  ],
-  n: ["권한 검사 구현은 보통 권한 객체와 [[AUTHORITY-CHECK]]로 해요. 핸들러는 [[RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)]]에서 봐요."]
+  n: [
+    "권한 검사 구현은 보통 권한 객체와 [[AUTHORITY-CHECK]]로 해요. 핸들러는 [[RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)]]에서 봐요."
+  ]
 },
 "RAP BDL: early numbering / late numbering": {
-  src: ["abenbdl_late_numbering.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["채번 방법 비교", [
       ["early numbering", "unmanaged early numbering. CREATE 직후 transactional buffer에 키가 있어요. 핸들러 FOR NUMBERING에 구현. 키 필드는 readonly", "managed BO, unmanaged+draft BO"],
@@ -25327,8 +25519,16 @@ Object.assign(DETAIL, {
       ["projection, interface", "기반 BDEF에서 자동 재사용", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["late numbering에서 저장 전까지는 임시 키(%pid 또는 %tmp)로 인스턴스를 가리키고, adjust_numbers가 mapped에 최종 키를 돌려줘요([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]).", "unmanaged BO에서는 late numbering과 draft를 함께 쓸 수 없다고 with draft 원문에 적혀 있지만, late numbering 원문의 사용 가능 목록에는 'unmanaged and draft-enabled'가 있어요."],
-  chk: ["unmanaged + draft + late numbering 지원 여부가 원문 두 페이지에서 서로 달라 보여요(with draft: 지원 안 함, late numbering: 사용 가능 목록에 있음). 실제 시스템 릴리스에서 확인이 필요해요."]
+  n: [
+    "late numbering에서 저장 전까지는 임시 키(%pid 또는 %tmp)로 인스턴스를 가리키고, adjust_numbers가 mapped에 최종 키를 돌려줘요([[RAP: 키 성분 (%key, %tky, %pky, %pid, %tmp, %is_draft)]]).",
+    "unmanaged BO에서는 late numbering과 draft를 함께 쓸 수 없다고 with draft 원문에 적혀 있지만, late numbering 원문의 사용 가능 목록에는 'unmanaged and draft-enabled'가 있어요."
+  ],
+  chk: [
+    "unmanaged + draft + late numbering 지원 여부가 원문 두 페이지에서 서로 달라 보여요(with draft: 지원 안 함, late numbering: 사용 가능 목록에 있음). 실제 시스템 릴리스에서 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_late_numbering.htm"
+  ]
 }
 });
 
@@ -25340,7 +25540,7 @@ D.push(
 ["RAP BDL: association (create by association, read by association)","abenbdl_association.htm","rap",0,"association에 대한 동작을 켜요. read by association(대상 읽기)과 create by association(대상 엔티티의 새 인스턴스 만들기)이에요. to-child·to-parent association은 기본으로 켜져 있지만 명시하는 것을 추천하고 Strict Mode에서는 필수예요.","define behavior for ZI_Travel alias Travel\n{\n  association _Booking { create; with draft; }   \" 읽기 + 만들기\n}\ndefine behavior for ZI_Booking alias Booking\n{\n  association _Travel { with draft; }            \" 읽기만\n  internal association _Supplement;              \" 내부 전용\n}",""],
 ["RAP BDL: action","abenbdl_action.htm","rap",0,"액션은 사용자가 구현하는 비표준 동작으로, 인스턴스 상태를 바꿔요. 핸들러 FOR MODIFY에 구현해요. 인스턴스 액션(기본), static 액션, repeatable 액션이 있고 factory 액션과 save 액션은 따로 봐요.","{\n  action acceptTravel result [1] $self;\n  action ( features : instance ) rejectTravel result [1] $self;\n  static action ( authorization : global ) recalcAll;\n  repeatable action addNote parameter ZA_Note result [1] $self;\n  action ( lock : none ) showSummary external 'ShowTravelSummary'\n    result [1] ZA_TravelSummary;\n}",""],
 ["RAP BDL: factory action, save action","abenbdl_action_factory.htm","rap",0,"factory action은 새 엔티티 인스턴스를 만드는 액션이에요(복사, 기본값 생성). 카디널리티 [1]이 필수이고 결과는 MAPPED로 돌아와요. save action은 저장 순서의 지정한 세이버 메서드(finalize, adjust_numbers) 중에만 실행할 수 있는 액션이에요.","{\n  factory action copyTravel [1];                 \" 인스턴스 복사\n  static factory action newTravel [1];           \" 기본값으로 생성\n  static default factory action createDefault [1];\n  save ( finalize ) action writeLog;             \" finalize에서만\n}",""],
-["RAP BDL: function","abenbdl_function.htm","rap",0,"함수는 부작용 없이 정보를 돌려주는 사용자 구현 동작이에요. 잠금도 데이터 변경도 없이 계산하거나 읽어요. 출력 파라미터(result)가 필수이고 핸들러 FOR READ에 구현해요.","{\n  function getTotalPrice result [1] ZA_TravelPrice;\n  static function countOpen result [1] ZA_Count;\n  repeatable function simulateFee parameter ZA_FeeInput result [1] ZA_FeeResult;\n}\n\n\" 소비\nREAD ENTITIES OF zi_travel\n  ENTITY Travel EXECUTE getTotalPrice\n  FROM VALUE #( ( TravelId = lv_id ) )\n  RESULT DATA(lt_price).",""],
+["RAP BDL: function","abenbdl_function.htm","rap",0,"함수는 부작용 없이 정보를 돌려주는 사용자 구현 동작이에요. 잠금도 데이터 변경도 없이 계산하거나 읽어요. 출력 파라미터(result)가 필수이고 핸들러 FOR READ에 구현해요.","{\n  function getTotalPrice result [1] ZA_TravelPrice;\n  static function countOpen result [1] ZA_Count;\n  repeatable function simulateFee parameter ZA_FeeInput result [1] ZA_FeeResult;\n}\n\n\" 소비\nREAD ENTITIES OF zi_travel\n  ENTITY Travel EXECUTE getTotalPrice\n  FROM VALUE #( ( TravelId = gv_id ) )\n  RESULT DATA(gt_price).",""],
 ["RAP BDL: parameter, result (액션·함수 파라미터)","abenbdl_action_input_param.htm","rap",0,"액션·함수의 입력 파라미터(parameter)와 출력 파라미터(result)를 정해요. 입력은 CDS abstract entity(평면) 또는 계층이 있는 abstract BDEF(deep), 출력은 $self, entity 다른엔티티, abstract BDEF·DDIC 구조이고 카디널리티가 필수예요.","{\n  action deductDiscount parameter ZA_Discount result [1] $self;\n  action importBookings deep table parameter ZA_BookingTree;\n  function getDetails result selective [0..*] entity ZI_Booking;\n  action calcStats deep result [1] ZA_StatsTree;\n  function getSummary result [1] ZA_Summary external 'TravelSummary';\n}",""],
 ["RAP BDL: determine action","abenbdl_determine_action.htm","rap",0,"소비자가 원할 때 지정한 determination과 validation을 실행하게 하는 액션이에요. 실행하면 트리거 조건을 만족한 것만 돌고, (always)를 붙이면 조건과 상관없이 돌아요. determination이 먼저, validation이 나중에 실행돼요.","{\n  determination setStatus on save { create; }\n  validation validateDates on save { field BeginDate, EndDate; }\n  determine action checkTravel\n  {\n    determination ( always ) setStatus;\n    validation validateDates;\n    validation Booking~validateCurrency;\n  }\n}",""],
 ["RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)","abenbdl_draft_action.htm","rap",0,"draft BO에서 draft table의 데이터를 다루는 액션이에요. Edit(active → draft 복사), Activate(draft → persistent table 반영), Discard(draft 지우기), Resume(만료된 잠금 다시 걸기), Prepare(저장 전 검사용 determine action)가 있어요. lock master 엔티티에만 쓸 수 있어요.","define behavior for ZI_Travel alias Travel\n...\nlock master\ntotal etag LastChangedAt\n{\n  draft action ( authorization : none ) Edit;\n  draft action Activate optimized;\n  draft action Discard;\n  draft action Resume with additional implementation;\n  draft determine action Prepare\n  {\n    validation validateDates;\n    determination ( always ) setStatus;\n  }\n}",""],
@@ -25356,11 +25556,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP BDL: field (필드 특성)": {
-  src: ["abenbdl_body.htm", "abenbdl_field_numbering.htm"],
-  p: [
-    "엔티티 본문({ })에는 필드 특성, 필드 채번, 동작, validation, determination, 타입 매핑을 쓰거나, 구현 그룹(group)으로 나눠 쓸 수 있어요.",
-    "필드 특성은 OData UI에서 RAP consumer hint(입력 필수 표시, 읽기 전용 표시 등)로 보여요. 정적 특성은 Behavior Pool 구현이 필요 없고, features:instance만 구현이 필요해요."
-  ],
+  lvl: "심화", pre: ["RAP BDL: early numbering / late numbering"],
+  p: ["엔티티 본문({ })에는 필드 특성, 필드 채번, 동작, validation, determination, 타입 매핑을 쓰거나, 구현 그룹(group)으로 나눠 쓸 수 있어요.", "필드 특성은 OData UI에서 RAP consumer hint(입력 필수 표시, 읽기 전용 표시 등)로 보여요. 정적 특성은 Behavior Pool 구현이 필요 없고, features:instance만 구현이 필요해요."],
   g: [
     ["필드 특성", [
       ["readonly", "소비자가 create·update로 값을 넣을 수 없어요. EML CREATE/UPDATE에서 바꾸려고 하면 구문 오류. 정적", "field ( readonly ) Status;"],
@@ -25368,9 +25565,7 @@ Object.assign(DETAIL, {
       ["suppress", "derived type, OData, 모든 RAP API에서 필드를 없애요. 키, FK, BDEF가 쓰는 필드(ETag 등)는 불가. CUKY는 참조하는 금액 필드도 모두 suppress일 때만. 바꾸려 하면 '그런 필드 없음' 오류. 정적", "field ( suppress ) Dummy;"],
       ["features : instance", "인스턴스 상태에 따라 필드를 mandatory, readonly, 제한 없음, mandatory+readonly로. 핸들러 FOR INSTANCE FEATURES 구현. 어기면 오류·경고 없이 무시(managed는 응답에도 없음, unmanaged는 reported를 채울 수 있음)", "field ( features : instance ) BookingFee;"],
       ["mandatory : create", "create 때 값이 필수. 없으면 런타임 오류. 구현 불필요", ""],
-      ["readonly : update", "create 뒤에는 바꿀 수 없어요. update로 바꾸려 하면 구문 오류. 구현 불필요", "field ( mandatory : create, readonly : update ) TravelId;"],
-      ["notrigger[ : warn]", "determination·validation의 트리거 조건에 쓸 수 없어요(쓰면 구문 오류, warn이면 경고). 확장 시나리오에서 유용. 정적", "field ( notrigger ) Description;"],
-      ["numbering : managed", "raw(16) UUID 키 필드를 create 때 자동 채움(managed internal numbering). managed BO만. 구현 불필요. readonly는 선택(안 붙이면 소비자도 값 지정 가능)", "field ( numbering : managed, readonly ) TravelUuid;"]
+      ["readonly : update", "create 뒤에는 바꿀 수 없어요. update로 바꾸려 하면 구문 오류. 구현 불필요", "field ( mandatory : create, readonly : update ) TravelId;"]
     ], ["특성", "효과", "예"]],
     ["쓸 수 있는 곳", [
       ["managed, unmanaged", "모두 가능", ""],
@@ -25379,10 +25574,19 @@ Object.assign(DETAIL, {
       ["abstract", "따로 규칙", ""]
     ], ["BDEF", "규칙", "비고"]]
   ],
-  n: ["모든 PK 필드는 readonly나 readonly:update여야 해요(아니면 경고). 소비자가 키를 직접 정하는 external numbering이면 mandatory:create + readonly:update 조합이 흔해요.", "특성 조합에는 제한이 있고 경고로 알려 줘요.", "사용자 정의 채번은 [[RAP BDL: early numbering / late numbering]]을 써요."]
+  n: [
+    "모든 PK 필드는 readonly나 readonly:update여야 해요(아니면 경고). 소비자가 키를 직접 정하는 external numbering이면 mandatory:create + readonly:update 조합이 흔해요.",
+    "특성 조합에는 제한이 있고 경고로 알려 줘요.",
+    "사용자 정의 채번은 [[RAP BDL: early numbering / late numbering]]을 써요.",
+    "나머지 옵션과 주의는 [[RAP BDL: field (필드 특성), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_body.htm",
+    "abenbdl_field_numbering.htm"
+  ]
 },
 "RAP BDL: Standard Operation (create, update, delete)": {
-  src: ["abenbdl_operations.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["RAP BO 동작 종류", [
       ["표준 동작", "create, read, update, delete. managed는 provider가, unmanaged는 핸들러에서", ""],
@@ -25406,9 +25610,16 @@ Object.assign(DETAIL, {
       ["authorization : update", "delete만", ""]
     ], ["옵션", "가능한 동작", "예"]]
   ],
-  n: ["managed에서는 CRUD에 Behavior Pool이 필요 없어요(일부 추가 옵션은 구현 필요). unmanaged에서는 핸들러 FOR MODIFY에 구현해요.", "projection BDEF에서는 use create; 같이 재사용해요."]
+  n: [
+    "managed에서는 CRUD에 Behavior Pool이 필요 없어요(일부 추가 옵션은 구현 필요). unmanaged에서는 핸들러 FOR MODIFY에 구현해요.",
+    "projection BDEF에서는 use create; 같이 재사용해요."
+  ],
+  src: [
+    "abenbdl_operations.htm"
+  ]
 },
 "RAP BDL: association (create by association, read by association)": {
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["association _Assoc { create; }", "읽기 + create by association. to-child에서만 허용(to-parent는 불가: 부모를 자식으로 만들 수 없어요)", ""],
@@ -25416,8 +25627,7 @@ Object.assign(DETAIL, {
       ["internal association _Assoc", "association 전체(읽기·만들기)를 BO 구현 안에서만", ""],
       ["association _Assoc { internal create; }", "읽기는 외부 허용, 만들기는 내부만", ""],
       ["abbreviation _newName", "16자 이하 별칭. association 이름(30자까지)이 RAP에서 너무 길 때", ""],
-      ["without response", "cross-BO association 대상이 자동으로 foreign entity가 되는 것을 막아요", "association _Customer without response { create; }"],
-      ["with draft;", "draft-enabled association. active에서 따라가면 active, draft에서 따라가면 draft 데이터", "association _Booking { create; with draft; }"]
+      ["without response", "cross-BO association 대상이 자동으로 foreign entity가 되는 것을 막아요", "association _Customer without response { create; }"]
     ], ["문법", "의미", "예"]],
     ["create { } 안에 쓸 수 있는 옵션", [
       ["features : instance | features : global", "feature control", ""],
@@ -25425,14 +25635,16 @@ Object.assign(DETAIL, {
       ["authorization : none, authorization : update", "권한 옵션(부모 엔티티에서만)", ""]
     ], ["옵션", "의미", "비고"]]
   ],
-  n: ["managed BO에서 create by association은 바로 아래 자식에게만 돼요. 루트에서 두 단계 이상 아래 엔티티는 읽기만 켤 수 있어요. unmanaged에는 이 제한이 없어요.", "composition tree 밖의 cross-BO association은 기본으로 꺼져 있고 명시해야 해요. 대상 엔티티도 자기 BDEF와 해당 동작이 있어야 해요.", "draft BO에서는 모든 association을 draft-enabled로 두어야 같은 상태(draft/active)의 대상으로 이어져요. with draft를 붙이면 BO 내부 association은 자동으로 draft-enabled가 되지만 to-child에 with draft를 명시하라고 안내해요.", "unmanaged는 핸들러 FOR MODIFY에 구현해요."]
+  n: [
+    "managed BO에서 create by association은 바로 아래 자식에게만 돼요. 루트에서 두 단계 이상 아래 엔티티는 읽기만 켤 수 있어요. unmanaged에는 이 제한이 없어요.",
+    "composition tree 밖의 cross-BO association은 기본으로 꺼져 있고 명시해야 해요. 대상 엔티티도 자기 BDEF와 해당 동작이 있어야 해요.",
+    "draft BO에서는 모든 association을 draft-enabled로 두어야 같은 상태(draft/active)의 대상으로 이어져요. with draft를 붙이면 BO 내부 association은 자동으로 draft-enabled가 되지만 to-child에 with draft를 명시하라고 안내해요.",
+    "나머지 옵션과 주의는 [[RAP BDL: association (create by association, read by association), 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: action": {
-  src: ["abenbdl_nonstandard.htm", "abenbdl_action_nonfactory.htm", "abenbdl_action_repeatable.htm"],
-  p: [
-    "비표준 동작에는 액션(인스턴스 데이터를 바꿈)과 함수(부작용 없이 정보만 돌려줌) 두 가지가 있어요.",
-    "액션은 기본으로 인스턴스에 묶여 상태를 바꿔요. static을 붙이면 인스턴스가 아니라 엔티티 전체에 대한 액션이 돼요. repeatable이 없는 액션을 같은 요청(EML, OData)에서 같은 인스턴스에 두 번 실행하면 런타임 오류예요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["비표준 동작에는 액션(인스턴스 데이터를 바꿈)과 함수(부작용 없이 정보만 돌려줌) 두 가지가 있어요.", "액션은 기본으로 인스턴스에 묶여 상태를 바꿔요. static을 붙이면 인스턴스가 아니라 엔티티 전체에 대한 액션이 돼요. repeatable이 없는 액션을 같은 요청(EML, OData)에서 같은 인스턴스에 두 번 실행하면 런타임 오류예요."],
   g: [
     ["액션 종류", [
       ["non-factory action", "기존 인스턴스를 바꾸는 로직", "action acceptTravel result [1] $self;"],
@@ -25447,8 +25659,7 @@ Object.assign(DETAIL, {
       ["precheck", "원치 않는 변경이 버퍼에 가지 않게", ""],
       ["authorization : none | update | global | instance", "권한 검사 방식. static 액션은 authorization:none을 global 권한일 때만", ""],
       ["lock : none", "액션 대상 인스턴스를 잠그지 않아요. static은 원래 잠금 없음. 액션 구현 안의 modify 호출에는 영향 없어요.", ""],
-      ["external 'ExternalName'", "OData 메타데이터용 별칭. ABAP은 몰라요. 더 길어도 돼요", ""],
-      ["InputParameter / OutputParameter", "parameter ..., result ...", ""]
+      ["external 'ExternalName'", "OData 메타데이터용 별칭. ABAP은 몰라요. 더 길어도 돼요", ""]
     ], ["요소", "의미", "비고"]],
     ["repeatable이 필요 없는 것", [
       ["factory action", "늘 repeatable(%cid 있음). 명시 안 돼요.", ""],
@@ -25456,10 +25667,19 @@ Object.assign(DETAIL, {
       ["draft action", "같은 draft에 여러 번 실행 지원 안 해요.", ""]
     ], ["대상", "규칙", "비고"]]
   ],
-  n: ["액션 로직은 핸들러 FOR MODIFY에 구현해요([[RAP: 핸들러 메서드 FOR MODIFY, FOR READ]]).", "projection BDEF에서는 use action으로 재사용하거나 새 액션을 정의할 수 있어요. repeatable 함수도 같은 규칙이에요([[RAP BDL: function]])."]
+  n: [
+    "액션 로직은 핸들러 FOR MODIFY에 구현해요([[RAP: 핸들러 메서드 FOR MODIFY, FOR READ]]).",
+    "projection BDEF에서는 use action으로 재사용하거나 새 액션을 정의할 수 있어요. repeatable 함수도 같은 규칙이에요([[RAP BDL: function]]).",
+    "나머지 옵션과 주의는 [[RAP BDL: action, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_nonstandard.htm",
+    "abenbdl_action_nonfactory.htm",
+    "abenbdl_action_repeatable.htm"
+  ]
 },
 "RAP BDL: factory action, save action": {
-  src: ["abenbdl_action_default_factory.htm", "abenbdl_action_onsave.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["factory action", [
       ["factory action Name [1]", "인스턴스 factory: 인스턴스 값을 복사해 새 인스턴스", "factory action copyTravel [1];"],
@@ -25480,26 +25700,40 @@ Object.assign(DETAIL, {
       ["save ( finalize, adjustnumbers ) action", "둘 다", ""],
       ["상호작용 단계에서 호출", "short dump", ""],
       ["다른 세이버 메서드에서 호출", "구문 오류", ""],
-      ["determination on modify, 다른 핸들러에서 호출", "short dump", ""],
-      ["같은 세이버 메서드의 다른 save action에서 호출", "short dump", ""],
-      ["determine action으로 실행된 determination on save에서 호출", "상호작용 단계라서 short dump", ""]
+      ["determination on modify, 다른 핸들러에서 호출", "short dump", ""]
     ], ["문법·상황", "규칙", "비고"]]
   ],
-  n: ["save action은 non-factory, 인스턴스·static factory 모두 될 수 있지만 default factory는 안 돼요. 옵션은 internal, features:global, precheck, authorization:none/global/instance만 돼요.", "save action은 managed, unmanaged, base BDEF 확장에서만 쓸 수 있어요. 외부 소비자도 부를 수 있어요(실행은 저장 순서 중).", "괄호 없이 save action Name만 쓰는 형태는 Obsolete이고 save(finalize)로 해석돼요."]
+  n: [
+    "save action은 non-factory, 인스턴스·static factory 모두 될 수 있지만 default factory는 안 돼요. 옵션은 internal, features:global, precheck, authorization:none/global/instance만 돼요.",
+    "save action은 managed, unmanaged, base BDEF 확장에서만 쓸 수 있어요. 외부 소비자도 부를 수 있어요(실행은 저장 순서 중).",
+    "괄호 없이 save action Name만 쓰는 형태는 Obsolete이고 save(finalize)로 해석돼요.",
+    "나머지 옵션과 주의는 [[RAP BDL: factory action, save action, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_action_default_factory.htm",
+    "abenbdl_action_onsave.htm"
+  ]
 },
 "RAP BDL: function": {
-  g: [["문법", [
-    ["function Name result ...", "인스턴스 함수. 출력 파라미터 필수예요.", ""],
-    ["static function", "엔티티 전체에 대한 함수. 늘 repeatable(%cid)", ""],
-    ["repeatable function", "같은 요청에서 같은 인스턴스에 여러 번. 인스턴스 함수만", ""],
-    ["internal function", "BO 구현 안에서만", ""],
-    ["external 'ExternalName'", "OData용 별칭", ""],
-    ["InputParameter", "선택", "parameter ZA_Input"]
-  ]]],
-  n: ["함수 구현에서 데이터를 바꾸면 그 자리에서는 오류가 안 나지만, 소비자가 함수를 호출할 때 런타임 오류가 나요.", "repeatable이 아닌 함수를 같은 인스턴스에 여러 번 실행하면 계약 검사가 켜져 있을 때 위반이에요.", "EML에서는 READ ENTITIES ... EXECUTE로 실행해요([[RAP: READ ENTITIES]])."]
+  lvl: "심화", pre: [],
+  g: [
+    ["문법", [
+      ["function Name result ...", "인스턴스 함수. 출력 파라미터 필수예요.", ""],
+      ["static function", "엔티티 전체에 대한 함수. 늘 repeatable(%cid)", ""],
+      ["repeatable function", "같은 요청에서 같은 인스턴스에 여러 번. 인스턴스 함수만", ""],
+      ["internal function", "BO 구현 안에서만", ""],
+      ["external 'ExternalName'", "OData용 별칭", ""],
+      ["InputParameter", "선택", "parameter ZA_Input"]
+    ]]
+  ],
+  n: [
+    "함수 구현에서 데이터를 바꾸면 그 자리에서는 오류가 안 나지만, 소비자가 함수를 호출할 때 런타임 오류가 나요.",
+    "repeatable이 아닌 함수를 같은 인스턴스에 여러 번 실행하면 계약 검사가 켜져 있을 때 위반이에요.",
+    "EML에서는 READ ENTITIES ... EXECUTE로 실행해요([[RAP: READ ENTITIES]])."
+  ]
 },
 "RAP BDL: parameter, result (액션·함수 파라미터)": {
-  src: ["abenbdl_action_output_para.htm"],
+  lvl: "심화", pre: ["CDS: DEFINE ABSTRACT ENTITY"],
   g: [
     ["입력 파라미터", [
       ["parameter ParameterEntity", "CDS abstract entity 또는 기존 DDIC 타입(평면)", "parameter ZA_Discount"],
@@ -25517,21 +25751,34 @@ Object.assign(DETAIL, {
       ["카디널리티(필수)", "[0..1], [1], [0..*], [1..*]. 대괄호가 문법", ""]
     ], ["문법", "의미", "예"]]
   ],
-  n: ["result를 선언하면 Behavior Pool 구현에서 반드시 채워야 해요. result는 결과를 인터널 테이블로 받는 것일 뿐 DB에 커밋되는 결과에는 영향이 없어요.", "abstract entity를 입력 파라미터로 쓰면 @EndUserText.label로 UI 라벨을 정할 수 있어요. abstract entity는 [[CDS: DEFINE ABSTRACT ENTITY]]에서 봐요."]
+  n: [
+    "result를 선언하면 Behavior Pool 구현에서 반드시 채워야 해요. result는 결과를 인터널 테이블로 받는 것일 뿐 DB에 커밋되는 결과에는 영향이 없어요.",
+    "abstract entity를 입력 파라미터로 쓰면 @EndUserText.label로 UI 라벨을 정할 수 있어요. abstract entity는 [[CDS: DEFINE ABSTRACT ENTITY]]에서 봐요."
+  ],
+  src: [
+    "abenbdl_action_output_para.htm"
+  ]
 },
 "RAP BDL: determine action": {
-  g: [["규칙", [
-    ["포함할 수 있는 것", "determination on save, validation. determination on modify는 안 돼요.", ""],
-    ["( always )", "트리거 조건과 상관없이 실행. 실행 뒤 같은 determine action의 다른 determination이 다시 트리거할 수 있어요", "determination ( always ) setStatus;"],
-    ["Child~Name", "자식 엔티티의 determination·validation(트리거에 delete가 없어야)", "validation Booking~validateCurrency;"],
-    ["실행 순서", "determination 먼저, validation 나중. 각각 안의 순서는 프레임워크가 정하고 적은 순서와 무관", ""],
-    ["internal, authorization:none|update|global|instance", "추가 옵션", ""],
-    ["extensible", "draft BO만. BDEF 확장으로 validation·determination 추가 허용", ""],
-    ["쓸 수 있는 BO", "managed, unmanaged+draft", ""]
-  ]]],
-  n: ["draft 버전은 [[RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)]]의 Prepare예요.", "determine action으로 실행된 determination on save는 상호작용 단계에서 실행돼요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["규칙", [
+      ["포함할 수 있는 것", "determination on save, validation. determination on modify는 안 돼요.", ""],
+      ["( always )", "트리거 조건과 상관없이 실행. 실행 뒤 같은 determine action의 다른 determination이 다시 트리거할 수 있어요", "determination ( always ) setStatus;"],
+      ["Child~Name", "자식 엔티티의 determination·validation(트리거에 delete가 없어야)", "validation Booking~validateCurrency;"],
+      ["실행 순서", "determination 먼저, validation 나중. 각각 안의 순서는 프레임워크가 정하고 적은 순서와 무관", ""],
+      ["internal, authorization:none|update|global|instance", "추가 옵션", ""],
+      ["extensible", "draft BO만. BDEF 확장으로 validation·determination 추가 허용", ""]
+    ]]
+  ],
+  n: [
+    "draft 버전은 [[RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)]]의 Prepare예요.",
+    "determine action으로 실행된 determination on save는 상호작용 단계에서 실행돼요.",
+    "나머지 옵션과 주의는 [[RAP BDL: determine action, 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)": {
+  lvl: "심화", pre: [],
   g: [
     ["draft action", [
       ["Edit", "active 인스턴스를 draft table로 복사. feature·authorization control 가능해요.", "draft action Edit;"],
@@ -25547,10 +25794,14 @@ Object.assign(DETAIL, {
       ["authorization : none", "Edit만", "draft action ( authorization : none ) Edit;"]
     ], ["옵션", "가능한 대상", "예"]]
   ],
-  n: ["draft action은 draft BO에서 암묵적으로 있지만 명시를 추천하고 Strict Mode에서는 모두 명시가 필수예요(draft projection BDEF도).", "draft가 켜지면 Edit, Activate 같은 이름은 일반 액션 이름으로 쓸 수 없어요.", "draft action은 lock master 엔티티에만 쓸 수 있어요(잠글 수 있는 하위 트리 전체에 적용)."]
+  n: [
+    "draft action은 draft BO에서 암묵적으로 있지만 명시를 추천하고 Strict Mode에서는 모두 명시가 필수예요(draft projection BDEF도).",
+    "draft가 켜지면 Edit, Activate 같은 이름은 일반 액션 이름으로 쓸 수 없어요.",
+    "draft action은 lock master 엔티티에만 쓸 수 있어요(잠글 수 있는 하위 트리 전체에 적용)."
+  ]
 },
 "RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization)": {
-  src: ["abenbdl_actions_auth.htm", "abenbdl_actions_auth_update.htm", "abenbdl_actions_auth_global.htm", "abenbdl_actions_auth_instance.htm", "abenbdl_actions_fc.htm", "abenbdl_internal.htm", "abenbdl_static.htm", "abenbdl_precheck.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["권한 옵션", [
       ["authorization : none", "권한 검사 제외(권한 제어가 정의·구현돼 있어야). create(global일 때만)·delete·association 동작·Edit은 master 엔티티에서만, action·determine action은 master·dependent 모두", ""],
@@ -25570,9 +25821,25 @@ Object.assign(DETAIL, {
       ["precheck", "modify 요청이 transactional buffer에 가기 전에 부르는 메서드. 표준, association, action. 핸들러 FOR PRECHECK", "create ( precheck );"]
     ], ["옵션", "의미", "예"]]
   ],
-  n: ["internal 동작에는 feature control, precheck, authorization:update/global/instance를 쓸 수 없어요. internal 액션은 권한 검사 자체가 없어요.", "static 동작은 repeatable, features:instance, authorization:instance를 쓸 수 없어요.", "EML IN LOCAL MODE에서는 feature control 런타임 검사가 평가되지 않아요. 꺼진 동작은 [[RAP: GET PERMISSIONS]]로 알 수 있어요.", "projection에서 precheck는 기반 것을 자동 재사용하고, 새로 정의할 수도 있어요. 둘 다 있으면 projection 것이 먼저, 기반 것이 나중에 불려요.", "base BDEF 확장에서는 액션마다 권한 옵션을 따로 정해야 해요. 확장 액션의 권한이 원래 BO와 독립이어야 안정적이기 때문이에요."]
+  n: [
+    "internal 동작에는 feature control, precheck, authorization:update/global/instance를 쓸 수 없어요. internal 액션은 권한 검사 자체가 없어요.",
+    "static 동작은 repeatable, features:instance, authorization:instance를 쓸 수 없어요.",
+    "EML IN LOCAL MODE에서는 feature control 런타임 검사가 평가되지 않아요. 꺼진 동작은 [[RAP: GET PERMISSIONS]]로 알 수 있어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: 동작 추가 옵션 (internal, features, precheck, authorization), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_actions_auth.htm",
+    "abenbdl_actions_auth_update.htm",
+    "abenbdl_actions_auth_global.htm",
+    "abenbdl_actions_auth_instance.htm",
+    "abenbdl_actions_fc.htm",
+    "abenbdl_internal.htm",
+    "abenbdl_static.htm",
+    "abenbdl_precheck.htm"
+  ]
 },
 "RAP BDL: validation": {
+  lvl: "심화", pre: [],
   g: [
     ["트리거 조건", [
       ["create", "인스턴스 생성 때", "on save { create; }"],
@@ -25587,9 +25854,14 @@ Object.assign(DETAIL, {
       ["이후 변경", "잘못된 인스턴스를 update로 고치거나 ROLLBACK ENTITIES로 버퍼를 비울 때까지 더 진행 못 해요(저장 순서가 중단되고 버퍼는 남아요)", ""]
     ], ["대상", "반응", "비고"]]
   ],
-  n: ["managed BO와 unmanaged+draft BO에서만 쓸 수 있어요(unmanaged non-draft 불가).", "같은 조건의 validation이 여러 개면 실행 순서는 정해져 있지 않아요. validation 구현 안에서 EML MODIFY는 금지예요.", "핸들러는 [[RAP: 핸들러 메서드 FOR DETERMINE, FOR VALIDATE]]에서 봐요."]
+  n: [
+    "managed BO와 unmanaged+draft BO에서만 쓸 수 있어요(unmanaged non-draft 불가).",
+    "같은 조건의 validation이 여러 개면 실행 순서는 정해져 있지 않아요. validation 구현 안에서 EML MODIFY는 금지예요.",
+    "핸들러는 [[RAP: 핸들러 메서드 FOR DETERMINE, FOR VALIDATE]]에서 봐요."
+  ]
 },
 "RAP BDL: determination": {
+  lvl: "심화", pre: [],
   g: [
     ["시점", [
       ["on modify", "transactional buffer가 바뀐 직후. 결과를 트랜잭션 중에 바로 쓸 수 있어요", "determination calc on modify { create; }"],
@@ -25600,10 +25872,14 @@ Object.assign(DETAIL, {
       ["field F1, F2", "create·update로 필드가 바뀔 때. 같은 엔티티 필드만, notrigger 필드 안 돼요.", ""]
     ], ["조건", "의미", "비고"]]
   ],
-  n: ["쓸 수 있는 곳: managed, unmanaged+draft(unmanaged는 draft 인스턴스에만, active 인스턴스는 불가), projection.", "같은 조건으로 여러 번 실행해도 결과가 같아야 해요(idempotence). 실행 순서는 정해져 있지 않고, 서로 독립적으로 동작해야 해요.", "같은 요청에서 만들고 지운 인스턴스는 on modify determination의 EML READ가 키를 못 찾아 실패할 수 있어요."]
+  n: [
+    "쓸 수 있는 곳: managed, unmanaged+draft(unmanaged는 draft 인스턴스에만, active 인스턴스는 불가), projection.",
+    "같은 조건으로 여러 번 실행해도 결과가 같아야 해요(idempotence). 실행 순서는 정해져 있지 않고, 서로 독립적으로 동작해야 해요.",
+    "같은 요청에서 만들고 지운 인스턴스는 on modify determination의 EML READ가 키를 못 찾아 실패할 수 있어요."
+  ]
 },
 "RAP BDL: event, managed event": {
-  src: ["abenbdl_event_overview.htm", "abenbdl_managed_event.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["문법", [
       ["event Name;", "payload 없는 이벤트", "event travelCreated;"],
@@ -25623,10 +25899,17 @@ Object.assign(DETAIL, {
       ["projection BDEF", "재사용 불가", ""]
     ], ["BDEF", "규칙", "비고"]]
   ],
-  n: ["이벤트는 세이버 메서드 save나 save_modified에서 [[RAP: RAISE ENTITY EVENT]]로 일으키는 것을 추천해요. managed BO는 with additional save를 정의하고 그 구현에서 일으켜요.", "이벤트를 만든 뒤 이벤트 타입에 매핑하는 event binding을 정의해야 해요."]
+  n: [
+    "이벤트는 세이버 메서드 save나 save_modified에서 [[RAP: RAISE ENTITY EVENT]]로 일으키는 것을 추천해요. managed BO는 with additional save를 정의하고 그 구현에서 일으켜요.",
+    "이벤트를 만든 뒤 이벤트 타입에 매핑하는 event binding을 정의해야 해요."
+  ],
+  src: [
+    "abenbdl_event_overview.htm",
+    "abenbdl_managed_event.htm"
+  ]
 },
 "RAP BDL: side effects": {
-  src: ["abenbdl_side_effects_target.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["트리거", [
       ["field F affects Targets", "UI에서 필드가 바뀌면 대상 다시 읽기", ""],
@@ -25646,30 +25929,49 @@ Object.assign(DETAIL, {
       ["messages", "reported에 저장된 메시지 전부", ""]
     ], ["대상", "다시 읽는 것", "예"]]
   ],
-  n: ["side effects는 엔티티마다 한 번만 쓰고, 여러 개는 { } 안에 ;로 나눠요. static 액션은 트리거나 대상이 될 수 없어요.", "managed, unmanaged, projection, 이들의 BDEF 확장에서 쓸 수 있어요. projection은 재사용과 새 정의, interface는 재사용만(use side effects) 돼요.", "주로 draft BO의 Fiori Elements UI가 백엔드 변경을 알아채게 할 때 써요."]
+  n: [
+    "side effects는 엔티티마다 한 번만 쓰고, 여러 개는 { } 안에 ;로 나눠요. static 액션은 트리거나 대상이 될 수 없어요.",
+    "managed, unmanaged, projection, 이들의 BDEF 확장에서 쓸 수 있어요. projection은 재사용과 새 정의, interface는 재사용만(use side effects) 돼요.",
+    "주로 draft BO의 Fiori Elements UI가 백엔드 변경을 알아채게 할 때 써요."
+  ],
+  src: [
+    "abenbdl_side_effects_target.htm"
+  ]
 },
 "RAP BDL: mapping for (Type Mapping)": {
-  g: [["문법", [
-    ["mapping for PartnerType { E1 = P1; ... }", "이름이 다른 성분끼리 매핑. PartnerType은 DDIC 구조(테이블)", ""],
-    ["E1 = P1 control C1", "control 구조 성분도 매핑", ""],
-    ["parameter Param = P;", "액션·함수 입력 파라미터를 기존 타입에 매핑", ""],
-    ["control ControlType", "control 구조(모든 성분이 c(1)·x(1))와 매핑. %control처럼 어떤 필드에 접근했는지 표시. control에 없는 성분은 허용되고 매핑이 따로 실행돼요", ""],
-    ["corresponding [except C1, C2]", "같은 이름 성분 자동 매핑, except로 제외", "mapping for ztravel corresponding;"],
-    ["corresponding extensible", "확장이 이 매핑에 필드를 더할 수 있게. corresponding과 함께만", ""]
-  ]]],
-  n: ["DDIC 구조와 데이터 모델의 필드 이름이 정확히 같으면 매핑이 필요 없고, 다르면 필수예요(경고). 성분 매핑에는 기본 대입·변환 규칙이 적용돼요.", "Behavior Pool 구현은 필요 없어요. managed, unmanaged, projection, abstract BDEF에서 쓸 수 있어요.", "ABAP에서 이 매핑을 쓰는 방법은 [[RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)]]에서 봐요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["문법", [
+      ["mapping for PartnerType { E1 = P1; ... }", "이름이 다른 성분끼리 매핑. PartnerType은 DDIC 구조(테이블)", ""],
+      ["E1 = P1 control C1", "control 구조 성분도 매핑", ""],
+      ["parameter Param = P;", "액션·함수 입력 파라미터를 기존 타입에 매핑", ""],
+      ["control ControlType", "control 구조(모든 성분이 c(1)·x(1))와 매핑. %control처럼 어떤 필드에 접근했는지 표시. control에 없는 성분은 허용되고 매핑이 따로 실행돼요", ""],
+      ["corresponding [except C1, C2]", "같은 이름 성분 자동 매핑, except로 제외", "mapping for ztravel corresponding;"],
+      ["corresponding extensible", "확장이 이 매핑에 필드를 더할 수 있게. corresponding과 함께만", ""]
+    ]]
+  ],
+  n: [
+    "DDIC 구조와 데이터 모델의 필드 이름이 정확히 같으면 매핑이 필요 없고, 다르면 필수예요(경고). 성분 매핑에는 기본 대입·변환 규칙이 적용돼요.",
+    "Behavior Pool 구현은 필요 없어요. managed, unmanaged, projection, abstract BDEF에서 쓸 수 있어요.",
+    "ABAP에서 이 매핑을 쓰는 방법은 [[RAP: Type Mapping (CORRESPONDING MAPPING FROM ENTITY, SET FLAGS, SET NAMES)]]에서 봐요."
+  ]
 },
 "RAP BDL: group (Implementation Grouping)": {
-  g: [["그룹 규칙", [
-    ["반드시 그룹 안", "action, determination, validation, feature control(필드·동작). unmanaged는 CRUD, association 동작, lock master의 잠금도", ""],
-    ["그룹 안 금지", "type mapping(구현 불필요)", ""],
-    ["안팎 모두 가능", "managed의 create, update, delete와 association 동작", ""],
-    ["구현 클래스", "그룹마다 따로. 그룹을 쓰면 엔티티에는 클래스 지정 불가, 헤더 클래스는 가능해요.", "group g1 implementation in class ... unique"]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["그룹을 쓰지 않으면 BO 구현을 한 사람만 한 번에 고칠 수 있어요(CCIMP 인클루드 동시 작업 불가)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["그룹 규칙", [
+      ["반드시 그룹 안", "action, determination, validation, feature control(필드·동작). unmanaged는 CRUD, association 동작, lock master의 잠금도", ""],
+      ["그룹 안 금지", "type mapping(구현 불필요)", ""],
+      ["안팎 모두 가능", "managed의 create, update, delete와 association 동작", ""],
+      ["구현 클래스", "그룹마다 따로. 그룹을 쓰면 엔티티에는 클래스 지정 불가, 헤더 클래스는 가능해요.", "group g1 implementation in class ... unique"]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "그룹을 쓰지 않으면 BO 구현을 한 사람만 한 번에 고칠 수 있어요(CCIMP 인클루드 동시 작업 불가)."
+  ]
 },
 "RAP BDL: define authorization context": {
-  src: ["abenbdl_authorization_context.htm", "abenbdl_def_own_auth_context.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["full authorization context (define own)", [
       ["define own authorization context by privileged mode;", "privileged mode가 끄는 컨텍스트를 그대로 full context로", ""],
@@ -25688,8 +25990,18 @@ Object.assign(DETAIL, {
       ["for disable ( ... )", "핸들러 메서드 종류에 등록해 암묵적으로", ""]
     ], ["방법", "설명", "비고"]]
   ],
-  n: ["SAP은 권한 객체마다 full context나 disable context에 넣어도 되는지 설정해 두었어요. 어기면 경고, strict(2)에서는 오류예요.", "privileged mode에 쓰는 disable 컨텍스트는 full context와 모순되면 안 돼요: full context가 그 권한 객체를 모두 포함해야 하고, full context의 권한 객체는 disable이 금지된 것 말고는 모두 그 disable 컨텍스트에 있어야 해요.", "ABAP 쪽은 [[RAP: AUTHORITY-CHECK DISABLE BEGIN CONTEXT]]에서 봐요."],
-  chk: ["projection·interface BDEF에서 full authorization context의 규칙은 원문에서 끝까지 확인하지 못했어요."]
+  n: [
+    "SAP은 권한 객체마다 full context나 disable context에 넣어도 되는지 설정해 두었어요. 어기면 경고, strict(2)에서는 오류예요.",
+    "privileged mode에 쓰는 disable 컨텍스트는 full context와 모순되면 안 돼요: full context가 그 권한 객체를 모두 포함해야 하고, full context의 권한 객체는 disable이 금지된 것 말고는 모두 그 disable 컨텍스트에 있어야 해요.",
+    "ABAP 쪽은 [[RAP: AUTHORITY-CHECK DISABLE BEGIN CONTEXT]]에서 봐요."
+  ],
+  chk: [
+    "projection·interface BDEF에서 full authorization context의 규칙은 원문에서 끝까지 확인하지 못했어요."
+  ],
+  src: [
+    "abenbdl_authorization_context.htm",
+    "abenbdl_def_own_auth_context.htm"
+  ]
 }
 });
 
@@ -25711,11 +26023,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP BDL: interface (Interface BDEF)": {
-  src: ["abenbdl_bo_interface_header.htm", "abenbdl_define_beh_interface.htm", "abenbdl_body_interface.htm", "abenbdl_field_interface.htm"],
-  p: [
-    "RAP BO 하나에 interface가 여러 개 있을 수 있어요. interface BDEF는 늘 CDS transactional interface 위에 만들고([[CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)]]), 그 위에 다시 projection 층(transactional query + projection BDEF)을 올릴 수 있어요. C0 계약으로 확장용 릴리스할 수도 있어요.",
-    "헤더는 기반 BO의 요소를 투영만 하고 새로 정의할 수는 없어요. Behavior Pool(implementation in class)을 지정할 수 없고, Strict Mode는 명시할 수 없지만 strict 검사가 자동으로 적용돼요."
-  ],
+  lvl: "심화", pre: ["CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)"],
+  p: ["RAP BO 하나에 interface가 여러 개 있을 수 있어요. interface BDEF는 늘 CDS transactional interface 위에 만들고([[CDS: Transactional Interface (PROVIDER CONTRACT TRANSACTIONAL_INTERFACE)]]), 그 위에 다시 projection 층(transactional query + projection BDEF)을 올릴 수 있어요. C0 계약으로 확장용 릴리스할 수도 있어요.", "헤더는 기반 BO의 요소를 투영만 하고 새로 정의할 수는 없어요. Behavior Pool(implementation in class)을 지정할 수 없고, Strict Mode는 명시할 수 없지만 strict 검사가 자동으로 적용돼요."],
   g: [
     ["헤더", [
       ["interface;", "구현 타입(필수)", ""],
@@ -25738,14 +26047,20 @@ Object.assign(DETAIL, {
       ["early numbering, late numbering", "기반 것", ""]
     ], ["항목", "동작", "비고"]]
   ],
-  n: ["필드 특성 예: 기반이 mandatory:create면 interface가 readonly:update를 더할 수 있어요. 기반이 mandatory인데 interface가 readonly면 구문 오류예요.", "RAP BO 확장은 interface를 통해 하는 것을 추천해요([[RAP BDL: extension (Base BDEF Extension)]])."]
+  n: [
+    "필드 특성 예: 기반이 mandatory:create면 interface가 readonly:update를 더할 수 있어요. 기반이 mandatory인데 interface가 readonly면 구문 오류예요.",
+    "RAP BO 확장은 interface를 통해 하는 것을 추천해요([[RAP BDL: extension (Base BDEF Extension)]])."
+  ],
+  src: [
+    "abenbdl_bo_interface_header.htm",
+    "abenbdl_define_beh_interface.htm",
+    "abenbdl_body_interface.htm",
+    "abenbdl_field_interface.htm"
+  ]
 },
 "RAP BDL: projection (Projection BDEF)": {
-  src: ["abenbdl_bdef_projection_header.htm", "abenbdl_define_beh_projection.htm", "abenbdl_character_projection.htm", "abenbdl_body_projection.htm", "abenbdl_field_projection.htm", "abenbdl_nonstandard_projection.htm", "abenbdl_authorization_projection.htm"],
-  p: [
-    "projection BO를 만들려면 CDS 모델의 일부 또는 전체 노드에 projection view 층을 만들고, 루트 projection view에 projection BDEF를 만들어요([[CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)]]). Business Service는 보통 이 projection을 노출해요.",
-    "Behavior Pool은 필수가 아니에요. 재사용한 기능은 기반 BO 구현이 쓰이고, 새 액션·함수, augment, precheck가 있을 때만 필요해요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)"],
+  p: ["projection BO를 만들려면 CDS 모델의 일부 또는 전체 노드에 projection view 층을 만들고, 루트 projection view에 projection BDEF를 만들어요([[CDS: DEFINE VIEW ENTITY AS PROJECTION ON (Transactional Query)]]). Business Service는 보통 이 projection을 노출해요.", "Behavior Pool은 필수가 아니에요. 재사용한 기능은 기반 BO 구현이 쓰이고, 새 액션·함수, augment, precheck가 있을 때만 필요해요."],
   g: [
     ["헤더", [
       ["projection;", "구현 타입(필수). CDS projection view 위에", ""],
@@ -25753,8 +26068,7 @@ Object.assign(DETAIL, {
       ["strict[(version)];", "기반 BO에도 같은 버전이 있어야", ""],
       ["extensible;", "Strict Mode 필수, 추가 옵션 없이", ""],
       ["with managed instance filter; use draft; use side effects;", "WHERE 검사, draft·side effects 재사용", ""],
-      ["with privileged mode disabling base context [and Ctx];", "privileged mode", ""],
-      ["foreign entity, define [own] authorization context", "기반과 같은 문법", ""]
+      ["with privileged mode disabling base context [and Ctx];", "privileged mode", ""]
     ], ["요소", "의미", "비고"]],
     ["엔티티 특성", [
       ["use etag", "기반 ETag 재사용. 엔티티마다 명시해야 하고, 없으면 낙관적 동시성 제어가 사라져요", ""],
@@ -25769,17 +26083,24 @@ Object.assign(DETAIL, {
       ["새 action / function", "기반과 같은 문법. 권한 옵션은 none, update(, global, instance). Behavior Pool 필요", ""],
       ["augment", "들어오는 요청 보강", ""],
       ["mapping for", "기반과 같음", ""]
-    ], ["요소", "규칙", "비고"]],
-    ["새 액션의 권한 옵션", [
-      ["authorization : none", "검사 제외", ""],
-      ["authorization : update", "기반 BDEF의 update 권한(기반의 global/instance 설정 그대로). projection 엔티티 특성에 authorization이 있어야", ""],
-      ["authorization : global / instance", "엔티티 수준 설정을 대체. 엔티티 수준 설정이 없어도 돼요. 핸들러 FOR GLOBAL/INSTANCE AUTHORIZATION", ""]
-    ], ["옵션", "의미", "비고"]]
+    ], ["요소", "규칙", "비고"]]
   ],
-  n: ["기반 동작의 권한 제어와 feature control은 use로 재사용할 때 자동으로 넘어와요."]
+  n: [
+    "기반 동작의 권한 제어와 feature control은 use로 재사용할 때 자동으로 넘어와요.",
+    "나머지 옵션과 주의는 [[RAP BDL: projection (Projection BDEF), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_bdef_projection_header.htm",
+    "abenbdl_define_beh_projection.htm",
+    "abenbdl_character_projection.htm",
+    "abenbdl_body_projection.htm",
+    "abenbdl_field_projection.htm",
+    "abenbdl_nonstandard_projection.htm",
+    "abenbdl_authorization_projection.htm"
+  ]
 },
 "RAP BDL: use (재사용)": {
-  src: ["abenbdl_redefine_param.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["use 대상", [
       ["use create | update [( augment, precheck )]", "표준 동작. augment·precheck는 projection만, Behavior Pool 필요", ""],
@@ -25787,10 +26108,7 @@ Object.assign(DETAIL, {
       ["use association _A { create [( augment, precheck )]; with draft; }", "association 동작", ""],
       ["use action [( precheck )] A", "action, draft action, determine action. 권한·feature control 자동 전달", "use action Edit;"],
       ["use function F", "함수", ""],
-      ["use draft", "draft 재사용(헤더). draft table, query, total etag는 자동. draft action은 projection에서 명시 추천(Strict Mode 필수), interface에서는 필수. association에 with draft", ""],
-      ["use etag", "ETag 재사용(엔티티마다)", ""],
-      ["use event E [as Alias]", "이벤트 재사용(interface만, projection은 불가)", ""],
-      ["use side effects", "side effects 재사용(헤더)", ""]
+      ["use draft", "draft 재사용(헤더). draft table, query, total etag는 자동. draft action은 projection에서 명시 추천(Strict Mode 필수), interface에서는 필수. association에 with draft", ""]
     ], ["문법", "의미", "예"]],
     ["action·function 재사용 옵션", [
       ["as ProjName", "projection에서 새 별칭", ""],
@@ -25807,36 +26125,54 @@ Object.assign(DETAIL, {
       ["대상", "action·function의 입력/출력, business event의 payload", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["재정의하지 않으면 기반 파라미터를 그대로 써요.", "projection BDEF에서도 ETag 필드 값은 modify 때마다 갱신되지만, use etag가 없으면 소비자의 ETag 비교가 이루어지지 않아요."],
-  chk: ["use etag가 없을 때의 정확한 동작은 원문 힌트 끝부분을 다 읽지 못했어요. 확인이 필요해요."]
+  n: [
+    "재정의하지 않으면 기반 파라미터를 그대로 써요.",
+    "projection BDEF에서도 ETag 필드 값은 modify 때마다 갱신되지만, use etag가 없으면 소비자의 ETag 비교가 이루어지지 않아요.",
+    "나머지 옵션과 주의는 [[RAP BDL: use (재사용), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "use etag가 없을 때의 정확한 동작은 원문 힌트 끝부분을 다 읽지 못했어요. 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_redefine_param.htm"
+  ]
 },
 "RAP BDL: augment (Projection BDEF)": {
-  g: [["augment 규칙", [
-    ["대상 동작", "create, update, create by association", ""],
-    ["원래 update 보강", "같은 인스턴스에 augmenting update", ""],
-    ["원래 create 보강", "같은 인스턴스에 augmenting create(update로 하면 기반 BO가 보강 안 된 create를 보고 거부할 수 있어요)", ""],
-    ["원래 create by association 보강", "같은 인스턴스에 augmenting create by association", ""],
-    ["이미 설정된 필드", "원래 요청에서 값을 준 필드는 바꿀 수 없고 런타임이 버려요. 비어 있던 필드만 더해요", ""],
-    ["readonly 필드", "augment는 외부 접근처럼 처리돼서 런타임 오류", ""],
-    ["잠금", "원래 인스턴스는 이미 잠겨 있어요. 새 인스턴스는 잠금을 시도하고 실패하면 projection 요청의 FAILED에 들어가고 기반 요청에서 빠져요", ""],
-    ["precheck와 함께", "projection precheck → projection augment → 기반 precheck 순서", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["augment는 projection BDEF에서만 쓸 수 있어요(interface BDEF, BDEF 확장에서는 불가)."]
+  lvl: "심화", pre: [],
+  g: [
+    ["augment 규칙", [
+      ["대상 동작", "create, update, create by association", ""],
+      ["원래 update 보강", "같은 인스턴스에 augmenting update", ""],
+      ["원래 create 보강", "같은 인스턴스에 augmenting create(update로 하면 기반 BO가 보강 안 된 create를 보고 거부할 수 있어요)", ""],
+      ["원래 create by association 보강", "같은 인스턴스에 augmenting create by association", ""],
+      ["이미 설정된 필드", "원래 요청에서 값을 준 필드는 바꿀 수 없고 런타임이 버려요. 비어 있던 필드만 더해요", ""],
+      ["readonly 필드", "augment는 외부 접근처럼 처리돼서 런타임 오류", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "augment는 projection BDEF에서만 쓸 수 있어요(interface BDEF, BDEF 확장에서는 불가).",
+    "나머지 옵션과 주의는 [[RAP BDL: augment (Projection BDEF), 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: with managed instance filter": {
-  g: [["검사", [
-    ["검사하는 동작", "read, update, delete, 인스턴스 동작 실행, read by association, GET PERMISSIONS", ""],
-    ["불만족 인스턴스", "FAILED로 돌려주고 핸들러에 넘기지 않아요", ""],
-    ["검사 시점", "핸들러 호출 전, augment 뒤. augment로 요청을 WHERE에 맞게 고칠 수 있어요", ""],
-    ["update로 조건을 벗어난 인스턴스", "그 뒤 이 projection/interface로는 더 다룰 수 없어요", ""],
-    ["create, create by association", "managed provider가 WHERE를 평가하지 않아요. 제공자가 핸들러와 augment로 유효한 인스턴스만 만들게 보장해야 해요", ""],
-    ["active, draft", "둘 다 검사", ""],
-    ["WHERE 없는 엔티티", "효과 없음(WHERE를 추가하면 바로 검사 시작)", ""]
-  ], ["항목", "동작", "비고"]]],
-  n: ["이 옵션이 없으면 projection의 결과 집합에 없는 인스턴스도 읽고 바꿀 수 있어요. 7.58(7.93)에서 들어왔어요."]
+  lvl: "심화", pre: [],
+  g: [
+    ["검사", [
+      ["검사하는 동작", "read, update, delete, 인스턴스 동작 실행, read by association, GET PERMISSIONS", ""],
+      ["불만족 인스턴스", "FAILED로 돌려주고 핸들러에 넘기지 않아요", ""],
+      ["검사 시점", "핸들러 호출 전, augment 뒤. augment로 요청을 WHERE에 맞게 고칠 수 있어요", ""],
+      ["update로 조건을 벗어난 인스턴스", "그 뒤 이 projection/interface로는 더 다룰 수 없어요", ""],
+      ["create, create by association", "managed provider가 WHERE를 평가하지 않아요. 제공자가 핸들러와 augment로 유효한 인스턴스만 만들게 보장해야 해요", ""],
+      ["active, draft", "둘 다 검사", ""]
+    ], ["항목", "동작", "비고"]]
+  ],
+  n: [
+    "이 옵션이 없으면 projection의 결과 집합에 없는 인스턴스도 읽고 바꿀 수 있어요. 7.58(7.93)에서 들어왔어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: with managed instance filter, 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP BDL: abstract (Abstract BDEF)": {
-  src: ["abenbdl_bdef_abstract_header.htm", "abenbdl_define_beh_abstract.htm", "abenbdl_body_abstract.htm", "abenbdl_field_abstract.htm", "abenbdl_association_abstract.htm", "abenbdl_type_mapping_abstract.htm"],
+  lvl: "심화", pre: ["RAP BDL: parameter, result (액션·함수 파라미터)"],
   g: [
     ["헤더", [
       ["abstract;", "구현 타입(필수)", ""],
@@ -25857,10 +26193,21 @@ Object.assign(DETAIL, {
       ["deep mapping for DeepType [corresponding [extensible]]", "중첩·deep DDIC 타입으로. sub _Compos = PartnerSub;로 하위 성분 지정", ""]
     ], ["요소", "의미", "비고"]]
   ],
-  n: ["abstract BDEF를 파라미터로 쓰는 방법은 [[RAP BDL: parameter, result (액션·함수 파라미터)]]에서 봐요. C0 계약으로 확장용 릴리스할 수 있어요.", "계층 타입은 TYPE STRUCTURE FOR HIERARCHY, TYPE TABLE FOR HIERARCHY로 선언해요([[RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR]])."]
+  n: [
+    "abstract BDEF를 파라미터로 쓰는 방법은 [[RAP BDL: parameter, result (액션·함수 파라미터)]]에서 봐요. C0 계약으로 확장용 릴리스할 수 있어요.",
+    "계층 타입은 TYPE STRUCTURE FOR HIERARCHY, TYPE TABLE FOR HIERARCHY로 선언해요([[RAP: TYPE TABLE FOR, TYPE STRUCTURE FOR]])."
+  ],
+  src: [
+    "abenbdl_bdef_abstract_header.htm",
+    "abenbdl_define_beh_abstract.htm",
+    "abenbdl_body_abstract.htm",
+    "abenbdl_field_abstract.htm",
+    "abenbdl_association_abstract.htm",
+    "abenbdl_type_mapping_abstract.htm"
+  ]
 },
 "RAP BDL: extensible (확장 허용)": {
-  src: ["abenbdl_extensibility_enabling.htm", "abenbdl_extensibility_enabling_m_u.htm", "abenbdl_ext_enabling_projection.htm", "abenbdl_ext_enabling_abstract.htm"],
+  lvl: "심화", pre: ["CDS: EXTEND VIEW ENTITY"],
   g: [
     ["헤더의 extensible", [
       ["extensible", "확장의 전제. 쓰면 엔티티 하나 이상이 extensible이어야 해요. foreign entity, disable 권한 컨텍스트 추가·full 컨텍스트 확장, 확장 노드 동작 정의를 허용", ""],
@@ -25876,24 +26223,25 @@ Object.assign(DETAIL, {
       ["mapping for P corresponding extensible", "확장 필드로 매핑 확장(corresponding과 함께만)", ""],
       ["determine action D extensible { }", "draft BO만. validation·determination 추가. internal이면 안 돼요.", ""],
       ["draft determine action Prepare extensible { }", "draft BO만. internal이면 안 돼요.", ""]
-    ], ["문법", "의미", "비고"]],
-    ["BDEF 종류별", [
-      ["managed", "헤더 추가 옵션까지 모두", ""],
-      ["projection", "extensible만(옵션 없음). 확장 필드 특성, action(권한·feature control·precheck), function, 기반 action·function·association 재사용, type mapping", ""],
-      ["abstract", "extensible만. 새 노드·scalar entity, 확장 필드 특성, association, type mapping. CDS abstract entity가 extensible일 필요 없어요.", ""],
-      ["interface", "헤더에만 extensible, Strict Mode 없어요.", ""],
-      ["unmanaged", "원문 extensible 페이지는 '지금은 managed만'이라고 해요. 확장 허용 페이지는 managed·unmanaged를 함께 다뤄요", ""]
-    ], ["BDEF", "규칙", "비고"]]
+    ], ["문법", "의미", "비고"]]
   ],
-  n: ["Strict Mode가 필수예요. 필드·노드 확장에는 데이터 모델(DDIC, CDS 엔티티)도 확장 가능해야 해요([[CDS: EXTEND VIEW ENTITY]])."],
-  chk: ["unmanaged BO에서 extensible 지원 범위가 원문 페이지마다 다르게 적혀 있어요(extensible: managed만 / Extensibility Enabling for Base BOs: managed | unmanaged). 실제 릴리스에서 확인이 필요해요."]
+  n: [
+    "Strict Mode가 필수예요. 필드·노드 확장에는 데이터 모델(DDIC, CDS 엔티티)도 확장 가능해야 해요([[CDS: EXTEND VIEW ENTITY]]).",
+    "나머지 옵션과 주의는 [[RAP BDL: extensible (확장 허용), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "unmanaged BO에서 extensible 지원 범위가 원문 페이지마다 다르게 적혀 있어요(extensible: managed만 / Extensibility Enabling for Base BOs: managed | unmanaged). 실제 릴리스에서 확인이 필요해요."
+  ],
+  src: [
+    "abenbdl_extensibility_enabling.htm",
+    "abenbdl_extensibility_enabling_m_u.htm",
+    "abenbdl_ext_enabling_projection.htm",
+    "abenbdl_ext_enabling_abstract.htm"
+  ]
 },
 "RAP BDL: extension (Base BDEF Extension)": {
-  src: ["abenbdl_extension.htm", "abenbdl_extensibility_managed_unm.htm", "abenbdl_using_interface.htm", "abenbdl_extension_header.htm", "abenbdl_in_class_unique_ext.htm", "abenbdl_privileged_mode_extension.htm", "abenbdl_group_extension.htm", "abenbdl_extend_own_auth_context.htm"],
-  p: [
-    "BDEF 확장은 managed, unmanaged, projection, abstract BDEF에 붙일 수 있는 전송 가능한 객체예요. 필드 확장, 동작 확장, 노드 확장이 가능해요. 용어: base BDEF는 managed·unmanaged BDEF, original은 확장되는 쪽의 요소를 말해요.",
-    "확장과 그 요소 이름은 원래 BDEF와 충돌하지 않도록 따로 네임스페이스를 써요. 고객 시스템에서는 Z나 ZZ 접두사를 써요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["BDEF 확장은 managed, unmanaged, projection, abstract BDEF에 붙일 수 있는 전송 가능한 객체예요. 필드 확장, 동작 확장, 노드 확장이 가능해요. 용어: base BDEF는 managed·unmanaged BDEF, original은 확장되는 쪽의 요소를 말해요.", "확장과 그 요소 이름은 원래 BDEF와 충돌하지 않도록 따로 네임스페이스를 써요. 고객 시스템에서는 Z나 ZZ 접두사를 써요."],
   g: [
     ["구성", [
       ["extension [using interface I][;]", "헤더(필수). 구성에 따라 ;가 필수이거나 금지예요.", ""],
@@ -25901,9 +26249,7 @@ Object.assign(DETAIL, {
       ["with privileged mode disabling Ctx;", "같은 확장 안의 disable 컨텍스트 하나", ""],
       ["foreign entity", "앞·뒤·사이 어디든. 같은 소프트웨어 컴포넌트의 엔티티만", ""],
       ["extend behavior for", "기존 엔티티 확장", "RAP BDL: extend behavior for (Entity Behavior Extension)"],
-      ["define behavior for", "확장 노드 동작", ""],
-      ["define authorization context / extend own authorization context { O; }", "disable 컨텍스트 추가 / full 컨텍스트에 권한 객체 추가(원래 BDEF에 full 컨텍스트가 있을 때만, 별도 허락 불필요)", ""],
-      ["group ... implementation in class", "확장도 그룹을 더할 수 있어요. 원래 그룹 하나를 확장할 수는 없어요", ""]
+      ["define behavior for", "확장 노드 동작", ""]
     ], ["요소", "의미", "비고"]],
     ["using interface", [
       ["using interface InterfaceBdef;", "헤더에. interface에 있는 엔티티만 확장 가능해요.", ""],
@@ -25914,17 +26260,29 @@ Object.assign(DETAIL, {
       ["관계", "서로 독립이고 서로를 외부 소비자로 봐요", ""],
       ["internal 동작", "구현한 ABP 안에서만. 원래 BDEF의 internal 동작은 확장할 수 없고, 확장의 internal 액션도 원래 BO에 안 보여요", ""],
       ["IN LOCAL MODE", "그 BO 자신에게만 권한. 원래 BO와 확장 BO는 서로 local mode를 쓸 수 없어요", ""]
-    ], ["항목", "규칙", "비고"]],
-    ["privileged mode와 확장", [
-      ["기반에 있고 확장에 없음", "PRIVILEGED EML 가능해요.", ""],
-      ["기반에 없고 확장에 있음", "가능하지만 경고(확장을 지우면 privileged 호출이 구문 오류)", ""]
-    ], ["상황", "결과", "비고"]]
+    ], ["항목", "규칙", "비고"]]
   ],
-  n: ["full 컨텍스트는 계약 검사가 평가해서 불완전하면 런타임 오류예요. 확장 구현이 새 권한 객체를 쓰면 extend own authorization context로 넣어요.", "BDEF 확장 자체는 다시 확장할 수 없어요."],
-  chk: ["확장 ABP의 필드 사용 규칙(원래 필드·확장 필드 접근)은 원문 끝부분을 다 확인하지 못했어요."]
+  n: [
+    "full 컨텍스트는 계약 검사가 평가해서 불완전하면 런타임 오류예요. 확장 구현이 새 권한 객체를 쓰면 extend own authorization context로 넣어요.",
+    "BDEF 확장 자체는 다시 확장할 수 없어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: extension (Base BDEF Extension), 세부]]에 모아 뒀어요."
+  ],
+  chk: [
+    "확장 ABP의 필드 사용 규칙(원래 필드·확장 필드 접근)은 원문 끝부분을 다 확인하지 못했어요."
+  ],
+  src: [
+    "abenbdl_extension.htm",
+    "abenbdl_extensibility_managed_unm.htm",
+    "abenbdl_using_interface.htm",
+    "abenbdl_extension_header.htm",
+    "abenbdl_in_class_unique_ext.htm",
+    "abenbdl_privileged_mode_extension.htm",
+    "abenbdl_group_extension.htm",
+    "abenbdl_extend_own_auth_context.htm"
+  ]
 },
 "RAP BDL: extend behavior for (Entity Behavior Extension)": {
-  src: ["abenbdl_entity_beh_extension.htm", "abenbdl_new_elem_ext.htm", "abenbdl_ext_elem_ext.htm", "abenbdl_determine_action_ext.htm", "abenbdl_draft_action_ext.htm", "abenbdl_type_mapping_ext.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["엔티티 확장 옵션", [
       ["implementation in class C unique", "이 엔티티 확장의 Behavior Pool", ""],
@@ -25944,10 +26302,21 @@ Object.assign(DETAIL, {
       ["extend mapping for P [control C] { ... }", "확장 필드로 매핑 확장", ""]
     ], ["문법", "규칙", "비고"]]
   ],
-  n: ["요소는 using interface가 있든 없든 더할 수 있어요.", "default factory action은 확장에서 정의할 수 없어요."]
+  n: [
+    "요소는 using interface가 있든 없든 더할 수 있어요.",
+    "default factory action은 확장에서 정의할 수 없어요."
+  ],
+  src: [
+    "abenbdl_entity_beh_extension.htm",
+    "abenbdl_new_elem_ext.htm",
+    "abenbdl_ext_elem_ext.htm",
+    "abenbdl_determine_action_ext.htm",
+    "abenbdl_draft_action_ext.htm",
+    "abenbdl_type_mapping_ext.htm"
+  ]
 },
 "RAP BDL: define behavior for (Extension Node)": {
-  src: ["abenbdl_ancestor_ext.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["보통 엔티티와 다른 점", [
       ["using CDSInterface", "확장 노드용 CDS transactional interface (using interface 아님)", ""],
@@ -25962,10 +26331,15 @@ Object.assign(DETAIL, {
       ["표시하면 안 되는 것", "같은 수준의 형제 엔티티, 직접 부모(CDS 정의로 알 수 있음)", ""]
     ], ["항목", "규칙", "비고"]]
   ],
-  n: ["확장 노드는 먼저 RAP 데이터 모델 확장으로 모델에 추가돼 있어야 해요. Behavior Pool을 지정하면 확장 ABP 규칙이 적용돼요."]
+  n: [
+    "확장 노드는 먼저 RAP 데이터 모델 확장으로 모델에 추가돼 있어야 해요. Behavior Pool을 지정하면 확장 ABP 규칙이 적용돼요."
+  ],
+  src: [
+    "abenbdl_ancestor_ext.htm"
+  ]
 },
 "RAP BDL: extension for projection / extension for abstract": {
-  src: ["abenbdl_extensibility_projection.htm", "abenbdl_extend_beh_proj.htm", "abenbdl_proj_ext_body.htm", "abenbdl_proj_ext_entity.htm", "abenbdl_extensibility_abstract.htm", "abenbdl_extension_for_abstract.htm"],
+  lvl: "심화", pre: ["RAP BDL: extensible (확장 허용)"],
   g: [
     ["projection 확장", [
       ["extension for projection [implementation in class C unique];", "헤더. 새 액션·함수가 있으면 ABP 필요(확장 ABP 규칙)", ""],
@@ -25973,8 +26347,7 @@ Object.assign(DETAIL, {
       ["extend behavior for E [implementation ...] [authorization (...)]", "기존 projection 엔티티 확장. authorization은 새 액션용", ""],
       ["필드 특성", "확장 필드에만 readonly, suppress, readonly:update. mandatory, modify, features:instance 안 돼요.", "field ( suppress ) zz_internal;"],
       ["use", "action, function, association 재사용. 같은 소프트웨어 컴포넌트의 확장 동작만(원래 base BDEF, projection 층 동작은 불가). augment 안 돼요.", ""],
-      ["define behavior for E", "확장 노드의 projection(augment 불가)", ""],
-      ["권한 컨텍스트", "disable 컨텍스트 추가, full 컨텍스트 확장", ""]
+      ["define behavior for E", "확장 노드의 projection(augment 불가)", ""]
     ], ["요소", "규칙", "예"]],
     ["abstract 확장", [
       ["extension for abstract;", "헤더", ""],
@@ -25983,14 +26356,25 @@ Object.assign(DETAIL, {
       ["scalar entity AbstractEntity field F;", "새 scalar entity", ""]
     ], ["요소", "의미", "비고"]]
   ],
-  n: ["projection·abstract BDEF도 먼저 extensible로 확장을 허락해야 해요([[RAP BDL: extensible (확장 허용)]]). 확장 수는 제한이 없고 확장은 다시 확장할 수 없어요."]
+  n: [
+    "projection·abstract BDEF도 먼저 extensible로 확장을 허락해야 해요([[RAP BDL: extensible (확장 허용)]]). 확장 수는 제한이 없고 확장은 다시 확장할 수 없어요.",
+    "나머지 옵션과 주의는 [[RAP BDL: extension for projection / extension for abstract, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_extensibility_projection.htm",
+    "abenbdl_extend_beh_proj.htm",
+    "abenbdl_proj_ext_body.htm",
+    "abenbdl_proj_ext_entity.htm",
+    "abenbdl_extensibility_abstract.htm",
+    "abenbdl_extension_for_abstract.htm"
+  ]
 }
 });
 
 // ===== 원본 전체 묶음 8: RAP 비즈니스 오브젝트 (5) ABAP Behavior Pool: 핸들러·세이버 클래스, 제공자 전용 EML =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)","abenabap_for_rap_bos.htm","rap",0,"RAP BO의 데이터는 transactional buffer에 있고, 한 RAP 트랜잭션은 상호작용 단계(interaction phase: READ·MODIFY가 버퍼를 바꿈)와 저장 순서(save sequence: COMMIT ENTITIES로 시작해 버퍼를 DB에 저장)로 나뉘어요. 상호작용은 핸들러 클래스, 저장은 세이버 클래스가 맡아요.","\" 상호작용 단계: 버퍼만 바뀌어요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( ( TravelId = lv_id Status = 'A' ) )\n  FAILED DATA(ls_failed) REPORTED DATA(ls_reported).\n\n\" 저장 순서: finalize → check_before_save → adjust_numbers → save → cleanup\nCOMMIT ENTITIES RESPONSE OF zi_travel\n  FAILED DATA(ls_cfailed) REPORTED DATA(ls_creported).\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
+["RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)","abenabap_for_rap_bos.htm","rap",0,"RAP BO의 데이터는 transactional buffer에 있고, 한 RAP 트랜잭션은 상호작용 단계(interaction phase: READ·MODIFY가 버퍼를 바꿈)와 저장 순서(save sequence: COMMIT ENTITIES로 시작해 버퍼를 DB에 저장)로 나뉘어요. 상호작용은 핸들러 클래스, 저장은 세이버 클래스가 맡아요.","\" 상호작용 단계: 버퍼만 바뀌어요\nMODIFY ENTITIES OF zi_travel\n  ENTITY Travel UPDATE FIELDS ( Status )\n  WITH VALUE #( ( TravelId = gv_id Status = 'A' ) )\n  FAILED DATA(gs_failed) REPORTED DATA(gs_reported).\n\n\" 저장 순서: finalize → check_before_save → adjust_numbers → save → cleanup\nCOMMIT ENTITIES RESPONSE OF zi_travel\n  FAILED DATA(gs_cfailed) REPORTED DATA(gs_creported).\nIF sy-subrc <> 0.\n  ROLLBACK ENTITIES.\nENDIF.",""],
 ["RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)","abapclass_for_behavior_of.htm","rap",0,"FOR BEHAVIOR OF bdef를 붙인 글로벌 클래스가 BDEF의 ABAP Behavior Pool(ABP)이에요. 글로벌 클래스 자체는 동작을 구현하지 않고, CCIMP 인클루드(Local Types)의 로컬 핸들러 클래스(상호작용 단계)와 세이버 클래스(저장 순서)가 구현해요.","\" 글로벌 클래스\nCLASS zbp_i_travel DEFINITION PUBLIC ABSTRACT FINAL\n  FOR BEHAVIOR OF zi_travel.\nENDCLASS.\nCLASS zbp_i_travel IMPLEMENTATION.\nENDCLASS.\n\n\" CCIMP 인클루드\nCLASS lhc_travel DEFINITION INHERITING FROM cl_abap_behavior_handler.\n  PRIVATE SECTION.\n    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION\n      IMPORTING REQUEST requested_authorizations FOR Travel RESULT result.\n    METHODS acceptTravel FOR MODIFY\n      IMPORTING keys FOR ACTION Travel~acceptTravel RESULT result.\nENDCLASS.\nCLASS lsc_zi_travel DEFINITION INHERITING FROM cl_abap_behavior_saver.\n  PROTECTED SECTION.\n    METHODS save_modified REDEFINITION.\nENDCLASS.",""],
 ["RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)","abapmethods_for_rap_behv.htm","rap",0,"핸들러 클래스는 ABP의 CCIMP 인클루드에서 CL_ABAP_BEHAVIOR_HANDLER를 상속하는 로컬 클래스예요. METHODS meth FOR MODIFY|READ|LOCK|... 모양으로 RAP 전용 핸들러 메서드를 선언하고, 파라미터는 BDEF derived type으로 자동 타입이 정해져요.","CLASS lhc_travel DEFINITION INHERITING FROM cl_abap_behavior_handler.\n  PRIVATE SECTION.\n    METHODS create FOR MODIFY\n      IMPORTING entities FOR CREATE Travel.\n    METHODS read FOR READ\n      IMPORTING keys FOR READ Travel RESULT result.\n    METHODS lock FOR LOCK\n      IMPORTING keys FOR LOCK Travel.\n    METHODS setStatusNew FOR DETERMINE ON MODIFY\n      IMPORTING keys FOR Travel~setStatusNew.\nENDCLASS.",""],
 ["RAP: 핸들러 메서드 FOR MODIFY, FOR READ","abaphandler_meth_modify.htm","rap",0,"FOR MODIFY는 create, create by association, update, delete, action(draft action 포함)과 projection의 augment를 처리하고, FOR READ는 read, read by association, function을 처리해요. 한 메서드에 여러 동작을 묶을 수도 있어요.","METHODS acceptTravel FOR MODIFY\n  IMPORTING keys FOR ACTION Travel~acceptTravel RESULT result.\n\nMETHOD acceptTravel.\n  MODIFY ENTITIES OF zi_travel IN LOCAL MODE\n    ENTITY Travel UPDATE FIELDS ( Status )\n    WITH VALUE #( FOR k IN keys ( %tky = k-%tky Status = 'A' ) ).\n  READ ENTITIES OF zi_travel IN LOCAL MODE\n    ENTITY Travel ALL FIELDS WITH CORRESPONDING #( keys )\n    RESULT DATA(lt_travel).\n  result = VALUE #( FOR t IN lt_travel ( %tky = t-%tky %param = t ) ).\nENDMETHOD.",""],
@@ -26008,13 +26392,9 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence)": {
-  p: [
-    "RAP BO 동작은 transactional buffer를 대상으로 동작하고 REST 원칙을 따라야 해요. managed BO는 provider가 버퍼를 제공·관리하고(managed transactional buffer, 비표준 동작에서는 EML로 접근), unmanaged BO는 Behavior Pool이 버퍼와 동작을 직접 제공해요(unmanaged transactional buffer, 구현 방법에 문법 제한은 없지만 소비자의 기대를 지켜야 해요).",
-    "RAP BO 소비자는 AS ABAP 밖의 요청을 처리하는 RAP 런타임 프레임워크(OData)이거나 ABAP EML을 쓰는 ABAP 프로그램이에요.",
-    "상호작용 단계에서는 READ·MODIFY 요청마다 핸들러 메서드가 불리고 결과가 버퍼에 쌓여요. COMMIT ENTITIES(또는 OData 요청의 끝)가 저장 순서를 시작해요. 저장 순서는 early save(finalize, check_before_save)와 late save(adjust_numbers, save/save_modified, cleanup)로 나뉘고, early save가 오류 없이 끝나면 되돌릴 수 없는 지점(point of no return)이에요.",
-    "RAP 트랜잭션은 [[Controlled SAP LUW (CL_ABAP_TX)]]의 modify 단계(상호작용·early save)와 save 단계(late save)에 대응해요. 그래서 각 메서드에서 쓸 수 있는 문장이 제한돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."
-  ],
+  lvl: "심화", pre: ["Controlled SAP LUW (CL_ABAP_TX)"],
   order: "상호작용 단계(READ/MODIFY: 핸들러) → COMMIT ENTITIES → finalize → check_before_save → (실패: cleanup_finalize → 상호작용 단계로) → adjust_numbers → save/save_modified → cleanup",
+  p: ["RAP BO 동작은 transactional buffer를 대상으로 동작하고 REST 원칙을 따라야 해요. managed BO는 provider가 버퍼를 제공·관리하고(managed transactional buffer, 비표준 동작에서는 EML로 접근), unmanaged BO는 Behavior Pool이 버퍼와 동작을 직접 제공해요(unmanaged transactional buffer, 구현 방법에 문법 제한은 없지만 소비자의 기대를 지켜야 해요).", "RAP BO 소비자는 AS ABAP 밖의 요청을 처리하는 RAP 런타임 프레임워크(OData)이거나 ABAP EML을 쓰는 ABAP 프로그램이에요.", "상호작용 단계에서는 READ·MODIFY 요청마다 핸들러 메서드가 불리고 결과가 버퍼에 쌓여요. COMMIT ENTITIES(또는 OData 요청의 끝)가 저장 순서를 시작해요. 저장 순서는 early save(finalize, check_before_save)와 late save(adjust_numbers, save/save_modified, cleanup)로 나뉘고, early save가 오류 없이 끝나면 되돌릴 수 없는 지점(point of no return)이에요.", "RAP 트랜잭션은 [[Controlled SAP LUW (CL_ABAP_TX)]]의 modify 단계(상호작용·early save)와 save 단계(late save)에 대응해요. 그래서 각 메서드에서 쓸 수 있는 문장이 제한돼요([[RAP: 핸들러·세이버 메서드 안의 제한]])."],
   g: [
     ["단계와 메서드", [
       ["상호작용 단계", "핸들러 메서드(FOR MODIFY, FOR READ, FOR LOCK, determination on modify ...)가 버퍼를 바꿔요", "MODIFY ENTITIES ..."],
@@ -26022,30 +26402,42 @@ Object.assign(DETAIL, {
       ["early save: check_before_save", "버퍼 일관성 검사. managed는 validation이 여기서", ""],
       ["early save 실패", "cleanup_finalize가 변경을 버리고 상호작용 단계로 돌아가요", ""],
       ["late save: adjust_numbers", "late numbering의 임시 키 → 최종 키", ""],
-      ["late save: save / save_modified", "버퍼를 DB에 저장", ""],
-      ["late save: cleanup", "버퍼 비우기. ROLLBACK ENTITIES 때도 불려요", ""]
+      ["late save: save / save_modified", "버퍼를 DB에 저장", ""]
     ], ["단계", "하는 일", "예"]],
     ["버퍼 종류", [
       ["managed transactional buffer", "managed provider가 제공·관리. Behavior Pool에서는 EML로 접근", ""],
       ["unmanaged transactional buffer", "Behavior Pool이 직접 구현(보통 로컬 클래스의 static 인터널 테이블)", ""]
     ], ["종류", "설명", "비고"]]
   ],
-  n: ["validation이 실패하면 저장 순서가 중단되고 버퍼는 남아요. 고치거나 [[RAP: ROLLBACK ENTITIES]]로 비워야 해요.", "EML 쪽 흐름은 [[RAP: ABAP EML 개요]], 세이버 메서드는 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]에서 봐요."]
+  n: [
+    "validation이 실패하면 저장 순서가 중단되고 버퍼는 남아요. 고치거나 [[RAP: ROLLBACK ENTITIES]]로 비워야 해요.",
+    "EML 쪽 흐름은 [[RAP: ABAP EML 개요]], 세이버 메서드는 [[RAP: 세이버 메서드 (finalize, check_before_save, adjust_numbers, save, cleanup)]]에서 봐요.",
+    "나머지 옵션과 주의는 [[RAP: 트랜잭션 모델 (Interaction Phase, Save Sequence), 세부]]에 모아 뒀어요."
+  ]
 },
 "RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)": {
-  src: ["abenabap_provide_rap_bos.htm", "abenabap_behavior_pools.htm"],
-  g: [["규칙", [
-    ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR BEHAVIOR OF bdef", "글로벌 클래스를 bdef의 ABP로. 이름은 보통 BP_(고객은 ZBP_)로 시작", ""],
-    ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 안 돼요.", ""],
-    ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능해요.", ""],
-    ["CCIMP 인클루드", "핸들러 클래스(하나 이상, 상호작용 단계)와 세이버 클래스(하나, 저장 순서)", ""],
-    ["ABP 개수", "BDEF 하나에 여러 ABP 가능(구현 그룹 등)", ""],
-    ["단위 테스트", "CL_ABAP_BEHV_TEST", ""]
-  ], ["항목", "규칙", "비고"]]],
-  n: ["BDEF에 사용자 로직이 필요한 동작(비표준 동작, determination, validation 등)이 있으면 ABP가 필요해요([[RAP BDL: implementation in class ... unique]]).", "RAP BO 계약(RAP BO contract)을 지키도록 구현해야 해요. 자세한 가이드라인은 RAP 개발 가이드에 있어요([[RAP: 구현 규칙 (RAP BO Contract)]])."]
+  lvl: "심화", pre: ["RAP BDL: implementation in class ... unique"],
+  g: [
+    ["규칙", [
+      ["CLASS ... DEFINITION PUBLIC [ABSTRACT] [FINAL] FOR BEHAVIOR OF bdef", "글로벌 클래스를 bdef의 ABP로. 이름은 보통 BP_(고객은 ZBP_)로 시작", ""],
+      ["ABSTRACT, FINAL", "암묵적. 써도 되고 안 써도 돼요. 지금은 인스턴스화·상속 안 돼요.", ""],
+      ["글로벌 클래스 내용", "static 메서드, CLASS-DATA, CONSTANTS, TYPES 가능해요.", ""],
+      ["CCIMP 인클루드", "핸들러 클래스(하나 이상, 상호작용 단계)와 세이버 클래스(하나, 저장 순서)", ""],
+      ["ABP 개수", "BDEF 하나에 여러 ABP 가능(구현 그룹 등)", ""],
+      ["단위 테스트", "CL_ABAP_BEHV_TEST", ""]
+    ], ["항목", "규칙", "비고"]]
+  ],
+  n: [
+    "BDEF에 사용자 로직이 필요한 동작(비표준 동작, determination, validation 등)이 있으면 ABP가 필요해요([[RAP BDL: implementation in class ... unique]]).",
+    "RAP BO 계약(RAP BO contract)을 지키도록 구현해야 해요. 자세한 가이드라인은 RAP 개발 가이드에 있어요([[RAP: 구현 규칙 (RAP BO Contract)]])."
+  ],
+  src: [
+    "abenabap_provide_rap_bos.htm",
+    "abenabap_behavior_pools.htm"
+  ]
 },
 "RAP: 핸들러 클래스 (CL_ABAP_BEHAVIOR_HANDLER, METHODS ... FOR)": {
-  src: ["abenabp_handler_class.htm", "abenabp_cl_abap_beh_handler.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["핸들러 클래스", [
       ["INHERITING FROM cl_abap_behavior_handler", "CCIMP 인클루드의 로컬 클래스", ""],
@@ -26070,10 +26462,18 @@ Object.assign(DETAIL, {
       ["메서드 이름", "자유. 단 draft action(with additional implementation)과 augment 맥락의 이름은 정해져 있어요", ""]
     ], ["항목", "규칙", "예"]]
   ],
-  n: ["failed(%fail-cause), reported(%msg)를 채워 소비자에게 실패와 메시지를 알려 주는 것을 추천해요. 예: APPEND VALUE #( %tky = k-%tky %fail-cause = if_abap_behv=>cause-not_found ) TO failed-travel.", "ADT의 F2 도움말에 failed, reported, mapped 외의 CHANGING 파라미터가 보이는 경우도 있어요.", "FOR MODIFY 하나로 여러 엔티티·동작을 처리할 수 있지만, 읽기 쉽게 메서드를 나누는 것이 좋아요."]
+  n: [
+    "failed(%fail-cause), reported(%msg)를 채워 소비자에게 실패와 메시지를 알려 주는 것을 추천해요. 예: APPEND VALUE #( %tky = k-%tky %fail-cause = if_abap_behv=>cause-not_found ) TO failed-travel.",
+    "ADT의 F2 도움말에 failed, reported, mapped 외의 CHANGING 파라미터가 보이는 경우도 있어요.",
+    "FOR MODIFY 하나로 여러 엔티티·동작을 처리할 수 있지만, 읽기 쉽게 메서드를 나누는 것이 좋아요."
+  ],
+  src: [
+    "abenabp_handler_class.htm",
+    "abenabp_cl_abap_beh_handler.htm"
+  ]
 },
 "RAP: 핸들러 메서드 FOR MODIFY, FOR READ": {
-  src: ["abaphandler_meth_read.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["FOR MODIFY 변형", [
       ["FOR CREATE bdef", "생성. 입력 TYPE TABLE FOR CREATE. failed, reported, mapped", "IMPORTING entities FOR CREATE Travel"],
@@ -26090,17 +26490,33 @@ Object.assign(DETAIL, {
       ["CHANGING", "failed, reported (mapped 없음). failed·reported는 참조 전달 안 돼요.", ""]
     ], ["변형", "설명", "예"]]
   ],
-  n: ["unmanaged BO는 표준 동작과 association 동작도 FOR MODIFY에 구현해요. managed BO는 액션과 augment만 구현해요.", "변경 메서드에서 결과를 버퍼에 쓰고, 새 인스턴스의 %cid와 키를 mapped에 돌려줘요."],
-  chk: ["원문은 FOR ACTION의 REQUEST 파라미터 타입을 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST bdef~action으로 적고 있어요. 문서 오기일 수 있어 시스템에서 확인이 필요해요."]
+  n: [
+    "unmanaged BO는 표준 동작과 association 동작도 FOR MODIFY에 구현해요. managed BO는 액션과 augment만 구현해요.",
+    "변경 메서드에서 결과를 버퍼에 쓰고, 새 인스턴스의 %cid와 키를 mapped에 돌려줘요."
+  ],
+  chk: [
+    "원문은 FOR ACTION의 REQUEST 파라미터 타입을 TYPE STRUCTURE FOR GLOBAL FEATURES REQUEST bdef~action으로 적고 있어요. 문서 오기일 수 있어 시스템에서 확인이 필요해요."
+  ],
+  src: [
+    "abaphandler_meth_read.htm"
+  ]
 },
 "RAP: 핸들러 메서드 FOR DETERMINE, FOR VALIDATE": {
-  src: ["abaphandler_meth_validate.htm"],
-  g: [["문법", [
-    ["FOR DETERMINE ON MODIFY IMPORTING keys FOR bdef~det", "determination on modify. keys는 TYPE TABLE FOR DETERMINATION. CHANGING reported(TYPE RESPONSE FOR REPORTED)", ""],
-    ["FOR DETERMINE ON SAVE ...", "determination on save(저장 순서의 finalize 중)", ""],
-    ["FOR VALIDATE ON SAVE IMPORTING keys FOR bdef~val", "validation. keys는 TYPE TABLE FOR VALIDATION. CHANGING failed, reported", ""]
-  ], ["문법", "설명", "비고"]]],
-  n: ["validation 구현에서 EML MODIFY는 금지예요. determination은 MODIFY ENTITIES ... IN LOCAL MODE로 버퍼를 바꿔요.", "BDEF 쪽은 [[RAP BDL: determination]], [[RAP BDL: validation]]에서 봐요."]
+  lvl: "심화", pre: ["RAP BDL: determination", "RAP BDL: validation"],
+  g: [
+    ["문법", [
+      ["FOR DETERMINE ON MODIFY IMPORTING keys FOR bdef~det", "determination on modify. keys는 TYPE TABLE FOR DETERMINATION. CHANGING reported(TYPE RESPONSE FOR REPORTED)", ""],
+      ["FOR DETERMINE ON SAVE ...", "determination on save(저장 순서의 finalize 중)", ""],
+      ["FOR VALIDATE ON SAVE IMPORTING keys FOR bdef~val", "validation. keys는 TYPE TABLE FOR VALIDATION. CHANGING failed, reported", ""]
+    ], ["문법", "설명", "비고"]]
+  ],
+  n: [
+    "validation 구현에서 EML MODIFY는 금지예요. determination은 MODIFY ENTITIES ... IN LOCAL MODE로 버퍼를 바꿔요.",
+    "BDEF 쪽은 [[RAP BDL: determination]], [[RAP BDL: validation]]에서 봐요."
+  ],
+  src: [
+    "abaphandler_meth_validate.htm"
+  ]
 },
 "RAP: 권한·기능 핸들러 (FOR AUTHORIZATION, FOR FEATURES)": {
   src: ["abaphandler_meth_global_auth.htm", "abaphandler_meth_features.htm", "abaphandler_meth_global_features.htm"],
