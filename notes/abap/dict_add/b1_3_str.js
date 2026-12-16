@@ -1,7 +1,7 @@
 // ===== 원본 전체 묶음 1: 내부 데이터 처리 (3) 문자열·바이트 처리 =====
 D.push(
 ["문자열 템플릿 서식 옵션","abapcompute_string_format_options.htm","str",0,"문자열 템플릿 | | 안의 { 값 } 뒤에 붙여서 폭, 정렬, 대소문자, 부호, 소수 자리, 날짜·시각 모양 등을 정하는 옵션 18가지예요.","DATA(lv_line) = |{ lv_carrid WIDTH = 5 }{ lv_price DECIMALS = 2 NUMBER = USER }|.\nDATA(lv_date) = |{ sy-datum DATE = ISO }|.          \" 2026-12-04\nDATA(lv_no)   = |{ lv_matnr ALPHA = OUT }|.         \" 앞의 0 지우기\nDATA(lv_code) = |{ lv_id WIDTH = 8 ALIGN = RIGHT PAD = '0' }|.",""],
-["문자열 처리 기본 (뒤 공백, 글자·바이트)","abenstring_processing_trail_blanks.htm","str",0,"c처럼 길이가 정해진 글자 타입은 대부분의 처리에서 뒤 공백이 지워지고, string은 공백을 그대로 지켜요. 글자 처리와 바이트 처리에 쓸 수 있는 타입도 정해져 있어요.","DATA lv_c TYPE c LENGTH 10 VALUE 'AB'.\nDATA(lv_s) = lv_c && `|`.     \" `AB|` (c의 뒤 공백은 사라져요)\nDATA(lv_t) = `AB   ` && `|`.  \" `AB   |` (string은 그대로)",""],
+["문자열 처리 기본 (뒤 공백, 글자·바이트)","abenstring_processing_trail_blanks.htm","str",0,"c처럼 길이가 정해진 글자 타입은 대부분의 처리에서 뒤 공백이 지워지고, string은 공백을 그대로 지켜요. 글자 처리와 바이트 처리에 쓸 수 있는 타입도 정해져 있어요.","DATA gv_c TYPE c LENGTH 10 VALUE 'AB'.\nDATA gv_s TYPE string.\nDATA gv_t TYPE string.\n\ngv_s = gv_c && `|`.      \" `AB|` (c의 뒤 공백은 사라져요)\ngv_t = `AB   ` && `|`.   \" `AB   |` (string은 그대로)",""],
 ["줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)","abenline_feed.htm","str",0,"줄바꿈(LF), 캐리지 리턴(CR), 탭 같은 제어 문자를 다루는 방법이에요. 문자열 템플릿의 \\n, \\r, \\t로 바로 만들 수 있어서 CL_ABAP_CHAR_UTILITIES 상수는 이제 거의 필요 없어요.","DATA(lv_text) = |1번 줄\\n2번 줄|.\nDATA(lv_csv)  = |LH\\t0400\\r\\n|.\n\n\" 줄바꿈을 공백으로 바꾸기\nlv_text = replace( val = lv_text sub = |\\n| with = ` ` occ = 0 ).",""],
 ["&&= (연결 대입)","abencalculation_assignment_string.htm","str",0,"lhs = lhs && rhs를 줄여 쓴 거예요. 문자열 뒤에 이어 붙여요.","DATA lv_list TYPE string.\nDO 3 TIMES.\n  lv_list &&= |{ sy-index }, |.\nENDDO.\n\" lv_list = `1, 2, 3, `",""],
 ["문자열 함수 공통 파라미터 (val, sub, off, len, occ, case, pcre)","abenstring_functions_common_paras.htm","str",0,"여러 문자열 함수가 같은 이름의 파라미터를 같은 뜻으로 써요. 한 번 알아 두면 find, replace, substring, count 같은 함수에 그대로 적용돼요.","DATA(lv_pos) = find( val = `aAbBcC` sub = `B` case = abap_false ).   \" 2\nDATA(lv_new) = replace( val = `XX` sub = `X` with = `U` occ = -1 ).   \" `XU`\nDATA(lv_cut) = substring( val = `ABCDEF` off = 2 len = 3 ).          \" `CDE`",""],
@@ -70,7 +70,7 @@ Object.assign(DETAIL, {
   ]
 },
 "문자열 처리 기본 (뒤 공백, 글자·바이트)": {
-  src: ["abenstring_processing_strings.htm", "abenstring_processing_operands.htm", "abenstring_processing_oview.htm"],
+  lvl: "입문", pre: [],
   g: [
     ["뒤 공백 규칙", [
       ["string", "앞뒤 공백을 모두 지켜요.", "`AB  ` && `|`  \" `AB  |`"],
@@ -89,6 +89,18 @@ Object.assign(DETAIL, {
     "' '(공백 한 칸 리터럴)과 상수 space도 c 타입이라 뒤 공백이 지워지는 자리에서는 빈 문자열이 돼요. 공백 하나가 필요하면 ` `(백쿼트)를 써요.",
     "n, d, t 필드에 결과를 넣을 때 공백으로 채워지면 잘못된 값이 될 수 있어요.",
     "string, xstring이 최대 크기를 넘으면 CX_SY_STRING_SIZE_TOO_LARGE 예외가 나요."
+  ],
+  src: [
+    "abenstring_processing_strings.htm",
+    "abenstring_processing_operands.htm",
+    "abenstring_processing_oview.htm",
+    "abenabap_data_string.htm",
+    "abenstring_processing_statements.htm",
+    "abenstring_processing_expr_func.htm",
+    "abenstring_expr_perfo.htm",
+    "abenbyte_processing_expr_func.htm",
+    "abenbinary_functions.htm",
+    "abencl_abap_string_utilities.htm"
   ]
 },
 "줄바꿈·제어 문자 (\\n, CL_ABAP_CHAR_UTILITIES)": {

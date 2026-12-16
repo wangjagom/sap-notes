@@ -1,9 +1,9 @@
 // ===== 원본 전체 묶음 2: 흐름·선언·호출 (2) 내장 타입·내장 객체·피연산자 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["내장 ABAP 타입 (숫자·글자·바이트·날짜)","abenbuilt_in_types_complete.htm","d",0,"모든 ABAP 프로그램에서 바로 쓸 수 있는 기본 타입이에요. 숫자(b, s, i, int8, p, decfloat16, decfloat34, f), 글자(c, n, string), 바이트(x, xstring), 날짜·시각(d, t, utclong)이 있어요. b와 s는 내부용이라 직접 선언에 못 써요.","DATA lv_i    TYPE i.\nDATA lv_amt  TYPE p LENGTH 15 DECIMALS 2.\nDATA lv_text TYPE c LENGTH 20.\nDATA lv_num  TYPE n LENGTH 10.\nDATA lv_raw  TYPE x LENGTH 16.\nDATA lv_date TYPE d.\nDATA lv_ts   TYPE utclong.",""],
+["내장 ABAP 타입 (숫자·글자·바이트·날짜)","abenbuilt_in_types_complete.htm","d",0,"모든 ABAP 프로그램에서 바로 쓸 수 있는 기본 타입이에요. 숫자(b, s, i, int8, p, decfloat16, decfloat34, f), 글자(c, n, string), 바이트(x, xstring), 날짜·시각(d, t, utclong)이 있어요. b와 s는 내부용이라 직접 선언에 못 써요.","DATA gv_i    TYPE i.\nDATA gv_amt  TYPE p LENGTH 15 DECIMALS 2.\nDATA gv_text TYPE c LENGTH 20.\nDATA gv_num  TYPE n LENGTH 10.\nDATA gv_raw  TYPE x LENGTH 16.\nDATA gv_date TYPE d.\nDATA gv_ts   TYPE utclong.",""],
 ["제네릭 ABAP 타입 (any, data, clike ...)","abenbuilt_in_types_generic.htm","d",0,"속성 일부만 정한 '느슨한' 타입이에요. 필드 심볼과 형식 파라미터 타입 지정에만 쓰고, 실제 값이 들어올 때 그 타입이 제네릭 타입의 범위 안인지 검사해요. TYPE REF TO 뒤에는 data와 object만 쓸 수 있어요.","METHODS show\n  IMPORTING iv_any  TYPE any\n            iv_text TYPE csequence\n            it_tab  TYPE ANY TABLE.\n\nFIELD-SYMBOLS <lv_num> TYPE numeric.\nDATA lr_any TYPE REF TO data.",""],
-["space (공백 상수)","abenspace.htm","d",0,"프로그램 어디서나 쓸 수 있는 내장 상수예요. 타입 c, 길이 1이고 공백 한 글자를 담고 있어요. 이름 space는 다른 용도로 쓸 수 없어요.","DATA lv_flag TYPE c LENGTH 1.\n\nIF lv_flag = space.\n  lv_flag = 'X'.\nENDIF.",""],
+["space (공백 상수)","abenspace.htm","d",0,"프로그램 어디서나 쓸 수 있는 내장 상수예요. 타입 c, 길이 1이고 공백 한 글자를 담고 있어요. 이름 space는 다른 용도로 쓸 수 없어요.","DATA gv_flag TYPE c LENGTH 1.\n\nIF gv_flag = space.\n  gv_flag = 'X'.\nENDIF.",""],
 ["me (자기 참조)","abenme.htm","oo",0,"인스턴스 메서드 안에서 자동으로 쓸 수 있는 지역 참조 변수예요. 지금 메서드를 실행 중인 객체 자신을 가리켜요. 값을 바꿀 수 없는 상수처럼 다뤄요.","METHOD set_carrid.\n  me->mv_carrid = iv_carrid.   \" 속성과 파라미터 이름이 비슷할 때\n  lcl_log=>add( me ).          \" 자기 자신을 넘기기\nENDMETHOD.",""],
 ["내장 함수 문법·숨김","abenbuilt_in_functions_syntax.htm","expr",0,"내장 함수를 부르는 두 가지 모양(이름 없는 인수 하나, 이름 붙은 인수 여러 개)과, 같은 이름의 메서드가 있을 때 함수가 가려지는 규칙이에요.","DATA(lv_len) = strlen( lv_text ).                   \" 이름 없는 인수\nDATA(lv_sub) = substring( val = lv_text off = 2 len = 3 ).  \" 이름 있는 인수",""],
 ["생성자 연산자 개요 (NEW, VALUE, CONV ...)","abenconstructor_expressions.htm","expr",0,"생성자 식은 '연산자 타입( 파라미터 )' 모양으로 값을 만들어 돌려줘요. 타입 자리에 #을 쓰면 놓인 자리에서 타입을 추론해요. 연산자는 NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH가 있어요.","DATA lt_carr TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nlt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).\nDATA(lo)   = NEW lcl_flight( ).\nDATA(lv_s) = CONV string( 42 ).\nDATA(lv_t) = COND #( WHEN lines( lt_carr ) > 0 THEN `있음` ELSE `없음` ).",""],
@@ -12,38 +12,45 @@ D.push(
 ["오프셋/길이 (dobj+off(len))","abenoffset_length.htm","str",0,"글자형·바이트형 데이터 객체의 일부분을 '+오프셋(길이)'로 직접 가리켜요. 오프셋은 0부터 세요. 읽기 위치와 쓰기 위치 모두에 쓸 수 있어요.","DATA lv_date TYPE d VALUE '20261204'.\n\nDATA(lv_year)  = lv_date(4).      \" 2026\nDATA(lv_month) = lv_date+4(2).    \" 12\nlv_date+6(2) = '01'.              \" 일자만 바꾸기",""],
 ["! (이름 이스케이프)","abennames_escaping.htm","asg",0,"이름 앞에 !를 붙이면 그 단어를 ABAP 예약어가 아니라 피연산자 이름으로 읽어요. 예약어와 같은 이름의 파라미터·변수를 구별할 때 써요.","METHODS set\n  IMPORTING !value TYPE i\n            !data  TYPE string.",""],
 ["피연산자 지정 방법 (정적·괄호 동적)","abenoperands_specifying.htm","test",0,"피연산자 이름을 적는 방법은 세 가지예요. 이름을 직접 적는 정적 지정, 괄호 안 데이터 객체의 내용을 이름으로 쓰는 동적 지정 (name), 그리고 문장마다 정한 특별한 동적 지정이에요.","DATA lv_tab TYPE string VALUE `SCARR`.\nDATA lt_rows TYPE STANDARD TABLE OF scarr WITH EMPTY KEY.\n\nSELECT * FROM (lv_tab) INTO TABLE @lt_rows.     \" 동적 테이블 이름\nSORT lt_rows BY ('CARRNAME').                   \" 동적 컴포넌트 이름",""],
-["연산자와 식 개요","abenoperators_expressions.htm","expr",0,"ABAP의 연산자와 식 종류를 정리한 항목이에요. 선언 연산자, 생성자 연산자, 대입·산술·문자열·비트·비교·논리 연산자가 있고, 이들로 논리식, 생성자 식, 테이블 식, 산술식, 문자열 식, 비트 식을 만들어요.","DATA(lv_sum)  = lv_a + lv_b * 2.                 \" 산술식\nDATA(lv_text) = |{ lv_sum } 건|.                 \" 문자열 식\nDATA(ls_row)  = lt_tab[ 1 ].                     \" 테이블 식\nIF lv_sum > 10 AND lv_text IS NOT INITIAL.       \" 논리식\nENDIF.",""]
+["연산자와 식 개요","abenoperators_expressions.htm","expr",0,"ABAP의 연산자와 식 종류를 정리한 항목이에요. 선언 연산자, 생성자 연산자, 대입·산술·문자열·비트·비교·논리 연산자가 있고, 이들로 논리식, 생성자 식, 테이블 식, 산술식, 문자열 식, 비트 식을 만들어요.","DATA(gv_sum)  = gv_a + gv_b * 2.                 \" 산술식\nDATA(gv_text) = |{ gv_sum } 건|.                 \" 문자열 식\nDATA(gs_row)  = gt_tab[ 1 ].                     \" 테이블 식\nIF gv_sum > 10 AND gv_text IS NOT INITIAL.       \" 논리식\nENDIF.",""]
 );
 
 Object.assign(DETAIL, {
 "내장 ABAP 타입 (숫자·글자·바이트·날짜)": {
-  src: ["abenbuilt_in.htm", "abenbuilt_in_types.htm", "abenbuiltin_types_numeric.htm", "abenbuiltin_types_character.htm", "abenbuiltin_types_byte.htm", "abenbuiltin_types_date_time.htm"],
-  p: [
-    "내장 ABAP 타입은 모두 기본 타입이고 제네릭 타입 simple에 속해요. b와 s를 빼면 TYPES, DATA, 타입 지정에 모두 쓸 수 있어요.",
-    "p, c, n, x는 길이가 타입에 포함되지 않는 제네릭 타입이라, 선언할 때 LENGTH(p는 DECIMALS도)를 적어요. 안 적으면 표준 길이를 써요.",
-    "처음 값을 정하지 않으면 각 타입의 초기값이 들어가요. 그 밖에 cursor라는 프로그램 전역 타입이 있는데, 지금은 i와 같고 DB 커서 변수에 써요.",
-    "숫자 타입 고르는 요령은 [[숫자 타입 고르기 (i, int8, p, decfloat, f)]]에 있어요."
+  lvl: "입문", pre: [],
+  p: ["내장 ABAP 타입은 모두 기본 타입이고 제네릭 타입 simple에 속해요. b와 s를 빼면 TYPES, DATA, 타입 지정에 모두 쓸 수 있어요.", "p, c, n, x는 길이가 타입에 포함되지 않는 제네릭 타입이라, 선언할 때 LENGTH(p는 DECIMALS도)를 적어요. 안 적으면 표준 길이를 써요.", "처음 값을 정하지 않으면 각 타입의 초기값이 들어가요. 그 밖에 cursor라는 프로그램 전역 타입이 있는데, 지금은 i와 같고 DB 커서 변수에 써요.", "숫자 타입 고르는 요령은 [[숫자 타입 고르기 (i, int8, p, decfloat, f)]]에 있어요."],
+  g: [
+    ["숫자 타입", [
+      ["i / int8", "4바이트 / 8바이트 정수. 초기값 0", "-2,147,483,648 ~ 2,147,483,647 / 약 ±9.2×10^18"],
+      ["p", "팩 숫자. 1~16바이트(표준 8), 소수 자리 0~14. 자리 수는 2×길이-1", "금액·수량"],
+      ["decfloat16 / decfloat34", "10진 부동 소수점. 8바이트 16자리 / 16바이트 34자리", ""],
+      ["f", "이진 부동 소수점. 8바이트, 약 17자리", "근삿값 계산"],
+      ["b / s", "1바이트 / 2바이트 정수. 내부용(DDIC INT1, INT2에 대응)", "직접 선언 불가"]
+    ], ["타입", "길이·특징", "비고"]],
+    ["글자·바이트 타입", [
+      ["c", "텍스트 필드. 1~262,143글자(표준 1). 초기값은 모두 공백", ""],
+      ["n", "숫자 텍스트. 1~262,143글자(표준 1). 숫자 0~9만 유효, 초기값은 모두 0", "우편번호, 사번"],
+      ["string", "가변 길이 텍스트. 초기값은 빈 문자열", ""],
+      ["x", "바이트 필드. 1~524,287바이트(표준 1). 초기값 16진 00", ""],
+      ["xstring", "가변 길이 바이트 문자열", ""]
+    ], ["타입", "길이·특징", "비고"]],
+    ["날짜·시각 타입", [
+      ["d", "날짜. 8글자 yyyymmdd. 초기값 00000000", "sy-datum"],
+      ["t", "시각. 6글자 hhmmss. 초기값 000000", "sy-uzeit"],
+      ["utclong", "타임스탬프. 8바이트, 0001-01-01부터 9999-12-31까지 100나노초 단위. 초기값은 특별한 빈 값", "utclong_current( )"]
+    ], ["타입", "길이·특징", "비고"]]
   ],
-  g: [["숫자 타입", [
-    ["i / int8", "4바이트 / 8바이트 정수. 초기값 0", "-2,147,483,648 ~ 2,147,483,647 / 약 ±9.2×10^18"],
-    ["p", "팩 숫자. 1~16바이트(표준 8), 소수 자리 0~14. 자리 수는 2×길이-1", "금액·수량"],
-    ["decfloat16 / decfloat34", "10진 부동 소수점. 8바이트 16자리 / 16바이트 34자리", ""],
-    ["f", "이진 부동 소수점. 8바이트, 약 17자리", "근삿값 계산"],
-    ["b / s", "1바이트 / 2바이트 정수. 내부용(DDIC INT1, INT2에 대응)", "직접 선언 불가"]
-  ], ["타입", "길이·특징", "비고"]],
-  ["글자·바이트 타입", [
-    ["c", "텍스트 필드. 1~262,143글자(표준 1). 초기값은 모두 공백", ""],
-    ["n", "숫자 텍스트. 1~262,143글자(표준 1). 숫자 0~9만 유효, 초기값은 모두 0", "우편번호, 사번"],
-    ["string", "가변 길이 텍스트. 초기값은 빈 문자열", ""],
-    ["x", "바이트 필드. 1~524,287바이트(표준 1). 초기값 16진 00", ""],
-    ["xstring", "가변 길이 바이트 문자열", ""]
-  ], ["타입", "길이·특징", "비고"]],
-  ["날짜·시각 타입", [
-    ["d", "날짜. 8글자 yyyymmdd. 초기값 00000000", "sy-datum"],
-    ["t", "시각. 6글자 hhmmss. 초기값 000000", "sy-uzeit"],
-    ["utclong", "타임스탬프. 8바이트, 0001-01-01부터 9999-12-31까지 100나노초 단위. 초기값은 특별한 빈 값", "utclong_current( )"]
-  ], ["타입", "길이·특징", "비고"]]],
-  n: ["d와 t는 글자형이지만 계산에서는 숫자처럼 쓸 수 있어요. 날짜 계산은 [[날짜·시각 필드 계산 (d, t)]] 참고."]
+  n: [
+    "d와 t는 글자형이지만 계산에서는 숫자처럼 쓸 수 있어요. 날짜 계산은 [[날짜·시각 필드 계산 (d, t)]] 참고."
+  ],
+  src: [
+    "abenbuilt_in.htm",
+    "abenbuilt_in_types.htm",
+    "abenbuiltin_types_numeric.htm",
+    "abenbuiltin_types_character.htm",
+    "abenbuiltin_types_byte.htm",
+    "abenbuiltin_types_date_time.htm"
+  ]
 },
 "제네릭 ABAP 타입 (any, data, clike ...)": {
   p: [
@@ -72,15 +79,20 @@ Object.assign(DETAIL, {
   ]
 },
 "space (공백 상수)": {
-  src: ["abenbuilt_in_objects.htm"],
-  g: [["내장 데이터 객체", [
-    ["space", "c 길이 1, 공백 한 글자", "IF lv = space."],
-    ["me", "인스턴스 메서드 안의 자기 참조", "me (자기 참조)"],
-    ["sy-...", "시스템 필드", "시스템 필드 sy-"]
-  ], ["이름", "내용", "더 보기"]]],
+  lvl: "입문", pre: [],
+  g: [
+    ["내장 데이터 객체", [
+      ["space", "c 길이 1, 공백 한 글자", "IF lv = space."],
+      ["me", "인스턴스 메서드 안의 자기 참조", "me (자기 참조)"],
+      ["sy-...", "시스템 필드", "시스템 필드 sy-"]
+    ], ["이름", "내용", "더 보기"]]
+  ],
   n: [
     "c 고정 길이 필드처럼 뒤 공백이 대부분 무시돼요. 그래서 CONCATENATE ... SEPARATED BY space 같은 자리에서는 공백이 사라질 수 있어요. 공백을 확실히 넣으려면 문자열 리터럴 ` `를 써요.",
     "space라는 이름은 데이터 객체, 컴포넌트, 속성, 파라미터 이름으로 쓸 수 없어요."
+  ],
+  src: [
+    "abenbuilt_in_objects.htm"
   ]
 },
 "me (자기 참조)": {
@@ -195,21 +207,30 @@ Object.assign(DETAIL, {
   n: ["동적 지정의 내용이 맞지 않으면 실행 중에 예외가 나요. 사용자 입력을 그대로 넣지 말고 화이트리스트로 검사해요(코드 주입 방지)."]
 },
 "연산자와 식 개요": {
-  src: ["abenoperands_expressions.htm", "abenoperators.htm", "abenexpressions.htm", "abenfunctions_expressions.htm"],
-  g: [["연산자", [
-    ["선언 연산자", "DATA( ), FINAL( ), FIELD-SYMBOL( )", "DATA(lv) = 1."],
-    ["생성자 연산자", "NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH", ""],
-    ["대입 연산자", "=, ?=, +=, -=, *=, /=, &&=", ""],
-    ["산술 연산자", "+ - * / DIV MOD **", ""],
-    ["비트 연산자", "BIT-AND BIT-OR BIT-XOR BIT-NOT", ""],
-    ["문자열 연산자", "&& 와 문자열 템플릿 |...|", ""],
-    ["비교 연산자", "= <> < > <= >= BETWEEN IN, CO CA CS CP ... BYTE-CO O Z M ...", ""],
-    ["논리 연산자", "AND OR NOT EQUIV", ""]
-  ], ["갈래", "연산자", "예"]],
-  ["식이 오는 위치", [
-    ["쓰기 위치", "선언식, NEW/CAST의 ->, 테이블 식", ""],
-    ["읽기 위치", "논리식, 생성자 식, 테이블 식, 메시 경로, 산술식, 문자열 식, 비트 식", ""],
-    ["함수", "내장 함수, 함수형 메서드, 메서드 체인", ""]
-  ], ["위치", "올 수 있는 것", "비고"]]]
+  lvl: "기본", pre: [],
+  g: [
+    ["연산자", [
+      ["선언 연산자", "DATA( ), FINAL( ), FIELD-SYMBOL( )", "DATA(lv) = 1."],
+      ["생성자 연산자", "NEW, VALUE, CONV, CORRESPONDING, CAST, REF, EXACT, REDUCE, FILTER, COND, SWITCH", ""],
+      ["대입 연산자", "=, ?=, +=, -=, *=, /=, &&=", ""],
+      ["산술 연산자", "+ - * / DIV MOD **", ""],
+      ["비트 연산자", "BIT-AND BIT-OR BIT-XOR BIT-NOT", ""],
+      ["문자열 연산자", "&& 와 문자열 템플릿 |...|", ""]
+    ], ["갈래", "연산자", "예"]],
+    ["식이 오는 위치", [
+      ["쓰기 위치", "선언식, NEW/CAST의 ->, 테이블 식", ""],
+      ["읽기 위치", "논리식, 생성자 식, 테이블 식, 메시 경로, 산술식, 문자열 식, 비트 식", ""],
+      ["함수", "내장 함수, 함수형 메서드, 메서드 체인", ""]
+    ], ["위치", "올 수 있는 것", "비고"]]
+  ],
+  n: [
+    "나머지 옵션과 주의는 [[연산자와 식 개요, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenoperands_expressions.htm",
+    "abenoperators.htm",
+    "abenexpressions.htm",
+    "abenfunctions_expressions.htm"
+  ]
 }
 });

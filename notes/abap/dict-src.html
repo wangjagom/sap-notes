@@ -490,7 +490,7 @@ const D = [
 ["REFRESH CONTROL","abaprefresh_control.htm","dyn",0,"테이블 컨트롤 같은 화면 컨트롤을 초기 상태로 되돌려요.","",""],
 ["REFRESH, FROM","abaprefresh_obsolete.htm","sql",1,"DB 테이블로 인터널 테이블을 채우던 옛 형태예요.","","SELECT ... INTO TABLE"],
 ["REJECT","abapreject.htm","sql",1,"논리 DB 처리에서 쓰던 옛 명령이에요.","",""],
-["REPLACE","abapreplace.htm","str",0,"글자 안의 문자열(또는 정규식)을 다른 글자로 바꿔요.","REPLACE ALL OCCURRENCES OF '-' IN lv_text WITH ` `.","replace( ) 함수"],
+["REPLACE","abapreplace.htm","str",0,"글자 안의 문자열(또는 정규식)을 다른 글자로 바꿔요.","DATA gv_text TYPE string VALUE `2026-12-24`.\n\nREPLACE ALL OCCURRENCES OF '-' IN gv_text WITH `/`.","replace( ) 함수"],
 ["REPLACE substring WITH","abapreplace_pattern.htm","str",0,"처음 찾은 문자열 하나를 바꾸는 짧은 형태예요.","REPLACE 'LH' WITH 'AA' INTO lv_text.",""],
 ["REPORT","abapreport.htm","prog",0,"실행 프로그램의 첫 문장이에요. 리스트 형식과 기본 메시지 클래스를 정할 수 있어요.","REPORT zflight_list NO STANDARD PAGE HEADING\n                    LINE-SIZE 120\n                    MESSAGE-ID zflight.   \" zflight_list, zflight는 예시 이름이에요",""],
 ["RESERVE","abapreserve.htm","list",0,"남은 줄이 부족하면 리스트에 새 페이지를 시작해요.","",""],
@@ -546,11 +546,11 @@ const D = [
 ["SET TITLEBAR","abapset_titlebar_dynpro.htm","dyn",0,"화면이나 리스트의 제목 표시줄을 정해요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\n\nSET TITLEBAR 'T100' WITH gv_carrid.   \" T100은 SE41에서 만든 예시 이름이에요",""],
 ["SET UPDATE TASK LOCAL","abapset_update_task_local.htm","sql",0,"업데이트 함수 모듈을 같은 작업 안에서 바로 실행하도록 바꿔요.","",""],
 ["SET USER-COMMAND","abapset_user-command.htm","list",0,"리스트에서 기능 코드가 실행된 것처럼 이벤트를 발생시켜요.","",""],
-["SHIFT","abapshift.htm","str",0,"글자를 왼쪽이나 오른쪽으로 밀어요. 앞의 0이나 공백을 없앨 때도 써요.","SHIFT lv_connid LEFT DELETING LEADING '0'.",""],
+["SHIFT","abapshift.htm","str",0,"글자를 왼쪽이나 오른쪽으로 밀어요. 앞의 0이나 공백을 없앨 때도 써요.","DATA gv_num TYPE c LENGTH 6 VALUE '000400'.\n\nSHIFT gv_num LEFT DELETING LEADING '0'.",""],
 ["SKIP","abapskip.htm","list",0,"리스트에 빈 줄을 넣어요.","WRITE / 'Flight list'.\nSKIP 2.\nWRITE / 'LH 0400'.",""],
 ["SORT (추출 데이터셋)","abapsort_extract.htm","it",1,"추출 데이터셋을 정렬하던 옛 형태예요.","","SORT itab"],
 ["SORT itab","abapsort_itab.htm","it",0,"인터널 테이블을 필드 기준으로 정렬해요. 기본은 오름차순이에요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nSORT gt_flight BY carrid ASCENDING fldate DESCENDING.",""],
-["SPLIT","abapsplit.htm","str",0,"구분 문자를 기준으로 글자를 잘라 여러 변수나 인터널 테이블에 넣어요.","SPLIT lv_line AT ';' INTO lv_carrid lv_connid lv_date.\nSPLIT lv_line AT ';' INTO TABLE DATA(lt_parts).",""],
+["SPLIT","abapsplit.htm","str",0,"구분 문자를 기준으로 글자를 잘라 여러 변수나 인터널 테이블에 넣어요.","DATA gv_line   TYPE string VALUE `LH;0400;20261224`.\nDATA gv_carrid TYPE string.\nDATA gv_connid TYPE string.\nDATA gv_date   TYPE string.\nDATA gt_parts  TYPE STANDARD TABLE OF string WITH EMPTY KEY.\n\nSPLIT gv_line AT ';' INTO gv_carrid gv_connid gv_date.\nSPLIT gv_line AT ';' INTO TABLE gt_parts.","INTO TABLE DATA(gt_parts)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["START-OF-EDITING","abapstart-of-editing.htm","prog",1,"옛 이벤트 블록이에요.","",""],
 ["START-OF-SELECTION","abapstart-of-selection.htm","prog",0,"실행 프로그램의 본 처리가 시작되는 이벤트 블록이에요. 셀렉션 스크린에서 실행(F8)을 누르면 실행돼요.","DATA gt_flight TYPE STANDARD TABLE OF sflight.\n\nSTART-OF-SELECTION.\n  SELECT * FROM sflight INTO TABLE @gt_flight.\n  WRITE: / lines( gt_flight ).",""],
 ["STATICS","abapstatics.htm","d",0,"메서드나 함수 안의 변수예요. 호출이 끝나도 값이 유지돼요.","STATICS sv_calls TYPE i.",""],
@@ -570,7 +570,7 @@ const D = [
 ["TEST-SEAM","abaptest-seam.htm","test",0,"ABAP Unit 테스트에서 다른 코드로 바꿀 수 있는 자리를 표시해요.","",""],
 ["TOP-OF-PAGE","abaptop-of-page.htm","list",0,"리스트 새 페이지가 시작될 때 실행되는 이벤트 블록이에요. 머리글을 찍을 때 써요.","TOP-OF-PAGE.\n  WRITE: / 'Carrier', 20 'Flight'.\n  ULINE.",""],
 ["TRANSFER","abaptransfer.htm","file",0,"열린 서버 파일에 데이터를 써요.","TRANSFER lv_line TO lv_file.",""],
-["TRANSLATE","abaptranslate.htm","str",0,"글자를 대문자나 소문자로 바꾸거나, 정한 규칙대로 문자를 바꿔요.","TRANSLATE lv_text TO UPPER CASE.","to_upper( ) 함수"],
+["TRANSLATE","abaptranslate.htm","str",0,"글자를 대문자나 소문자로 바꾸거나, 정한 규칙대로 문자를 바꿔요.","DATA gv_text TYPE string VALUE `lufthansa`.\n\nTRANSLATE gv_text TO UPPER CASE.","to_upper( ) 함수"],
 ["TRUNCATE DATASET","abaptruncate.htm","file",0,"서버 파일을 정한 위치에서 잘라요.","",""],
 ["TRY","abaptry.htm","exc",0,"예외가 날 수 있는 코드를 감싸고, CATCH에서 예외를 받아 처리해요. CLEANUP은 정리 작업에 써요.","DATA gv_occ   TYPE i VALUE 70.\nDATA gv_max   TYPE i.\nDATA gv_rate  TYPE i.\nDATA gx_error TYPE REF TO cx_sy_zerodivide.\n\nTRY.\n    gv_rate = gv_occ * 100 / gv_max.\n  CATCH cx_sy_zerodivide INTO gx_error.\n    MESSAGE gx_error->get_text( ) TYPE 'I'.\nENDTRY.","CATCH cx_sy_zerodivide INTO DATA(gx_error)처럼 그 자리에서 선언하는 형태도 많이 써요. [[DATA( ) 인라인 선언]]을 봐요."],
 ["TYPE-POOL","abaptype-pool.htm","prog",0,"타입 그룹 프로그램의 첫 문장이에요.","",""],
@@ -591,14 +591,14 @@ const D = [
 ["WINDOW","abapwindow.htm","list",0,"리스트를 팝업 창에 보여 줘요.","",""],
 ["WITH (공통 테이블 식)","abapwith.htm","sql",0,"SELECT 안에서 임시 결과(공통 테이블 식)를 이름 붙여 정의하고 이어서 써요.","",""],
 ["WRITE","abapwrite-.htm","list",0,"값을 리스트에 출력해요. / 로 줄을 바꾸고 위치·길이·형식을 정할 수 있어요.","DATA gv_carrid   TYPE s_carr_id   VALUE 'LH'.\nDATA gv_price    TYPE s_price     VALUE '123.45'.\nDATA gv_currency TYPE s_currcode  VALUE 'EUR'.\n\nWRITE: / 'Carrier:', gv_carrid,\n       / 'Price:',   gv_price CURRENCY gv_currency.",""],
-["WRITE TO","abapwrite_to.htm","str",0,"값을 리스트 출력 형식(날짜 구분자, 천 단위 쉼표 등)으로 바꿔 글자 변수에 넣어요.","WRITE lv_date TO lv_text DD/MM/YYYY.","문자열 템플릿 |{ lv_date DATE = USER }|"],
+["WRITE TO","abapwrite_to.htm","str",0,"값을 리스트 출력 형식(날짜 구분자, 천 단위 쉼표 등)으로 바꿔 글자 변수에 넣어요.","DATA gv_date TYPE d VALUE '20261224'.\nDATA gv_text TYPE c LENGTH 10.\n\nWRITE gv_date TO gv_text DD/MM/YYYY.","문자열 템플릿 |{ gv_date DATE = USER }|"],
 ["WRITE TO itab","abapwrite_to_itab.htm","it",1,"인터널 테이블 줄에 서식 값을 쓰던 옛 형태예요.","",""],
 // ---- 식과 내장 함수 ----
 ["= (대입 연산자)","abenequals_operator.htm","asg",0,"오른쪽 값을 왼쪽 변수에 넣어요. 타입이 다르면 변환 규칙에 따라 자동으로 바뀌어요.","DATA gv_a TYPE i VALUE 10.\nDATA gv_b TYPE i.\n\ngv_b = gv_a.",""],
 ["+=, -=, *=, /= (계산 대입)","abencalculation_assignments.htm","asg",0,"변수에 계산한 결과를 바로 다시 넣는 짧은 형태예요.","DATA gv_count    TYPE i.\nDATA gv_total    TYPE i VALUE 100.\nDATA gv_discount TYPE i VALUE 10.\n\ngv_count += 1.\ngv_total -= gv_discount.",""],
 ["산술 연산자 + - * / DIV MOD **","abenarith_operators.htm","asg",0,"사칙연산, 정수 나눗셈(DIV), 나머지(MOD), 거듭제곱(**)이에요. 연산자 앞뒤에 공백이 필요해요. 정수 나눗셈 결과는 반올림돼요.","DATA gv_occ  TYPE i VALUE 70.\nDATA gv_max  TYPE i VALUE 80.\nDATA gv_rate TYPE i.\nDATA gv_rest TYPE i.\n\ngv_rate = gv_occ * 100 / gv_max.\ngv_rest = gv_occ MOD 7.",""],
-["&& (문자열 연결)","abenstring_operators.htm","str",0,"두 글자를 이어 붙여요.","lv_key = lv_carrid && lv_connid.",""],
-["| | (문자열 템플릿)","abenstring_templates.htm","str",0,"글자 안에 { }로 변수와 식을 넣어 문장을 만들어요. 날짜 형식, 앞의 0 제거 같은 서식도 줄 수 있어요.","DATA(lv_text) = |{ lv_carrid } { lv_connid ALPHA = OUT } { lv_date DATE = USER }|.",""],
+["&& (문자열 연결)","abenstring_operators.htm","str",0,"두 글자를 이어 붙여요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\nDATA gv_key    TYPE string.\n\ngv_key = gv_carrid && gv_connid.",""],
+["| | (문자열 템플릿)","abenstring_templates.htm","str",0,"글자 안에 { }로 변수와 식을 넣어 문장을 만들어요. 날짜 형식, 앞의 0 제거 같은 서식도 줄 수 있어요.","DATA gv_carrid TYPE s_carr_id VALUE 'LH'.\nDATA gv_connid TYPE s_conn_id VALUE '0400'.\nDATA gv_date   TYPE d VALUE '20261224'.\nDATA gv_text   TYPE string.\n\ngv_text = |{ gv_carrid } { gv_connid ALPHA = OUT } { gv_date DATE = USER }|.",""],
 ["VALUE #( )","abenconstructor_expression_value.htm","expr",0,"구조체나 인터널 테이블 값을 한 번에 만들어요. 적지 않은 필드는 초기값이 돼요.","DATA gs_flight TYPE sflight.\nDATA gt_carr TYPE STANDARD TABLE OF scarr.\ngs_flight = VALUE #( carrid = 'LH' connid = '0400' ).\ngt_carr = VALUE #( ( carrid = 'LH' ) ( carrid = 'AA' ) ).",""],
 ["NEW #( )","abenconstructor_expression_new.htm","expr",0,"객체나 데이터를 새로 만들고 참조를 돌려줘요. CREATE OBJECT의 짧은 형태예요.","DATA(lo_flight) = NEW lcl_flight( iv_carrid = 'LH' ).",""],
 ["CONV #( )","abenconstructor_expression_conv.htm","expr",0,"값을 원하는 타입으로 바꿔서 그 자리에 바로 써요.","DATA(lv_text) = CONV string( lv_price ).",""],
@@ -630,8 +630,8 @@ const D = [
 ["condense( )","abencondense_functions.htm","str",0,"공백을 정리한 글자를 돌려줘요. CONDENSE 명령의 함수형이에요.","",""],
 ["replace( )","abenreplace_functions.htm","str",0,"문자열을 바꾼 결과를 돌려줘요. REPLACE 명령의 함수형이에요.","DATA(lv_new) = replace( val = lv_text sub = '-' with = ` ` occ = 0 ).",""],
 ["find( ), count( ) 등 검색 함수","abensearch_functions.htm","str",0,"문자열 위치나 개수를 돌려주는 함수예요.","",""],
-["to_upper( ), to_lower( )","abencase_functions.htm","str",0,"대문자나 소문자로 바꾼 글자를 돌려줘요.","",""],
-["strlen( ) 등 길이 함수","abenlength_functions.htm","str",0,"글자 길이를 돌려줘요. strlen은 뒤쪽 공백을 세지 않아요.","",""],
+["to_upper( ), to_lower( )","abencase_functions.htm","str",0,"대문자나 소문자로 바꾼 글자를 돌려줘요.","DATA gv_text TYPE string VALUE `lufthansa`.\nDATA gv_up   TYPE string.\n\ngv_up = to_upper( gv_text ).",""],
+["strlen( ) 등 길이 함수","abenlength_functions.htm","str",0,"글자 길이를 돌려줘요. strlen은 뒤쪽 공백을 세지 않아요.","DATA gv_text TYPE string VALUE `Lufthansa`.\nDATA gv_len  TYPE i.\n\ngv_len = strlen( gv_text ).",""],
 ["segment( )","abensegment_functions.htm","str",0,"구분 문자로 나눈 조각 중 몇 번째를 돌려줘요.","",""],
 ["shift_left( ), shift_right( )","abenshift_functions.htm","str",0,"글자를 밀거나 앞뒤 문자를 지운 결과를 돌려줘요.","",""],
 ["translate( )","abentranslate_functions.htm","str",0,"문자를 정한 규칙대로 바꾼 결과를 돌려줘요.","",""],
@@ -1420,10 +1420,11 @@ const DETAIL = {
   ]
 },
 "SPLIT": {
+  lvl: "입문", pre: [],
   g: [
     ["어디서 어디로?", [
-      ["값 AT 구분자 INTO a b c", "구분자로 자른 조각을 변수에 차례로 넣어요.", "SPLIT lv_line AT ';' INTO lv_carrid lv_connid."],
-      ["값 AT 구분자 INTO TABLE itab", "조각마다 인터널 테이블 한 줄로 넣어요.", "SPLIT lv_line AT ';' INTO TABLE DATA(lt_parts)."]
+      ["값 AT 구분자 INTO a b c", "구분자로 자른 조각을 변수에 차례로 넣어요.", "SPLIT gv_line AT ';' INTO gv_carrid gv_connid."],
+      ["값 AT 구분자 INTO TABLE itab", "조각마다 인터널 테이블 한 줄로 넣어요.", "SPLIT gv_line AT ';' INTO TABLE DATA(gt_parts)."]
     ]]
   ],
   n: [
@@ -1433,22 +1434,35 @@ const DETAIL = {
   ]
 },
 "REPLACE": {
+  lvl: "입문", pre: [],
   g: [
     ["어떤 줄?(어느 부분?)", [
       ["FIRST OCCURRENCE OF", "처음 찾은 하나만 바꿔요(기본).", ""],
-      ["ALL OCCURRENCES OF", "찾은 것을 모두 바꿔요.", "REPLACE ALL OCCURRENCES OF '-' IN lv_text WITH ` `."],
-      ["PCRE '정규식'", "정규식으로 찾아 바꿔요.", "REPLACE ALL OCCURRENCES OF PCRE '\\s+' IN lv_text WITH ` `."],
+      ["ALL OCCURRENCES OF", "찾은 것을 모두 바꿔요.", "REPLACE ALL OCCURRENCES OF '-' IN gv_text WITH ` `."],
+      ["PCRE '정규식'", "정규식으로 찾아 바꿔요.", "REPLACE ALL OCCURRENCES OF PCRE '\\s+' IN gv_text WITH ` `."],
       ["SECTION OFFSET n LENGTH m OF", "위치와 길이로 정한 부분을 바꿔요.", ""]
     ]],
     ["그 밖의 옵션", [
       ["IGNORING CASE", "대소문자를 구분하지 않고 찾아요.", ""],
       ["REPLACEMENT COUNT 변수", "몇 번 바꿨는지 받아요.", ""],
       ["IN TABLE itab", "인터널 테이블의 모든 줄에서 바꿔요.", ""]
+    ]],
+    ["위치로 바꾸기 (REPLACE SECTION OF)", [
+      ["REPLACE SECTION [OFFSET off] [LENGTH len] OF dobj WITH new", "dobj의 off 위치부터 len 글자를 new로 바꿔요. OFFSET을 빼면 0, LENGTH를 빼면 끝까지예요.", "REPLACE SECTION OFFSET 3 LENGTH 4 OF gv_text WITH `0400`."],
+      ["IN CHARACTER MODE / IN BYTE MODE", "글자 처리 / 바이트 처리예요. 기본은 글자예요. dobj와 new는 그에 맞는 타입이어야 해요.", ""],
+      ["범위를 벗어난 off, len", "CX_SY_RANGE_OUT_OF_BOUNDS 예외가 나요.", ""]
     ]]
   ],
   n: [
     "바꾼 게 없으면 sy-subrc가 4예요.",
-    "공백 하나로 바꿀 때는 작은따옴표 ' '가 아니라 백틱 ` `을 써요. ' '는 빈 값처럼 취급돼요."
+    "공백 하나로 바꿀 때는 작은따옴표 ' '가 아니라 백틱 ` `을 써요. ' '는 빈 값처럼 취급돼요.",
+    "위치와 길이는 보통 FIND의 MATCH OFFSET, MATCH LENGTH로 먼저 구해서 넘겨요.",
+    "c처럼 길이가 고정된 변수는 바꾼 결과가 길어져 오른쪽이 잘리면 sy-subrc가 2예요. 이때 dobj의 뒤 공백도 그대로 다뤄요."
+  ],
+  src: [
+    "abapreplace_in_position.htm",
+    "abapreplace_in_pattern.htm",
+    "abapreplace_options.htm"
   ]
 },
 "FIND": {
@@ -1547,26 +1561,29 @@ const DETAIL = {
   ]
 },
 "| | (문자열 템플릿)": {
+  lvl: "입문", pre: [],
   g: [
     ["넣는 법", [
-      ["{ 변수 }", "중괄호 안에 변수나 식을 넣어요. 안쪽 앞뒤에 공백이 필요해요.", "|Carrier: { lv_carrid }|"],
+      ["{ 변수 }", "중괄호 안에 변수나 식을 넣어요. 안쪽 앞뒤에 공백이 필요해요.", "|Carrier: { gv_carrid }|"],
       ["\\n, \\t", "줄 바꿈, 탭이에요.", "|Line 1\\nLine 2|"],
       ["\\| \\{ \\} \\\\", "| { } \\ 글자 자체를 넣을 때 앞에 \\를 붙여요.", ""]
     ]],
     ["서식 옵션 ({ 변수 옵션 = 값 })", [
-      ["ALPHA = OUT / IN", "앞의 0을 지우거나(OUT) 채워요(IN).", "{ lv_connid ALPHA = OUT }"],
-      ["DATE = USER / ISO", "사용자 설정 날짜 모양 / 2026-11-25 모양으로 찍어요.", "{ lv_date DATE = USER }"],
+      ["ALPHA = OUT / IN", "앞의 0을 지우거나(OUT) 채워요(IN).", "{ gv_connid ALPHA = OUT }"],
+      ["DATE = USER / ISO", "사용자 설정 날짜 모양 / 2026-11-25 모양으로 찍어요.", "{ gv_date DATE = USER }"],
       ["TIME = USER / ISO", "시각 모양을 정해요.", ""],
       ["NUMBER = USER", "사용자 설정의 천 단위·소수점 기호로 찍어요.", ""],
-      ["CURRENCY = 통화", "통화에 맞는 소수 자리로 금액을 찍어요.", "{ lv_price CURRENCY = lv_curr }"],
-      ["DECIMALS = n", "소수 자리 수를 정해요.", ""],
-      ["WIDTH = n / ALIGN = LEFT | RIGHT | CENTER / PAD = 문자", "칸 너비, 정렬, 빈칸 채울 문자를 정해요.", "{ lv_carrid WIDTH = 5 ALIGN = RIGHT }"],
-      ["CASE = UPPER / LOWER", "대문자나 소문자로 바꿔요.", ""]
+      ["CURRENCY = 통화", "통화에 맞는 소수 자리로 금액을 찍어요.", "{ gv_price CURRENCY = gv_curr }"],
+      ["DECIMALS = n", "소수 자리 수를 정해요.", ""]
     ]]
   ],
   n: [
     "결과 타입은 string이에요.",
-    "템플릿 안의 일반 글자는 공백까지 그대로 남아요. 반면 {  } 안의 c 타입 값은 뒤 공백이 지워져요."
+    "템플릿 안의 일반 글자는 공백까지 그대로 남아요. 반면 {  } 안의 c 타입 값은 뒤 공백이 지워져요.",
+    "나머지 옵션과 주의는 [[| | (문자열 템플릿), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abapcompute_string.htm"
   ]
 },
 "PERFORM": {
@@ -3317,30 +3334,66 @@ Object.assign(DETAIL, {
 "REPLACE substring WITH": { g: [["옵션", [["REPLACE 찾을값 WITH 새값 INTO 변수 [LENGTH n].", "처음 찾은 하나만 바꾸는 짧은 모양이에요.", ""]]]], n: ["새 코드에서는 REPLACE [FIRST|ALL] OCCURRENCES OF ... IN ... WITH ... 모양을 써요."] },
 "SET BIT": { g: [["옵션", [["SET BIT n OF 변수 [TO 0|1].", "n번째 비트를 바꿔요.", ""]]]], n: [] },
 "SHIFT": {
-  g: [["옵션", [
-    ["SHIFT 변수 [BY n PLACES] [LEFT|RIGHT] [CIRCULAR]", "n자리 밀어요. CIRCULAR면 밀려난 글자가 반대쪽으로 들어와요.", ""],
-    ["SHIFT 변수 UP TO 문자열", "그 문자열이 맨 앞(뒤)에 올 때까지 밀어요.", ""],
-    ["SHIFT 변수 LEFT DELETING LEADING 문자", "앞의 정한 문자들을 지워요.", "SHIFT lv_num LEFT DELETING LEADING '0'."],
-    ["SHIFT 변수 RIGHT DELETING TRAILING 문자", "뒤의 정한 문자들을 지워요.", ""]
-  ]]],
-  n: ["shift_left( ), shift_right( ) 함수로도 같은 일을 해요."]
+  lvl: "입문", pre: [],
+  g: [
+    ["옵션", [
+      ["SHIFT 변수 [BY n PLACES] [LEFT|RIGHT] [CIRCULAR]", "n자리 밀어요. CIRCULAR면 밀려난 글자가 반대쪽으로 들어와요.", ""],
+      ["SHIFT 변수 UP TO 문자열", "그 문자열이 맨 앞(뒤)에 올 때까지 밀어요.", ""],
+      ["SHIFT 변수 LEFT DELETING LEADING 문자", "앞의 정한 문자들을 지워요.", "SHIFT gv_num LEFT DELETING LEADING '0'."],
+      ["SHIFT 변수 RIGHT DELETING TRAILING 문자", "뒤의 정한 문자들을 지워요.", ""]
+    ]]
+  ],
+  n: [
+    "shift_left( ), shift_right( ) 함수로도 같은 일을 해요."
+  ],
+  src: [
+    "abapshift_places.htm",
+    "abapshift_direction.htm",
+    "abapshift_deleting.htm"
+  ]
 },
 "TRANSLATE": {
-  g: [["옵션", [
-    ["TRANSLATE 변수 TO UPPER CASE | LOWER CASE.", "대문자 / 소문자로 바꿔요.", ""],
-    ["TRANSLATE 변수 USING 'aAbB'.", "두 글자씩 짝지어 바꿔요(a→A, b→B).", ""]
-  ]]],
-  n: ["to_upper( ), translate( ) 함수로도 할 수 있어요."]
+  lvl: "입문", pre: [],
+  g: [
+    ["옵션", [
+      ["TRANSLATE 변수 TO UPPER CASE | LOWER CASE.", "대문자 / 소문자로 바꿔요.", ""],
+      ["TRANSLATE 변수 USING 'aAbB'.", "두 글자씩 짝지어 바꿔요(a→A, b→B).", ""]
+    ]]
+  ],
+  n: [
+    "to_upper( ), translate( ) 함수로도 할 수 있어요."
+  ]
 },
 "WRITE TO": {
-  g: [["옵션", [
-    ["WRITE 값 TO 변수.", "리스트에 찍히는 모양(구분자, 천 단위 기호)으로 글자 변수에 넣어요.", ""],
-    ["... CURRENCY c / UNIT u / DECIMALS n", "통화·단위·소수 자리를 정해요.", ""],
-    ["... DD/MM/YYYY 등 / NO-ZERO / LEFT-JUSTIFIED", "날짜 모양, 0 숨기기, 정렬이에요.", ""]
-  ]]],
-  n: ["사용자 설정(날짜·숫자 형식)에 따라 결과가 달라요. 새 코드는 문자열 템플릿 서식을 많이 써요."]
+  lvl: "입문", pre: [],
+  g: [
+    ["옵션", [
+      ["WRITE 값 TO 변수.", "리스트에 찍히는 모양(구분자, 천 단위 기호)으로 글자 변수에 넣어요.", ""],
+      ["... CURRENCY c / UNIT u / DECIMALS n", "통화·단위·소수 자리를 정해요.", ""],
+      ["... DD/MM/YYYY 등 / NO-ZERO / LEFT-JUSTIFIED", "날짜 모양, 0 숨기기, 정렬이에요.", ""]
+    ]]
+  ],
+  n: [
+    "사용자 설정(날짜·숫자 형식)에 따라 결과가 달라요. 새 코드는 문자열 템플릿 서식을 많이 써요."
+  ],
+  src: [
+    "abenwrite_formats.htm",
+    "abapwrite_to_options.htm",
+    "abenwrite_truncations.htm"
+  ]
 },
-"&& (문자열 연결)": { g: [["옵션", [["a && b", "두 값을 이어 붙여 string을 만들어요.", ""], ["a &&= b", "a 뒤에 b를 붙여 다시 넣어요.", ""]]]], n: ["c 타입 값의 뒤 공백은 지워진 채로 붙어요. 공백을 넣으려면 백틱 ` `을 써요."] },
+"&& (문자열 연결)": {
+  lvl: "입문", pre: [],
+  g: [
+    ["옵션", [
+      ["a && b", "두 값을 이어 붙여 string을 만들어요.", ""],
+      ["a &&= b", "a 뒤에 b를 붙여 다시 넣어요.", ""]
+    ]]
+  ],
+  n: [
+    "c 타입 값의 뒤 공백은 지워진 채로 붙어요. 공백을 넣으려면 백틱 ` `을 써요."
+  ]
+},
 "문자열 함수 모음": {
   g: [["자주 쓰는 함수", [
     ["strlen( s )", "글자 길이(뒤 공백 제외)예요.", ""],
@@ -3360,8 +3413,34 @@ Object.assign(DETAIL, {
 "condense( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["del", "앞뒤에서 지울 문자예요(기본 공백).", ""], ["from / to", "from 문자들을 to 문자로 바꾸며 압축해요.", "condense( val = s from = ` ` to = `` )"]]]], n: [] },
 "replace( )": { g: [["파라미터", [["val / sub / with", "원래 글자 / 찾을 글자 / 새 글자예요.", ""], ["pcre", "sub 대신 정규식으로 찾아요.", ""], ["occ", "몇 번째를 바꿀지예요. 0이면 모두예요.", ""], ["case", "abap_false면 대소문자를 구분하지 않아요.", ""], ["off / len", "sub 없이 위치로 바꿔요.", ""]]]], n: [] },
 "find( ), count( ) 등 검색 함수": { g: [["함수", [["find( val = s sub|pcre = x [occ = n] [case = ...] )", "위치를 돌려줘요. 없으면 -1이에요.", ""], ["count( val = s sub|pcre = x )", "나온 횟수예요.", ""], ["contains( val = s sub|pcre|start|end = x )", "포함 여부(참·거짓)예요.", ""], ["matches( val = s pcre = x )", "전체가 정규식에 맞는지예요.", ""]]]], n: [] },
-"to_upper( ), to_lower( )": { g: [["함수", [["to_upper( s ) / to_lower( s )", "대문자 / 소문자예요.", ""], ["to_mixed( val = s sep = c ) / from_mixed( )", "camelCase와 밑줄 모양을 서로 바꿔요.", ""]]]], n: [] },
-"strlen( ) 등 길이 함수": { g: [["함수", [["strlen( s )", "글자 수예요. c 타입은 뒤 공백을 세지 않아요.", ""], ["numofchar( s )", "글자 수예요(뒤 공백 제외).", ""], ["xstrlen( x )", "바이트 수예요.", ""]]]], n: [] },
+"to_upper( ), to_lower( )": {
+  lvl: "입문", pre: [],
+  g: [
+    ["함수", [
+      ["to_upper( s ) / to_lower( s )", "대문자 / 소문자예요.", ""],
+      ["to_mixed( val = s sep = c ) / from_mixed( )", "camelCase와 밑줄 모양을 서로 바꿔요.", ""]
+    ]]
+  ],
+  n: [
+
+  ]
+},
+"strlen( ) 등 길이 함수": {
+  lvl: "입문", pre: [],
+  g: [
+    ["함수", [
+      ["strlen( s )", "글자 수예요. c 타입은 뒤 공백을 세지 않아요.", ""],
+      ["numofchar( s )", "글자 수예요(뒤 공백 제외).", ""],
+      ["xstrlen( x )", "바이트 수예요.", ""]
+    ]]
+  ],
+  n: [
+
+  ],
+  src: [
+    "abendescriptive_functions_binary.htm"
+  ]
+},
 "segment( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["index", "몇 번째 조각인지예요. 음수면 뒤에서부터예요.", ""], ["sep / space", "구분 문자열 / 구분 문자 집합이에요.", "segment( val = `LH;0400` index = 2 sep = `;` )"]]]], n: ["조각이 없으면 예외(CX_SY_STRG_PAR_VAL)가 나요."] },
 "shift_left( ), shift_right( )": { g: [["파라미터", [["val", "원래 글자예요.", ""], ["places", "밀 자리 수예요.", ""], ["circular", "돌려서 밀 자리 수예요.", ""], ["sub", "앞(뒤)에서 지울 글자예요.", "shift_left( val = lv sub = `0` )"]]]], n: [] },
 "translate( )": { g: [["파라미터", [["val / from / to", "from의 n번째 문자를 to의 n번째 문자로 바꿔요.", "translate( val = s from = `-` to = `/` )"]]]], n: [] },
@@ -4234,8 +4313,8 @@ WRITE gs_flight-price TO gv_price_c CURRENCY gs_flight-currency.
 CONDENSE gv_price_c.
 CONCATENATE gs_flight-carrid gs_flight-connid '요금' gv_price_c
   INTO gv_text SEPARATED BY space.`,
-`DATA(lv_text) = |{ ls_flight-carrid } { ls_flight-connid } 요금 | &&
-                 |{ ls_flight-price CURRENCY = ls_flight-currency }|.`,
+`DATA(gv_text) = |{ gs_flight-carrid } { gs_flight-connid } 요금 | &&
+                 |{ gs_flight-price CURRENCY = gs_flight-currency }|.`,
 ["숫자나 날짜를 글자로 바꾸려면 WRITE TO로 옮긴 뒤 CONDENSE, CONCATENATE를 거쳤어요."],
 ["{ } 안에 변수를 넣고 CURRENCY, DATE, ALPHA 같은 형식 옵션을 바로 붙여요."],
 "7.02부터");
@@ -4251,7 +4330,7 @@ gv_text = condense( val = gv_text from = \` \` to = \`\` ).`,
 
 V("REPLACE",
 `REPLACE ALL OCCURRENCES OF '-' IN gv_text WITH '/'.`,
-`lv_text = replace( val = lv_text sub = '-' with = '/' occ = 0 ).`,
+`gv_text = replace( val = gv_text sub = '-' with = '/' occ = 0 ).`,
 ["REPLACE 문장은 변수 자체를 바꾸고, 바꾼 횟수를 REPLACEMENT COUNT로 받을 수 있어요."],
 ["replace( )는 결과를 돌려줘요. occ = 0이면 전부, 1이면 첫 번째만 바꿔요."],
 "7.02부터");
@@ -4272,17 +4351,17 @@ DATA(gv_pos) = find( val = gv_text sub = 'LH' ).   " 없으면 -1`,
 
 V(["TRANSLATE", "to_upper( ), to_lower( )"],
 `TRANSLATE gv_city TO UPPER CASE.`,
-`lv_city = to_upper( lv_city ).`,
+`gv_city = to_upper( gv_city ).`,
 ["변수 자체를 대문자로 바꿔요."],
-["to_upper( ), to_lower( )는 결과를 돌려줘서 비교식에 바로 쓸 수 있어요. 예: IF to_upper( lv_city ) = 'FRANKFURT'."],
+["to_upper( ), to_lower( )는 결과를 돌려줘서 비교식에 바로 쓸 수 있어요. 예: IF to_upper( gv_city ) = 'FRANKFURT'."],
 "7.02부터");
 
 V(["SHIFT", "shift_left( ), shift_right( )"],
 `SHIFT gv_connid LEFT DELETING LEADING '0'.`,
-`lv_connid = shift_left( val = lv_connid sub = '0' ).
+`gv_connid = shift_left( val = gv_connid sub = '0' ).
 
 " 출력용으로 앞의 0만 빼기
-DATA(lv_out) = |{ lv_connid ALPHA = OUT }|.`,
+DATA(gv_out) = |{ gv_connid ALPHA = OUT }|.`,
 ["변수 자체를 밀어요."],
 ["shift_left( )는 결과를 돌려줘요. 번호의 앞자리 0을 뺄 때는 템플릿의 ALPHA = OUT이 더 흔해요."],
 "7.02부터");
@@ -4293,9 +4372,9 @@ SPLIT gv_route AT '-' INTO gv_from gv_to.
 
 DATA gt_parts TYPE TABLE OF string.
 SPLIT gv_line AT ',' INTO TABLE gt_parts.`,
-`SPLIT lv_route AT '-' INTO DATA(lv_from) DATA(lv_to).
+`SPLIT gv_route AT '-' INTO DATA(gv_from) DATA(gv_to).
 
-SPLIT lv_line AT ',' INTO TABLE DATA(lt_parts).`,
+SPLIT gv_line AT ',' INTO TABLE DATA(gt_parts).`,
 ["받을 변수와 테이블을 먼저 선언해요."],
 ["INTO 뒤에서 바로 DATA( )로 선언할 수 있어요. 인라인으로 만든 변수는 string 타입이에요."],
 "7.40 SP02부터");
@@ -4303,7 +4382,7 @@ SPLIT lv_line AT ',' INTO TABLE DATA(lt_parts).`,
 V("WRITE TO",
 `DATA gv_date_c TYPE c LENGTH 10.
 WRITE gs_flight-fldate TO gv_date_c.`,
-`DATA(lv_date_c) = |{ ls_flight-fldate DATE = USER }|.`,
+`DATA(gv_date_c) = |{ gs_flight-fldate DATE = USER }|.`,
 ["사용자 설정 형식(예: 2026.11.26)으로 바꿔 다른 변수에 넣어요."],
 ["문자열 템플릿의 DATE = USER가 같은 일을 해요. 시간은 TIME = USER, 숫자는 NUMBER = USER예요."],
 "7.02부터");

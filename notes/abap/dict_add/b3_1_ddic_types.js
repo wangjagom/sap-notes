@@ -1,26 +1,21 @@
 // ===== 원본 전체 묶음 3: 클래스·DDIC (1) ABAP Dictionary 개요와 데이터 타입 =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["ABAP Dictionary (DDIC)","abenabap_dictionary.htm","ddic",0,"타입 정의(메타데이터)를 모아 두는 저장소예요. Data Element, Structure, Table Type 같은 전역 타입과 Database Table, View, Lock Object, Search Help를 여기서 만들고, 모든 ABAP 프로그램과 CDS가 이름으로 가져다 써요. SE11에서 만들고 활성화(Ctrl+F3)해야 쓸 수 있어요.","\" DDIC 타입을 프로그램에서 쓰기\nDATA lv_carrid TYPE s_carr_id.          \" Data Element\nDATA ls_spfli  TYPE spfli.              \" Database Table = 구조체 타입\nDATA lt_spfli  TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.\n\nSELECT carrid, connid\n  FROM spfli\n  WHERE carrid = @lv_carrid\n  INTO TABLE @DATA(lt_conn).",""],
-["DDIC: Data Element","abenddic_data_elements.htm","ddic",0,"기본 타입(또는 참조 타입) 하나에 '뜻'을 붙인 DDIC 타입이에요. 기술 속성(타입·길이·소수 자리)은 직접 주거나 Domain에서 물려받고, 필드 레이블·문서(F1 도움말)·Search Help 같은 의미 속성을 가져요. 테이블 필드와 구조체 필드의 타입으로 써요.","\" SE11 → Data type → S_CONN_ID (Domain S_CONN_ID: NUMC 4)\nDATA lv_connid TYPE s_conn_id.\n\nPARAMETERS p_conn TYPE s_conn_id.   \" 화면 레이블·F1이 Data Element에서 와요",""],
-["DDIC: Domain","abenddic_domains.htm","ddic",0,"기본 타입의 기술 속성(Built-in 타입, 길이, 소수 자리)과 값 범위(Fixed Value, 구간), 출력 속성을 정의하는 객체예요. Data Element만 Domain을 쓸 수 있고, 프로그램에서 TYPE 뒤에 Domain 이름을 직접 쓸 수는 없어요. 하나의 Domain을 여러 Data Element가 같이 써요.","\" Domain S_CLASS: CHAR 1, Fixed Value C / F / Y\n\" Data Element S_CLASS → Domain S_CLASS\nDATA lv_class TYPE s_class.   \" Domain이 아니라 Data Element를 써요\n\nlv_class = 'X'.   \" 프로그램 안에서는 값 범위를 검사하지 않아요",""],
-["DDIC: Structure","abenddic_structures.htm","ddic",0,"여러 성분(필드)을 묶은 전역 구조체 타입이에요. 성분은 Data Element, Built-in 타입, 다른 Structure(하위 구조체), Table Type, 참조 타입이 될 수 있어요. 프로그램에서 TYPE으로 구조체 변수를 만들 때 써요.","\" SE11 → Data type → Structure ZS_FLIGHT_INFO\n\"   CARRID  S_CARR_ID\n\"   CONNID  S_CONN_ID\n\"   FLDATE  S_DATE\nDATA ls_info TYPE zs_flight_info.\n\nSELECT SINGLE carrid, connid, fldate\n  FROM sflight\n  INTO CORRESPONDING FIELDS OF @ls_info.",""],
+["ABAP Dictionary (DDIC)","abenabap_dictionary.htm","ddic",0,"타입 정의(메타데이터)를 모아 두는 저장소예요. Data Element, Structure, Table Type 같은 전역 타입과 Database Table, View, Lock Object, Search Help를 여기서 만들고, 모든 ABAP 프로그램과 CDS가 이름으로 가져다 써요. SE11에서 만들고 활성화(Ctrl+F3)해야 쓸 수 있어요.","\" DDIC 타입을 프로그램에서 쓰기\nDATA gv_carrid TYPE s_carr_id.          \" Data Element\nDATA gs_spfli  TYPE spfli.              \" Database Table = 구조체 타입\nDATA gt_spfli  TYPE STANDARD TABLE OF spfli WITH EMPTY KEY.\n\nSELECT carrid, connid\n  FROM spfli\n  WHERE carrid = @gv_carrid\n  INTO CORRESPONDING FIELDS OF TABLE @gt_spfli.",""],
+["DDIC: Data Element","abenddic_data_elements.htm","ddic",0,"기본 타입(또는 참조 타입) 하나에 '뜻'을 붙인 DDIC 타입이에요. 기술 속성(타입·길이·소수 자리)은 직접 주거나 Domain에서 물려받고, 필드 레이블·문서(F1 도움말)·Search Help 같은 의미 속성을 가져요. 테이블 필드와 구조체 필드의 타입으로 써요.","\" SE11 → Data type → S_CONN_ID (Domain S_CONN_ID: NUMC 4)\nDATA gv_connid TYPE s_conn_id.\n\nPARAMETERS pa_conn TYPE s_conn_id.   \" 화면 레이블·F1이 Data Element에서 와요",""],
+["DDIC: Domain","abenddic_domains.htm","ddic",0,"기본 타입의 기술 속성(Built-in 타입, 길이, 소수 자리)과 값 범위(Fixed Value, 구간), 출력 속성을 정의하는 객체예요. Data Element만 Domain을 쓸 수 있고, 프로그램에서 TYPE 뒤에 Domain 이름을 직접 쓸 수는 없어요. 하나의 Domain을 여러 Data Element가 같이 써요.","\" Domain S_CLASS: CHAR 1, Fixed Value C / F / Y\n\" Data Element S_CLASS → Domain S_CLASS\nDATA gv_class TYPE s_class.   \" Domain이 아니라 Data Element를 써요\n\ngv_class = 'X'.   \" 프로그램 안에서는 값 범위를 검사하지 않아요",""],
+["DDIC: Structure","abenddic_structures.htm","ddic",0,"여러 성분(필드)을 묶은 전역 구조체 타입이에요. 성분은 Data Element, Built-in 타입, 다른 Structure(하위 구조체), Table Type, 참조 타입이 될 수 있어요. 프로그램에서 TYPE으로 구조체 변수를 만들 때 써요.","\" SE11 → Data type → Structure ZS_FLIGHT_INFO\n\"   CARRID  S_CARR_ID\n\"   CONNID  S_CONN_ID\n\"   FLDATE  S_DATE\nDATA gs_info TYPE zs_flight_info.\n\nSELECT SINGLE carrid, connid, fldate\n  FROM sflight\n  INTO CORRESPONDING FIELDS OF @gs_info.",""],
 ["DDIC: Enhancement Category","abenddic_structures_enh_cat.htm","ddic",0,"SAP가 준 Structure나 Database Table을 나중에 Customizing Include·Append Structure로 늘릴 수 있는지, 늘린다면 어떤 타입만 되는지 정한 분류예요. 문법 검사가 이 분류를 보고 '나중에 확장되면 문제가 될 수 있는 코드'에 경고를 줘요.","\" SE11 메뉴: Extras → Enhancement Category\n\" DDIC DDL에서는\n@AbapCatalog.enhancement.category : #EXTENSIBLE_CHARACTER_NUMERIC\ndefine structure zs_demo {\n  carrid : s_carr_id;\n}",""],
 ["DDIC: Include Structure","abenddic_include_structure.htm","ddic",0,"다른 Structure의 성분을 하위 구조체 없이 그대로 펼쳐 넣는 방법이에요. 포함된 성분은 직접 적은 성분처럼 다뤄지고, 원래 Structure를 바꾸면 포함한 쪽도 같이 바뀌어요. 이름 충돌을 막으려고 3글자 접미사(suffix)와 그룹 이름을 줄 수 있어요.","\" SE11 성분 칸에 .INCLUDE  ZS_ADDRESS  (그룹 ADDR, 접미사 _HO)\nDATA ls_cust TYPE zs_customer.\n\nls_cust-city_ho = 'Seoul'.      \" 접미사가 붙은 진짜 이름\nDATA(ls_addr) = ls_cust-addr.   \" 그룹 이름으로 묶어서 접근",""],
 ["DDIC DDL: DEFINE STRUCTURE","abenddicddl_define_structure.htm","ddic",0,"ADT(Eclipse)에서 DDIC Structure를 소스 코드로 정의하는 Dictionary DDL 문장이에요. 앞에 필수 애너테이션(짧은 설명, Enhancement Category)을 쓰고, { } 안에 성분과 INCLUDE를 세미콜론으로 나눠 적어요. SE11 화면에서 정하는 속성을 모두 쓸 수 있어요.","@EndUserText.label : 'Flight info'\n@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE\ndefine structure zs_flight_info {\n  carrid    : s_carr_id;\n  connid    : s_conn_id;\n  @Semantics.amount.currencyCode : 'zs_flight_info.currency'\n  price     : s_price;\n  currency  : s_currcode;\n  note      : abap.char(40);\n  addr      : include zs_address with suffix _ho;\n}",""],
-["DDIC: Table Type","abenddic_table_types.htm","ddic",0,"인터널 테이블의 타입을 전역으로 정의한 DDIC 객체예요. 줄 타입, 테이블 종류(Standard/Sorted/Hashed 등), 테이블 키를 정해요. TYPES ... TABLE OF로 정할 수 있는 것과 똑같아요. 메서드·함수 모듈 파라미터 타입으로 많이 써요.","\" SE11 → Data type → Table Type ZTT_SPFLI\n\"   줄 타입 SPFLI, Sorted, 키 CARRID CONNID (Unique)\nDATA lt_spfli TYPE ztt_spfli.\n\nSELECT * FROM spfli INTO TABLE @lt_spfli.",""],
+["DDIC: Table Type","abenddic_table_types.htm","ddic",0,"인터널 테이블의 타입을 전역으로 정의한 DDIC 객체예요. 줄 타입, 테이블 종류(Standard/Sorted/Hashed 등), 테이블 키를 정해요. TYPES ... TABLE OF로 정할 수 있는 것과 똑같아요. 메서드·함수 모듈 파라미터 타입으로 많이 써요.","\" SE11 → Data type → Table Type ZTT_SPFLI\n\"   줄 타입 SPFLI, Sorted, 키 CARRID CONNID (Unique)\nDATA gt_spfli TYPE ztt_spfli.\n\nSELECT * FROM spfli INTO TABLE @gt_spfli.",""],
 ["DDIC: Type Pool","abenddic_type_groups.htm","ddic",1,"TYPE-POOL로 시작하는 DDIC 관리 프로그램이에요. 전역 타입·상수·매크로를 담아요. 이름은 5글자까지예요. 지금은 새로 만들지 않아요.","\" 기존 Type Pool 사용 (예: ABAP)\nDATA lv_flag TYPE abap_bool.\nlv_flag = abap_true.","새로 만들 때는 전역 클래스나 인터페이스의 PUBLIC SECTION에 TYPES와 CONSTANTS를 정의해요. 기존 Type Pool은 계속 쓸 수 있어요."]
 );
 
 Object.assign(DETAIL, {
 "ABAP Dictionary (DDIC)": {
-  src: ["abenddic_data_types.htm", "abenddic_types_names.htm"],
-  p: [
-    "DDIC에서 만들 수 있는 것은 크게 ① 데이터 타입([[DDIC: Data Element]], [[DDIC: Structure]], [[DDIC: Table Type]]), ② [[DDIC: Database Table]], ③ [[DDIC: View 종류]], ④ 확장(Append, Customizing Include), ⑤ Replacement Object와 Tuning Object예요. Lock Object와 Search Help도 DDIC가 관리해요.",
-    "DDIC 타입은 AS ABAP 안에서만 쓰는 타입이에요. 데이터베이스에 타입으로 만들어지지 않아요. 반대로 Database Table과 Database View는 활성화하면 데이터베이스에 실제 테이블·뷰가 만들어져요.",
-    "모든 DDIC 객체는 활성화해야 쓸 수 있어요. 바꾼 객체를 활성화하기 전까지 다른 프로그램은 이전 활성 버전을 계속 써요. 쓰는 곳이 남아 있으면 지울 수 없어요([[DDIC: 활성화]]).",
-    "화면(Dynpro, Web Dynpro)과 연결이 깊어요. 화면 필드 타입을 DDIC 타입으로 주면 Data Element 문서가 F1 도움말이 되고, Domain Fixed Value·Check Table·Search Help가 F4 도움말이 돼요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["DDIC에서 만들 수 있는 것은 크게 ① 데이터 타입([[DDIC: Data Element]], [[DDIC: Structure]], [[DDIC: Table Type]]), ② [[DDIC: Database Table]], ③ [[DDIC: View 종류]], ④ 확장(Append, Customizing Include), ⑤ Replacement Object와 Tuning Object예요. Lock Object와 Search Help도 DDIC가 관리해요.", "DDIC 타입은 AS ABAP 안에서만 쓰는 타입이에요. 데이터베이스에 타입으로 만들어지지 않아요. 반대로 Database Table과 Database View는 활성화하면 데이터베이스에 실제 테이블·뷰가 만들어져요.", "모든 DDIC 객체는 활성화해야 쓸 수 있어요. 바꾼 객체를 활성화하기 전까지 다른 프로그램은 이전 활성 버전을 계속 써요. 쓰는 곳이 남아 있으면 지울 수 없어요([[DDIC: 활성화]]).", "화면(Dynpro, Web Dynpro)과 연결이 깊어요. 화면 필드 타입을 DDIC 타입으로 주면 Data Element 문서가 F1 도움말이 되고, Domain Fixed Value·Check Table·Search Help가 F4 도움말이 돼요."],
   g: [
     ["DDIC 데이터 타입 종류", [
       ["Data Element", "기본 타입 또는 참조 타입 + 의미(레이블, 문서)", "TYPE s_carr_id"],
@@ -42,15 +37,15 @@ Object.assign(DETAIL, {
     "프로그램 안에 같은 이름의 지역 타입이 있으면 DDIC 타입이 가려져요.",
     "DDIC 타입은 기술 속성만 보고 고르지 말고 뜻(의미 속성)이 맞는 것을 골라요. 예를 들어 시스템 필드용 SYST_... Data Element를 다른 용도로 쓰지 않아요.",
     "DDIC가 관리하는 테이블·뷰를 데이터베이스에서 직접(Native SQL 등) 건드리지 않아요."
+  ],
+  src: [
+    "abenddic_data_types.htm",
+    "abenddic_types_names.htm"
   ]
 },
 "DDIC: Data Element": {
-  src: ["abenddic_data_elements_tech.htm", "abenddic_data_elements_sema.htm"],
-  p: [
-    "기술 속성은 두 가지 방법으로 정해요. ① Elementary Type → Domain을 지정해서 물려받기, ② Built-in 타입과 길이를 직접 입력하기. Domain을 거치는 방법을 '2단계 Domain 개념'이라고 해요([[DDIC: Domain]]).",
-    "참조 타입 Data Element도 만들 수 있어요. 데이터 참조는 DATA나 DDIC 타입·Built-in 타입을, 객체 참조는 OBJECT나 전역 클래스·인터페이스를 정적 타입으로 가져요. 참조 타입 Data Element는 테이블 필드나 CDS 요소 타입으로는 못 써요.",
-    "프로그램에서 Data Element로 선언한 변수는 의미 속성을 무시하고 기술 속성(매핑된 ABAP 타입)만 써요. 의미 속성은 주로 화면 필드에서 효과가 있어요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["기술 속성은 두 가지 방법으로 정해요. ① Elementary Type → Domain을 지정해서 물려받기, ② Built-in 타입과 길이를 직접 입력하기. Domain을 거치는 방법을 '2단계 Domain 개념'이라고 해요([[DDIC: Domain]]).", "참조 타입 Data Element도 만들 수 있어요. 데이터 참조는 DATA나 DDIC 타입·Built-in 타입을, 객체 참조는 OBJECT나 전역 클래스·인터페이스를 정적 타입으로 가져요. 참조 타입 Data Element는 테이블 필드나 CDS 요소 타입으로는 못 써요.", "프로그램에서 Data Element로 선언한 변수는 의미 속성을 무시하고 기술 속성(매핑된 ABAP 타입)만 써요. 의미 속성은 주로 화면 필드에서 효과가 있어요."],
   g: [
     ["의미 속성 (SE11 탭)", [
       ["Short Text", "짧은 설명. F1 도움말 제목이 돼요", ""],
@@ -58,12 +53,7 @@ Object.assign(DETAIL, {
       ["Documentation", "F1 도움말 본문. 없으면 짧은 설명만 보여요", ""],
       ["Supplementary Documentation", "4자리 번호로 구분하는 추가 문서. 프로그램·화면별 F1에 써요(THLPF에 저장)", ""],
       ["Documentation Status", "문서 있음 / 화면에 안 씀 / 짧은 설명으로 충분 / 문서 보류", ""],
-      ["Search Help", "기본 타입일 때만. 화면 필드 F4 도움말에 써요", ""],
-      ["SPA/GPA Parameter", "기본 타입일 때만. 화면 필드를 파라미터 값으로 채워요", "CAR"],
-      ["Input History", "SAP GUI 입력 기록 켜기/끄기. 민감한 필드는 꺼요", ""],
-      ["Bidirectional (BIDI)", "히브리어·아랍어 같은 양방향 글자 처리. 쓰기 방향, BIDI 필터", ""],
-      ["Default Component Name", "이 Data Element로 만든 필드 이름 제안", "CARRID"],
-      ["Change Document", "Change Document Object가 있을 때 이 필드 변경을 기록할지. 참조 타입은 안 돼요", ""]
+      ["Search Help", "기본 타입일 때만. 화면 필드 F4 도움말에 써요", ""]
     ], ["속성", "하는 일", "예"]],
     ["기술 속성", [
       ["Domain", "Domain의 타입·길이·소수 자리를 물려받아요", "Domain S_CONN_ID"],
@@ -74,17 +64,17 @@ Object.assign(DETAIL, {
   n: [
     "Data Element를 바꾸면 쓰는 곳이 모두 영향을 받아요. 테이블 필드 타입이 바뀌면 Foreign Key가 맞지 않게 되거나 테이블 조정이 필요할 수 있어요. 바꾸기 전에 Where-Used List(Ctrl+Shift+F3)를 확인해요.",
     "화면용, 프로그램용, 테이블용 Data Element를 뜻에 맞게 따로 두는 것이 좋아요. 화면에 안 쓰는 Data Element는 짧은 설명 정도면 충분해요.",
-    "CDS에서는 Data Element 대신 CDS Simple Type으로 기본 타입을 정의할 수 있어요."
+    "CDS에서는 Data Element 대신 CDS Simple Type으로 기본 타입을 정의할 수 있어요.",
+    "나머지 옵션과 주의는 [[DDIC: Data Element, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_data_elements_tech.htm",
+    "abenddic_data_elements_sema.htm"
   ]
 },
 "DDIC: Domain": {
-  src: ["abenddic_domains_tech.htm", "abenddic_domains_sema.htm"],
-  p: [
-    "Domain의 기술 속성은 Built-in 타입, 길이, (필요하면) 소수 자리뿐이에요. 이 값을 Data Element가 물려받고, Data Element를 쓰는 테이블 필드가 다시 물려받아요(그림 참고).",
-    "값 범위(Value Range)는 CHAR, NUMC, DEC, INT1, INT2, INT4, INT8 Domain에만 정할 수 있어요. Fixed Value와 구간(Interval)을 섞어 쓸 수 있고, 값마다 짧은 설명을 붙여 F4 도움말에 보여요. CHAR, NUMC Domain은 화면 입력 검사에도 써요.",
-    "값 범위는 화면 입력에서만 효과가 있어요. 프로그램 변수나 테이블 필드에 범위 밖 값을 넣어도 막지 않아요.",
-    "Value Table은 이 Domain을 쓰는 테이블 필드에 Foreign Key를 만들 때 Check Table 기본값으로 제안돼요. Value Table만 정해서는 검사가 일어나지 않아요([[DDIC: Foreign Key·Check Table]])."
-  ],
+  lvl: "입문", pre: [],
+  p: ["Domain의 기술 속성은 Built-in 타입, 길이, (필요하면) 소수 자리뿐이에요. 이 값을 Data Element가 물려받고, Data Element를 쓰는 테이블 필드가 다시 물려받아요(그림 참고).", "값 범위(Value Range)는 CHAR, NUMC, DEC, INT1, INT2, INT4, INT8 Domain에만 정할 수 있어요. Fixed Value와 구간(Interval)을 섞어 쓸 수 있고, 값마다 짧은 설명을 붙여 F4 도움말에 보여요. CHAR, NUMC Domain은 화면 입력 검사에도 써요.", "값 범위는 화면 입력에서만 효과가 있어요. 프로그램 변수나 테이블 필드에 범위 밖 값을 넣어도 막지 않아요.", "Value Table은 이 Domain을 쓰는 테이블 필드에 Foreign Key를 만들 때 Check Table 기본값으로 제안돼요. Value Table만 정해서는 검사가 일어나지 않아요([[DDIC: Foreign Key·Check Table]])."],
   g: [
     ["의미 속성 (Definition / Value Range 탭)", [
       ["Short Text", "만들 때 꼭 입력", ""],
@@ -92,26 +82,23 @@ Object.assign(DETAIL, {
       ["Output Style", "DECFLOAT Domain은 꼭 정해요", ""],
       ["Conversion Exit", "화면 입력 때 ..._INPUT, 출력·WRITE 때 ..._OUTPUT 함수 모듈을 불러요", "ALPHA"],
       ["Sign", "숫자 필드에 음수를 보이려면 켜요. Domain에서만 정해요", ""],
-      ["Lowercase", "글자 필드를 대문자로 바꾸지 않게 해요. Domain에서만 정해요", ""],
-      ["Time Format", "TIMS의 24시간/12시간 표시", ""],
-      ["Fixed Values / Intervals", "값 범위. CHAR는 10글자까지, 숫자 타입은 0 이상 정수", "C, F, Y"],
-      ["Value Table", "Check Table 기본 제안값. 검사는 안 해요", "SCARR"]
+      ["Lowercase", "글자 필드를 대문자로 바꾸지 않게 해요. Domain에서만 정해요", ""]
     ], ["속성", "하는 일", "예"]]
   ],
   n: [
     "같은 패키지나 애플리케이션 안에 똑같은 Domain을 여러 개 만들지 않아요. 기술 속성만 있는 Domain은 CHAR255처럼 공통 Domain을 써요.",
     "Domain을 바꾸면 쓰는 Data Element와 테이블이 모두 영향을 받아요. Foreign Key가 맞지 않게 될 수 있어요.",
     "SAP가 준 Domain에 값을 더하려면 Fixed Value Append를 써요([[DDIC: 확장 (Append·Customizing Include)]]).",
-    "7.58부터 CDS Enumerated Type이 Fixed Value Domain과 비슷한 기능을 해요. CDS 데이터 모델에서는 그쪽을 권해요."
+    "나머지 옵션과 주의는 [[DDIC: Domain, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_domains_tech.htm",
+    "abenddic_domains_sema.htm"
   ]
 },
 "DDIC: Structure": {
-  src: ["abenddic_structures_names.htm", "abenddic_structures_tech.htm", "abenddic_structures_sema.htm"],
-  p: [
-    "성분에 다른 구조체가 있으면 중첩(nested) 구조체, string·참조·테이블 성분이 있으면 깊은(deep) 구조체, 기본 타입(string 제외)만 있으면 평평한(flat) 구조체예요. Database Table과 View의 타입은 항상 평평한 구조체예요.",
-    "하위 구조체는 Static Box로 정할 수 있어요. 그러면 프로그램 변수에서 Initial Value Sharing(초기값 공유)으로 메모리를 아껴요.",
-    "SE11 화면으로 만들거나 ADT에서 [[DDIC DDL: DEFINE STRUCTURE]]로 만들어요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["성분에 다른 구조체가 있으면 중첩(nested) 구조체, string·참조·테이블 성분이 있으면 깊은(deep) 구조체, 기본 타입(string 제외)만 있으면 평평한(flat) 구조체예요. Database Table과 View의 타입은 항상 평평한 구조체예요.", "하위 구조체는 Static Box로 정할 수 있어요. 그러면 프로그램 변수에서 Initial Value Sharing(초기값 공유)으로 메모리를 아껴요.", "SE11 화면으로 만들거나 ADT에서 [[DDIC DDL: DEFINE STRUCTURE]]로 만들어요."],
   g: [
     ["기술 속성", [
       ["Component Name", "30글자, 영문자·숫자·밑줄, 영문자나 네임스페이스로 시작. table_line은 못 써요", "CARRID"],
@@ -140,6 +127,11 @@ Object.assign(DETAIL, {
     "성분 이름 규칙은 Database Table 필드에서만 엄격히 검사해요. 구조체에는 콜론 같은 특수 글자도 들어갈 수 있지만, 그러면 ABAP에서 접근할 수 없으니 규칙대로 지어요.",
     "화면 필드가 DDIC 구조체 성분을 가리키면 프로그램에서 TABLES로 선언해야 데이터가 오가요. 평평한 구조체만 돼요.",
     "CDS 엔티티는 ABAP 프로그램에서는 구조체 타입으로 쓸 수 있지만, DDIC 안에서 하위 구조체나 줄 타입으로는 못 써요. Mesh 타입은 DDIC에서 만들 수 없어요."
+  ],
+  src: [
+    "abenddic_structures_names.htm",
+    "abenddic_structures_tech.htm",
+    "abenddic_structures_sema.htm"
   ]
 },
 "DDIC: Enhancement Category": {
@@ -232,12 +224,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Table Type": {
-  src: ["abenddic_table_types_tech.htm", "abenddic_table_types_sema.htm", "abenddic_table_types_ranges.htm"],
-  p: [
-    "Table Type의 속성은 TYPES ... TABLE OF로 정할 수 있는 것과 완전히 같아요([[TYPES, 테이블 타입]]). Type Pool 안의 테이블 타입 정의를 대신하고, 상황이 맞으면 전역 클래스·인터페이스 안의 TYPES로 대신할 수도 있어요.",
-    "속성 중 하나라도 정하지 않으면(일반형, generic) 변수 선언에는 못 쓰고 파라미터나 필드 심볼 타입으로만 써요.",
-    "Ranges Table Type은 SIGN(DDSIGN), OPTION(DDOPTION), LOW, HIGH 성분을 가진 Standard 테이블이에요. IN 조건에 써요. TYPES ... RANGE OF와 같아요([[TYPES, RANGE OF]]). DDIC에서는 줄 구조체가 별도 DDIC Structure여야 하고, LOW·HIGH는 기본 타입이어야 해요."
-  ],
+  lvl: "입문", pre: ["TYPES, 테이블 타입"],
+  p: ["Table Type의 속성은 TYPES ... TABLE OF로 정할 수 있는 것과 완전히 같아요([[TYPES, 테이블 타입]]). Type Pool 안의 테이블 타입 정의를 대신하고, 상황이 맞으면 전역 클래스·인터페이스 안의 TYPES로 대신할 수도 있어요.", "속성 중 하나라도 정하지 않으면(일반형, generic) 변수 선언에는 못 쓰고 파라미터나 필드 심볼 타입으로만 써요.", "Ranges Table Type은 SIGN(DDSIGN), OPTION(DDOPTION), LOW, HIGH 성분을 가진 Standard 테이블이에요. IN 조건에 써요. TYPES ... RANGE OF와 같아요([[TYPES, RANGE OF]]). DDIC에서는 줄 구조체가 별도 DDIC Structure여야 하고, LOW·HIGH는 기본 타입이어야 해요."],
   g: [
     ["기술 속성", [
       ["Line Type", "아무 DDIC 타입(Database Table, View 포함) 또는 기본·참조 타입 직접", "SPFLI"],
@@ -255,6 +243,11 @@ Object.assign(DETAIL, {
   n: [
     "DDIC Table Type과 DDIC Database Table은 전혀 다른 것이에요. Table Type은 메모리 안 인터널 테이블의 타입이에요.",
     "줄 타입으로 CDS 엔티티는 쓸 수 없어요."
+  ],
+  src: [
+    "abenddic_table_types_tech.htm",
+    "abenddic_table_types_sema.htm",
+    "abenddic_table_types_ranges.htm"
   ]
 },
 "DDIC: Type Pool": {

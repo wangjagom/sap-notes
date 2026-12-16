@@ -320,7 +320,7 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: 도구 (SE11, ADT)": {
-  src: [],
+  lvl: "입문", pre: [],
   g: [
     ["도구별로 만들 수 있는 것", [
       ["SE11 (폼 화면)", "데이터 타입, Database Table, Table View, 확장, Replacement Object, Lock Object, Search Help", ""],
@@ -334,6 +334,9 @@ Object.assign(DETAIL, {
     "다른 Workbench 도구에서 DDIC 이름을 더블클릭하면(Forward Navigation) 그 객체의 SE11 화면으로 가요.",
     "속성 이름은 SE11 화면의 이름을 따라요. 이 사전도 SE11 용어를 써요.",
     "Table View는 ADT DDL로 관리할 수 없어서 SE11을 써요."
+  ],
+  src: [
+
   ]
 }
 });

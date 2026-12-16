@@ -1,12 +1,12 @@
 // ===== 원본 전체 묶음 3: 클래스·DDIC (2) Database Table =====
 // 원문(ABAP Keyword Documentation 7.58)을 읽고 한국어로 풀어 쓴 해설이에요. 원문 번역이 아니에요.
 D.push(
-["DDIC: Database Table","abenddic_database_tables.htm","ddic",0,"데이터베이스의 실제 테이블을 DDIC에서 정의한 객체예요. 평평한 구조체(필드 목록) + 기술 설정 + 의미 속성(PK, Foreign Key, Delivery Class ...)으로 이뤄져요. 활성화(Ctrl+F3)하면 데이터베이스에 CREATE TABLE이 실행돼요. ABAP SQL은 DDIC에 정의된 테이블만 읽을 수 있어요.","\" SE11 → Database table → ZFLIGHT_LOG\n\"   MANDT   MANDT      (PK)\n\"   CARRID  S_CARR_ID  (PK)\n\"   CONNID  S_CONN_ID  (PK)\n\"   LOGTXT  CHAR 80\nDATA ls_log TYPE zflight_log.          \" 구조체 타입으로도 써요\n\nSELECT * FROM zflight_log\n  WHERE carrid = 'LH'\n  INTO TABLE @DATA(lt_log).",""],
+["DDIC: Database Table","abenddic_database_tables.htm","ddic",0,"데이터베이스의 실제 테이블을 DDIC에서 정의한 객체예요. 평평한 구조체(필드 목록) + 기술 설정 + 의미 속성(PK, Foreign Key, Delivery Class ...)으로 이뤄져요. 활성화(Ctrl+F3)하면 데이터베이스에 CREATE TABLE이 실행돼요. ABAP SQL은 DDIC에 정의된 테이블만 읽을 수 있어요.","\" SE11 → Database table → ZFLIGHT_LOG\n\"   MANDT   MANDT      (PK)\n\"   CARRID  S_CARR_ID  (PK)\n\"   CONNID  S_CONN_ID  (PK)\n\"   LOGTXT  CHAR 80\nDATA gs_log TYPE zflight_log.          \" 구조체 타입으로도 써요\nDATA gt_log TYPE STANDARD TABLE OF zflight_log WITH EMPTY KEY.\n\nSELECT * FROM zflight_log\n  WHERE carrid = 'LH'\n  INTO TABLE @gt_log.",""],
 ["DDIC: 기술 설정 (Technical Settings)","abenddic_database_tables_techspec.htm","ddic",0,"Database Table의 물리적 속성이에요. Data Class, Size Category, 버퍼링, Logging, Storage Type, Load Unit을 정해요. SE11 툴바의 기술 설정(Technical Settings) 버튼으로 들어가고, 테이블과 따로 활성화·이송되는 독립 객체예요.","\" SE11 → 테이블 → Technical Settings\n\"   Data Class     APPL0 (마스터 데이터)\n\"   Size Category  0\n\"   Buffering      not allowed\n\"   Log Changes    off\n\"   Storage Type   Column Store",""],
 ["DDIC: 테이블 버퍼링","abenddic_database_tables_buffer.htm","ddic",0,"자주 읽고 거의 안 바뀌는 테이블을 AS 인스턴스의 공유 메모리(Table Buffer)에 올려 두고 ABAP SQL 읽기를 거기서 처리하게 하는 설정이에요. 기술 설정에서 허용 여부와 버퍼링 종류(Single Record, Generic, Full)를 정해요.","\" 기술 설정: Buffering switched on, Fully buffered\nSELECT SINGLE carrname\n  FROM scarr\n  WHERE carrid = 'LH'\n  INTO @DATA(lv_name).          \" 버퍼에서 읽어요\n\nSELECT carrname FROM scarr\n  BYPASSING BUFFER\n  INTO TABLE @DATA(lt_name).    \" 버퍼를 건너뛰고 DB에서",""],
-["DDIC: Key Field·Client 의존","abenddic_database_tables_key.htm","ddic",0,"테이블 필드 중 Key 표시(PK)를 한 필드들이 테이블의 Primary Key가 돼요. Key Field는 테이블 맨 앞에 붙어 있어야 하고 16개까지예요. 첫 Key Field가 CLNT 타입(MANDT)이면 클라이언트 의존 테이블이 돼요.","\" PK = MANDT + CARRID + CONNID (클라이언트 의존)\nSELECT SINGLE *\n  FROM spfli\n  WHERE carrid = 'LH'\n    AND connid = '0400'\n  INTO @DATA(ls_spfli).   \" MANDT는 자동으로 현재 클라이언트",""],
+["DDIC: Key Field·Client 의존","abenddic_database_tables_key.htm","ddic",0,"테이블 필드 중 Key 표시(PK)를 한 필드들이 테이블의 Primary Key가 돼요. Key Field는 테이블 맨 앞에 붙어 있어야 하고 16개까지예요. 첫 Key Field가 CLNT 타입(MANDT)이면 클라이언트 의존 테이블이 돼요.","\" PK = MANDT + CARRID + CONNID (클라이언트 의존)\nDATA gs_spfli TYPE spfli.\n\nSELECT SINGLE *\n  FROM spfli\n  WHERE carrid = 'LH'\n    AND connid = '0400'\n  INTO @gs_spfli.   \" MANDT는 자동으로 현재 클라이언트",""],
 ["DDIC: 초기값 플래그 (NOT NULL)","abenddic_database_tables_init.htm","ddic",0,"테이블 필드의 Initial Values 칸이에요. 켜면 데이터베이스에서 NOT NULL이 되고, 기존 테이블에 새 필드를 넣을 때 모든 줄에 타입 초기값을 채워요. 끄고 새 필드를 넣으면 기존 줄에 NULL이 들어갈 수 있어요.","\" NULL 값은 ABAP 변수에 대응하는 값이 없어요. WHERE로 찾아요\nSELECT carrid, connid\n  FROM zflight_log\n  WHERE logtxt IS NULL\n  INTO TABLE @DATA(lt_null).",""],
-["DDIC: Foreign Key·Check Table","abenddic_database_tables_forkeyrel.htm","ddic",0,"테이블 필드에 Check Table을 연결해 '이 필드 값은 Check Table의 PK에 있어야 한다'는 관계를 정해요. 필드가 있는 쪽이 Foreign Key Table, 값 목록 쪽이 Check Table이에요. 화면 입력 검사·F4 도움말·View·Lock Object에서 쓰고, ABAP SQL은 FK를 검사하지 않아요.","\" SPFLI-CARRID → Check Table SCARR (FK)\n\" ABAP SQL은 FK를 검사하지 않으니 쓰기 전에 직접 확인해요\nSELECT SINGLE @abap_true\n  FROM scarr\n  WHERE carrid = @ls_new-carrid\n  INTO @DATA(lv_exists).\nIF lv_exists = abap_true.\n  INSERT spfli FROM @ls_new.\nENDIF.",""],
+["DDIC: Foreign Key·Check Table","abenddic_database_tables_forkeyrel.htm","ddic",0,"테이블 필드에 Check Table을 연결해 '이 필드 값은 Check Table의 PK에 있어야 한다'는 관계를 정해요. 필드가 있는 쪽이 Foreign Key Table, 값 목록 쪽이 Check Table이에요. 화면 입력 검사·F4 도움말·View·Lock Object에서 쓰고, ABAP SQL은 FK를 검사하지 않아요.","\" SPFLI-CARRID → Check Table SCARR (FK)\n\" ABAP SQL은 FK를 검사하지 않으니 쓰기 전에 직접 확인해요\nDATA gs_new    TYPE spfli.\nDATA gv_exists TYPE abap_bool.\n\nSELECT SINGLE @abap_true\n  FROM scarr\n  WHERE carrid = @gs_new-carrid\n  INTO @gv_exists.\nIF gv_exists = abap_true.\n  INSERT spfli FROM @gs_new.\nENDIF.",""],
 ["DDIC: Delivery Class","abenddic_database_tables_delivery.htm","ddic",0,"테이블 데이터를 설치·업그레이드·클라이언트 복사·이송할 때 어떻게 다룰지 정한 분류예요. SE11 Delivery and Maintenance 탭에서 정해요. 업무 데이터는 A, 고객 Customizing은 C를 가장 많이 써요.","\" SE11 → Delivery and Maintenance 탭\n\"   Delivery Class   A  (Application table)\n\"   Data Browser/Table View Maint.  Display/Maintenance Allowed\n\" DDL: @AbapCatalog.deliveryClass : #A",""],
 ["DDIC: Index","abenddic_database_tables_index.htm","ddic",0,"데이터베이스 검색을 빠르게 하는 구조예요. PK로 자동으로 만들어지는 Primary Index가 하나 있고, 필요하면 3글자 ID로 Secondary Index를 더 만들어요. SAP HANA에서는 Fuzzy Search Index도 있어요. SE11 툴바의 Indexes 버튼에서 만들어요.","\" Secondary Index ZCY: SPFLI의 CITYFROM\n\" 데이터베이스 이름은 SPFLI~ZCY\nSELECT carrid, connid\n  FROM spfli\n  WHERE cityfrom = 'FRANKFURT'\n  INTO TABLE @DATA(lt_conn).   \" 쓸지 말지는 DB 옵티마이저가 정해요",""],
 ["DDIC: 표시·유지보수 설정 (Data Browser/Table View Maint.)","abenddic_database_tables_maint.htm","ddic",0,"테이블을 SE16(Data Browser), ADT Data Preview, SM30/SM31(Table View Maintenance)에서 보고 고칠 수 있는지 정하는 설정이에요. SE11 Delivery and Maintenance 탭의 'Data Browser/Table View Maint.' 칸이에요.","\" SE11 → Delivery and Maintenance\n\"   Display/Maintenance Allowed\n\" DDL\n@AbapCatalog.dataMaintenance : #ALLOWED",""],
@@ -16,14 +16,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "DDIC: Database Table": {
-  src: ["abenddic_dbtab_names.htm", "abenddic_database_tables_tech.htm", "abenddic_database_tables_techstruc.htm", "abenddic_database_tables_sema.htm", "abenddic_database_tables_semastruc.htm", "abenddic_database_tables_semasspec.htm", "abenddic_database_tables_tab_cat.htm", "abenddic_database_tables_adj.htm", "abenddic_dbtab_text_language.htm"],
-  p: [
-    "Table Category는 보통 Transparent Table이에요. DDIC 정의와 같은 이름·같은 열로 데이터베이스 테이블이 만들어져요. 다른 종류로 [[DDIC: Global Temporary Table (GTT)]]가 있어요. 다른 종류로 만들려면 먼저 Transparent Table로 만든 뒤 바꿔요.",
-    "DDIC의 필드 순서와 데이터베이스의 열 순서는 달라도 돼요. ABAP SQL은 DDIC 순서를 따라요. Key Field가 아닌 필드는 순서를 바꿔도 데이터베이스 객체에 영향이 없어요. Native SQL을 쓰면 데이터베이스 열 순서를 직접 신경 써야 해요.",
-    "테이블 필드는 항상 기본 타입 하나예요. 참조, 하위 구조체, 테이블 타입은 안 돼요. Include로 넣는 구조체도 이 조건을 지켜야 하고 하위 구조체가 없어야 해요. Include를 넣을 때 전체를 Key로 하거나(Key 필드 사이나 바로 뒤에), 전체 초기값 플래그를 줄 수 있어요.",
-    "SE11 메뉴 Utilities → Database Object로 데이터베이스에 실제로 만들어진 정의를 볼 수 있어요.",
-    "이미 있는 테이블을 바꾸고 활성화하면 데이터베이스 조정(Adjustment, SE14)이 필요할 수 있어요. 아래 표의 경우예요. 줄이 많으면 오래 걸리고 Foreign Key가 맞지 않게 될 수 있어요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["Table Category는 보통 Transparent Table이에요. DDIC 정의와 같은 이름·같은 열로 데이터베이스 테이블이 만들어져요. 다른 종류로 [[DDIC: Global Temporary Table (GTT)]]가 있어요. 다른 종류로 만들려면 먼저 Transparent Table로 만든 뒤 바꿔요.", "DDIC의 필드 순서와 데이터베이스의 열 순서는 달라도 돼요. ABAP SQL은 DDIC 순서를 따라요. Key Field가 아닌 필드는 순서를 바꿔도 데이터베이스 객체에 영향이 없어요. Native SQL을 쓰면 데이터베이스 열 순서를 직접 신경 써야 해요.", "테이블 필드는 항상 기본 타입 하나예요. 참조, 하위 구조체, 테이블 타입은 안 돼요. Include로 넣는 구조체도 이 조건을 지켜야 하고 하위 구조체가 없어야 해요. Include를 넣을 때 전체를 Key로 하거나(Key 필드 사이나 바로 뒤에), 전체 초기값 플래그를 줄 수 있어요.", "SE11 메뉴 Utilities → Database Object로 데이터베이스에 실제로 만들어진 정의를 볼 수 있어요.", "이미 있는 테이블을 바꾸고 활성화하면 데이터베이스 조정(Adjustment, SE14)이 필요할 수 있어요. 아래 표의 경우예요. 줄이 많으면 오래 걸리고 Foreign Key가 맞지 않게 될 수 있어요."],
   g: [
     ["테이블을 이루는 것", [
       ["구조 (Fields 탭)", "필드 이름, Data Element 또는 Built-in 타입, Include, Enhancement Category", ""],
@@ -43,17 +37,24 @@ Object.assign(DETAIL, {
       ["필드 삭제", "Key Field를 지우면 줄이 사라질 수 있어요", ""],
       ["필드 이름 변경", "옛 필드를 지우고 새 필드를 붙여요. 옛 열 데이터가 사라져요", ""],
       ["필드 기술 속성 변경", "타입·길이 변경", ""]
-    ], ["변경", "결과", "예"]],
-    ["Text Language", [
-      ["LANG 필드 하나를 표시", "MDMP ↔ Unicode 시스템 사이 데이터 변환(IMPORT FROM 데이터 클러스터, 바이너리 RFC의 TABLES 파라미터)에 써요", ""],
-      ["이송", "CTS 설정에 따라 원래 언어 줄만 이송될 수 있어요", ""]
-    ], ["설정", "효과", "예"]]
+    ], ["변경", "결과", "예"]]
   ],
   n: [
     "Structure를 조건만 맞으면 Database Table로 바꿀 수 있고, 반대로 Database Table을 Structure로 바꾸면 데이터베이스 객체가 지워져요.",
     "Data Element나 Domain을 바꾸기 전에 Where-Used List로 어떤 테이블이 쓰는지 봐요.",
     "SAP가 준 테이블은 Customizing Include나 Append Structure로 원본을 고치지 않고 늘려요([[DDIC: 확장 (Append·Customizing Include)]]).",
-    "알맞은 CDS View를 Replacement Object로 지정하면 ABAP SQL 읽기가 그쪽으로 가요([[DDIC: Replacement Object]])."
+    "나머지 옵션과 주의는 [[DDIC: Database Table, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_dbtab_names.htm",
+    "abenddic_database_tables_tech.htm",
+    "abenddic_database_tables_techstruc.htm",
+    "abenddic_database_tables_sema.htm",
+    "abenddic_database_tables_semastruc.htm",
+    "abenddic_database_tables_semasspec.htm",
+    "abenddic_database_tables_tab_cat.htm",
+    "abenddic_database_tables_adj.htm",
+    "abenddic_dbtab_text_language.htm"
   ]
 },
 "DDIC: 기술 설정 (Technical Settings)": {
@@ -126,11 +127,8 @@ Object.assign(DETAIL, {
   chk: ["버퍼링 종류별 자세한 조건(버퍼를 우회하는 ABAP SQL 문장 목록)은 이 묶음 원문에 없어요. ABAP SQL 쪽 'Table Buffering' 원문(abensap_puffering 계열)에서 확인해요."]
 },
 "DDIC: Key Field·Client 의존": {
-  src: ["abenddic_database_tables_client.htm"],
-  p: [
-    "Key Field 사이에 Key가 아닌 필드가 끼면 안 돼요. Primary Key로 Primary Index가 만들어져서 키 값으로 읽으면 빨라요. 다른 필드 조합으로도 줄을 유일하게 찾을 수 있으면 그것을 Key Candidate라고 해요.",
-    "클라이언트 의존 테이블은 클라이언트 복사와 ABAP SQL의 자동 클라이언트 처리 대상이에요. SELECT에 MANDT 조건을 쓰지 않아도 현재 클라이언트만 읽어요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["Key Field 사이에 Key가 아닌 필드가 끼면 안 돼요. Primary Key로 Primary Index가 만들어져서 키 값으로 읽으면 빨라요. 다른 필드 조합으로도 줄을 유일하게 찾을 수 있으면 그것을 Key Candidate라고 해요.", "클라이언트 의존 테이블은 클라이언트 복사와 ABAP SQL의 자동 클라이언트 처리 대상이에요. SELECT에 MANDT 조건을 쓰지 않아도 현재 클라이언트만 읽어요."],
   g: [
     ["Key Field 규칙", [
       ["개수", "16개까지", ""],
@@ -148,6 +146,9 @@ Object.assign(DETAIL, {
   n: [
     "보통 Delivery Class A 테이블은 클라이언트 의존이고, 시스템 테이블(E, S, W)은 클라이언트 독립이에요.",
     "이미 Check Table로 쓰이는 테이블에는 나중에 Client 필드를 넣을 수 없어요."
+  ],
+  src: [
+    "abenddic_database_tables_client.htm"
   ]
 },
 "DDIC: 초기값 플래그 (NOT NULL)": {
@@ -171,13 +172,8 @@ Object.assign(DETAIL, {
   ]
 },
 "DDIC: Foreign Key·Check Table": {
-  src: ["abenddic_database_tables_checktab.htm", "abenddic_database_tables_forkey.htm", "abenddic_deprecation.htm"],
-  p: [
-    "Check Table은 Data Element로 타입을 정한 필드에만 연결할 수 있어요. Domain에 Value Table이 있으면 그것이 기본으로 제안돼요. Check Table의 PK 필드마다 Foreign Key Table의 필드가 하나씩 짝지어지고, 짝끼리 데이터 타입이 같아야 해요(그림 참고).",
-    "SE11에서는 필드를 고르고 Foreign Keys 버튼(열쇠 모양)을 눌러 Check Table을 입력하면 짝 필드를 제안해 줘요.",
-    "Foreign Key가 있다고 ABAP SQL이 쓰기를 막지 않아요. Foreign Key Table에는 보통 Check Table PK에 정확히 한 번 있는 값만 들어가야 하는데, 이것은 개발자가 직접 지켜야 해요.",
-    "FK 필드 종류를 'Key fields of a text table'로 정하면 Foreign Key Table이 Check Table의 Text Table이 돼요. Text Table의 PK는 Check Table PK + LANG 필드 하나예요. Check Table 하나에 Text Table은 하나만 둬요."
-  ],
+  lvl: "입문", pre: [],
+  p: ["Check Table은 Data Element로 타입을 정한 필드에만 연결할 수 있어요. Domain에 Value Table이 있으면 그것이 기본으로 제안돼요. Check Table의 PK 필드마다 Foreign Key Table의 필드가 하나씩 짝지어지고, 짝끼리 데이터 타입이 같아야 해요(그림 참고).", "SE11에서는 필드를 고르고 Foreign Keys 버튼(열쇠 모양)을 눌러 Check Table을 입력하면 짝 필드를 제안해 줘요.", "Foreign Key가 있다고 ABAP SQL이 쓰기를 막지 않아요. Foreign Key Table에는 보통 Check Table PK에 정확히 한 번 있는 값만 들어가야 하는데, 이것은 개발자가 직접 지켜야 해요.", "FK 필드 종류를 'Key fields of a text table'로 정하면 Foreign Key Table이 Check Table의 Text Table이 돼요. Text Table의 PK는 Check Table PK + LANG 필드 하나예요. Check Table 하나에 Text Table은 하나만 둬요."],
   g: [
     ["Foreign Key 속성", [
       ["Screen Check", "화면 입력 검사를 켜고 끄기. 메시지를 바꿀 수 있어요(&1~&3은 Client 뒤 첫 세 키 값, &4는 Check Table 이름)", ""],
@@ -199,17 +195,17 @@ Object.assign(DETAIL, {
       ["Key Field", "Check Table인 동안 Key Field를 지우거나 순서를 바꿀 수 없어요", ""],
       ["키 늘리기", "끝에 붙이기만 돼요. 기존 FK는 새 키에 대해 Generic이 돼요", ""],
       ["Client", "나중에 Client 필드를 넣을 수 없어요", ""]
-    ], ["항목", "내용", "예"]],
-    ["사용 중지 데이터 표시 (CONFIGDEPRECATIONCODE)", [
-      ["공백", "유효한 값", ""],
-      ["W", "사용 중지 예정. 입력하면 경고, F4에는 보여요", ""],
-      ["E", "무효. 입력하면 오류, F4에 안 보여요", ""],
-      ["켜고 끄기", "CL_CONFIGURATION_DEPRECATION=>SET_DEPRECATION_ACTIVE( I_RESPECT_OBSOLETE_VALUES ), DEPRECATION_IS_ACTIVE", ""]
-    ], ["값", "뜻", "예"]]
+    ], ["항목", "내용", "예"]]
   ],
   n: [
     "CONFIGDEPRECATIONCODE 열은 Data Element CONFIG_DEPRECATION_CODE로 만들어요. 옛 이름 CONFIGURATIONDEPRECATIONCODE도 돼요. PAI 모듈로 직접 검사하면 이 열도 직접 봐야 해요.",
-    "DDL에서는 WITH FOREIGN KEY로 정의해요([[DDIC DDL: DEFINE TABLE]])."
+    "DDL에서는 WITH FOREIGN KEY로 정의해요([[DDIC DDL: DEFINE TABLE]]).",
+    "나머지 옵션과 주의는 [[DDIC: Foreign Key·Check Table, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenddic_database_tables_checktab.htm",
+    "abenddic_database_tables_forkey.htm",
+    "abenddic_deprecation.htm"
   ]
 },
 "DDIC: Delivery Class": {

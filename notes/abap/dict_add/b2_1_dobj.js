@@ -4,7 +4,7 @@ D.push(
 ["ABAP 타입 계층 (데이터 타입·객체 타입)","abentype_hierarchy.htm","d",0,"ABAP의 타입은 크게 데이터 타입과 객체 타입으로 나뉘어요. 데이터 타입은 기본·참조·복합 타입으로, 객체 타입은 클래스와 인터페이스로 다시 나뉘어요. 타입은 설명일 뿐이고, 타입으로 만든 객체(인스턴스)가 실제 메모리를 차지해요.","TYPES ty_carrid TYPE c LENGTH 3.          \" 기본 타입\nTYPES ty_ref    TYPE REF TO data.         \" 참조 타입\nTYPES ty_tab    TYPE STANDARD TABLE OF scarr\n                WITH EMPTY KEY.           \" 복합 타입\n\nDATA lv_carrid TYPE ty_carrid.            \" 데이터 객체\nDATA lo_obj    TYPE REF TO lcl_flight.    \" 객체 타입(클래스) 참조",""],
 ["데이터 객체의 성질 (이름·익명·리터럴, 정적·동적, flat·deep)","abendobj_general.htm","d",0,"데이터 객체를 나누는 기준을 정리한 항목이에요. 만드는 방법(이름 있는 객체, 익명 객체, 리터럴), 바꿀 수 있는지(변수, 상수, 불변 변수), 크기가 정해졌는지(정적, 동적), 참조를 품었는지(flat, deep)로 나눠요.","DATA lv_name TYPE string.            \" 이름 있는 변수, 동적(길이 가변), deep\nCONSTANTS lc_max TYPE i VALUE 10.    \" 상수\nFINAL(lv_today) = sy-datum.          \" 불변 변수\nDATA(lr_num) = NEW i( 5 ).           \" 익명 데이터 객체 (힙)\nlv_name = 'LH'.                      \" 'LH'는 리터럴",""],
 ["바이트 순서·정렬 (endian, alignment)","abenalignment.htm","d",0,"숫자 같은 데이터가 메모리에 놓이는 기술 규칙이에요. 바이트 순서(big/little endian)는 서버 CPU가 정하고, 정렬은 타입마다 시작 주소가 특정 수의 배수여야 한다는 규칙이에요. 보통은 자동으로 맞춰지지만 캐스팅이나 구조체 비교에서 신경 써야 해요.","IF cl_abap_char_utilities=>endian = 'B'.\n  \" big endian 서버\nELSE.\n  \" little endian 서버\nENDIF.",""],
-["string·xstring (가변 길이 문자열)","abenstring.htm","d",0,"string(텍스트)과 xstring(바이트)은 길이가 실행 중에 내용에 맞춰 바뀌는 동적 데이터 객체예요. 처음 값은 길이 0인 빈 문자열이고, c와 달리 뒤 공백도 그대로 유지해요.","DATA lv_s TYPE string.\nDATA lv_x TYPE xstring.\n\nlv_s = `LH 0400 `.          \" 뒤 공백 포함 8글자\nDATA(lv_len) = strlen( lv_s ).\nlv_x = cl_abap_codepage=>convert_to( lv_s ).",""],
+["string·xstring (가변 길이 문자열)","abenstring.htm","d",0,"string(텍스트)과 xstring(바이트)은 길이가 실행 중에 내용에 맞춰 바뀌는 동적 데이터 객체예요. 처음 값은 길이 0인 빈 문자열이고, c와 달리 뒤 공백도 그대로 유지해요.","DATA gv_s   TYPE string.\nDATA gv_x   TYPE xstring.\nDATA gv_len TYPE i.\n\ngv_s = `LH 0400 `.          \" 뒤 공백 포함 8글자\ngv_len = strlen( gv_s ).\ngv_x = cl_abap_codepage=>convert_to( gv_s ).",""],
 ["참조 변수 (데이터 참조·객체 참조)","abendata_references.htm","d",0,"참조는 인스턴스를 가리키는 포인터예요. 데이터 객체를 가리키면 데이터 참조, 클래스 인스턴스를 가리키면 객체 참조예요. 참조 변수의 선언 타입(REF TO 뒤)이 정적 타입이고, 실제로 가리키는 대상의 타입이 동적 타입이에요.","DATA lr_data TYPE REF TO data.           \" 데이터 참조 (제네릭)\nDATA lr_sflt TYPE REF TO sflight.        \" 데이터 참조 (완전한 타입)\nDATA lo_obj  TYPE REF TO lcl_flight.     \" 객체 참조\n\nlr_sflt = NEW #( carrid = 'LH' ).\nlr_data = lr_sflt.                       \" 업캐스트\nIF lr_sflt IS BOUND.\n  lr_sflt->connid = '0400'.              \" 컴포넌트 접근\nENDIF.",""],
 ["CL_ABAP_WEAK_REFERENCE (약한 참조)","abencl_abap_weak_reference.htm","oo",0,"객체를 가리키지만 가비지 컬렉터를 막지 않는 참조예요. 일반 참조가 하나도 없으면 객체가 지워질 수 있고, 그 뒤에는 GET이 빈 참조를 돌려줘요. 캐시처럼 '있으면 쓰고 없으면 다시 만드는' 곳에 써요.","DATA(lo_flight) = NEW lcl_flight( ).\nDATA(lo_weak) = NEW cl_abap_weak_reference( lo_flight ).\n\nCLEAR lo_flight.        \" 강한 참조 없음 → GC 대상\n\nlo_flight ?= lo_weak->get( ).\nIF lo_flight IS NOT BOUND.\n  lo_flight = NEW #( ).  \" 이미 지워졌으면 다시 만들어요\nENDIF.",""],
 ["구조체 종류 (flat·nested·deep)","abendata_objects_structure.htm","d",0,"구조체는 여러 컴포넌트를 메모리에 이어서 놓은 데이터 객체예요. 컴포넌트에 따라 flat 구조체(참조성 컴포넌트 없음), nested 구조체(하위 구조체 포함), deep 구조체(string, 인터널 테이블, 참조 포함)로 불러요. deep 구조체는 글자 필드처럼 다룰 수 없어요.","TYPES: BEGIN OF ty_flat,          \" flat\n         carrid TYPE s_carr_id,\n         connid TYPE s_conn_id,\n       END OF ty_flat,\n       BEGIN OF ty_deep,          \" deep\n         carrid  TYPE s_carr_id,\n         note    TYPE string,\n         flights TYPE STANDARD TABLE OF sflight WITH EMPTY KEY,\n       END OF ty_deep.",""],
@@ -75,18 +75,17 @@ Object.assign(DETAIL, {
   ]
 },
 "string·xstring (가변 길이 문자열)": {
-  p: [
-    "string은 c의, xstring은 x의 동적 버전이에요. 텍스트 문자열과 텍스트 필드의 공통 제네릭 타입은 csequence, 바이트 쪽은 xsequence예요.",
-    "같은 타입의 string끼리 대입하면 내용을 복사하지 않고 공유해요. 최대 크기는 프로필 파라미터 ztta/max_memreq_MB로 정해지고 최대 2GB예요. 넘으면 CX_SY_STRING_SIZE_TOO_LARGE 예외가 나요.",
-    "string은 deep 타입이라, string을 품은 구조체는 deep 구조체가 되고 글자 필드처럼 다룰 수 없어요. ABAP Dictionary에서는 SSTRING, STRING, RAWSTRING이 대응돼요."
-  ],
-  g: [["string과 c 비교", [
-    ["길이", "string은 내용에 맞춰 바뀌어요. c는 선언한 길이로 고정이에요.", ""],
-    ["뒤 공백", "string은 유지해요. c는 대부분 무시해요.", "`AB ` (3글자)"],
-    ["리터럴", "string용은 백쿼트 `...`, c용은 작은따옴표 '...'예요.", "`abc` / 'abc'"],
-    ["처음 값", "길이 0인 빈 문자열이에요.", "IS INITIAL → 참"],
-    ["xstring 리터럴", "일반 ABAP에는 xstring 전용 리터럴이 없어요(ABAP SQL·CDS에는 타입 있는 리터럴이 있어요).", ""]
-  ], ["항목", "설명", "예"]]]
+  lvl: "입문", pre: [],
+  p: ["string은 c의, xstring은 x의 동적 버전이에요. 텍스트 문자열과 텍스트 필드의 공통 제네릭 타입은 csequence, 바이트 쪽은 xsequence예요.", "같은 타입의 string끼리 대입하면 내용을 복사하지 않고 공유해요. 최대 크기는 프로필 파라미터 ztta/max_memreq_MB로 정해지고 최대 2GB예요. 넘으면 CX_SY_STRING_SIZE_TOO_LARGE 예외가 나요.", "string은 deep 타입이라, string을 품은 구조체는 deep 구조체가 되고 글자 필드처럼 다룰 수 없어요. ABAP Dictionary에서는 SSTRING, STRING, RAWSTRING이 대응돼요."],
+  g: [
+    ["string과 c 비교", [
+      ["길이", "string은 내용에 맞춰 바뀌어요. c는 선언한 길이로 고정이에요.", ""],
+      ["뒤 공백", "string은 유지해요. c는 대부분 무시해요.", "`AB ` (3글자)"],
+      ["리터럴", "string용은 백쿼트 `...`, c용은 작은따옴표 '...'예요.", "`abc` / 'abc'"],
+      ["처음 값", "길이 0인 빈 문자열이에요.", "IS INITIAL → 참"],
+      ["xstring 리터럴", "일반 ABAP에는 xstring 전용 리터럴이 없어요(ABAP SQL·CDS에는 타입 있는 리터럴이 있어요).", ""]
+    ], ["항목", "설명", "예"]]
+  ]
 },
 "참조 변수 (데이터 참조·객체 참조)": {
   src: ["abendata_reference_type.htm", "abenobject_reference_type.htm", "abenheap_stack_reference.htm"],

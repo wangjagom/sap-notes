@@ -3,11 +3,11 @@
 D.push(
 ["TYPES, INDICATORS (지시자 구조)","abaptypes_indicators.htm","d",0,"기존 구조체 타입에 지시자 구조(indicator structure)를 마지막 컴포넌트로 덧붙인 새 구조체 타입을 만들어요. 주로 ABAP SQL UPDATE ... INDICATORS에서 어떤 열을 바꿀지 표시하는 데 써요.","TYPES ty_upd TYPE sflight WITH INDICATORS col_ind.\n\nDATA lt_upd TYPE STANDARD TABLE OF ty_upd WITH EMPTY KEY.\nlt_upd = VALUE #( ( carrid = 'LH' connid = '0400' fldate = '20261224'\n                    price = '899.00' col_ind-price = '01' ) ).\n\nUPDATE sflight FROM TABLE @lt_upd\n       INDICATORS SET STRUCTURE col_ind.",""],
 ["TYPES·DATA, LOB HANDLE (LOB 핸들 구조)","abaptypes_lob_handle.htm","d",0,"DB 테이블 타입을 바탕으로, LOB 열(BLOB, CLOB)만 스트리밍·로케이터용 참조 컴포넌트로 바꾼 deep 구조체(LOB 핸들 구조)를 만들어요. ABAP SQL에서 큰 LOB을 조금씩 읽고 쓸 때 작업 영역으로 써요.","TYPES ty_doc TYPE zdoc_tab\n  READER FOR COLUMNS content.\n\nDATA ls_doc TYPE ty_doc.\nSELECT SINGLE * FROM zdoc_tab WHERE id = @lv_id INTO @ls_doc.\nWHILE ls_doc-content->data_available( ).\n  DATA(lv_chunk) = ls_doc-content->read( 1024 ).\nENDWHILE.\nls_doc-content->close( ).",""],
-["리터럴 (숫자·문자)","abenliteral.htm","d",0,"소스 코드에 값을 직접 적은 데이터 객체예요. 숫자 리터럴(12, -5), 텍스트 필드 리터럴('abc', 타입 c), 텍스트 문자열 리터럴(`abc`, 타입 string)이 있어요. 소수나 날짜는 문자 리터럴로 적어요.","DATA lv_i TYPE i VALUE 42.            \" 숫자 리터럴 (i)\nDATA lv_p TYPE p DECIMALS 2 VALUE '12.50'.  \" 소수는 문자 리터럴\nDATA lv_c TYPE c LENGTH 3 VALUE 'LH'. \" 텍스트 필드 리터럴\nDATA(lv_s) = `It''s`.                 \" 텍스트 문자열 리터럴\nDATA(lv_big) = 12345678901.           \" 범위를 넘으면 p",""],
+["리터럴 (숫자·문자)","abenliteral.htm","d",0,"소스 코드에 값을 직접 적은 데이터 객체예요. 숫자 리터럴(12, -5), 텍스트 필드 리터럴('abc', 타입 c), 텍스트 문자열 리터럴(`abc`, 타입 string)이 있어요. 소수나 날짜는 문자 리터럴로 적어요.","DATA gv_i TYPE i VALUE 42.                              \" 숫자 리터럴 (i)\nDATA gv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '12.50'.     \" 소수는 문자 리터럴\nDATA gv_c TYPE c LENGTH 3 VALUE 'LH'.                   \" 텍스트 필드 리터럴\nDATA gv_s TYPE string VALUE `LH 0400`.                  \" 텍스트 문자열 리터럴",""],
 ["리터럴 연산자 (&)","abenliteral_operator.htm","d",0,"같은 종류의 문자 리터럴 두 개 이상을 &로 이어 리터럴 하나로 만들어요. 컴파일할 때 합쳐지므로 긴 리터럴을 여러 줄에 나눠 적을 때 써요. 실행 중에 문자열을 잇는 &&와는 달라요.","CONSTANTS lc_sql TYPE string VALUE\n  `SELECT carrid, connid ` &\n  `FROM spfli ` &\n  `WHERE countryfr = 'DE'`.\n\nDATA(lv_msg) = 'Flight ' & 'list'.   \" 'Flight list' (뒤 공백 유지)",""],
 ["텍스트 심볼 (text-xxx)","abentext_symbols.htm","txt",0,"화면에 보일 글자를 프로그램의 텍스트 요소로 따로 관리해요. text-001처럼 읽고, 번역할 수 있어요.","DATA gv_title TYPE string.\n\nWRITE / text-001.                 \" 텍스트 심볼 001\ngv_title = text-t01.\nMESSAGE 'No data found'(e01) TYPE 'S'.",""],
 ["DATA, VALUE·READ-ONLY (data_options)","abapdata_options.htm","d",0,"DATA 선언에만 있는 두 가지 추가 문법이에요. VALUE는 변수의 처음 값을, READ-ONLY는 클래스·인터페이스 공개 속성을 밖에서는 읽기만 하게 만들어요.","DATA lv_count TYPE i VALUE 10.\nDATA lv_text  TYPE string VALUE IS INITIAL.\n\nCLASS lcl_flight DEFINITION.\n  PUBLIC SECTION.\n    DATA mv_seats TYPE i READ-ONLY.\nENDCLASS.",""],
-["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(lv_count) = lines( lt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(lt_carr).\n\nLOOP AT lt_carr INTO DATA(ls_carr).\nENDLOOP.\n\nREAD TABLE lt_carr INTO DATA(ls_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(lv_value) ).",""],
+["DATA( ) 인라인 선언","abendata_inline.htm","d",0,"쓰기 위치에서 DATA(var)로 변수를 바로 선언해요. 타입은 그 자리에서 정적으로 추론돼요. 선언은 컴파일 때 이뤄져서, 그 문장이 실제로 실행되지 않아도 변수는 있어요.","DATA(gv_count) = lines( gt_flights ).\n\nSELECT * FROM scarr INTO TABLE @DATA(gt_carr).\n\nLOOP AT gt_carr INTO DATA(gs_carr).\nENDLOOP.\n\nREAD TABLE gt_carr INTO DATA(gs_lh) WITH KEY carrid = 'LH'.\nlo_obj->get( IMPORTING ev_value = DATA(gv_value) ).",""],
 ["FINAL( ) 인라인 불변 변수","abenfinal_inline.htm","d",0,"FINAL(var)로 불변 변수를 인라인 선언해요. DATA( )와 같은 자리에 쓰지만, 선언한 그 자리 말고는 어디서도 값을 바꿀 수 없어요. 한 번 정하고 읽기만 하는 값에 써요.","FINAL(lv_today) = cl_abap_context_info=>get_system_date( ).\n\nSELECT * FROM sflight INTO TABLE @FINAL(lt_flights).\n\nLOOP AT lt_flights INTO FINAL(ls_f).\n  \" ls_f = ... 처럼 다시 쓰면 문법 오류예요\nENDLOOP.",""],
 ["LET ... IN (식 안 지역 선언)","abaplet.htm","expr",0,"생성자 식 안에서 LET으로 보조 변수나 필드 심볼을 만들고 값을 넣어요. 보조 필드는 그 식 안에서만 쓸 수 있어요. 같은 값을 여러 번 쓰거나 식을 읽기 쉽게 나눌 때 써요.","DATA(lv_text) = CONV string(\n  LET lv_rate = '1.1'\n      lv_base = 100\n  IN lv_base * lv_rate ).\n\nDATA(lt_out) = VALUE ty_texts(\n  FOR ls IN lt_flights\n  LET lv_free = ls-seatsmax - ls-seatsocc\n  IN ( |{ ls-carrid } { ls-connid }: { lv_free }| ) ).",""],
 ["타이핑 (TYPE any, TYPE data ...)","abentyping.htm","d",0,"형식 파라미터와 필드 심볼에 타입을 지정하는 것을 타이핑이라고 해요. 완전한 타입으로 지정하면 기술 속성이 정확히 맞아야 하고, 제네릭 타입으로 지정하면 그 범위 안의 어떤 타입이든 받아요.","METHODS write_any IMPORTING iv_val TYPE any.        \" 제네릭\nMETHODS write_tab IMPORTING it_tab TYPE INDEX TABLE. \" 제네릭 테이블\nMETHODS write_one IMPORTING is_row TYPE sflight.     \" 완전한 타입\n\nFIELD-SYMBOLS <ls_row> TYPE LINE OF ty_flights.\nFIELD-SYMBOLS <lv_num> TYPE numeric.",""],
@@ -58,19 +58,25 @@ Object.assign(DETAIL, {
   chk: ["예제의 zdoc_tab은 CLOB 열 content를 가진 가상의 테이블이에요. 실제 서버에서 LOB 열이 있는 테이블로 바꿔 시험해요."]
 },
 "리터럴 (숫자·문자)": {
-  src: ["abenobjects_statements.htm", "abenuntyped_number_literals.htm", "abenuntyped_character_literals.htm"],
-  g: [["리터럴 종류", [
-    ["숫자 리터럴 123, -5", "숫자 31자리까지. -2,147,483,648~2,147,483,647이면 i, 넘으면 p(15자리까지 8바이트, 16~31자리 16바이트)예요.", "lv = -12."],
-    ["텍스트 필드 리터럴 '...'", "타입 c, 길이는 따옴표 안 글자 수(뒤 공백 포함). 1~255글자. ''는 공백 한 글자예요. 작은따옴표는 ''로 두 번 적어요.", "'It''s'"],
-    ["텍스트 문자열 리터럴 `...`", "타입 string, 255글자까지. ``는 길이 0 빈 문자열. 백쿼트는 ``로 두 번 적어요.", "`abc`"],
-    ["'literal'(idf)", "텍스트 심볼 idf가 있으면 그것을, 없으면 리터럴을 써요. 문자열 리터럴에는 못 붙여요.", "'Total'(t01)"]
-  ], ["모양", "규칙", "예"]]],
+  lvl: "입문", pre: [],
+  g: [
+    ["리터럴 종류", [
+      ["숫자 리터럴 123, -5", "숫자 31자리까지. -2,147,483,648~2,147,483,647이면 i, 넘으면 p(15자리까지 8바이트, 16~31자리 16바이트)예요.", "lv = -12."],
+      ["텍스트 필드 리터럴 '...'", "타입 c, 길이는 따옴표 안 글자 수(뒤 공백 포함). 1~255글자. ''는 공백 한 글자예요. 작은따옴표는 ''로 두 번 적어요.", "'It''s'"],
+      ["텍스트 문자열 리터럴 `...`", "타입 string, 255글자까지. ``는 길이 0 빈 문자열. 백쿼트는 ``로 두 번 적어요.", "`abc`"],
+      ["'literal'(idf)", "텍스트 심볼 idf가 있으면 그것을, 없으면 리터럴을 써요. 문자열 리터럴에는 못 붙여요.", "'Total'(t01)"]
+    ], ["모양", "규칙", "예"]]
+  ],
   n: [
     "숫자 리터럴에는 소수점이나 지수 표기를 쓸 수 없어요. 소수는 '12.5'처럼 문자 리터럴로 적고, 필요하면 CONV로 바꿔요.",
     "int8 숫자 리터럴은 없어요. CONV int8( ... )를 써요.",
     "-5(붙여 쓴 부호)는 숫자 리터럴이지만 - 5(띄어 쓴 부호)는 실행 중에 계산하는 산술식이에요.",
-    "리터럴은 여러 줄에 걸쳐 쓸 수 없어요. 문자 리터럴은 [[리터럴 연산자 (&)]]로 이어요.",
-    "가이드라인: 의미가 있는 값은 리터럴 대신 상수로 선언해요."
+    "나머지 옵션과 주의는 [[리터럴 (숫자·문자), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenobjects_statements.htm",
+    "abenuntyped_number_literals.htm",
+    "abenuntyped_character_literals.htm"
   ]
 },
 "리터럴 연산자 (&)": {
@@ -116,24 +122,25 @@ Object.assign(DETAIL, {
   ]
 },
 "DATA( ) 인라인 선언": {
-  src: ["abeninline_declarations.htm"],
-  p: [
-    "인라인 선언은 '바로 앞에 DATA var TYPE ... 문을 쓴 것'의 줄임으로 이해하면 돼요. 타입은 그 쓰기 위치의 피연산자 타입에서 완전히 정적으로 정해져야 해요.",
-    "같은 문장의 읽기 위치에서는 방금 선언한 변수를 쓸 수 없어요. 대입문의 오른쪽에는 인라인 선언이 올 수 없어요.",
-    "인라인 선언은 지역 문맥을 새로 열지 않아요. IF나 LOOP 블록 안에서 선언해도 그 프로시저 전체에서 유효하고, 같은 문맥에서 같은 이름으로 두 번 선언할 수 없어요."
+  lvl: "기본", pre: [],
+  p: ["인라인 선언은 '바로 앞에 DATA var TYPE ... 문을 쓴 것'의 줄임으로 이해하면 돼요. 타입은 그 쓰기 위치의 피연산자 타입에서 완전히 정적으로 정해져야 해요.", "같은 문장의 읽기 위치에서는 방금 선언한 변수를 쓸 수 없어요. 대입문의 오른쪽에는 인라인 선언이 올 수 없어요.", "인라인 선언은 지역 문맥을 새로 열지 않아요. IF나 LOOP 블록 안에서 선언해도 그 프로시저 전체에서 유효하고, 같은 문맥에서 같은 이름으로 두 번 선언할 수 없어요."],
+  g: [
+    ["대표 선언 위치", [
+      ["DATA(v) = 식.", "대입 왼쪽", ""],
+      ["LOOP AT itab INTO DATA(wa)", "작업 영역", "REFERENCE INTO DATA(r)도 돼요"],
+      ["READ TABLE ... INTO DATA(wa)", "", ""],
+      ["SELECT ... INTO @DATA(wa) / INTO TABLE @DATA(itab)", "ABAP SQL 결과", "테이블은 STANDARD, 빈 키"],
+      ["meth( IMPORTING p = DATA(v) )", "메서드의 출력 파라미터", "RECEIVING r = DATA(v)"],
+      ["FIND ... MATCH COUNT DATA(n)", "문장의 결과 자리", ""]
+    ], ["위치", "설명", "비고"]]
   ],
-  g: [["대표 선언 위치", [
-    ["DATA(v) = 식.", "대입 왼쪽", ""],
-    ["LOOP AT itab INTO DATA(wa)", "작업 영역", "REFERENCE INTO DATA(r)도 돼요"],
-    ["READ TABLE ... INTO DATA(wa)", "", ""],
-    ["SELECT ... INTO @DATA(wa) / INTO TABLE @DATA(itab)", "ABAP SQL 결과", "테이블은 STANDARD, 빈 키"],
-    ["meth( IMPORTING p = DATA(v) )", "메서드의 출력 파라미터", "RECEIVING r = DATA(v)"],
-    ["FIND ... MATCH COUNT DATA(n)", "문장의 결과 자리", ""],
-    ["CALL TRANSFORMATION ... RESULT XML DATA(x)", "", ""]
-  ], ["위치", "설명", "비고"]]],
   n: [
     "현재 문맥에 data라는 이름의 데이터 객체가 있으면 DATA(var)를 data의 오프셋/길이 접근으로 읽어요(문법 경고). data라는 이름을 쓰지 않아요.",
-    "가이드라인: 인라인 선언은 지역적으로만 써요. 프로시저 앞부분의 넓은 범위 변수는 DATA 문으로 선언하는 게 읽기 쉬워요."
+    "가이드라인: 인라인 선언은 지역적으로만 써요. 프로시저 앞부분의 넓은 범위 변수는 DATA 문으로 선언하는 게 읽기 쉬워요.",
+    "나머지 옵션과 주의는 [[DATA( ) 인라인 선언, 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abeninline_declarations.htm"
   ]
 },
 "FINAL( ) 인라인 불변 변수": {
