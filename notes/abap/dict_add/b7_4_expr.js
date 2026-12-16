@@ -8,7 +8,7 @@ D.push(
 ["CDS: CASE (View Entity)","abencds_case_expression_v2.htm","cds",0,"조건에 따라 다른 값을 돌려줘요. 단순 CASE는 피연산자 하나를 WHEN 값들과 비교하고, 복합(searched) CASE는 WHEN마다 조건을 평가해요. 맞는 것이 없고 ELSE도 없으면 NULL이에요.","define view entity ZI_FlightCase\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      case carrid\n        when 'LH' then 'Lufthansa'\n        when 'AA' then 'American'\n        else 'Other'\n      end                                   as CarrierName,\n      case\n        when seatsocc >= seatsmax then 'FULL'\n        when seatsocc = 0         then 'EMPTY'\n        else null\n      end                                   as SeatStatus\n}",""],
 ["CDS: CAST (View Entity)","abencds_cast_expression_v2.htm","cds",0,"CAST( operand AS dtype [PRESERVING TYPE] )로 값을 다른 타입으로 바꿔요. 대상은 DDIC Built-in 타입(abap.…), Data Element, CDS Simple Type이에요.","define view entity ZI_FlightCast\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      cast( seatsmax as abap.int8 )           as SeatsMax,\n      cast( price as abap.dec( 17, 2 ) )      as PriceDec,\n      cast( carrid as s_carr_id preserving type ) as CarrId,\n      cast( fldate as abap.char( 8 ) )        as DateText\n}",""],
 ["CDS: SQL 함수 (숫자·문자열·COALESCE)","abencds_sql_functions_v2.htm","cds",0,"View Entity에서 쓰는 내장 SQL 함수예요. 숫자 함수(ABS, CEIL, DIV, DIVISION, FLOOR, MOD, ROUND), 문자열 함수(CONCAT, SUBSTRING, REPLACE_REGEXPR 등), 그리고 NULL을 다른 값으로 바꾸는 COALESCE가 있어요.","define view entity ZI_ConnText\n  as select from spfli\n{\n  key carrid,\n  key connid,\n      concat_with_space( cityfrom, cityto, 1 )     as Route,\n      upper( cityfrom )                            as CityFromUp,\n      substring( cityfrom, 1, 3 )                  as CityShort,\n      lpad( connid, 6, '0' )                       as ConnPadded,\n      round( distance, 0 )                         as DistRounded,\n      mod( fltime, 60 )                            as Minutes,\n      coalesce( airpfrom, '???' )                  as AirportFrom\n}",""],
-["CDS: 변환 함수 (FLTP_TO_DEC, UNIT_CONVERSION, CURRENCY_CONVERSION ...)","abencds_conv_func_unit_curr_v2.htm","cds",0,"CAST로 할 수 없는 특별한 변환 함수예요. 타입 변환(FLTP_TO_DEC, BINTOHEX, HEXTOBIN)과 단위·통화 변환(UNIT_CONVERSION, CURRENCY_CONVERSION), 금액 참조 정보 처리(GET_NUMERIC_VALUE, CURR_TO_DECFLOAT_AMOUNT)가 있어요.","define view entity ZI_FlightEur\n  with parameters\n    p_date : abap.dats\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'Currency'\n      price,\n      currency                                    as Currency,\n      @Semantics.amount.currencyCode: 'EurCurrency'\n      currency_conversion(\n        amount             => price,\n        source_currency    => currency,\n        target_currency    => abap.cuky'EUR',\n        exchange_rate_date => $parameters.p_date,\n        error_handling     => 'SET_TO_NULL' )    as PriceEur,\n      abap.cuky'EUR'                              as EurCurrency\n}",""],
+["CDS: 변환 함수 (FLTP_TO_DEC, UNIT_CONVERSION, CURRENCY_CONVERSION ...)","abencds_conv_func_unit_curr_v2.htm","cds",0,"CAST로 할 수 없는 특별한 변환 함수예요. 타입 변환(FLTP_TO_DEC, BINTOHEX, HEXTOBIN)과 단위·통화 변환(UNIT_CONVERSION, CURRENCY_CONVERSION), 금액 참조 정보 처리(GET_NUMERIC_VALUE, CURR_TO_DECFLOAT_AMOUNT)가 있어요.","define view entity ZI_FlightEur\n  with parameters\n    pa_date : abap.dats\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      @Semantics.amount.currencyCode: 'Currency'\n      price,\n      currency                                    as Currency,\n      @Semantics.amount.currencyCode: 'EurCurrency'\n      currency_conversion(\n        amount             => price,\n        source_currency    => currency,\n        target_currency    => abap.cuky'EUR',\n        exchange_rate_date => $parameters.pa_date,\n        error_handling     => 'SET_TO_NULL' )    as PriceEur,\n      abap.cuky'EUR'                              as EurCurrency\n}",""],
 ["CDS: 날짜·시각 함수 (DATS_, TSTMP_, UTCL_ ...)","abencds_date_time_functions_v2.htm","cds",0,"View Entity에서 날짜(DATS, DATN), 시각(TIMS), 타임스탬프(DEC 15/21, UTCLONG), 시간대를 다루는 내장 함수예요. 더하기·차이·검증·형식 변환 함수가 있어요.","define view entity ZI_FlightDates\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      dats_add_days( fldate, 7, 'NULL' )                  as OneWeekLater,\n      dats_add_months( fldate, 1, 'UNCHANGED' )           as NextMonth,\n      dats_days_between( fldate, $session.system_date )   as DaysSince,\n      dats_is_valid( fldate )                             as IsValid,\n      utcl_current()                                      as Now,\n      dats_tims_to_tstmp( fldate, abap.tims'120000',\n        abap_system_timezone( $session.client, 'NULL' ),\n        $session.client, 'NULL' )                         as NoonStamp\n}",""],
 ["CDS: $projection (식 재사용)","abencds_reusable_expression_v2.htm","cds",0,"$projection.요소이름으로 같은 선택 목록에서 앞서 정의한 식을 다시 써요. 선택 목록의 다른 식 안과 Association ON 조건에서 쓸 수 있어요.","define view entity ZI_FlightReuse\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      seatsmax - seatsocc                       as FreeSeats,\n      case when $projection.FreeSeats > 0\n           then 'Y' else 'N' end               as Bookable,\n      $projection.FreeSeats * 2                 as DoubleFree\n}",""],
 ["CDS: 조건 (cds_cond)","abencds_conditional_expression_v2.htm","cds",0,"View Entity의 WHERE, HAVING, ON, 필터, CASE WHEN에 쓰는 논리식이에요. 비교 연산자, BETWEEN, LIKE, IS NULL, IS INITIAL 관계식을 NOT, AND, OR와 괄호로 엮어요.","define view entity ZI_FlightCond\n  as select from sflight\n{\n  key carrid,\n  key connid,\n  key fldate,\n      price\n}\nwhere ( carrid = 'LH' or carrid like 'A%' )\n  and fldate between abap.dats'20260101' and abap.dats'20261231'\n  and planetype is not initial\n  and not price is null",""],
@@ -77,10 +77,8 @@ Object.assign(DETAIL, {
   ]
 },
 "CDS: 산술식 (+ - * /)": {
-  p: [
-    "피연산자 타입은 INT1, INT2, INT4, INT8, DEC, DECFLOAT16, DECFLOAT34, FLTP, QUAN을 바탕으로 한 숫자형이어야 해요. 숫자 리터럴, 숫자 필드, 숫자 파라미터, 경로 식, 숫자를 돌려주는 내장 함수·스칼라 함수·CAST·CASE·집계식, 다른 산술식, $projection 재사용 식을 쓸 수 있어요. 괄호로 묶을 수 있어요.",
-    "금액·수량 필드도 쓸 수 있고 결과가 '계산된 수량'이 될 수 있어요(→ [[CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)]])."
-  ],
+  lvl: "심화", pre: ["SQL 산술식 (+ - * /)", "CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)"],
+  p: ["피연산자 타입은 INT1, INT2, INT4, INT8, DEC, DECFLOAT16, DECFLOAT34, FLTP, QUAN을 바탕으로 한 숫자형이어야 해요. 숫자 리터럴, 숫자 필드, 숫자 파라미터, 경로 식, 숫자를 돌려주는 내장 함수·스칼라 함수·CAST·CASE·집계식, 다른 산술식, $projection 재사용 식을 쓸 수 있어요. 괄호로 묶을 수 있어요.", "금액·수량 필드도 쓸 수 있고 결과가 '계산된 수량'이 될 수 있어요(→ [[CDS: 금액·수량 필드 (Amount, Quantity, Calculated Quantity)]])."],
   g: [
     ["식 종류와 규칙", [
       ["DEC 피연산자가 있으면", "decimal 식. 각 연산 결과가 DEC 길이 31, 소수 14자리 범위 안이어야 하고, 넘을 수 있으면 문법 오류", ""],
@@ -100,10 +98,13 @@ Object.assign(DETAIL, {
     "+, -, * 결과 타입은 피연산자 타입 조합 표로 정해져요(예: INT1+INT1 → INT4). 원하는 타입이 필요하면 CAST로 맞추고, FLTP를 팩 숫자로 바꿀 때는 FLTP_TO_DEC를 써요.",
     "ABAP SQL의 산술식은 [[SQL 산술식 (+ - * /)]]를 봐요."
   ],
-  chk: ["+, -, * 결과 타입 표의 모든 칸은 옮기지 않았어요. 원문 abencds_arithmetic_expression_v2.htm 표를 확인해요."]
+  chk: [
+    "+, -, * 결과 타입 표의 모든 칸은 옮기지 않았어요. 원문 abencds_arithmetic_expression_v2.htm 표를 확인해요."
+  ]
 },
 "CDS: 집계식 (SUM, COUNT, AVG ...)": {
-  src: ["abencds_avg_as_v2.htm"],
+  lvl: "심화", pre: ["CDS: WHERE, GROUP BY, HAVING (View Entity)", "SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)"],
+  p: ["arg는 LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB를 뺀 모든 타입이 돼요. 리터럴, 필드, 파라미터, 세션 변수, 경로 식, CASE, CAST, 내장 함수, 산술식, $projection 재사용 식을 쓸 수 있어요.", "NULL 처리: arg가 NULL인 행은 무시해요(COUNT DISTINCT도 NULL을 세지 않아요). 모든 행이 NULL일 때만 결과가 NULL이에요."],
   g: [
     ["집계 함수", [
       ["MAX( [ALL|DISTINCT] arg ) / MIN( ... )", "가장 큰 / 작은 값. 결과 타입은 arg 타입", "max( fldate )"],
@@ -121,24 +122,21 @@ Object.assign(DETAIL, {
       ["값 범위 규칙", "arg가 정수면 DEC·QUAN dtype의 정수 자리가 INT1 3, INT2 5, INT4 10, INT8 19 이상. arg가 DEC·QUAN이면 정수·소수 자리 모두 같거나 커야 해요. DECFLOAT16이면 DECFLOAT16/34", ""]
     ], ["dtype", "뜻", "예"]]
   ],
-  p: [
-    "arg는 LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB를 뺀 모든 타입이 돼요. 리터럴, 필드, 파라미터, 세션 변수, 경로 식, CASE, CAST, 내장 함수, 산술식, $projection 재사용 식을 쓸 수 있어요.",
-    "NULL 처리: arg가 NULL인 행은 무시해요(COUNT DISTINCT도 NULL을 세지 않아요). 모든 행이 NULL일 때만 결과가 NULL이에요."
-  ],
   n: [
     "집계식을 쓰면 GROUP BY가 필요해요(→ [[CDS: WHERE, GROUP BY, HAVING (View Entity)]]). 결과 타입은 활성화할 때 정해져요.",
     "arg가 금액·수량·계산된 수량이면 결과에도 참조 어노테이션이 필요할 수 있어요.",
     "ABAP SQL에만 있는 집계 함수(MEDIAN 등)는 [[SQL 집계 함수 목록 (MEDIAN, STDDEV, STRING_AGG ...)]]를 봐요."
   ],
-  chk: ["금액·수량 피연산자일 때 집계 함수별 결과 타입 표는 옮기지 않았어요(abencds_aggregate_functions_v2.htm)."]
+  chk: [
+    "금액·수량 피연산자일 때 집계 함수별 결과 타입 표는 옮기지 않았어요(abencds_aggregate_functions_v2.htm)."
+  ],
+  src: [
+    "abencds_avg_as_v2.htm"
+  ]
 },
 "CDS: CASE (View Entity)": {
-  src: ["abencds_simple_case_expression_v2.htm", "abencds_searched_case_expr_v2.htm"],
-  p: [
-    "단순 CASE: CASE operand WHEN operand1 THEN result1 [WHEN ...] [ELSE resultn | ELSE NULL] END. operand를 operand1, operand2 ...와 비교해서 처음 같은 것의 THEN 값을 돌려줘요.",
-    "복합 CASE: CASE WHEN cds_cond1 THEN result1 [WHEN ...] [ELSE resultn | ELSE NULL] END. 조건을 차례로 평가해 처음 참인 것의 THEN 값을 돌려줘요.",
-    "맞는 것이 없으면 ELSE resultn은 그 값, ELSE NULL이나 ELSE 생략은 NULL을 돌려줘요. 결과 타입은 활성화할 때 모든 THEN·ELSE 피연산자로 정해지고, 이들은 서로 호환돼야 해요. 선택 목록과 다른 식 안에 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: ["CDS: DEFINE TYPE ... ENUM (Enumerated Type)", "CASE (SQL 식)"],
+  p: ["단순 CASE: CASE operand WHEN operand1 THEN result1 [WHEN ...] [ELSE resultn | ELSE NULL] END. operand를 operand1, operand2 ...와 비교해서 처음 같은 것의 THEN 값을 돌려줘요.", "복합 CASE: CASE WHEN cds_cond1 THEN result1 [WHEN ...] [ELSE resultn | ELSE NULL] END. 조건을 차례로 평가해 처음 참인 것의 THEN 값을 돌려줘요.", "맞는 것이 없으면 ELSE resultn은 그 값, ELSE NULL이나 ELSE 생략은 NULL을 돌려줘요. 결과 타입은 활성화할 때 모든 THEN·ELSE 피연산자로 정해지고, 이들은 서로 호환돼야 해요. 선택 목록과 다른 식 안에 쓸 수 있어요."],
   g: [
     ["피연산자 규칙", [
       ["단순 CASE의 operand·WHEN·THEN", "리터럴, 필드, 파라미터, 세션 변수, 산술식, 집계식, 다른 CASE, CAST, 내장 함수, 스칼라 함수, 경로 식, $projection, 열거 요소. LCHR, LRAW, STRING, RAWSTRING, GEOM_EWKB 안 돼요.", ""],
@@ -152,15 +150,15 @@ Object.assign(DETAIL, {
   n: [
     "AND로 엮은 조건의 평가 순서는 정해져 있지 않아요. 0으로 나누기를 피하려면 CASE를 써요(→ [[CDS: 조건 (cds_cond)]]).",
     "열거 요소를 쓸 때의 특별 규칙은 [[CDS: DEFINE TYPE ... ENUM (Enumerated Type)]]을 봐요. ABAP SQL의 CASE는 [[CASE (SQL 식)]]를 봐요."
+  ],
+  src: [
+    "abencds_simple_case_expression_v2.htm",
+    "abencds_searched_case_expr_v2.htm"
   ]
 },
 "CDS: CAST (View Entity)": {
-  src: ["abencds_cast_expression_rules_v2.htm"],
-  p: [
-    "operand에는 리터럴, 파라미터, 세션 변수, 필드, 집계식, 경로 식, 내장 함수, 스칼라 함수, 산술식, CASE, 다른 CAST를 쓸 수 있어요.",
-    "PRESERVING TYPE은 대상이 Data Element나 CDS Simple Type일 때만 쓸 수 있고, 이때 Built-in 타입·길이·소수 자리가 정확히 같아야 해요(의미 정보만 바꾸는 CAST). Built-in 타입이 대상이면 쓸 수 없어요.",
-    "어떤 타입끼리 바꿀 수 있는지는 원본의 변환 표에 정해져 있어요. 기술적으로 같은 타입이면 내용이 그대로 옮겨져요."
-  ],
+  lvl: "심화", pre: ["CAST (SQL 식)"],
+  p: ["operand에는 리터럴, 파라미터, 세션 변수, 필드, 집계식, 경로 식, 내장 함수, 스칼라 함수, 산술식, CASE, 다른 CAST를 쓸 수 있어요.", "PRESERVING TYPE은 대상이 Data Element나 CDS Simple Type일 때만 쓸 수 있고, 이때 Built-in 타입·길이·소수 자리가 정확히 같아야 해요(의미 정보만 바꾸는 CAST). Built-in 타입이 대상이면 쓸 수 없어요.", "어떤 타입끼리 바꿀 수 있는지는 원본의 변환 표에 정해져 있어요. 기술적으로 같은 타입이면 내용이 그대로 옮겨져요."],
   g: [
     ["주요 변환 규칙", [
       ["숫자 → 숫자", "INT1/2/4/8, DEC, QUAN, DECFLOAT16/34로 가능. CURR·FLTP 대상은 DECFLOAT 원본 빼고 가능. 범위를 넘으면 예외(ABAP에서 CX_SY_OPEN_SQL_DB). DEC·CURR·QUAN 대상은 남는 소수 자리를 반올림 없이 잘라요", "cast( seatsmax as abap.dec( 10, 0 ) )"],
@@ -175,15 +173,16 @@ Object.assign(DETAIL, {
     "DEC를 문자로 바꿀 때 소수점 앞뒤의 불필요한 0이 남는지는 DB에 따라 달라요.",
     "CAST는 금액·수량 참조 정보를 다루지 않아요. ABAP SQL의 CAST는 [[CAST (SQL 식)]]를 봐요."
   ],
-  chk: ["NUMC·DATS·TIMS·CLNT 등 원본 타입별 허용 대상 표 전체는 옮기지 않았어요(abencds_cast_expression_rules_v2.htm)."]
+  chk: [
+    "NUMC·DATS·TIMS·CLNT 등 원본 타입별 허용 대상 표 전체는 옮기지 않았어요(abencds_cast_expression_rules_v2.htm)."
+  ],
+  src: [
+    "abencds_cast_expression_rules_v2.htm"
+  ]
 },
 "CDS: SQL 함수 (숫자·문자열·COALESCE)": {
-  src: ["abencds_builtin_functions_v2.htm", "abencds_sql_functions_numeric_v2.htm", "abencds_sql_functions_character_v2.htm", "abencds_coalesce_expression_v2.htm"],
-  p: [
-    "View Entity의 내장 함수는 SQL 함수(숫자, 문자열, COALESCE)와 특수 함수(변환, 날짜·시각)로 나뉘어요. 선택 목록과 식의 피연산자 자리에 쓸 수 있어요.",
-    "인자 하나라도 NULL이면 결과는 NULL이에요(COALESCE 제외). 잘못된 값이나 결과 범위 초과는 예외를 일으켜요.",
-    "인자로는 알맞은 타입의 리터럴, 세션 변수, 필드, 경로 식, 파라미터, $projection, 스칼라 함수, 다른 내장 함수, 산술식, 집계식, CAST, CASE를 쓸 수 있어요."
-  ],
+  lvl: "심화", pre: ["SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)", "SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)"],
+  p: ["View Entity의 내장 함수는 SQL 함수(숫자, 문자열, COALESCE)와 특수 함수(변환, 날짜·시각)로 나뉘어요. 선택 목록과 식의 피연산자 자리에 쓸 수 있어요.", "인자 하나라도 NULL이면 결과는 NULL이에요(COALESCE 제외). 잘못된 값이나 결과 범위 초과는 예외를 일으켜요.", "인자로는 알맞은 타입의 리터럴, 세션 변수, 필드, 경로 식, 파라미터, $projection, 스칼라 함수, 다른 내장 함수, 산술식, 집계식, CAST, CASE를 쓸 수 있어요."],
   g: [
     ["숫자 함수", [
       ["ABS(arg)", "절댓값. 정수, DEC, CURR, QUAN, DECFLOAT, FLTP → arg 타입", "abs( a )"],
@@ -199,12 +198,7 @@ Object.assign(DETAIL, {
       ["INSTR(arg, sub)", "sub가 처음 나오는 위치(대소문자 구분), 없으면 0. INT4", "instr( cityfrom, 'BURG' )"],
       ["LEFT(arg, len) / RIGHT(arg, len)", "왼쪽 / 오른쪽 len자", "left( carrname, 3 )"],
       ["LENGTH(arg)", "뒤 공백을 뺀 글자 수. INT4", "length( carrname )"],
-      ["LOWER(arg) / UPPER(arg)", "소문자 / 대문자(NUMC, DATS, TIMS 제외)", "upper( cityfrom )"],
-      ["LPAD(arg, len, src) / RPAD(...)", "길이 len으로 맞추고 왼쪽 / 오른쪽을 src로 채워요", "lpad( connid, 6, '0' )"],
-      ["LTRIM(arg, char) / RTRIM(arg, char)", "앞 / 뒤의 char 문자(와 뒤 공백) 지우기", "ltrim( connid, '0' )"],
-      ["REPLACE(a1, a2, a3)", "a1 안의 a2를 모두 a3로(대소문자 구분)", "replace( cityfrom, ' ', '_' )"],
-      ["REPLACE_REGEXPR(PCRE =>, VALUE =>, WITH =>, RESULT_LENGTH => [, OCCURRENCE =>][, CASE_SENSITIVE =>][, SINGLE_LINE =>][, MULTI_LINE =>][, UNGREEDY =>])", "PCRE 정규식 바꾸기. RESULT_LENGTH 1~1333 필수, OCCURRENCE 기본은 모두(ALL), CASE_SENSITIVE 기본 'true', 나머지 기본 'false'. 결과 SSTRING", "replace_regexpr( pcre => '\\\\s+', value => cityfrom, with => ' ', result_length => 40 )"],
-      ["SUBSTRING(arg, pos, len)", "pos부터 len자", "substring( fldate, 1, 4 )"]
+      ["LOWER(arg) / UPPER(arg)", "소문자 / 대문자(NUMC, DATS, TIMS 제외)", "upper( cityfrom )"]
     ], ["함수", "뜻", "예"]],
     ["COALESCE(arg1, arg2)", [
       ["동작", "arg1이 NULL이 아니면 arg1, NULL이면 arg2. 둘 다 NULL이면 NULL", "coalesce( p.cityfrom, '-' )"],
@@ -215,11 +209,18 @@ Object.assign(DETAIL, {
     "SQL 함수 DIV·MOD는 ABAP 연산자 DIV·MOD와 부호 처리가 달라요. SQL MOD는 음수가 나올 수 있어서 DIV 결과 × arg2 + MOD 결과 = arg1이 돼요. ABAP MOD는 양수만 돌려줘요.",
     "CURR·QUAN은 지금 앞에 마이너스 부호를 붙여 쓸 수 없어요(ABS(-curr) 불가).",
     "REPLACE_REGEXPR의 PCRE를 리터럴로 쓰면 역슬래시 하나를 \\\\\\\\(네 개)로 써야 해요. 확장 모드로 해석하지 않아요.",
-    "결과 문자열 타입은 인자 중 SSTRING이 있으면 SSTRING, 아니면 CHAR예요. ABAP SQL 쪽은 [[SQL 숫자 함수 (ABS, CEIL, DIV, MOD, ROUND ...)]], [[SQL 문자열 함수 (CONCAT, SUBSTRING, REPLACE_REGEXPR ...)]]를 봐요."
+    "나머지 옵션과 주의는 [[CDS: SQL 함수 (숫자·문자열·COALESCE), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_builtin_functions_v2.htm",
+    "abencds_sql_functions_numeric_v2.htm",
+    "abencds_sql_functions_character_v2.htm",
+    "abencds_coalesce_expression_v2.htm"
   ]
 },
 "CDS: 변환 함수 (FLTP_TO_DEC, UNIT_CONVERSION, CURRENCY_CONVERSION ...)": {
-  src: ["abencds_special_functions_v2.htm", "abencds_conversion_functions_v2.htm", "abencds_conv_func_types_v2.htm"],
+  lvl: "심화", pre: ["UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)", "SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)"],
+  p: ["이 함수들은 일반 CAST로 할 수 없는 특별한 변환을 해요. 인자가 NULL이면 결과도 NULL이에요.", "UNIT_CONVERSION, CURRENCY_CONVERSION은 키워드 파라미터(이름 => 값)로 부르고, 일부는 생략할 수 있어요. GET_NUMERIC_VALUE, CURR_TO_DECFLOAT_AMOUNT는 위치 파라미터 하나예요."],
   g: [
     ["타입 변환 함수", [
       ["FLTP_TO_DEC( arg AS dtype )", "FLTP 값을 팩 숫자로. dtype은 DEC, CURR, QUAN(Built-in, Data Element, Simple Type)", "fltp_to_dec( f as abap.dec( 15, 2 ) )"],
@@ -235,22 +236,22 @@ Object.assign(DETAIL, {
       ["CURR_TO_DECFLOAT_AMOUNT( arg )", "CURR 금액 필드를 DECFLOAT34 금액 필드로", "curr_to_decfloat_amount( price )"]
     ], ["함수", "뜻", "예"]]
   ],
-  p: [
-    "이 함수들은 일반 CAST로 할 수 없는 특별한 변환을 해요. 인자가 NULL이면 결과도 NULL이에요.",
-    "UNIT_CONVERSION, CURRENCY_CONVERSION은 키워드 파라미터(이름 => 값)로 부르고, 일부는 생략할 수 있어요. GET_NUMERIC_VALUE, CURR_TO_DECFLOAT_AMOUNT는 위치 파라미터 하나예요."
-  ],
   n: [
     "DECIMAL_SHIFT 함수는 View Entity에서 지원하지 않아요.",
     "ABAP SQL 쪽은 [[UNIT_CONVERSION, CURRENCY_CONVERSION (SQL)]], [[SQL 타입 변환 함수 (BINTOHEX, HEXTOBIN, TO_CLOB, TO_BLOB, AS_GEO_JSON)]]을 봐요."
   ],
-  chk: ["UNIT_CONVERSION·CURRENCY_CONVERSION 각 파라미터의 허용 타입·실제 값 종류 표는 요약만 했어요(abencds_conv_func_unit_curr_v2.htm)."]
+  chk: [
+    "UNIT_CONVERSION·CURRENCY_CONVERSION 각 파라미터의 허용 타입·실제 값 종류 표는 요약만 했어요(abencds_conv_func_unit_curr_v2.htm)."
+  ],
+  src: [
+    "abencds_special_functions_v2.htm",
+    "abencds_conversion_functions_v2.htm",
+    "abencds_conv_func_types_v2.htm"
+  ]
 },
 "CDS: 날짜·시각 함수 (DATS_, TSTMP_, UTCL_ ...)": {
-  src: ["abencds_date_functions_v2.htm", "abencds_time_functions_v2.htm", "abencds_timestamp_functions_v2.htm", "abencds_timezone_functions_v2.htm", "abencds_date_time_conversions_v2.htm"],
-  p: [
-    "모두 위치 파라미터로 부르고 생략할 수 있는 파라미터는 없어요(UTCL_CURRENT, TSTMP_CURRENT_UTCTIMESTAMP는 인자 없음). 실제 값으로 필드, 리터럴, 파라미터, 경로 식, 내장 함수, 스칼라 함수, 식, $projection을 쓸 수 있어요. on_error, on_initial, on_null에는 리터럴만 돼요.",
-    "실제 값 하나라도 NULL이면 결과는 NULL이에요. 시간대 변환은 ABAP 시간대 규칙과 그 시스템 테이블을 써서, 테이블이 올바르게 채워져 있어야 해요."
-  ],
+  lvl: "심화", pre: ["SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)"],
+  p: ["모두 위치 파라미터로 부르고 생략할 수 있는 파라미터는 없어요(UTCL_CURRENT, TSTMP_CURRENT_UTCTIMESTAMP는 인자 없음). 실제 값으로 필드, 리터럴, 파라미터, 경로 식, 내장 함수, 스칼라 함수, 식, $projection을 쓸 수 있어요. on_error, on_initial, on_null에는 리터럴만 돼요.", "실제 값 하나라도 NULL이면 결과는 NULL이에요. 시간대 변환은 ABAP 시간대 규칙과 그 시스템 테이블을 써서, 테이블이 올바르게 채워져 있어야 해요."],
   g: [
     ["날짜·시각 함수", [
       ["DATN_DAYS_BETWEEN(d1,d2) / DATN_ADD_DAYS(d,days) / DATN_ADD_MONTHS(d,months)", "DATN 날짜 차이·더하기", "datn_add_days( d, 1 )"],
@@ -264,22 +265,23 @@ Object.assign(DETAIL, {
       ["TSTMP_IS_VALID(tstmp) / TSTMP_CURRENT_UTCTIMESTAMP()", "DEC 15 타임스탬프 검사, 현재 UTC 타임스탬프", ""],
       ["TSTMP_SECONDS_BETWEEN(t1,t2,on_error) / TSTMP_ADD_SECONDS(t,sec,on_error)", "DEC 15 타임스탬프 초 차이·더하기", ""],
       ["ABAP_SYSTEM_TIMEZONE(clnt,on_error) / ABAP_USER_TIMEZONE(user,clnt,on_error)", "시스템 / 사용자 시간대", "abap_user_timezone( $session.user, $session.client, 'NULL' )"]
-    ], ["함수", "뜻", "예"]],
-    ["날짜·시간 변환", [
-      ["TSTMP_TO_DATS / TSTMP_TO_TIMS / TSTMP_TO_DST (tstmp,tzone,clnt,on_error)", "DEC 15 타임스탬프에서 시간대별 지역 날짜 / 시각 / 서머타임 표시", ""],
-      ["DATS_TIMS_TO_TSTMP(date,time,tzone,clnt,on_error)", "지역 날짜·시각 → 타임스탬프", ""],
-      ["TSTMPL_TO_UTCL(tstmpl,on_error,on_initial) / TSTMPL_FROM_UTCL(utcl,on_null)", "TIMESTAMPL(DEC 21,7) ↔ UTCLONG (시간대 계산 없음)", ""],
-      ["DATS_TO_DATN(dats,on_error,on_initial) / DATS_FROM_DATN(datn,on_null)", "DATS ↔ DATN", ""],
-      ["TIMS_TO_TIMN(tims,on_error) / TIMS_FROM_TIMN(timn,on_null)", "TIMS ↔ TIMN", ""],
-      ["on_error / on_initial / on_null", "CHAR(10) 리터럴 'FAIL'(예외), 'NULL'(NULL), 'INITIAL'(초기값). 대소문자 구분, 잘못 쓰면 예외", "'NULL'"]
     ], ["함수", "뜻", "예"]]
   ],
   n: [
     "View Entity에서는 현재 시스템 시각을 직접 읽을 수 없어요. 입력 파라미터에 @Environment.systemField: #SYSTEM_TIME을 붙여 넘겨요.",
-    "이 변환들은 ABAP의 CONVERT TIME STAMP 같은 기능을 DB로 옮긴 것이에요. 없는 변환은 AMDP·Native SQL에서 HANA 함수를 써요. ABAP SQL 쪽은 [[SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)]]를 봐요."
+    "이 변환들은 ABAP의 CONVERT TIME STAMP 같은 기능을 DB로 옮긴 것이에요. 없는 변환은 AMDP·Native SQL에서 HANA 함수를 써요. ABAP SQL 쪽은 [[SQL 날짜·시각 함수 (DATS_, DATN_, EXTRACT_, ADD_DAYS ...)]]를 봐요.",
+    "나머지 옵션과 주의는 [[CDS: 날짜·시각 함수 (DATS_, TSTMP_, UTCL_ ...), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abencds_date_functions_v2.htm",
+    "abencds_time_functions_v2.htm",
+    "abencds_timestamp_functions_v2.htm",
+    "abencds_timezone_functions_v2.htm",
+    "abencds_date_time_conversions_v2.htm"
   ]
 },
 "CDS: $projection (식 재사용)": {
+  lvl: "심화", pre: ["CDS: ASSOCIATION (View Entity)"],
   g: [
     ["규칙", [
       ["쓸 수 있는 곳", "선택 목록의 식 안, Association ON 조건", "$projection.FreeSeats * 2"],
@@ -295,11 +297,12 @@ Object.assign(DETAIL, {
   ]
 },
 "CDS: 조건 (cds_cond)": {
-  src: ["abencds_cond_expr_comp_v2.htm", "abencds_cond_expr_types_v2.htm", "abencds_cond_expr_betw_v2.htm", "abencds_cond_expr_like_v2.htm", "abencds_cond_expr_null_v2.htm", "abencds_cond_expr_initial_v2.htm", "abencds_cond_expr_operands_v2.htm"],
+  lvl: "심화", pre: ["SQL 조건: LIKE ... ESCAPE", "ABAP SQL: 조건 (sql_cond)"],
+  p: ["cds_cond는 관계식 하나, 또는 NOT, AND, OR와 괄호로 엮은 논리식이에요. NOT이 AND보다, AND가 OR보다 먼저 묶여요. 괄호로 바꿀 수 있어요.", "SQL에서는 AND로 엮은 두 식의 평가 순서가 정해져 있지 않아 DB마다 다를 수 있어요. 그래서 col1 <> 0 AND col2 / col1 > 1 도 예외가 날 수 있어요. 이런 경우 CASE를 써요."],
   g: [
     ["관계식", [
       ["lhs =, <>, <, >, <=, >= rhs", "비교. 비교할 수 있는 타입 조합은 원본 '비교 가능한 타입' 표(필드끼리, 파라미터, 리터럴, 금액·수량)에 있어요", "carrid = 'LH'"],
-      ["lhs [NOT] BETWEEN rhs1 AND rhs2", "lhs >= rhs1 AND lhs <= rhs2 와 같아요", "fldate between $parameters.p_from and $parameters.p_to"],
+      ["lhs [NOT] BETWEEN rhs1 AND rhs2", "lhs >= rhs1 AND lhs <= rhs2 와 같아요", "fldate between $parameters.pa_from and $parameters.pa_to"],
       ["lhs [NOT] LIKE rhs [ESCAPE esc]", "패턴: % 는 아무 문자열(빈 것 포함), _ 는 아무 한 글자. 문자형만, rhs는 문자 리터럴만. ESCAPE는 길이 1 문자 리터럴(# 권장)", "cityfrom like 'NEW%'"],
       ["lhs IS [NOT] NULL", "NULL인지. STRING, RAWSTRING, GEOM_EWKB는 안 돼요", "p.carrid is null"],
       ["lhs IS [NOT] INITIAL", "타입 초기값인지. CLNT, DECFLOAT16/34, DF16_*, DF34_*, LCHR, STRING, RAW, RAWSTRING, DATN, TIMN, UTCL, GEOM_EWKB는 안 돼요", "planetype is not initial"]
@@ -311,24 +314,27 @@ Object.assign(DETAIL, {
       ["복합 CASE WHEN", "CDS: CASE (View Entity) 참고", ""]
     ], ["위치", "참고", "예"]]
   ],
-  p: [
-    "cds_cond는 관계식 하나, 또는 NOT, AND, OR와 괄호로 엮은 논리식이에요. NOT이 AND보다, AND가 OR보다 먼저 묶여요. 괄호로 바꿀 수 있어요.",
-    "SQL에서는 AND로 엮은 두 식의 평가 순서가 정해져 있지 않아 DB마다 다를 수 있어요. 그래서 col1 <> 0 AND col2 / col1 > 1 도 예외가 날 수 있어요. 이런 경우 CASE를 써요."
-  ],
   n: [
     "lhs가 NULL이면 CDS의 lhs LIKE '%'는 참이 아니에요. ABAP SQL에서는 참이에요(→ [[SQL 조건: LIKE ... ESCAPE]]).",
     "끝 공백을 찾으려고 와일드카드로 끝나는 패턴을 쓰지 마세요. 결과가 DB마다 달라요. ESCAPE 문자 뒤에 와일드카드나 ESCAPE 문자 자신이 아니면 문법 오류예요.",
     "IS INITIAL은 타입 초기값 검사용이고 IS NULL과 달라요. ABAP SQL 조건은 [[ABAP SQL: 조건 (sql_cond)]]를 봐요."
   ],
-  chk: ["비교 가능한 타입 표(abencds_cond_expr_types_v2.htm)의 칸별 조합은 옮기지 않았어요."]
+  chk: [
+    "비교 가능한 타입 표(abencds_cond_expr_types_v2.htm)의 칸별 조합은 옮기지 않았어요."
+  ],
+  src: [
+    "abencds_cond_expr_comp_v2.htm",
+    "abencds_cond_expr_types_v2.htm",
+    "abencds_cond_expr_betw_v2.htm",
+    "abencds_cond_expr_like_v2.htm",
+    "abencds_cond_expr_null_v2.htm",
+    "abencds_cond_expr_initial_v2.htm",
+    "abencds_cond_expr_operands_v2.htm"
+  ]
 },
 "CDS: 경로 식 (path_expr, 필터, 카디널리티, 조인 종류)": {
-  src: ["abencds_path_expr_attr_v2.htm", "abencds_path_expr_card_v2.htm", "abencds_path_expr_jointype_v2.htm", "abencds_path_expression_filter_v2.htm"],
-  p: [
-    "모양: [source.]_assoc1[parameters][attributes][._assoc2[parameters][attributes] ...]. 첫 Association은 현재 뷰에서 정의했거나 데이터 소스(View Entity, Hierarchy)가 공개한 것이어야 해요. 다음 Association은 앞 Association 대상이 공개한 것이에요. 일반·to-child·to-parent Association을 섞을 수 있어요. Abstract Entity·Custom Entity에 정의된 Association은 쓸 수 없어요.",
-    "대상에 입력 파라미터가 있으면 _assoc 뒤에 ( p : 값 )으로 넘겨요. 선택 목록에서 Association을 공개만 할 때는 넘길 수 없어요.",
-    "속성 모양: [ [cardinality] [INNER | LEFT OUTER] [WHERE] [cds_cond] ]. 조인 종류를 쓰면 필터 앞에 WHERE를 꼭 쓰고, 안 쓰면 WHERE를 쓰지 않아요."
-  ],
+  lvl: "심화", pre: ["SQL 경로 식 (\\_assoc)"],
+  p: ["모양: [source.]_assoc1[parameters][attributes][._assoc2[parameters][attributes] ...]. 첫 Association은 현재 뷰에서 정의했거나 데이터 소스(View Entity, Hierarchy)가 공개한 것이어야 해요. 다음 Association은 앞 Association 대상이 공개한 것이에요. 일반·to-child·to-parent Association을 섞을 수 있어요. Abstract Entity·Custom Entity에 정의된 Association은 쓸 수 없어요.", "대상에 입력 파라미터가 있으면 _assoc 뒤에 ( p : 값 )으로 넘겨요. 선택 목록에서 Association을 공개만 할 때는 넘길 수 없어요.", "속성 모양: [ [cardinality] [INNER | LEFT OUTER] [WHERE] [cds_cond] ]. 조인 종류를 쓰면 필터 앞에 WHERE를 꼭 쓰고, 안 쓰면 WHERE를 쓰지 않아요."],
   g: [
     ["경로 식 쓰는 곳과 기본 조인", [
       ["선택 목록에서 Association 공개", "조인 없음", "_Carrier"],
@@ -349,6 +355,12 @@ Object.assign(DETAIL, {
     "카디널리티만 단독으로 [ ] 안에 쓸 수 없고 필터와 함께 써야 해요. to-one으로 지정하면 필터를 붙인 경로나 to-many 경로를 WHERE·HAVING에 써도 문법 오류가 나지 않지만, 실행할 때 정말 한 건인지 검사하지는 않아요.",
     "필터를 주지 않으면 Association의 기본 필터(WITH DEFAULT FILTER)가 쓰여요. View Entity는 여러 경로의 필터를 의미로 비교해서 같으면 조인을 한 번만 만들어요(성능에 좋아요).",
     "ADT의 DDL 편집기에서 생성된 SQL DDL 문을 보면 실제 조인 구성을 확인할 수 있어요. ABAP SQL의 경로 식은 [[SQL 경로 식 (\\_assoc)]]을 봐요."
+  ],
+  src: [
+    "abencds_path_expr_attr_v2.htm",
+    "abencds_path_expr_card_v2.htm",
+    "abencds_path_expr_jointype_v2.htm",
+    "abencds_path_expression_filter_v2.htm"
   ]
 }
 });

@@ -17,10 +17,8 @@ D.push(
 
 Object.assign(DETAIL, {
 "RAP BDL: managed / unmanaged (Implementation Type)": {
-  src: ["abenbdl_bdef_header.htm"],
-  p: [
-    "BDEF 헤더는 BO 전체에 대한 속성을 정해요. 구현 타입만 필수이고 나머지는 선택이에요. 헤더 뒤에는 define behavior for로 시작하는 엔티티 동작 정의나 define [own] authorization context로 시작하는 권한 컨텍스트가 와요."
-  ],
+  lvl: "심화", pre: [],
+  p: ["BDEF 헤더는 BO 전체에 대한 속성을 정해요. 구현 타입만 필수이고 나머지는 선택이에요. 헤더 뒤에는 define behavior for로 시작하는 엔티티 동작 정의나 define [own] authorization context로 시작하는 권한 컨텍스트가 와요."],
   g: [
     ["구현 타입", [
       ["managed", "transactional buffer와 표준 동작을 managed RAP BO provider가 처리. 처음부터 새로 만드는 개발(greenfield)에 추천", "managed;"],
@@ -35,13 +33,19 @@ Object.assign(DETAIL, {
       ["strict[(version)];", "BDEF Strict Mode", "strict(2);"],
       ["extensible;", "BDEF 확장 허용", ""],
       ["with draft;", "Draft 처리", ""],
-      ["with privileged mode disabling ContextName;", "Privileged Mode", ""],
-      ["foreign entity EntityName;", "다른 BO 엔티티를 응답에 포함", ""]
+      ["with privileged mode disabling ContextName;", "Privileged Mode", ""]
     ], ["요소", "의미", "예"]]
   ],
-  n: ["implementation managed처럼 implementation을 앞에 붙이는 표기는 Obsolete예요. Strict Mode에서는 구문 오류예요."]
+  n: [
+    "implementation managed처럼 implementation을 앞에 붙이는 표기는 Obsolete예요. Strict Mode에서는 구문 오류예요.",
+    "나머지 옵션과 주의는 [[RAP BDL: managed / unmanaged (Implementation Type), 세부]]에 모아 뒀어요."
+  ],
+  src: [
+    "abenbdl_bdef_header.htm"
+  ]
 },
 "RAP BDL: implementation in class ... unique": {
+  lvl: "심화", pre: [],
   g: [
     ["BO 종류별 Behavior Pool 필요 여부", [
       ["managed", "필요 없을 수도 있어요. 표준 동작과 association 동작은 구현 없이 동작해요. 비표준 동작, validation 등 provider가 처리 못 하는 요소가 있으면 필요", ""],
@@ -54,10 +58,14 @@ Object.assign(DETAIL, {
       ["구현 그룹", "본문의 group마다 클래스. 이때 엔티티에는 클래스를 쓰면 안 되고 헤더 클래스는 가능해요.", "group g1 implementation in class zbp_travel_g1 unique { ... }"]
     ], ["위치", "효과", "예"]]
   ],
-  n: ["엔티티나 그룹의 동작은 지정한 Behavior Pool에서만 구현할 수 있어요. 다른 클래스에서 구현하면 오류예요.", "Strict Mode에서는 구현이 필요한 동작이 하나라도 있으면 Behavior Pool 지정이 필수이고(표준 CRUD만 있는 managed는 예외) unique도 빠지면 구문 오류예요.", "Behavior Pool 자체는 [[RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)]]에서 봐요."]
+  n: [
+    "엔티티나 그룹의 동작은 지정한 Behavior Pool에서만 구현할 수 있어요. 다른 클래스에서 구현하면 오류예요.",
+    "Strict Mode에서는 구현이 필요한 동작이 하나라도 있으면 Behavior Pool 지정이 필수이고(표준 CRUD만 있는 managed는 예외) unique도 빠지면 구문 오류예요.",
+    "Behavior Pool 자체는 [[RAP: ABAP Behavior Pool (CLASS ... FOR BEHAVIOR OF)]]에서 봐요."
+  ]
 },
 "RAP BDL: strict, strict(2)": {
-  src: ["abenbdl_strict_1.htm", "abenbdl_strict_2.htm"],
+  lvl: "심화", pre: [],
   g: [
     ["버전", [
       ["strict", "Strict Mode 버전 1", "strict;"],
@@ -76,16 +84,22 @@ Object.assign(DETAIL, {
       ["interface", "Strict Mode 없어요.", ""]
     ], ["종류", "규칙", "비고"]]
   ],
-  n: ["가장 최신 버전을 쓰는 것을 추천해요. extensible을 쓰거나 BDEF를 Released API로 내보낼 때는 Strict Mode가 필수예요.", "Strict Mode 구현은 RAP 프레임워크가 해요. Behavior Pool 구현은 필요 없어요.", "추가 요구사항 전체 목록은 원문이 RAP 개발 가이드로 넘겨요."],
-  chk: ["Strict Mode 버전별 전체 규칙 목록은 키워드 문서에 없고 RAP 개발 가이드(Strict Mode - Implementation Requirements)에 있어요. 위 표는 원문 예제에 나온 규칙만 모은 것이에요."]
+  n: [
+    "가장 최신 버전을 쓰는 것을 추천해요. extensible을 쓰거나 BDEF를 Released API로 내보낼 때는 Strict Mode가 필수예요.",
+    "Strict Mode 구현은 RAP 프레임워크가 해요. Behavior Pool 구현은 필요 없어요.",
+    "추가 요구사항 전체 목록은 원문이 RAP 개발 가이드로 넘겨요."
+  ],
+  chk: [
+    "Strict Mode 버전별 전체 규칙 목록은 키워드 문서에 없고 RAP 개발 가이드(Strict Mode - Implementation Requirements)에 있어요. 위 표는 원문 예제에 나온 규칙만 모은 것이에요."
+  ],
+  src: [
+    "abenbdl_strict_1.htm",
+    "abenbdl_strict_2.htm"
+  ]
 },
 "RAP BDL: with draft": {
-  src: ["abenbdl_draft_table.htm", "abenbdl_draft_query_view.htm"],
-  p: [
-    "with draft는 헤더에 써서 BO 전체를 draft 가능하게 해요. 엔티티 하나만 draft로 만들 수는 없어요. draft 데이터를 draft table에 쓰는 일은 모든 경우에 RAP transactional engine이 맡고, 개발자는 필요한 곳에서만 구현 출구(예: draft determine action Prepare)를 구현해요.",
-    "draft table은 CDS 엔티티에서 만든 DDIC DB 테이블에 기술 정보용 draft admin include(\"%admin\" : include sych_bdl_draft_admin_inc)를 붙인 것이에요. draft가 켜지면 BDEF 편집기의 quick fix로 자동 생성할 수 있어요.",
-    "query DraftQueryView를 붙이면 draft 데이터에 DCL(CDS 접근 제어)로 읽기 제한을 걸 수 있어요. 활성 테이블용 CDS view의 DCL은 draft 데이터에 적용되지 않기 때문이에요. draft query view는 draft table을 FROM에 쓰고 관리 필드까지 draft table의 모든 필드를 담은 CDS view entity(또는 Obsolete DDIC-based view)여야 해요(아니면 경고)."
-  ],
+  lvl: "심화", pre: [],
+  p: ["with draft는 헤더에 써서 BO 전체를 draft 가능하게 해요. 엔티티 하나만 draft로 만들 수는 없어요. draft 데이터를 draft table에 쓰는 일은 모든 경우에 RAP transactional engine이 맡고, 개발자는 필요한 곳에서만 구현 출구(예: draft determine action Prepare)를 구현해요.", "draft table은 CDS 엔티티에서 만든 DDIC DB 테이블에 기술 정보용 draft admin include(\"%admin\" : include sych_bdl_draft_admin_inc)를 붙인 것이에요. draft가 켜지면 BDEF 편집기의 quick fix로 자동 생성할 수 있어요.", "query DraftQueryView를 붙이면 draft 데이터에 DCL(CDS 접근 제어)로 읽기 제한을 걸 수 있어요. 활성 테이블용 CDS view의 DCL은 draft 데이터에 적용되지 않기 때문이에요. draft query view는 draft table을 FROM에 쓰고 관리 필드까지 draft table의 모든 필드를 담은 CDS view entity(또는 Obsolete DDIC-based view)여야 해요(아니면 경고)."],
   g: [
     ["함께 필요한 요소", [
       ["draft table DraftTableName", "draft 인스턴스를 저장할 DB 테이블. draft BO에서 필수예요.", "draft table ztravel_d"],
@@ -107,7 +121,14 @@ Object.assign(DETAIL, {
       ["projection, interface BDEF", "draft table과 query는 기반 BDEF에서 자동 상속(use draft). query 문법은 쓸 수 없어요", ""]
     ], ["상황", "규칙", "비고"]]
   ],
-  n: ["Edit을 암묵적으로 켜면 instance feature control이 자동으로 붙어 Behavior Pool 구현이 필요해요. 명시적으로 draft action Edit;을 쓰면 feature control 없이 쓸 수 있어요.", "draft 액션 자세히는 [[RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)]]에서 봐요."]
+  n: [
+    "Edit을 암묵적으로 켜면 instance feature control이 자동으로 붙어 Behavior Pool 구현이 필요해요. 명시적으로 draft action Edit;을 쓰면 feature control 없이 쓸 수 있어요.",
+    "draft 액션 자세히는 [[RAP BDL: draft action (Edit, Activate, Discard, Resume, Prepare)]]에서 봐요."
+  ],
+  src: [
+    "abenbdl_draft_table.htm",
+    "abenbdl_draft_query_view.htm"
+  ]
 },
 "RAP BDL: with privileged mode": {
   g: [
