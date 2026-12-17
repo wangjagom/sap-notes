@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서브스크린 호출 순서</title>
+<meta name="claude:search" content="ABAP 다이얼로그 프로그램의 서브스크린과 탭스트립에서 PBO·PAI가 어떤 순서로 실행되는지 맞추는 퀴즈 24문제. 왼쪽에는 상황, 지금 화면 모형, 스크린별 플로 로직 코드가 있고, 오른쪽에서 카드를 실행 순서대로 쌓거나 보기 하나를 골라 확인하면 단계별 이유와 실행 후 화면이 나옵니다. CALL SUBSCREEN 위치를 옮겨 새 문제를 만들 수 있고, 노트 정리 화면에 정적·동적 탭 비교표가 있습니다. 순서 맞추기 학습 도구.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;
+/* 레이아웃: 얇은 헤더, 왼쪽은 주어진 것(회색 바탕) · 오른쪽은 푸는 곳(흰 바탕), 아래에 고정 버튼 줄. 테두리 대신 면의 밝기로 구분한다 */
+--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+--gut:clamp(16px,2.6vw,36px);
+--bg:light-dark(#ffffff,#17171c);--pane:light-dark(#f4f5f7,#0f0f12);--card:light-dark(#ffffff,#1d1d24);
+--fill:light-dark(#f2f4f6,#25252d);--fill2:light-dark(#e5e8eb,#33333d);--tint:light-dark(rgba(2,32,71,.06),rgba(255,255,255,.09));--line:light-dark(#e9ecef,#2a2a33);
+--ink:light-dark(#191f28,#ececf0);--ink2:light-dark(#4e5968,#c2c2ca);--soft:light-dark(#6b7684,#9a9aa6);--faint:light-dark(#b0b8c1,#5d5d69);
+--blue:#3182f6;--blue-h:#1b64da;--blue-ink:light-dark(#1b64da,#6eb0ff);--blue-t:light-dark(#e8f3ff,#1a2b47);
+--red:#f04452;--red-h:#d22030;--red-ink:light-dark(#d22030,#ff7b86);--red-t:light-dark(#ffeeef,#3a1c21);
+--kw:light-dark(#1257d8,#7fb5ff);--lit:light-dark(#0b8043,#62d199)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;letter-spacing:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.lab{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.s{display:block}.s+.s{margin-top:4px}
+.s{text-wrap:pretty}.sit .s{text-wrap:balance}.nb{white-space:nowrap}
+.s.arrow{color:var(--blue-ink);font-weight:500}
+
+/* 틀 */
+.shell{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:0 28px;min-height:60px;padding:8px var(--gut);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.02em;white-space:nowrap;line-height:40px}
+.seg{display:flex;gap:4px;flex:1 1 auto}
+.seg button{height:40px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--soft);white-space:nowrap;transition:background .12s}
+.seg button:hover{background:var(--fill)}
+.seg button[aria-pressed=true]{color:var(--ink);background:var(--fill)}
+.seg #wipe{margin-left:auto}
+.seg small{font-size:13px;font-weight:500;color:var(--soft);margin-left:6px;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.seg{flex-basis:100%}}
+
+.split{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.pane{padding:clamp(20px,2.6vw,36px) var(--gut) 44px;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--fill2) transparent}
+.pane>*{flex:none}
+.left{background:var(--pane);gap:24px}
+.right{gap:24px}
+.right>*{width:100%}.right p{max-width:44em}
+@media(min-width:920px){.shell{height:100%}.split{min-height:0}.pane{overflow-y:auto}.right{scrollbar-gutter:stable;padding-right:calc(var(--gut) - 10px)}}
+@media(max-width:919px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* 왼쪽: 상황, 지금 화면, 코드 */
+.sit{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}
+.sit>:first-child{flex:1 1 260px}.sit>#before{flex:1 1 200px;max-width:260px}.sit>#before:empty{display:none}
+.sit .d{font-size:16px;font-weight:500;line-height:1.6}
+.sit .d .s+.s,.sum p .s+.s{margin-top:6px}
+.sit .src{font-size:13px;color:var(--soft);margin-top:10px}
+.sit select{margin-top:14px;width:100%;max-width:320px;font:inherit;font-size:15px;height:44px;border-radius:10px;border:0;background:var(--card);color:var(--ink);padding:0 12px}
+
+.mock{background:var(--card);border-radius:12px;font-size:13px;line-height:1.4;overflow:hidden}
+.mock .mt{padding:10px 12px 0;font-size:12px;font-weight:600;color:var(--soft)}
+.mock .mb{padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.mtabs{display:flex;gap:14px}
+.mtabs span{padding:1px 0 3px;font-weight:600;color:var(--faint);border-bottom:2px solid transparent}
+.mtabs span.on{color:var(--ink);border-color:var(--ink)}
+.marea{background:var(--fill);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.marea small{font-size:12px;color:var(--soft)}
+.marea b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mock.off .marea{background:var(--red-t)}.mock.off .marea b{color:var(--red-ink)}
+.mock p{font-size:12px;color:var(--soft)}
+.mock.off p{color:var(--red-ink);font-weight:600}
+.mock .none{padding:8px 12px 12px;color:var(--soft)}
+
+.code-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin-bottom:8px}
+.code-h .lab{margin:0}
+.mini{height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink2);background:var(--tint);white-space:nowrap}
+.mini:hover{color:var(--ink)}
+.mini[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.src-wrap{display:flex;flex-direction:column;gap:10px;border-radius:14px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--fill2) transparent}
+.scr{width:max-content;min-width:100%;background:var(--card);border-radius:14px;padding:4px 0 14px}
+.scr-h{display:flex;align-items:baseline;gap:8px;padding:10px 18px 8px 42px;font-size:13px;color:var(--soft)}
+.scr-h b{font:600 14px/1.4 var(--mono);color:var(--ink);letter-spacing:0}
+.ln{display:flex;align-items:center;font:14px/24px var(--mono);letter-spacing:0;white-space:pre;padding-right:18px;width:max-content;min-width:100%}
+.ln i{font-style:normal;font-size:12px;width:42px;flex:none;text-align:right;padding-right:14px;color:var(--faint);user-select:none}
+.ln code{font:inherit;white-space:pre;color:var(--ink);flex:none}
+.ln.call{background:var(--blue-t)}
+.kw{color:var(--kw)}.lit{color:var(--lit)}.cm{color:var(--soft)}
+.ln .ed{margin-left:auto;display:flex;gap:4px;padding-left:12px;position:sticky;right:10px;background:var(--card)}
+.ln.call .ed{background:var(--blue-t)}
+.ln .ed button{width:30px;height:22px;border-radius:6px;background:var(--tint);color:var(--ink2);font:13px/1 var(--sans)}
+.ln .ed button:hover{background:var(--fill2)}
+.ln.add{padding-top:6px}
+.ln.add button{margin-left:42px;color:var(--blue-ink);background:var(--blue-t);border-radius:8px;padding:2px 10px;font:13px/24px var(--mono)}
+
+/* 오른쪽: 문제 */
+.stage{display:flex;flex-direction:column;gap:4px}
+.st-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;font-weight:600}
+.st-no{color:var(--blue-ink);font-variant-numeric:tabular-nums}.st-no small{font-size:inherit;font-weight:500;color:var(--soft)}
+.st-top b{font-weight:600;color:var(--soft)}
+.chip{font-size:12px;font-weight:600;color:var(--blue-ink);background:var(--blue-t);border-radius:6px;padding:1px 7px}
+.sgs{display:flex;gap:4px}
+.sg{flex:1 1 0;height:24px;position:relative}
+.sg::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:4px;background:var(--faint);transition:background .12s}
+.sg:disabled{cursor:default}.sg:disabled::before{background:var(--fill2)}
+.sg.ok::before{background:var(--blue)}
+.sg.cur::before{top:8px;height:8px;background:var(--ink)}.sg.cur.ok::before{background:var(--blue)}
+.sg:not(:disabled):not(.cur):hover::before{background:var(--soft)}.sg.ok:not(.cur):hover::before{background:var(--blue-h)}
+.ask{font-size:clamp(22px,2.3vw,28px);line-height:1.35;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.help{font-size:15px;color:var(--soft);margin-top:8px}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:8px}
+ol.steps>li{counter-increment:n;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+ol.steps>li::before{content:counter(n);align-self:start;line-height:52px;text-align:center;font-size:14px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+ol.steps>li.r::before{color:var(--blue-ink)}
+ol.steps>li.w::before{color:var(--red-ink)}
+.slot{min-height:52px;border:1.5px dashed var(--fill2);border-radius:14px;display:flex;align-items:center;padding:0 16px;font-size:14px;color:var(--soft)}
+li>.slot,#why .tl{grid-column:2/-1}
+li:not(:first-child)>.slot{margin-right:80px}
+.mv{display:flex}
+.mv button{width:36px;height:36px;border-radius:8px;color:var(--soft);font-size:15px}
+.mv button:hover{background:var(--fill);color:var(--ink)}
+.mv button:disabled{opacity:.3;cursor:default;background:none}
+.why-t{grid-column:2/-1;font-size:15px;color:var(--ink2);padding:4px 14px 10px}
+.mine{grid-column:2/-1;font-size:14px;color:var(--red-ink);font-weight:600;padding:0 14px 10px}
+
+.tl{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--fill);border-radius:14px;padding:10px 14px;min-height:52px;transition:background .12s}
+button.tl:not(:disabled):hover{background:var(--fill2)}
+button.tl:not(:disabled):active{transform:scale(.99)}
+#ans .tl,#ans button.tl:hover{background:var(--blue-t)}
+li.r .tl{background:var(--blue-t)}
+li.w .tl{background:var(--red-t)}
+.ph{flex:none;width:40px;text-align:center;font-size:12px;font-weight:700;letter-spacing:0;border-radius:6px;padding:3px 0}
+.ph.pbo{background:var(--bg);color:var(--ink)}
+.ph.pai{background:var(--ink);color:var(--bg)}
+.ph.etc{background:var(--fill2);color:var(--ink2)}
+.sc{flex:none;font:600 13px/1.4 var(--mono);letter-spacing:0;color:var(--soft)}
+.tx{font-weight:500;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.key{flex:none;margin-left:auto;padding-left:8px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+@media(hover:none),(max-width:640px){.key{display:none}}
+.bank-h{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.bank .ghost{background:var(--fill);border-radius:14px;min-height:52px;opacity:.45}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts .ph{width:26px;font-size:13px}
+.opts .tl{padding:12px 14px}
+.opt.sel,.opt.r,button.opt.sel:hover{background:var(--blue-t)}
+.opt.sel .ph,.opt.r .ph{background:var(--blue);color:#fff}
+.opt.w{background:var(--red-t)}
+.opt.w .ph{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+
+.sum{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;background:var(--fill);border-radius:16px;padding:18px 20px}
+.sum>:first-child{flex:1 1 280px}.sum>#after{flex:1 1 200px;max-width:260px}.sum>#after:empty{display:none}
+.sum p{font-size:16px}
+
+/* 아래 버튼 줄 */
+.foot{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--line);padding:12px var(--gut);display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--bg)}
+.foot.good{background:var(--blue-t);border-color:transparent}
+.foot.bad{background:var(--red-t);border-color:transparent}
+.msg{flex:1;display:flex;align-items:center;gap:12px;min-width:200px}
+.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--soft)}
+.good .ic{background:var(--blue)}.bad .ic{background:var(--red)}
+.msg b{display:block;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.good .msg b{color:var(--blue-ink)}.bad .msg b{color:var(--red-ink)}
+.msg div span{font-size:14px;color:var(--ink2)}
+.btn{min-height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:16px;color:var(--ink2);background:var(--fill);white-space:nowrap;transition:background .12s}
+.btn:not(:disabled):hover{background:var(--fill2)}
+.good .btn:not(.pri),.bad .btn:not(.pri){background:var(--bg)}
+.btn.pri{background:var(--blue);color:#fff;min-width:140px}
+.btn.pri:not(:disabled):hover{background:var(--blue-h)}
+.bad .btn.pri{background:var(--red)}
+.bad .btn.pri:not(:disabled):hover{background:var(--red-h)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:not(:disabled):active{transform:scale(.98)}
+.hint{font-size:13px;color:var(--soft)}
+@media(max-width:640px){.hint{display:none}.msg{min-width:100%}.btn{flex:1}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="bar">
+  <div class="brand">서브스크린 호출 순서</div>
+  <nav class="seg" id="seg" aria-label="보기"></nav>
+ </header>
+
+ <main id="play" class="split">
+  <section class="pane left" aria-label="상황과 플로 로직">
+   <div class="sit">
+    <div>
+     <div class="lab">상황</div>
+     <div class="d" id="sit"></div>
+     <div class="src" id="src"></div>
+     <select id="ev" hidden aria-label="상황 바꾸기"></select>
+    </div>
+    <div id="before"></div>
+   </div>
+   <div>
+    <div class="code-h"><span class="lab" id="wtab">Flow logic</span><button class="mini" id="edit" aria-pressed="false">배치 바꾸기</button></div>
+    <div class="src-wrap" id="code"></div>
+   </div>
+  </section>
+  <section class="pane right" aria-label="문제">
+   <nav class="stage" id="stage" aria-label="스테이지"></nav>
+   <div>
+    <h1 class="ask" id="ask"></h1>
+    <p class="help" id="help"></p>
+   </div>
+   <ol class="steps" id="ans"></ol>
+   <div id="bankbox">
+    <p class="bank-h" id="bankh"></p>
+    <div class="bank" id="bank"></div>
+   </div>
+   <div id="whybox" hidden>
+    <div class="sum" id="sum"><div><div class="lab">핵심</div><p id="lead"></p></div><div id="after"></div></div>
+    <ol class="steps" id="why" style="margin-top:20px"></ol>
+   </div>
+  </section>
+ </main>
+
+ <footer class="foot" id="foot">
+  <div class="msg" id="msg"></div>
+  <button class="btn" id="skip">정답 보기</button>
+  <button class="btn pri" id="go" disabled>확인</button>
+ </footer>
+</div>
+<script>
+{
+const M=n=>({t:'m',n}),X=n=>({t:'x',n}),P=a=>({t:'p',a});
+const C=(a,d)=>/^\d/.test(d)?{t:'c',a,lit:d}:{t:'c',a,v:d};
+const TABMAP={TAB1:'0110',TAB2:'0120'};
+const FX={
+ exit:s=>{s.left=1},
+ user_command_0100:(s,e)=>{if(/^TAB/.test(e.fc||'')){s.activetab=e.fc;return `ok_code가 ${e.fc}이므로 my_tab-activetab에 ${e.fc} 값을 넣습니다`}},
+ set_tab_strip_0100:s=>{const was=s.activetab;if(TABMAP[was]){s.gv_dynnr=TABMAP[was];return `activetab이 ${was}이므로 gv_dynnr에 ${s.gv_dynnr} 값을 넣습니다`}
+  s.gv_dynnr='0120';s.activetab='TAB2';return `${was?`activetab이 ${was}이므로`:'activetab이 비어 있으므로'} WHEN OTHERS로 가서 gv_dynnr에 0120, activetab에 TAB2 값을 넣습니다`}
+};
+const EVS={
+ first:{k:'first',o:'처음 표시',a:'0100이 화면에 나타나기까지 실행되는 순서는?'},
+ enter:{k:'pai',fc:'',t:'',o:'Enter',act:'사용자가 서브스크린 입력칸에 값을 적고 Enter를 누릅니다. 기능 코드는 비어 있습니다.',a:'Enter를 누른 뒤 화면이 다시 뜨기까지 실행되는 순서는?'},
+ back:{k:'pai',fc:'BACK',t:'E',o:'BACK (기능 유형 E)',act:'사용자가 BACK을 누릅니다. 기능 유형은 E입니다.',a:'BACK(기능 유형 E)을 누르면 실행되는 순서는?'},
+ tab1:{k:'pai',fc:'TAB1',t:'',o:'TAB1 클릭',act:'사용자가 TAB1 탭 버튼을 누릅니다. 기능 유형은 기본값 그대로입니다.',a:'TAB1을 누른 뒤 화면이 다시 뜨기까지 실행되는 순서는?'},
+ tab2:{k:'pai',fc:'TAB2',t:'',o:'TAB2 클릭',act:'사용자가 TAB2 탭 버튼을 누릅니다. 기능 유형은 기본값 그대로입니다.',a:'TAB2를 누른 뒤 화면이 다시 뜨기까지 실행되는 순서는?'},
+ tabp:{k:'gui',o:'TAB2 클릭 (기능 유형 P)',act:'사용자가 TAB2 탭 버튼을 누릅니다. 기능 유형은 P입니다.',a:'정적 탭에서 TAB2를 누르면 무엇이 실행될까요?'}
+};
+const S101={'0101':{pbo:[M('init_0101')],pai:[M('check_0101')]}};
+const TABSUB={'0110':{pbo:[M('init_0110')],pai:[M('check_0110')]},'0120':{pbo:[M('init_0120')],pai:[M('check_0120')]}};
+const TABST={activetab:'TAB1',gv_dynnr:'0110',shown:{sub:'0110'}};
+const STD=()=>({pbo:[M('status_0100'),C('sub','0101')],pai:[X('exit'),P('sub'),M('user_command_0100')]});
+const DYN=()=>({pbo:[M('status_0100'),M('set_tab_strip_0100'),C('sub','gv_dynnr')],pai:[X('exit'),P('sub'),M('user_command_0100')]});
+const STAT=()=>({pbo:[M('status_0100'),C('sub1','0110'),C('sub2','0120'),C('sub3','0130')],pai:[X('exit'),P('sub1'),P('sub2'),P('sub3'),M('user_command_0100')]});
+const STATSUB={'0110':{pbo:[M('init_0110')],pai:[M('check_0110')]},'0120':{pbo:[M('init_0120')],pai:[M('check_0120')]},'0130':{pbo:[M('init_0130')],pai:[]}};
+const SETTAB=['MODULE set_tab_strip_0100 OUTPUT.','  CLEAR gv_dynnr.','','  CASE my_tab-activetab.',"    WHEN 'TAB1'.","      gv_dynnr = '0110'.","      my_tab-activetab = 'TAB1'.","    WHEN 'TAB2'.","      gv_dynnr = '0120'.","      my_tab-activetab = 'TAB2'.",'    WHEN OTHERS. " Default',"      gv_dynnr = '0120'.","      my_tab-activetab = 'TAB2'.",'  ENDCASE.','ENDMODULE.'];
+
+const QS=[
+ /* ---------- 서브스크린 ---------- */
+ {g:'서브스크린',id:'first',name:'처음 표시',ev:'first',src:'노트 2025–2033',scr:{'0100':STD(),...S101},
+  d:'프로그램이 CALL SCREEN 100으로 0100 스크린을 처음 띄웁니다. 0100에는 서브스크린 영역 sub가 하나 있고, 거기에 0101 서브스크린이 들어갑니다. 사용자 눈에 화면이 보이기 전에 어떤 일이 일어나는지 따라갑니다.',
+  why:'화면은 PBO가 모두 끝나야 나타납니다. 0100의 PBO가 CALL SUBSCREEN에 도달하면 0101의 PBO가 처음부터 끝까지 실행되고, 그다음에 0100으로 돌아옵니다. CALL SCREEN을 부르는 것과 비슷한 흐름입니다.'},
+ {g:'서브스크린',id:'mid',name:'CALL이 중간에',ev:'first',src:'노트 2025–2028, 2060',
+  d:'0100의 PBO에서 CALL SUBSCREEN 아래에 모듈 set_default_100이 하나 더 있습니다. 이 모듈은 서브스크린 입력칸에 기본값을 채우는 용도입니다. 이 배치로 0100을 처음 띄웁니다.',
+  scr:{'0100':{pbo:[M('status_0100'),C('sub','0101'),M('set_default_100')],pai:[X('exit'),P('sub'),M('user_command_0100')]},...S101},
+  why:'노트의 "부모가 먼저 실행되고 부모가 실행됨"은 "0100 앞부분 → 서브스크린 → 0100 뒷부분"으로 읽으면 맞습니다. CALL SUBSCREEN 아래에 있는 set_default_100은 0101의 PBO가 끝난 뒤에 실행되므로, 여기서 서브스크린 필드에 값을 넣으면 init_0101이 넣은 값을 덮어씁니다.'},
+ {g:'서브스크린',id:'enter',name:'Enter',ev:'enter',src:'노트 2035–2050',scr:{'0100':STD(),...S101},
+  d:'0100이 떠 있고, 영역 sub에는 0101 서브스크린이 표시되어 있습니다. 사용자가 0101의 입력칸에 값을 적고 Enter를 누릅니다. Enter는 기능 코드가 비어 있고 기능 유형도 E가 아닙니다.',
+  why:'노트에서 "위치는 이게 가장 좋음"이라고 한 배치입니다. CALL SUBSCREEN에서 0101의 입력값이 넘어오고 check_0101이 끝난 뒤에 user_command_0100이 실행되므로, 버튼 처리에서 서브스크린 값을 그대로 쓸 수 있습니다. Enter는 기능 유형이 E가 아니라서 exit 모듈은 건너뜁니다. PAI가 끝나면 PBO가 처음부터 다시 실행됩니다.'},
+ {g:'서브스크린',id:'midenter',name:'CALL 중간 + Enter',ev:'enter',src:'노트 2025–2050',
+  d:'2번 문제와 같은 배치입니다. PBO에서 CALL SUBSCREEN 아래에 set_default_100이 있습니다. 0100이 떠 있는 상태에서 사용자가 0101의 입력칸에 값을 적고 Enter를 누릅니다.',
+  scr:{'0100':{pbo:[M('status_0100'),C('sub','0101'),M('set_default_100')],pai:[X('exit'),P('sub'),M('user_command_0100')]},...S101},
+  why:'PAI는 3번 문제와 같습니다. 다시 도는 PBO에서도 "0100 앞부분 → 0101 → 0100 뒷부분" 순서가 그대로여서, 화면이 새로 그려질 때마다 set_default_100이 init_0101보다 뒤에 실행됩니다. 사용자가 방금 적은 값을 set_default_100이 기본값으로 덮어쓸 수 있습니다.'},
+ {g:'서브스크린',id:'back',name:'BACK (E)',ev:'back',src:'노트 2045',scr:{'0100':STD(),...S101},
+  d:'0100이 떠 있고, 0101의 입력칸에는 아직 검사를 통과하지 못할 값이 적혀 있습니다. 사용자가 BACK을 누릅니다. BACK의 기능 유형은 E이고, exit 모듈 안에는 LEAVE PROGRAM이 들어 있습니다.',
+  why:'기능 유형이 E인 버튼은 필드 전송과 입력 검사보다 먼저 AT EXIT-COMMAND 모듈을 실행합니다. 서브스크린에 잘못된 값이 들어 있어도 화면을 빠져나갈 수 있는 이유입니다. exit 모듈이 프로그램을 끝내므로 서브스크린의 PAI와 user_command_0100은 실행되지 않습니다.'},
+ {g:'서브스크린',id:'ucfirst',name:'user_command가 위에',ev:'enter',src:'노트 2045–2050 (나쁜 배치)',
+  d:'PAI에서 user_command_0100이 CALL SUBSCREEN보다 위에 있습니다. 사용자가 0101의 입력칸에 값을 적고 Enter를 누릅니다. user_command_0100은 그 값을 읽어서 처리하는 모듈이라고 가정합니다.',
+  scr:{'0100':{pbo:[M('status_0100'),C('sub','0101')],pai:[X('exit'),M('user_command_0100'),P('sub')]},...S101},
+  why:'user_command_0100이 CALL SUBSCREEN보다 위에 있으면, 방금 0101에 적은 값이 아직 프로그램 변수로 넘어오지 않은 채로 버튼을 처리합니다. 저장 버튼이라면 이전 값이 저장되는 버그가 생깁니다.'},
+ {g:'서브스크린',id:'nopai',name:'PAI에 CALL 없음',ev:'enter',src:'노트 2041–2043, 2111',
+  d:'PAI에 CALL SUBSCREEN sub.가 빠져 있습니다. 0100이 떠 있는 상태에서 사용자가 0101의 입력칸에 값을 적고 Enter를 누릅니다.',
+  scr:{'0100':{pbo:[M('status_0100'),C('sub','0101')],pai:[X('exit'),M('user_command_0100')]},...S101},
+  why:'PAI에 CALL SUBSCREEN sub.가 없으면 0101의 PAI가 실행되지 않고, 0101의 입력값도 프로그램으로 넘어오지 않습니다. 노트에는 옵션이라고 적혀 있지만, 입력칸이나 버튼이 없는 서브스크린일 때만 빼도 됩니다.'},
+ {g:'서브스크린',id:'twoarea',name:'영역 두 개',ev:'enter',src:'노트 2041–2056 응용',
+  d:'0100에 서브스크린 영역이 두 개(sub_a, sub_b) 있습니다. sub_a에는 0101, sub_b에는 0102가 표시되어 있습니다. PBO의 CALL 순서는 sub_a, sub_b인데 PAI에서는 sub_b, sub_a 순서로 적혀 있습니다. 사용자가 Enter를 누릅니다.',
+  scr:{'0100':{pbo:[M('status_0100'),C('sub_a','0101'),C('sub_b','0102')],pai:[X('exit'),P('sub_b'),P('sub_a'),M('user_command_0100')]},
+   '0101':{pbo:[M('init_0101')],pai:[M('check_0101')]},'0102':{pbo:[M('init_0102')],pai:[M('check_0102')]}},
+  why:'PBO는 PBO 블록에 적힌 CALL 순서(sub_a → sub_b)를, PAI는 PAI 블록에 적힌 순서(sub_b → sub_a)를 따릅니다. 두 블록은 서로 영향을 주지 않고 각자 위에서 아래로 실행됩니다.'},
+ {g:'서브스크린',id:'subtype',name:'Screen type',kind:'choice',src:'노트 2058',scr:{'0100':STD(),...S101},
+  d:'0100의 영역 sub에 넣으려고 새 스크린 0101을 만들고 있습니다. 레이아웃은 이미 그렸고, 이제 Attributes 탭을 채울 차례입니다.',
+  a:'0101의 Attributes 탭에서 반드시 설정해야 하는 것은?',
+  opts:['Screen type을 Subscreen으로 지정합니다','Screen type은 Normal로 두고 크기만 영역에 맞춥니다','Next screen을 0100으로 지정합니다','Screen type을 Modal dialog box로 지정합니다'],ok:0,
+  why:'노트에서도 서브스크린으로 반드시 체크해야 한다고 했습니다. Normal 스크린을 CALL SUBSCREEN으로 호출하면 실행 중에 오류가 납니다. 크기만 맞춘다고 서브스크린이 되지는 않습니다.'},
+ {g:'서브스크린',id:'paiincl',name:'PAI에 INCLUDING',kind:'choice',src:'노트 2040',
+  d:'PAI의 CALL SUBSCREEN에도 PBO처럼 INCLUDING을 붙여서 적었습니다.',
+  code:['PROCESS BEFORE OUTPUT.','  MODULE status_0100.',"  CALL SUBSCREEN sub INCLUDING sy-cprog '0101'.",'','PROCESS AFTER INPUT.','  MODULE exit AT EXIT-COMMAND.',"  CALL SUBSCREEN sub INCLUDING sy-cprog '0101'.",'  MODULE user_command_0100.'],codeh:'0100',
+  a:'PAI의 CALL SUBSCREEN을 이렇게 쓰면 어떻게 될까요?',
+  opts:['구문 오류가 납니다. PAI에서는 INCLUDING 없이 CALL SUBSCREEN sub.만 씁니다','정상으로 동작합니다. PBO와 똑같이 써야 0101의 PAI가 실행됩니다','0101의 PBO가 한 번 더 실행됩니다','0101의 PAI가 생략됩니다'],ok:0,
+  why:'PAI에서는 영역 이름만 적습니다. 노트에도 INCLUDING은 안 쓰는 것이 문법적으로 맞다고 되어 있습니다. 어떤 서브스크린을 띄울지는 PBO에서 이미 정했으므로, PAI에 INCLUDING을 붙이면 플로 로직 구문 검사에서 오류가 납니다.'},
+
+ /* ---------- 탭스트립 ---------- */
+ {g:'탭스트립',id:'static',name:'정적 탭 처음 표시',ev:'first',src:'노트 2105–2128',tabs:'static',scr:{'0100':STAT(),...STATSUB},
+  d:'정적 탭스트립이 있는 0100을 처음 띄웁니다. 탭 버튼은 TAB1, TAB2, TAB3이고, 각각 서브스크린 영역 sub1, sub2, sub3에 연결되어 있습니다. 영역에는 0110, 0120, 0130이 하나씩 들어갑니다.',
+  why:'정적 방식은 탭마다 영역이 따로 있어서, 처음 PBO에서 CALL SUBSCREEN이 세 번 모두 실행됩니다. 노트에서 단점으로 꼽은 "초기에 탭에 대한 걸 다 만들어야 함"이 이 뜻입니다.'},
+ {g:'탭스트립',id:'staticp',name:'정적 탭 클릭',ev:'tabp',src:'노트 2112–2115, 2121',tabs:'static',scr:{'0100':STAT(),...STATSUB},
+  d:'정적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 TAB2 탭 버튼을 누릅니다. 탭 버튼의 기능 유형은 P입니다.',
+  why:'기능 유형 P는 GUI가 처리하는 기능이라 PAI가 일어나지 않습니다. 처음 PBO에서 세 서브스크린을 모두 올려 두었기 때문에, GUI는 숨겨 둔 페이지를 꺼내 보여 줄 뿐입니다. 노트의 "화면만 숨겨놨다가 보여주는 방식"이 이것이고, 탭 이동이 빠른 이유이기도 합니다.'},
+ {g:'탭스트립',id:'staticenter',name:'정적 탭 + Enter',ev:'enter',src:'노트 2105–2125 응용',tabs:'static',scr:{'0100':STAT(),...STATSUB},
+  d:'정적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 0110의 입력칸에 값을 적고 Enter를 누릅니다.',
+  why:'정적 방식은 탭 페이지가 전부 올라와 있어서 PAI에도 영역마다 CALL SUBSCREEN이 있습니다. 그래서 Enter를 누르면 지금 보이지 않는 0120과 0130까지 PAI가 적힌 순서대로 실행되고, 이어지는 PBO에서도 세 서브스크린이 모두 실행됩니다. 0130에는 PAI 모듈이 없어서 필드 값만 넘어옵니다.'},
+ {g:'탭스트립',id:'keep',name:'정적 탭 값 유지',kind:'choice',src:'노트 2124–2125',tabs:'static',scr:{'0100':STAT(),...STATSUB},
+  d:'정적 탭스트립의 TAB1(0110)에서 조건을 입력해 조회했습니다. 이어서 TAB2를 눌러 0120을 본 다음, 다시 TAB1을 누릅니다. 탭 버튼의 기능 유형은 P입니다.',
+  a:'TAB1로 돌아왔을 때 0110에는 무엇이 보일까요?',
+  opts:['조회했던 결과가 그대로 남아 있습니다','PBO가 다시 실행되어 처음 상태로 초기화됩니다','PAI가 실행되어 최신 데이터로 다시 조회됩니다','아무것도 없이 비어 있습니다'],ok:0,
+  why:'탭을 바꾸는 동안 PAI와 PBO가 실행되지 않으므로 데이터를 새로 가져오지 않습니다. 노트에서도 탭 버튼을 눌렀을 때 값을 가져오지 않아서 이전에 검색한 내용이 유지된다고 했습니다. 누를 때마다 최신 데이터가 필요하다면 동적 방식을 씁니다.'},
+ {g:'탭스트립',id:'tabfirst',name:'동적 탭 처음 표시',ev:'first',src:'노트 2146–2171',st:{activetab:'',gv_dynnr:''},scr:{'0100':DYN(),...TABSUB},
+  d:'동적 탭스트립이 있는 0100을 처음 띄웁니다. 아직 아무 탭도 누르지 않아서 my_tab-activetab이 비어 있습니다. 기본 탭은 아래 set_tab_strip_0100의 WHEN OTHERS가 정합니다.',code2:SETTAB,
+  why:'처음에는 activetab이 초기값(빈 값)이라 CASE에서 WHEN OTHERS로 갑니다. 거기서 gv_dynnr가 0120, activetab이 TAB2로 정해지고, 이어지는 CALL SUBSCREEN이 0120을 띄웁니다. 노트에서 기본 탭을 첫 번째가 아닌 다른 탭으로 하고 싶을 때 쓴다고 한 경우가 바로 이것입니다.'},
+ {g:'탭스트립',id:'tab',name:'동적 탭 클릭',ev:'tab2',src:'노트 2130–2173',st:TABST,scr:{'0100':DYN(),...TABSUB},
+  d:'동적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 TAB2 탭 버튼을 누릅니다. 기능 유형은 기본값 그대로라서 ok_code에 TAB2가 들어옵니다.',code2:SETTAB,
+  why:'탭을 누를 때마다 PAI와 PBO가 한 바퀴 돕니다. PAI에서는 지금 영역에 떠 있는 0110의 PAI가 실행되고, user_command_0100이 activetab을 TAB2로 바꿉니다. 이어지는 PBO에서 set_tab_strip_0100이 gv_dynnr를 0120으로 정하면, 그 번호로 0120의 PBO가 실행됩니다.'},
+ {g:'탭스트립',id:'tabback',name:'동적 탭 되돌아가기',ev:'tab1',src:'노트 2130–2173',st:{activetab:'TAB2',gv_dynnr:'0120',shown:{sub:'0120'}},scr:{'0100':DYN(),...TABSUB},
+  d:'동적 탭스트립에서 TAB2(0120)가 보이는 상태입니다. 사용자가 TAB1 탭 버튼을 누릅니다. 기능 유형은 기본값 그대로입니다.',code2:SETTAB,
+  why:'PAI에서는 지금 떠 있는 0120의 PAI가, PBO에서는 새로 띄울 0110의 PBO가 실행됩니다. 같은 영역이라도 PAI와 PBO에서 서로 다른 서브스크린이 실행된다는 점이 핵심입니다.'},
+ {g:'탭스트립',id:'tabtrap',name:'탭 함정',ev:'tab2',src:'노트 2062–2063',st:TABST,
+  scr:{'0100':{pbo:[M('status_0100'),C('sub','gv_dynnr'),M('set_tab_strip_0100')],pai:[X('exit'),P('sub'),M('user_command_0100')]},...TABSUB},
+  d:'동적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 TAB2를 누릅니다. 이 배치에서는 PBO의 CALL SUBSCREEN이 set_tab_strip_0100보다 위에 있습니다.',code2:SETTAB,
+  why:'CALL SUBSCREEN이 set_tab_strip_0100보다 먼저 실행되기 때문에, CALL SUBSCREEN에 도달한 시점의 gv_dynnr는 아직 0110입니다. 그래서 0110이 다시 뜨고, gv_dynnr가 0120으로 바뀌는 것은 그 뒤입니다. 탭 버튼은 TAB2가 눌려 있는데 내용은 0110인 어긋난 화면이 됩니다. 노트에서 CALL SUBSCREEN을 맨 아래에 두라고 한 것도 같은 이유로 읽을 수 있습니다.'},
+ {g:'탭스트립',id:'tabuc',name:'탭 + user_command가 위',ev:'tab2',src:'노트 2045–2050, 2130–2173',st:TABST,
+  scr:{'0100':{pbo:[M('status_0100'),M('set_tab_strip_0100'),C('sub','gv_dynnr')],pai:[X('exit'),M('user_command_0100'),P('sub')]},...TABSUB},
+  d:'동적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 0110에 값을 적은 뒤 TAB2를 누릅니다. 이 배치에서는 PAI의 user_command_0100이 CALL SUBSCREEN보다 위에 있습니다.',code2:SETTAB,
+  why:'탭 전환 자체는 잘 됩니다. activetab은 user_command_0100에서 바뀌고, 어떤 서브스크린을 띄울지는 다음 PBO에서 정해지기 때문입니다. 다만 user_command_0100이 0110의 입력값이 넘어오기 전에 실행되므로, 탭 이동 처리에서 방금 적은 값을 쓸 수 없습니다.'},
+ {g:'탭스트립',id:'tabnopai',name:'탭 + PAI에 CALL 없음',ev:'tab2',src:'노트 2041–2043, 2130–2173',st:TABST,
+  scr:{'0100':{pbo:[M('status_0100'),M('set_tab_strip_0100'),C('sub','gv_dynnr')],pai:[X('exit'),M('user_command_0100')]},...TABSUB},
+  d:'동적 탭스트립에서 TAB1(0110)이 보이는 상태입니다. 사용자가 0110에 값을 적은 뒤 TAB2를 누릅니다. 이 배치에서는 PAI에 CALL SUBSCREEN이 빠져 있습니다.',code2:SETTAB,
+  why:'0110의 PAI와 필드 전송이 통째로 빠집니다. 탭은 정상으로 바뀌지만, 0110에 적은 값은 프로그램 변수로 넘어오지 못하고 사라집니다.'},
+ {g:'탭스트립',id:'mode',name:'정적 vs 동적',kind:'choice',src:'노트 2112–2115, 2130–2142',st:TABST,scr:{'0100':DYN(),...TABSUB},
+  d:'탭스트립을 만드는 방식에는 정적과 동적 두 가지가 있습니다. 왼쪽은 그중 하나로 만든 0100의 플로 로직입니다.',
+  a:'탭 버튼을 누를 때마다 PAI와 PBO가 한 바퀴 도는 방식은?',
+  opts:['동적 방식. 탭 버튼의 기능 유형을 P로 바꾸지 않습니다','정적 방식. 탭 버튼의 기능 유형이 P입니다','둘 다 한 바퀴 돕니다','둘 다 돌지 않습니다'],ok:0,
+  why:'정적 방식은 탭 버튼을 기능 유형 P로 지정해서 GUI가 탭을 바꾸고, PAI와 PBO는 돌지 않습니다. 동적 방식은 기능 유형을 그대로 두기 때문에 ok_code에 TAB1이나 TAB2가 들어오고 PAI → PBO가 실행됩니다. 노트에는 "버튼을 누를 때마다 PBO PAI를 탐"이라고 적혀 있습니다.'},
+ {g:'탭스트립',id:'ctlname',name:'CONTROLS 이름',kind:'choice',src:'노트 2093–2101, 2136–2139',
+  d:'프로그램 TOP에 탭스트립 변수를 이렇게 선언했습니다.',code:['DATA gv_dynnr TYPE sy-dynnr.','CONTROLS my_tab TYPE TABSTRIP.'],codeh:'TOP',
+  a:'my_tab은 무엇과 이름이 같아야 할까요?',
+  opts:['Screen Painter에서 만든 탭스트립 컨트롤의 이름','서브스크린 영역의 이름(SUB)','첫 번째 탭 버튼의 이름(TAB1)','탭에 들어갈 서브스크린 번호'],ok:0,
+  why:'CONTROLS로 선언한 변수와 스크린의 탭스트립 요소는 이름이 같아야 프로그램과 화면이 연결됩니다. 노트에서도 글로벌 변수와 이름을 똑같이 맞추라고 했습니다. 이 변수 안에 activetab 같은 필드가 들어 있습니다.'},
+ {g:'탭스트립',id:'ref',name:'Ref. Field',kind:'choice',src:'노트 2107–2109, 2141, 2175',st:TABST,scr:{'0100':DYN(),...TABSUB},
+  d:'동적 방식으로 탭스트립을 만듭니다. 탭 버튼 TAB1, TAB2를 만들고, Ref. Field(연결할 서브스크린 영역)를 지정하려는 참입니다.',
+  a:'동적 방식에서 Ref. Field는 어떻게 지정할까요?',
+  opts:['모든 탭 버튼이 서브스크린 영역 하나를 같이 가리킵니다','탭 버튼마다 자기 영역(SUB1, SUB2)을 따로 가리킵니다','Ref. Field는 비워 둡니다','탭 버튼과 이름이 같은 영역을 가리킵니다'],ok:0,
+  why:'동적 방식은 영역 하나에 gv_dynnr로 서브스크린을 바꿔 끼우므로, 모든 탭 버튼이 같은 영역을 공유합니다. 정적 방식은 탭마다 자기 영역(SUB1, SUB2 …)을 가집니다.'},
+ {g:'탭스트립',id:'active',name:'activetab의 역할',kind:'choice',src:'노트 2146–2151',code:SETTAB,codeh:'PBO 모듈',
+  d:"set_tab_strip_0100 안에서 my_tab-activetab = 'TAB2'.를 지정했습니다.",
+  a:'my_tab-activetab이 실제로 정하는 것은?',
+  opts:['어느 탭 버튼이 눌린 모양으로 보일지','서브스크린 영역에 어떤 스크린 번호를 띄울지','탭 버튼의 기능 유형','PAI를 실행할지 말지'],ok:0,
+  why:'activetab은 눌린 것처럼 보일 탭 버튼만 정합니다. 영역에 띄울 서브스크린은 CALL SUBSCREEN … INCLUDING sy-cprog gv_dynnr의 gv_dynnr가 정합니다. 그래서 CASE 안에서 두 값을 함께 맞춰 줍니다. 어긋나면 "탭 함정" 문제처럼 버튼과 내용이 달라집니다.'}
+];
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nb=t=>esc(t).replace(/AT EXIT-COMMAND/g,'<span class="nb">$&</span>');
+const K=(ph,sc,tx)=>`${ph}|${sc}|${tx}`;
+const TR='필드 값 → 프로그램 변수';
+const SHOW=a=>a.map(([k,v])=>`${k} 영역에 ${v}`).join(', ')+' 표시';
+const isDyn=q=>!!q.scr&&q.scr['0100'].pbo.some(x=>x.t==='c'&&x.v);
+
+/* 실행 규칙: 스크린별 PBO·PAI 문장과 상황에서 정답 순서, 이유, 실행 전후 화면 상태를 계산 */
+function run(q){
+ const s=clone(q.st||{}),ev=EVS[q.ev],out=[];let rec=true,intro='',before=null;
+ const add=(ph,sc,tx,w)=>{if(!rec)return;if(intro){w=intro+'. '+w;intro=''}out.push({k:K(ph,sc,tx),w})};
+ function pbo(scr){
+  let passed=false,seen=0;
+  for(const x of q.scr[scr].pbo){
+   if(x.t==='m'){const r=FX[x.n]&&FX[x.n](s,ev);
+    add('PBO',scr,`MODULE ${x.n}`,(scr!=='0100'?`${scr}의 PBO 모듈을 실행합니다`:passed?'서브스크린 PBO가 끝나 0100으로 돌아왔습니다. 남은 PBO 모듈을 이어서 실행합니다':seen++?'이어서 다음 모듈을 실행합니다':intro?'맨 위의 모듈부터 실행합니다':'0100의 PBO를 위에서부터 차례로 실행합니다')+(r?` (${r})`:''))}
+   else if(x.t==='c'){const d=x.lit||s[x.v];s.shown=s.shown||{};s.shown[x.a]=d;
+    intro=(intro?intro+'. ':'')+`CALL SUBSCREEN ${x.a}에 도달합니다`+(x.v?`. 이 시점의 ${x.v} 값은 ${d}이므로 해당 서브스크린을 불러옵니다`:'');
+    passed=true;pbo(d)}
+  }
+ }
+ function disp(){
+  let w='PBO가 모두 끝나야 0100과 서브스크린이 한꺼번에 화면에 나타납니다';
+  const want=TABMAP[s.activetab];
+  if(want&&s.shown.sub&&want!==s.shown.sub)w+=`. 탭 버튼은 ${s.activetab}인데 내용은 ${s.shown.sub} 서브스크린입니다. CALL SUBSCREEN이 실행될 때 gv_dynnr가 아직 이전 값이었기 때문입니다`;
+  if(q.tabs==='static')w+='. 탭 페이지가 모두 올라와 있으므로 이후의 탭 클릭(기능 유형 P)은 GUI가 알아서 처리합니다';
+  add('표시','',SHOW(Object.entries(s.shown)),w);
+ }
+ const done=()=>({steps:out,before,after:s});
+ if(ev.k==='first'){pbo('0100');disp();return done()}
+ if(!s.shown){rec=false;pbo('0100');rec=true;intro=''}
+ before=clone(s);
+ if(ev.k==='gui'){s.activetab='TAB2';add('GUI','','탭 페이지만 GUI가 전환 (PAI·PBO 없음)','기능 유형 P는 GUI가 처리하는 기능이라 PAI가 일어나지 않습니다. 처음 PBO 때 올려 둔 0120 페이지를 꺼내 보여 줄 뿐입니다');return done()}
+ const main=q.scr['0100'].pai,hasX=main.some(x=>x.t==='x'),hasP=main.some(x=>x.t==='p');
+ if(ev.t==='E'){const x=main.find(x=>x.t==='x');
+  if(x){FX[x.n]&&FX[x.n](s,ev);
+   add('PAI','0100',`MODULE ${x.n} AT EXIT-COMMAND`,'기능 유형이 E라서 필드 전송이나 다른 모듈보다 먼저 실행됩니다. 모듈이 적힌 위치와는 상관없습니다. 이 시점에는 ok_code만 넘어와 있습니다');
+   if(s.left){add('종료','','LEAVE PROGRAM','exit 모듈 안의 LEAVE PROGRAM으로 프로그램이 끝납니다. 서브스크린의 PAI도 user_command_0100도 실행되지 않습니다');return done()}}}
+ add('PAI','0100',TR,'PAI가 시작되면 0100의 필드(ok_code 포함)가 같은 이름의 프로그램 변수로 넘어옵니다'+(hasX&&ev.t!=='E'?'. 기능 유형이 E가 아니라서 AT EXIT-COMMAND 모듈은 건너뜁니다':''));
+ let passed=false;
+ for(const x of main){
+  if(x.t==='m'){const r=FX[x.n]&&FX[x.n](s,ev);
+   add('PAI','0100',`MODULE ${x.n}`,(!hasP?'PAI에 CALL SUBSCREEN이 없어서 서브스크린의 PAI는 건너뛰고, 서브스크린 입력값도 넘어오지 않은 상태로 실행됩니다':passed?'서브스크린 PAI가 끝난 뒤에 이어서 실행됩니다. 서브스크린의 입력값을 이미 쓸 수 있습니다':'CALL SUBSCREEN보다 위에 있어서 서브스크린의 입력값이 아직 넘어오지 않은 상태로 실행됩니다')+(r?` (${r})`:''))}
+  else if(x.t==='p'){const d=s.shown[x.a];
+   add('PAI',d,TR,`PAI에서 CALL SUBSCREEN ${x.a}.에 도달하면, 지금 ${x.a} 영역에 떠 있는 ${d}의 필드 값이 넘어옵니다`);
+   for(const y of q.scr[d].pai)if(y.t==='m')add('PAI',d,`MODULE ${y.n}`,`이어서 ${d}의 PAI 모듈을 실행합니다`);
+   passed=true}
+ }
+ intro='PAI가 끝나서 0100의 PBO가 다시 시작됩니다';
+ pbo('0100');disp();return done();
+}
+function distract(q,keys){
+ const c=new Set(),ev=EVS[q.ev],areas=[...new Set(q.scr['0100'].pbo.filter(x=>x.t==='c').map(x=>x.a))];
+ for(const [scr,v] of Object.entries(q.scr)){
+  v.pbo.forEach(x=>x.t==='m'&&c.add(K('PBO',scr,`MODULE ${x.n}`)));
+  v.pai.forEach(x=>x.t==='m'?c.add(K('PAI',scr,`MODULE ${x.n}`)):x.t==='x'&&c.add(K('PAI',scr,`MODULE ${x.n} AT EXIT-COMMAND`)));
+  if(ev.k!=='first')c.add(K('PAI',scr,TR));
+  if(scr!=='0100'&&areas.length===1)c.add(K('표시','',SHOW([[areas[0],scr]])));
+ }
+ if(ev.k!=='first')c.add(K('종료','','LEAVE PROGRAM'));
+ return shuffle([...c].filter(k=>!keys.includes(k))).slice(0,ev.k==='gui'?5:4);
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* 그리기 도우미 */
+const PH={PBO:'pbo',PAI:'pai'};
+/* 스크린 색 번호: 0 메인(회색), 1 청록(0101·0110), 2 주황(0102·0120), 3 보라(0130) */
+const kc=s=>({'0101':1,'0110':1,'0102':2,'0120':2,'0130':3})[s]||0;
+const tin=k=>{const [ph,sc,tx]=k.split('|');return `<span class="ph ${PH[ph]||'etc'}">${esc(ph)}</span>${sc?`<span class="sc k${kc(sc)}">${esc(sc)}</span>`:''}<span class="tx">${nb(tx)}</span>`};
+const plain=k=>k.split('|').filter(Boolean).join(' ');
+/* 긴 설명을 문장 단위로 줄을 나눕니다. 괄호 속 부가 설명은 "→"로 시작하는 파란 줄이 됩니다 */
+function sents(t){
+ t=String(t).replace(/ \((.+)\)$/,(m,a)=>'. → '+a+'.');
+ return t.split(/(?<=다\.)\s+/).map(p=>{const arrow=p.startsWith('→ ');
+  return `<span class="s${arrow?' arrow':''}">${nb(p)}</span>`}).join('');
+}
+/* 배치를 바꾼 문제의 상황 문장: 지금 화면 상태와 사용자의 동작에서 만듭니다 */
+function situ(){
+ const ev=EVS[cur.ev];
+ if(ev.k==='first')return '프로그램이 CALL SCREEN 100으로 0100 스크린을 처음 띄웁니다.';
+ const sh=res&&res.before&&res.before.shown?Object.entries(res.before.shown).map(([a,d])=>`${a}=${d}`).join(', '):'';
+ return `0100이 떠 있고 서브스크린 영역(${sh})이 표시되어 있습니다. ${ev.act}`;
+}
+function hl(x){
+ const m=n=>`<span class="kw">MODULE</span> ${esc(n)}`;
+ if(x.t==='m')return m(x.n)+'.';
+ if(x.t==='x')return m(x.n)+' <span class="kw">AT EXIT-COMMAND</span>.';
+ if(x.t==='p')return `<span class="kw">CALL SUBSCREEN</span> ${esc(x.a)}.`;
+ return `<span class="kw">CALL SUBSCREEN</span> ${esc(x.a)} <span class="kw">INCLUDING</span> sy-cprog ${x.lit?`<span class="lit">'${esc(x.lit)}'</span>`:esc(x.v)}.`;
+}
+function hlRaw(t){
+ let cm='';const i=t.indexOf('" ');if(i>=0){cm=`<span class="cm">${esc(t.slice(i))}</span>`;t=t.slice(0,i)}
+ return esc(t).replace(/&#39;[^&]*?&#39;/g,m=>`<span class="lit">${m}</span>`)
+  .replace(/\b(PROCESS BEFORE OUTPUT|PROCESS AFTER INPUT|ENDMODULE|MODULE|OUTPUT|CALL SUBSCREEN|INCLUDING|AT EXIT-COMMAND|CONTROLS|TYPE|DATA|CASE|WHEN OTHERS|WHEN|ENDCASE|CLEAR)\b/g,'<span class="kw">$1</span>')+cm;
+}
+/* 스크린 0100의 지금 모습을 작은 창으로 */
+function mock(q,s,label){
+ const box=(cls,body)=>`<div class="lab">${esc(label)}</div><div class="mock ${cls}"><div class="mt">스크린 0100</div>${body}</div>`;
+ if(!s)return box('','<div class="none">아직 화면이 뜨기 전입니다</div>');
+ if(s.left)return box('','<div class="none">프로그램이 끝나서 화면이 닫혔습니다</div>');
+ const sh=s.shown||{};
+ const area=(a,d)=>`<div class="marea k${kc(d)}"><small>영역 ${esc(a)}</small><b>서브스크린 ${esc(d)}</b></div>`;
+ if(q.tabs==='static'){
+  const act=s.activetab||'TAB1',n=+act.slice(3),names=Object.keys(sh);
+  return box('',`<div class="mb"><div class="mtabs">${names.map((_,i)=>`<span class="${i+1===n?'on':''}">TAB${i+1}</span>`).join('')}</div>${area(names[n-1],sh[names[n-1]])}<p>나머지 ${names.length-1}개 탭 페이지도 GUI에 올라와 있습니다</p></div>`);
+ }
+ if(isDyn(q)){
+  const off=TABMAP[s.activetab]&&TABMAP[s.activetab]!==sh.sub;
+  return box(off?'off':'',`<div class="mb"><div class="mtabs">${Object.keys(TABMAP).map(t=>`<span class="${t===s.activetab?'on':''}">${t}</span>`).join('')}</div>${area('sub',sh.sub)}${off?'<p>탭 버튼과 내용이 어긋났습니다</p>':''}</div>`);
+ }
+ return box('',`<div class="mb">${Object.entries(sh).map(([a,d])=>area(a,d)).join('')}</div>`);
+}
+
+const $=id=>document.getElementById(id);
+const GROUPS=[...new Set(QS.map(q=>q.g))];
+let solved=[];try{solved=JSON.parse(localStorage.getItem('subq-solved')||'[]').filter(id=>QS.some(q=>q.id===id))}catch(e){}
+let base,cur,res,sol,pool,ans,sel=null,editing=false,edited=false,state='play',wipe=false;
+const isC=()=>base.kind==='choice';
+const inG=g=>QS.filter(q=>q.g===g);
+
+function load(id){base=QS.find(q=>q.id===id)||QS[0];cur=clone(base);edited=false;if(isC())editing=false;fresh()}
+function fresh(){
+ state='play';ans=[];sel=null;
+ if(isC()){pool=shuffle(base.opts.map((_,i)=>i));sol=[];res=null}
+ else{res=run(cur);sol=res.steps;const keys=sol.map(s=>s.k);pool=shuffle([...keys,...distract(cur,keys)])}
+ draw();
+}
+
+function drawTop(){
+ $('seg').innerHTML=GROUPS.map(g=>{const l=inG(g);return `<button data-g="${esc(g)}" aria-pressed="${base.g===g}">${esc(g)}<small>${l.filter(q=>solved.includes(q.id)).length}/${l.length}</small></button>`}).join('')+(solved.length?`<button id="wipe">${wipe?'한 번 더 누르면 삭제':'기록 지우기'}</button>`:'');
+ /* 스테이지 줄: 칸 하나가 스테이지 하나. 파란 칸은 통과, 굵은 칸은 지금, 옅은 칸은 아직 안 푼 스테이지 */
+ const l=inG(base.g),i=l.indexOf(base),ok=solved.includes(base.id);
+ $('stage').innerHTML=`<div class="st-top"><span class="st-no">스테이지 ${i+1}<small> / ${l.length}</small></span><b>${esc(base.name)}</b>${ok?'<span class="chip">통과</span>':''}</div>`
+  +`<div class="sgs">${l.map((q,j)=>{const open=isOpen(q),sv=solved.includes(q.id);
+   return `<button class="sg${sv?' ok':''}${j===i?' cur':''}" data-go="${q.id}"${open?'':' disabled'}${j===i?' aria-current="step"':''} aria-label="스테이지 ${j+1} ${esc(q.name)}${sv?' (통과)':open?'':' (잠김)'}" title="${j+1}. ${esc(q.name)}${open?'':' · 앞 스테이지를 풀면 열립니다'}"></button>`}).join('')}</div>`;
+}
+/* 스테이지: 풀지 않아도 모든 스테이지를 열어 둔다 */
+function isOpen(q){return true}
+function frontier(g){const l=inG(g);return l.find(q=>!solved.includes(q.id))||l[0]}
+function drawCode(){
+ $('sit').innerHTML=sents(edited||!cur.d?situ():cur.d);
+ $('src').textContent=edited?'내가 바꾼 배치':`관련 노트: ${base.src.replace(/^노트 /,'')}`;
+ $('before').innerHTML=res?mock(cur,res.before,'지금 화면'):'';
+ let n=0;
+ const head=(no,lab)=>`<div class="scr-h"><b>${esc(no)}</b><span>${esc(lab)}</span></div>`;
+ const panel=(title,body)=>`<div class="scr x"><div class="scr-h"><span>${esc(title)}</span></div>${body}</div>`;
+ const bl=()=>`<div class="ln"><i>${++n}</i><code></code></div>`;
+ const rawl=arr=>arr.map(t=>`<div class="ln${/CALL SUBSCREEN/.test(t)?' call':''}"><i>${++n}</i><code>${hlRaw(t.replace(/^ +/,m=>m+m))}</code></div>`).join('');
+ let html='';
+ if(cur.code)html=/^\d+$/.test(cur.codeh||'')?`<div class="scr k0">${head(cur.codeh,'메인 스크린')}${rawl(cur.code)}</div>`:panel(cur.codeh==='TOP'?'TOP include (전역 선언)':cur.codeh||'',rawl(cur.code));
+ if(cur.scr){
+  const areas=cur.scr['0100'].pbo.filter(x=>x.t==='c').map(x=>x.a);
+  html+=Object.entries(cur.scr).map(([scr,v])=>{n=0;
+   const ed=editing&&scr==='0100';
+   const kw=t=>`<div class="ln"><i>${++n}</i><code><span class="kw">${t}</span></code></div>`;
+   const lines=(blk,arr)=>arr.map((x,i)=>`<div class="ln${x.t==='c'||x.t==='p'?' call':''}"><i>${++n}</i><code>    ${hl(x)}</code>${ed?`<span class="ed"><button data-mv="${blk},${i},-1" aria-label="위로">↑</button><button data-mv="${blk},${i},1" aria-label="아래로">↓</button>${x.t==='p'?`<button data-rm="${i}" aria-label="삭제">×</button>`:''}</span>`:''}</div>`).join('');
+   const miss=ed?areas.filter(a=>!v.pai.some(x=>x.t==='p'&&x.a===a)):[];
+   return `<div class="scr k${kc(scr)}">`+head(scr,scr==='0100'?'메인 스크린':'서브스크린')+kw('PROCESS BEFORE OUTPUT.')+lines('pbo',v.pbo)+bl()+kw('PROCESS AFTER INPUT.')+lines('pai',v.pai)+(v.pai.length?'':`<div class="ln"><i>${++n}</i><code>    <span class="cm">" PAI 모듈 없음</span></code></div>`)+miss.map(a=>`<div class="ln add"><button data-add="${esc(a)}">+ CALL SUBSCREEN ${esc(a)}.</button></div>`).join('')+'</div>'}).join('');
+ }
+ if(cur.code2){n=0;html+=panel('PBO 모듈 (프로그램 코드)',rawl(cur.code2))}
+ $('code').innerHTML=html;
+ $('wtab').textContent=cur.scr?'Flow logic':'Source code';
+ $('edit').hidden=isC();
+ $('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'바꾸기 끝':'배치 바꾸기';
+ $('ev').hidden=!editing;
+ if(cur.scr&&editing){const dyn=isDyn(cur),stat=cur.tabs==='static';
+  $('ev').innerHTML=Object.entries(EVS).filter(([k])=>k==='tabp'?stat:/^tab/.test(k)?dyn:true).map(([k,e])=>`<option value="${k}"${k===cur.ev?' selected':''}>${esc(e.o)}</option>`).join('')}
+}
+function drawQuiz(){
+ const done=state!=='play';
+ $('ask').textContent=isC()?base.a:EVS[cur.ev].a;
+ $('help').textContent=isC()?'왼쪽의 상황과 코드를 보고 맞는 보기를 하나 고릅니다.':'실제로 실행되는 단계만 골라 순서대로 쌓습니다. 실행되지 않는 카드도 섞여 있습니다.';
+ $('ans').hidden=isC();$('whybox').hidden=!done;
+ if(done){
+  $('lead').innerHTML=sents(edited?'직접 바꾼 배치입니다. 단계마다 이유를 따라가 보세요.':base.why);
+  $('after').innerHTML=res?mock(cur,res.after,'실행 후 화면'):'';
+  $('sum').className='sum'+(res?'':' solo');
+ }
+ if(isC()){
+  $('bankbox').hidden=false;$('bankh').textContent='보기';$('bank').className='opts';$('why').innerHTML='';
+  $('bank').innerHTML=pool.map((oi,i)=>{let c='';if(done){if(oi===base.ok)c=' r';else if(oi===sel)c=' w'}else if(oi===sel)c=' sel';
+   return `<button class="tl opt${c}" data-op="${oi}"${done?' disabled':''} aria-pressed="${oi===sel}"><span class="ph etc">${String.fromCharCode(65+i)}</span><span class="tx">${esc(base.opts[oi])}</span>${done?'':`<span class="key" aria-hidden="true">${i+1}</span>`}</button>`}).join('');
+  drawFoot();return;
+ }
+ $('bank').className='bank';$('bankh').textContent='카드';$('bankbox').hidden=done;
+ const mark=i=>sol[i]&&sol[i].k===ans[i]?'r':'w';
+ $('ans').innerHTML=done
+  ?ans.map((k,i)=>`<li class="${mark(i)}"><div class="tl">${tin(k)}</div></li>`).join('')
+  :ans.map((k,i)=>`<li><button class="tl" data-out="${i}" aria-label="${i+1}번째 ${esc(plain(k))} 빼기">${tin(k)}</button><span class="mv"><button data-up="${i}" aria-label="위로"${i?'':' disabled'}>↑</button><button data-dn="${i}" aria-label="아래로"${i<ans.length-1?'':' disabled'}>↓</button></span></li>`).join('')
+   +`<li class="next" aria-hidden="true"><span class="slot">${ans.length?'다음 단계가 될 카드를 누릅니다':'첫 단계가 될 카드를 누릅니다'}</span></li>`;
+ $('bank').innerHTML=pool.map((k,i)=>ans.includes(k)?'<span class="ghost"></span>':`<button class="tl" data-in="${i}">${tin(k)}${i<9?`<span class="key" aria-hidden="true">${i+1}</span>`:''}</button>`).join('');
+ if(done){
+  /* 채점 뒤에는 내 답 대신 정답 순서를 이유와 함께 보여 줍니다 */
+  $('ans').hidden=true;
+  $('why').innerHTML=sol.map((s,i)=>{const w=state==='bad'&&ans[i]!==s.k;
+   return `<li class="${state==='shown'?'':w?'w':'r'}"><div class="tl">${tin(s.k)}</div><p class="why-t">${sents(s.w)}</p>${w?`<p class="mine">내 답: ${ans[i]?esc(plain(ans[i])):'비어 있음'}</p>`:''}</li>`}).join('')
+   +(state==='bad'&&ans.length>sol.length?`<li class="w"><div class="tl"><span class="tx">실행은 여기서 끝납니다</span></div><p class="mine">더 놓은 카드: ${ans.slice(sol.length).map(k=>esc(plain(k))).join(' / ')}</p></li>`:'');
+ }
+ drawFoot();
+}
+function drawFoot(){
+ const f=$('foot'),go=$('go'),sk=$('skip');
+ f.className='foot'+(state==='good'?' good':state==='bad'?' bad':state==='shown'?' info':'');
+ if(state==='play'){
+  $('msg').innerHTML=`<span class="hint">${isC()?'숫자 키로 고르기 · Enter로 확인':'숫자 키로 카드 놓기 · Backspace로 마지막 카드 빼기 · Enter로 확인'}</span>`;
+  sk.hidden=false;sk.textContent='정답 보기';go.textContent='확인';go.disabled=isC()?sel===null:!ans.length;return;
+ }
+ let b,t,ic;
+ const l=inG(base.g),last=l.indexOf(base)===l.length-1;
+ if(state==='good'){ic='✓';b='정답';t=(isC()?'아래 설명으로 이유를 한 번 더 확인해 보세요.':`${sol.length}단계를 모두 맞혔습니다.`)+(edited?'':last?` ${base.g} 스테이지를 모두 마쳤습니다.`:' 다음 스테이지로 넘어가 보세요.')}
+ else if(state==='shown'){ic='!';b=isC()?'정답을 표시했습니다':'정답 순서를 표시했습니다';t='이유를 읽고 다시 풀어 보세요. 맞힌 문제로는 기록되지 않습니다.'}
+ else if(isC()){ic='✕';b='오답';t='파란색으로 표시한 보기가 정답입니다.'}
+ else{const n=sol.filter((s,i)=>ans[i]===s.k).length,extra=ans.filter(k=>!sol.some(s=>s.k===k)).length;
+  ic='✕';b='오답';t=`${sol.length}단계 중 ${n}단계가 제자리에 있습니다`+(extra?` · 실행되지 않는 카드 ${extra}장 포함`:'')+(ans.length<sol.length?` · ${sol.length-ans.length}단계 부족`:'')}
+ $('msg').innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><div><b>${b}</b><span>${esc(t)}</span></div>`;
+ go.disabled=false;
+ if(edited){sk.hidden=false;sk.textContent='다시 풀기';go.textContent='원래 문제로';return}
+ sk.hidden=true;
+ if(state!=='good'){go.textContent='다시 풀기';return}
+ const og=GROUPS.find(g=>g!==base.g&&inG(g).some(q=>!solved.includes(q.id)));
+ go.textContent=!last?'다음 스테이지':og?`${og} 시작하기`:'처음으로';
+}
+function retry(){ans=[];sel=null;state='play';pool=shuffle(pool);drawQuiz()}
+function advance(){
+ if(edited){load(base.id);return}
+ const l=inG(base.g),i=l.indexOf(base);
+ if(i<l.length-1){go(l[i+1].id);return}
+ const og=GROUPS.find(g=>g!==base.g&&inG(g).some(q=>!solved.includes(q.id)));
+ if(og)go(frontier(og).id);else go(inG(GROUPS[0])[0].id);
+}
+function draw(){drawTop();drawCode();drawQuiz()}
+function check(){
+ if(isC()){if(sel===null)return;state=sel===base.ok?'good':'bad'}
+ else{if(!ans.length)return;state=ans.length===sol.length&&sol.every((s,i)=>ans[i]===s.k)?'good':'bad'}
+ if(state==='good'&&!edited&&!solved.includes(base.id)){solved.push(base.id);try{localStorage.setItem('subq-solved',JSON.stringify(solved))}catch(e){}drawTop()}
+ drawQuiz();$('play').querySelector('.right').scrollTop=0;
+}
+function go(id){if(location.hash==='#'+id)load(id);else location.hash=id}
+function route(){
+ const h=location.hash.slice(1);
+ let q=QS.find(q=>q.id===h)||base||frontier(GROUPS[0]);
+ if(!isOpen(q))q=frontier(q.g);
+ if(q.id!==h)history.replaceState(null,'','#'+q.id);
+ if(!base||base.id!==q.id||edited)load(q.id);else drawTop();
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(b.id==='wipe'){if(wipe){solved=[];try{localStorage.removeItem('subq-solved')}catch(e){}wipe=false;load(frontier(base.g).id);return}wipe=true;drawTop();return}
+ if(wipe){wipe=false;drawTop()}
+ if(d.g){go((base.g===d.g?base:frontier(d.g)).id);return}
+ if(d.go){const q=QS.find(q=>q.id===d.go);if(q&&isOpen(q))go(q.id);return}
+ if(d.op!==undefined){if(state==='play'){sel=+d.op;drawQuiz()}return}
+ if(d.in!==undefined){if(state==='play'){ans.push(pool[+d.in]);drawQuiz()}return}
+ if(d.out!==undefined){ans.splice(+d.out,1);drawQuiz();return}
+ if(d.up!==undefined||d.dn!==undefined){const i=+(d.up!==undefined?d.up:d.dn),j=d.up!==undefined?i-1:i+1;if(j<0||j>=ans.length)return;[ans[i],ans[j]]=[ans[j],ans[i]];drawQuiz();return}
+ if(d.mv){const [blk,i0,dir]=d.mv.split(','),arr=cur.scr['0100'][blk],i=+i0,j=i+ +dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];edited=true;fresh();return}
+ if(d.rm!==undefined){cur.scr['0100'].pai.splice(+d.rm,1);edited=true;fresh();return}
+ if(d.add){const pai=cur.scr['0100'].pai,i=pai.findIndex(x=>x.t==='x');pai.splice(i+1,0,P(d.add));edited=true;fresh();return}
+});
+$('ev').addEventListener('change',e=>{cur.ev=e.target.value;edited=true;fresh()});
+$('edit').addEventListener('click',()=>{editing=!editing;drawCode()});
+$('go').addEventListener('click',()=>state==='play'?check():(state==='good'||edited)?advance():retry());
+$('skip').addEventListener('click',()=>{
+ if(state==='play'){if(isC())sel=base.ok;state='shown';drawQuiz()}
+ else retry();
+});
+document.addEventListener('keydown',e=>{
+ if(/SELECT|INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(state==='play'&&/^[1-9]$/.test(e.key)){const i=+e.key-1;
+  if(isC()){if(i<pool.length){sel=pool[i];drawQuiz()}}
+  else{const k=pool[i];if(k&&!ans.includes(k)){ans.push(k);drawQuiz()}}}
+ else if(state==='play'&&!isC()&&e.key==='Backspace'&&ans.length){e.preventDefault();ans.pop();drawQuiz()}
+ else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('go').click()}
+});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
