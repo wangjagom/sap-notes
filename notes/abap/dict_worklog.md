@@ -57,3 +57,4 @@
 | 2026-12-16 | 묶음 29 (39개, 단계별 항목) 구조 정리: lvl·pre 추가, gv_/gs_/gt_ 이름 정리, 길이·묶음 수 한도를 넘는 옵션은 '항목, 세부' 하위 항목으로 옮김(내용은 지우지 않음), 보충 파일의 병합된 호출 제거. 예제 실행·원문 대조는 하지 않음 | 묶음 30 |
 | 2026-12-16 | 묶음 6~29 마무리: 상세가 2,500자를 넘던 7개를 '항목, 세부'로 나눔, MESSAGE 선행 항목의 순환·단계 오류 수정, PARAMETERS 예제의 p_ 이름 정리(SUBMIT, SELECTION-SCREEN, LDB 등). 전체 1,379개(하위 항목 포함)에 lvl·pre가 들어갔고 선행 항목 단계 오류·한도 초과는 0 | 사용자가 dict-batch-2, 3, dict-batches-4plus를 확인한 뒤 /deploy로 main에 반영. 묶음 5~29는 구조 정리만 했으니 예제 실행·원문 대조는 따로 |
 | 2026-12-13 | 묶음 3~22 계획(dict_plan.cjs → dict_batches.json, 단계 초안), 병렬 작업 규칙(기준 6-1), dict-run 스킬, dict_dump.cjs 추가 | 묶음 2 → dict-run으로 묶음 3부터 |
+| 2026-12-17 | 새 흐름도 그림 시작: `tools/flow_figures.py` 추가(같은 id의 옛 그림을 바꿈). 이벤트 순서 그림 `ev`를 B안(화면 줄+프로그램 줄)으로 다시 그림. 내용은 그대로, 번호는 '순서' 목록과 맞춤. 갈피 정제(sanitizeDictHtml) 뒤에도 그림이 같은지 확인함 | 나머지 흐름 그림(fig2~fig10, exit_ev, stop_ev, ret_meth, meth, msg_s, dynflow 등)을 A·B안으로 바꾸기 |

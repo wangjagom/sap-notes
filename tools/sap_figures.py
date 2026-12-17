@@ -684,4 +684,8 @@ def build_dict():
         clash = set(figs) & set(out)
         assert not clash, ("figure id clash", path, clash)
         out.update(figs)
+    # 새 흐름도 모양으로 다시 그린 그림 (tools/flow_figures.py). 같은 id의 옛 그림을 바꿔요.
+    spec = importlib.util.spec_from_file_location("flow_figures", os.path.join(OUT, "flow_figures.py"))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    out.update(mod.build())
     return out
