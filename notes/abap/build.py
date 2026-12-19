@@ -127,6 +127,33 @@ extra = '''<script>
   });
   lb.addEventListener('click', function () { lb.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+  document.querySelectorAll('[data-trc]').forEach(function (box) {
+    var lists = box.querySelectorAll('.trc-steps'), tabs = box.querySelectorAll('.trc-cases button');
+    var prev = box.querySelector('[data-go="-1"]'), next = box.querySelector('[data-go="1"]'), pos = box.querySelector('.trc-pos');
+    var mode = 0, step = 0;
+    function show() {
+      lists.forEach(function (ol, i) {
+        ol.hidden = i !== mode;
+        Array.prototype.forEach.call(ol.children, function (li, j) { li.classList.toggle('cur', j === step); });
+      });
+      tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode ? 'true' : 'false'); });
+      var n = lists[mode].children.length;
+      prev.disabled = step === 0;
+      next.textContent = step === n - 1 ? '처음부터' : '다음 단계';
+      pos.textContent = (step + 1) + ' / ' + n + '단계';
+    }
+    tabs.forEach(function (b, i) { b.addEventListener('click', function () { mode = i; step = Math.min(step, lists[i].children.length - 1); show(); }); });
+    prev.addEventListener('click', function () { if (step) { step--; show(); } });
+    next.addEventListener('click', function () { step = step === lists[mode].children.length - 1 ? 0 : step + 1; show(); });
+    box.classList.add('on'); show();
+    var quiz = box.querySelector('.trc-quiz');
+    if (quiz) quiz.querySelectorAll('button').forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        quiz.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        quiz.querySelector('.trc-result').textContent = String(i) === quiz.dataset.answer ? '맞아요. ' + quiz.dataset.reason : '그림에서 달라진 부분을 찾아 다시 골라 보세요.';
+      });
+    });
+  });
   var vbtns = document.querySelectorAll('.view-toggle button');
   function setMode(m) {
     document.body.classList.toggle('core', m === 'core');
