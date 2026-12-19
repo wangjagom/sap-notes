@@ -20,6 +20,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # ABAP 노트는 여기서 만들어요. base.html·v4.css·build.py만 고쳐서 올리면 돼요.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python notes/abap/build.py
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-artifact@v4

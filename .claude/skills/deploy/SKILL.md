@@ -20,6 +20,8 @@ python notes/home/build.py
 
 사전을 고쳤으면 `node tools/check_dict_add.cjs`로 항목 연결도 확인해요.
 
+ABAP 노트는 배포 서버(GitHub Actions)도 `build.py`를 다시 돌려요. Python이 없는 PC에서는 이 줄을 건너뛰고 원본만 올려도 돼요. 그때는 배포가 끝난 뒤 실제 페이지를 받아 `public/abap/index.html`에 맞춰 둬요.
+
 ## 2. 화면 확인
 
 `public/`을 로컬 서버로 띄우고, 바뀐 페이지를 390px와 1280px에서 확인해요.

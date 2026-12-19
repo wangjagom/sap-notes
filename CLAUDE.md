@@ -9,9 +9,11 @@
 - `notes/abap/dict-src.html` + `dict_add/*.js` + `dict_flows.py` → `python notes/abap/build_dict.py` → `public/abap/keywords/index.html` (ABAP 7.58 키워드 사전)
 - `notes/ui5/src/*.txt` → `python notes/ui5/build.py` → `public/sap-ui5/index.html`
 - 노트를 고친 뒤 마지막에 `python notes/home/build.py` (홈의 키워드 수 갱신)
-- 그림: `tools/sap_figures.py`(Fig 클래스) + `tools/figs_b*.py`의 `build()`
+- 사전 그림: `tools/sap_figures.py`(Fig 클래스) + `tools/figs_b*.py`의 `build()`
+- ABAP 노트 그림: `notes/abap/scenes.json`(그림 번호별 도형) → `node tools/scene_figs.cjs . --write` → base.html의 "그림 N" SVG가 바뀌어요. `scene_figs.cjs`는 갈피의 그림 부품을 묶은 파일이라 직접 고치지 않아요.
+- ABAP 노트의 "단계별로 따라가기"(`.trc`)는 갈피 학습 노트의 실습을 옮긴 조각이에요. 움직임은 `build.py`의 스크립트, 모양은 `v4.css` 끝에 있어요.
 - 사전 항목 검사: `node tools/check_dict_add.cjs`
-- 배포: main에 push하면 GitHub Actions(`deploy.yml`)가 Astro로 빌드해 GitHub Pages에 올려요.
+- 배포: main에 push하면 GitHub Actions(`deploy.yml`)가 `notes/abap/build.py`를 돌린 뒤 Astro로 빌드해 GitHub Pages에 올려요. ABAP 노트는 Python이 없는 PC에서도 원본만 고쳐 올리면 돼요. 사전·UI5·홈은 전처럼 직접 빌드해서 `public/`까지 커밋해요.
 
 ## 문구 규칙
 
@@ -31,7 +33,8 @@
 
 - 글꼴 Pretendard. 박스 안에 박스 넣지 않기. 아이콘 뒤 색 배경 없음.
 - 장식(그림·아이콘·애니메이션)은 이해에 필요한 이유가 있을 때만.
-- 그림: 하늘색 Courier 상자에는 실제 코드만, 설명은 Arial, 단계 번호는 남색 "STEP n" 라벨.
+- 사전 그림: 하늘색 Courier 상자에는 실제 코드만, 설명은 Arial, 단계 번호는 남색 "STEP n" 라벨.
+- ABAP 노트 그림: 흐름 상자(코드나 단계 이름 + 한 줄 설명), 표, 붉은 점선(값 복사), 붉은 강조(지금 보는 곳)만 써요. 폭 400 기준으로 그려요.
 - 모바일(390px)에서 가로 스크롤이 생기면 안 돼요.
 
 ## 작업 방식
